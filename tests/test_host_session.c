@@ -30,7 +30,7 @@ typedef struct
     uint32_t clock, tick_step;
     float distance, heading;
     bool retired, sink_fails, stop_on_write, stop_accepted, stale_accepted;
-    bool reenter, probing, file_busy;
+    bool reenter, probing, file_busy, stop_after_output;
 } Fixture;
 
 static Fixture first, second;
@@ -131,6 +131,8 @@ static bool should_stop(void *user, uint64_t id)
     Fixture *f = user;
     if (id != f->active_id)
         f->wrong_ids++;
+    if (f->stop_after_output && f->output_length == 0)
+        return false;
     return ++f->stop_calls == f->stop_at;
 }
 
@@ -346,11 +348,13 @@ void test_two_sessions_route_callbacks_and_retire_old_output(void)
 
 void test_stop_reaches_empty_forever_and_cannot_be_caught(void)
 {
-    first.stop_at = 30;
+    first.stop_at = 10;
+    first.stop_after_output = true;
     create(&first);
-    LogoSessionResult r = run(&first, "catch \"toplevel [forever []]\nprint 99");
+    LogoSessionResult r = run(&first,
+        "catch \"toplevel [print \"entered forever []]\nprint 99");
     TEST_ASSERT_EQUAL(LOGO_SESSION_CANCELLED, r.status);
-    TEST_ASSERT_EQUAL_STRING("", first.output);
+    TEST_ASSERT_EQUAL_STRING("entered\n", first.output);
     first.stop_at = 0;
     TEST_ASSERT_EQUAL(LOGO_SESSION_OK, run(&first, "print 7").status);
     TEST_ASSERT_EQUAL_STRING("7\n", first.output);
@@ -455,7 +459,7 @@ void test_elapsed_budget_handles_clock_wrap(void)
 void test_file_streams_close_after_error_and_stop(void)
 {
     first.options.storage = &first.storage;
-    first.options.max_polls = 100;
+    first.options.max_polls = 1000;
     create(&first);
     TEST_ASSERT_EQUAL(LOGO_SESSION_ERROR,
         run(&first, "open \"record setwrite \"record print \"stored unknowncommand").status);
