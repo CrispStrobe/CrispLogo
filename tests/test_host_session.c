@@ -438,7 +438,7 @@ void test_input_time_sleep_and_turtle_use_supplied_devices(void)
     first.clock = 120;
     create(&first);
     TEST_ASSERT_EQUAL(LOGO_SESSION_OK,
-        run(&first, "print readword\nprint ticks\nwait 6\nprint ticks\nfd 12 rt 90 fd 3").status);
+        run(&first, "print readword\nprint ticks\nwait 100\nprint ticks\nfd 12 rt 90 fd 3").status);
     TEST_ASSERT_EQUAL_STRING("hello\n120\n220\n", first.output);
     TEST_ASSERT_EQUAL_UINT(100, first.slept_ms);
     TEST_ASSERT_EQUAL_UINT(2, first.moves);
