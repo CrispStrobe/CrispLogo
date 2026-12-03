@@ -8,6 +8,7 @@
 
 #include "unity.h"
 #include "devices/host/host_session.h"
+#include <stdlib.h>
 #include <string.h>
 
 typedef struct
@@ -18,7 +19,6 @@ typedef struct
     LogoSessionOptions options;
     LogoSession *session;
     LogoSession *other;
-    LogoStream file;
     char output[2048], errors[1024], stored[256];
     size_t output_length, error_length, stored_length, input_position;
     const char *input;
@@ -244,10 +244,13 @@ static LogoStream *file_open(const char *path)
 {
     if (device->file_busy)
         return NULL;
+    LogoStream *stream = malloc(sizeof *stream); // LogoIO frees it after close.
+    if (!stream)
+        return NULL;
     device->file_busy = true;
     device->opened++;
-    logo_stream_init(&device->file, LOGO_STREAM_FILE, &file_ops, device, path);
-    return &device->file;
+    logo_stream_init(stream, LOGO_STREAM_FILE, &file_ops, device, path);
+    return stream;
 }
 
 static const LogoStorageOps storage_ops = {.open = file_open};
