@@ -1,0 +1,52 @@
+{
+  "schema": "pico-logo-browser-qualification-v1",
+  "started": "2026-12-03T21:52:04.123Z",
+  "node": "v24.22.3",
+  "runtime": "real browser, real Web Workers, compiled local WASM",
+  "inputs": {
+    "index.html": {
+      "size": 3385,
+      "sha256": "7c2489a628986722ba3c5a5ff94948220ae652039160b05e9a695e857a775287"
+    },
+    "harness.mjs": {
+      "size": 3272,
+      "sha256": "40033895e7e5e0732d5c633af092c5bcd7e7b982e3eb5facc23c847e784b9fce"
+    },
+    "session.mjs": {
+      "size": 9736,
+      "sha256": "1e4986e963d72b82b625cec49cf09a2db7c3d9548f0e8e0cd629cd3c554b406b"
+    },
+    "worker.mjs": {
+      "size": 7967,
+      "sha256": "9db5a35a9ffa74495b4b30f86630b1988efb026d04d32bb7a597d17a43f4df26"
+    },
+    "protocol.mjs": {
+      "size": 4977,
+      "sha256": "0a1c4a78ce975e59dc7000e1b91cca23d023353053e97f3c88b3753aab8861b5"
+    },
+    "turtle.mjs": {
+      "size": 1987,
+      "sha256": "961237a4892fcf7d52a3fb4391ab117e2531b36dbf8c7a47c72d1adc66b4eaab"
+    },
+    "runtime/build.json": {
+      "size": 17842,
+      "sha256": "ce2e1dc2ae049ea07150d0b54b010a3cfe3ef37089beb38a299ba441af69cb2d"
+    },
+    "runtime/pico-logo.mjs": {
+      "size": 28829,
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e"
+    },
+    "runtime/pico-logo.wasm": {
+      "size": 285894,
+      "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728"
+    }
+  },
+  "scenarios": [],
+  "requests": [],
+  "externalRequests": [],
+  "infrastructureError": "browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /tmp/cl03-browser-debs/root/usr/lib/chromium/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-D9GzH9 --remote-debugging-pipe --no-startup-window\n<launched> pid=16\n[pid=16][err] [16:16:1203/225204.794565:FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)\n[pid=16][err] [1203/225204.794863:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: Operation not permitted (1)\nCall log:\n\u001b[2m  - <launching> /tmp/cl03-browser-debs/root/usr/lib/chromium/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-D9GzH9 --remote-debugging-pipe --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=16\u001b[22m\n\u001b[2m  - [pid=16][err] [16:16:1203/225204.794565:FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)\u001b[22m\n\u001b[2m  - [pid=16][err] [1203/225204.794863:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: Operation not permitted (1)\u001b[22m\n\u001b[2m  - [pid=16] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=16] <kill>\u001b[22m\n\u001b[2m  - [pid=16] <will force kill>\u001b[22m\n\u001b[2m  - [pid=16] <process did exit: exitCode=null, signal=SIGABRT>\u001b[22m\n\u001b[2m  - [pid=16] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=16] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=16] <gracefully close end>\u001b[22m\n\n    at /tmp/pico-logo-cl03-recovered-98/tests/test_browser.mjs:177:28",
+  "finished": "2026-12-03T21:52:04.812Z",
+  "passed": 0,
+  "failed": 0,
+  "screenshot": "browser.png"
+}

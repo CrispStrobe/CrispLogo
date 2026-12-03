@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: normal completion reuses a worker and rejects previous request and native IDs
+not ok 1 - normal completion reuses a worker and rejects previous request and native IDs
+  ---
+  duration_ms: 22.139506
+  type: 'test'
+  location: '/tmp/cl03-evidence/negative-controls/native-id-guard-removed/tests/test_browser_session.mjs:192:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(h.session.diagnostics.rejectedMessages >= before + 2)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/cl03-evidence/negative-controls/native-id-guard-removed/tests/test_browser_session.mjs:212:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 211.983909

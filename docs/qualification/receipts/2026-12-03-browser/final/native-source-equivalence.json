@@ -1,0 +1,907 @@
+{
+  "schema": "pico-logo-native-source-equivalence-v1",
+  "priorQualifiedSource": {
+    "revision": "e5c81ee7e126f0a8b238324ed0cbd909170d5e97",
+    "tree": "675303c0dd7293e1a3eaf22a4c740266ec434f7c"
+  },
+  "remoteSource": {
+    "revision": "4b0c613d3caec35dd5153965e531536d915f5811",
+    "tree": "75f9bc0ed0b624456e5075af4b14187b8af3b048"
+  },
+  "nativeInputsIdentical": true,
+  "freshNativeExecutionClaimed": false,
+  "basis": "Git object equality of complete core/device/dependency/fixture/reference trees, build configuration files, and enumerated native test/build-script inputs. Existing native execution logs are carried forward across the remote publication identity change; no redundant native suite was rerun.",
+  "components": [
+    {
+      "path": "core",
+      "priorTree": "b2ffdc0e34001397330c35462929106804ffb4f3",
+      "currentTree": "b2ffdc0e34001397330c35462929106804ffb4f3",
+      "fileCount": 88,
+      "identical": true
+    },
+    {
+      "path": "devices",
+      "priorTree": "7df49249138b93e22831e072f7a61f3ad723f0c0",
+      "currentTree": "7df49249138b93e22831e072f7a61f3ad723f0c0",
+      "fileCount": 93,
+      "identical": true
+    },
+    {
+      "path": "third_party",
+      "priorTree": "20fcb4744390dbf54313f490cb937cd4464ed7d6",
+      "currentTree": "20fcb4744390dbf54313f490cb937cd4464ed7d6",
+      "fileCount": 6,
+      "identical": true
+    },
+    {
+      "path": "tools",
+      "priorTree": "a548ccaa8a18e9c3af17e145f539231c50a81d47",
+      "currentTree": "a548ccaa8a18e9c3af17e145f539231c50a81d47",
+      "fileCount": 3,
+      "identical": true
+    },
+    {
+      "path": "logo",
+      "priorTree": "3e5203fe3db24c058cce97cceceb7fdb97b5957e",
+      "currentTree": "3e5203fe3db24c058cce97cceceb7fdb97b5957e",
+      "fileCount": 24,
+      "identical": true
+    },
+    {
+      "path": "reference",
+      "priorTree": "1512affd35b9ff8e586637f6fd221a477db9a888",
+      "currentTree": "1512affd35b9ff8e586637f6fd221a477db9a888",
+      "fileCount": 3,
+      "identical": true
+    }
+  ],
+  "rootFiles": [
+    {
+      "path": "CMakeLists.txt",
+      "priorBlob": "a3ee065e7a6986ae1a8cb5d6282d1e85189e7fc2",
+      "currentBlob": "a3ee065e7a6986ae1a8cb5d6282d1e85189e7fc2",
+      "size": 27905,
+      "sha256": "e92f59c613cf7f31bbd9917954b0aa34e226396d104f3d8aa5bccaddb99c15cd",
+      "git_blob": "a3ee065e7a6986ae1a8cb5d6282d1e85189e7fc2",
+      "identical": true
+    },
+    {
+      "path": "CMakePresets.json",
+      "priorBlob": "c7688100e4a23b3210618f830a3c81d4f2197a5d",
+      "currentBlob": "c7688100e4a23b3210618f830a3c81d4f2197a5d",
+      "size": 6887,
+      "sha256": "78b1573e5c29a9377fb3b0dd8cb15f79f0bd864844840c302b0f5ab8e8bf404e",
+      "git_blob": "c7688100e4a23b3210618f830a3c81d4f2197a5d",
+      "identical": true
+    },
+    {
+      "path": "LICENSE",
+      "priorBlob": "369ef3c5bdbfc976480a98305bdceb54e1c3a390",
+      "currentBlob": "369ef3c5bdbfc976480a98305bdceb54e1c3a390",
+      "size": 1072,
+      "sha256": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
+      "git_blob": "369ef3c5bdbfc976480a98305bdceb54e1c3a390",
+      "identical": true
+    }
+  ],
+  "nativeSubsets": [
+    {
+      "path": "tests",
+      "selection": "All tracked files except JavaScript .mjs/.js files and explicitly listed browser-only Python build/package/test scripts.",
+      "excludedPaths": [
+        "tests/test_package_browser.py",
+        "scripts/package_browser.py",
+        "scripts/build_wasm.py"
+      ],
+      "fileCount": 135,
+      "priorManifestSha256": "99130f4811cdc02df1e1d951deb2d3baa056f82f38cb7082bab40efc770272d6",
+      "currentManifestSha256": "99130f4811cdc02df1e1d951deb2d3baa056f82f38cb7082bab40efc770272d6",
+      "identical": true,
+      "files": [
+        {
+          "path": "tests/CMakeLists.txt",
+          "blob": "7f2c6d6fb91edec9e68274375e5ff1f5fb9f002b",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/e2e/basics.expected",
+          "blob": "8e76b5a18e8f466999fda52cef2e98caa1eeb480",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/e2e/basics.logo",
+          "blob": "791374d4ed1d0f9c77eae5b95cdb5348dcfb9050",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/e2e/errors.expected",
+          "blob": "b619345e362b023e8427754f6b0522ddc4fdba42",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/e2e/errors.logo",
+          "blob": "734b19b4930f01ff6b1de8d76ddfe508bcaf8a7c",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/e2e/help.expected",
+          "blob": "21bd57dcd70bbe275e8775d1a45f7d61108f2646",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/e2e/help.logo",
+          "blob": "7b7c08526e648968821dbadd2b0a8a3b474f1f93",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/e2e/procedures.expected",
+          "blob": "6da9cd993cd8d6c552750d1597802ce23b9cd40a",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/e2e/procedures.logo",
+          "blob": "b3b5c3f3e96bb597c2bd8d94fb288f7134632046",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/e2e/run_e2e.sh",
+          "blob": "16a93fc4c788f160f6f4eea064d5d9fbc5bc2e13",
+          "mode": "100755"
+        },
+        {
+          "path": "tests/fake_lcd.c",
+          "blob": "038391d254d59f84948cfcfce1d5b82367cd43ed",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/fake_lcd.h",
+          "blob": "bc8f3415b0c353d16ac5a15be3eed1dc48b22b4b",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/fat32_image.c",
+          "blob": "430c4c1c1301394227ac1f9eebef5e1abe679c78",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/fat32_image.h",
+          "blob": "db7e9b590f3f215b45d8a1b22eaa00396fa4623a",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/logo/hwlight",
+          "blob": "7ebf8b43e0da96300225b26753f58623aadd5a8b",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/logo/hwtemp",
+          "blob": "dda09b13e2e7a3b8b13ea60b31666a1d929a2607",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/logo/keystate",
+          "blob": "81c2a532eee2e8dd9885c4eaf49f8ba5cff4bc44",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/logo/p10m0",
+          "blob": "892a8eef0b38abb2405589b78ce2679c06670b24",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/logo/p11m4",
+          "blob": "611cc5e9f2563bf5d0d051e96acbc0d33fe879b0",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/logo/p11rocks",
+          "blob": "574e24d60b404e29d0c963530f3aaffbbc070556",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/logo/p13m0",
+          "blob": "57b8c430b43d32390874d73ec79ff9ecf0020aee",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/logo/p15m0",
+          "blob": "79eb5edc535c6aa367a1d97ad18ba789c3230f6d",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/logo/p16m3",
+          "blob": "5634f991253db2e82a0865c10e5de9f9ddf62f23",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/logo/p16vol",
+          "blob": "4bcf03db320100c18e5dc6393c148d7eaafee86f",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/logo/p17m0",
+          "blob": "8b13d20cfdd6ccba86a5f08bf6a95facc9fba10a",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/logo/p18",
+          "blob": "a7714542744e1bbde84950c1d822c521f3269788",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/mock_device.c",
+          "blob": "3ffd96c77cd2f0eee60592e0fc9cf89c08b89a94",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/mock_device.h",
+          "blob": "c8bc099c17f1ed5ae4c77f49c659fe4701ec6771",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/mock_sdcard.c",
+          "blob": "45cb61f4a05fe5ff25564015236156a4630be217",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/mock_sdcard.h",
+          "blob": "36c59e481e61b956d43b800ecab0116586a801b1",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/mocks/hardware/clocks.h",
+          "blob": "fa44bffb703e8846bc1da3e1cd079c6b6bf84946",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/mocks/hardware/dma.h",
+          "blob": "acac7b7e3da4082bc4a122d7d6a163982012fc82",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/mocks/hardware/irq.h",
+          "blob": "28333e54215f588575c6a891983f6d478cbe4064",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/mocks/hardware/pwm.h",
+          "blob": "03b88c961d4ef0df16bfaafb2b6f97035969f8f9",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/mocks/hardware/spi.h",
+          "blob": "d1c892b07bdeb6280f3de95a6ca60c37f03e26d8",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/mocks/hardware/sync.h",
+          "blob": "ba2173f36eac5a7a50c2bdc19dcb0691fa0238af",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/mocks/pico/sem.h",
+          "blob": "1133636a836808397b00e942ed8ecbb11d1c1cf1",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/mocks/pico/stdlib.h",
+          "blob": "f7858fcc24365c647d44c8416ce1ac3eb7bec155",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_asteroids.c",
+          "blob": "534291ad1eacb08d51687a162f74e5166c0294ea",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_battlezone.c",
+          "blob": "6e2d2b94acac0acdc5e6e4418566a6c894c178a1",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_bench_throughput.c",
+          "blob": "b4e1ce0c9f05c117e29b6a68d0b55c99292e5c8d",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_berzerk.c",
+          "blob": "f39a858d4ce18cd3a59d77c68e5217dc546b47b7",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_costumes.c",
+          "blob": "f385d69216826f5cebfe2692009048721350166e",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_cross_fs_move.c",
+          "blob": "4c0678bc03c679cfad5f7e4e6762c9c634797ff7",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_daggorath.c",
+          "blob": "fa37cd1ea0a5a2de5be3e28e5eb561453aa0945c",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_demons.c",
+          "blob": "e92d74a498202ce4344b1376fe0e023139be9bbe",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_dirty_tiles.c",
+          "blob": "62bcfc9a3cd35c1d41b2b007347ddd5f9a96f8e7",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_editor_lines.c",
+          "blob": "2dfd68d144c9cd45ef51981e498c4673bebca9ae",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_editor_pattern.c",
+          "blob": "a8919162f81722b339b637c4badd26773d80a2a9",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_editor_search.c",
+          "blob": "3fd30d63a2eaa06797b5e9b11c2401abdf84d0ee",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_editor_undo.c",
+          "blob": "8a908e1431847f65f613d28d7ce38005dc012b16",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_editor_vi.c",
+          "blob": "f2789e5eef2f1883b646a55dcd4f3461f1397280",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_error.c",
+          "blob": "c58e63bb1ded38de6bb53991aa414f2a59a5f30b",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_eval.c",
+          "blob": "8f6fc7baacbdce66aa794aeaec4236735ce4ee7f",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_eval_ops.c",
+          "blob": "a549d47a6fc6686aca84697b129ad2a505318212",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_fat32.c",
+          "blob": "294151867ddbe5c2e470183719f8d2e033538414",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_format.c",
+          "blob": "25f050eed9449912b4248eabe5e5922c0d60d957",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_frame.c",
+          "blob": "40fe082c3fdfdc772e723a70d298a9a43368ee8a",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_frame_arena.c",
+          "blob": "a1609c40659c9da029858c8658268f63e633da42",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_frame_sync.c",
+          "blob": "872e122f7fdf9d7f50d52b4ff45821c81051411b",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_graphics_demo.c",
+          "blob": "b6987d2eb501bb1fe96c2e09c0178055c0973a17",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_help.c",
+          "blob": "abe82943800938e2e958cdacd95bd63d64d204d4",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_host_cli.py",
+          "blob": "6d9badff3635c4ca523de693b17d3af3f64db305",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_host_session.c",
+          "blob": "2bc8f09462a47f0b680a7a1726146c59b28e3f34",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_httpd.c",
+          "blob": "16b8a12ade5c38d1c2383a52c5048ad1d13e7b15",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_httpd_device.c",
+          "blob": "f105e40e3d1519eb4b1ea0c8b23cde4005b49b53",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_io.c",
+          "blob": "bfbe6223cfa40d6651983f1cde450037be9d74c4",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_keyboard.c",
+          "blob": "884e8101345a2cb25b5f1224128a7764c1751d29",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_lcd_scroll.c",
+          "blob": "e8b5047540e63a92ad97ba84b9f1febd235e9b68",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_lexer.c",
+          "blob": "00c2faf5a6022b6ceb8848f36dc6af63b826b6df",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_lfs_backup.c",
+          "blob": "8f8b43cef3c9f78f449e93f52b21418f5006eeaa",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_lfs_storage.c",
+          "blob": "8de75786589a852e96dd4fee8125b183cd36d9a0",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_memory.c",
+          "blob": "53e9ffc4153a3e8ed630f8a8a832b64d98c28eef",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_mklfsimg.c",
+          "blob": "3e566bf32f29b7b84d07091edfc4af79cd2be1dc",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_mock_device.c",
+          "blob": "56462decadc0c1a4398f3e91dcbb8e143becc894",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_mock_fs.h",
+          "blob": "94854e6847316633f1c70559b0057492c97a099f",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_notation.c",
+          "blob": "c239de0a9431dfba1cd53a056269ec1b1ff0ca36",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_p11rocks.c",
+          "blob": "0b5a8b20072d1a35387154eda833540ce4e26a0e",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_p13m0.c",
+          "blob": "bc4025070c3c0e9f447a037502bc4dc86f2e1add",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_p15m0.c",
+          "blob": "44ac2a3d0984c08b9d3c367f2a7584fde787a912",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_p17m0.c",
+          "blob": "f892ed401fb966bef5a5a2276d71f5a3e9642a0d",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_package_host.py",
+          "blob": "605c74c39aac8b3c034e76a52b7b81ebe33a8458",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_pfs.c",
+          "blob": "f389a9709f503b33e33cbe1bd4b130eb481bf278",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_phonemes.c",
+          "blob": "9d3a35117d64de538e0c4c8915925a3cea52f1a5",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitive_help_coverage.c",
+          "blob": "c286713a78c01bbd2b3bcec542ea252cae4a2498",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_arithmetic.c",
+          "blob": "244e57fa66fe85223f280cba6872e3941175b71b",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_bitwise.c",
+          "blob": "b6291e496390a2a824b6631be7148fc7a7b13379",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_conditionals.c",
+          "blob": "8ba4c685796f4f8c3c0e207bb078ad10b99fe603",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_control_flow.c",
+          "blob": "ab059024a45da833bd0c21800b08f970f833171d",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_debug.c",
+          "blob": "6ee23b8885ddac919553d303c8c0da480c7fefd6",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_debug_control.c",
+          "blob": "d96eee4c304c263f76395875d3fbd3fab9aa6b2b",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_editor.c",
+          "blob": "06e25d29838dc778652267a53515f6a3aeba6b21",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_exceptions.c",
+          "blob": "dde8f76d8efc1ebcb427fe030811118adfb9b65b",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_files.c",
+          "blob": "d8897406a101479ac80abcd395df1d1332d94cf1",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_files_directory.c",
+          "blob": "7aa08de6fde674c71285c8c5289990f73fb1ed14",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_files_load_save.c",
+          "blob": "5a8eb569023af8bcdf91f9af9b5b44d3c097f027",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_hardware.c",
+          "blob": "71bf27dbfbab19278f53dc17be2d6200e909224e",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_http.c",
+          "blob": "57fd0f2297697755cd0938d211bcd6e2d7007b46",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_json.c",
+          "blob": "1793b8deb87bcde8605609ad5a2bd6ed96e253b9",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_list_processing.c",
+          "blob": "c9caef5ec7fd5cd48fec60da403a7a89aa48e066",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_logical.c",
+          "blob": "f907ee68f546d3201e7710403e972e022d6f5f07",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_network.c",
+          "blob": "0543c0d7b84f4bbedeae186eced5497f925d3651",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_outside_world.c",
+          "blob": "3867c289517fd3c2ea8396c7e8bd377b37000881",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_procedures.c",
+          "blob": "f571236f7033549b9a6f42eb0f022f9353a5d1c5",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_properties.c",
+          "blob": "65de31ee7bf779bdb09b3f0d4d91def6972774ed",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_speech.c",
+          "blob": "7b9c73d66ec461883fd60237547bd8c2c4fc754d",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_text.c",
+          "blob": "8ffeda1e6786679f0a3d5a1d6f31ee107f1f009b",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_turtle.c",
+          "blob": "fd108b94082785b17b894ef39b715e35761eff02",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_variables.c",
+          "blob": "031206524404ba04bf482cb887b97cc0e2328111",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_wifi.c",
+          "blob": "3f5103900db305e7d7e39fa4999a7ab043439801",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_words_lists.c",
+          "blob": "38bf28e9ba4d164e56e3171cb5249a927553b1d6",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_primitives_workspace.c",
+          "blob": "d5a448bf84567216db216456cdb9afb724fcf215",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_repl.c",
+          "blob": "b178dec17bbb7be35c877013c08bfdd2c5005f8f",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_scaffold.c",
+          "blob": "22ef1ecdae26ac0c7fbc44a0e77d7b82b22c706c",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_scaffold.h",
+          "blob": "391b21803ae28e687d4205160305d3839f5c223f",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_screen_pen.c",
+          "blob": "66d2cafcd0a0d88fa28511f3e2066c521b0dd4f0",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_screen_refresh.c",
+          "blob": "2500d92bc85dd5b15b8c0508d9740ecc84572db4",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_screen_split_text.c",
+          "blob": "0d1ff5af64328eac5eb19cd8007646d3984416d5",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_screen_text.c",
+          "blob": "243755956939b05e794f5da7a488917b5c67c67d",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_sound.c",
+          "blob": "ed8c634ef07b28a42dba98a1e8b50efbfbf09d2c",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_sound_engine.c",
+          "blob": "881269790aa334bf122679430ec42a06626b2c44",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_speech_synth.c",
+          "blob": "afb8e583f42abbe2444d75fce65fbf62119b54f4",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_storage_router.c",
+          "blob": "463accd7d9337cb5cef82db1e4b4dfc64b418dbe",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_stream.c",
+          "blob": "b2ab3b88b0abf2cacbc0ba2c7b79b1d01b8a1483",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_syntax_highlight.c",
+          "blob": "35baa6e9ae95836325ca4c296e485f789398a06b",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_temple.c",
+          "blob": "aed6aa216a2d506a967c33469cf2489924203095",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_time.c",
+          "blob": "1c0b5c31ede703f8e59439d22790ed36ba85856a",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_tls_heap.c",
+          "blob": "9365a6e84234436af309000307f94fe70d37c156",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_token_source.c",
+          "blob": "8ff284bbeb6cf34b7b9ff8942865562575998caa",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_value.c",
+          "blob": "abc3429b3a41c4e04f82fccf2d03c0b09a19c56d",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_variables.c",
+          "blob": "662aa3e37f49090b7d1d52ba5c17e37958ebb969",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_xkcd2601.c",
+          "blob": "c007b459bcf1f6a7c1f8656db31fb3f1275b4d5d",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/unity.c",
+          "blob": "7fa2dc6306607f24148c40f9f4751c906d4a2a6f",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/unity.h",
+          "blob": "9e2a97b791a56bf073bea5d8835575becdb863f9",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/unity_internals.h",
+          "blob": "562f5b6da6d05a736423c58847a26acba1c0ef0c",
+          "mode": "100644"
+        }
+      ]
+    },
+    {
+      "path": "scripts",
+      "selection": "All tracked files except JavaScript .mjs/.js files and explicitly listed browser-only Python build/package/test scripts.",
+      "excludedPaths": [
+        "tests/test_package_browser.py",
+        "scripts/package_browser.py",
+        "scripts/build_wasm.py"
+      ],
+      "fileCount": 8,
+      "priorManifestSha256": "35b4feb5fa3fa9be47171cc52eac08e5e4a12009812732e897f9a51af94990e8",
+      "currentManifestSha256": "35b4feb5fa3fa9be47171cc52eac08e5e4a12009812732e897f9a51af94990e8",
+      "identical": true,
+      "files": [
+        {
+          "path": "scripts/check_reference_anchors.py",
+          "blob": "9b71c392dce4e531b55c66bcca799f0ebcd6efac",
+          "mode": "100644"
+        },
+        {
+          "path": "scripts/gen_daggorath.py",
+          "blob": "dd1abd0e16e6590544b98800a1762f8a2e445a3e",
+          "mode": "100644"
+        },
+        {
+          "path": "scripts/gen_palette.py",
+          "blob": "6a7f7fa3c9cf80da1e1e727221e815a6d6924dc9",
+          "mode": "100644"
+        },
+        {
+          "path": "scripts/gen_palette_svg.py",
+          "blob": "59b44571c41fc529d6aa267b6c38260002af48be",
+          "mode": "100644"
+        },
+        {
+          "path": "scripts/gen_rocks.py",
+          "blob": "de3fb0ea9fe3c9aa12c8b5a07955d3e8f0462a84",
+          "mode": "100644"
+        },
+        {
+          "path": "scripts/generate_help.awk",
+          "blob": "9384c955686ea54dc1cc20be1a4222f1c9d24ba6",
+          "mode": "100644"
+        },
+        {
+          "path": "scripts/generate_help.sh",
+          "blob": "ee89562067ae432c33db313516792547fc8b2cec",
+          "mode": "100755"
+        },
+        {
+          "path": "scripts/package_host.py",
+          "blob": "caad1ed8200cd92f5f34d1f3a016102df4182d8d",
+          "mode": "100644"
+        }
+      ]
+    }
+  ],
+  "allChangesBetweenRevisions": [
+    "A\t.github/workflows/browser.yml",
+    "M\tPLAN.md",
+    "M\tREADME.md",
+    "M\tdocs/BROWSER-HARNESS.md",
+    "M\tdocs/CRISPLOGO-PLAN.md",
+    "A\tdocs/qualification/2026-12-03-browser.md",
+    "M\tdocs/roadmap.md",
+    "M\tscripts/package_browser.py",
+    "A\ttests/browser_worker_bridge.mjs",
+    "A\ttests/test_browser.mjs",
+    "M\ttests/test_package_browser.py",
+    "A\ttests/test_worker_execution.mjs",
+    "A\tweb/licenses/emscripten-runtime-notices.txt"
+  ],
+  "executionLogs": [
+    {
+      "path": "native-tests.txt",
+      "passed": 89,
+      "kind": "CTest targets",
+      "size": 9670,
+      "sha256": "c72325e830026354253fcc702ef82ef40df7741f2febbb650c6db6ad6a9e0d16",
+      "git_blob": "0de8b83326255f6a959719d9567c15785e1d6c6f"
+    },
+    {
+      "path": "host-cli.txt",
+      "passed": 39,
+      "kind": "actual-process CLI tests",
+      "size": 4170,
+      "sha256": "a9b5701d83170a60575f975b6728eac939c954455454fd4342e933bf51364ec7",
+      "git_blob": "3c3263752ad5a2b417049a1f276cfad3f0ad5891"
+    },
+    {
+      "path": "host-package.txt",
+      "passed": 11,
+      "kind": "native package tests",
+      "size": 1684,
+      "sha256": "a4cf01ebd23a1200db504671f4e4bdc426c4d902cfb8545f2678063fcdbcbfb4",
+      "git_blob": "074e61b3d3851f3d5b44fa041179b59ac0d11bd5"
+    },
+    {
+      "path": "golden.txt",
+      "passed": 4,
+      "kind": "REPL golden cases",
+      "size": 50,
+      "sha256": "57309405decf0620cabc53164567f0cf329a9c9df9493d25ebd1757684f424e0",
+      "git_blob": "64a96221f4a86886b9a0cb18d752431de27adb77"
+    },
+    {
+      "path": "native-configure.txt",
+      "size": 381,
+      "sha256": "8a787d3fff6ea2eebd570fe6a542860cd4887a01fac84905e5c1a6843cb0f772",
+      "git_blob": "3cdf3a218222620a5a69d1fcaa9ee835959ea260"
+    },
+    {
+      "path": "native-build.txt",
+      "size": 23869,
+      "sha256": "ccbbfb860636e00da756bae4c242739dff0b045a3450fba785faf647e99571b9",
+      "git_blob": "4246699ccb4f3bbcb49f726414faf436075919c5"
+    },
+    {
+      "path": "host-configure.txt",
+      "size": 380,
+      "sha256": "2aca1f014c07008932a624b65e918c9b046fe5868a9b0f41fd97f24f91729866",
+      "git_blob": "d2a982afb2f517eb4f0cd174411d81f1122c1081"
+    },
+    {
+      "path": "host-build.txt",
+      "size": 6148,
+      "sha256": "f25846aef5d30cce38d7a7bcf9817034252a575d13998620eff21dcfd5b11eed",
+      "git_blob": "c74ae2b29f0e598405c3f9bcbc421df0f656c2a8"
+    }
+  ]
+}

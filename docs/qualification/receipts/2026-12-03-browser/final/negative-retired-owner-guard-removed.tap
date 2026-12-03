@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: Stop during execution ignores even a forged current envelope from the retired owner
+not ok 1 - Stop during execution ignores even a forged current envelope from the retired owner
+  ---
+  duration_ms: 16.015269
+  type: 'test'
+  location: '/tmp/cl03-evidence/negative-controls/retired-owner-guard-removed/tests/test_browser_session.mjs:170:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(h.session.diagnostics.rejectedMessages >= before + 2)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/cl03-evidence/negative-controls/retired-owner-guard-removed/tests/test_browser_session.mjs:185:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 184.776202

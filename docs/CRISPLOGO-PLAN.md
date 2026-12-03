@@ -92,9 +92,10 @@ cancellation, initialization/retirement callbacks and cooperative resource
 limits. Eighteen real same-process cases cover the lifecycle rather than
 resetting state through the existing test scaffold. See the
 [source-bound receipt](qualification/2026-12-03-host-sessions.md) for all
-results, recovered negative controls and platform limits. CL03 still needs
-an actual worker/browser implementation; blocking host calls, concurrency,
-input suspension and asynchronous message ownership are not implicitly solved.
+results, recovered negative controls and platform limits. Those CL02 results
+alone do not qualify a worker/browser implementation; blocking host calls,
+concurrency, input suspension and asynchronous message ownership require
+separate implementation and evidence.
 
 ### CL03 — WASM/browser runtime (P1; depends CL00/CL02)
 

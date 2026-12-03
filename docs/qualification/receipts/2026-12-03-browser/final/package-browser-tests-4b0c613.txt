@@ -1,0 +1,23 @@
+test_archive_payload_tampering_is_refused (__main__.BrowserPackageTests.test_archive_payload_tampering_is_refused) ... ok
+test_archive_refuses_symlinks_hardlinks_fifos_and_mode_changes (__main__.BrowserPackageTests.test_archive_refuses_symlinks_hardlinks_fifos_and_mode_changes) ... ok
+test_bad_and_duplicate_json_are_refused (__main__.BrowserPackageTests.test_bad_and_duplicate_json_are_refused) ... ok
+test_build_policy_rejects_rehashed_revision_flags_and_profile_changes (__main__.BrowserPackageTests.test_build_policy_rejects_rehashed_revision_flags_and_profile_changes) ... ok
+test_build_policy_rejects_unadmitted_or_malformed_linked_archives (__main__.BrowserPackageTests.test_build_policy_rejects_unadmitted_or_malformed_linked_archives) ... ok
+test_compressed_expansion_and_truncated_stream_are_refused (__main__.BrowserPackageTests.test_compressed_expansion_and_truncated_stream_are_refused) ... ok
+test_concatenated_archive_cannot_hide_extra_members (__main__.BrowserPackageTests.test_concatenated_archive_cannot_hide_extra_members) ... ok
+test_deterministic_archive_and_external_digest (__main__.BrowserPackageTests.test_deterministic_archive_and_external_digest) ... ok
+test_directory_refuses_extra_files_directories_and_symlinks (__main__.BrowserPackageTests.test_directory_refuses_extra_files_directories_and_symlinks) ... ok
+test_exact_inventory_hashes_modes_notices_and_build_binding (__main__.BrowserPackageTests.test_exact_inventory_hashes_modes_notices_and_build_binding) ... ok
+test_existing_output_and_failed_build_leave_no_partial_package (__main__.BrowserPackageTests.test_existing_output_and_failed_build_leave_no_partial_package) ... ok
+test_extra_missing_duplicate_and_traversal_archive_members_are_refused (__main__.BrowserPackageTests.test_extra_missing_duplicate_and_traversal_archive_members_are_refused) ... ok
+test_extracted_package_survives_spaces_unicode_and_relocation (__main__.BrowserPackageTests.test_extracted_package_survives_spaces_unicode_and_relocation) ... ok
+test_manifest_cannot_add_inventory_or_claim_authentication (__main__.BrowserPackageTests.test_manifest_cannot_add_inventory_or_claim_authentication) ... ok
+test_missing_package_and_nonregular_archive_report_errors (__main__.BrowserPackageTests.test_missing_package_and_nonregular_archive_report_errors) ... ok
+test_notice_rewrite_cannot_be_authorized_by_manifest (__main__.BrowserPackageTests.test_notice_rewrite_cannot_be_authorized_by_manifest) ... ok
+test_rehashed_build_receipt_cannot_change_toolchain_or_output_identity (__main__.BrowserPackageTests.test_rehashed_build_receipt_cannot_change_toolchain_or_output_identity) ... ok
+test_stale_compilation_input_is_refused_before_archive_creation (__main__.BrowserPackageTests.test_stale_compilation_input_is_refused_before_archive_creation) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 6.692s
+
+OK

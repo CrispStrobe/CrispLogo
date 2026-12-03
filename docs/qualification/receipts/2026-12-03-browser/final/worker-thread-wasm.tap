@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: actual worker glue executes arithmetic, resets globals, reports errors and reuses native IDs
+ok 1 - actual worker glue executes arithmetic, resets globals, reports errors and reuses native IDs
+  ---
+  duration_ms: 107.740201
+  type: 'test'
+  ...
+# Subtest: actual worker captures supplied input before asynchronous initialization
+ok 2 - actual worker captures supplied input before asynchronous initialization
+  ---
+  duration_ms: 121.502021
+  type: 'test'
+  ...
+# Subtest: actual worker bounds console independently
+ok 3 - actual worker bounds console independently
+  ---
+  duration_ms: 87.386626
+  type: 'test'
+  ...
+# Subtest: actual worker bounds turtle independently
+ok 4 - actual worker bounds turtle independently
+  ---
+  duration_ms: 123.28453
+  type: 'test'
+  ...
+# Subtest: actual worker bounds message count independently
+ok 5 - actual worker bounds message count independently
+  ---
+  duration_ms: 95.484656
+  type: 'test'
+  ...
+# Subtest: actual worker bounds message bytes independently
+ok 6 - actual worker bounds message bytes independently
+  ---
+  duration_ms: 94.959217
+  type: 'test'
+  ...
+# Subtest: real empty infinite loops stop after native begin and restart before cancellation is awaited
+ok 7 - real empty infinite loops stop after native begin and restart before cancellation is awaited
+  ---
+  duration_ms: 302.285023
+  type: 'test'
+  ...
+# Subtest: disposing a running actual worker retires it exactly once
+ok 8 - disposing a running actual worker retires it exactly once
+  ---
+  duration_ms: 88.628084
+  type: 'test'
+  ...
+# Subtest: Stop during actual thread initialization permits immediate replacement
+ok 9 - Stop during actual thread initialization permits immediate replacement
+  ---
+  duration_ms: 215.973654
+  type: 'test'
+  ...
+# Subtest: captured callbacks from a retired actual worker cannot affect its replacement
+ok 10 - captured callbacks from a retired actual worker cannot affect its replacement
+  ---
+  duration_ms: 259.247826
+  type: 'test'
+  ...
+# Subtest: actual worker reports a missing runtime file as a package load error
+ok 11 - actual worker reports a missing runtime file as a package load error
+  ---
+  duration_ms: 65.043917
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1746.805101

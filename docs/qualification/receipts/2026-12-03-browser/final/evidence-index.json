@@ -1,0 +1,259 @@
+{
+  "schema": "pico-logo-evidence-index-v1",
+  "source": {
+    "revision": "4b0c613d3caec35dd5153965e531536d915f5811",
+    "tree": "75f9bc0ed0b624456e5075af4b14187b8af3b048",
+    "dirty": false
+  },
+  "base": "directory containing this index",
+  "excludes": [
+    "evidence-index.json"
+  ],
+  "files": [
+    {
+      "path": "artifacts/pico-logo-browser-4b0c613.tar.gz",
+      "bytes": 176419,
+      "sha256": "93e562be9b63caed639b4ba5dffc9d7213f8ac7f00957813de4785118c2589a2"
+    },
+    {
+      "path": "browser-attempt-raw.json",
+      "bytes": 6474,
+      "sha256": "752cfcf8216430227c57d3d80e311aadb4637fb4aee31f38c5564e5334b08f6d"
+    },
+    {
+      "path": "browser-owner-channel-node.json",
+      "bytes": 5033,
+      "sha256": "26665222575645dfc0039371138de1d9bc9139e185af484498cd8d2e12d7b4fe"
+    },
+    {
+      "path": "browser-owner-channel-node.tap",
+      "bytes": 7508,
+      "sha256": "09636d9bf55844275d3318f9a9a210bc6ddde5f0cec952e8067c0673fd3553f8"
+    },
+    {
+      "path": "browser-provisioning.json",
+      "bytes": 549,
+      "sha256": "8926ab397f4cde6c61c189dd59b6e14ffabac3ceedf76ed05138fc48b0b49344"
+    },
+    {
+      "path": "browser-status.json",
+      "bytes": 1194,
+      "sha256": "c47d9dfacfecd83a0de02eaf23b03bc7b175628e3d016810e50a3a4f87472591"
+    },
+    {
+      "path": "final-node-tests-runtime-missing.tap",
+      "bytes": 18591,
+      "sha256": "883a740e6af3dbd717f37f37769176edc2b3c3fcbd77d2d8b952c0ce9b0c6241"
+    },
+    {
+      "path": "final-node-tests.json",
+      "bytes": 4805,
+      "sha256": "71f4bf3907d5ef6b48ed9cb73e59cd40b53161dcf5e851e37864ed3ac527bd1d"
+    },
+    {
+      "path": "final-node-tests.tap",
+      "bytes": 12023,
+      "sha256": "7656174dea6c913297fa6ea1b831429c7967cacd17c568fdcb552047b689c99f"
+    },
+    {
+      "path": "golden.txt",
+      "bytes": 50,
+      "sha256": "57309405decf0620cabc53164567f0cf329a9c9df9493d25ebd1757684f424e0"
+    },
+    {
+      "path": "host-build.txt",
+      "bytes": 6148,
+      "sha256": "f25846aef5d30cce38d7a7bcf9817034252a575d13998620eff21dcfd5b11eed"
+    },
+    {
+      "path": "host-cli.txt",
+      "bytes": 4170,
+      "sha256": "a9b5701d83170a60575f975b6728eac939c954455454fd4342e933bf51364ec7"
+    },
+    {
+      "path": "host-configure.txt",
+      "bytes": 380,
+      "sha256": "2aca1f014c07008932a624b65e918c9b046fe5868a9b0f41fd97f24f91729866"
+    },
+    {
+      "path": "host-package.txt",
+      "bytes": 1684,
+      "sha256": "a4cf01ebd23a1200db504671f4e4bdc426c4d902cfb8545f2678063fcdbcbfb4"
+    },
+    {
+      "path": "linked-runtime-source-notices.json",
+      "bytes": 31450,
+      "sha256": "da91d7f88ea32e2f9cf4a0198e14620e3e1e5978fc8cac89022ece7a7636318e"
+    },
+    {
+      "path": "native-build.txt",
+      "bytes": 23869,
+      "sha256": "ccbbfb860636e00da756bae4c242739dff0b045a3450fba785faf647e99571b9"
+    },
+    {
+      "path": "native-configure.txt",
+      "bytes": 381,
+      "sha256": "8a787d3fff6ea2eebd570fe6a542860cd4887a01fac84905e5c1a6843cb0f772"
+    },
+    {
+      "path": "native-source-equivalence.json",
+      "bytes": 29042,
+      "sha256": "ba28131886c305d37a00f2effd76f3fa21a220d72baac22638cb3209b9af8d5f"
+    },
+    {
+      "path": "native-tests.txt",
+      "bytes": 9670,
+      "sha256": "c72325e830026354253fcc702ef82ef40df7741f2febbb650c6db6ad6a9e0d16"
+    },
+    {
+      "path": "negative-missing-failed-worker-retirement.tap",
+      "bytes": 987,
+      "sha256": "f9a61a9aa0b5adca687640cf33e05e2e0875a97944e85bc797995b48903e53f6"
+    },
+    {
+      "path": "negative-native-id-guard-removed.tap",
+      "bytes": 1018,
+      "sha256": "4a9d1f171332d1a503790dd843d7db78b7d8036f73e5d61e67ad5370cab75f58"
+    },
+    {
+      "path": "negative-retired-owner-guard-removed.tap",
+      "bytes": 1038,
+      "sha256": "0f54d357dd1f3e6898cc9116d22b7cbfcd8fd8cf52c501a6d56d2f06af0c5a91"
+    },
+    {
+      "path": "negative-stale-callback-exception.tap",
+      "bytes": 974,
+      "sha256": "bf98d93ebf31baa2815f871365aa15ab20089b1f7e9c5190ae432aec9739bcc9"
+    },
+    {
+      "path": "negative-terminal-byte-reserve-removed.tap",
+      "bytes": 1099,
+      "sha256": "2f5f79b85ac623e4764e73832d2f537d25997fdda7472dde5b603487417678e9"
+    },
+    {
+      "path": "negative-terminal-count-reserve-removed.tap",
+      "bytes": 1059,
+      "sha256": "438ebe2339a0d4ca9ff9702a10635b533fcd2e258b7a46587bac3b9ee9a56c3c"
+    },
+    {
+      "path": "negative-termination-removed.tap",
+      "bytes": 947,
+      "sha256": "085f6368da336feb3d5990051c3ffe42b85c47234165629fa6de96d05ed8d0e2"
+    },
+    {
+      "path": "negative-turtle-cap-removed.tap",
+      "bytes": 1035,
+      "sha256": "b764d0a15075af46cca83d4d4cac7be89e85b9e411dfcb285827bd8018516030"
+    },
+    {
+      "path": "package-browser-build-4b0c613.json",
+      "bytes": 778,
+      "sha256": "19eb77c843879db40654798cada9d8fb794b5a9b0e121b7e5249aea4631c27e7"
+    },
+    {
+      "path": "package-browser-manifest-4b0c613.json",
+      "bytes": 3934,
+      "sha256": "bf8756ddbbd2caca9618ea5fda767e7fe240c1dc4decf6ee35a4215ef14e39ba"
+    },
+    {
+      "path": "package-browser-relocated-manifest-4b0c613.json",
+      "bytes": 3934,
+      "sha256": "bf8756ddbbd2caca9618ea5fda767e7fe240c1dc4decf6ee35a4215ef14e39ba"
+    },
+    {
+      "path": "package-browser-tests-4b0c613.txt",
+      "bytes": 2903,
+      "sha256": "4aa2ab4261c1ad58a96c0ad6a3f32328fded7b1b76d003de07a14ce1e58917e4"
+    },
+    {
+      "path": "package-final-artifacts-4b0c613.json",
+      "bytes": 2694,
+      "sha256": "328c1bd47f26d0455460692f039e12842060c453e3e1b9a1f76d42bbc1200bd1"
+    },
+    {
+      "path": "package-policy-before.txt",
+      "bytes": 42791,
+      "sha256": "b599277d21a3ffbfc09d601887e782276d6bd7c92499b2b47c48c304ef417996"
+    },
+    {
+      "path": "pico-logo.link.map.gz",
+      "bytes": 27735,
+      "sha256": "84c52e03bb0227da5540d199cba1c65d6d4abf92b59c716308013176078ac345"
+    },
+    {
+      "path": "qualification.json",
+      "bytes": 6531,
+      "sha256": "d2258f8c578e942bfb2774eaab30279a81d095aec2065f28f6d22b6315fcf6cb"
+    },
+    {
+      "path": "reference.txt",
+      "bytes": 46,
+      "sha256": "973a68d5ec402ee776f8fa1e9fb4814e125c3b47f0209bd4a1d16311d1ede08a"
+    },
+    {
+      "path": "remote-gates.json",
+      "bytes": 14942,
+      "sha256": "9e19fadb3e5efb9105e43dd9d9a3d83bfc63e24478f79c54cd488b0ba202d6b8"
+    },
+    {
+      "path": "reproducibility-final.json",
+      "bytes": 933,
+      "sha256": "e7791db12618e6a6a798de7a260eac5960fa649d84a4122d5c887c5a9c65a7f8"
+    },
+    {
+      "path": "reproducibility-original.json",
+      "bytes": 669,
+      "sha256": "77bd34c56ba90f9d05e88b7ffa2ff0c3c6c588c5fbf9c3e025a0da601562925a"
+    },
+    {
+      "path": "runtime-admission-4b0c613.json",
+      "bytes": 12149,
+      "sha256": "7cd23822c1b6c8effae9ce2ba44b50a8506f69f7431000aa6f09fc4cfa33f5a5"
+    },
+    {
+      "path": "wasm-build-a.txt",
+      "bytes": 394,
+      "sha256": "44227231938c68f99b10405a76a8d267c7560c24013cb00910c5023a59373415"
+    },
+    {
+      "path": "wasm-build-b.txt",
+      "bytes": 394,
+      "sha256": "415b856e2ee6a73e0039d9dae5bdd813ce1909db54fd4a703dc1e65e126725cc"
+    },
+    {
+      "path": "wasm-build-constant-failure.txt",
+      "bytes": 3983,
+      "sha256": "4194faa09fff18fc575f016a88e8130c18cf2a302b0745ae44c6c9ae87e53a9a"
+    },
+    {
+      "path": "wasm-build-declaration-failure.txt",
+      "bytes": 4417,
+      "sha256": "d2a96f882403d25bfd6f29ec1f886db0ccec8fdcdda9c7a9b4480e3b191152d2"
+    },
+    {
+      "path": "wasm-build-final.txt",
+      "bytes": 408,
+      "sha256": "fa2525c2fe310e8cf9e8761d3c1a20d0af4576b0805a6c9163372df41b73760c"
+    },
+    {
+      "path": "wasm-build.json",
+      "bytes": 17842,
+      "sha256": "33ee83f05b21559cdba8a2ea3bcd982d2ee6384f36dc511d2b04049cafe336c7"
+    },
+    {
+      "path": "wasm-module-tests.txt",
+      "bytes": 1050,
+      "sha256": "1b066654d2726bb9dc561d27fa0ecd95e58a775c48ced15ccb3233bd088f34c7"
+    },
+    {
+      "path": "worker-thread-wasm.json",
+      "bytes": 2868,
+      "sha256": "3ae38d017f624b0e3f466b1a1663210900c05040dcc4d8c8016a588602668a61"
+    },
+    {
+      "path": "worker-thread-wasm.tap",
+      "bytes": 2336,
+      "sha256": "9879c26092a0fd3d4e3a05e39f5bc4117ab2bf17dd2c63cc0bd4a62a962c154b"
+    }
+  ]
+}

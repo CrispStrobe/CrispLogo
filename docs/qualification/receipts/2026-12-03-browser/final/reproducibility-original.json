@@ -1,0 +1,28 @@
+{
+  "source": {
+    "dirty": false,
+    "revision": "e5c81ee7e126f0a8b238324ed0cbd909170d5e97",
+    "tree": "675303c0dd7293e1a3eaf22a4c740266ec434f7c"
+  },
+  "sameReceipt": true,
+  "outputs": [
+    {
+      "path": "pico-logo.mjs",
+      "same": true,
+      "size": 28829,
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e"
+    },
+    {
+      "path": "pico-logo.wasm",
+      "same": true,
+      "size": 285894,
+      "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728"
+    }
+  ],
+  "wasmMemory": {
+    "initialPages": 512,
+    "maximumPages": 512,
+    "initialBytes": 33554432,
+    "maximumBytes": 33554432
+  }
+}

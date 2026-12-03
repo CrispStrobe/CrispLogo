@@ -1,0 +1,19 @@
+{
+  "schema": "pico-logo-browser-blocked-observation-v1",
+  "status": "blocked",
+  "started": "2026-12-03T21:52:04.123Z",
+  "finished": "2026-12-03T21:52:04.812Z",
+  "expectedScenarios": 13,
+  "executedScenarios": 0,
+  "passed": 0,
+  "failed": 0,
+  "pageCreated": false,
+  "screenshotProduced": false,
+  "rawReport": "browser-attempt-raw.json",
+  "observedFailure": "Chromium aborted before page creation: process_singleton_posix.cc:297 socket() failed: Operation not permitted (1)",
+  "browserVersion": "Chromium 156.0.8078.79",
+  "provisioning": "browser-provisioning.json",
+  "qualification": "No browser scenario, CSP, network-loading, canvas, navigation or browser Worker acceptance is established by this attempt.",
+  "historicalReportCaveat": "The raw report describes the intended runtime and names a requested screenshot, but no page was created and no screenshot exists. The runner was corrected to record blocked status and to name screenshots only after creation.",
+  "subsequentAttempts": "No local browser launch retry or environment security-setting change followed the restriction. The separate cloud browser could not connect to the execution environment local HTTP server."
+}

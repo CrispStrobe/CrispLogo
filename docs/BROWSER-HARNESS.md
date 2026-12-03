@@ -5,7 +5,7 @@
 CL03 builds the existing C interpreter and serial session API with the pinned
 Emscripten 4.0.23 toolchain. The standalone harness is the supplier acceptance
 surface before CL04 imports a reviewed package into Brickwright. Qualification
-results and exact package identities are separate; this design checkpoint does
+results and exact package identities are separate; this candidate does
 not claim completed browser acceptance.
 
 The parent owns a dedicated worker and terminates it on Stop, disposal, startup
@@ -55,6 +55,10 @@ The archive hash must be authenticated from a separately trusted receipt;
 self-contained manifests only detect changes relative to their own contents.
 
 ## Build, run and package
+
+The saved [2026-12-03 candidate and qualification record](qualification/2026-12-03-browser.md)
+contains the archive, exact source pin, runtime hashes and executed results.
+It remains a candidate until real-browser acceptance passes.
 
 Install and activate Emscripten **4.0.23**, compiler revision
 `7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed`. The build script refuses a different

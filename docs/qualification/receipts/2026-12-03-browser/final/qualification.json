@@ -1,0 +1,188 @@
+{
+  "schema": "pico-logo-cl03-qualification-v1",
+  "date": "2026-12-03",
+  "status": "candidate-awaiting-real-browser-acceptance-and-repository-gates",
+  "pullRequest": "https://github.com/CrispStrobe/pico-logo/pull/5",
+  "source": {
+    "revision": "4b0c613d3caec35dd5153965e531536d915f5811",
+    "tree": "75f9bc0ed0b624456e5075af4b14187b8af3b048",
+    "dirty": false
+  },
+  "artifact": {
+    "path": "artifacts/pico-logo-browser-4b0c613.tar.gz",
+    "bytes": 176419,
+    "sha256": "93e562be9b63caed639b4ba5dffc9d7213f8ac7f00957813de4785118c2589a2",
+    "members": 21,
+    "packagingSource": {
+      "dirty": false,
+      "repository": "https://github.com/CrispStrobe/pico-logo",
+      "revision": "4b0c613d3caec35dd5153965e531536d915f5811",
+      "tree": "75f9bc0ed0b624456e5075af4b14187b8af3b048"
+    },
+    "runtimeSource": {
+      "dirty": false,
+      "revision": "4b0c613d3caec35dd5153965e531536d915f5811",
+      "tree": "75f9bc0ed0b624456e5075af4b14187b8af3b048"
+    },
+    "verifiedAfterRelocationThroughSpacesAndUnicode": true
+  },
+  "runtime": {
+    "compiler": "emscripten",
+    "version": "4.0.23",
+    "revision": "7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed",
+    "emsdkSourceCommit": "7e1b0f258bba6269d03a505fb448f9eb91aa31ab",
+    "buildReceipt": "wasm-build.json",
+    "outputs": [
+      {
+        "path": "pico-logo.mjs",
+        "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e",
+        "size": 28829
+      },
+      {
+        "path": "pico-logo.wasm",
+        "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728",
+        "size": 285894
+      }
+    ],
+    "profile": {
+      "boundaryMode": "window",
+      "filesystem": false,
+      "memoryBytes": 33554432,
+      "memoryGrowth": false,
+      "singleTurtle": true,
+      "stackBytes": 1048576
+    },
+    "compilationInputCount": 108,
+    "compilerIdentityFileCount": 8
+  },
+  "checks": [
+    {
+      "name": "native-ctest",
+      "status": "passed",
+      "passed": 89,
+      "failed": 0,
+      "receipt": "native-source-equivalence.json",
+      "log": "native-tests.txt",
+      "evidenceMode": "prior execution with verified unchanged native inputs at final source"
+    },
+    {
+      "name": "native-cli",
+      "status": "passed",
+      "passed": 39,
+      "failed": 0,
+      "receipt": "native-source-equivalence.json",
+      "log": "host-cli.txt",
+      "evidenceMode": "prior execution with verified unchanged native inputs at final source"
+    },
+    {
+      "name": "native-package",
+      "status": "passed",
+      "passed": 11,
+      "failed": 0,
+      "receipt": "native-source-equivalence.json",
+      "log": "host-package.txt",
+      "evidenceMode": "prior execution with verified unchanged native inputs at final source"
+    },
+    {
+      "name": "native-repl-golden",
+      "status": "passed",
+      "passed": 4,
+      "failed": 0,
+      "receipt": "native-source-equivalence.json",
+      "log": "golden.txt",
+      "evidenceMode": "prior execution with verified unchanged native inputs at final source"
+    },
+    {
+      "name": "reference-links",
+      "status": "passed",
+      "headings": 455,
+      "log": "reference.txt"
+    },
+    {
+      "name": "node-combined",
+      "status": "passed",
+      "passed": 58,
+      "failed": 0,
+      "skipped": 0,
+      "groups": {
+        "ownerChannel": 35,
+        "actualWasmModule": 12,
+        "actualNodeWorkerThreads": 11
+      },
+      "receipt": "final-node-tests.json",
+      "log": "final-node-tests.tap",
+      "evidenceMode": "executed from clean final remote source and exact pinned runtime"
+    },
+    {
+      "name": "browser-package-cli",
+      "status": "passed",
+      "passed": 18,
+      "failed": 0,
+      "log": "package-browser-tests-4b0c613.txt"
+    },
+    {
+      "name": "owner-channel-negative-controls",
+      "status": "passed",
+      "expectedFailuresObserved": 8,
+      "receipt": "browser-owner-channel-node.json"
+    },
+    {
+      "name": "package-admission-negative-controls",
+      "status": "passed",
+      "preFixFailingSubcases": 9,
+      "log": "package-policy-before.txt"
+    },
+    {
+      "name": "reproducibility",
+      "status": "passed",
+      "originalBuildsCompared": 2,
+      "finalRemoteReplayMatchesOutputs": true,
+      "receipts": [
+        "reproducibility-original.json",
+        "reproducibility-final.json"
+      ],
+      "caveat": "The final remote receipt has different source revision/tree metadata from the two original local receipts; actual compilation inputs, toolchain, flags, linked archives and outputs are equal."
+    },
+    {
+      "name": "real-browser-acceptance",
+      "status": "blocked",
+      "expected": 13,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "receipt": "browser-status.json",
+      "rawReport": "browser-attempt-raw.json",
+      "screenshotProduced": false
+    }
+  ],
+  "linkedRuntime": {
+    "archiveFamilies": 4,
+    "memberCount": 110,
+    "notices": 8,
+    "receipt": "runtime-admission-4b0c613.json",
+    "sourceNotices": "linked-runtime-source-notices.json",
+    "compressedLinkMap": "pico-logo.link.map.gz"
+  },
+  "gates": {
+    "snapshot": "remote-gates.json",
+    "brickwrightDocumentationPr": 2198,
+    "brickwrightBuildRun": 47197187854,
+    "brickwrightBuildState": "queued",
+    "supplierCIRun": 47212448163,
+    "supplierBrowserRun": 47212448467,
+    "supplierHostedJobs": "six queued at source4b0c613 in saved observation",
+    "merged": false,
+    "cl04Imported": false
+  },
+  "boundaries": [
+    "No browser scenario executed; no browser loading, CSP, rendered canvas, navigation or Web Worker acceptance is inferred from Node.",
+    "A package manifest and hash inventory establish self-consistency, not signed authenticity; use a separately trusted archive digest.",
+    "No additional OS/architecture, firmware, physical hardware, graphics API, PWA, compiler target or Brickwright qualification is claimed."
+  ],
+  "historicalEvidence": [
+    "The initial combined Node attempt omitted runtime files from the thread worktree; final-node-tests-runtime-missing.tap preserves that staging diagnosis. The exact runtime was staged and unchanged tests passed.",
+    "Raw receipts retain their original execution paths and filenames. Their copied locations are indexed in evidence-index.json.",
+    "The preceding local build commit e5c81ee was not pushed as that identity. Its compiled inputs match remote4b0c613; the final runtime and package were recreated from remote4b0c613."
+  ],
+  "evidenceIndex": "evidence-index.json"
+}

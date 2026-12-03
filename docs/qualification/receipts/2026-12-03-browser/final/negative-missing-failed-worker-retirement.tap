@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: a failed native worker result retires the worker and the next run restarts immediately
+not ok 1 - a failed native worker result retires the worker and the next run restarts immediately
+  ---
+  duration_ms: 10.288061
+  type: 'test'
+  location: '/tmp/cl03-evidence/negative-controls/missing-failed-worker-retirement/tests/test_browser_session.mjs:421:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    failed worker must not be reused
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/cl03-evidence/negative-controls/missing-failed-worker-retirement/tests/test_browser_session.mjs:430:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 157.34861

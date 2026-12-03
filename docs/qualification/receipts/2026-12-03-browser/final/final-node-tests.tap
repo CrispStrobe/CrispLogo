@@ -1,0 +1,358 @@
+TAP version 13
+# Subtest: limit validation refuses unknown, nonintegral and out-of-range values
+ok 1 - limit validation refuses unknown, nonintegral and out-of-range values
+  ---
+  duration_ms: 5.9463
+  type: 'test'
+  ...
+# Subtest: native identities use canonical uint64 halves and roll over without precision loss
+ok 2 - native identities use canonical uint64 halves and roll over without precision loss
+  ---
+  duration_ms: 1.091967
+  type: 'test'
+  ...
+# Subtest: ordinary batches retain source order and every envelope identity
+ok 3 - ordinary batches retain source order and every envelope identity
+  ---
+  duration_ms: 4.833023
+  type: 'test'
+  ...
+# Subtest: wire accounting includes UTF-8 bytes and JSON escapes
+ok 4 - wire accounting includes UTF-8 bytes and JSON escapes
+  ---
+  duration_ms: 0.4035
+  type: 'test'
+  ...
+# Subtest: batch byte limit flushes before a second individually legal event
+ok 5 - batch byte limit flushes before a second individually legal event
+  ---
+  duration_ms: 1.106144
+  type: 'test'
+  ...
+# Subtest: message-count saturation still reserves exactly one terminal result
+ok 6 - message-count saturation still reserves exactly one terminal result
+  ---
+  duration_ms: 0.993174
+  type: 'test'
+  ...
+# Subtest: serialized-byte saturation reserves a larger terminal result independently of count
+ok 7 - serialized-byte saturation reserves a larger terminal result independently of count
+  ---
+  duration_ms: 1.16889
+  type: 'test'
+  ...
+# Subtest: an oversized event is refused and cannot consume the terminal reservation
+ok 8 - an oversized event is refused and cannot consume the terminal reservation
+  ---
+  duration_ms: 0.68405
+  type: 'test'
+  ...
+# Subtest: oversized terminal metadata fails closed instead of posting past the reservation
+ok 9 - oversized terminal metadata fails closed instead of posting past the reservation
+  ---
+  duration_ms: 0.91014
+  type: 'test'
+  ...
+# Subtest: combined byte, count and batch boundaries stay bounded across capacity choices
+ok 10 - combined byte, count and batch boundaries stay bounded across capacity choices
+  ---
+  duration_ms: 34.851314
+  type: 'test'
+  ...
+# Subtest: source waits for ready; ordinary output and success belong to the run
+ok 11 - source waits for ready; ordinary output and success belong to the run
+  ---
+  duration_ms: 8.793766
+  type: 'test'
+  ...
+# Subtest: second run is refused while the owner awaits readiness
+ok 12 - second run is refused while the owner awaits readiness
+  ---
+  duration_ms: 2.11678
+  type: 'test'
+  ...
+# Subtest: Stop before ready terminates synchronously and permits immediate replacement
+ok 13 - Stop before ready terminates synchronously and permits immediate replacement
+  ---
+  duration_ms: 2.168857
+  type: 'test'
+  ...
+# Subtest: Stop during execution ignores even a forged current envelope from the retired owner
+ok 14 - Stop during execution ignores even a forged current envelope from the retired owner
+  ---
+  duration_ms: 4.972161
+  type: 'test'
+  ...
+# Subtest: normal completion reuses a worker and rejects previous request and native IDs
+ok 15 - normal completion reuses a worker and rejects previous request and native IDs
+  ---
+  duration_ms: 1.856948
+  type: 'test'
+  ...
+# Subtest: duplicate and out-of-order sequences cannot publish output
+ok 16 - duplicate and out-of-order sequences cannot publish output
+  ---
+  duration_ms: 1.502429
+  type: 'test'
+  ...
+# Subtest: dispose retires an active worker once, refuses late output and permanently rejects run
+ok 17 - dispose retires an active worker once, refuses late output and permanently rejects run
+  ---
+  duration_ms: 1.479657
+  type: 'test'
+  ...
+# Subtest: dispose before ready settles the pending run and prevents late startup
+ok 18 - dispose before ready settles the pending run and prevents late startup
+  ---
+  duration_ms: 1.065848
+  type: 'test'
+  ...
+# Subtest: invalid input is rejected before execution and limits count UTF-8 bytes
+ok 19 - invalid input is rejected before execution and limits count UTF-8 bytes
+  ---
+  duration_ms: 1.56705
+  type: 'test'
+  ...
+# Subtest: worker initialization errors settle the owner and retire its worker
+ok 20 - worker initialization errors settle the owner and retire its worker
+  ---
+  duration_ms: 1.339627
+  type: 'test'
+  ...
+# Subtest: initialization deadline settles and terminates an unresponsive worker
+ok 21 - initialization deadline settles and terminates an unresponsive worker
+  ---
+  duration_ms: 21.57178
+  type: 'test'
+  ...
+# Subtest: parent execution deadline terminates a worker that sends no completion
+ok 22 - parent execution deadline terminates a worker that sends no completion
+  ---
+  duration_ms: 21.812347
+  type: 'test'
+  ...
+# Subtest: console budget counts aggregate UTF-8 bytes separately from message capacity
+ok 23 - console budget counts aggregate UTF-8 bytes separately from message capacity
+  ---
+  duration_ms: 1.028559
+  type: 'test'
+  ...
+# Subtest: turtle budget applies even when no console bytes are produced
+ok 24 - turtle budget applies even when no console bytes are produced
+  ---
+  duration_ms: 0.837104
+  type: 'test'
+  ...
+# Subtest: message count limits many individually small valid envelopes
+ok 25 - message count limits many individually small valid envelopes
+  ---
+  duration_ms: 0.634599
+  type: 'test'
+  ...
+# Subtest: wire-byte budget aggregates valid batches independently of console limit
+ok 26 - wire-byte budget aggregates valid batches independently of console limit
+  ---
+  duration_ms: 0.583504
+  type: 'test'
+  ...
+# Subtest: misreported UTF-8 event bytes are malformed rather than free output
+ok 27 - misreported UTF-8 event bytes are malformed rather than free output
+  ---
+  duration_ms: 0.407436
+  type: 'test'
+  ...
+# Subtest: an oversized event-count batch is refused before any event delivery
+ok 28 - an oversized event-count batch is refused before any event delivery
+  ---
+  duration_ms: 0.385065
+  type: 'test'
+  ...
+# Subtest: an oversized wire batch is malformed even below the total queue budget
+ok 29 - an oversized wire batch is malformed even below the total queue budget
+  ---
+  duration_ms: 0.356131
+  type: 'test'
+  ...
+# Subtest: stop inside the loading observer prevents source dispatch
+ok 30 - stop inside the loading observer prevents source dispatch
+  ---
+  duration_ms: 0.336655
+  type: 'test'
+  ...
+# Subtest: dispose inside the loading observer prevents source dispatch
+ok 31 - dispose inside the loading observer prevents source dispatch
+  ---
+  duration_ms: 0.165838
+  type: 'test'
+  ...
+# Subtest: stop inside the running observer prevents source dispatch
+ok 32 - stop inside the running observer prevents source dispatch
+  ---
+  duration_ms: 0.265002
+  type: 'test'
+  ...
+# Subtest: dispose inside the running observer prevents source dispatch
+ok 33 - dispose inside the running observer prevents source dispatch
+  ---
+  duration_ms: 0.193149
+  type: 'test'
+  ...
+# Subtest: a failed native worker result retires the worker and the next run restarts immediately
+ok 34 - a failed native worker result retires the worker and the next run restarts immediately
+  ---
+  duration_ms: 0.646831
+  type: 'test'
+  ...
+# Subtest: an exception from a retired event callback cannot terminate its replacement run
+ok 35 - an exception from a retired event callback cannot terminate its replacement run
+  ---
+  duration_ms: 0.719205
+  type: 'test'
+  ...
+# Subtest: actual WASM arithmetic, serial IDs and fresh language state
+ok 36 - actual WASM arithmetic, serial IDs and fresh language state
+  ---
+  duration_ms: 36.168739
+  type: 'test'
+  ...
+# Subtest: native source errors fail fast, then a later run succeeds
+ok 37 - native source errors fail fast, then a later run succeeds
+  ---
+  duration_ms: 18.012553
+  type: 'test'
+  ...
+# Subtest: native square edges and pen-up gap have independent coordinates
+ok 38 - native square edges and pen-up gap have independent coordinates
+  ---
+  duration_ms: 15.995637
+  type: 'test'
+  ...
+# Subtest: graphics outside the browser profile fail even through RUN
+ok 39 - graphics outside the browser profile fail even through RUN
+  ---
+  duration_ms: 13.881783
+  type: 'test'
+  ...
+# Subtest: out-of-profile coordinate is a source error before delivery
+ok 40 - out-of-profile coordinate is a source error before delivery
+  ---
+  duration_ms: 5.993078
+  type: 'test'
+  ...
+# Subtest: bounded supplied input, overlong-line refusal, and reset
+ok 41 - bounded supplied input, overlong-line refusal, and reset
+  ---
+  duration_ms: 7.592635
+  type: 'test'
+  ...
+# Subtest: console-byte budget is independent of turtle delivery
+ok 42 - console-byte budget is independent of turtle delivery
+  ---
+  duration_ms: 10.004684
+  type: 'test'
+  ...
+# Subtest: turtle-event budget stops drawing independently of output bytes
+ok 43 - turtle-event budget stops drawing independently of output bytes
+  ---
+  duration_ms: 8.335455
+  type: 'test'
+  ...
+# Subtest: empty loops reach the cooperative poll budget
+ok 44 - empty loops reach the cooperative poll budget
+  ---
+  duration_ms: 3.473529
+  type: 'test'
+  ...
+# Subtest: WAIT observes native elapsed budget inside its synchronous host callback
+ok 45 - WAIT observes native elapsed budget inside its synchronous host callback
+  ---
+  duration_ms: 25.702749
+  type: 'test'
+  ...
+# Subtest: no storage capability leaks a previous run or filesystem
+ok 46 - no storage capability leaks a previous run or filesystem
+  ---
+  duration_ms: 9.843846
+  type: 'test'
+  ...
+# Subtest: bounded heap allocation fails without growing or corrupting later execution
+ok 47 - bounded heap allocation fails without growing or corrupting later execution
+  ---
+  duration_ms: 8.790361
+  type: 'test'
+  ...
+# Subtest: actual worker glue executes arithmetic, resets globals, reports errors and reuses native IDs
+ok 48 - actual worker glue executes arithmetic, resets globals, reports errors and reuses native IDs
+  ---
+  duration_ms: 178.117414
+  type: 'test'
+  ...
+# Subtest: actual worker captures supplied input before asynchronous initialization
+ok 49 - actual worker captures supplied input before asynchronous initialization
+  ---
+  duration_ms: 80.361338
+  type: 'test'
+  ...
+# Subtest: actual worker bounds console independently
+ok 50 - actual worker bounds console independently
+  ---
+  duration_ms: 80.778672
+  type: 'test'
+  ...
+# Subtest: actual worker bounds turtle independently
+ok 51 - actual worker bounds turtle independently
+  ---
+  duration_ms: 114.765427
+  type: 'test'
+  ...
+# Subtest: actual worker bounds message count independently
+ok 52 - actual worker bounds message count independently
+  ---
+  duration_ms: 114.471517
+  type: 'test'
+  ...
+# Subtest: actual worker bounds message bytes independently
+ok 53 - actual worker bounds message bytes independently
+  ---
+  duration_ms: 89.479737
+  type: 'test'
+  ...
+# Subtest: real empty infinite loops stop after native begin and restart before cancellation is awaited
+ok 54 - real empty infinite loops stop after native begin and restart before cancellation is awaited
+  ---
+  duration_ms: 266.776738
+  type: 'test'
+  ...
+# Subtest: disposing a running actual worker retires it exactly once
+ok 55 - disposing a running actual worker retires it exactly once
+  ---
+  duration_ms: 90.771184
+  type: 'test'
+  ...
+# Subtest: Stop during actual thread initialization permits immediate replacement
+ok 56 - Stop during actual thread initialization permits immediate replacement
+  ---
+  duration_ms: 81.526551
+  type: 'test'
+  ...
+# Subtest: captured callbacks from a retired actual worker cannot affect its replacement
+ok 57 - captured callbacks from a retired actual worker cannot affect its replacement
+  ---
+  duration_ms: 287.622588
+  type: 'test'
+  ...
+# Subtest: actual worker reports a missing runtime file as a package load error
+ok 58 - actual worker reports a missing runtime file as a package load error
+  ---
+  duration_ms: 70.447812
+  type: 'test'
+  ...
+1..58
+# tests 58
+# suites 0
+# pass 58
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1667.538361
