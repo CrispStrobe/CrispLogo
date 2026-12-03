@@ -29,7 +29,7 @@ EXPECTED = {
     "protocol.mjs", "styles.css", "examples/square.lgo",
     "runtime/pico-logo.mjs", "runtime/pico-logo.wasm", "runtime/build.json",
     "licenses/pico-logo-MIT.txt", "licenses/emscripten-MIT-NCSA.txt",
-    "licenses/emscripten-AUTHORS.txt", "licenses/musl-MIT.txt",
+    "licenses/emscripten-runtime-notices.txt", "licenses/emscripten-AUTHORS.txt", "licenses/musl-MIT.txt",
     "licenses/musl-extra-notices.txt", "licenses/musl-math-notices.txt", "licenses/compiler-rt-Apache-LLVM.txt",
     "README.md", "manifest.json",
 }
@@ -245,6 +245,43 @@ class BrowserPackageTests(unittest.TestCase):
         link = self.directory / "link.tar.gz"
         link.symlink_to(self.archive)
         self.invoke("verify", link, succeeds=False)
+
+    def test_build_policy_rejects_rehashed_revision_flags_and_profile_changes(self):
+        package = self.extract()
+        original = (package / "runtime/build.json").read_text()
+        for kind in ("revision", "flags", "flag-override", "profile", "compiler-inventory"):
+            with self.subTest(kind=kind):
+                receipt = json.loads(original)
+                if kind == "revision":
+                    receipt["toolchain"]["revision"] = "0" * 40
+                elif kind == "flags":
+                    receipt["flags"] = [flag for flag in receipt["flags"]
+                                        if flag != "-sDYNAMIC_EXECUTION=0"]
+                elif kind == "flag-override":
+                    receipt["flags"].append("-sALLOW_MEMORY_GROWTH=1")
+                elif kind == "profile":
+                    receipt["profile"]["filesystem"] = True
+                else:
+                    receipt["toolchain"]["files"] = receipt["toolchain"]["files"][:1]
+                self.write_member(package, "runtime/build.json", json.dumps(receipt).encode())
+                self.invoke("verify", package, succeeds=False)
+
+    def test_build_policy_rejects_unadmitted_or_malformed_linked_archives(self):
+        package = self.extract()
+        original = (package / "runtime/build.json").read_text()
+        for kind in ("unknown", "missing", "duplicate", "malformed"):
+            with self.subTest(kind=kind):
+                receipt = json.loads(original)
+                if kind == "unknown":
+                    receipt["linkedArchives"].append({"name": "libunreviewed.a", "sha256": "0" * 64})
+                elif kind == "missing":
+                    receipt["linkedArchives"] = []
+                elif kind == "duplicate":
+                    receipt["linkedArchives"].append(receipt["linkedArchives"][0])
+                else:
+                    receipt["linkedArchives"][0]["sha256"] = "invalid"
+                self.write_member(package, "runtime/build.json", json.dumps(receipt).encode())
+                self.invoke("verify", package, succeeds=False)
 
     def test_bad_and_duplicate_json_are_refused(self):
         package = self.extract()

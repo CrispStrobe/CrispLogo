@@ -4339,3 +4339,21 @@ browser run with bounded output, Stop/restart and retired-message refusal.
 CL04 consumer work follows that artifact qualification. The native session
 result does not establish a rendered turtle UI, asynchronous input suspension,
 concurrent interpreters, a new board port or Logo compilation.
+
+
+## 2026-12-03 — CL03 pinned WASM and standalone browser candidate
+
+[Draft PR #5](https://github.com/CrispStrobe/pico-logo/pull/5) adds an exact
+Emscripten 4.0.23 build with a selected C source inventory, fixed 32 MiB WASM
+memory, an original single-turtle host, parent-owned worker Stop/replacement,
+generation/native-ID refusal and independently bounded turtle/message delivery.
+The 21-file package excludes inherited assets and records compiled inputs,
+linked runtime libraries, preserved notices and per-file hashes.
+
+Actual C/WASM, Node ownership/worker and native/package checks have their own
+[source-bound receipt](qualification/2026-12-03-browser.md). Two independent
+clean WASM builds match byte for byte. The real-browser acceptance runner and
+automatic workflow are prepared, but the local browser was blocked before any
+scenario ran. CL03 therefore remains a candidate; CL04 does not import it.
+The [guide](BROWSER-HARNESS.md) describes the supported turtle subset, input and
+lifecycle boundaries, limits and reproduction commands.

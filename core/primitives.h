@@ -9,6 +9,7 @@
 
 #include "value.h"
 #include "error.h"
+#include <strings.h>
 
 #ifdef __cplusplus
 extern "C"

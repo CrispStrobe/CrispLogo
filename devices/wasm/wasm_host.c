@@ -217,7 +217,7 @@ static void sleep_ms(int milliseconds)
         if (io && logo_io_check_user_interrupt(io)) break;
 }
 
-static const LogoHardwareOps hardware_ops = {
+static LogoHardwareOps hardware_ops = {
     .sleep = sleep_ms, .ticks_ms = ticks_ms, .random = random_u32,
 };
 

@@ -106,6 +106,14 @@ errors, bounded output, Stop on an infinite loop, immediate restart, route
 changes, disposal, and no stale messages or filesystem leakage across runs.
 Node-only WASM execution is useful intermediate evidence, not browser proof.
 
+**2026-12-03 candidate:** [PR #5](https://github.com/CrispStrobe/pico-logo/pull/5)
+adds the pinned Emscripten build, parent-owned Stop/replacement, generation and
+native-run identity checks, independent turtle/message bounds, standalone canvas
+and a fixed admitted package. Native/Node/package evidence is recorded separately
+from the still-open real-browser gate. See the [harness guide](BROWSER-HARNESS.md)
+and [receipt](qualification/2026-12-03-browser.md). No CL04 availability follows
+from the candidate alone.
+
 ### CL04 — Brickwright Code and turtle integration (P0 consumer; depends CL03)
 
 Brickwright owns profile registration, language selection, source documents,

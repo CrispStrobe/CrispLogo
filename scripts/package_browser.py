@@ -26,9 +26,28 @@ WEB_FILES = (
     "protocol.mjs", "styles.css", "examples/square.lgo",
 )
 RUNTIME_FILES = ("pico-logo.mjs", "pico-logo.wasm", "build.json")
+EMSCRIPTEN_REVISION = "7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed"
+COMPILER_FILES = {"emcc", "emcc.py", "emscripten-version.txt", "emscripten-revision.txt",
+                  "LICENSE", "bin/clang", "bin/wasm-ld", "bin/wasm-opt"}
+# Observed in the actual 4.0.23 link map; additional libraries require review.
+LINKED_ARCHIVES = {"libc-debug.a", "libcompiler_rt.a", "libemmalloc-debug.a", "libstubs-debug.a"}
+BUILD_FLAGS = [
+    "-std=c11", "-O2", "-g0", "-DMAX_OP_STACK_DEPTH=512",
+    "--no-entry", "-sMODULARIZE=1", "-sEXPORT_ES6=1",
+    "-sEXPORT_NAME=createPicoLogo", "-sENVIRONMENT=web,worker,node",
+    "-sDYNAMIC_EXECUTION=0", "-sFILESYSTEM=0", "-sMALLOC=emmalloc",
+    "-sALLOW_MEMORY_GROWTH=0", "-sINITIAL_MEMORY=33554432", "-sSTACK_SIZE=1048576",
+    "-sABORTING_MALLOC=0", "-sASSERTIONS=1",
+    "-sEXPORTED_FUNCTIONS=['_logo_wasm_create','_logo_wasm_eval','_logo_wasm_destroy','_malloc','_free']",
+    "-sEXPORTED_RUNTIME_METHODS=['HEAPU8']",
+]
+PROFILE = {"memoryBytes": 33554432, "stackBytes": 1048576,
+           "memoryGrowth": False, "filesystem": False,
+           "singleTurtle": True, "boundaryMode": "window"}
 NOTICE_HASHES = {
     "licenses/pico-logo-MIT.txt": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
     "licenses/emscripten-MIT-NCSA.txt": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+    "licenses/emscripten-runtime-notices.txt": "baa6e9f64c97b6c82b7acb4f0ce5c7b5ef5acc604b74f4bde315ff6e3d757d59",
     "licenses/emscripten-AUTHORS.txt": "8585fa1b981f576f52806833481323007ccac5c00f31a873215e31c0f42820f0",
     "licenses/musl-MIT.txt": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
     "licenses/musl-extra-notices.txt": "459535eaca798b770b7173fd7b521f88e087e9ac68f906dbcb78c9a17d98cc32",
@@ -139,13 +158,17 @@ def check_build(payload):
     receipt = parse_json(payload["runtime/build.json"])
     if (not isinstance(receipt, dict)
             or receipt.get("schema") != "pico-logo-wasm-build-v1"
+            or type(receipt.get("schemaVersion")) is not int or receipt["schemaVersion"] != 1
             or not source_identity(receipt.get("source"))):
         raise ValueError("unsupported or incomplete WASM build identity")
     toolchain = receipt.get("toolchain")
-    if (not isinstance(toolchain, dict) or toolchain.get("version") != "4.0.23"
+    if (not isinstance(toolchain, dict) or toolchain.get("name") != "emscripten"
+            or toolchain.get("version") != "4.0.23"
+            or toolchain.get("revision") != EMSCRIPTEN_REVISION
             or not isinstance(toolchain.get("emccVersion"), str)
-            or "4.0.23" not in toolchain["emccVersion"]):
-        raise ValueError("WASM build must identify pinned Emscripten 4.0.23")
+            or not re.search(r"\b4\.0\.23\b", toolchain["emccVersion"])
+            or EMSCRIPTEN_REVISION not in toolchain["emccVersion"]):
+        raise ValueError("WASM build must identify the pinned Emscripten 4.0.23 revision")
     for label, records in (("compiler", toolchain.get("files")),
                            ("source", receipt.get("inputs"))):
         if not isinstance(records, list) or not records:
@@ -161,9 +184,28 @@ def check_build(payload):
                     or not digest(item.get("sha256"))):
                 raise ValueError(f"invalid or duplicate {label} input identity")
             seen.add(path)
-    flags = receipt.get("flags")
-    if not isinstance(flags, list) or not flags or not all(isinstance(x, str) for x in flags):
-        raise ValueError("missing compiler flags")
+        if label == "compiler" and seen != COMPILER_FILES:
+            raise ValueError("compiler files differ from the pinned inventory")
+    # Exact equality also rejects duplicate or later overriding settings.
+    if receipt.get("flags") != BUILD_FLAGS:
+        raise ValueError("compiler flags differ from the admitted finite-memory browser profile")
+    profile = receipt.get("profile")
+    if (not isinstance(profile, dict) or set(profile) != set(PROFILE)
+            or any(type(profile[key]) is not type(value) or profile[key] != value
+                   for key, value in PROFILE.items())):
+        raise ValueError("WASM profile differs from the admitted browser runtime")
+    archives = receipt.get("linkedArchives")
+    if not isinstance(archives, list) or len(archives) != len(LINKED_ARCHIVES):
+        raise ValueError("linked runtime archives differ from the reviewed inventory")
+    seen = set()
+    for item in archives:
+        if not isinstance(item, dict):
+            raise ValueError("invalid linked runtime archive identity")
+        name = item.get("name")
+        if (not isinstance(name, str) or name not in LINKED_ARCHIVES or name in seen
+                or not digest(item.get("sha256"))):
+            raise ValueError("unreviewed or duplicate linked runtime archive")
+        seen.add(name)
     outputs = receipt.get("outputs")
     if not isinstance(outputs, list) or len(outputs) != 2:
         raise ValueError("build output inventory must contain loader and WASM only")

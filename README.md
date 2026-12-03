@@ -39,6 +39,19 @@ See the [session API guide](docs/HOST-SESSIONS.md) for a C example and the
 executed Linux evidence. Sessions are synchronous and serial; browser/worker
 and graphical UI integration remain separate stages.
 
+## Standalone browser candidate
+
+The [CL03 harness](docs/BROWSER-HARNESS.md) builds the admitted C runtime with
+pinned Emscripten 4.0.23 and provides a standalone worker/canvas interface. Stop
+is owned by the parent, with worker replacement, native run IDs and separate
+console, turtle and message budgets. The package uses only selected runtime
+files, reviewed notices and an original square example.
+
+The native/Node/package results and exact pins are in the
+[qualification record](docs/qualification/2026-12-03-browser.md). Real-browser
+acceptance remains open: the current execution host refuses Chromium startup.
+This candidate has not been imported into Brickwright.
+
 ## Upstream PicoCalc overview
 
 **A complete Logo machine for the [PicoCalc](https://www.clockworkpi.com/picocalc).**

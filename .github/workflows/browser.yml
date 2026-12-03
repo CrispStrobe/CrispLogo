@@ -1,0 +1,86 @@
+name: Standalone browser qualification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    name: Pinned WASM and real browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Check out the pinned build-only SDK
+        uses: actions/checkout@v7
+        with:
+          repository: emscripten-core/emsdk
+          ref: 7e1b0f258bba6269d03a505fb448f9eb91aa31ab
+          path: build-tools/emsdk
+
+      - name: Install the pinned toolchain
+        run: |
+          build-tools/emsdk/emsdk install 4.0.23
+          build-tools/emsdk/emsdk activate 4.0.23
+
+      - name: Build twice and compare runtime bytes
+        run: |
+          source build-tools/emsdk/emsdk_env.sh
+          git rev-parse HEAD
+          python3 scripts/build_wasm.py --work-dir "$RUNNER_TEMP/logo-wasm-a"
+          python3 scripts/build_wasm.py --work-dir "$RUNNER_TEMP/logo-wasm-b" --output dist/rebuild
+          cmp web/runtime/pico-logo.mjs dist/rebuild/pico-logo.mjs
+          cmp web/runtime/pico-logo.wasm dist/rebuild/pico-logo.wasm
+          cmp web/runtime/build.json dist/rebuild/build.json
+
+      - name: Verify the native WASM API and worker ownership
+        run: |
+          source build-tools/emsdk/emsdk_env.sh
+          node --test tests/test_browser_session.mjs tests/test_browser_channel.mjs tests/test_wasm_adapter.mjs tests/test_worker_execution.mjs
+
+      - name: Verify and relocate the admitted package
+        run: |
+          python3 tests/test_package_browser.py --runtime web/runtime -v
+          python3 scripts/package_browser.py build --output dist/pico-logo-browser.tar.gz
+          python3 scripts/package_browser.py verify dist/pico-logo-browser.tar.gz
+          mkdir -p 'dist/relocated package λ'
+          tar -xzf dist/pico-logo-browser.tar.gz -C 'dist/relocated package λ'
+          python3 scripts/package_browser.py verify 'dist/relocated package λ'
+
+      - name: Install pinned browser test tools
+        run: |
+          source build-tools/emsdk/emsdk_env.sh
+          npm install --prefix "$RUNNER_TEMP/logo-browser-tests" --package-lock=false --ignore-scripts playwright@1.62.1
+          node "$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/cli.js" install --with-deps chromium
+
+      - name: Execute the extracted standalone harness in Chromium
+        run: |
+          source build-tools/emsdk/emsdk_env.sh
+          mkdir -p dist/browser-evidence
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs" \
+            node tests/test_browser.mjs --root 'dist/relocated package λ' \
+            --report dist/browser-evidence/browser.json \
+            --screenshot dist/browser-evidence/browser.png
+
+      - name: Preserve package and actual browser receipt
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pico-logo-browser-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            dist/pico-logo-browser.tar.gz
+            dist/browser-evidence/
+            web/runtime/build.json
+          if-no-files-found: warn
+          retention-days: 14

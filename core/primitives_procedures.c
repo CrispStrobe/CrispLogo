@@ -11,6 +11,7 @@
 #include "eval.h"
 #include "lexer.h"
 #include <string.h>
+#include <strings.h>
 
 // Forward declaration for recursive bracket parsing
 static Node parse_bracket_contents(Lexer *lexer, Token *t, int pending_newline_count);
