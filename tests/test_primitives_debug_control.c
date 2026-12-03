@@ -7,6 +7,7 @@
 
 #include "test_scaffold.h"
 #include "core/error.h"
+#include "core/eval_internal.h"
 #include <string.h>
 #include <stdio.h>
 
@@ -64,6 +65,94 @@ void test_user_interrupt_stops_repeat(void)
     // Run a repeat without interrupt first - should complete
     run_string("repeat 3 [print 1]");
     TEST_ASSERT_EQUAL_STRING("1\n1\n1\n", output_buffer);
+}
+
+void test_user_interrupt_stops_empty_forever_body(void)
+{
+    Lexer lexer;
+    Evaluator eval;
+    lexer_init(&lexer, "print 42");
+    eval_init(&eval, &lexer);
+    eval.repcount = 7;
+    // A caller op keeps eval_push_forever from starting its own trampoline.
+    EvalOp *caller = op_stack_push(eval.op_stack);
+    TEST_ASSERT_NOT_NULL(caller);
+    caller->kind = OP_RUN_LIST;
+    TEST_ASSERT_EQUAL(RESULT_NONE, eval_push_forever(&eval, NODE_NIL).status);
+    EvalOp *loop = op_stack_peek(eval.op_stack);
+
+    // Step exactly one iteration. This exercises FOREVER's real empty body
+    // without hanging the test runner when the cancellation check is absent.
+    TEST_ASSERT_EQUAL(RESULT_NONE, step_forever(&eval, loop).status);
+    mock_user_interrupt = true;
+    Result body_result = step_run_list(&eval, op_stack_peek(eval.op_stack));
+    bool interrupt_was_cleared = !mock_user_interrupt;
+    bool source_was_restored = !eval_at_end(&eval);
+    loop->result = body_result;
+    Result loop_result = step_forever(&eval, loop);
+    bool stack_was_unwound = op_stack_depth(eval.op_stack) == 1 &&
+                            op_stack_peek(eval.op_stack) == caller;
+    int restored_repcount = eval.repcount;
+
+    // If the regression returns, leave the test process in a clean state
+    // before Unity aborts this test on the first failed assertion.
+    op_stack_init(eval.op_stack);
+    mock_user_interrupt = false;
+    TEST_ASSERT_EQUAL(RESULT_ERROR, body_result.status);
+    TEST_ASSERT_EQUAL(ERR_STOPPED, result_get_error_code(body_result));
+    TEST_ASSERT_EQUAL(RESULT_ERROR, loop_result.status);
+    TEST_ASSERT_EQUAL(ERR_STOPPED, result_get_error_code(loop_result));
+    TEST_ASSERT_TRUE(interrupt_was_cleared);
+    TEST_ASSERT_TRUE(source_was_restored);
+    TEST_ASSERT_TRUE(stack_was_unwound);
+    TEST_ASSERT_EQUAL_INT(7, restored_repcount);
+}
+
+static unsigned int interrupt_poll_count;
+static unsigned int interrupt_poll_limit;
+
+static bool latched_interrupt_after_polls(void)
+{
+    interrupt_poll_count++;
+    return interrupt_poll_count >= interrupt_poll_limit;
+}
+
+void test_user_interrupt_stops_large_empty_repeat(void)
+{
+    interrupt_poll_count = 0;
+    interrupt_poll_limit = 64;
+    mock_hardware_ops.check_user_interrupt = latched_interrupt_after_polls;
+    mock_hardware_ops.clear_user_interrupt = NULL;
+
+    // Finite even on the old implementation: it must stop well before a
+    // million empty iterations, rather than finish while ignoring the host.
+    Result r = run_string("repeat 1000000 []");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_STOPPED, result_get_error_code(r));
+    TEST_ASSERT_EQUAL_UINT(64, interrupt_poll_count);
+    TEST_ASSERT_TRUE(op_stack_is_empty(&global_op_stack));
+}
+
+void test_latched_interrupt_survives_catch_error(void)
+{
+    interrupt_poll_count = 0;
+    interrupt_poll_limit = 3;
+    mock_hardware_ops.check_user_interrupt = latched_interrupt_after_polls;
+    mock_hardware_ops.clear_user_interrupt = NULL;
+
+    // The inner catch may catch ERR_STOPPED, but an embedding host's latched
+    // request must stop the enclosing body before its next instruction.
+    Result r = run_string(
+        "repeat 3 [catch \"error [print \"unreachable] print \"late]");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_STOPPED, result_get_error_code(r));
+    TEST_ASSERT_EQUAL_STRING("", output_buffer);
+    TEST_ASSERT_TRUE(op_stack_is_empty(&global_op_stack));
+
+    interrupt_poll_limit = interrupt_poll_count + 100;
+    r = run_string("print 42");
+    TEST_ASSERT_EQUAL(RESULT_NONE, r.status);
+    TEST_ASSERT_EQUAL_STRING("42\n", output_buffer);
 }
 
 void test_pause_request_triggers_pause_in_procedure(void)
@@ -549,6 +638,9 @@ int main(void)
     // User interrupt
     RUN_TEST(test_user_interrupt_stops_evaluation);
     RUN_TEST(test_user_interrupt_stops_repeat);
+    RUN_TEST(test_user_interrupt_stops_empty_forever_body);
+    RUN_TEST(test_user_interrupt_stops_large_empty_repeat);
+    RUN_TEST(test_latched_interrupt_survives_catch_error);
 
     // F9 pause request
     RUN_TEST(test_pause_request_triggers_pause_in_procedure);
