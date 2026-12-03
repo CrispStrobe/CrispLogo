@@ -55,7 +55,7 @@ async function eventually(predicate, description) {
     assert.ok(predicate(), description);
 }
 
-function harness(t, limits = {}) {
+function harness(t, limits = {}, observers = {}) {
     const workers = [], events = [], states = [];
     const session = new LogoBrowserSession({
         workerFactory: (url, options) => {
@@ -64,8 +64,8 @@ function harness(t, limits = {}) {
             return worker;
         },
         limits: {initTimeoutMs: 1000, timeoutMs: 1000, ...limits},
-        onEvent: event => events.push(event),
-        onState: state => states.push(state)
+        onEvent: event => { events.push(event); observers.onEvent?.(event, session); },
+        onState: state => { states.push(state); observers.onState?.(state, session); }
     });
     t.after(() => session.dispose());
     return {session, workers, events, states};
@@ -304,3 +304,116 @@ test('parent execution deadline terminates a worker that sends no completion', {
     assert.equal(active.worker.terminations, 1);
     assert.equal(h.session.stop(), false);
 });
+
+test('console budget counts aggregate UTF-8 bytes separately from message capacity', async t => {
+    const h = harness(t, {outputBytes: 3});
+    const active = await start(h);
+    begin(active);
+    stdout(active, 'é', 1);
+    stdout(active, 'é', 2);
+    const result = await active.promise;
+    assert.equal(result.status, 'limit');
+    assert.equal(result.reason, 'parent-output-budget');
+    assert.equal(active.worker.terminations, 1);
+    assert.equal(h.events.map(event => event.text).join(''), 'é');
+});
+
+test('turtle budget applies even when no console bytes are produced', async t => {
+    const h = harness(t, {turtleEvents: 1});
+    const active = await start(h, 'repeat 100 [fd 1]');
+    begin(active);
+    const event = {kind: 'turtle', event: {type: 'line', x1: 0, y1: 0, x2: 1,
+        y2: 0, colour: 0, width: 1, pen: 1}};
+    active.worker.emit(frame(active.run, 'events', 1, '0:1', {events: [event]}));
+    active.worker.emit(frame(active.run, 'events', 2, '0:1', {events: [event]}));
+    const result = await active.promise;
+    assert.equal(result.status, 'limit');
+    assert.equal(result.reason, 'parent-turtle-budget');
+    assert.equal(active.worker.terminations, 1);
+    assert.equal(h.events.length, 1);
+    assert.equal(h.events[0].kind, 'turtle');
+});
+
+test('message count limits many individually small valid envelopes', async t => {
+    const h = harness(t, {maxMessages: 3});
+    const active = await start(h);
+    begin(active);
+    stdout(active, 'a', 1);
+    stdout(active, 'b', 2);
+    stdout(active, 'c', 3);
+    const result = await active.promise;
+    assert.equal(result.status, 'limit');
+    assert.equal(result.reason, 'parent-message-budget');
+    assert.equal(active.worker.terminations, 1);
+    assert.equal(h.events.map(event => event.text).join(''), 'ab');
+});
+
+test('wire-byte budget aggregates valid batches independently of console limit', async t => {
+    const h = harness(t, {maxMessageBytes: 4096, batchBytes: 2048});
+    const active = await start(h);
+    begin(active);
+    for (let sequence = 1; sequence <= 8; sequence++) stdout(active, 'x'.repeat(512), sequence);
+    const result = await active.promise;
+    assert.equal(result.status, 'limit');
+    assert.equal(result.reason, 'parent-message-budget');
+    assert.equal(active.worker.terminations, 1);
+    assert.ok(h.events.length > 0 && h.events.length < 8);
+    assert.ok(h.events.every(event => event.text.length === 512));
+});
+
+test('misreported UTF-8 event bytes are malformed rather than free output', async t => {
+    const h = harness(t);
+    const active = await start(h);
+    begin(active);
+    active.worker.emit(frame(active.run, 'events', 1, '0:1',
+        {events: [{kind: 'stdout', text: '€', bytes: 1}]}));
+    const result = await active.promise;
+    assert.equal(result.status, 'error');
+    assert.equal(result.reason, 'invalid-event');
+    assert.equal(active.worker.terminations, 1);
+    assert.equal(h.events.length, 0);
+});
+
+test('an oversized event-count batch is refused before any event delivery', async t => {
+    const h = harness(t, {batchEvents: 1});
+    const active = await start(h);
+    begin(active);
+    active.worker.emit(frame(active.run, 'events', 1, '0:1',
+        {events: [{kind: 'stdout', text: 'a', bytes: 1}, {kind: 'stdout', text: 'b', bytes: 1}]}));
+    const result = await active.promise;
+    assert.equal(result.status, 'error');
+    assert.equal(result.reason, 'invalid-event-batch');
+    assert.equal(active.worker.terminations, 1);
+    assert.equal(h.events.length, 0);
+});
+
+test('an oversized wire batch is malformed even below the total queue budget', async t => {
+    const h = harness(t, {batchBytes: 512});
+    const active = await start(h);
+    begin(active);
+    stdout(active, 'x'.repeat(512), 1);
+    const result = await active.promise;
+    assert.equal(result.status, 'error');
+    assert.equal(result.reason, 'invalid-event-batch');
+    assert.equal(active.worker.terminations, 1);
+    assert.equal(h.events.length, 0);
+});
+
+for (const state of ['loading', 'running']) {
+    for (const action of ['stop', 'dispose']) {
+        test(action + ' inside the ' + state + ' observer prevents source dispatch', async t => {
+            const h = harness(t, {}, {onState: (next, session) => {
+                if (next === state) session[action]();
+            }});
+            const pending = h.session.run('forever []');
+            await eventually(() => h.workers.length === 1, 'worker created');
+            if (state === 'running') ready(h.workers[0]);
+            const result = await pending;
+            assert.equal(result.status, 'cancelled');
+            assert.equal(result.reason, action === 'stop' ? 'stopped' : 'disposed');
+            assert.equal(h.workers[0].terminations, 1);
+            assert.equal(h.workers[0].sent.filter(message => message.type === 'run').length, 0);
+            assert.equal(h.session.state, action === 'stop' ? 'idle' : 'disposed');
+        });
+    }
+}
