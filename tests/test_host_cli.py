@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+"""Execute the native CLI contract against a real built interpreter.
+
+Usage: python3 tests/test_host_cli.py [path/to/logo]
+These original regression inputs are covered by the repository MIT license.
+"""
+
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+BINARY = Path(sys.argv.pop(1)).resolve() if len(sys.argv) > 1 else ROOT / "build-host/logo"
+
+
+class HostCliTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory(prefix="pico-logo-cli-")
+        self.addCleanup(self.directory.cleanup)
+        self.cwd = Path(self.directory.name)
+
+    def run_logo(self, *args, source=b""):
+        if isinstance(source, str):
+            source = source.encode()
+        return subprocess.run(
+            [str(BINARY), *map(str, args)], input=source, cwd=self.cwd,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10,
+            check=False,
+        )
+
+    def success(self, result, stdout):
+        self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+        self.assertEqual(result.stdout, stdout.encode())
+        self.assertEqual(result.stderr, b"")
+
+    def failure(self, result, *, stdout=b"", status=1):
+        self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+        self.assertEqual(result.stdout, stdout)
+        self.assertTrue(result.stderr.strip(), "a failure must explain itself on stderr")
+
+    def write_source(self, text, name="program.logo"):
+        path = self.cwd / name
+        path.write_bytes(text.encode() if isinstance(text, str) else text)
+        return path
+
+    def test_help(self):
+        result = self.run_logo("--help")
+        self.assertEqual(result.returncode, 0)
+        self.assertIn(b"--eval", result.stdout)
+        self.assertIn(b"--batch", result.stdout)
+        self.assertEqual(result.stderr, b"")
+
+    def test_usage_errors_do_not_execute(self):
+        for args in [("--unknown",), ("--eval",), ("--batch", "extra"),
+                     ("one.logo", "two.logo"), ("--",),
+                     ("--eval", "print 99", "extra")]:
+            with self.subTest(args=args):
+                self.failure(self.run_logo(*args), status=2)
+
+    def test_expression(self):
+        self.success(self.run_logo("--eval", "print sum 2 3"), "5\n")
+
+    def test_empty_expression_and_source(self):
+        self.success(self.run_logo("--eval", ""), "")
+        self.success(self.run_logo("--batch"), "")
+        self.success(self.run_logo(self.write_source("")), "")
+
+    def test_file_name_with_spaces(self):
+        path = self.write_source("print 42\n", "a source file.logo")
+        self.success(self.run_logo(path), "42\n")
+
+    def test_dash_leading_file_name(self):
+        self.write_source("print 31\n", "-source.logo")
+        self.success(self.run_logo("--", "-source.logo"), "31\n")
+
+    def test_stdin_source(self):
+        self.success(self.run_logo("--batch", source="print product 6 7\n"), "42\n")
+
+    def test_no_final_newline(self):
+        self.success(self.run_logo("--batch", source="print 17"), "17\n")
+
+    def test_crlf_source(self):
+        source = b"to twice :x\r\noutput :x * 2\r\nend\r\nprint twice 12\r\n"
+        self.success(self.run_logo(self.write_source(source)), "24\n")
+
+    def test_recursive_procedure(self):
+        source = """to factorial :n
+if :n = 0 [output 1]
+output :n * factorial :n - 1
+end
+print factorial 6
+"""
+        self.success(self.run_logo("--eval", source), "720\n")
+
+    def test_dynamic_scope_and_global_restoration(self):
+        source = """make "x 1
+to showx
+print :x
+end
+to caller :x
+showx
+end
+caller 42
+print :x
+"""
+        self.success(self.run_logo(self.write_source(source)), "42\n1\n")
+
+    def test_list_processing_and_runtime_evaluation(self):
+        source = "print first [alpha beta]\nprint count [alpha beta]\nrun [print 23]\n"
+        self.success(self.run_logo("--batch", source=source), "alpha\n2\n23\n")
+
+    def test_multiline_comments_keep_line_boundaries(self):
+        source = "repeat 2 [\nprint 7 ; ] ) are a comment\nprint 9\n]\n"
+        self.success(self.run_logo("--eval", source), "7\n9\n7\n9\n")
+
+    def test_parentheses_inside_lists_are_data(self):
+        self.success(self.run_logo("--eval", "print [)]\nprint [(]\n"), ")\n(\n")
+
+    def test_multiline_parenthesized_expression(self):
+        self.success(self.run_logo("--eval", "print (sum 2\n3)\n"), "5\n")
+
+    def test_file_source_preserves_program_stdin(self):
+        path = self.write_source("print readword\nprint readlist\nprint 17\n")
+        self.success(self.run_logo(path, source="hello\none two\n"), "hello\none two\n17\n")
+
+    def test_expression_source_preserves_program_stdin(self):
+        self.success(self.run_logo("--eval", "print readword", source="separate\n"), "separate\n")
+
+    def test_stdin_batch_never_uses_source_as_program_input(self):
+        result = self.run_logo("--batch", source="print readword\nprint 17\n")
+        # READWORD at EOF returns an empty word. It must not read the next
+        # source instruction as input or prevent that instruction executing.
+        self.success(result, "\n17\n")
+
+    def test_batch_does_not_load_ambient_startup(self):
+        (self.cwd / "startup").write_text("print 999\n")
+        (self.cwd / "Logo").mkdir()
+        (self.cwd / "Logo/startup").write_text("print 998\n")
+        for args, source in [(("--eval", "print 7"), ""),
+                             (("--batch",), "print 7\n"),
+                             ((self.write_source("print 7\n"),), "")]:
+            with self.subTest(args=args):
+                self.success(self.run_logo(*args, source=source), "7\n")
+
+    def test_file_operations_use_working_directory(self):
+        self.write_source("print 73\n", "child.logo")
+        self.success(self.run_logo("--eval", 'load "child.logo'), "73\n")
+
+    def test_missing_source_file(self):
+        result = self.run_logo("missing.logo")
+        self.failure(result)
+        self.assertIn(b"missing.logo", result.stderr)
+
+    def test_source_read_error(self):
+        self.failure(self.run_logo(self.cwd))
+
+    def test_unknown_procedure_stops_following_lines(self):
+        result = self.run_logo("--batch", source="unknown_cli_command\nprint 99\n")
+        self.failure(result)
+        self.assertIn(b"unknown_cli_command", result.stderr)
+
+    def test_first_error_stops_same_line(self):
+        self.failure(self.run_logo("--eval", "unknown_cli_command print 99"))
+
+    def test_divide_by_zero_preserves_prior_program_output(self):
+        result = self.run_logo("--eval", "print 17\nprint quotient 1 0\nprint 99\n")
+        self.failure(result, stdout=b"17\n")
+
+    def test_file_error_identifies_source(self):
+        path = self.write_source("print 7\nunknown_cli_command\nprint 99\n", "bad.logo")
+        result = self.run_logo(path)
+        self.failure(result, stdout=b"7\n")
+        self.assertIn(b"bad.logo", result.stderr)
+        self.assertIn(b":2:", result.stderr)
+
+    def test_incomplete_input_is_a_failure(self):
+        for source in ["to unfinished\nprint 1\n", "repeat 2 [\nprint 7\n",
+                       "print (sum 2 3", "print [unfinished"]:
+            with self.subTest(source=source):
+                self.failure(self.run_logo("--batch", source=source))
+
+    def test_unmatched_delimiters_fail(self):
+        for source in ["print ]", "print )", "print [one]]"]:
+            with self.subTest(source=source):
+                result = self.run_logo("--eval", source)
+                self.assertEqual(result.returncode, 1, (result.stdout, result.stderr))
+                self.assertTrue(result.stderr)
+
+    def test_top_level_reporter_is_not_silently_discarded(self):
+        self.failure(self.run_logo("--eval", "sum 2 3\nprint 99"))
+
+    def test_uncaught_throw_is_a_batch_failure(self):
+        self.failure(self.run_logo("--eval", 'throw "unhandled\nprint 99'))
+        self.failure(self.run_logo("--eval", 'throw "toplevel\nprint 99'))
+
+    def test_caught_error_remains_a_successful_language_operation(self):
+        self.success(self.run_logo("--eval", 'catch "error [print quotient 1 0]\nprint 17'), "17\n")
+
+    def test_pause_fails_before_interactive_input(self):
+        source = "to p\npause\nprint 99\nend\np\n"
+        self.failure(self.run_logo("--eval", source, source="co\n"))
+
+    def test_step_fails_before_interactive_input(self):
+        source = 'to p\nprint 99\nend\nstep "p\np\n'
+        self.failure(self.run_logo("--eval", source, source="\n\n"))
+
+    def test_stop_and_output_keep_top_level_errors(self):
+        for source in ["stop\nprint 99", "output 7\nprint 99"]:
+            with self.subTest(source=source):
+                self.failure(self.run_logo("--eval", source))
+
+    def test_line_length_boundary(self):
+        for ending in [b"", b"\n", b"\r\n"]:
+            with self.subTest(ending=ending):
+                line = b"print 7" + b" " * (255 - len(b"print 7")) + ending
+                self.success(self.run_logo("--batch", source=line), "7\n")
+        source = b"print 7" + b" " * (256 - len(b"print 7")) + b"\nprint 99\n"
+        self.failure(self.run_logo("--batch", source=source))
+
+    def test_embedded_nul_never_executes_a_truncated_line(self):
+        source = b"print 7\x00print 99\n"
+        self.failure(self.run_logo("--batch", source=source))
+        self.failure(self.run_logo(self.write_source(source)))
+
+    def test_oversized_procedure_and_expression_fail(self):
+        padding = (";" + "x" * 180 + "\n") * 25
+        for source in ["to too_big\n" + padding + "end\nprint 99\n",
+                       "repeat 1 [\n" + padding + "]\nprint 99\n"]:
+            with self.subTest(kind=source.splitlines()[0]):
+                self.failure(self.run_logo("--batch", source=source))
+
+    def test_no_argument_repl_still_recovers_after_errors(self):
+        result = self.run_logo(source="unknown_cli_command\nprint 17\n")
+        self.assertEqual(result.returncode, 0)
+        self.assertIn(b"unknown_cli_command", result.stdout)
+        self.assertTrue(result.stdout.endswith(b"17\n"))
+        self.assertEqual(result.stderr, b"")
+
+    @unittest.skipUnless(Path("/dev/full").exists(), "requires the Linux full-device output sink")
+    def test_output_failure_is_not_reported_as_success(self):
+        with open("/dev/full", "wb") as sink:
+            result = subprocess.run(
+                [str(BINARY), "--eval", "print 17"], input=b"", cwd=self.cwd,
+                stdout=sink, stderr=subprocess.PIPE, timeout=10, check=False,
+            )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(b"output", result.stderr)
+
+
+if __name__ == "__main__":
+    if not BINARY.is_file() or not os.access(BINARY, os.X_OK):
+        raise SystemExit(f"Build the host interpreter first: {BINARY}")
+    unittest.main(verbosity=2)

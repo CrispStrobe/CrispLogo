@@ -19,8 +19,8 @@ text interpreter, not a desktop graphics runtime or a Logo compiler.
 
 | ID | Scoped item | Status / next acceptance |
 | --- | --- | --- |
-| CL00 | Source, dependency and distribution admission | Planned. Audit exact files and notices; a core-only package must exclude unreviewed inherited games, historical sources and artwork. |
-| CL01 | Native command-line execution | First implementation. Explicit file/eval/batch inputs, separate program input, nonzero failures, deterministic startup, and automated actual-process tests. |
+| CL00 | Source, dependency and distribution admission | Initial Linux package implemented in PR #2. Fixed six-file inventory, MIT/BSD notices, original example and hashes; excluded inherited assets. Full SDK/other-target admission remains open. |
+| CL01 | Native command-line execution | Initial Linux implementation in PR #2. File/eval/batch inputs, separate program input, nonzero failures and deterministic startup; 39 actual-process tests pass. See [host guide](docs/HOST-CLI.md). |
 | CL02 | Portable host/session boundary | Planned after CL01. Explicit lifecycle, output/error callbacks, cancellation and repeated-run state; preserve C11/float and board memory limits. |
 | CL03 | Browser/WASM interpreter | Planned after CL00/CL02. Pinned package, worker execution, Stop/restart, offline loading, and executed browser receipts. |
 | CL04 | Brickwright Code and turtle integration | Planned in Brickwright after the supplier is qualified. Authored source, import/export, examples, Controller output, turtle host and Stop behavior. |
@@ -44,11 +44,32 @@ text interpreter, not a desktop graphics runtime or a Logo compiler.
 4. Update this plan with measured results and specific remaining work. Advance
    only the stages for which the next acceptance criterion can be demonstrated.
 
-The current host silently succeeds after Logo errors and incomplete input, and
-implicitly loads `/Logo/startup`. CL01 must make automation failures observable
-without changing the existing interactive recovery behavior. Existing
+The original host silently succeeds after Logo errors and incomplete input,
+and implicitly loads `/Logo/startup`. CL01's explicit modes make automation
+failures observable while retaining the existing no-argument REPL behavior. Existing
 [interpreter defects](docs/bugs.md) stay visible and are not represented as
 solved by a new command-line wrapper.
+
+## First implementation checkpoint — 2026-12-03
+
+[PR #2](https://github.com/CrispStrobe/pico-logo/pull/2) contains the native
+batch interface and minimal package. The first remote checkpoint is
+`6e55fd87b403dde60ef3b6c4402ad16bbd4cfe7b`; follow-up commits add final
+verification, documentation and CI. The original source passed all 88 native
+CTest targets and four REPL golden cases before changes. The independent CLI
+suite fails on that original executable and passes on the new host. Eleven
+package tests pass, including actual extraction, relocation and execution,
+and refusals for altered or unapproved files. The full combined suite passes
+88/88 native targets, 39/39 CLI tests, 11/11 package tests and all four golden
+cases. Exact source/package identities, normalized logs and the absence of a
+hosted CI result are recorded in the
+[qualification evidence](docs/qualification/2026-12-03-portable-host.md).
+
+The host package contains a Linux x86-64 ELF executable and requires the
+host's loader, libc and libm; these are not bundled. No static-runtime,
+minimum-glibc, Windows/macOS, graphics, firmware-execution or browser claim
+follows from these Linux results. Next: CL02 lifecycle/cancellation and a
+reviewed browser/WASM adapter, followed by Brickwright consumer qualification.
 
 ## Cross-repository boundaries
 

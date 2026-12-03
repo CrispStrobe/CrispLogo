@@ -57,6 +57,17 @@ static Result prim_wait(Evaluator *eval, int argc, Value *args)
 
 // Flag to signal continue from pause
 static bool pause_continue_requested = false;
+static bool interactive_debug_enabled = true;
+
+void primitives_debug_set_interactive(bool enabled)
+{
+    interactive_debug_enabled = enabled;
+}
+
+bool primitives_debug_is_interactive(void)
+{
+    return interactive_debug_enabled;
+}
 
 // Check if continue has been requested and reset the flag
 bool pause_check_continue(void)
@@ -81,6 +92,11 @@ void pause_reset_state(void)
 static Result prim_pause(Evaluator *eval, int argc, Value *args)
 {
     UNUSED(eval); UNUSED(argc); UNUSED(args);
+
+    if (!interactive_debug_enabled)
+    {
+        return result_error_arg(ERR_UNSUPPORTED_ON_DEVICE, "pause", NULL);
+    }
     
     // Get the current procedure name
     const char *proc_name = proc_get_current();
@@ -150,6 +166,8 @@ static Result prim_label(Evaluator *eval, int argc, Value *args)
 
 void primitives_debug_control_init(void)
 {
+    interactive_debug_enabled = true;
+
     // Timing
     primitive_register("wait", 1, prim_wait);
     

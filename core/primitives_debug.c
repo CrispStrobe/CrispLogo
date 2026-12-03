@@ -35,6 +35,11 @@ static Result prim_step(Evaluator *eval, int argc, Value *args)
 {
     UNUSED(eval);
     REQUIRE_ARGC(1);
+
+    if (!primitives_debug_is_interactive())
+    {
+        return result_error_arg(ERR_UNSUPPORTED_ON_DEVICE, "step", NULL);
+    }
     
     if (value_is_word(args[0]))
     {

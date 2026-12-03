@@ -152,6 +152,10 @@ extern "C"
     void primitives_control_flow_init(void);
     void primitives_debug_control_init(void);
     void primitives_debug_init(void);
+    // Hosts may disable commands which wait for interactive debugger input.
+    // Enabled by default, and reset by primitives_init.
+    void primitives_debug_set_interactive(bool enabled);
+    bool primitives_debug_is_interactive(void);
     void primitives_exceptions_init(void);
     void primitives_editor_init(void);
     // Push the editor settings the console cannot ask for (key layer, undo

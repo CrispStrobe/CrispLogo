@@ -7,6 +7,8 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <errno.h>
 
 #include "devices/console.h"
 #include "devices/io.h"
@@ -14,6 +16,7 @@
 #include "devices/host/host_console.h"
 #include "devices/host/host_storage.h"
 #include "devices/host/host_hardware.h"
+#include "devices/host/host_batch.h"
 #include "core/memory.h"
 #include "core/lexer.h"
 #include "core/eval.h"
@@ -23,11 +26,44 @@
 #include "core/repl.h"
 #include "core/variables.h"
 
-// Forward declaration for the I/O setter
-extern void primitives_set_io(LogoIO *io);
-
-int main(void)
+static void usage(FILE *stream)
 {
+    fputs("Usage: logo [--eval SOURCE | --batch | FILE | -- FILE]\n"
+          "       logo --help\n"
+          "With no arguments, start the interactive/recovering REPL.\n"
+          "Batch modes stop at the first error and do not load startup.\n"
+          "--batch reserves stdin for source; program input is EOF.\n"
+          "File and --eval programs read program input from stdin.\n"
+          "Exit status: 0 success, 1 execution/source error, 2 usage error.\n",
+          stream);
+}
+
+int main(int argc, char **argv)
+{
+    const char *eval_source = NULL;
+    const char *filename = NULL;
+    bool source_stdin = false;
+    bool batch = argc > 1;
+
+    if (argc == 2 && strcmp(argv[1], "--help") == 0)
+    {
+        usage(stdout);
+        return EXIT_SUCCESS;
+    }
+    if (argc == 3 && strcmp(argv[1], "--eval") == 0)
+        eval_source = argv[2];
+    else if (argc == 2 && strcmp(argv[1], "--batch") == 0)
+        source_stdin = true;
+    else if (argc == 3 && strcmp(argv[1], "--") == 0)
+        filename = argv[2];
+    else if (argc == 2 && argv[1][0] != '-')
+        filename = argv[1];
+    else if (argc != 1)
+    {
+        usage(stderr);
+        return 2;
+    }
+
     // Initialise the console for I/O
     LogoConsole *console = logo_host_console_create();
     if (!console)
@@ -58,7 +94,7 @@ int main(void)
     // Initialise the I/O manager
     LogoIO io;
     logo_io_init(&io, console, storage, hardware);
-    snprintf(io.prefix, sizeof io.prefix, "/Logo/"); // Default prefix
+    snprintf(io.prefix, sizeof io.prefix, "%s", batch ? "./" : "/Logo/");
     
     // Initialise Logo subsystems
     logo_mem_init();
@@ -67,8 +103,38 @@ int main(void)
     variables_init();
     primitives_set_io(&io);
 
+    int status = EXIT_SUCCESS;
+    if (batch)
+    {
+        logo_host_console_set_batch(console, source_stdin);
+        primitives_debug_set_interactive(false);
+        if (eval_source)
+        {
+            status = logo_host_batch_eval(&io, eval_source);
+        }
+        else
+        {
+            FILE *source = source_stdin ? stdin : fopen(filename, "rb");
+            if (!source)
+            {
+                fprintf(stderr, "%s: %s\n", filename, strerror(errno));
+                status = EXIT_FAILURE;
+            }
+            else
+            {
+                status = logo_host_batch_file(&io, source,
+                                              source_stdin ? "<stdin>" : filename);
+                if (!source_stdin && fclose(source) != 0)
+                {
+                    fprintf(stderr, "%s: Error closing source\n", filename);
+                    status = EXIT_FAILURE;
+                }
+            }
+        }
+    }
+
     // Load startup file if it exists (uses default prefix)
-    if (logo_io_file_exists(&io, "startup"))
+    if (!batch && logo_io_file_exists(&io, "startup"))
     {
         Lexer startup_lexer;
         Evaluator startup_eval;
@@ -91,7 +157,7 @@ int main(void)
     // Run the main REPL in a loop (empty prefix for top level)
     // throw "toplevel exits the current REPL, but we restart it
     // Only exit on EOF (Ctrl+D on host)
-    while (1)
+    while (!batch)
     {
         ReplState repl;
         if (!repl_init(&repl, &io, REPL_FLAGS_FULL, ""))
@@ -117,5 +183,10 @@ int main(void)
     logo_host_storage_destroy(storage);
     logo_host_console_destroy(console);
 
-    return EXIT_SUCCESS;
+    if (batch && (fflush(stdout) != 0 || ferror(stdout)))
+    {
+        fputs("logo: Error writing program output\n", stderr);
+        status = EXIT_FAILURE;
+    }
+    return status;
 }
