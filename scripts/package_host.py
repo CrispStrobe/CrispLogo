@@ -41,6 +41,7 @@ README = b"""# Pico Logo native console package
 This package contains the Linux x86-64 console interpreter, its MIT and
 littlefs BSD-3-Clause notices, and one original MIT example. It contains no
 firmware filesystem image, inherited games, fonts, artwork or SDK libraries.
+Portable host additions: Copyright 2026 CrispStrobe contributors, under MIT.
 
 From the extracted directory:
 
@@ -167,7 +168,8 @@ def check_payload(payload, modes):
     if set(payload) != set(MEMBERS) or modes != MEMBERS:
         raise ValueError("package members or modes differ from the fixed allowlist")
     manifest = json.loads(payload["manifest.json"])
-    if manifest.get("schemaVersion") != 1 or manifest.get("product") != "pico-logo-host":
+    if (not isinstance(manifest, dict) or manifest.get("schemaVersion") != 1
+            or manifest.get("product") != "pico-logo-host"):
         raise ValueError("unsupported package manifest")
     files = manifest.get("files")
     if not isinstance(files, dict) or set(files) != set(FILES):
@@ -206,6 +208,9 @@ def verify(path):
                 payload[relative] = read_regular(item, MAX_BINARY if relative == "bin/logo" else MAX_TEXT)
                 modes[relative] = stat.S_IMODE(item.lstat().st_mode)
     else:
+        info = path.lstat()
+        if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_BINARY + len(MEMBERS) * MAX_TEXT:
+            raise ValueError("package archive must be a bounded regular file")
         with tarfile.open(path, "r:gz") as archive:
             for member in archive:
                 limit = MAX_BINARY if member.name == "bin/logo" else MAX_TEXT

@@ -4285,3 +4285,21 @@ cover a host/session contract, WASM/worker execution, Code/turtle/stepper
 integration, SDL, robot I/O, interpreter bundles, separately specified JS/C
 compiler subsets and constrained bytecode targets. Existing board behavior
 and this append-only upstream history remain the baseline.
+
+
+## 2026-12-03 — CL01 native CLI and initial CL00 package
+
+[PR #2](https://github.com/CrispStrobe/pico-logo/pull/2) adds explicit file,
+`--eval` and `--batch` execution. Source is separate from runtime input;
+uncaught errors use stderr/nonzero status; incomplete or oversized source
+and embedded NUL fail; batch skips ambient startup and interactive debugging.
+The no-argument REPL retains its existing recovery behavior.
+
+The initial permissive runtime package selects exactly the executable, MIT
+and littlefs BSD notices, one original example, a package README and a hash
+manifest. It excludes inherited games/assets and records external Linux
+loader/libc/libm requirements instead of claiming a static or universal binary.
+The [host guide](HOST-CLI.md) documents commands, limits, tests and packaging.
+Independent actual-process and package tests protect the CLI and extraction/
+relocation path; the existing full native suite and REPL golden tests remain
+required. Other CL02–CL13 stages retain their separate acceptance gates.

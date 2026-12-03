@@ -37,6 +37,25 @@ jobs:
       - name: Run end-to-end golden tests
         run: tests/e2e/run_e2e.sh
 
+      - name: Verify explicit host execution
+        run: python3 tests/test_host_cli.py build-host/logo
+
+      - name: Verify minimal Linux host packaging
+        run: python3 tests/test_package_host.py --binary build-host/logo -v
+
+      - name: Package the tested host interpreter
+        run: |
+          python3 scripts/package_host.py build --binary build-host/logo --output dist/pico-logo-linux-x86_64.tar.gz
+          python3 scripts/package_host.py verify dist/pico-logo-linux-x86_64.tar.gz
+
+      - name: Upload the tested native package
+        uses: actions/upload-artifact@v7
+        with:
+          name: pico-logo-linux-x86_64-${{ github.sha }}
+          path: dist/pico-logo-linux-x86_64.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+
   firmware:
     name: Firmware (${{ matrix.preset }})
     runs-on: ubuntu-latest

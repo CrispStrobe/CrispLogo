@@ -29,6 +29,7 @@ edge case)
 | [B51](#b51--an-arithmetic-statement-got-23--slower-on-the-board-and-only-on-the-board) | An arithmetic statement got 23 % slower on the board, and only on the board | interpreter | medium | 2026-08-24 | open |
 | [B19](#b19--collision-tests-ignore-the-wrapped-playfield) | Collision tests ignore the wrapped playfield (Asteroids) | games | low | 2026-08-12 | open |
 | [B6](#b6--penreverse-ignores-pen-size-always-1-px) | `penreverse` ignores pen size (always 1 px) | graphics | low | 2026-07-18 | won't fix (documented) |
+| [B110](#b110--a-bare-to-line-can-take-end-as-the-procedure-name) | A bare `to` line can take the following `end` as the procedure name | procedure parser | low | 2026-12-03 | open |
 
 ### B93 — A top-level repeat-command abandons its body cells, which reads as atom loss below `LOGO_ATOM_LIMIT`
 
@@ -435,3 +436,24 @@ pixels twice and speckle the line. Thick reverse drawing is therefore left at
 Bugs that cannot be reproduced on the host (real lwIP or cyw43 timing, PSRAM,
 audio DMA) should say so explicitly and record how they were validated on
 hardware instead.
+
+
+### B110 — A bare TO line can take END as the procedure name
+
+Found during CL01 native-host qualification on 2026-12-03. Both the original
+interpreter at `9fc26ed547e9d5153a3cc8b415e81e6460536287` and the new batch
+interface share this existing procedure-parser behavior:
+
+```logo
+to
+end
+po "end
+```
+
+The original REPL prints `end defined`, then `to end` / `end`; the batch
+interface suppresses definition confirmations but prints the same procedure.
+A missing name should be diagnosed on the `to` line instead of consuming the
+next line as a name. Status: **open**, low severity, reproduced in actual host
+processes. This is a shared parser defect, not fixed by the new CLI wrapper;
+CL08 should add a focused parser regression and resolve it for all entry
+points together. No firmware-only behavior is inferred.

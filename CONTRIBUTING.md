@@ -87,6 +87,16 @@ cmake --build --preset=host
 The `host-debug` preset builds the same thing with debug symbols into
 `build-host-debug/`.
 
+This fork also provides explicit `logo FILE`, `logo --eval SOURCE` and
+`logo --batch` modes for automated execution, plus a minimal Linux host
+package. See [the host CLI guide](docs/HOST-CLI.md). After building the host,
+run its actual-process checks as well as the native CTest suite:
+
+```sh
+python3 tests/test_host_cli.py build-host/logo
+python3 tests/test_package_host.py --binary build-host/logo -v
+```
+
 ### Pico firmware (RP2350)
 
 Choose the preset for the board in your PicoCalc:

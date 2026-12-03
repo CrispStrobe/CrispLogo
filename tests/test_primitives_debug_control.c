@@ -337,6 +337,47 @@ void test_pause_in_procedure_with_co(void)
     TEST_ASSERT_NOT_NULL(strstr(output_buffer, "6\n"));
 }
 
+void test_pause_disabled_preserves_queued_input(void)
+{
+    Result def = proc_define_from_text("to testproc\npause\nprint \"after\nend");
+    TEST_ASSERT_EQUAL(RESULT_OK, def.status);
+    reset_output();
+    set_mock_input("co\n");
+    primitives_debug_set_interactive(false);
+
+    Result r = run_string("testproc");
+
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_UNSUPPORTED_ON_DEVICE, result_get_error_code(r));
+    TEST_ASSERT_EQUAL_STRING("", output_buffer);
+
+    // The rejected pause must leave console input available to the program.
+    r = run_string("print readword");
+    TEST_ASSERT_EQUAL(RESULT_NONE, r.status);
+    TEST_ASSERT_EQUAL_STRING("co\n", output_buffer);
+}
+
+void test_primitives_init_restores_interactive_debug(void)
+{
+    primitives_debug_set_interactive(false);
+    TEST_ASSERT_FALSE(primitives_debug_is_interactive());
+
+    primitives_init();
+    TEST_ASSERT_TRUE(primitives_debug_is_interactive());
+    primitives_set_io(&mock_io);
+
+    Result def = proc_define_from_text("to testproc\npause\nprint \"resumed\nend");
+    TEST_ASSERT_EQUAL(RESULT_OK, def.status);
+    reset_output();
+    set_mock_input("co\n");
+
+    Result r = run_string("testproc");
+
+    TEST_ASSERT_EQUAL(RESULT_NONE, r.status);
+    TEST_ASSERT_NOT_NULL(strstr(output_buffer, "Pausing..."));
+    TEST_ASSERT_NOT_NULL(strstr(output_buffer, "resumed\n"));
+}
+
 void test_pause_can_inspect_local_variables(void)
 {
     // Define a procedure that pauses
@@ -532,6 +573,8 @@ int main(void)
     RUN_TEST(test_co_at_toplevel);
     RUN_TEST(test_pause_reset_state);
     RUN_TEST(test_pause_in_procedure_with_co);
+    RUN_TEST(test_pause_disabled_preserves_queued_input);
+    RUN_TEST(test_primitives_init_restores_interactive_debug);
     RUN_TEST(test_pause_can_inspect_local_variables);
     RUN_TEST(test_pause_prompt_shows_procedure_name);
     RUN_TEST(test_pause_throw_toplevel_exits);

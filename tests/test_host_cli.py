@@ -120,6 +120,9 @@ print :x
     def test_parentheses_inside_lists_are_data(self):
         self.success(self.run_logo("--eval", "print [)]\nprint [(]\n"), ")\n(\n")
 
+    def test_multiline_parenthesized_expression(self):
+        self.success(self.run_logo("--eval", "print (sum 2\n3)\n"), "5\n")
+
     def test_file_source_preserves_program_stdin(self):
         path = self.write_source("print readword\nprint readlist\nprint 17\n")
         self.success(self.run_logo(path, source="hello\none two\n"), "hello\none two\n17\n")
@@ -236,6 +239,16 @@ print :x
         self.assertIn(b"unknown_cli_command", result.stdout)
         self.assertTrue(result.stdout.endswith(b"17\n"))
         self.assertEqual(result.stderr, b"")
+
+    @unittest.skipUnless(Path("/dev/full").exists(), "requires the Linux full-device output sink")
+    def test_output_failure_is_not_reported_as_success(self):
+        with open("/dev/full", "wb") as sink:
+            result = subprocess.run(
+                [str(BINARY), "--eval", "print 17"], input=b"", cwd=self.cwd,
+                stdout=sink, stderr=subprocess.PIPE, timeout=10, check=False,
+            )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(b"output", result.stderr)
 
 
 if __name__ == "__main__":

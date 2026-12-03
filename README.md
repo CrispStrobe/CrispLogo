@@ -9,6 +9,25 @@
 > explicit license-reviewed file set; the inherited games/assets are not
 > automatically included by the root MIT license.
 
+## Portable host CLI
+
+The fork now adds explicit native source execution:
+
+```sh
+cmake --preset=host
+cmake --build --preset=host
+./build-host/logo --eval 'print sum 20 22'
+./build-host/logo examples/portable/hello.lgo
+```
+
+File, `--eval` and `--batch` modes stop on uncaught errors, send diagnostics to
+stderr and return a nonzero status. No arguments retain the existing REPL.
+The [host guide](docs/HOST-CLI.md) explains program input, limits, native
+tests and the minimal Linux x86-64 package with MIT/BSD notices. This first
+host route is text-only; browser and graphical integration remain planned.
+
+## Upstream PicoCalc overview
+
 **A complete Logo machine for the [PicoCalc](https://www.clockworkpi.com/picocalc).**
 
 <!-- SHOT: hero -->

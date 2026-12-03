@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -131,12 +132,12 @@ class PackageTests(unittest.TestCase):
                     for item, _ in members:
                         if item.name == "bin/logo":
                             if mutation == "traversal":
-                                item.name = "../logo"
+                                item.name = "../" + self.directory.name + "-outside"
                             else:
                                 item.mode = 0o644
                     return members
                 self.invoke("verify", self.mutated_archive(change), succeeds=False)
-        self.assertFalse((self.directory.parent / "logo").exists())
+        self.assertFalse((self.directory.parent / (self.directory.name + "-outside")).exists())
 
     def test_directory_rejects_extra_file_and_empty_directory(self):
         package = self.extract()
@@ -181,6 +182,14 @@ class PackageTests(unittest.TestCase):
         self.invoke("build", "--binary", fake, "--output", failed, succeeds=False)
         self.assertFalse(failed.exists())
         self.assertEqual(sorted(p.name for p in self.directory.iterdir()), ["host.tar.gz", "not-logo"])
+
+    def test_bad_manifest_and_nonregular_archive_return_useful_errors(self):
+        package = self.extract()
+        (package / "manifest.json").write_text("[]")
+        self.invoke("verify", package, succeeds=False)
+        fifo = self.directory / "fifo.tar.gz"
+        os.mkfifo(fifo)
+        self.invoke("verify", fifo, succeeds=False)
 
 
 if __name__ == "__main__":
