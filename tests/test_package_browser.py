@@ -7,6 +7,7 @@ Browser execution of the extracted/relocated package is a separate suite.
 
 import argparse
 import copy
+import gzip
 import hashlib
 import io
 import json
@@ -29,7 +30,7 @@ EXPECTED = {
     "runtime/pico-logo.mjs", "runtime/pico-logo.wasm", "runtime/build.json",
     "licenses/pico-logo-MIT.txt", "licenses/emscripten-MIT-NCSA.txt",
     "licenses/emscripten-AUTHORS.txt", "licenses/musl-MIT.txt",
-    "licenses/musl-math-notices.txt", "licenses/compiler-rt-Apache-LLVM.txt",
+    "licenses/musl-extra-notices.txt", "licenses/musl-math-notices.txt", "licenses/compiler-rt-Apache-LLVM.txt",
     "README.md", "manifest.json",
 }
 
@@ -152,6 +153,25 @@ class BrowserPackageTests(unittest.TestCase):
                         item.linkname, item.size, data = "../../outside", 0, b""
                     return [(item, data)] + records[1:]
                 self.invoke("verify", self.mutate_archive(change), succeeds=False)
+
+    def test_concatenated_archive_cannot_hide_extra_members(self):
+        extra = io.BytesIO()
+        with tarfile.open(fileobj=extra, mode="w") as archive:
+            item = tarfile.TarInfo("logo/unreviewed-game.lgo")
+            item.size, item.mode = 4, 0o644
+            archive.addfile(item, io.BytesIO(b"game"))
+        changed = self.directory / "concatenated.tar.gz"
+        changed.write_bytes(gzip.compress(
+            gzip.decompress(self.archive.read_bytes()) + extra.getvalue()))
+        self.invoke("verify", changed, succeeds=False)
+
+    def test_compressed_expansion_and_truncated_stream_are_refused(self):
+        expanded = self.directory / "expanded.tar.gz"
+        expanded.write_bytes(gzip.compress(b"\0" * (20 * 1024 * 1024)))
+        self.invoke("verify", expanded, succeeds=False)
+        truncated = self.directory / "truncated.tar.gz"
+        truncated.write_bytes(self.archive.read_bytes()[:-8])
+        self.invoke("verify", truncated, succeeds=False)
 
     def test_archive_payload_tampering_is_refused(self):
         def change(records):

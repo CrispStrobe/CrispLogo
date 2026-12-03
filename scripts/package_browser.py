@@ -31,6 +31,7 @@ NOTICE_HASHES = {
     "licenses/emscripten-MIT-NCSA.txt": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
     "licenses/emscripten-AUTHORS.txt": "8585fa1b981f576f52806833481323007ccac5c00f31a873215e31c0f42820f0",
     "licenses/musl-MIT.txt": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+    "licenses/musl-extra-notices.txt": "459535eaca798b770b7173fd7b521f88e087e9ac68f906dbcb78c9a17d98cc32",
     "licenses/musl-math-notices.txt": "9beab8831a8c3e2dd7126b254ceb59c88d21f6b0d7e8784dceab4f57c42eb99e",
     "licenses/compiler-rt-Apache-LLVM.txt": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
 }
@@ -59,7 +60,7 @@ this package does not install a service worker or promise browser caching.
 This is the CL03 standalone interpreter harness. Logo runs in an owned Web
 Worker. Stop terminates and retires that worker. Disposal retires the owner.
 Source/input, console bytes, turtle events and worker messages have separate
-limits. The interface displays source errors and draws the qualified
+limits. The interface displays source errors and draws the initial
 single-turtle graphics subset.
 
 It is not a Logo compiler or the Brickwright integration. Unsupported
@@ -234,9 +235,16 @@ def verify(path):
                 modes[name] = stat.S_IMODE(item.lstat().st_mode)
     else:
         info = path.lstat()
-        if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_WASM + len(MEMBERS) * MAX_TEXT:
+        maximum = MAX_WASM + len(MEMBERS) * (MAX_TEXT + 1024) + 10240
+        if not stat.S_ISREG(info.st_mode) or info.st_size > maximum:
             raise ValueError("package archive must be a bounded regular file")
-        with tarfile.open(path, "r:gz") as archive:
+        # Bound decompression before tarfile reads extended headers. Scan past
+        # zero blocks so concatenated archives cannot hide additional members.
+        with gzip.open(path, "rb") as stream:
+            raw = stream.read(maximum + 1)
+        if len(raw) > maximum:
+            raise ValueError("expanded package exceeds the archive limit")
+        with tarfile.open(fileobj=io.BytesIO(raw), mode="r:", ignore_zeros=True) as archive:
             for item in archive:
                 limit = limit_for(item.name)
                 if (item.name not in MEMBERS or item.name in payload
@@ -313,7 +321,7 @@ def main():
     try:
         result = build(args.runtime, args.output) if args.command == "build" else verify(args.package)
         print(json.dumps(result, indent=2, sort_keys=True))
-    except (OSError, ValueError, UnicodeError, subprocess.CalledProcessError, tarfile.TarError) as error:
+    except (OSError, EOFError, ValueError, UnicodeError, subprocess.CalledProcessError, tarfile.TarError) as error:
         print(f"package_browser: {error}", file=sys.stderr)
         return 1
     return 0
