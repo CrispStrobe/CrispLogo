@@ -1,0 +1,302 @@
+{
+  "bounds": [
+    "Linux x86-64 native only",
+    "Serial and synchronous, no reentrant core",
+    "Cooperative limits do not interrupt blocking external callbacks",
+    "No leak-freedom claim; LeakSanitizer cannot run under environment ptrace instrumentation",
+    "Core arenas/caches remain process-lived",
+    "No browser, graphical UI, firmware, new architecture or compiler qualification"
+  ],
+  "environment": {
+    "cmake": "4.5.1",
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "machine": "x86_64",
+    "ninja": "1.13.2",
+    "system": "Linux"
+  },
+  "evidenceFiles": {
+    "cancellation/fix.patch": {
+      "bytes": 813,
+      "sha256": "a3b0164c6fec0f2c6a72ccb45d83be84b992233e931dd99c6b2a2a9b1b315d98"
+    },
+    "cancellation/negative-build.txt": {
+      "bytes": 5955,
+      "sha256": "eac9b0bfad02e7cc4d4f033948d596a9f7be33b3e5b83d160df255996428d8e5"
+    },
+    "cancellation/negative-configure.txt": {
+      "bytes": 405,
+      "sha256": "3534bdefbf729bda8fb45b2bda264185eb00f2d2f1bb372a974a72d5c817e03a"
+    },
+    "cancellation/negative.txt": {
+      "bytes": 4423,
+      "sha256": "b015862077cab96252de301599a3333e675633fba1f218e60db1e8ce34ac12f7"
+    },
+    "cancellation/positive.txt": {
+      "bytes": 4013,
+      "sha256": "54f4646cede0caf60b433ace0df2136195b5871744eef30c7d52c4e6f538ab15"
+    },
+    "cancellation/replay.json": {
+      "bytes": 1243,
+      "sha256": "aebead63774a0ae9d94ffd0bf20d0c4cd688d463e8ce363751248947f4970815"
+    },
+    "ctest.txt": {
+      "bytes": 9682,
+      "sha256": "362938d1429fcaf59f14fefc307e9ed7cc4aac2e8758fb62f67ff17bda716254"
+    },
+    "graphify.txt": {
+      "bytes": 49,
+      "sha256": "f4335005078025939ac6b677b3dc915bfd39f8e1a753302fd6e8d7002c69fc06"
+    },
+    "host-build.txt": {
+      "bytes": 103,
+      "sha256": "001fc3be6dd174a0e346e383cdbd3df555b6f40e3f0745b30f6ee20a5210a5c5"
+    },
+    "host-cli.txt": {
+      "bytes": 4170,
+      "sha256": "10b057431b3c74dc2966dabf126112614888039fbd8c0d882d0082f552093bef"
+    },
+    "host-configure.txt": {
+      "bytes": 392,
+      "sha256": "c9e6f6656b86406f39b41d58b155658fa5e0622e2335900a1a15d541d37ce965"
+    },
+    "host-package.txt": {
+      "bytes": 1684,
+      "sha256": "7cbb2ea502a5ca92e8d24aa1afaac9aaa65d4174afa6962ccd975d2489c5907e"
+    },
+    "package/build.txt": {
+      "bytes": 383,
+      "sha256": "c14a4111118a2296469f2fbaa51c743a2b2902581b6d2cac39eb3c24667ec08f"
+    },
+    "package/manifest.json": {
+      "bytes": 1345,
+      "sha256": "f941da87f3899a540ee579bc0b80a4a25e5e5348d0d0aec2e77930ebeb8f7917"
+    },
+    "package/receipt.json": {
+      "bytes": 1780,
+      "sha256": "9bdd7b3a5dfa2ab0111cdc4fe9e7e6ad82bf7a49e91302f3136382a137b262a9"
+    },
+    "package/verify.txt": {
+      "bytes": 1345,
+      "sha256": "f941da87f3899a540ee579bc0b80a4a25e5e5348d0d0aec2e77930ebeb8f7917"
+    },
+    "reference-anchors.txt": {
+      "bytes": 46,
+      "sha256": "973a68d5ec402ee776f8fa1e9fb4814e125c3b47f0209bd4a1d16311d1ede08a"
+    },
+    "repl-golden.txt": {
+      "bytes": 50,
+      "sha256": "57309405decf0620cabc53164567f0cf329a9c9df9493d25ebd1757684f424e0"
+    },
+    "sanitizers/build.txt": {
+      "bytes": 6673,
+      "sha256": "0e2f8f5c311667224ba7bc8fa9b67ecc8ac8786346dfe5a26d1800644b134045"
+    },
+    "sanitizers/candidate.patch": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sanitizers/cases.txt": {
+      "bytes": 21306,
+      "sha256": "bfd7a14ad89fe234f6eadc5c94f4011541ad91a887f6c03aff1a8eac644d5aab"
+    },
+    "sanitizers/configure.txt": {
+      "bytes": 402,
+      "sha256": "4a5e5e80fd63a2358724005577437600d092c3ff63f05856000375281c389c40"
+    },
+    "sanitizers/ctest-leak-check-unavailable.txt": {
+      "bytes": 9882,
+      "sha256": "731536480f899723258c14143ec28c9c63832b154f5ae2fe4fc3e69e54bb709f"
+    },
+    "sanitizers/ctest.txt": {
+      "bytes": 566,
+      "sha256": "292fae31a5a0974e94fe41f970fb9bc6df7cf5cd978ae809645176e597624b4b"
+    },
+    "sanitizers/negative-build.txt": {
+      "bytes": 5955,
+      "sha256": "a34ec648bd9ad09ddac6b3c5542efb4e73808b5a771710da9f20b0cba93f32ac"
+    },
+    "sanitizers/negative-configure.txt": {
+      "bytes": 414,
+      "sha256": "2b0e983a32074ed8b8de7085d2e648f672923c26110e3180a8ac5a07c1af499b"
+    },
+    "sanitizers/negative-readchars.txt": {
+      "bytes": 8994,
+      "sha256": "5b757ed63f36c094000b32f3278a8c6dd4b7204d7fc058c052111e35b1a6a492"
+    },
+    "sanitizers/negative-regression.patch": {
+      "bytes": 1600,
+      "sha256": "985f7d6e503e066bee8b618278c90e3ab35d70550fab167734ea62f575002b47"
+    },
+    "sanitizers/source-head.txt": {
+      "bytes": 41,
+      "sha256": "c28d0925b6c175c1bab6a51dd78014328d41cf5138b8be14ab24649c8aa8868c"
+    },
+    "sanitizers/summary.json": {
+      "bytes": 3044,
+      "sha256": "930fd28932d5d4d0b389edf419c6f2ad2c963f1c65e0fce5251c98180523f1fe"
+    },
+    "session-clock-regression.txt": {
+      "bytes": 2493,
+      "sha256": "56130bb029313c47eb5f5f111e0f17084fc5aacd1afb57dc69fa176f3dc57b58"
+    },
+    "session-final-build.txt": {
+      "bytes": 136,
+      "sha256": "efe2dba181cb7b55f741288dfabc293da8175705017eb29dc36c9b9188c26bd1"
+    },
+    "session-focused.txt": {
+      "bytes": 2473,
+      "sha256": "b61b0a8283d0aa4a987640526d494788d90c1bad9d1da90c6baa2174468e4626"
+    },
+    "session-guide-example.c": {
+      "bytes": 973,
+      "sha256": "a60c774cbb35aa4d55dbb7269ef46db49480ba3f0b7c68bf94d1bfe4242c46e8"
+    },
+    "session-review-regressions.txt": {
+      "bytes": 2511,
+      "sha256": "8f706f24d4914f20343ca0a9ee940b1f3764d5af366b4c5bb4a82d55ce573839"
+    },
+    "tests-build.txt": {
+      "bytes": 22,
+      "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+    },
+    "tests-configure.txt": {
+      "bytes": 393,
+      "sha256": "eb52f01008796df558881919e468548e5b6b8ff83aef952a11b32c0b8a987ee9"
+    }
+  },
+  "githubActions": {
+    "hostedExecutionQualified": false,
+    "observedTotalRuns": 0,
+    "workflowState": "active"
+  },
+  "identicalSourceTree": "e6bd5fdb71d090b4009d1fcabcaf14e1471d6350",
+  "package": {
+    "archive": "pico-logo-linux-x86_64-sessions.tar.gz",
+    "bytes": 267745,
+    "manifest": {
+      "files": {
+        "README.md": {
+          "mode": "0644",
+          "sha256": "12db5aa194b7d4495d98160b7d72a6ce0e69cbba0567d14cb7923cd636f273ee",
+          "size": 1647
+        },
+        "bin/logo": {
+          "mode": "0755",
+          "sha256": "bc885d41b77144390e0521474d930ceace06e709c02bed4d863a779b29cef75b",
+          "size": 662392
+        },
+        "examples/hello.lgo": {
+          "mode": "0644",
+          "sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+          "size": 113
+        },
+        "licenses/littlefs-BSD-3-Clause.txt": {
+          "mode": "0644",
+          "sha256": "0cb4ff1daf5fdc1359c6a6ee3116092f08fc100c9d58b1b77ab17bfd801f856d",
+          "size": 1523
+        },
+        "licenses/pico-logo-MIT.txt": {
+          "mode": "0644",
+          "sha256": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
+          "size": 1072
+        }
+      },
+      "product": "pico-logo-host",
+      "schemaVersion": 1,
+      "source": {
+        "repository": "https://github.com/CrispStrobe/pico-logo",
+        "revision": "85c19ea8342c0f9b31285ab151e50d611fc4b50a",
+        "suppliedBinaryBuildAttested": false,
+        "worktreeDirty": false
+      },
+      "target": {
+        "interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "neededSharedLibraries": [
+          "libm.so.6",
+          "libc.so.6"
+        ],
+        "platform": "linux-x86_64",
+        "systemLibrariesBundled": false,
+        "transitiveDependenciesAudited": false
+      }
+    },
+    "relocated_execution": {
+      "argv": [
+        "bin/logo",
+        "--eval",
+        "print sum 20 22"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "42\n"
+    },
+    "sha256": "f74a86a4774932e8ddab811b9ed03e28d96c60b7a5db5ae92ceb2f49c6d5f0e1"
+  },
+  "qualifiedLocalCommit": "684d1423b7759061dfbf07a8bf54f97d86219d76",
+  "qualifiedRemoteCommit": "85c19ea8342c0f9b31285ab151e50d611fc4b50a",
+  "repository": "https://github.com/CrispStrobe/pico-logo",
+  "results": {
+    "asanUbsan": {
+      "cases": 158,
+      "leakDetectionQualified": false,
+      "passed": true,
+      "targets": 4
+    },
+    "cancellationNegativeControl": {
+      "cases": 31,
+      "expectedFailures": 2,
+      "patchedFailures": 0
+    },
+    "cliCases": {
+      "passed": 39,
+      "total": 39
+    },
+    "nativeCTestTargets": {
+      "passed": 89,
+      "total": 89,
+      "wallSeconds": 173.52
+    },
+    "packageCases": {
+      "passed": 11,
+      "total": 11
+    },
+    "readcharsNegativeControl": {
+      "asanHeapBufferOverflow": true,
+      "patchedSanitizersClean": true
+    },
+    "referenceAnchors": {
+      "broken": 0,
+      "headings": 455
+    },
+    "replGoldenCases": {
+      "passed": 4,
+      "total": 4
+    },
+    "sameProcessSessionCases": {
+      "includedInCTest": true,
+      "passed": 18,
+      "total": 18
+    }
+  },
+  "schemaVersion": 1,
+  "sourceBlobs": {
+    "CMakeLists.txt": "a3ee065e7a6986ae1a8cb5d6282d1e85189e7fc2",
+    "core/eval_steps.c": "a2d76195c532389d8856aa5572c2b50fba59a2bd",
+    "core/primitives_outside_world.c": "74e72e7933b10e6c88dd22f975d72c84b49dd0c2",
+    "devices/host/host_batch.c": "b35be5d8acae3d4bc9036554819db9e34a7e174d",
+    "devices/host/host_batch.h": "725f14b6b46f3aed3af74222ffdb4de6e03eef93",
+    "devices/host/host_main.c": "c71ce3a97e41c503e8c22913a78fc2021bd4ef0b",
+    "devices/host/host_session.c": "2b7447965eea2c7b909f34fb29a67b0586833ce1",
+    "devices/host/host_session.h": "b550774dae2ae86d054fbb44a66805aceb5c8715",
+    "devices/io.c": "12ba550297a29060109ab3ae28362a515b381ddd",
+    "tests/CMakeLists.txt": "7f2c6d6fb91edec9e68274375e5ff1f5fb9f002b",
+    "tests/test_host_session.c": "2bc8f09462a47f0b680a7a1726146c59b28e3f34",
+    "tests/test_io.c": "bfbe6223cfa40d6651983f1cde450037be9d74c4",
+    "tests/test_primitives_debug_control.c": "d96eee4c304c263f76395875d3fbd3fab9aa6b2b",
+    "tests/test_primitives_outside_world.c": "3867c289517fd3c2ea8396c7e8bd377b37000881"
+  }
+}

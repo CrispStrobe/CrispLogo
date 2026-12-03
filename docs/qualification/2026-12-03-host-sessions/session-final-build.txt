@@ -1,0 +1,2 @@
+[1/2] Building C object tests/CMakeFiles/test_host_session.dir/test_host_session.c.o
+[2/2] Linking C executable tests/test_host_session

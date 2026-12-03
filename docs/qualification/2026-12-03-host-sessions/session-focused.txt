@@ -1,0 +1,22 @@
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:567:test_successive_runs_reset_workspace_random_and_caught_error:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:568:test_error_then_success_unwinds_procedure_and_is_fail_fast:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:569:test_two_sessions_route_callbacks_and_retire_old_output:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:570:test_stop_reaches_empty_forever_and_cannot_be_caught:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:571:test_poll_budget_stops_work_and_resets_for_next_run:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:572:test_stop_uses_current_run_identity_and_rejects_retired_id:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:573:test_output_budget_bounds_delivery_and_resets:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:574:test_output_sink_failure_stops_and_recovers:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:575:test_callbacks_cannot_reenter_or_destroy_active_session:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:576:test_input_time_sleep_and_turtle_use_supplied_devices:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:577:test_elapsed_budget_handles_clock_wrap:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:578:test_each_session_binds_its_clock_before_starting_elapsed_budget:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:579:test_file_streams_close_after_error_and_stop:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:580:test_null_storage_does_not_grant_filesystem_access:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:581:test_explicit_source_length_and_nul_refusal:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:582:test_file_source_preserves_program_input_and_caller_ownership:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:583:test_default_console_streams_receive_output_and_diagnostics:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_host_session.c:584:test_incomplete_source_and_interactive_debug_do_not_poison_next_run:PASS
+
+-----------------------
+18 Tests 0 Failures 0 Ignored 
+OK

@@ -1,0 +1,2 @@
+[1/2] Building C object CMakeFiles/logo.dir/devices/host/host_main.c.o
+[2/2] Linking C executable logo

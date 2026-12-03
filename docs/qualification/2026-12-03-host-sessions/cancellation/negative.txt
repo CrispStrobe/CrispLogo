@@ -1,0 +1,35 @@
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:636:test_wait:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:639:test_user_interrupt_stops_evaluation:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:640:test_user_interrupt_stops_repeat:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:101:test_user_interrupt_stops_empty_forever_body:FAIL: Expected 4 Was 1
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:130:test_user_interrupt_stops_large_empty_repeat:FAIL: Expected 4 Was 1
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:643:test_latched_interrupt_survives_catch_error:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:646:test_pause_request_triggers_pause_in_procedure:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:647:test_pause_request_shows_procedure_prompt:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:648:test_pause_request_can_inspect_variables:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:649:test_pause_request_throw_toplevel_exits:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:650:test_pause_request_in_nested_procedure:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:651:test_pause_request_ignored_at_toplevel:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:654:test_freeze_request_waits_for_key:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:655:test_freeze_request_break_stops_execution:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:658:test_label_basic:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:659:test_go_no_label:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:660:test_go_with_label:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:661:test_go_label_not_found_in_procedure:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:664:test_pause_at_toplevel_error:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:665:test_co_at_toplevel:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:666:test_pause_reset_state:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:667:test_pause_in_procedure_with_co:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:668:test_pause_disabled_preserves_queued_input:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:669:test_primitives_init_restores_interactive_debug:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:670:test_pause_can_inspect_local_variables:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:671:test_pause_prompt_shows_procedure_name:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:672:test_pause_throw_toplevel_exits:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:673:test_pause_error_preserves_local_variables:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:674:test_pause_error_preserves_variables_f9:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:675:test_pause_uncaught_throw_preserves_local_variables:PASS
+/home/agent/logo-work-8871ef9a1848/cancellation-negative/tests/test_primitives_debug_control.c:676:test_pause_resumes_tail_recursion:PASS
+
+-----------------------
+31 Tests 2 Failures 0 Ignored 
+FAIL

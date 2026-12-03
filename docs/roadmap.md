@@ -4315,3 +4315,27 @@ logs are committed with the receipt. Hosted Actions had not started at this
 checkpoint, so these are explicitly local results. This closes the initial
 CL01 host slice and initial CL00 package slice, with CL02 lifecycle/cancellation
 next; broader target, asset, browser and compiler admission remains open.
+
+
+## 2026-12-03 — CL02 serial hosted sessions
+
+[PR #4](https://github.com/CrispStrobe/pico-logo/pull/4) introduces a reusable
+C11 `logo_session` library and uses it for the existing explicit CLI modes.
+Each serial run owns fresh interpreter state, tagged console/error callbacks,
+latched cancellation, cooperative poll/time/output budgets and stream/device
+retirement. The existing device abstraction carries input, clock/random and
+turtle operations; absent storage grants no implicit filesystem access.
+
+Eighteen same-process cases cover the lifecycle without hidden test-scaffold
+resets. Qualification includes native/CLI/package regressions, ASan/UBSan
+checks, an original-evaluator negative control for empty-loop cancellation,
+and an original-`readchars` negative control exposing its heap underrun. See
+[the contract](HOST-SESSIONS.md), [the receipt](qualification/2026-12-03-host-sessions.md)
+and bugs B111–B113. LeakSanitizer could not run under this environment's
+instrumentation, so there is no leak-freedom claim.
+
+The next supplier stage is CL03: admitted WASM files and a real owned-worker
+browser run with bounded output, Stop/restart and retired-message refusal.
+CL04 consumer work follows that artifact qualification. The native session
+result does not establish a rendered turtle UI, asynchronous input suspension,
+concurrent interpreters, a new board port or Logo compilation.

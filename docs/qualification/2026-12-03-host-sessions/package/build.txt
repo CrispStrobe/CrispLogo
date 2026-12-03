@@ -1,0 +1,13 @@
+{
+  "archive": "/home/agent/logo-work-8871ef9a1848/evidence/package/pico-logo-linux-x86_64-sessions.tar.gz",
+  "members": [
+    "README.md",
+    "bin/logo",
+    "examples/hello.lgo",
+    "licenses/littlefs-BSD-3-Clause.txt",
+    "licenses/pico-logo-MIT.txt",
+    "manifest.json"
+  ],
+  "sha256": "f74a86a4774932e8ddab811b9ed03e28d96c60b7a5db5ae92ceb2f49c6d5f0e1",
+  "size": 267745
+}

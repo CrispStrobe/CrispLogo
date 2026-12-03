@@ -1,0 +1,25 @@
+{
+  "negative": {
+    "head": "96628b7b8852ddb336e8722c60beaa7db4a5df24",
+    "test_source_git_blob": "d96eee4c304c263f76395875d3fbd3fab9aa6b2b",
+    "evaluator_git_blob": "9d9cac72b2166d3cdbf40f02b7902defd13b3fc3",
+    "binary_sha256": "ae3c47ec2d13134a5046ad583371a7790173379c771ed5698f2a5caa10e8dce2",
+    "log_sha256": "b015862077cab96252de301599a3333e675633fba1f218e60db1e8ce34ac12f7",
+    "test_count": 31,
+    "failures": 2,
+    "exit_code": 2
+  },
+  "positive": {
+    "head": "ef6e6927b7675064b694529579d51ffba14e1598",
+    "test_source_git_blob": "d96eee4c304c263f76395875d3fbd3fab9aa6b2b",
+    "evaluator_git_blob": "a2d76195c532389d8856aa5572c2b50fba59a2bd",
+    "binary_sha256": "8e4e2a1aaac4138e91a4f9cf9f8702bf37b2c1b00010705dc37db565df6309a2",
+    "log_sha256": "54f4646cede0caf60b433ace0df2136195b5871744eef30c7d52c4e6f538ab15",
+    "test_count": 31,
+    "failures": 0,
+    "exit_code": 0
+  },
+  "patch_sha256": "a3b0164c6fec0f2c6a72ccb45d83be84b992233e931dd99c6b2a2a9b1b315d98",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "scope": "Focused debug-control regression replay only. Negative tree 96628b7 contains tests but no cancellation fix; positive uses restored candidate build. No full-suite result is claimed here."
+}
