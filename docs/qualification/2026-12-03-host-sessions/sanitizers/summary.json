@@ -1,0 +1,51 @@
+{
+  "candidate_head": "684d1423b7759061dfbf07a8bf54f97d86219d76",
+  "candidate_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_blobs": {
+    "core/primitives_outside_world.c": "74e72e7933b10e6c88dd22f975d72c84b49dd0c2",
+    "core/eval_steps.c": "a2d76195c532389d8856aa5572c2b50fba59a2bd",
+    "devices/io.c": "12ba550297a29060109ab3ae28362a515b381ddd",
+    "devices/host/host_session.c": "2b7447965eea2c7b909f34fb29a67b0586833ce1",
+    "devices/host/host_batch.c": "b35be5d8acae3d4bc9036554819db9e34a7e174d",
+    "tests/test_primitives_outside_world.c": "3867c289517fd3c2ea8396c7e8bd377b37000881",
+    "tests/test_io.c": "bfbe6223cfa40d6651983f1cde450037be9d74c4",
+    "tests/test_host_session.c": "2bc8f09462a47f0b680a7a1726146c59b28e3f34",
+    "tests/test_primitives_debug_control.c": "d96eee4c304c263f76395875d3fbd3fab9aa6b2b"
+  },
+  "binaries": {
+    "test_host_session": "1b3c7cf238d408d22079bf6a2d3bc47ddd47b21241b5d02e41b37e92f3fca8e5",
+    "test_io": "8392c5e24127a8b0fd02797afb813516e879480899e4c962794ab82b78a7e7a1",
+    "test_primitives_outside_world": "7ce2ac169789c66d64b5b8fb98fb6ee5a599a5ecad4333b0b7e653a56d5e0315",
+    "test_primitives_debug_control": "99564260184b28e61208a41529909ac8c81576e1edd5fb999aab5ebed0c0e8a3"
+  },
+  "flags": [
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer"
+  ],
+  "runtime": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "ctest_targets": 4,
+  "ctest_passed": 4,
+  "leak_check": "Unavailable: LeakSanitizer reports ptrace incompatibility in this environment; initial failed attempt preserved separately.",
+  "negative": {
+    "head": "96628b7b8852ddb336e8722c60beaa7db4a5df24",
+    "test_patch_sha256": "985f7d6e503e066bee8b618278c90e3ab35d70550fab167734ea62f575002b47",
+    "binary_sha256": "9ba7cc73c1342e22100f218b51a687847937c9b65d632c7edcebcaa3abb8a4c1",
+    "expected": "AddressSanitizer heap-buffer-overflow: WRITE of size 1 in prim_readchars, 1 byte before allocated region",
+    "source_blob": "6263a902adf7b246977719913f6de38823eff48b",
+    "test_blob": "3867c289517fd3c2ea8396c7e8bd377b37000881"
+  },
+  "logs": {
+    "cases.txt": "bfd7a14ad89fe234f6eadc5c94f4011541ad91a887f6c03aff1a8eac644d5aab",
+    "negative-readchars.txt": "5b757ed63f36c094000b32f3278a8c6dd4b7204d7fc058c052111e35b1a6a492",
+    "negative-build.txt": "a34ec648bd9ad09ddac6b3c5542efb4e73808b5a771710da9f20b0cba93f32ac",
+    "negative-configure.txt": "2b0e983a32074ed8b8de7085d2e648f672923c26110e3180a8ac5a07c1af499b",
+    "ctest.txt": "292fae31a5a0974e94fe41f970fb9bc6df7cf5cd978ae809645176e597624b4b",
+    "ctest-leak-check-unavailable.txt": "731536480f899723258c14143ec28c9c63832b154f5ae2fe4fc3e69e54bb709f",
+    "build.txt": "0e2f8f5c311667224ba7bc8fa9b67ecc8ac8786346dfe5a26d1800644b134045",
+    "configure.txt": "4a5e5e80fd63a2358724005577437600d092c3ff63f05856000375281c389c40",
+    "source-head.txt": "c28d0925b6c175c1bab6a51dd78014328d41cf5138b8be14ab24649c8aa8868c"
+  }
+}

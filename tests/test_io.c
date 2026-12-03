@@ -272,6 +272,20 @@ void test_file_exists(void)
     TEST_ASSERT_FALSE(logo_io_file_exists(&io, "test.txt"));
 }
 
+void test_file_exists_without_storage_capability(void)
+{
+    LogoIO isolated;
+    logo_io_init(&isolated, NULL, NULL, NULL);
+    TEST_ASSERT_FALSE(logo_io_file_exists(&isolated, "test.txt"));
+
+    LogoStorage unavailable = {0};
+    isolated.storage = &unavailable;
+    TEST_ASSERT_FALSE(logo_io_file_exists(&isolated, "test.txt"));
+    LogoStorageOps no_ops = {0};
+    unavailable.ops = &no_ops;
+    TEST_ASSERT_FALSE(logo_io_file_exists(&isolated, "test.txt"));
+}
+
 void test_open_file(void)
 {
     // Setup a mock stream to return
@@ -1393,6 +1407,7 @@ int main(void)
     RUN_TEST(test_prefix_management);
     RUN_TEST(test_resolve_path_with_parent_dir);
     RUN_TEST(test_file_exists);
+    RUN_TEST(test_file_exists_without_storage_capability);
     RUN_TEST(test_open_file);
     RUN_TEST(test_reader_writer_control);
     RUN_TEST(test_dribble);

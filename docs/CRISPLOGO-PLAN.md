@@ -84,6 +84,18 @@ currently has global state: do not advertise concurrent or reentrant sessions
 until they are actually supported. Preserve C11, 32-bit float semantics and
 the firmware's constrained memory budgets.
 
+**2026-12-03 implementation:** [PR #4](https://github.com/CrispStrobe/pico-logo/pull/4)
+supplies the initial synchronous Linux session library and adopts it in the
+explicit CLI paths. The [contract](HOST-SESSIONS.md) specifies borrowed
+devices, fresh interpreter state per run, session-local output IDs, latched
+cancellation, initialization/retirement callbacks and cooperative resource
+limits. Eighteen real same-process cases cover the lifecycle rather than
+resetting state through the existing test scaffold. See the
+[source-bound receipt](qualification/2026-12-03-host-sessions.md) for all
+results, recovered negative controls and platform limits. CL03 still needs
+an actual worker/browser implementation; blocking host calls, concurrency,
+input suspension and asynchronous message ownership are not implicitly solved.
+
 ### CL03 — WASM/browser runtime (P1; depends CL00/CL02)
 
 Compile the admitted C runtime to WASM with a small host adapter. Keep it off
@@ -199,7 +211,7 @@ Brickwright's existing curriculum model.
 
 | Platform | Initial status | Required work before a support claim |
 | --- | --- | --- |
-| Linux x64 CLI | Baseline source builds and simple programs run | CL01 batch behavior, full native tests and distributable artifact |
+| Linux x64 CLI / serial sessions | Initial CL00/CL01/CL02 host slices implemented | Preserve [CLI](HOST-CLI.md) and [session](HOST-SESSIONS.md) qualification; broader system-library/portability admission remains separate |
 | Linux ARM64 / ARMv7 | Candidate | Native build/run and host API qualification |
 | macOS ARM64 / x64 | Candidate | Real compiler/build/run, packaging and optional signing |
 | Windows x64 / ARM64 | Port work | Replace/adapt POSIX assumptions; real build/run and package |

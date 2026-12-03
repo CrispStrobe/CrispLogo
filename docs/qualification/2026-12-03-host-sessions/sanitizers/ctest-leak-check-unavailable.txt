@@ -1,0 +1,112 @@
+Test project /home/agent/logo-work-8871ef9a1848/pico-logo/build-tests-sanitize
+    Start 20: test_primitives_debug_control
+1/4 Test #20: test_primitives_debug_control ....***Failed    0.02 sec
+==402==LeakSanitizer has encountered a fatal error.
+==402==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==402==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 28: test_primitives_outside_world
+2/4 Test #28: test_primitives_outside_world ....***Failed    0.02 sec
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:701:test_print_number:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:702:test_print_word:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:703:test_print_list_no_outer_brackets:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:704:test_print_nested_list:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:705:test_print_multiple_args:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:706:test_pr_abbreviation:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:708:test_show_number:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:709:test_show_word:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:710:test_show_list_with_brackets:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:711:test_show_nested_list:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:712:test_show_empty_list:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:713:test_show_list_with_empty_list:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:715:test_print_empty_list:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:717:test_type_number_no_newline:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:718:test_type_word_no_newline:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:719:test_type_list_no_outer_brackets:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:720:test_type_multiple_args:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:721:test_type_then_print:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:722:test_type_empty_list:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:725:test_standout_word:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:726:test_standout_number:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:727:test_standout_list_no_outer_brackets:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:728:test_standout_nested_list:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:729:test_standout_empty_list:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:730:test_standout_empty_word:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:731:test_standout_can_be_printed:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:734:test_keyp_no_input_returns_false:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:735:test_keyp_with_input_returns_true:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:736:test_keydownp_reports_a_held_key:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:737:test_keydownp_follows_the_key_rather_than_a_buffer:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:738:test_keyhitp_reports_a_press_once:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:739:test_keyhitp_catches_a_tap_too_short_to_be_down:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:740:test_pollkeys_visits_the_hardware_once_per_call:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_primitives_outside_world.c:741:test_keydownp_rejects_a_non_number:PASS
+/home/agent/logo-work-8==404==LeakSanitizer has encountered a fatal error.
+==404==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==404==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 51: test_io
+3/4 Test #51: test_io ..........................***Failed    0.01 sec
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1406:test_init_defaults:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1407:test_prefix_management:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1408:test_resolve_path_with_parent_dir:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1409:test_file_exists:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1410:test_file_exists_without_storage_capability:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1411:test_open_file:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1412:test_reader_writer_control:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1413:test_dribble:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1414:test_dribble_input:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1415:test_file_operations:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1416:test_read_write_operations:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1417:test_hardware_wrappers:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1418:test_parse_network_address_valid:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1419:test_parse_network_address_invalid:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1420:test_is_network_address:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1421:test_network_timeout:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1422:test_check_pause_request:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1423:test_clear_pause_request:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1424:test_check_freeze_request:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1425:test_clear_freeze_request:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1426:test_close_all:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1427:test_get_open_by_index:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1428:test_is_network_stream:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1429:test_dir_exists:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1430:test_read_chars_operation:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1431:test_read_line_operation:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1432:test_key_available:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1433:test_write_line_operation:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1434:test_write_line_null_text:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1435:test_flush_operation:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1436:test_check_write_error:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1437:test_console_write:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1438:test_console_write_line:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1439:test_null_io_safety:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1440:test_resolve_path_relative_dotdot:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1441:test_resolve_path_buffer_too_small:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1442:test_resolve_path_prefix_no_trailing_slash:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1443:test_resolve_path_consecutive_slashes:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1444:test_open_already_open:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1445:test_open_max_files:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1446:test_open_no_storage:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1447:test_close_resets_reader_writer:PASS
+/home/agent/logo-work-8871ef9a1848/pico-logo/tests/test_io.c:1448==406==LeakSanitizer has encountered a fatal error.
+==406==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==406==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 89: test_host_session
+4/4 Test #89: test_host_session ................***Failed    0.02 sec
+==408==LeakSanitizer has encountered a fatal error.
+==408==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==408==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+
+0% tests passed, 4 tests failed out of 4
+
+Total Test time (real) =   0.07 sec
+
+The following tests FAILED:
+	 20 - test_primitives_debug_control (Failed)
+	 28 - test_primitives_outside_world (Failed)
+	 51 - test_io (Failed)
+	 89 - test_host_session (Failed)
+Errors while running CTest

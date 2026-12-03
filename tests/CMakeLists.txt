@@ -476,3 +476,10 @@ target_include_directories(test_mklfsimg PRIVATE
 )
 target_link_libraries(test_mklfsimg logo_devices)
 add_test(NAME test_mklfsimg COMMAND test_mklfsimg)
+
+# Real same-process hosted lifecycle tests: no test_scaffold reset between
+# session runs. A timeout protects CI if cooperative cancellation regresses.
+add_executable(test_host_session test_host_session.c unity.c)
+target_link_libraries(test_host_session PRIVATE logo_session)
+add_test(NAME test_host_session COMMAND test_host_session)
+set_tests_properties(test_host_session PROPERTIES TIMEOUT 20)

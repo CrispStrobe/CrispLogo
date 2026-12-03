@@ -1,0 +1,20 @@
+diff --git a/core/eval_steps.c b/core/eval_steps.c
+index 9d9cac7..a2d7619 100644
+--- a/core/eval_steps.c
++++ b/core/eval_steps.c
+@@ -234,10 +234,13 @@ Result LOGO_HOT(step_run_list)(Evaluator *eval, EvalOp *op)
+     // Check if at end of input
+     if (eval_at_end(eval))
+     {
+-        // List completed
++        // Empty loop bodies never enter eval_instruction, so they still need
++        // an interrupt point. Unwind through the normal list/loop cleanup.
++        LogoIO *io = primitives_get_io();
++        bool interrupted = io && logo_io_check_user_interrupt(io);
+         eval->token_source = op->saved_source;
+         op_stack_pop(eval->op_stack);
+-        return result_none();
++        return interrupted ? result_error(ERR_STOPPED) : result_none();
+     }
+ 
+     // Determine tail position for TCO

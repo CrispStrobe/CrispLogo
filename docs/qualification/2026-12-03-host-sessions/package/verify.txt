@@ -1,0 +1,47 @@
+{
+  "files": {
+    "README.md": {
+      "mode": "0644",
+      "sha256": "12db5aa194b7d4495d98160b7d72a6ce0e69cbba0567d14cb7923cd636f273ee",
+      "size": 1647
+    },
+    "bin/logo": {
+      "mode": "0755",
+      "sha256": "bc885d41b77144390e0521474d930ceace06e709c02bed4d863a779b29cef75b",
+      "size": 662392
+    },
+    "examples/hello.lgo": {
+      "mode": "0644",
+      "sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+      "size": 113
+    },
+    "licenses/littlefs-BSD-3-Clause.txt": {
+      "mode": "0644",
+      "sha256": "0cb4ff1daf5fdc1359c6a6ee3116092f08fc100c9d58b1b77ab17bfd801f856d",
+      "size": 1523
+    },
+    "licenses/pico-logo-MIT.txt": {
+      "mode": "0644",
+      "sha256": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
+      "size": 1072
+    }
+  },
+  "product": "pico-logo-host",
+  "schemaVersion": 1,
+  "source": {
+    "repository": "https://github.com/CrispStrobe/pico-logo",
+    "revision": "85c19ea8342c0f9b31285ab151e50d611fc4b50a",
+    "suppliedBinaryBuildAttested": false,
+    "worktreeDirty": false
+  },
+  "target": {
+    "interpreter": "/lib64/ld-linux-x86-64.so.2",
+    "neededSharedLibraries": [
+      "libm.so.6",
+      "libc.so.6"
+    ],
+    "platform": "linux-x86_64",
+    "systemLibrariesBundled": false,
+    "transitiveDependenciesAudited": false
+  }
+}

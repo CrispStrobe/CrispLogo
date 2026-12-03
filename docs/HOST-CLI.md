@@ -159,3 +159,13 @@ contracts. Golden scripts preserve the no-argument REPL. Independent process
 tests exercise explicit CLI success, failures, source/input isolation and
 limits; package tests extract, relocate and execute the real artifact and
 inject invalid contents. CI performs the same host checks before packaging.
+
+## Reusable hosted execution
+
+Explicit file/eval/batch modes now use the
+[serial session API](HOST-SESSIONS.md). Their command-line syntax, exit codes,
+stdin separation and no-startup-file behavior stay as described above. The
+CLI does not impose the library's optional poll/time/output limits by default.
+The no-argument REPL keeps its interactive, recovering workspace lifecycle.
+See the [session qualification receipt](qualification/2026-12-03-host-sessions.md)
+for the combined native and actual-process regressions.

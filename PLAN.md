@@ -21,7 +21,7 @@ text interpreter, not a desktop graphics runtime or a Logo compiler.
 | --- | --- | --- |
 | CL00 | Source, dependency and distribution admission | Initial Linux package implemented in PR #2. Fixed six-file inventory, MIT/BSD notices, original example and hashes; excluded inherited assets. Full SDK/other-target admission remains open. |
 | CL01 | Native command-line execution | Initial Linux implementation in PR #2. File/eval/batch inputs, separate program input, nonzero failures and deterministic startup; 39 actual-process tests pass. See [host guide](docs/HOST-CLI.md). |
-| CL02 | Portable host/session boundary | Planned after CL01. Explicit lifecycle, output/error callbacks, cancellation and repeated-run state; preserve C11/float and board memory limits. |
+| CL02 | Portable host/session boundary | Initial Linux hosted session implementation in PR #4. Fresh serial runs, tagged callbacks, latched Stop, resource limits and cleanup; see [session contract](docs/HOST-SESSIONS.md) and [qualification](docs/qualification/2026-12-03-host-sessions.md). |
 | CL03 | Browser/WASM interpreter | Planned after CL00/CL02. Pinned package, worker execution, Stop/restart, offline loading, and executed browser receipts. |
 | CL04 | Brickwright Code and turtle integration | Planned in Brickwright after the supplier is qualified. Authored source, import/export, examples, Controller output, turtle host and Stop behavior. |
 | CL05 | Source stepper/debugger | Planned. Procedure/source locations, step/continue/breakpoints and variable inspection, with cancellation and Code-tab acceptance. |
@@ -68,8 +68,8 @@ hosted CI result are recorded in the
 The host package contains a Linux x86-64 ELF executable and requires the
 host's loader, libc and libm; these are not bundled. No static-runtime,
 minimum-glibc, Windows/macOS, graphics, firmware-execution or browser claim
-follows from these Linux results. Next: CL02 lifecycle/cancellation and a
-reviewed browser/WASM adapter, followed by Brickwright consumer qualification.
+follows from these Linux results. The initial CL02 hosted session implementation is recorded below. Next: CL03
+browser/WASM adapter qualification, followed by Brickwright consumer qualification.
 
 ## Cross-repository boundaries
 
@@ -81,3 +81,34 @@ reviewed browser/WASM adapter, followed by Brickwright consumer qualification.
   add a Logo front end to any of them by implication.
 - The existing private Logo research corpus is an input inventory, not a
   distributable asset collection or an executed conformance result.
+
+## Hosted sessions checkpoint — 2026-12-03
+
+[PR #4](https://github.com/CrispStrobe/pico-logo/pull/4) adds the reusable
+`logo_session` C11 target and routes the existing explicit CLI modes through
+it. Each run initializes a fresh interpreter workspace; callbacks carry a
+session-local run ID, and a latched Stop survives `catch "error`. The host
+supplies input, time/randomness, optional storage and turtle operations
+through the existing device interfaces. Output-byte, cooperative-poll and
+elapsed-time limits are explicit. Active or nested execution is refused.
+
+The 18 same-process tests exercise repeated runs without the old test
+scaffold's automatic resets. They check state isolation, errors, empty
+infinite loops, caught Stop, stale IDs, reentry refusal, clocks, input,
+turtle callbacks, bounded output and file cleanup. The implementation also
+fixes missing cancellation polls for empty loops (B111), missing storage
+capability checks (B112), and negative `readchars` results (B113).
+
+The [qualification receipt](docs/qualification/2026-12-03-host-sessions.md)
+binds execution to remote source `85c19ea8342c0f9b31285ab151e50d611fc4b50a`
+and records the full native/CLI/package checks, focused sanitizers and
+meaningful negative controls. Initial work was interrupted by an execution
+host outage; the code was recovered from GitHub checkpoints and execution
+was replayed after recovery. Draft status during that interruption is not a
+completed acceptance claim.
+
+This is a synchronous, serial hosted contract. Device callbacks must return
+for cooperative Stop to progress. A future owned worker must still prove
+Stop/restart, disposal and stale-message refusal in a real browser. Core
+caches remain process-lived; no complete heap reclamation, reentrancy,
+rendered desktop graphics, new firmware target or compiler is claimed.

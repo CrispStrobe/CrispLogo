@@ -13,3 +13,6 @@
 
 int logo_host_batch_file(LogoIO *io, FILE *file, const char *name);
 int logo_host_batch_eval(LogoIO *io, const char *text);
+
+// Length-counted input detects embedded NUL bytes instead of truncating source.
+int logo_host_batch_eval_n(LogoIO *io, const char *text, size_t length, const char *name);

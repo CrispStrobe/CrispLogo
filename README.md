@@ -26,6 +26,19 @@ The [host guide](docs/HOST-CLI.md) explains program input, limits, native
 tests and the minimal Linux x86-64 package with MIT/BSD notices. This first
 host route is text-only; browser and graphical integration remain planned.
 
+## Embedding in a hosted application
+
+The native build also provides a C11 `logo_session` target. It runs a fresh
+Logo workspace for each execution and exposes tagged output/error callbacks,
+cooperative Stop, poll/time/output limits and cleanup. Input, clocks,
+randomness, storage and optional turtle operations use the existing device
+interfaces. The explicit CLI modes use this same execution lifecycle.
+
+See the [session API guide](docs/HOST-SESSIONS.md) for a C example and the
+[qualification receipt](docs/qualification/2026-12-03-host-sessions.md) for
+executed Linux evidence. Sessions are synchronous and serial; browser/worker
+and graphical UI integration remain separate stages.
+
 ## Upstream PicoCalc overview
 
 **A complete Logo machine for the [PicoCalc](https://www.clockworkpi.com/picocalc).**

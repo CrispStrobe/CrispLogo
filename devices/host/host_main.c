@@ -16,7 +16,7 @@
 #include "devices/host/host_console.h"
 #include "devices/host/host_storage.h"
 #include "devices/host/host_hardware.h"
-#include "devices/host/host_batch.h"
+#include "devices/host/host_session.h"
 #include "core/memory.h"
 #include "core/lexer.h"
 #include "core/eval.h"
@@ -36,6 +36,52 @@ static void usage(FILE *stream)
           "File and --eval programs read program input from stdin.\n"
           "Exit status: 0 success, 1 execution/source error, 2 usage error.\n",
           stream);
+}
+
+static int run_explicit(LogoConsole *console, LogoStorage *storage,
+                        LogoHardware *hardware, const char *eval_source,
+                        const char *filename, bool source_stdin)
+{
+    logo_host_console_set_batch(console, source_stdin);
+    LogoSessionOptions options = {
+        .console = console, .storage = storage, .hardware = hardware,
+        .prefix = "./",
+    };
+    LogoSession *session = logo_session_create(&options);
+    if (!session)
+    {
+        fputs("Failed to create execution session\n", stderr);
+        return EXIT_FAILURE;
+    }
+
+    int status = EXIT_SUCCESS;
+    LogoSessionResult result;
+    if (eval_source)
+    {
+        result = logo_session_eval(session, eval_source, strlen(eval_source), "<eval>");
+        status = result.status == LOGO_SESSION_OK ? EXIT_SUCCESS : EXIT_FAILURE;
+    }
+    else
+    {
+        FILE *source = source_stdin ? stdin : fopen(filename, "rb");
+        if (!source)
+        {
+            fprintf(stderr, "%s: %s\n", filename, strerror(errno));
+            status = EXIT_FAILURE;
+        }
+        else
+        {
+            result = logo_session_file(session, source, source_stdin ? "<stdin>" : filename);
+            status = result.status == LOGO_SESSION_OK ? EXIT_SUCCESS : EXIT_FAILURE;
+            if (!source_stdin && fclose(source) != 0)
+            {
+                fprintf(stderr, "%s: Error closing source\n", filename);
+                status = EXIT_FAILURE;
+            }
+        }
+    }
+    logo_session_destroy(session);
+    return status;
 }
 
 int main(int argc, char **argv)
@@ -91,94 +137,74 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
-    // Initialise the I/O manager
-    LogoIO io;
-    logo_io_init(&io, console, storage, hardware);
-    snprintf(io.prefix, sizeof io.prefix, "%s", batch ? "./" : "/Logo/");
-    
-    // Initialise Logo subsystems
-    logo_mem_init();
-    primitives_init();
-    procedures_init();
-    variables_init();
-    primitives_set_io(&io);
-
     int status = EXIT_SUCCESS;
     if (batch)
     {
-        logo_host_console_set_batch(console, source_stdin);
-        primitives_debug_set_interactive(false);
-        if (eval_source)
+        status = run_explicit(console, storage, hardware, eval_source, filename, source_stdin);
+    }
+    else
+    {
+        // Initialise the I/O manager
+        LogoIO io;
+        logo_io_init(&io, console, storage, hardware);
+        snprintf(io.prefix, sizeof io.prefix, "%s", "/Logo/");
+
+        // Initialise Logo subsystems
+        logo_mem_init();
+        primitives_init();
+        procedures_init();
+        variables_init();
+        primitives_set_io(&io);
+
+        // Load startup file if it exists (uses default prefix)
+        if (logo_io_file_exists(&io, "startup"))
         {
-            status = logo_host_batch_eval(&io, eval_source);
-        }
-        else
-        {
-            FILE *source = source_stdin ? stdin : fopen(filename, "rb");
-            if (!source)
+            Lexer startup_lexer;
+            Evaluator startup_eval;
+            lexer_init(&startup_lexer, "load \"startup");
+            eval_init(&startup_eval, &startup_lexer);
+            Result r = eval_instruction(&startup_eval);
+            if (r.status == RESULT_ERROR)
             {
-                fprintf(stderr, "%s: %s\n", filename, strerror(errno));
-                status = EXIT_FAILURE;
+                logo_io_write_line(&io, error_format(r));
             }
-            else
+        }
+
+        // Print welcome banner (suppressed when scripted via a pipe/file)
+        if (console->interactive)
+        {
+            logo_io_write_line(&io, "Copyright 2025-2026 Blair Leduc");
+            logo_io_write_line(&io, "Welcome to Pico Logo.");
+        }
+
+        // Run the main REPL in a loop (empty prefix for top level)
+        // throw "toplevel exits the current REPL, but we restart it
+        // Only exit on EOF (Ctrl+D on host)
+        while (true)
+        {
+            ReplState repl;
+            if (!repl_init(&repl, &io, REPL_FLAGS_FULL, ""))
             {
-                status = logo_host_batch_file(&io, source,
-                                              source_stdin ? "<stdin>" : filename);
-                if (!source_stdin && fclose(source) != 0)
-                {
-                    fprintf(stderr, "%s: Error closing source\n", filename);
-                    status = EXIT_FAILURE;
-                }
+                logo_io_write_line(&io, "Out of memory");
+                break;
             }
-        }
-    }
+            Result r = repl_run(&repl);
+            repl_cleanup(&repl);
 
-    // Load startup file if it exists (uses default prefix)
-    if (!batch && logo_io_file_exists(&io, "startup"))
-    {
-        Lexer startup_lexer;
-        Evaluator startup_eval;
-        lexer_init(&startup_lexer, "load \"startup");
-        eval_init(&startup_eval, &startup_lexer);
-        Result r = eval_instruction(&startup_eval);
-        if (r.status == RESULT_ERROR)
-        {
-            logo_io_write_line(&io, error_format(r));
+            // Exit on EOF, restart on throw "toplevel or other
+            if (r.status == RESULT_EOF)
+            {
+                break;
+            }
+            // Otherwise (throw "toplevel), just restart the REPL
+            // Workspace is preserved
         }
-    }
 
-    // Print welcome banner (suppressed when scripted via a pipe/file)
-    if (console->interactive)
-    {
-        logo_io_write_line(&io, "Copyright 2025-2026 Blair Leduc");
-        logo_io_write_line(&io, "Welcome to Pico Logo.");
-    }
-
-    // Run the main REPL in a loop (empty prefix for top level)
-    // throw "toplevel exits the current REPL, but we restart it
-    // Only exit on EOF (Ctrl+D on host)
-    while (!batch)
-    {
-        ReplState repl;
-        if (!repl_init(&repl, &io, REPL_FLAGS_FULL, ""))
-        {
-            logo_io_write_line(&io, "Out of memory");
-            break;
-        }
-        Result r = repl_run(&repl);
-        repl_cleanup(&repl);
-        
-        // Exit on EOF, restart on throw "toplevel or other
-        if (r.status == RESULT_EOF)
-        {
-            break;
-        }
-        // Otherwise (throw "toplevel), just restart the REPL
-        // Workspace is preserved
+        logo_io_cleanup(&io);
+        primitives_set_io(NULL);
     }
 
     // Cleanup
-    logo_io_cleanup(&io);
     logo_host_hardware_destroy(hardware);
     logo_host_storage_destroy(storage);
     logo_host_console_destroy(console);
