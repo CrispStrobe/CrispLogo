@@ -205,7 +205,7 @@ static Result prim_readchars(Evaluator *eval, int argc, Value *args)
         free(buffer);
         return result_error(ERR_STOPPED);
     }
-    if (read_count == 0)
+    if (read_count <= 0)
     {
         free(buffer);
         return result_ok(value_list(NODE_NIL)); // Empty list on EOF

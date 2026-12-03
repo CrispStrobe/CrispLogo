@@ -473,6 +473,29 @@ void test_readchars_eof_returns_empty_list(void)
     TEST_ASSERT_TRUE(mem_is_nil(r.value.as.node));
 }
 
+static int readchars_negative_result(LogoStream *stream, char *buffer, int count)
+{
+    UNUSED(stream); UNUSED(buffer); UNUSED(count);
+    return LOGO_STREAM_EOF;
+}
+
+void test_readchars_negative_stream_result_is_empty_list(void)
+{
+    // The stream contract allows -1. It must not become buffer[-1] or a
+    // negative atom length (run this regression under AddressSanitizer too).
+    LogoStream *reader = primitives_get_io()->reader;
+    const LogoStreamOps *saved_ops = reader->ops;
+    LogoStreamOps failed_ops = *saved_ops;
+    failed_ops.read_chars = readchars_negative_result;
+    reader->ops = &failed_ops;
+    Result r = eval_string("readchars 5");
+    reader->ops = saved_ops;
+
+    TEST_ASSERT_EQUAL(RESULT_OK, r.status);
+    TEST_ASSERT_TRUE(value_is_list(r.value));
+    TEST_ASSERT_TRUE(mem_is_nil(r.value.as.node));
+}
+
 void test_readchars_invalid_count(void)
 {
     set_mock_input("test");
@@ -727,6 +750,7 @@ int main(void)
     RUN_TEST(test_rcs_abbreviation);
     RUN_TEST(test_readchars_partial_read);
     RUN_TEST(test_readchars_eof_returns_empty_list);
+    RUN_TEST(test_readchars_negative_stream_result_is_empty_list);
     RUN_TEST(test_readchars_invalid_count);
     RUN_TEST(test_readchars_negative_count);
     
