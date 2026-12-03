@@ -1,0 +1,222 @@
+# Portable Logo / CrispLogo scope
+
+Approved scope recorded 2026-12-03, before implementation. This document turns
+the proposed portable Logo runtime and later compiler work into independent,
+testable items. The implementation home is the owner's existing
+[`CrispStrobe/pico-logo`](https://github.com/CrispStrobe/pico-logo) fork.
+
+## 1. Baseline and licensing boundary
+
+Initial source: Blair Leduc's Pico Logo at
+`9fc26ed547e9d5153a3cc8b415e81e6460536287`, identical to the fork's initial
+`main`. The interpreter is C11 and MIT-licensed; bundled littlefs has its own
+BSD-3-Clause notice. Preserve both notices. The native host build is text-only
+and uses POSIX host facilities. Upstream RP2350 support does not establish a
+Windows, browser, RP2040 or AVR port.
+
+The repository root license is not a blanket grant for every file. For
+example, `docs/DungeonsOfDaggorath/PROVENANCE.md` explicitly records that a
+historical grant does not establish downstream distribution permission, and
+historical game source and xkcd material also occur in the repository. The
+inherited `dist.sh` builds a filesystem image from the whole `logo/` tree.
+**Do not use that image as the permissive portable runtime distribution.**
+
+CL00 owns an explicit packaging allowlist and notice inventory, using core,
+selected host/device code and reviewed dependencies only. Excluded inherited
+material remains identifiable in source history; it does not enter new
+runtime archives, browser payloads, bundled lessons or firmware images merely
+because it is checked in. Separate build tools from redistributed runtime
+dependencies, and inspect each selected target's SDK libraries as it is added.
+Normal product paths must contain no NC or copyleft runtime, source, examples,
+fonts or assets. Optional external reference tools may be used for testing
+without being bundled or linked into that path.
+
+Joshua Bell's [`jslogo`](https://github.com/inexorabletash/jslogo) at
+`26dfcac41daa4477182ce7c1a00acbd913ab5fd5` is an Apache-2.0 candidate for an
+independent browser implementation or comparison reference. Admission still
+requires a file/dependency provenance check, including attributed snippets,
+and a strict-CSP check. It is not automatically equivalent to the LCSI-derived
+Pico dialect. Prefer one qualified C runtime across native/WASM hosts unless
+the alternative demonstrates a concrete advantage; do not silently maintain
+two incompatible production languages under one profile.
+
+## 2. Scoped delivery and acceptance
+
+### CL00 — Runtime and package admission (P0)
+
+Record exact supplier revisions, selected files and licenses. Build a minimal
+portable artifact that contains only the executable or selected source,
+notices, and original reviewed examples. Acceptance: unpacked file inventory
+and hashes match the manifest; required notices are present; forbidden or
+unreviewed paths are absent; build-only tools are listed separately. A test
+which injects an unapproved path must fail the package check.
+
+### CL01 — Native CLI (P0; first implementation)
+
+Add explicit execution modes suitable for shell tools and future integration:
+evaluate source text, run a source file, and read a source stream. Retain the
+interactive REPL's existing prompts and recovery mode. Batch execution does
+not read an ambient startup file. Keep source input distinct from runtime
+`readword`/`readlist` input when a file or expression supplies the source.
+
+Program output goes to stdout. Usage, source-read, parse and evaluation errors
+go to stderr and return a nonzero process status; successful execution returns
+zero. Stop after the first uncaught batch error. Unfinished procedures/lists,
+too-long input and stream read failures must not be reported as success or
+silently truncated. Preserve filenames in host diagnostics where available.
+
+Acceptance uses the actual built executable, not an output-only mock: file,
+expression and stdin success; recursive procedures/dynamic scope/list results;
+program input; unknown procedures; divide by zero; incomplete input; missing
+files; startup isolation; and a failing source followed by an observable
+statement which must not run. Run all native unit tests and inherited e2e
+tests. The initial local target is Linux x64; macOS/Windows/ARM support needs
+its own build and run result.
+
+### CL02 — Host/session contract (P1; depends CL01)
+
+Separate reusable initialization, execution and cleanup from the CLI only as
+needed by real consumers. Define output, errors, input, time/randomness,
+turtle operations, stop requests and resource limits through the existing
+device abstraction. Verify two successive sessions, error recovery, stop of
+a nonterminating program and no stale output after a run is retired. The core
+currently has global state: do not advertise concurrent or reentrant sessions
+until they are actually supported. Preserve C11, 32-bit float semantics and
+the firmware's constrained memory budgets.
+
+### CL03 — WASM/browser runtime (P1; depends CL00/CL02)
+
+Compile the admitted C runtime to WASM with a small host adapter. Keep it off
+the UI thread in an owned worker. Pin and hash all loader/runtime files,
+preserve notices, and support offline loading with a clear missing-package
+diagnostic. Acceptance: real browser execution and turtle output, source
+errors, bounded output, Stop on an infinite loop, immediate restart, route
+changes, disposal, and no stale messages or filesystem leakage across runs.
+Node-only WASM execution is useful intermediate evidence, not browser proof.
+
+### CL04 — Brickwright Code and turtle integration (P0 consumer; depends CL03)
+
+Brickwright owns profile registration, language selection, source documents,
+import/export and examples. A distinct permissive Logo profile preserves the
+existing optional Berkeley Logo DOS guest. Run targets Controller/turtle
+output with existing run/stop ownership and source autosave. Define geometry,
+heading, origin, pen state, multiple turtles and screen modes explicitly.
+Acceptance includes a square with independently checked edges, pen-up gaps,
+recursion, edited-source rerun, save/reopen, error display, cancellation and
+existing profile regressions. Do not mark the profile available before its
+supplier package and end-to-end route are qualified.
+
+### CL05 — Source stepper and debugger (P1; depends CL02/CL04)
+
+Expose source locations and procedure frames; implement step, continue,
+breakpoints and variable inspection inside the Code tab. Procedure/list
+evaluation and dynamic variables need clear source attribution. Acceptance:
+steps visibly correspond to authored lines, nested calls and errors identify
+their source, and Stop/restart never resumes a retired execution.
+
+### CL06 — Native graphics and desktop packages (P1; depends CL00/CL02)
+
+Add an SDL host adapter for turtle graphics, keyboard/mouse and optional audio
+without pulling platform UI into `core/`. Preserve the text-only CLI. First
+qualify Linux, then macOS and Windows builds and architectures independently.
+Acceptance: rendered geometry and input behavior, clean quit, restart,
+relocatable install, notice completeness and execution on each claimed host.
+Signing/notarization and installer polish follow working artifacts.
+
+### CL07 — GPIO, sensors and robot host adapters (P1)
+
+Use explicit capabilities and the common device contract. Unsupported
+operations produce useful diagnostics. Start with simulated GPIO/sensors and
+a deterministic robot/turtle adapter in Brickwright, then measured firmware
+and physical-board runs. Include pin ownership, reset/Stop state and resource
+limits; no blanket promise that every primitive fits every board.
+
+### CL08 — Compatibility and corpus curation (P0/P1)
+
+Keep Pico Logo's language reference authoritative; document differences from
+Berkeley/jslogo (dynamic scope, higher-order inputs, numbers, arrays, list
+mutation and tail calls). Start with original permissive fixtures and reviewed
+Pico tests. Optional independent interpreters are references, not dependencies
+of distributed execution.
+
+The private research corpus initially reports 2,286 files: 3 permissive, 272
+copyleft, 2,011 unclear. Its broad `.l` collection includes 1,755 non-Logo Lisp
+files among 2,010 RosettaCodeData entries. Curate by actual language/content
+and preserve exclusions/provenance before quoting a compatibility percentage.
+No bulk publication or vendoring of that corpus is authorized by this scope.
+Three candidates from MIT `rtoal/ple` at
+`eb6af6b549121c3fa39f570624f156548fe2a139` are `logo/hello.lgo`,
+`logo/clockhands.lgo` and `logo/triple.lgo`; review and execute them from their
+public source with its notice before admission.
+
+Acceptance: each admitted fixture has an explicit license/source and expected
+behavior; each dialect exclusion or unsupported program has a reason;
+coverage reports state both the selected denominator and execution mode.
+Fixing a discovered interpreter defect requires a focused failing regression
+and an entry in `docs/bugs.md`.
+
+### CL09 — Standalone application bundling (P1; depends CL00/CL06)
+
+Bundle a program with a qualified native or offline WASM runtime and its
+assets, input contract and notices. Qualify reproducible package identity,
+relocation and execution without a development checkout. Describe it as an
+interpreter bundle; an executable file alone is not evidence of Logo-to-native
+compilation.
+
+### CL10 / CL11 — Compiler experiments (P2; design gate)
+
+CL10 explores Logo-to-JavaScript; CL11 explores Logo-to-C99. Specify an initial
+subset before implementing either backend: procedures, locals/dynamic name
+resolution, numeric behavior, strings/lists, control flow and host calls.
+Choose how runtime procedure definitions and `run` on constructed lists are
+handled, and reject unsupported cases at the authored source location.
+
+Acceptance: execute the same permissive semantic corpus through interpreter
+and generated code, compare results/errors, and reject out-of-subset inputs
+instead of silently changing semantics. Native object/binary generation needs
+target ABI and runtime evidence. ACK, CrispBASIC and Cowgol may supply existing
+qualified build/packaging contracts, but none is a Logo frontend merely by
+association. A full optimizing Logo compiler is not the first milestone.
+
+### CL12 — Compact bytecode and constrained targets (P3; research)
+
+Measure a small runtime/subset before designing a bytecode VM or firmware
+compiler. Static limits, float support, stack usage, code/data size, file I/O
+and turtle capabilities are part of each profile. Acceptance requires a real
+compiled/linked image and executed workload under the named hardware or
+emulator, with explicit limitations. Do not infer fit from CPU instruction
+set support alone.
+
+### CL13 — Academy lessons (P1 consumer)
+
+Use original or explicitly permissive lessons progressing through turtle
+geometry, loops, procedures, recursion, list processing and robotics. Track
+source/asset attribution independently from runtime licensing. Validate every
+shipped example on its named profile, keep import/edit/save flows, and reuse
+Brickwright's existing curriculum model.
+
+## 3. Platform qualification tiers
+
+| Platform | Initial status | Required work before a support claim |
+| --- | --- | --- |
+| Linux x64 CLI | Baseline source builds and simple programs run | CL01 batch behavior, full native tests and distributable artifact |
+| Linux ARM64 / ARMv7 | Candidate | Native build/run and host API qualification |
+| macOS ARM64 / x64 | Candidate | Real compiler/build/run, packaging and optional signing |
+| Windows x64 / ARM64 | Port work | Replace/adapt POSIX assumptions; real build/run and package |
+| Browser / WASM / Web Worker | Planned | CL02/CL03 plus actual browser evidence |
+| PWA / Tauri | Consumer packaging planned | Qualified browser/native runtime, lifecycle and offline checks |
+| RP2350 Pico 2 / Pico 2 W / Pico Plus 2 W | Existing upstream board presets | Preserve builds; separately audit firmware dependencies and filesystem contents |
+| ESP32 / C3 / S3, STM32, micro:bit v2, PyBadge | Candidates | Device adapters, SDK/license review and measured RAM/flash; individual qualification |
+| RP2040 / ESP8266 | Constrained research | Current RP2350 memory use is not evidence of fit; reduce/measure profile first |
+| AVR Uno/Nano, STC89C52RC, Z80/8080 CP/M, 6502, DOS 8086/186/286 | Subset/VM research | CL12 with explicit memory/runtime contract, emitted image and real/emulated run |
+
+## 4. First implementation and saving policy
+
+Merge scope first in this fork and Brickwright's plans. Begin CL01 with an
+actual failing process regression, then implement the minimum batch interface
+and rerun the complete native suite. Save coherent code/test/documentation
+checkpoints to the fork remotely, preserving exact source identity. Before
+merging, recheck incoming branches/PRs, the candidate diff, current default
+head and applicable CI; never force-move another writer's work or relax a
+gate. Record observed build and execution results, with remaining gaps, in
+PLAN.md and an appended dated roadmap entry.

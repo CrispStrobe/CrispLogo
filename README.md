@@ -1,5 +1,14 @@
 # Pico Logo
 
+> This is the `CrispStrobe/pico-logo` fork. The portable Logo work discussed as
+> **CrispLogo** is scoped in [PLAN.md](PLAN.md) and the
+> [portable runtime and compiler roadmap](docs/CRISPLOGO-PLAN.md). The existing
+> PicoCalc implementation and upstream documentation follow below. Desktop
+> graphics, browser integration and compiler targets remain planned until
+> their individual acceptance checks pass. Portable distributions use an
+> explicit license-reviewed file set; the inherited games/assets are not
+> automatically included by the root MIT license.
+
 **A complete Logo machine for the [PicoCalc](https://www.clockworkpi.com/picocalc).**
 
 <!-- SHOT: hero -->
