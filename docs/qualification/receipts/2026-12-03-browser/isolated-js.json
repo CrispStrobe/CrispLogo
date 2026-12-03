@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-12-03 21:42:57 UTC",
+  "scope": "Isolated JavaScript owner-contract tests; not Node, WebAssembly, real Worker, DOM, browser, or hosted CI qualification",
+  "sources": {
+    "implementation_commit": "1555a76f571125ca83e637f562e58fa3da4cbf6e",
+    "session_blob": "850a1280b04cbc4e439676b72c960357c7880a29",
+    "protocol_blob": "e6724a0e9ceb8583edef0f0226edf14105ca6ca2",
+    "tests_commit": "a2c53bc925d9176ff03e73e5f413f71d132d1ed2",
+    "tests_blob": "7ea915b6af6947ba1757a722daf82bfa8ef72edf",
+    "tests_path": "tests/test_browser_session.mjs"
+  },
+  "runtime": "functions.exec isolated V8",
+  "adapters": [
+    "Strip static ESM import/export declarations and inject the exact dependency exports.",
+    "Replace import.meta-based default worker URL with an inert fixture URL; all workers use the test fake factory.",
+    "Implement UTF-8 TextEncoder, JSON plain-data structuredClone, setImmediate via setTimeout(0), and the used node:test/assert operations.",
+    "Execute tests serially with their cleanup hooks and a 2500 ms fallback deadline.",
+    "Repository test bodies remain unchanged."
+  ],
+  "results": [
+    {
+      "name": "source waits for ready; ordinary output and success belong to the run",
+      "status": "passed"
+    },
+    {
+      "name": "second run is refused while the owner awaits readiness",
+      "status": "passed"
+    },
+    {
+      "name": "Stop before ready terminates synchronously and permits immediate replacement",
+      "status": "passed"
+    },
+    {
+      "name": "Stop during execution ignores even a forged current envelope from the retired owner",
+      "status": "passed"
+    },
+    {
+      "name": "normal completion reuses a worker and rejects previous request and native IDs",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate and out-of-order sequences cannot publish output",
+      "status": "passed"
+    },
+    {
+      "name": "dispose retires an active worker once, refuses late output and permanently rejects run",
+      "status": "passed"
+    },
+    {
+      "name": "dispose before ready settles the pending run and prevents late startup",
+      "status": "passed"
+    },
+    {
+      "name": "invalid input is rejected before execution and limits count UTF-8 bytes",
+      "status": "passed"
+    },
+    {
+      "name": "worker initialization errors settle the owner and retire its worker",
+      "status": "passed"
+    },
+    {
+      "name": "initialization deadline settles and terminates an unresponsive worker",
+      "status": "passed"
+    },
+    {
+      "name": "parent execution deadline terminates a worker that sends no completion",
+      "status": "passed"
+    },
+    {
+      "name": "console budget counts aggregate UTF-8 bytes separately from message capacity",
+      "status": "passed"
+    },
+    {
+      "name": "turtle budget applies even when no console bytes are produced",
+      "status": "passed"
+    },
+    {
+      "name": "message count limits many individually small valid envelopes",
+      "status": "passed"
+    },
+    {
+      "name": "wire-byte budget aggregates valid batches independently of console limit",
+      "status": "passed"
+    },
+    {
+      "name": "misreported UTF-8 event bytes are malformed rather than free output",
+      "status": "passed"
+    },
+    {
+      "name": "an oversized event-count batch is refused before any event delivery",
+      "status": "passed"
+    },
+    {
+      "name": "an oversized wire batch is malformed even below the total queue budget",
+      "status": "passed"
+    },
+    {
+      "name": "stop inside the loading observer prevents source dispatch",
+      "status": "passed"
+    },
+    {
+      "name": "dispose inside the loading observer prevents source dispatch",
+      "status": "passed"
+    },
+    {
+      "name": "stop inside the running observer prevents source dispatch",
+      "status": "passed"
+    },
+    {
+      "name": "dispose inside the running observer prevents source dispatch",
+      "status": "passed"
+    },
+    {
+      "name": "a failed native worker result retires the worker and the next run restarts immediately",
+      "status": "passed"
+    }
+  ],
+  "mutations": [
+    {
+      "control": "worker-termination-removed",
+      "tests": [
+        {
+          "name": "Stop before ready terminates synchronously and permits immediate replacement",
+          "status": "failed",
+          "error": "Error: termination occurs before stop returns: 0 !== 1"
+        },
+        {
+          "name": "dispose retires an active worker once, refuses late output and permanently rejects run",
+          "status": "failed",
+          "error": "Error: equal: 0 !== 1"
+        }
+      ]
+    },
+    {
+      "control": "retired-owner-and-generation-guard-removed",
+      "tests": [
+        {
+          "name": "Stop during execution ignores even a forged current envelope from the retired owner",
+          "status": "failed",
+          "error": "Error: assertion failed"
+        }
+      ]
+    },
+    {
+      "control": "native-id-equality-guard-removed",
+      "tests": [
+        {
+          "name": "normal completion reuses a worker and rejects previous request and native IDs",
+          "status": "failed",
+          "error": "Error: assertion failed"
+        }
+      ]
+    },
+    {
+      "control": "turtle-cap-removed",
+      "tests": [
+        {
+          "name": "turtle budget applies even when no console bytes are produced",
+          "status": "failed",
+          "error": "Error: equal: \"parent-timeout\" !== \"parent-turtle-budget\""
+        }
+      ]
+    }
+  ],
+  "adapter_async_function_body": "\nclass Utf8Encoder {\n  encode(text) {\n    const bytes = [];\n    for (const char of String(text)) {\n      let cp = char.codePointAt(0);\n      if (cp >= 0xd800 && cp <= 0xdfff) cp = 0xfffd;\n      if (cp <= 0x7f) bytes.push(cp);\n      else if (cp <= 0x7ff) bytes.push(0xc0 | (cp >> 6), 0x80 | (cp & 63));\n      else if (cp <= 0xffff) bytes.push(0xe0 | (cp >> 12), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));\n      else bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));\n    }\n    return Uint8Array.from(bytes);\n  }\n}\nconst protocolBody = protocolSource.replace(/^export /gm, '');\nconst deps = new Function('TextEncoder', protocolBody + '; return {PROTOCOL, normalizeLimits, byteLength, wireBytes, validNativeId, nextNativeId, validTurtle};')(Utf8Encoder);\nconst sessionBody = sessionSource.replace(/^import .*\\n/gm, '').replace(/^export /gm, '')\n  .replace(\"new URL('./worker.mjs', import.meta.url)\", \"'https://fixture.invalid/web/worker.mjs'\");\nconst Session = new Function('deps', 'setTimeout', 'clearTimeout',\n  'const {PROTOCOL, normalizeLimits, byteLength, wireBytes, validNativeId, nextNativeId, validTurtle} = deps;\\n' +\n  sessionBody + '; return LogoBrowserSession;')(deps, setTimeout, clearTimeout);\nconst tests = [];\nconst test = (name, options, callback) => tests.push({name, callback: typeof options === 'function' ? options : callback});\nconst fail = message => { throw new Error(message || 'assertion failed'); };\nconst assert = {\n  ok: (actual, message) => { if (!actual) fail(message); },\n  equal: (actual, expected, message) => { if (!Object.is(actual, expected)) fail((message || 'equal') + ': ' + JSON.stringify(actual) + ' !== ' + JSON.stringify(expected)); },\n  notEqual: (actual, expected, message) => { if (Object.is(actual, expected)) fail(message || 'unexpected equality'); },\n  rejects: async (promise, expected) => {\n    try { await promise; } catch (error) {\n      if (expected instanceof RegExp && !expected.test(String(error.message))) fail('rejection message did not match: ' + error.message);\n      return;\n    }\n    fail('expected a rejected Promise');\n  },\n};\nnew Function('test', 'assert', 'LogoBrowserSession', 'TextEncoder', 'structuredClone', 'setImmediate',\n  testSource.replace(/^import .*\\n/gm, ''))(test, assert, Session, Utf8Encoder,\n    value => JSON.parse(JSON.stringify(value)), callback => setTimeout(callback, 0));\nconst results = [];\nfor (const item of tests) {\n  const cleanups = [];\n  let timeout;\n  try {\n    await Promise.race([\n      item.callback({after: cleanup => cleanups.push(cleanup)}),\n      new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('adapter test deadline')), 2500); })\n    ]);\n    results.push({name: item.name, status: 'passed'});\n  } catch (error) {\n    results.push({name: item.name, status: 'failed', error: String(error.stack || error)});\n  } finally {\n    clearTimeout(timeout);\n    for (const cleanup of cleanups) { try { await cleanup(); } catch {} }\n  }\n}\nreturn results;\n",
+  "regression_control": {
+    "session_blob": "372be7bc0cebfc9e2d85d0dd168f1ba5481781c1",
+    "description": "Actual preceding implementation lacks failed-worker retirement",
+    "results": [
+      {
+        "name": "a failed native worker result retires the worker and the next run restarts immediately",
+        "status": "failed",
+        "error": "Error: failed worker must not be reused: 0 !== 1\n    at fail (eval at <anonymous> (exec_main.mjs:27:11), <anonymous>:27:33)\n    at Object.equal (eval at <anonymous> (exec_main.mjs:27:11), <anonymous>:30:77)\n    at Object.eval [as callback] (eval at <anonymous> (eval at <anonymous> (exec_main.mjs:27:11)), <anonymous>:429:12)\n    at async eval (eval at <anonymous> (exec_main.mjs:27:11), <anonymous>:48:5)\n    at async exec_main.mjs:28:14"
+      }
+    ]
+  }
+}

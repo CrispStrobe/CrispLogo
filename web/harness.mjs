@@ -12,6 +12,7 @@ const turtle = new TurtleCanvas(element('canvas'), element('turtle'));
 const initialSource = source.value;
 let session;
 let viewGeneration = 0;
+let runSequence = 0;
 
 function createSession() {
   const view = ++viewGeneration;
@@ -39,16 +40,18 @@ session = createSession();
 element('run').addEventListener('click', async () => {
   const owned = session;
   const view = viewGeneration;
+  const run = ++runSequence;
+  delete status.dataset.result;
   output.textContent = errors.textContent = '';
   try {
     const result = await owned.run(source.value, {input: input.value});
-    if (view !== viewGeneration) return;
+    if (view !== viewGeneration || run !== runSequence) return;
     status.textContent = {ok: 'Complete', error: 'Error', cancelled: 'Stopped', limit: 'Limit reached'}[result.status];
     status.dataset.result = result.status;
     if (result.message) errors.textContent += result.message + '\n';
     if (result.status === 'limit') errors.textContent += 'Execution stopped at the ' + result.reason + ' limit.\n';
   } catch (error) {
-    if (view !== viewGeneration) return;
+    if (view !== viewGeneration || run !== runSequence) return;
     status.textContent = 'Error';
     errors.textContent = String(error.message);
   }

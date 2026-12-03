@@ -133,7 +133,10 @@ export class LogoBrowserSession {
           if (active.outputBytes > this.limits.outputBytes) { this._finish('limit', {reason: 'parent-output-budget'}, true); return; }
         } else { this._finish('error', {reason: 'invalid-event'}, true); return; }
         try { this.onEvent({...event, generation: owner.generation, requestId: active.requestId, nativeRunId: active.nativeRunId}); }
-        catch (error) { this._finish('error', {reason: 'event-handler', message: String(error.message).slice(0, 512)}, true); return; }
+        catch (error) {
+          if (this._active === active && this._owner === owner) this._finish('error', {reason: 'event-handler', message: String(error.message).slice(0, 512)}, true);
+          return;
+        }
         if (this._active !== active || this._owner !== owner) return;
       }
       return;

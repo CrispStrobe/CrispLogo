@@ -89,8 +89,12 @@ def discover_inputs(emcc, sources, common, env):
         _, dependencies = line.split(":", 1)
         for name in shlex.split(dependencies):
             path = Path(name)
-            if path.is_absolute():
-                name = str(path.relative_to(ROOT))
+            full = path if path.is_absolute() else ROOT / path
+            # Compiler dependencies may contain ../ from quoted includes.
+            # Normalize only compiler output; manifest paths remain strict.
+            if any(part.is_symlink() for part in (full, *full.parents)):
+                raise ValueError(f"symlink in compiler input: {name}")
+            name = str(full.resolve().relative_to(ROOT))
             local_input(name)
             names.add(name)
     names.update(("scripts/build_wasm.py", "devices/wasm/sources.json"))
@@ -162,6 +166,8 @@ def main():
     map_path = work / "pico-logo.link.map"
     map_text = map_path.read_text()
     linked_archives = sorted(set(re.findall(r"([^\s()]+\.a)\(", map_text)))
+    if not linked_archives:
+        raise ValueError("link map has no recognized archive members; inspect the actual link before admission")
     linked_inputs = []
     for archive in linked_archives:
         path = Path(archive)

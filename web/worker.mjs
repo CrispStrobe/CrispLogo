@@ -131,9 +131,9 @@ function execute(message) {
     for (const kind of ['stdout', 'stderr']) appendText(kind, current.decoders[kind].decode());
     const result = current.result;
     let status = ['ok', 'error', 'cancelled', 'limit', 'error', 'error', 'error'][nativeStatus] || 'error';
-    if (result.turtleLimit) status = 'limit';
+    if (result.turtleLimit || result.inputLimit) status = 'limit';
     current.channel.finish({status, nativeStatus, polls: result.polls, outputBytes: result.outputBytes,
-      turtleEvents: result.turtleEvents, reason: result.turtleLimit ? 'turtle-events' : status === 'limit' ? 'native-budget' : undefined});
+      turtleEvents: result.turtleEvents, reason: result.inputLimit ? 'input-line' : result.turtleLimit ? 'turtle-events' : status === 'limit' ? 'native-budget' : undefined});
     state = 'ready';
   } catch (error) {
     state = 'failed';

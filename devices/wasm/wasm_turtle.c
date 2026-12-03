@@ -4,6 +4,9 @@
 // otherwise succeed silently when their callback is absent.
 #include "core/primitives.h"
 #include <string.h>
+#include <math.h>
+
+static Result browser_setpc(Evaluator *eval, int argc, Value *args);
 
 static Result unsupported_turtle(Evaluator *eval, int argc, Value *args)
 {
@@ -13,6 +16,11 @@ static Result unsupported_turtle(Evaluator *eval, int argc, Value *args)
 
 static void browser_turtle_register(const char *name, int argc, PrimitiveFunc func)
 {
+    if (!strcmp(name, "setpc") || !strcmp(name, "setpencolor"))
+    {
+        primitive_register(name, argc, browser_setpc);
+        return;
+    }
     static const char *const supported[] = {
         "back", "bk", "forward", "fd", "home", "setpos", "setx", "sety",
         "left", "lt", "right", "rt", "setheading", "seth", "heading", "pos",
@@ -20,7 +28,7 @@ static void browser_turtle_register(const char *name, int argc, PrimitiveFunc fu
         "pencolor", "pc", "setpencolor", "setpc",
         "pensize", "setpensize", "background", "bg", "setbackground", "setbg",
         "hideturtle", "ht", "showturtle", "st", "shownp", "shown?", "clearscreen", "cs",
-        "clean", "window", "palette", "setpalette", "restorepalette",
+        "clean", "window", "palette",
     };
     for (size_t i = 0; i < sizeof supported / sizeof *supported; i++)
         if (!strcmp(name, supported[i]))
@@ -34,3 +42,14 @@ static void browser_turtle_register(const char *name, int argc, PrimitiveFunc fu
 #define primitive_register browser_turtle_register
 #include "core/primitives_turtle.c"
 #undef primitive_register
+
+// CL03 records resolved RGB strokes, not an indexed framebuffer. Mutable
+// palette slots and the mutable background slot 255 are outside this profile.
+static Result browser_setpc(Evaluator *eval, int argc, Value *args)
+{
+    REQUIRE_ARGC(1);
+    REQUIRE_NUMBER(args[0], colour);
+    if (!isfinite(colour) || colour < 0 || colour > 254 || floorf(colour) != colour)
+        return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(args[0]));
+    return prim_setpc(eval, argc, args);
+}

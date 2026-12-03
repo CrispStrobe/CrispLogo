@@ -16,7 +16,7 @@ static const char *input;
 static size_t input_length, input_offset;
 static uint64_t active_id;
 static uint32_t turtle_count, turtle_max;
-static bool turtle_limit, sink_failed;
+static bool turtle_limit, sink_failed, input_limit;
 static float x, y, heading;
 static uint8_t pen_colour, bg_colour, pen_size;
 static LogoPen pen;
@@ -48,10 +48,10 @@ EM_JS(int, js_turtle,
 
 EM_JS(void, js_end,
       (uint32_t lo, uint32_t hi, int status, uint32_t polls_lo,
-       uint32_t polls_hi, size_t bytes, uint32_t events, int limited), {
+       uint32_t polls_hi, size_t bytes, uint32_t events, int limited, int input_overflow), {
     Module['logoEnd']({nativeRunId: (hi >>> 0) + ':' + (lo >>> 0), status,
         polls: (polls_hi >>> 0) + ':' + (polls_lo >>> 0), outputBytes: bytes >>> 0,
-        turtleEvents: events >>> 0, turtleLimit: !!limited});
+        turtleEvents: events >>> 0, turtleLimit: !!limited, inputLimit: !!input_overflow});
 });
 
 static bool emit(int kind, float a, float b, float c, float d, uint32_t colour)
@@ -79,7 +79,8 @@ static void clear(void) { emit(0, 0, 0, 0, 0, palette[bg_colour]); }
 
 static bool set_position(float next_x, float next_y)
 {
-    if (!isfinite(next_x) || !isfinite(next_y)) return false;
+    if (!isfinite(next_x) || !isfinite(next_y) ||
+        fabsf(next_x) > 1e9f || fabsf(next_y) > 1e9f) return false;
     if (pen == LOGO_PEN_DOWN &&
         !emit(1, x, y, next_x, next_y, palette[pen_colour])) return false;
     x = next_x;
@@ -180,6 +181,7 @@ static int read_line(LogoStream *stream, char *buffer, size_t size)
         if (n + 1 == size)
         {
             // Refuse rather than deliver a truncated input line.
+            input_limit = true;
             logo_session_request_stop(session, active_id);
             return LOGO_STREAM_INTERRUPTED;
         }
@@ -235,7 +237,7 @@ static void begin(void *user, uint64_t id)
     (void)user;
     active_id = id;
     turtle_count = 0;
-    turtle_limit = sink_failed = false;
+    turtle_limit = sink_failed = input_limit = false;
     x = y = heading = 0;
     pen_colour = 254;
     bg_colour = 255;
@@ -253,7 +255,7 @@ static void end(void *user, const LogoSessionResult *result)
     (void)user;
     js_end((uint32_t)result->run_id, (uint32_t)(result->run_id >> 32),
            result->status, (uint32_t)result->polls, (uint32_t)(result->polls >> 32),
-           result->output_bytes, turtle_count, turtle_limit);
+           result->output_bytes, turtle_count, turtle_limit, input_limit);
     input = NULL;
     input_length = input_offset = 0;
     active_id = 0;
