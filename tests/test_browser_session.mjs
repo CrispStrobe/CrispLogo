@@ -437,3 +437,32 @@ test('a failed native worker result retires the worker and the next run restarts
     assert.equal((await restarted.promise).status, 'ok');
     assert.equal(h.events.map(event => event.text).join(''), '7\n');
 });
+
+test('an exception from a retired event callback cannot terminate its replacement run', async t => {
+    let replacementPromise;
+    let replaced = false;
+    const h = harness(t, {}, {onEvent: (_event, session) => {
+        if (replaced) return;
+        replaced = true;
+        session.stop();
+        replacementPromise = session.run('print 2');
+        replacementPromise.catch(() => {});
+        throw new Error('callback from the retired first run');
+    }});
+    const first = await start(h);
+    begin(first);
+    stdout(first, 'first');
+    assert.equal((await first.promise).reason, 'stopped');
+    assert.equal(h.workers.length, 2);
+    const worker = h.workers[1];
+    assert.equal(worker.terminations, 0, 'old callback exception belongs to the retired run');
+    ready(worker);
+    await eventually(() => worker.sent.some(message => message.type === 'run'), 'replacement dispatched');
+    const replacement = {promise: replacementPromise, worker,
+        run: worker.sent.find(message => message.type === 'run')};
+    begin(replacement);
+    stdout(replacement, '2\n');
+    complete(replacement, '0:1', 2);
+    assert.equal((await replacementPromise).status, 'ok');
+    assert.equal(h.events.map(event => event.text).join(''), 'first2\n');
+});
