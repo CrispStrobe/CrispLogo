@@ -897,7 +897,8 @@ LogoStream *logo_io_get_open(const LogoIO *io, int index)
 
 bool logo_io_file_exists(const LogoIO *io, const char *pathname)
 {
-    if (!io || !pathname)
+    if (!io || !pathname || !io->storage || !io->storage->ops ||
+        !io->storage->ops->file_exists)
     {
         return false;
     }

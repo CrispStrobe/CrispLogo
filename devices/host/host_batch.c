@@ -18,8 +18,10 @@
 
 typedef struct
 {
+    LogoIO *io;
     FILE *file;
     const char *text;
+    size_t remaining;
     const char *name;
     size_t line;
 } BatchSource;
@@ -28,13 +30,31 @@ static int source_get_char(BatchSource *source)
 {
     if (source->file)
         return fgetc(source->file);
-    return *source->text ? (unsigned char)*source->text++ : EOF;
+    if (source->remaining == 0) return EOF;
+    source->remaining--;
+    return (unsigned char)*source->text++;
+}
+
+static int batch_error_detail(const BatchSource *source, size_t line,
+                              const char *message, const char *detail)
+{
+    LogoIO *io = source->io;
+    LogoStream *error = io->console && io->console->error_output.ops
+        ? &io->console->error_output : io->writer;
+    char location[32];
+    snprintf(location, sizeof location, ":%zu: ", line);
+    logo_stream_write(error, source->name);
+    logo_stream_write(error, location);
+    logo_stream_write(error, message);
+    if (detail) logo_stream_write(error, detail);
+    logo_stream_write(error, "\n");
+    logo_stream_flush(error);
+    return EXIT_FAILURE;
 }
 
 static int batch_error(const BatchSource *source, size_t line, const char *message)
 {
-    fprintf(stderr, "%s:%zu: %s\n", source->name, line, message);
-    return EXIT_FAILURE;
+    return batch_error_detail(source, line, message, NULL);
 }
 
 // Returns 1 for a complete line, 0 at clean EOF, -1 after a diagnostic.
@@ -43,6 +63,11 @@ static int source_read_line(BatchSource *source, char *line, size_t capacity)
 {
     size_t length = 0;
     source->line++;
+    if (logo_io_check_user_interrupt(source->io))
+    {
+        batch_error(source, source->line, "Stopped!");
+        return -1;
+    }
     for (;;)
     {
         int ch = source_get_char(source);
@@ -142,15 +167,13 @@ static int evaluate_source(BatchSource *source, const char *text, size_t start_l
             return batch_error(source, start_line, error_format(r));
         if (r.status == RESULT_THROW)
         {
-            fprintf(stderr, "%s:%zu: Can't find a catch for %s\n",
-                    source->name, start_line, result_get_throw_tag(r));
-            return EXIT_FAILURE;
+            return batch_error_detail(source, start_line,
+                                      "Can't find a catch for ", result_get_throw_tag(r));
         }
         if (r.status == RESULT_OK)
         {
-            fprintf(stderr, "%s:%zu: I don't know what to do with %s\n",
-                    source->name, start_line, value_to_string(r.value));
-            return EXIT_FAILURE;
+            return batch_error_detail(source, start_line,
+                                      "I don't know what to do with ", value_to_string(r.value));
         }
         return batch_error(source, start_line,
                            "Unexpected control transfer in batch execution");
@@ -247,12 +270,17 @@ static int run_batch(LogoIO *io, BatchSource *source)
 
 int logo_host_batch_file(LogoIO *io, FILE *file, const char *name)
 {
-    BatchSource source = {.file = file, .name = name};
+    BatchSource source = {.io = io, .file = file, .name = name};
     return run_batch(io, &source);
 }
 
 int logo_host_batch_eval(LogoIO *io, const char *text)
 {
-    BatchSource source = {.text = text, .name = "<eval>"};
+    return logo_host_batch_eval_n(io, text, strlen(text), "<eval>");
+}
+
+int logo_host_batch_eval_n(LogoIO *io, const char *text, size_t length, const char *name)
+{
+    BatchSource source = {.io = io, .text = text, .remaining = length, .name = name};
     return run_batch(io, &source);
 }

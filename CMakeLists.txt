@@ -702,3 +702,14 @@ if(BUILD_TESTING)
     # Include the tests subdirectory
     add_subdirectory(tests)
 endif()
+
+# Reusable serial sessions are hosted code only. Firmware keeps its existing
+# entry point and memory layout. Consumers explicitly link this target.
+if(BUILD_FOR_HOST OR BUILD_TESTING)
+    add_library(logo_session
+        devices/host/host_session.c
+        devices/host/host_batch.c
+    )
+    target_include_directories(logo_session PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_libraries(logo_session PUBLIC logo_core logo_devices m)
+endif()
