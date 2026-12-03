@@ -417,3 +417,23 @@ for (const state of ['loading', 'running']) {
         });
     }
 }
+
+test('a failed native worker result retires the worker and the next run restarts immediately', async t => {
+    const h = harness(t);
+    const failed = await start(h);
+    begin(failed);
+    failed.worker.emit(frame(failed.run, 'result', 1, '0:1', {result: {
+        status: 'error', nativeStatus: 5, reason: 'worker-exception', retireWorker: true
+    }}));
+    const result = await failed.promise;
+    assert.equal(result.status, 'error');
+    assert.equal(failed.worker.terminations, 1, 'failed worker must not be reused');
+    const restarted = await start(h, 'print 7');
+    assert.equal(h.workers.length, 2);
+    assert.notEqual(restarted.run.generation, failed.run.generation);
+    begin(restarted);
+    stdout(restarted, '7\n');
+    complete(restarted, '0:1', 2);
+    assert.equal((await restarted.promise).status, 'ok');
+    assert.equal(h.events.map(event => event.text).join(''), '7\n');
+});
