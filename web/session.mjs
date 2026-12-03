@@ -140,7 +140,7 @@ export class LogoBrowserSession {
     }
     if (message.type === 'result' && message.result && ['ok', 'error', 'cancelled', 'limit'].includes(message.result.status)) {
       this._finish(message.result.status, {...message.result, messages: active.messages, messageBytes: active.messageBytes,
-        deliveredTurtleEvents: active.turtleEvents, deliveredOutputBytes: active.outputBytes});
+        deliveredTurtleEvents: active.turtleEvents, deliveredOutputBytes: active.outputBytes}, message.result.retireWorker === true);
     } else this._finish('error', {reason: 'invalid-result'}, true);
   }
   _retireWorker() {

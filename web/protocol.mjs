@@ -49,3 +49,67 @@ export function validTurtle(event) {
   if (event.type === 'turtle') return finite('x', 'y', 'heading') && typeof event.visible === 'boolean';
   return false;
 }
+
+/** Bounds total outstanding postMessage traffic even while C cannot receive ACKs. */
+export class RunChannel {
+  constructor(limits, identity, send) {
+    this.limits = limits;
+    this.identity = identity;
+    this.send = send;
+    this.sequence = 0;
+    this.messages = 0;
+    this.bytes = 0;
+    this.pending = [];
+    this.reason = null;
+  }
+  envelope(type, payload = {}) {
+    return {protocol: PROTOCOL, ...this.identity, type, sequence: this.sequence, ...payload};
+  }
+  post(message) {
+    this.bytes += wireBytes(message);
+    this.messages++;
+    this.sequence++;
+    this.send(message);
+  }
+  begin(nativeRunId) {
+    if (!validNativeId(nativeRunId)) throw new Error('Invalid native run ID');
+    this.identity.nativeRunId = nativeRunId;
+    this.post(this.envelope('begin'));
+  }
+  append(event) {
+    if (this.reason) return false;
+    const candidate = this.envelope('events', {events: [...this.pending, event]});
+    if (this.pending.length && (this.pending.length >= this.limits.batchEvents ||
+      wireBytes(candidate) > this.limits.batchBytes)) {
+      if (!this.flush()) return false;
+    }
+    const single = this.envelope('events', {events: [event]});
+    if (wireBytes(single) > this.limits.batchBytes) {
+      this.reason = 'event-size';
+      return false;
+    }
+    this.pending.push(event);
+    if (this.pending.length >= this.limits.batchEvents) return this.flush();
+    return true;
+  }
+  flush() {
+    if (this.reason) return false;
+    if (!this.pending.length) return true;
+    const message = this.envelope('events', {events: this.pending});
+    if (this.messages + 1 > this.limits.maxMessages - 1) this.reason = 'message-count';
+    else if (this.bytes + wireBytes(message) > this.limits.maxMessageBytes - CONTROL_RESERVE) this.reason = 'message-bytes';
+    if (this.reason) { this.pending = []; return false; }
+    this.pending = [];
+    this.post(message);
+    return true;
+  }
+  finish(result) {
+    this.flush();
+    this.pending = [];
+    if (this.reason) result = {...result, status: 'limit', reason: this.reason};
+    const message = this.envelope('result', {result});
+    if (wireBytes(message) > CONTROL_RESERVE || this.messages + 1 > this.limits.maxMessages ||
+      this.bytes + wireBytes(message) > this.limits.maxMessageBytes) throw new Error('Control message exceeds reserved budget');
+    this.post(message);
+  }
+}
