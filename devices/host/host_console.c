@@ -260,6 +260,35 @@ static const LogoStreamOps host_output_ops = {
     .close = NULL,
 };
 
+static void host_error_write(LogoStream *stream, const char *text)
+{
+    (void)stream;
+    fputs(text, stderr);
+}
+
+static void host_error_flush(LogoStream *stream)
+{
+    (void)stream;
+    fflush(stderr);
+}
+
+static const LogoStreamOps host_error_ops = {
+    .write = host_error_write,
+    .flush = host_error_flush,
+};
+
+void logo_host_console_set_batch(LogoConsole *console, bool source_stdin)
+{
+    console->interactive = false;
+    logo_stream_init(&console->error_output, LOGO_STREAM_CONSOLE_OUTPUT,
+                     &host_error_ops, NULL, "stderr");
+    if (source_stdin)
+    {
+        // The stream wrappers return EOF for missing read operations.
+        console->input.ops = NULL;
+    }
+}
+
 //
 // LogoConsole API (new)
 //

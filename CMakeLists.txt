@@ -494,6 +494,7 @@ if(BUILD_FOR_HOST)
     target_link_libraries(logo_devices logo_core)
 
     add_executable(logo
+        devices/host/host_batch.c
         devices/host/host_console.c
         devices/host/host_hardware.c
         devices/host/host_main.c
