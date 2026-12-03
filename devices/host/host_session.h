@@ -33,7 +33,7 @@ typedef struct LogoSessionResult
     LogoSessionStatus status;
     uint64_t run_id;          // Zero when execution was not started.
     uint64_t polls;           // Cooperative checks, NOT Logo instructions.
-    size_t output_bytes;      // Console output + diagnostics delivered.
+    size_t output_bytes;      // Console bytes accepted by the sinks.
 } LogoSessionResult;
 
 // Text is borrowed for this callback only, and is length-counted (not always
@@ -58,7 +58,8 @@ typedef struct LogoSessionOptions
     LogoSessionWrite error;   // NULL delegates to console->error_output/output.
     bool (*should_stop)(void *user, uint64_t run_id);
     void (*begin)(void *user, uint64_t run_id); // Reset host-owned device state.
-    void (*end)(void *user, const LogoSessionResult *result); // Retire host work.
+    // Retire host work; result is borrowed for this callback only.
+    void (*end)(void *user, const LogoSessionResult *result);
 
     // Zero disables each limit. These bound console delivery/cooperative work,
     // not total heap use or time inside a blocking external device callback.

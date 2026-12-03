@@ -163,9 +163,10 @@ static void session_write(LogoStream *stream, const char *text)
 
     if (available && write)
     {
-        if (!write(session->options.user, session->result.run_id, text, available))
+        if (write(session->options.user, session->result.run_id, text, available))
+            session->result.output_bytes += available;
+        else
             stop_with(session, LOGO_SESSION_IO_ERROR);
-        session->result.output_bytes += available;
     }
     else if (available)
     {
@@ -259,13 +260,15 @@ static bool start_run(LogoSession *session)
     logo_hardware_init(&session->hardware, &session->hardware_ops);
     logo_io_init(&session->io, &session->console, session->options.storage, &session->hardware);
     strcpy(session->io.prefix, session->prefix);
-    session->started_ms = session->hardware_ops.ticks_ms ? session->hardware_ops.ticks_ms() : 0;
     logo_stream_clear_write_error(&session->options.console->output);
     if (session->options.console->error_output.ops)
         logo_stream_clear_write_error(&session->options.console->error_output);
 
     if (session->options.begin)
         session->options.begin(session->options.user, session->result.run_id);
+    // begin binds or resets context-free device callbacks before the first
+    // clock read. Measure execution after that host initialization.
+    session->started_ms = session->hardware_ops.ticks_ms ? session->hardware_ops.ticks_ms() : 0;
 
     // Never initialize against a previous run's borrowed device pointers.
     logo_mem_init();
@@ -287,8 +290,7 @@ static LogoSessionResult finish_run(LogoSession *session, int source_status)
         stop_with(session, LOGO_SESSION_ERROR);
     session->retired = true;
     // Retire producers and close streams before releasing their borrowed host.
-    demons_reset();
-    turtle_stop_motion();
+    demons_reset(); // Also stops autonomous turtle motion and animation.
     if (session->hardware_ops.sound_stop)
         session->hardware_ops.sound_stop(UINT32_MAX);
     if (session->hardware_ops.speech_stop)

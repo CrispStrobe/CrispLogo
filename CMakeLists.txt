@@ -494,18 +494,13 @@ if(BUILD_FOR_HOST)
     target_link_libraries(logo_devices logo_core)
 
     add_executable(logo
-        devices/host/host_batch.c
         devices/host/host_console.c
         devices/host/host_hardware.c
         devices/host/host_main.c
         devices/host/host_storage.c
     )
 
-    target_link_libraries(logo
-        logo_core
-        logo_devices
-        m
-    )
+    target_link_libraries(logo PRIVATE logo_session)
 
     target_include_directories(logo PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}

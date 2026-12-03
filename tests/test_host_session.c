@@ -207,7 +207,7 @@ static uint32_t random_value(void)
     return 23;
 }
 
-static const LogoHardwareOps hardware_ops = {
+static LogoHardwareOps hardware_ops = {
     .sleep = sleep_ms, .ticks_ms = ticks, .random = random_value,
 };
 
@@ -355,7 +355,7 @@ void test_stop_reaches_empty_forever_and_cannot_be_caught(void)
     first.stop_after_output = true;
     create(&first);
     LogoSessionResult r = run(&first,
-        "catch \"toplevel [print \"entered forever []]\nprint 99");
+        "catch \"error [print \"entered forever []]\nprint 99");
     TEST_ASSERT_EQUAL(LOGO_SESSION_CANCELLED, r.status);
     TEST_ASSERT_EQUAL_STRING("entered\n", first.output);
     first.stop_at = 0;
@@ -408,8 +408,9 @@ void test_output_sink_failure_stops_and_recovers(void)
 {
     first.sink_fails = true;
     create(&first);
-    TEST_ASSERT_EQUAL(LOGO_SESSION_IO_ERROR,
-                      run(&first, "print \"first\nprint \"later").status);
+    LogoSessionResult rejected = run(&first, "print \"first\nprint \"later");
+    TEST_ASSERT_EQUAL(LOGO_SESSION_IO_ERROR, rejected.status);
+    TEST_ASSERT_EQUAL_size_t(0, rejected.output_bytes);
     TEST_ASSERT_EQUAL_UINT(1, first.writes);
     first.sink_fails = false;
     TEST_ASSERT_EQUAL(LOGO_SESSION_OK, run(&first, "print 9").status);
@@ -459,6 +460,19 @@ void test_elapsed_budget_handles_clock_wrap(void)
     TEST_ASSERT_EQUAL(LOGO_SESSION_OK, run(&first, "print 7").status);
 }
 
+void test_each_session_binds_its_clock_before_starting_elapsed_budget(void)
+{
+    first.clock = 100;
+    second.clock = 1000;
+    first.options.max_elapsed_ms = second.options.max_elapsed_ms = 20;
+    create(&first);
+    create(&second);
+    TEST_ASSERT_EQUAL(LOGO_SESSION_OK, run(&first, "print 1").status);
+    TEST_ASSERT_EQUAL_STRING("1\n", first.output);
+    TEST_ASSERT_EQUAL(LOGO_SESSION_OK, run(&second, "print 2").status);
+    TEST_ASSERT_EQUAL_STRING("2\n", second.output);
+}
+
 void test_file_streams_close_after_error_and_stop(void)
 {
     first.options.storage = &first.storage;
@@ -487,6 +501,9 @@ void test_null_storage_does_not_grant_filesystem_access(void)
 {
     create(&first);
     TEST_ASSERT_EQUAL(LOGO_SESSION_ERROR, run(&first, "open \"record").status);
+    TEST_ASSERT_EQUAL(LOGO_SESSION_ERROR, run(&first, "load \"record").status);
+    TEST_ASSERT_EQUAL(LOGO_SESSION_OK, run(&first, "print file? \"record").status);
+    TEST_ASSERT_EQUAL_STRING("false\n", first.output);
     TEST_ASSERT_EQUAL_UINT(0, first.opened);
 }
 
@@ -558,6 +575,7 @@ int main(void)
     RUN_TEST(test_callbacks_cannot_reenter_or_destroy_active_session);
     RUN_TEST(test_input_time_sleep_and_turtle_use_supplied_devices);
     RUN_TEST(test_elapsed_budget_handles_clock_wrap);
+    RUN_TEST(test_each_session_binds_its_clock_before_starting_elapsed_budget);
     RUN_TEST(test_file_streams_close_after_error_and_stop);
     RUN_TEST(test_null_storage_does_not_grant_filesystem_access);
     RUN_TEST(test_explicit_source_length_and_nul_refusal);
