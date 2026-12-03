@@ -475,6 +475,12 @@ void test_file_streams_close_after_error_and_stop(void)
     TEST_ASSERT_EQUAL(LOGO_SESSION_LIMIT, run(&first, "open \"record forever []").status);
     TEST_ASSERT_EQUAL_UINT(2, first.opened);
     TEST_ASSERT_EQUAL_UINT(2, first.closed);
+    first.stop_at = 10;
+    first.stop_after_output = true;
+    TEST_ASSERT_EQUAL(LOGO_SESSION_CANCELLED,
+        run(&first, "open \"record print \"opened forever []").status);
+    TEST_ASSERT_EQUAL_UINT(3, first.closed);
+    TEST_ASSERT_FALSE(first.file_busy);
 }
 
 void test_null_storage_does_not_grant_filesystem_access(void)
