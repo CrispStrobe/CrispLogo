@@ -59,8 +59,11 @@ verification, documentation and CI. The original source passed all 88 native
 CTest targets and four REPL golden cases before changes. The independent CLI
 suite fails on that original executable and passes on the new host. Eleven
 package tests pass, including actual extraction, relocation and execution,
-and refusals for altered or unapproved files. The full combined suite and
-the final source/package identity are recorded with qualification evidence.
+and refusals for altered or unapproved files. The full combined suite passes
+88/88 native targets, 39/39 CLI tests, 11/11 package tests and all four golden
+cases. Exact source/package identities, normalized logs and the absence of a
+hosted CI result are recorded in the
+[qualification evidence](docs/qualification/2026-12-03-portable-host.md).
 
 The host package contains a Linux x86-64 ELF executable and requires the
 host's loader, libc and libm; these are not bundled. No static-runtime,

@@ -18,6 +18,8 @@ cmake --build --preset=host
 The first qualification is on Linux x86-64. macOS, Windows, other CPU
 architectures and graphical packages remain separate planned qualifications.
 The current host storage implementation uses POSIX facilities.
+See the [2026-12-03 qualification record](qualification/2026-12-03-portable-host.md)
+for the exact source, environment, test results and package hashes.
 
 ## Execute source
 

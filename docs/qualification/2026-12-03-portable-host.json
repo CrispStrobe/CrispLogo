@@ -1,0 +1,173 @@
+{
+  "sourceCommit": "c59560beb00702cb26574dc40ac7580220bb41ff",
+  "sourceTree": "3a8707a28f36b6c7952928e994df2e6a2cd7e3d9",
+  "worktreeCleanAtBuildAndPackaging": true,
+  "buildPreset": "host",
+  "cleanBuild": true,
+  "platform": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "python": "3.12.16"
+  },
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "binary": {
+    "path": "build-host/logo",
+    "bytes": 653336,
+    "sha256": "ac0d10c5bbad4528c3fa177f524ecd89e53b4afa9620f3f54c5f163606ae6ec2"
+  },
+  "archive": {
+    "name": "pico-logo-linux-x86_64-c59560b.tar.gz",
+    "bytes": 264043,
+    "sha256": "e92da49c72cb73af4139d66f66a937350a66251a2e08f9b7a1e89ae9ca26fa1c"
+  },
+  "manifest": {
+    "files": {
+      "README.md": {
+        "mode": "0644",
+        "sha256": "12db5aa194b7d4495d98160b7d72a6ce0e69cbba0567d14cb7923cd636f273ee",
+        "size": 1647
+      },
+      "bin/logo": {
+        "mode": "0755",
+        "sha256": "ac0d10c5bbad4528c3fa177f524ecd89e53b4afa9620f3f54c5f163606ae6ec2",
+        "size": 653336
+      },
+      "examples/hello.lgo": {
+        "mode": "0644",
+        "sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+        "size": 113
+      },
+      "licenses/littlefs-BSD-3-Clause.txt": {
+        "mode": "0644",
+        "sha256": "0cb4ff1daf5fdc1359c6a6ee3116092f08fc100c9d58b1b77ab17bfd801f856d",
+        "size": 1523
+      },
+      "licenses/pico-logo-MIT.txt": {
+        "mode": "0644",
+        "sha256": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
+        "size": 1072
+      }
+    },
+    "product": "pico-logo-host",
+    "schemaVersion": 1,
+    "source": {
+      "repository": "https://github.com/CrispStrobe/pico-logo",
+      "revision": "c59560beb00702cb26574dc40ac7580220bb41ff",
+      "suppliedBinaryBuildAttested": false,
+      "worktreeDirty": false
+    },
+    "target": {
+      "interpreter": "/lib64/ld-linux-x86-64.so.2",
+      "neededSharedLibraries": [
+        "libm.so.6",
+        "libc.so.6"
+      ],
+      "platform": "linux-x86_64",
+      "systemLibrariesBundled": false,
+      "transitiveDependenciesAudited": false
+    }
+  },
+  "relocatedExecution": {
+    "pathContainsSpaceAndUnicode": true,
+    "exampleStdout": "Hello from Pico Logo\n",
+    "arithmeticStdout": "42\n",
+    "stderr": "",
+    "exitStatus": 0
+  },
+  "qualifiedOn": "2026-12-03",
+  "environment": {
+    "cmake": "4.5.1",
+    "ninja": "1.13.2.git.kitware.jobserver-pipe-1",
+    "graphify": "unavailable: command not found"
+  },
+  "logs": {
+    "native-ctest.txt": {
+      "sha256": "7b7e9cfd2c5e940fbf9d44e7f2379c3904f4c37c968384cf934a2d623c6fee67",
+      "bytes": 9541,
+      "absolutePathsNormalized": true
+    },
+    "host-cli.txt": {
+      "sha256": "16da03a688c62f0c191c9eebe4da15b8293cbe0f7bdef8f107efb777fea18f43",
+      "bytes": 4170,
+      "absolutePathsNormalized": true
+    },
+    "package-tests.txt": {
+      "sha256": "c0292cb17d460529843db073c06341b510549b6a74307fcaae532bec8b5f893b",
+      "bytes": 1684,
+      "absolutePathsNormalized": true
+    },
+    "repl-golden.txt": {
+      "sha256": "57309405decf0620cabc53164567f0cf329a9c9df9493d25ebd1757684f424e0",
+      "bytes": 50,
+      "absolutePathsNormalized": true
+    },
+    "reference-anchors.txt": {
+      "sha256": "973a68d5ec402ee776f8fa1e9fb4814e125c3b47f0209bd4a1d16311d1ede08a",
+      "bytes": 46,
+      "absolutePathsNormalized": true
+    },
+    "baseline-cli-negative.txt": {
+      "sha256": "a4a45267661d24a6124d29042bac3842ff243331367cb1d38b52b522c6ac75e3",
+      "bytes": 33860,
+      "absolutePathsNormalized": true
+    },
+    "host-configure.txt": {
+      "sha256": "0ea050a30bdfd61b926535706578c5f41bfa5b5793080ed2f4cc996a2b39cbf3",
+      "bytes": 112,
+      "absolutePathsNormalized": true
+    },
+    "host-build.txt": {
+      "sha256": "2db749575d39f04813e75ce7bccbc247daeae359d4c37c2a9d32e167422b5b7b",
+      "bytes": 6061,
+      "absolutePathsNormalized": true
+    }
+  },
+  "verification": {
+    "nativeCtest": {
+      "targets": 88,
+      "passed": 88,
+      "seconds": 239.62,
+      "source": "same tracked implementation files subsequently saved at sourceCommit"
+    },
+    "hostCli": {
+      "tests": 39,
+      "passed": 39,
+      "skipped": 0,
+      "seconds": 0.09
+    },
+    "packageTests": {
+      "tests": 11,
+      "passed": 11,
+      "skipped": 0,
+      "seconds": 4.802
+    },
+    "replGolden": {
+      "cases": [
+        "basics",
+        "errors",
+        "help",
+        "procedures"
+      ],
+      "passed": 4
+    },
+    "referenceAnchors": {
+      "headings": 455,
+      "unresolved": 0
+    },
+    "baselineNegative": {
+      "sourceCommit": "9fc26ed547e9d5153a3cc8b415e81e6460536287",
+      "testsAtTime": 37,
+      "failuresIncludingSubtests": 45,
+      "expectedFailure": true
+    },
+    "hostedCi": {
+      "observedRuns": 0,
+      "passedClaim": false,
+      "note": "No Pico Logo Actions run had started at qualification time; local receipts do not substitute for a hosted result."
+    }
+  }
+}

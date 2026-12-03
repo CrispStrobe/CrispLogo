@@ -4303,3 +4303,15 @@ The [host guide](HOST-CLI.md) documents commands, limits, tests and packaging.
 Independent actual-process and package tests protect the CLI and extraction/
 relocation path; the existing full native suite and REPL golden tests remain
 required. Other CL02–CL13 stages retain their separate acceptance gates.
+
+## 2026-12-03 — Native host qualification receipt
+
+The [source and package receipt](qualification/2026-12-03-portable-host.md)
+records the clean Linux x86-64 build from `c59560beb00702cb26574dc40ac7580220bb41ff`,
+all 88 native CTest targets, 39 actual-process CLI tests, 11 package tests,
+four golden cases and the reference-anchor check. The verified six-file
+archive was extracted, relocated and executed; exact hashes and normalized
+logs are committed with the receipt. Hosted Actions had not started at this
+checkpoint, so these are explicitly local results. This closes the initial
+CL01 host slice and initial CL00 package slice, with CL02 lifecycle/cancellation
+next; broader target, asset, browser and compiler admission remains open.

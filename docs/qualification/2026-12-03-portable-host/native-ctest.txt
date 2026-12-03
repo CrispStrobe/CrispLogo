@@ -1,0 +1,181 @@
+Test project <checkout>/build-tests
+      Start  1: test_eval_ops
+ 1/88 Test  #1: test_eval_ops .....................   Passed    0.00 sec
+      Start  2: test_frame
+ 2/88 Test  #2: test_frame ........................   Passed    0.00 sec
+      Start  3: test_frame_arena
+ 3/88 Test  #3: test_frame_arena ..................   Passed    0.00 sec
+      Start  4: test_frame_sync
+ 4/88 Test  #4: test_frame_sync ...................   Passed    0.00 sec
+      Start  5: test_lexer
+ 5/88 Test  #5: test_lexer ........................   Passed    0.00 sec
+      Start  6: test_token_source
+ 6/88 Test  #6: test_token_source .................   Passed    0.00 sec
+      Start  7: test_memory
+ 7/88 Test  #7: test_memory .......................   Passed    0.01 sec
+      Start  8: test_value
+ 8/88 Test  #8: test_value ........................   Passed    0.00 sec
+      Start  9: test_variables
+ 9/88 Test  #9: test_variables ....................   Passed    0.00 sec
+      Start 10: test_eval
+10/88 Test #10: test_eval .........................   Passed    0.02 sec
+      Start 11: test_error
+11/88 Test #11: test_error ........................   Passed    0.00 sec
+      Start 12: test_mock_device
+12/88 Test #12: test_mock_device ..................   Passed    0.00 sec
+      Start 13: test_format
+13/88 Test #13: test_format .......................   Passed    0.00 sec
+      Start 14: test_help
+14/88 Test #14: test_help .........................   Passed    0.00 sec
+      Start 15: test_primitive_help_coverage
+15/88 Test #15: test_primitive_help_coverage ......   Passed    0.00 sec
+      Start 16: test_primitives_arithmetic
+16/88 Test #16: test_primitives_arithmetic ........   Passed    0.01 sec
+      Start 17: test_primitives_bitwise
+17/88 Test #17: test_primitives_bitwise ...........   Passed    0.00 sec
+      Start 18: test_primitives_conditionals
+18/88 Test #18: test_primitives_conditionals ......   Passed    0.01 sec
+      Start 19: test_primitives_control_flow
+19/88 Test #19: test_primitives_control_flow ......   Passed    0.01 sec
+      Start 20: test_primitives_debug_control
+20/88 Test #20: test_primitives_debug_control .....   Passed    0.01 sec
+      Start 21: test_primitives_exceptions
+21/88 Test #21: test_primitives_exceptions ........   Passed    0.00 sec
+      Start 22: test_primitives_editor
+22/88 Test #22: test_primitives_editor ............   Passed    0.02 sec
+      Start 23: test_primitives_logical
+23/88 Test #23: test_primitives_logical ...........   Passed    0.01 sec
+      Start 24: test_primitives_variables
+24/88 Test #24: test_primitives_variables .........   Passed    0.00 sec
+      Start 25: test_primitives_words_lists
+25/88 Test #25: test_primitives_words_lists .......   Passed    0.02 sec
+      Start 26: test_primitives_procedures
+26/88 Test #26: test_primitives_procedures ........   Passed    0.30 sec
+      Start 27: test_primitives_workspace
+27/88 Test #27: test_primitives_workspace .........   Passed    0.01 sec
+      Start 28: test_primitives_outside_world
+28/88 Test #28: test_primitives_outside_world .....   Passed    0.01 sec
+      Start 29: test_primitives_properties
+29/88 Test #29: test_primitives_properties ........   Passed    0.00 sec
+      Start 30: test_primitives_json
+30/88 Test #30: test_primitives_json ..............   Passed    0.01 sec
+      Start 31: test_primitives_debug
+31/88 Test #31: test_primitives_debug .............   Passed    0.00 sec
+      Start 32: test_primitives_files
+32/88 Test #32: test_primitives_files .............   Passed    0.01 sec
+      Start 33: test_primitives_files_directory
+33/88 Test #33: test_primitives_files_directory ...   Passed    0.00 sec
+      Start 34: test_primitives_files_load_save
+34/88 Test #34: test_primitives_files_load_save ...   Passed    0.01 sec
+      Start 35: test_primitives_text
+35/88 Test #35: test_primitives_text ..............   Passed    0.01 sec
+      Start 36: test_primitives_turtle
+36/88 Test #36: test_primitives_turtle ............   Passed    0.02 sec
+      Start 37: test_demons
+37/88 Test #37: test_demons .......................   Passed    0.00 sec
+      Start 38: test_primitives_hardware
+38/88 Test #38: test_primitives_hardware ..........   Passed    0.01 sec
+      Start 39: test_notation
+39/88 Test #39: test_notation .....................   Passed    0.00 sec
+      Start 40: test_sound
+40/88 Test #40: test_sound ........................   Passed    0.00 sec
+      Start 41: test_phonemes
+41/88 Test #41: test_phonemes .....................   Passed    0.31 sec
+      Start 42: test_speech_synth
+42/88 Test #42: test_speech_synth .................   Passed    0.08 sec
+      Start 43: test_primitives_speech
+43/88 Test #43: test_primitives_speech ............   Passed    0.01 sec
+      Start 44: test_primitives_list_processing
+44/88 Test #44: test_primitives_list_processing ...   Passed    0.01 sec
+      Start 45: test_primitives_wifi
+45/88 Test #45: test_primitives_wifi ..............   Passed    0.01 sec
+      Start 46: test_primitives_network
+46/88 Test #46: test_primitives_network ...........   Passed    0.00 sec
+      Start 47: test_httpd_device
+47/88 Test #47: test_httpd_device .................   Passed    0.00 sec
+      Start 48: test_httpd
+48/88 Test #48: test_httpd ........................   Passed    0.01 sec
+      Start 49: test_primitives_http
+49/88 Test #49: test_primitives_http ..............   Passed    0.01 sec
+      Start 50: test_time
+50/88 Test #50: test_time .........................   Passed    0.00 sec
+      Start 51: test_io
+51/88 Test #51: test_io ...........................   Passed    0.00 sec
+      Start 52: test_stream
+52/88 Test #52: test_stream .......................   Passed    0.00 sec
+      Start 53: test_storage_router
+53/88 Test #53: test_storage_router ...............   Passed    0.00 sec
+      Start 54: test_lfs_storage
+54/88 Test #54: test_lfs_storage ..................   Passed    0.00 sec
+      Start 55: test_cross_fs_move
+55/88 Test #55: test_cross_fs_move ................   Passed    0.00 sec
+      Start 56: test_lfs_backup
+56/88 Test #56: test_lfs_backup ...................   Passed    0.00 sec
+      Start 57: test_repl
+57/88 Test #57: test_repl .........................   Passed    0.00 sec
+      Start 58: test_syntax_highlight
+58/88 Test #58: test_syntax_highlight .............   Passed    0.00 sec
+      Start 59: test_graphics_demo
+59/88 Test #59: test_graphics_demo ................   Passed    0.01 sec
+      Start 60: test_xkcd2601
+60/88 Test #60: test_xkcd2601 .....................   Passed    1.05 sec
+      Start 61: test_asteroids
+61/88 Test #61: test_asteroids ....................   Passed   12.30 sec
+      Start 62: test_p11rocks
+62/88 Test #62: test_p11rocks .....................   Passed    0.04 sec
+      Start 63: test_p13m0
+63/88 Test #63: test_p13m0 ........................   Passed    1.93 sec
+      Start 64: test_p17m0
+64/88 Test #64: test_p17m0 ........................   Passed   23.03 sec
+      Start 65: test_p15m0
+65/88 Test #65: test_p15m0 ........................   Passed   19.66 sec
+      Start 66: test_battlezone
+66/88 Test #66: test_battlezone ...................   Passed    3.19 sec
+      Start 67: test_berzerk
+67/88 Test #67: test_berzerk ......................   Passed    7.94 sec
+      Start 68: test_daggorath
+68/88 Test #68: test_daggorath ....................   Passed  161.19 sec
+      Start 69: test_bench_throughput
+69/88 Test #69: test_bench_throughput .............   Passed    5.75 sec
+      Start 70: test_temple
+70/88 Test #70: test_temple .......................   Passed    2.29 sec
+      Start 71: test_pfs
+71/88 Test #71: test_pfs ..........................   Passed    0.03 sec
+      Start 72: test_fat32
+72/88 Test #72: test_fat32 ........................   Passed    0.00 sec
+      Start 73: test_dirty_tiles
+73/88 Test #73: test_dirty_tiles ..................   Passed    0.00 sec
+      Start 74: test_sound_engine
+74/88 Test #74: test_sound_engine .................   Passed    0.00 sec
+      Start 75: test_screen_refresh
+75/88 Test #75: test_screen_refresh ...............   Passed    0.01 sec
+      Start 76: test_screen_pen
+76/88 Test #76: test_screen_pen ...................   Passed    0.00 sec
+      Start 77: test_screen_text
+77/88 Test #77: test_screen_text ..................   Passed    0.00 sec
+      Start 78: test_screen_split_text
+78/88 Test #78: test_screen_split_text ............   Passed    0.01 sec
+      Start 79: test_lcd_scroll
+79/88 Test #79: test_lcd_scroll ...................   Passed    0.00 sec
+      Start 80: test_editor_lines
+80/88 Test #80: test_editor_lines .................   Passed    0.01 sec
+      Start 81: test_editor_search
+81/88 Test #81: test_editor_search ................   Passed    0.00 sec
+      Start 82: test_editor_undo
+82/88 Test #82: test_editor_undo ..................   Passed    0.00 sec
+      Start 83: test_editor_pattern
+83/88 Test #83: test_editor_pattern ...............   Passed    0.07 sec
+      Start 84: test_editor_vi
+84/88 Test #84: test_editor_vi ....................   Passed    0.03 sec
+      Start 85: test_costumes
+85/88 Test #85: test_costumes .....................   Passed    0.00 sec
+      Start 86: test_keyboard
+86/88 Test #86: test_keyboard .....................   Passed    0.00 sec
+      Start 87: test_tls_heap
+87/88 Test #87: test_tls_heap .....................   Passed    0.00 sec
+      Start 88: test_mklfsimg
+88/88 Test #88: test_mklfsimg .....................   Passed    0.01 sec
+
+100% tests passed out of 88
+
+Total Test time (real) = 239.62 sec

@@ -1,0 +1,501 @@
+test_batch_does_not_load_ambient_startup (__main__.HostCliTests.test_batch_does_not_load_ambient_startup) ... 
+  test_batch_does_not_load_ambient_startup (__main__.HostCliTests.test_batch_does_not_load_ambient_startup) (args=('--eval', 'print 7')) ... FAIL
+  test_batch_does_not_load_ambient_startup (__main__.HostCliTests.test_batch_does_not_load_ambient_startup) (args=(PosixPath('/tmp/pico-logo-cli-f8zmvi02/program.logo'),)) ... FAIL
+test_caught_error_remains_a_successful_language_operation (__main__.HostCliTests.test_caught_error_remains_a_successful_language_operation) ... FAIL
+test_crlf_source (__main__.HostCliTests.test_crlf_source) ... FAIL
+test_dash_leading_file_name (__main__.HostCliTests.test_dash_leading_file_name) ... FAIL
+test_divide_by_zero_preserves_prior_program_output (__main__.HostCliTests.test_divide_by_zero_preserves_prior_program_output) ... FAIL
+test_dynamic_scope_and_global_restoration (__main__.HostCliTests.test_dynamic_scope_and_global_restoration) ... FAIL
+test_embedded_nul_never_executes_a_truncated_line (__main__.HostCliTests.test_embedded_nul_never_executes_a_truncated_line) ... FAIL
+test_empty_expression_and_source (__main__.HostCliTests.test_empty_expression_and_source) ... ok
+test_expression (__main__.HostCliTests.test_expression) ... FAIL
+test_expression_source_preserves_program_stdin (__main__.HostCliTests.test_expression_source_preserves_program_stdin) ... FAIL
+test_file_error_identifies_source (__main__.HostCliTests.test_file_error_identifies_source) ... FAIL
+test_file_name_with_spaces (__main__.HostCliTests.test_file_name_with_spaces) ... FAIL
+test_file_operations_use_working_directory (__main__.HostCliTests.test_file_operations_use_working_directory) ... FAIL
+test_file_source_preserves_program_stdin (__main__.HostCliTests.test_file_source_preserves_program_stdin) ... FAIL
+test_first_error_stops_same_line (__main__.HostCliTests.test_first_error_stops_same_line) ... FAIL
+test_help (__main__.HostCliTests.test_help) ... FAIL
+test_incomplete_input_is_a_failure (__main__.HostCliTests.test_incomplete_input_is_a_failure) ... 
+  test_incomplete_input_is_a_failure (__main__.HostCliTests.test_incomplete_input_is_a_failure) (source='to unfinished\nprint 1\n') ... FAIL
+  test_incomplete_input_is_a_failure (__main__.HostCliTests.test_incomplete_input_is_a_failure) (source='repeat 2 [\nprint 7\n') ... FAIL
+  test_incomplete_input_is_a_failure (__main__.HostCliTests.test_incomplete_input_is_a_failure) (source='print (sum 2 3') ... FAIL
+  test_incomplete_input_is_a_failure (__main__.HostCliTests.test_incomplete_input_is_a_failure) (source='print [unfinished') ... FAIL
+test_line_length_boundary (__main__.HostCliTests.test_line_length_boundary) ... FAIL
+test_list_processing_and_runtime_evaluation (__main__.HostCliTests.test_list_processing_and_runtime_evaluation) ... ok
+test_missing_source_file (__main__.HostCliTests.test_missing_source_file) ... FAIL
+test_multiline_comments_keep_line_boundaries (__main__.HostCliTests.test_multiline_comments_keep_line_boundaries) ... FAIL
+test_no_argument_repl_still_recovers_after_errors (__main__.HostCliTests.test_no_argument_repl_still_recovers_after_errors) ... ok
+test_no_final_newline (__main__.HostCliTests.test_no_final_newline) ... ok
+test_oversized_procedure_and_expression_fail (__main__.HostCliTests.test_oversized_procedure_and_expression_fail) ... 
+  test_oversized_procedure_and_expression_fail (__main__.HostCliTests.test_oversized_procedure_and_expression_fail) (kind='to too_big') ... FAIL
+  test_oversized_procedure_and_expression_fail (__main__.HostCliTests.test_oversized_procedure_and_expression_fail) (kind='repeat 1 [') ... FAIL
+test_parentheses_inside_lists_are_data (__main__.HostCliTests.test_parentheses_inside_lists_are_data) ... FAIL
+test_pause_fails_before_interactive_input (__main__.HostCliTests.test_pause_fails_before_interactive_input) ... FAIL
+test_recursive_procedure (__main__.HostCliTests.test_recursive_procedure) ... FAIL
+test_source_read_error (__main__.HostCliTests.test_source_read_error) ... FAIL
+test_stdin_batch_never_uses_source_as_program_input (__main__.HostCliTests.test_stdin_batch_never_uses_source_as_program_input) ... FAIL
+test_stdin_source (__main__.HostCliTests.test_stdin_source) ... ok
+test_step_fails_before_interactive_input (__main__.HostCliTests.test_step_fails_before_interactive_input) ... FAIL
+test_stop_and_output_keep_top_level_errors (__main__.HostCliTests.test_stop_and_output_keep_top_level_errors) ... 
+  test_stop_and_output_keep_top_level_errors (__main__.HostCliTests.test_stop_and_output_keep_top_level_errors) (source='stop\nprint 99') ... FAIL
+  test_stop_and_output_keep_top_level_errors (__main__.HostCliTests.test_stop_and_output_keep_top_level_errors) (source='output 7\nprint 99') ... FAIL
+test_top_level_reporter_is_not_silently_discarded (__main__.HostCliTests.test_top_level_reporter_is_not_silently_discarded) ... FAIL
+test_uncaught_throw_is_a_batch_failure (__main__.HostCliTests.test_uncaught_throw_is_a_batch_failure) ... FAIL
+test_unknown_procedure_stops_following_lines (__main__.HostCliTests.test_unknown_procedure_stops_following_lines) ... FAIL
+test_unmatched_delimiters_fail (__main__.HostCliTests.test_unmatched_delimiters_fail) ... 
+  test_unmatched_delimiters_fail (__main__.HostCliTests.test_unmatched_delimiters_fail) (source='print ]') ... FAIL
+  test_unmatched_delimiters_fail (__main__.HostCliTests.test_unmatched_delimiters_fail) (source='print )') ... FAIL
+  test_unmatched_delimiters_fail (__main__.HostCliTests.test_unmatched_delimiters_fail) (source='print [one]]') ... FAIL
+test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) ... 
+  test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) (args=('--unknown',)) ... FAIL
+  test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) (args=('--eval',)) ... FAIL
+  test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) (args=('--batch', 'extra')) ... FAIL
+  test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) (args=('one.logo', 'two.logo')) ... FAIL
+  test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) (args=('--',)) ... FAIL
+  test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) (args=('--eval', 'print 99', 'extra')) ... FAIL
+
+======================================================================
+FAIL: test_batch_does_not_load_ambient_startup (__main__.HostCliTests.test_batch_does_not_load_ambient_startup) (args=('--eval', 'print 7'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 149, in test_batch_does_not_load_ambient_startup
+    self.success(self.run_logo(*args, source=source), "7\n")
+  File "<checkout>/tests/test_host_cli.py", line 37, in success
+    self.assertEqual(result.stdout, stdout.encode())
+AssertionError: b'' != b'7\n'
+
+======================================================================
+FAIL: test_batch_does_not_load_ambient_startup (__main__.HostCliTests.test_batch_does_not_load_ambient_startup) (args=(PosixPath('/tmp/pico-logo-cli-f8zmvi02/program.logo'),))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 149, in test_batch_does_not_load_ambient_startup
+    self.success(self.run_logo(*args, source=source), "7\n")
+  File "<checkout>/tests/test_host_cli.py", line 37, in success
+    self.assertEqual(result.stdout, stdout.encode())
+AssertionError: b'' != b'7\n'
+
+======================================================================
+FAIL: test_caught_error_remains_a_successful_language_operation (__main__.HostCliTests.test_caught_error_remains_a_successful_language_operation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 203, in test_caught_error_remains_a_successful_language_operation
+    self.success(self.run_logo("--eval", 'catch "error [print quotient 1 0]\nprint 17'), "17\n")
+  File "<checkout>/tests/test_host_cli.py", line 37, in success
+    self.assertEqual(result.stdout, stdout.encode())
+AssertionError: b'' != b'17\n'
+
+======================================================================
+FAIL: test_crlf_source (__main__.HostCliTests.test_crlf_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 88, in test_crlf_source
+    self.success(self.run_logo(self.write_source(source)), "24\n")
+  File "<checkout>/tests/test_host_cli.py", line 37, in success
+    self.assertEqual(result.stdout, stdout.encode())
+AssertionError: b'' != b'24\n'
+
+======================================================================
+FAIL: test_dash_leading_file_name (__main__.HostCliTests.test_dash_leading_file_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 78, in test_dash_leading_file_name
+    self.success(self.run_logo("--", "-source.logo"), "31\n")
+  File "<checkout>/tests/test_host_cli.py", line 37, in success
+    self.assertEqual(result.stdout, stdout.encode())
+AssertionError: b'' != b'31\n'
+
+======================================================================
+FAIL: test_divide_by_zero_preserves_prior_program_output (__main__.HostCliTests.test_divide_by_zero_preserves_prior_program_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 173, in test_divide_by_zero_preserves_prior_program_output
+    self.failure(result, stdout=b"17\n")
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_dynamic_scope_and_global_restoration (__main__.HostCliTests.test_dynamic_scope_and_global_restoration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 110, in test_dynamic_scope_and_global_restoration
+    self.success(self.run_logo(self.write_source(source)), "42\n1\n")
+  File "<checkout>/tests/test_host_cli.py", line 37, in success
+    self.assertEqual(result.stdout, stdout.encode())
+AssertionError: b'' != b'42\n1\n'
+
+======================================================================
+FAIL: test_embedded_nul_never_executes_a_truncated_line (__main__.HostCliTests.test_embedded_nul_never_executes_a_truncated_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 228, in test_embedded_nul_never_executes_a_truncated_line
+    self.failure(self.run_logo("--batch", source=source))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'7\n', b'')
+
+======================================================================
+FAIL: test_expression (__main__.HostCliTests.test_expression)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 65, in test_expression
+    self.success(self.run_logo("--eval", "print sum 2 3"), "5\n")
+  File "<checkout>/tests/test_host_cli.py", line 37, in success
+    self.assertEqual(result.stdout, stdout.encode())
+AssertionError: b'' != b'5\n'
+
+======================================================================
+FAIL: test_expression_source_preserves_program_stdin (__main__.HostCliTests.test_expression_source_preserves_program_stdin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 128, in test_expression_source_preserves_program_stdin
+    self.success(self.run_logo("--eval", "print readword", source="separate\n"), "separate\n")
+  File "<checkout>/tests/test_host_cli.py", line 37, in success
+    self.assertEqual(result.stdout, stdout.encode())
+AssertionError: b"I don't know how to separate\n" != b'separate\n'
+
+======================================================================
+FAIL: test_file_error_identifies_source (__main__.HostCliTests.test_file_error_identifies_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 178, in test_file_error_identifies_source
+    self.failure(result, stdout=b"7\n")
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_file_name_with_spaces (__main__.HostCliTests.test_file_name_with_spaces)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 74, in test_file_name_with_spaces
+    self.success(self.run_logo(path), "42\n")
+  File "<checkout>/tests/test_host_cli.py", line 37, in success
+    self.assertEqual(result.stdout, stdout.encode())
+AssertionError: b'' != b'42\n'
+
+======================================================================
+FAIL: test_file_operations_use_working_directory (__main__.HostCliTests.test_file_operations_use_working_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 153, in test_file_operations_use_working_directory
+    self.success(self.run_logo("--eval", 'load "child.logo'), "73\n")
+  File "<checkout>/tests/test_host_cli.py", line 37, in success
+    self.assertEqual(result.stdout, stdout.encode())
+AssertionError: b'' != b'73\n'
+
+======================================================================
+FAIL: test_file_source_preserves_program_stdin (__main__.HostCliTests.test_file_source_preserves_program_stdin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 125, in test_file_source_preserves_program_stdin
+    self.success(self.run_logo(path, source="hello\none two\n"), "hello\none two\n17\n")
+  File "<checkout>/tests/test_host_cli.py", line 37, in success
+    self.assertEqual(result.stdout, stdout.encode())
+AssertionError: b"I don't know how to hello\nDid you mean help?\nI don't know how to one\n" != b'hello\none two\n17\n'
+
+======================================================================
+FAIL: test_first_error_stops_same_line (__main__.HostCliTests.test_first_error_stops_same_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 169, in test_first_error_stops_same_line
+    self.failure(self.run_logo("--eval", "unknown_cli_command print 99"))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_help (__main__.HostCliTests.test_help)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 53, in test_help
+    self.assertIn(b"--eval", result.stdout)
+AssertionError: b'--eval' not found in b''
+
+======================================================================
+FAIL: test_incomplete_input_is_a_failure (__main__.HostCliTests.test_incomplete_input_is_a_failure) (source='to unfinished\nprint 1\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 186, in test_incomplete_input_is_a_failure
+    self.failure(self.run_logo("--batch", source=source))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_incomplete_input_is_a_failure (__main__.HostCliTests.test_incomplete_input_is_a_failure) (source='repeat 2 [\nprint 7\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 186, in test_incomplete_input_is_a_failure
+    self.failure(self.run_logo("--batch", source=source))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_incomplete_input_is_a_failure (__main__.HostCliTests.test_incomplete_input_is_a_failure) (source='print (sum 2 3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 186, in test_incomplete_input_is_a_failure
+    self.failure(self.run_logo("--batch", source=source))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_incomplete_input_is_a_failure (__main__.HostCliTests.test_incomplete_input_is_a_failure) (source='print [unfinished')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 186, in test_incomplete_input_is_a_failure
+    self.failure(self.run_logo("--batch", source=source))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_line_length_boundary (__main__.HostCliTests.test_line_length_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 224, in test_line_length_boundary
+    self.failure(self.run_logo("--batch", source=source))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'7\n99\n', b'')
+
+======================================================================
+FAIL: test_missing_source_file (__main__.HostCliTests.test_missing_source_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 157, in test_missing_source_file
+    self.failure(result)
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_multiline_comments_keep_line_boundaries (__main__.HostCliTests.test_multiline_comments_keep_line_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 118, in test_multiline_comments_keep_line_boundaries
+    self.success(self.run_logo("--eval", source), "7\n9\n7\n9\n")
+  File "<checkout>/tests/test_host_cli.py", line 37, in success
+    self.assertEqual(result.stdout, stdout.encode())
+AssertionError: b'' != b'7\n9\n7\n9\n'
+
+======================================================================
+FAIL: test_oversized_procedure_and_expression_fail (__main__.HostCliTests.test_oversized_procedure_and_expression_fail) (kind='to too_big')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 236, in test_oversized_procedure_and_expression_fail
+    self.failure(self.run_logo("--batch", source=source))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b"Procedure too long\nI don't know how to end\nDid you mean and?\n99\n", b'')
+
+======================================================================
+FAIL: test_oversized_procedure_and_expression_fail (__main__.HostCliTests.test_oversized_procedure_and_expression_fail) (kind='repeat 1 [')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 236, in test_oversized_procedure_and_expression_fail
+    self.failure(self.run_logo("--batch", source=source))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'Expression too long\n] without [\n99\n', b'')
+
+======================================================================
+FAIL: test_parentheses_inside_lists_are_data (__main__.HostCliTests.test_parentheses_inside_lists_are_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 121, in test_parentheses_inside_lists_are_data
+    self.success(self.run_logo("--eval", "print [)]\nprint [(]\n"), ")\n(\n")
+  File "<checkout>/tests/test_host_cli.py", line 37, in success
+    self.assertEqual(result.stdout, stdout.encode())
+AssertionError: b'' != b')\n(\n'
+
+======================================================================
+FAIL: test_pause_fails_before_interactive_input (__main__.HostCliTests.test_pause_fails_before_interactive_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 207, in test_pause_fails_before_interactive_input
+    self.failure(self.run_logo("--eval", source, source="co\n"))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_recursive_procedure (__main__.HostCliTests.test_recursive_procedure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 97, in test_recursive_procedure
+    self.success(self.run_logo("--eval", source), "720\n")
+  File "<checkout>/tests/test_host_cli.py", line 37, in success
+    self.assertEqual(result.stdout, stdout.encode())
+AssertionError: b'' != b'720\n'
+
+======================================================================
+FAIL: test_source_read_error (__main__.HostCliTests.test_source_read_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 161, in test_source_read_error
+    self.failure(self.run_logo(self.cwd))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_stdin_batch_never_uses_source_as_program_input (__main__.HostCliTests.test_stdin_batch_never_uses_source_as_program_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 134, in test_stdin_batch_never_uses_source_as_program_input
+    self.assertNotIn(b"print 17", result.stdout)
+AssertionError: b'print 17' unexpectedly found in b'print 17\n'
+
+======================================================================
+FAIL: test_step_fails_before_interactive_input (__main__.HostCliTests.test_step_fails_before_interactive_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 211, in test_step_fails_before_interactive_input
+    self.failure(self.run_logo("--eval", source, source="\n\n"))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_stop_and_output_keep_top_level_errors (__main__.HostCliTests.test_stop_and_output_keep_top_level_errors) (source='stop\nprint 99')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 216, in test_stop_and_output_keep_top_level_errors
+    self.failure(self.run_logo("--eval", source))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_stop_and_output_keep_top_level_errors (__main__.HostCliTests.test_stop_and_output_keep_top_level_errors) (source='output 7\nprint 99')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 216, in test_stop_and_output_keep_top_level_errors
+    self.failure(self.run_logo("--eval", source))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_top_level_reporter_is_not_silently_discarded (__main__.HostCliTests.test_top_level_reporter_is_not_silently_discarded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 196, in test_top_level_reporter_is_not_silently_discarded
+    self.failure(self.run_logo("--eval", "sum 2 3\nprint 99"))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_uncaught_throw_is_a_batch_failure (__main__.HostCliTests.test_uncaught_throw_is_a_batch_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 199, in test_uncaught_throw_is_a_batch_failure
+    self.failure(self.run_logo("--eval", 'throw "unhandled\nprint 99'))
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_unknown_procedure_stops_following_lines (__main__.HostCliTests.test_unknown_procedure_stops_following_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 165, in test_unknown_procedure_stops_following_lines
+    self.failure(result)
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b"I don't know how to unknown_cli_command\n99\n", b'')
+
+======================================================================
+FAIL: test_unmatched_delimiters_fail (__main__.HostCliTests.test_unmatched_delimiters_fail) (source='print ]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 192, in test_unmatched_delimiters_fail
+    self.assertEqual(result.returncode, 1, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_unmatched_delimiters_fail (__main__.HostCliTests.test_unmatched_delimiters_fail) (source='print )')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 192, in test_unmatched_delimiters_fail
+    self.assertEqual(result.returncode, 1, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_unmatched_delimiters_fail (__main__.HostCliTests.test_unmatched_delimiters_fail) (source='print [one]]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 192, in test_unmatched_delimiters_fail
+    self.assertEqual(result.returncode, 1, (result.stdout, result.stderr))
+AssertionError: 0 != 1 : (b'', b'')
+
+======================================================================
+FAIL: test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) (args=('--unknown',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 62, in test_usage_errors_do_not_execute
+    self.failure(self.run_logo(*args), status=2)
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 2 : (b'', b'')
+
+======================================================================
+FAIL: test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) (args=('--eval',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 62, in test_usage_errors_do_not_execute
+    self.failure(self.run_logo(*args), status=2)
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 2 : (b'', b'')
+
+======================================================================
+FAIL: test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) (args=('--batch', 'extra'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 62, in test_usage_errors_do_not_execute
+    self.failure(self.run_logo(*args), status=2)
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 2 : (b'', b'')
+
+======================================================================
+FAIL: test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) (args=('one.logo', 'two.logo'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 62, in test_usage_errors_do_not_execute
+    self.failure(self.run_logo(*args), status=2)
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 2 : (b'', b'')
+
+======================================================================
+FAIL: test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) (args=('--',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 62, in test_usage_errors_do_not_execute
+    self.failure(self.run_logo(*args), status=2)
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 2 : (b'', b'')
+
+======================================================================
+FAIL: test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) (args=('--eval', 'print 99', 'extra'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/test_host_cli.py", line 62, in test_usage_errors_do_not_execute
+    self.failure(self.run_logo(*args), status=2)
+  File "<checkout>/tests/test_host_cli.py", line 41, in failure
+    self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
+AssertionError: 0 != 2 : (b'', b'')
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.106s
+
+FAILED (failures=45)
