@@ -576,6 +576,16 @@ void test_for_reuses_word_bounds_without_consuming_a_cell_per_loop(void)
         run_string("repeat 200000 [for [i 1 :n] []]").status);
 }
 
+void test_for_takes_its_operands_before_a_bound_edits_the_control_list(void)
+{
+    run_string("make \"control [i lower 3 1]");
+    TEST_ASSERT_EQUAL(RESULT_OK, proc_define_from_text(
+        "to lower\n.setfirst bf bf bf :control 2\noutput 1\nend").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("for :control [print :i]").status);
+    run_string("show :control");
+    TEST_ASSERT_EQUAL_STRING("1\n2\n3\n[i lower 3 2]\n", output_buffer);
+}
+
 void test_for_too_few_items(void)
 {
     // for with less than 3 items should error
@@ -822,6 +832,7 @@ int main(void)
     RUN_TEST(test_for_self_call_in_final_instruction_returns_to_loop);
     RUN_TEST(test_for_word_bound_propagates_throw_to_the_callers_catch);
     RUN_TEST(test_for_reuses_word_bounds_without_consuming_a_cell_per_loop);
+    RUN_TEST(test_for_takes_its_operands_before_a_bound_edits_the_control_list);
     RUN_TEST(test_for_too_few_items);
     RUN_TEST(test_for_too_many_items);
     RUN_TEST(test_for_non_word_varname);
