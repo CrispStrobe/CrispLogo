@@ -257,6 +257,30 @@ void test_load_rejects_a_nameless_header_at_end_of_file(void)
     TEST_ASSERT_EQUAL(ERR_NOT_ENOUGH_INPUTS, result_get_error_code(r));
 }
 
+// A failing LOAD must release the file and leave previous definitions intact.
+void test_load_rejects_an_overlong_procedure_body_line(void)
+{
+    char script[512];
+    snprintf(script, sizeof(script),
+             "to sample\n%256s\nend\nmake \"later 2\n", "output 12");
+    mock_fs_create_file("sample.logo", script);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("to sample output 7 end").status);
+    Result r = run_string("load \"sample.logo");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL_STRING("Source line too long", error_message(result_get_error_code(r)));
+
+    Value unused;
+    TEST_ASSERT_FALSE(var_get("later", &unused));
+    r = run_string("sample");
+    TEST_ASSERT_EQUAL(RESULT_OK, r.status);
+    TEST_ASSERT_EQUAL_FLOAT(7.0, r.value.as.number);
+
+    mock_fs_create_file("second.logo", "make \"later 3\n");
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("load \"second.logo").status);
+    TEST_ASSERT_TRUE(var_get("later", &unused));
+    TEST_ASSERT_EQUAL_FLOAT(3.0, unused.as.number);
+}
+
 // B2: a file may write a whole definition on one line. The inline `end` closes
 // it, so the procedures that follow are not absorbed into the first one.
 void test_load_defines_one_line_procedures(void)
@@ -860,6 +884,7 @@ int main(void)
 
     // Load/Save tests
     RUN_TEST(test_load_executes_file);
+    RUN_TEST(test_load_rejects_an_overlong_procedure_body_line);
     RUN_TEST(test_load_defines_procedure);
     RUN_TEST(test_load_rejects_a_bare_to_before_executing_the_rest_of_the_file);
     RUN_TEST(test_load_rejects_a_nameless_header_at_end_of_file);
