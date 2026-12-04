@@ -13,7 +13,10 @@ The 480 ordered RGB bytes have SHA-256
 The original header attributed them to v4 and reversed the stated shade order.
 
 The deployed RGB888 and RGB565 arrays retain all 256 prior values. The
-generator now also reproduces the board's text colours at indices 4, 6 and 9.
+generator now also reproduces the board's RGB888 text colours at indices 4,
+6 and 9 and the independent LCD values at indices 2, 6 and 9. A value-by-value
+comparison of the resulting 256 RGB888 and 256 RGB565 slots found no differences
+from the deployed tables.
 Tailwind Labs, Inc.'s [MIT notice](../../third_party/tailwindcss/LICENSE)
 matches the [pinned upstream license](https://github.com/tailwindlabs/tailwindcss/blob/4f9f603e12b51cc53b8a09c7739b8f88c8eb87eb/LICENSE)
 byte-for-byte (1,071 bytes, SHA-256

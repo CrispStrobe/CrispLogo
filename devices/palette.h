@@ -52,7 +52,8 @@ static const uint32_t palette_24bit[256] = {
     0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF, 0xFF00FF, 0xFFFFFF, 0x000000,  // 248-255: R, G, B, Y, C, M, White(FG), Black(BG)
 };
 
-// Pre-computed RGB565 values (with rounding) for the palette above.
+// RGB565 board palette. Text slots 2, 6 and 9 have independent LCD values.
+// Other slots use the rounded RGB888 conversion.
 // This array serves as the default palette for lcd_init() and lcd_restore_palette().
 static const uint16_t palette_16bit[256] = {
     0x0000, 0x5AAB, 0xAD55, 0xFFFF, 0x0000, 0xEA49, 0xFCCA, 0xFEAA,  //   0-  7: Text palette
