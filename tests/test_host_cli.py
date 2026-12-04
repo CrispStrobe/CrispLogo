@@ -47,6 +47,20 @@ class HostCliTests(unittest.TestCase):
         path.write_bytes(text.encode() if isinstance(text, str) else text)
         return path
 
+    def test_parcel_example(self):
+        game = ROOT / "logo/games/parcel"
+        for choices, ending in [
+            ("Blue\ngold\ngold\nblue\n", "Blue 7 Gold 7\nBalanced delivery!\n"),
+            ("blue\nblue\nblue\nblue\n", "Blue 14 Gold 0\nUneven delivery.\n"),
+            ("violet\n", "Delivery ended. Enter parcel to start again.\n"),
+            ("", "Delivery ended.\n"),
+        ]:
+            with self.subTest(choices=choices):
+                result = self.run_logo(game, source=choices)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stderr, b"")
+                self.assertTrue(result.stdout.decode().endswith(ending), result.stdout)
+
     def test_help(self):
         result = self.run_logo("--help")
         self.assertEqual(result.returncode, 0)

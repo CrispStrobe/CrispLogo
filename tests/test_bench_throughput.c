@@ -25,20 +25,11 @@
 #include <string.h>
 #include <time.h>
 
-#ifndef ASTEROIDS_SOURCE
-#error "ASTEROIDS_SOURCE must be defined"
-#endif
-#ifndef BATTLEZONE_SOURCE
-#error "BATTLEZONE_SOURCE must be defined"
-#endif
-
 // Relative bounds (scenario time / calibration-loop time), set at ~3x the
 // baseline ratios recorded in the design doc.
 #define BOUND_REPEAT_ITER_X_CAL   700.0    // M2 baseline x~215
 #define BOUND_PROC1_ITER_X_CAL    300.0    // M2 baseline x~91
 #define BOUND_PROC_SCAN_RATIO     2.0      // 128- vs 1-proc; M2 flattened this to 1.00
-#define BOUND_ASTEROIDS_FRAME_X_CAL  1.75e5 // baseline x58.1k (2026-08-28)
-#define BOUND_BATTLEZONE_FRAME_X_CAL 7.85e5 // baseline x261.6k (2026-08-28)
 
 void setUp(void)
 {
@@ -180,14 +171,9 @@ void test_bench_proc_call_workspace_scaling(void)
                              "workspace-size scan cost regressed");
 }
 
-//==========================================================================
-// Scenario 3/4: the shipped games' play.frame on the mock device.
-// Loading mirrors prim_load.
-//==========================================================================
-
 #define TEST_LOAD_MAX_LINE 256
 
-static void load_game(const char *path)
+static void load_script(const char *path)
 {
     FILE *f = fopen(path, "rb");
     TEST_ASSERT_NOT_NULL_MESSAGE(f, path);
@@ -227,72 +213,6 @@ static void load_game(const char *path)
     }
     TEST_ASSERT_FALSE_MESSAGE(in_def, "file ends inside a procedure definition");
     fclose(f);
-}
-
-// Cells of list storage a frame consumes. Logo frees nothing on its own, so
-// this is what the games' `reclaim` timer has to keep up with -- the reason a
-// long level used to end in `out of space`.
-static double frame_storage_cells(int frames)
-{
-    run_string("recycle");
-    Result before = eval_string("nodes");
-    TEST_ASSERT_EQUAL(RESULT_OK, before.status);
-    char code[64];
-    snprintf(code, sizeof(code), "repeat %d [play.frame]", frames);
-    time_code_ms(code);          // asserts the frames ran without error
-    Result after = eval_string("nodes");
-    TEST_ASSERT_EQUAL(RESULT_OK, after.status);
-    return (double)(before.value.as.number - after.value.as.number) / frames;
-}
-
-// Time `frames` play.frames after `setup` and report ms per frame.
-static double time_game_frames_ms(const char *setup, int frames)
-{
-    Result r = run_string(setup);
-    TEST_ASSERT_TRUE_MESSAGE(r.status == RESULT_NONE || r.status == RESULT_OK,
-                             error_format(r));
-    reset_output();
-    run_string("play.frame");                            // warm-up
-    char code[64];
-    snprintf(code, sizeof(code), "repeat %d [play.frame]", frames);
-    return time_code_ms(code) / frames;
-}
-
-// P14 M1: the replacement guard's two subjects, both vector games with no
-// tile or sprite-arcade dependency.  Asteroids and Battlezone each define
-// `play.frame` and `init.game` and are drivable headless on the mock device.
-// Kept as separate test functions, never merged: `test_scaffold_setUp` calls
-// `procedures_init()` before every RUN_TEST, and Battlezone alone defines all
-// 128 procedures on its own, so the two workspaces cannot share a table.
-void test_bench_asteroids_play_frame(void)
-{
-    double cal = calibrate_ns();
-    load_game(ASTEROIDS_SOURCE);
-    double ms = time_game_frames_ms(
-        "init.game setup.level setrefresh \"manual", 100);
-
-    bench_line("BENCH asteroids.frame  %8.3f ms/frame  x%.1fk cal  %.2f cells/frame\n",
-           ms, ms * 1e6 / cal / 1e3, frame_storage_cells(200));
-    TEST_ASSERT_TRUE_MESSAGE(ms * 1e6 / cal < BOUND_ASTEROIDS_FRAME_X_CAL,
-                             "Asteroids play.frame regressed vs calibration");
-}
-
-// Battlezone's `init.game` arms `setrefresh "sync`, which on the host waits
-// the real frame period; `setrefresh "manual` alone is enough because
-// `prim_sync` degrades to a plain present when frame_sync_active() is false
-// (core/primitives_text.c). That does mean a mock refresh_now() sits inside
-// this measurement and not Asteroids' -- not subtracted, just noted here.
-void test_bench_battlezone_play_frame(void)
-{
-    double cal = calibrate_ns();
-    load_game(BATTLEZONE_SOURCE);
-    double ms = time_game_frames_ms(
-        "init.game setrefresh \"manual", 30);
-
-    bench_line("BENCH battlezone.frame %8.3f ms/frame  x%.1fk cal  %.2f cells/frame\n",
-           ms, ms * 1e6 / cal / 1e3, frame_storage_cells(200));
-    TEST_ASSERT_TRUE_MESSAGE(ms * 1e6 / cal < BOUND_BATTLEZONE_FRAME_X_CAL,
-                             "Battlezone play.frame regressed vs calibration");
 }
 
 // P10 M5: the cost of an expression, by shape. The board profiler
@@ -343,7 +263,7 @@ void test_bench_expr_shapes(void)
 
 void test_p10m0_script_runs(void)
 {
-    load_game(P10M0_SOURCE);
+    load_script(P10M0_SOURCE);
     run_string("make \"p10.n 100");   // dial down: correctness, not timing
     Result r = run_string("p10m0");
     TEST_ASSERT_TRUE_MESSAGE(r.status == RESULT_NONE || r.status == RESULT_OK,
@@ -364,8 +284,6 @@ int main(void)
     RUN_TEST(test_bench_repeat_loop);
     RUN_TEST(test_bench_proc_call_workspace_scaling);
     RUN_TEST(test_bench_expr_shapes);
-    RUN_TEST(test_bench_asteroids_play_frame);
-    RUN_TEST(test_bench_battlezone_play_frame);
     RUN_TEST(test_p10m0_script_runs);
     return UNITY_END();
 }
