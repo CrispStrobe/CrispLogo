@@ -1031,11 +1031,8 @@ static void turtle_fill(void)
     screen_gfx_update();
 }
 
-// Draw text on the graphics screen at the turtle's position, upright and
-// left-to-right. The text starts at the turtle's x and is centred vertically
-// on the turtle's y. The turtle does not move (backs the `write` primitive).
-// `colour` < 0 takes this turtle's own pen colour; `background` < 0 leaves
-// the cell alone and >= 0 fills it (see LogoConsoleTurtle::draw_text).
+// Align the left edge of the label with x and its vertical midpoint with y.
+// Negative ink selects the pen colour. Negative paper preserves the canvas.
 static void turtle_draw_text(const char *text, int colour, int background)
 {
     screen_gfx_text((int)(cur->x + 0.5f), (int)(cur->y + 0.5f) - GLYPH_HEIGHT / 2, text,

@@ -649,9 +649,8 @@ static Result prim_copyfile(Evaluator *eval, int argc, Value *args)
     return result_none();
 }
 
-// backup pathname - writes a sparse image of the internal filesystem to
-// `pathname`, which must be on the SD card (the image cannot live on the volume
-// it is imaging). Only blocks in use are stored, so the file stays small.
+// Build an image from the occupied internal blocks. Keeping its destination
+// on SD avoids writing to the volume while it is being read.
 static Result prim_backup(Evaluator *eval, int argc, Value *args)
 {
     UNUSED(eval); UNUSED(argc);
