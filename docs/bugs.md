@@ -24,7 +24,6 @@ edge case)
 |---|---|---|---|---|---|
 | [B93](#b93--a-top-level-repeat-command-abandons-its-body-cells-which-reads-as-atom-loss-below-logo_atom_limit) | A top-level repeat-command abandons its body cells, which reads as atom loss below `LOGO_ATOM_LIMIT` | interpreter | low | 2026-09-04 | open |
 | [B92](#b92--several-nested-user-procedure-calls-in-one-expression-fail-while-primitives-nest-fine) | Several nested user-procedure calls in one expression fail, while primitives nest fine | interpreter | medium | 2026-09-04 | open |
-| [B90](#b90--a-zero-arg-reporter-beside-a-user-procedure-call-inside-parentheses-fails-to-parse) | A zero-arg reporter beside a user-procedure call inside parentheses fails to parse | interpreter | medium | 2026-09-03 | open |
 | [B65](#b65--the-internal-littlefs-walk-fails-on-a-board-so-free-writes-past-256-bytes-and-backup-all-fail) | The internal LittleFS walk fails on a board, so `free`, writes past 256 bytes and `backup` all fail | files | high | 2026-08-29 | open |
 | [B51](#b51--an-arithmetic-statement-got-23--slower-on-the-board-and-only-on-the-board) | An arithmetic statement got 23 % slower on the board, and only on the board | interpreter | medium | 2026-08-24 | open |
 | [B19](#b19--collision-tests-ignore-the-wrapped-playfield) | Collision tests ignore the wrapped playfield (Asteroids) | games | low | 2026-08-12 | open |
@@ -68,47 +67,6 @@ fewer), with a comment citing this bug; `dagg.snap.at`/`cat` were deleted
 with it. Not investigated further at C level -- same position as B90, and
 for the same reason: the failure mode (a run-time parse error from
 correct-looking code) is the thing to fix, whenever B90 gets fixed.
-
-### B90 — A zero-arg reporter beside a user-procedure call inside parentheses fails to parse
-
-Found writing [P17](roadmap.md#p17--dungeons-of-daggorath-design-first) M4's
-creature scheduler, where `.setitem :y :dagg.ccdue (ticks + (100 * dagg.cc :y 7))`
-answers **`) without (`** at run time. The expression is well formed and the
-same shape parses everywhere else.
-
-Reduced, with `dagg.cc` standing for any user-defined reporter:
-
-```logo
-to zqa :y  .setitem :y :dagg.ccdue (ticks + (100 * :y))              end  ; ok
-to zqb :y  .setitem :y :dagg.ccdue (ticks + (100 * dagg.cc :y 7))    end  ; ERROR
-to zqc :y  .setitem :y :dagg.ccdue (:dagg.now + (100 * dagg.cc :y 7)) end ; ok
-to zqd :y  .setitem :y :dagg.ccdue (ticks + (dagg.cc :y 7))          end  ; ERROR
-to zqe :y  make "z (ticks + (100 * dagg.cc :y 7))                    end  ; ERROR
-to zqf :y  .setitem :y :dagg.ccdue (ticks + (100 * item 7 (item 1 :dagg.cdb))) end ; ok
-```
-
-So it needs **both** halves and neither alone: a **zero-arg reporter**
-(`ticks`) as the left operand of an infix operator, and a **user-defined**
-procedure call inside the parenthesised right operand. A variable on the left
-is fine (zqc), and a *primitive* call on the right is fine (zqf) even nested
-two deep — so it is not paren counting as such, and not `.setitem` either
-(zqe is `make`).
-
-The reading that fits: a zero-arg reporter leaves the parser willing to keep
-taking arguments, and a user-procedure call on the right re-enters argument
-collection in a state where the closing parenthesis is consumed by the wrong
-frame. **Not investigated further** — the workaround is one line and P17 M4
-was mid-flight — but it is worth fixing properly, because the failure is a
-*parse* error raised at run time from code that looks correct, which is the
-worst kind to meet on a board.
-
-**Workaround**: bind the reporter to a variable first, which is also what the
-game does now.
-
-```logo
-make "now ticks
-.setitem :y :dagg.ccdue (:now + (100 * dagg.cc :y 7))
-```
 
 ### B65 — The internal LittleFS walk fails on a board, so `free`, writes past 256 bytes and `backup` all fail
 
@@ -293,6 +251,7 @@ pixels twice and speckle the line. Thick reverse drawing is therefore left at
 
 | Date | Bug | Area | Fix | Ref |
 |---|---|---|---|---|
+| 2026-12-04 | A parenthesized zero-input reporter loses its left operand across a nested call (B90) | interpreter | Grouped infix expressions now use the resumable parser. | [Qualification](qualification/2026-12-04-grouped-infix.md) |
 | 2026-12-04 | A word used as a `FOR` start, limit or step fails before the body (B117) | control flow | Evaluate word and list bounds in the caller's scope. A reporter supplies one numeric result before iteration. The unchanged PLE triples program reproduces the defect with a nested loop limit. See the [fixtures](../tests/fixtures/ple/README.md) and [regressions](../tests/test_primitives_control_flow.c). | |
 | 2026-12-04 | A bare `to` title takes its name from the next line (B110) | procedure parser | The shared title parser requires a word on the opening line. The REPL, editor, loader and batch reader check it before collecting a body. See [B110](#b110--a-bare-to-line-can-take-end-as-the-procedure-name). | |
 | 2026-12-03 | Strict-C11 WASM build fails on undeclared `strcasecmp` and nonstandard `M_PI` (B114) | portability | Include `<strings.h>` at the existing comparison uses and replace the extension constant with the identical rounded float value. Two real Emscripten builds fail before these fixes; the corrected module passes its actual execution suite. | [CL03 browser guide](BROWSER-HARNESS.md) |
@@ -444,6 +403,21 @@ Bugs that cannot be reproduced on the host (real lwIP or cyw43 timing, PSRAM,
 audio DMA) should say so explicitly and record how they were validated on
 hardware instead.
 
+
+### B90 — A zero-arg reporter beside a user-procedure call inside parentheses fails to parse
+
+The evaluator had a separate synchronous infix loop for a group beginning
+with a zero-input primitive. When a user procedure on the right yielded to
+the evaluator's operation stack, this loop lost its pending operations and
+released the group's closing parenthesis too soon. A program could report a
+stray `)` or silently return the wrong number.
+
+The evaluator now recognizes the infix token after the zero-input primitive
+before consuming its name. The ordinary grouping and infix handlers then
+preserve the surrounding arithmetic and its closing parenthesis across a
+deferred call. Parenthesized primitives with optional inputs still take
+their supplied arguments. The [reproducer and results](qualification/2026-12-04-grouped-infix.md)
+include arithmetic with two successive deferred calls.
 
 ### B110 — A bare TO line can take END as the procedure name
 
