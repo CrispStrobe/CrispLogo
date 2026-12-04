@@ -15,7 +15,7 @@ source locations. The production file interpreter supplies the language oracle.
 | [Computed lists, #24](https://github.com/CrispStrobe/pico-logo/pull/24) and [parcel, #25](https://github.com/CrispStrobe/pico-logo/pull/25) | Merged through [main 818f187](https://github.com/CrispStrobe/pico-logo/commit/818f1874577cc151018736ac91eb727841746465), with #25 originally based on #24. At `3b0b7cf` three of eleven reviewed programs compile unchanged. All four full-game transcripts match on Linux, Node/WASI and Chromium, Firefox and WebKit workers on Linux. The input for each browser run is supplied before execution. Use this exact source or its integrated successor for parcel. Its next language milestone is the seeded `samples/stars` drawing. [Parcel receipt](https://github.com/CrispStrobe/pico-logo/blob/3b0b7cf8829a3e47f219b7288da625658523fa5c/docs/qualification/2026-12-04-compiled-parcel-game.md) |
 | [RP2350 interpreter builds](https://github.com/CrispStrobe/pico-logo/blob/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/README.md) | Three image builds used Pico SDK 2.3.0 and Arm GNU 14.2.1. Their UF2 checks and notice records are precedents for the generated-program builds below. |
 
-The macOS ARM64 and offline Pico 2 tasks can each start with fixtures on main.
+The [macOS and Linux ARM64 desktop runs](qualification/2026-12-04-desktop-arm64.md) are complete. The offline Pico 2 task can start with the reviewed hello fixture on main.
 The compact profile has its own [executed console fixtures](qualification/2026-12-04-compact.md). Bring in the qualified parcel source when a task
 first needs byte input or computed lists. Continue language coverage in CL11.
 The unchecked items below are open. Close a task by linking its receipt here.
@@ -48,7 +48,7 @@ Doing this per target lets another maintainer reproduce exactly one cell.
   released Wasm module, firmware or retro image from its own link and package
   inputs. [Fork admission policy](CRISPLOGO-PLAN.md#1-baseline-and-licensing-boundary)
   · [Clang's toolchain components](https://clang.llvm.org/docs/Toolchain.html)
-- [ ] **CL11.1 — Qualify macOS ARM64.** First compile the same generated C99
+- [x] **CL11.1 — Qualify macOS ARM64.** [Execution record for Apple Clang 17 and SDK 15.5](qualification/2026-12-04-desktop-arm64.md). First compile the same generated C99
   with Apple Clang or a pinned LLVM installation and execute the arm64 application.
   Then build C11 `logoc` on arm64, compile fresh Logo source there and run
   the result. **Done when** a native arm64 run records OS/SDK, architecture,

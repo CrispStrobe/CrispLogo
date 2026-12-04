@@ -13,8 +13,9 @@ notice and the same number formatter as the interpreter.
 For a bounded integer console application, see the [compact C89 build and example](COMPACT-C89.md#compile-the-example).
 
 The [desktop qualification](qualification/2026-12-04-desktop-arm64.md) covers native
-Linux x86-64 and ARM64, including the compiler and generated applications.
+macOS ARM64, Linux ARM64 and Linux x86-64, including the compiler and generated applications.
 Build the console fixture from the repository root with CMake, Ninja and Clang.
+On macOS, first run `export SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"`.
 
 ```sh
 cmake --preset=host -DCMAKE_C_COMPILER=clang
