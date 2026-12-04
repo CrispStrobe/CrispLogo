@@ -6,7 +6,8 @@
 //
 //  Layout:
 //    0-15:    Text palette (greys, error, syntax highlighting, bracket depth)
-//    16-175:  Tailwind CSS v4 (20 hues × 8 shades, 200→900)
+//    16-175:  Tailwind CSS v3.4.17 sRGB values (20 hues × 8 shades, 900→200)
+//             Copyright (c) Tailwind Labs, Inc. See third_party/tailwindcss/LICENSE.
 //    176-247: Unallocated (black)
 //    248-254: Primaries (R, G, B, Y, C, M, White)
 //    255:     Graphics background (default black)

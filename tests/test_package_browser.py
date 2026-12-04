@@ -28,6 +28,7 @@ EXPECTED = {
     "index.html", "harness.mjs", "session.mjs", "worker.mjs", "turtle.mjs",
     "protocol.mjs", "styles.css", "examples/square.lgo",
     "runtime/pico-logo.mjs", "runtime/pico-logo.wasm", "runtime/build.json",
+    "licenses/tailwindcss-MIT.txt", "licenses/pcg-MIT.txt",
     "licenses/pico-logo-MIT.txt", "licenses/emscripten-MIT-NCSA.txt",
     "licenses/emscripten-runtime-notices.txt", "licenses/emscripten-AUTHORS.txt", "licenses/musl-MIT.txt",
     "licenses/musl-extra-notices.txt", "licenses/musl-math-notices.txt", "licenses/compiler-rt-Apache-LLVM.txt",
@@ -90,8 +91,11 @@ class BrowserPackageTests(unittest.TestCase):
         with tarfile.open(self.archive, "r:gz") as archive:
             self.assertEqual(set(archive.getnames()), EXPECTED)
             self.assertEqual(len(archive.getnames()), len(EXPECTED))
-            self.assertEqual(archive.extractfile("licenses/pico-logo-MIT.txt").read(),
-                             (ROOT / "LICENSE").read_bytes())
+            for name, path in (("pico-logo-MIT.txt", "LICENSE"),
+                               ("tailwindcss-MIT.txt", "third_party/tailwindcss/LICENSE"),
+                               ("pcg-MIT.txt", "third_party/pcg/LICENSE-MIT.txt")):
+                self.assertEqual(archive.extractfile("licenses/" + name).read(),
+                                 (ROOT / path).read_bytes())
             for item in archive:
                 self.assertEqual(item.mode, 0o644)
                 self.assertTrue(item.isfile())
