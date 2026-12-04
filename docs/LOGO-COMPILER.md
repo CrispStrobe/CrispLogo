@@ -6,6 +6,22 @@ The first proposed compiler target is Linux x86-64 through C99, followed by
 a JavaScript module emitted from the same analysed program. Each target has
 to pass its own execution tests.
 
+## First native implementation slice
+
+Build the Linux host tool `logoc` alongside `logo`. Its interface is
+`logoc SOURCE.lgo -o PROGRAM.c`. Give each parsed operation an authored
+location and use one analysed tree for all future emitters. The first
+acceptance program is [semantics.lgo](../tests/fixtures/compiler/semantics.lgo).
+Generate a standalone C99 translation unit, compile it outside the checkout,
+and compare the resulting process with both the production file interpreter
+and independent expected output. Exercise cancellation, nested loop state,
+procedure returns and refusal of unsupported forms in the same process suite.
+
+Integration starts at `42ba07d`, after the grouped-infix interpreter fix in
+[PR #19](https://github.com/CrispStrobe/pico-logo/pull/19).
+[PR #17](https://github.com/CrispStrobe/pico-logo/pull/17) supplied the
+compiler design and its original oracle fixture.
+
 ## What to borrow
 
 | Project | Existing interface | Application to Logo |

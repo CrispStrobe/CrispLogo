@@ -1,0 +1,49 @@
+// Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
+#ifndef PICO_LOGO_COMPILER_H
+#define PICO_LOGO_COMPILER_H
+
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdio.h>
+
+// Hosted compiler capacities. Index 0 is the empty node, procedure -1 is main.
+enum {
+    LC_MAX_NODES = 8192, LC_MAX_PROCS = 128, LC_MAX_PARAMS = 8,
+    LC_MAX_TEXT = 128, LC_MAX_DEPTH = 64, LC_MAX_SOURCE = 1024 * 1024
+};
+
+typedef enum {
+    LC_NUMBER, LC_WORD, LC_VAR, LC_CALL, LC_ADD, LC_SUB, LC_MUL, LC_DIV,
+    LC_NEG, LC_LT, LC_GT, LC_EQ, LC_PRINT, LC_MAKE, LC_LOCAL, LC_OUTPUT,
+    LC_STOP, LC_IF, LC_REPEAT, LC_REPCOUNT
+} LcOp;
+
+typedef struct {
+    LcOp op;
+    unsigned line, column;             // 1-based authored byte positions
+    int first, next;                   // first child and next sibling (0 = none)
+    int body;                          // first statement of IF or REPEAT
+    int proc;                          // callee index for LC_CALL
+    float number;
+    char text[LC_MAX_TEXT];            // word or name; normalized for bindings
+} LcNode;
+
+typedef struct {
+    char name[LC_MAX_TEXT];
+    char params[LC_MAX_PARAMS][LC_MAX_TEXT];
+    int arity, body;
+    unsigned line, column;
+} LcProc;
+
+typedef struct {
+    LcNode nodes[LC_MAX_NODES + 1];
+    LcProc procs[LC_MAX_PROCS];
+    int node_count, proc_count, main_body;
+} LcProgram;
+
+// Caller supplies a zero-initialized program and a NUL-terminated source.
+// Errors go to the supplied stream. Both stages return false on failure.
+bool lc_parse(LcProgram *program, const char *source, const char *filename, FILE *errors);
+bool lc_emit(FILE *out, const LcProgram *program, const char *filename);
+
+#endif
