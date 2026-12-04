@@ -5,19 +5,19 @@
 > inside host applications and in the browser, with Brickwright as its first
 > consumer. Scope and acceptance gates: [PLAN.md](PLAN.md) and the
 > [portable runtime and compiler roadmap](docs/CRISPLOGO-PLAN.md). The PicoCalc guide below describes the fork's curated device filesystem.
-> The [example provenance record](docs/EXAMPLE-PROVENANCE.md) identifies the programs we can ship and the upstream material removed.
+> [Download the MIT example sources](docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip) or reproduce the ZIP with `./dist.sh`. The [provenance record](docs/EXAMPLE-PROVENANCE.md) identifies the included programs, the optional game and the upstream material removed.
 
 ## Fork status — 2026-12-04
 
 | Milestone | State | Evidence |
 | --- | --- | --- |
-| CL00 runtime/package admission | Initial six-file host package done; further admission per package | [portable-host receipt](docs/qualification/2026-12-03-portable-host.md) |
+| CL00 runtime/package admission | Reviewed MIT example ZIP, eight-file Linux and 23-file browser package inventories | [portable-host receipt](docs/qualification/2026-12-03-portable-host.md) |
 | CL01 native CLI | Done for Linux x86-64 (text only) | [host guide](docs/HOST-CLI.md) |
 | CL02 hosted sessions | Done for Linux x86-64, serial | [session guide](docs/HOST-SESSIONS.md), [receipt](docs/qualification/2026-12-03-host-sessions.md) |
 | CL03 browser/WASM runtime | Done: 13 real-browser scenarios on Linux Chromium (PR #5, #6) | [harness](docs/BROWSER-HARNESS.md), [record](docs/qualification/2026-12-04-browser.md) |
 | CL04 Brickwright integration | Package admitted with exact asset identity ([Brickwright #2208](https://github.com/CrispStrobe/brickwright/pull/2208)); the Code/Controller run journey is not yet done | — |
 | CL05 source stepping | Not started; the consumer-side contract now exists (see below) | — |
-| CL08 compatibility corpus | In review: nameless `TO` title fix ([#7](https://github.com/CrispStrobe/pico-logo/pull/7)), first three MIT PLE fixtures and a `FOR` bound repair ([#8](https://github.com/CrispStrobe/pico-logo/pull/8), stacked on #7) | linked from each PR |
+| CL08 compatibility corpus | Procedure titles and word-valued `FOR` bounds repaired. Two of three MIT PLE fixtures execute, one records a dialect exclusion. | [PLE receipt](docs/qualification/2026-12-04-ple.md) |
 | CL06–CL07, CL09–CL13 | Planned | [roadmap](docs/CRISPLOGO-PLAN.md) |
 
 "Done" means qualified within the named platform scope only. Other operating
@@ -36,8 +36,8 @@ cmake --build --preset=host
 File, `--eval` and `--batch` modes stop on uncaught errors, send diagnostics to
 stderr and return a nonzero status. No arguments retain the existing REPL.
 The [host guide](docs/HOST-CLI.md) explains program input, limits, native
-tests and the minimal Linux x86-64 package with MIT/BSD notices. This route is
-text-only; native turtle graphics are CL06. Existing Linux executables incorporate reference-derived help. See the [distribution review](docs/EXAMPLE-PROVENANCE.md#other-inherited-material) before redistributing earlier binaries.
+tests and the Linux x86-64 package with the project, palette, PCG and littlefs notices. This route is
+text-only; native turtle graphics are CL06. Current Linux builds include the [original command reference](reference/Pico_Logo_Reference.md). The two archived Linux packages that embedded earlier help were withdrawn from the active PRs.
 
 ## Embedding in a hosted application
 
@@ -64,19 +64,23 @@ All **13 real-browser scenarios passed** in Linux Chromium 151.0.7922.34
 against an extracted, relocated package, including rendered turtle pixels,
 infinite-loop Stop, immediate restart and stale-message refusal. The
 [qualification record](docs/qualification/2026-12-04-browser.md) identifies
-the tested source, [176,423-byte package](docs/qualification/receipts/2026-12-04-browser/pico-logo-browser-7b9519e.tar.gz),
-hashes, screenshot and successful native/Node/package checks. The open CL08
-PRs additionally report the same scenarios in Firefox 153; that becomes a
-qualified claim once they merge.
+the tested source, historical 176,423-byte package,
+hashes, screenshot and successful native/Node/package checks. 
+
+The later CL08 package passed the same 13 scenarios in Linux Chromium and
+Firefox. It also runs two of the three unchanged MIT examples from Ray Toal's
+PLE collection, including the program that enumerates all 16 Pythagorean
+triples through 40. The clock example reaches an `IFELSE` branch outside the
+Pico dialect. The [CL08 receipt](docs/qualification/2026-12-04-ple.md)
+contains the historical browser and Linux CLI package digests, tested source and results.
 
 Serve the extracted package over local HTTP as described in the
 [harness guide](docs/BROWSER-HARNESS.md). It makes no external package
-requests. Installed PWA caching and other browser engines still need
-qualification.
+requests. Installed PWA caching and Safari still need qualification.
 
 ## Brickwright integration
 
-Brickwright pins this package by archive hash and preserves its notices
+Brickwright pinned an earlier browser archive by hash. That archive predates the palette and random-generator notice review. The consumer can update its pin after the new package passes qualification
 ([#2208](https://github.com/CrispStrobe/brickwright/pull/2208)). A Brickwright
 Logo profile is not yet marked available. That still needs CL04: authored Logo
 in the Code tab, turtle output in the Controller, Run/Stop ownership,
@@ -109,9 +113,6 @@ this runtime.
 
 **A complete Logo machine for the [PicoCalc](https://www.clockworkpi.com/picocalc).**
 
-<!-- SHOT: hero -->
-![A PicoCalc running Pico Logo](assets/hero.jpg)
-
 Flash it, turn the PicoCalc on, and you are at a `?` prompt. Everything you need
 is in the device: the language, a full-screen editor, a filesystem, turtle
 graphics, sprites, sound, and — on a wireless board — the network. There is no
@@ -134,7 +135,7 @@ the [Pico Logo Reference](reference/Pico_Logo_Reference.md).
 
 ## Install
 
-1. Build the fork with [`./dist.sh`](CONTRIBUTING.md#distsh). Use `dist/logo.img` and the `dist/logo-*.uf2` for your board.
+1. Build the firmware for your own device with [`./dist.sh --device`](CONTRIBUTING.md#distsh). Use `dist/logo.img` and the `dist/logo-*.uf2` for your board.
 2. Copy `logo.img` to the root of an SD card and insert it into the PicoCalc.
 3. With the PicoCalc off, hold the BOOTSEL button (reachable through the back)
    while plugging a USB cable into the Pico's USB port — the one nearest the
@@ -232,9 +233,6 @@ talking.
 
 ### The editor
 
-<!-- SHOT: editor -->
-![The Logo editor with syntax highlighting](assets/editor.jpg)
-
 A full-screen editor for procedures, variables and files (`edit`, `edall`,
 `edn`, `editfile`), with Logo syntax highlighting — keywords, procedure names,
 variables, strings, numbers, comments, and rainbow bracket-depth colouring —
@@ -271,7 +269,7 @@ An HTTP **client** — `http.get`, `http.post`, `http.put`, `http.patch`,
 `json.make` for reading and building JSON — and an HTTP **server**:
 `http.listen` plus a `when [http.request?]` demon makes the PicoCalc a web
 server answering at `http://picologo.local/`. Plain `http://` works on any
-wireless board; `https://` needs PSRAM.
+wireless board. HTTPS requires the Pimoroni board's PSRAM and [builder-configured CA certificates](CONTRIBUTING.md#pico-firmware-rp2350).
 
 ### Events and time
 
@@ -307,7 +305,7 @@ is the radio and the memory.
 | Flash / PSRAM | 4 MB / — | 4 MB / — | 16 MB / 8 MB |
 | Internal filesystem | 2 MB | 2 MB | 8 MB |
 | Recursion depth | 192 | 128 | 128 |
-| Networking | — | WiFi, `http://` | WiFi, `http://` and `https://` |
+| Networking | — | WiFi, HTTP | WiFi, HTTP and optional HTTPS with configured CA roots |
 | HTTP response size | — | ~2 KB | ~512 KB |
 | Words over 255 characters | — | — | yes (PSRAM) |
 | Editor buffer | 24 KB | 24 KB | 256 KB |
@@ -381,4 +379,4 @@ applying engineering principles vigorously.
 
 ## License
 
-MIT. Copyright 2025-2026 Blair Leduc. See [LICENSE](LICENSE) for details.
+Pico Logo and the fork-authored examples, display font and reference use MIT. Keep Blair Leduc's [upstream notice](LICENSE) and the notices in each distributed file. The [distribution inventory](docs/EXAMPLE-PROVENANCE.md#runtime-and-board-dependencies) identifies the additional licenses in native, browser and board builds.

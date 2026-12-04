@@ -42,6 +42,9 @@ jobs:
       - name: Verify explicit host execution
         run: python3 tests/test_host_cli.py build-host/logo
 
+      - name: Run pinned PLE programs through the native file CLI
+        run: node --test tests/test_ple_native.mjs
+
       - name: Verify minimal Linux host packaging
         run: python3 tests/test_package_host.py --binary build-host/logo -v
 
@@ -55,6 +58,21 @@ jobs:
         with:
           name: pico-logo-linux-x86_64-${{ github.sha }}
           path: dist/pico-logo-linux-x86_64.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Verify default example-source distribution
+        run: |
+          ./dist.sh
+          test "$(find dist -mindepth 1 -printf '%P\n')" = 'pico-logo-example-sources.zip'
+          unzip -t dist/pico-logo-example-sources.zip
+          cmp dist/pico-logo-example-sources.zip docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip
+
+      - name: Upload the verified example sources
+        uses: actions/upload-artifact@v7
+        with:
+          name: pico-logo-example-sources-${{ github.sha }}
+          path: dist/pico-logo-example-sources.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -90,6 +108,19 @@ jobs:
           # ninja path; override it with the system ninja on CI.
           cmake --preset='${{ matrix.preset }}' -DCMAKE_MAKE_PROGRAM="$(command -v ninja)"
           cmake --build --preset='${{ matrix.preset }}'
+
+      - name: Verify board assets in linked firmware
+        run: |
+          python3 scripts/verify_firmware_assets.py '${{ matrix.preset }}' 'build-${{ matrix.preset }}' > firmware-receipt.json
+          cat firmware-receipt.json
+
+      - name: Upload the firmware verification receipt
+        uses: actions/upload-artifact@v7
+        with:
+          name: firmware-receipt-${{ matrix.preset }}-${{ github.sha }}
+          path: firmware-receipt.json
+          if-no-files-found: error
+          retention-days: 14
 
   reference:
     if: ${{ github.event.action != 'labeled' }}

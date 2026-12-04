@@ -224,30 +224,41 @@ static Result prim_define(Evaluator *eval, int argc, Value *args)
     return result_none();
 }
 
-// Simple text-based procedure definition for testing
-// This parses: to name :param1 :param2 ... body... end
-// Used when we have the full definition as a string
-// Body is stored as list-of-lists: [[line1-tokens] [line2-tokens] ...]
-Result proc_define_from_text(const char *text)
+// Read the title without interning anything. Streamed definitions check it
+// before collecting a body; callers with a complete text use the same parser.
+static Result read_proc_title(const char *text, Lexer *lexer, Token *name)
 {
-    Lexer lexer;
-    lexer_init(&lexer, text);
-    lexer_set_preserve_comments(&lexer, true);
-    
-    // Skip 'to'
-    Token t = lexer_next_token(&lexer);
-    if (t.type != TOKEN_WORD)
+    lexer_init(lexer, text);
+    lexer_set_preserve_comments(lexer, true);
+    if (lexer_next_token(lexer).type != TOKEN_WORD)
     {
         return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, "expected procedure name");
     }
-    
-    // Get procedure name
-    t = lexer_next_token(&lexer);
-    if (t.type != TOKEN_WORD)
+
+    *name = lexer_next_token(lexer);
+    if (name->type != TOKEN_WORD || lexer->had_newline)
     {
-        return result_error_arg(ERR_NOT_ENOUGH_INPUTS, NULL, NULL);
+        return result_error_arg(ERR_NOT_ENOUGH_INPUTS, "to", NULL);
     }
-    
+    return result_none();
+}
+
+Result proc_validate_title(const char *line)
+{
+    Lexer lexer;
+    Token name;
+    return read_proc_title(line, &lexer, &name);
+}
+
+// Parse a complete text definition. The body is stored as a list of token lists.
+Result proc_define_from_text(const char *text)
+{
+    Lexer lexer;
+    Token t;
+    Result title = read_proc_title(text, &lexer, &t);
+    if (title.status == RESULT_ERROR)
+        return title;
+
     Node name_atom = mem_atom(t.start, t.length);
     const char *name = mem_word_ptr(name_atom);
 

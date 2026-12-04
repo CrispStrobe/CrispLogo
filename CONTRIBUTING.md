@@ -82,7 +82,7 @@ Choose the preset for the board in your PicoCalc:
 
 - `pico2` — Raspberry Pi Pico 2 (offline)
 - `pico2w` — Raspberry Pi Pico 2 W (WiFi, `http://` only)
-- `pico+2w` — Pimoroni Pico Plus 2 W (WiFi + PSRAM, `https://`)
+- `pico+2w` — Pimoroni Pico Plus 2 W (WiFi + PSRAM, optional HTTPS)
 
 ```sh
 cmake --preset=pico2w
@@ -92,10 +92,25 @@ cmake --build --preset=pico2w
 This produces `build-pico2w/pico-logo.uf2`, which you can flash with
 `picotool` or by copying it onto the Pico's USB mass-storage device.
 
-Each preset also sets the two capability flags the networking code is tiered
-on: `LOGO_HAS_WIFI` (a radio — WiFi, DNS, NTP, ping, plain `http://`) and
-`LOGO_HAS_TLS` (PSRAM — `https://`, because mbedTLS's handshake heap lives
-there).
+Both wireless presets support plain HTTP. The default firmware carries no
+CA certificates. An HTTPS request on a wireless board without configured
+trust roots reports `I can't run https on this device` before connecting.
+
+To enable HTTPS on the Pimoroni Pico Plus 2 W, supply a PEM file containing
+the public CA certificates you intend to trust and can distribute with
+your firmware. The TLS handshake uses the board's PSRAM.
+
+```sh
+cmake --preset=pico+2w -DLOGO_TLS_CA_BUNDLE=/absolute/path/to/roots.pem
+cmake --build --preset=pico+2w
+```
+
+Keep private keys and annotations out of that file. The generator validates
+each certificate and embeds only the selected public roots. Rebuild after
+changing the PEM. To return an existing build directory to the default,
+configure it with `-DLOGO_TLS_CA_BUNDLE=` and rebuild. With HTTPS enabled
+the client requires a trusted chain and verifies the hostname. This board
+configuration does not check certificate validity dates against wall time.
 
 ## Scripts
 
@@ -109,11 +124,9 @@ Flashes the Pico firmware over SWD, using `openocd` under the hood.
 
 ### dist.sh
 
-Builds a UF2 for each board and a curated LittleFS restore image in `dist/`. The [image-only command and source inventory](docs/EXAMPLE-PROVENANCE.md#building-the-curated-device-filesystem) can be used on a host without the Pico SDK. The full reference PDF is excluded pending provenance review.
+Run `./dist.sh` to create `dist/pico-logo-example-sources.zip`. It contains the reviewed Logo programs and their MIT license. Only Python 3 is required. Changes to a program's bytes must pass the [device source inventory](scripts/package_device_image.py) before packaging.
 
-```sh
-./dist.sh
-```
+Run `./dist.sh --device` to also create the three board-specific UF2 files and `dist/logo.img` for local installation. This command clears any cached CA bundle for each preset. Use the individual preset commands above to build with your own trust roots. Firmware has additional runtime and wireless terms. The [image-only command](docs/EXAMPLE-PROVENANCE.md#building-the-curated-device-filesystem) works without the Pico SDK. Each invocation replaces the previous contents of `dist/`.
 
 ## House rules
 

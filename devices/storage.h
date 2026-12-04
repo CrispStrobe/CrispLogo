@@ -73,12 +73,10 @@ extern "C"
         bool (*list_directory)(const char *pathname, LogoDirCallback callback,
                                void *user_data, const char *filter);
 
-        // Report the number of free allocation blocks on the filesystem backing
-        // `pathname`, and the size of one block in bytes. A "block" is the
-        // filesystem's own allocation unit (a LittleFS block or a FAT cluster),
-        // so block_size differs between volumes — returning it lets callers
-        // convert to bytes and compare across volumes. Returns false if the
-        // volume is unavailable (e.g. no SD card). Either out-pointer may be
+        // Look up free capacity on the volume containing pathname. Report a
+        // count of allocation units and a size in bytes per unit, since FAT
+        // clusters and LittleFS blocks can differ in size.
+        // Return false for an unavailable volume. Either out-pointer may be
         // NULL. Optional op: NULL if the backend cannot report free space.
         bool (*free_blocks)(const char *pathname, uint32_t *free_blocks,
                             uint32_t *block_size);

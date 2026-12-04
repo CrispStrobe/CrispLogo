@@ -255,33 +255,9 @@ static Token read_word(Lexer *lexer)
     return make_token(lexer, TOKEN_WORD, start, length);
 }
 
-// Read a quoted word (starts with ")
-//
-// Reference (Pico_Logo_Reference.md §3873-3895, "Quotation Marks and
-// Delimiters"):
-//   "Normally, you have to put a backslash (\) before the characters
-//    [, ], (, ), and \ itself. But the first character after a
-//    quotation mark (") does not need to have a backslash preceding it."
-//   "If a delimiter occupies any position but the first one after the
-//    quotation mark, it must have a backslash preceding it."
-//   "The only exception to the above general rule is brackets ([ ]).
-//    If you want to put a quotation mark before a bracket, you must
-//    always include a backslash between the quotation mark and the
-//    bracket."
-// Plus the file-path exception (§3807):
-//   "You can use '/' in file names without escaping it, and Logo will
-//    treat it as a normal character."
-// And the identifier exception, for hyphenated names such as HTTP header
-// fields (e.g. "Content-Type) and host names:
-//   '-' is always literal inside a quoted word.
-// So the rules implemented here are:
-//   * brackets ([, ]) ALWAYS terminate a quoted word unless escaped,
-//     even at the first position;
-//   * any other delimiter at the first position is taken literally;
-//   * any other delimiter at a subsequent position terminates the word,
-//     EXCEPT '/' and '-' which are always literal;
-//   * a backslash escapes the following character;
-//   * any whitespace terminates the word.
+// A quoted word admits a leading delimiter except for square brackets.
+// Within the word, slash and hyphen are ordinary characters. Escapes
+// consume one byte and vertical bars protect a run, including spaces.
 static Token read_quoted(Lexer *lexer)
 {
     // Skip the quote character
@@ -488,85 +464,32 @@ static bool looks_like_number(const char *p)
     return true;  // End of string - it's a number
 }
 
-// Determine whether a `-` token should be parsed as unary/negative
-// (TOKEN_UNARY_MINUS or a negative TOKEN_NUMBER) versus binary
-// subtraction (TOKEN_MINUS).
-//
-// The reference (`Pico Logo Reference`, "The Minus Sign") defines
-// three rules. We quote them verbatim and then document the one
-// place this implementation deviates:
-//
-//   1. If the "-" immediately precedes a number, and follows any
-//      delimiter except right parenthesis ")", the number is parsed
-//      as a negative number. Examples:
-//        print sum 20-20    -> 20 minus 20
-//        print 3*-4         -> 3 times -4
-//        print (3+4)-5      -> 3 plus 4 minus 5
-//        first [-3 4]       -> -3
-//
-//   2. If the "-" immediately precedes a word or left parenthesis "(",
-//      and follows any delimiter except right parenthesis, it is the
-//      unary-minus procedure. Examples:
-//        setpos list :x -:y
-//        setpos list ycor -xcor
-//
-//   3. In all other cases, "-" is binary subtraction. Examples:
-//        print 3-4          -> binary
-//        print 3 - 4        -> binary
-//        print - 3 4        -> binary applied prefix
-//
-// "Immediately precedes" means no whitespace between `-` and what
-// follows.
-//
-// CONVENTION (deliberate deviation from a strict literal reading of
-// rules 1+2): the right-paren exception is CHARACTER-adjacent, not
-// token-adjacent. That is, `)-X` triggers the exception (rule 3
-// applies, binary), but `) -X` does NOT — once whitespace separates
-// `)` from `-`, the space itself counts as the delimiter for rules
-// 1/2 and the `-X` parses as unary/negative. So `(5+3) -2` tokenises
-// as `( 5 + 3 ) -2`, not `( 5 + 3 ) - 2`. This matches established
-// Logo convention; changing it would silently break existing user
-// programs and other Logo implementations.
-//
-// The previous-token kinds we treat as VALUE-PRODUCING (i.e. they
-// could be the left operand of a binary `-` when no whitespace
-// separates them from the `-`):
-//   TOKEN_NUMBER, TOKEN_WORD, TOKEN_COLON, TOKEN_QUOTED, TOKEN_RIGHT_PAREN
-// Everything else is a delimiter (operators, brackets, EOF, etc.).
+// A minus directly following a value or a closing delimiter is binary.
+// A space on its left starts a new input when the following character
+// touches the sign. Thus adjacency to the previous token matters even
+// when the previous token is a right parenthesis.
 static bool should_be_unary_minus(const Lexer *lexer)
 {
     const TokenType prev = lexer->previous.type;
     const char after = lexer->current[1];
 
-    // "Immediately precedes" — true iff no whitespace (and not EOF)
-    // separates `-` from the next token.
+    // Check the byte immediately following the sign.
     const bool immediately_precedes = !is_space(after) && after != '\0';
 
-    // Whitespace before `-` always counts as a delimiter (per the
-    // CONVENTION above, this is true even when the previous TOKEN was
-    // `)`). So once we have leading whitespace, only what immediately
-    // follows decides:
-    //   * something immediately follows -> unary/negative (rules 1/2)
-    //   * whitespace also follows         -> binary (rule 3)
+    // Leading whitespace can separate a signed input from its caller.
     if (lexer->had_whitespace)
     {
         return immediately_precedes;
     }
 
-    // No whitespace before `-`. Now the previous token decides:
-    //   * a value-producing token to the left -> binary (rule 3)
-    //   * a delimiter token to the left      -> unary (rules 1/2)
-    // `]` is treated like `)` for symmetry (a closer of a value).
-    // `TOKEN_ERROR` keeps the previous behaviour of defaulting to
-    // binary so a single bad token doesn't cascade into surprising
-    // unary parses.
+    // Without separating whitespace, the preceding token supplies context.
     switch (prev)
     {
     case TOKEN_NUMBER:
     case TOKEN_WORD:
     case TOKEN_COLON:
     case TOKEN_QUOTED:
-    case TOKEN_RIGHT_PAREN:   // The literal right-paren exception
+    case TOKEN_RIGHT_PAREN:
     case TOKEN_RIGHT_BRACKET:
     case TOKEN_ERROR:
     case TOKEN_COMMENT:
@@ -582,7 +505,7 @@ static bool should_be_unary_minus(const Lexer *lexer)
     case TOKEN_EQUALS:
     case TOKEN_LESS_THAN:
     case TOKEN_GREATER_THAN:
-        return true;           // -> unary/negative (rules 1/2)
+        return true;          // unary or signed numeric literal
     }
     // Unreachable for known token kinds; keep prior default.
     return false;

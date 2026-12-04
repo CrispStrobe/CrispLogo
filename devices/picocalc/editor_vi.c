@@ -3201,9 +3201,8 @@ ViIncrement editor_vi_increment(char *buf, size_t *len, size_t capacity,
         value = value * 10 + (buf[i] - '0');
     }
 
-    // A `-` against the digits is part of the number, so `fd -100` counts down.
-    // A `.` is not: `10.5` is two numbers, which is vim's rule and keeps
-    // single-precision rounding out of a literal the user typed.
+    // Include an adjacent minus in the integer under the cursor.
+    // A decimal point separates two editable integers.
     size_t start = first;
     if (start > line && buf[start - 1] == '-')
     {

@@ -242,8 +242,7 @@ void test_phonemes_outputs_a_list_of_phoneme_words(void)
     TEST_ASSERT_EQUAL_INT(4, i);
 }
 
-// It says nothing: printing the phonemes is how you find out why a word
-// came out wrong, and doing that should not also speak it (§5.2).
+// Inspecting the transcription must leave the audio queue empty.
 void test_phonemes_is_an_operation_and_makes_no_sound(void)
 {
     eval_string("phonemes [hello]");

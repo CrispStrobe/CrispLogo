@@ -59,10 +59,10 @@ self-contained manifests only detect changes relative to their own contents.
 ## Build, run and package
 
 The [2026-12-04 qualification record](qualification/2026-12-04-browser.md)
-contains the reviewed hosted archive, exact source pin, runtime hashes and
-executed browser results. Its 176,423-byte archive identifies source `7b9519e`;
-it is distinct from the 176,419-byte `4b0c613` candidate preserved in the
-[earlier blocked-browser record](qualification/2026-12-03-browser.md).
+records the exact source pin, hashes and executed browser results. The historical
+176,423-byte archive used source `7b9519e`; the earlier 176,419-byte candidate
+used `4b0c613`. Fresh redistribution builds use the current notice inventory
+and PCG implementation. See the [runtime provenance record](qualification/2026-12-04-runtime-notices.md).
 
 Install and activate Emscripten **4.0.23**, compiler revision
 `7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed`. The build script refuses a different
@@ -185,9 +185,8 @@ same capability boundary. Native/firmware turtle behavior is unchanged.
 
 ## Admission and evidence boundary
 
-The fixed package inventory contains 21 files: eight original harness/example
-files, the generated loader/WASM/build receipt, eight runtime notices, README
-and manifest. The actual link map contains only libc, compiler-rt, emmalloc and
+The current package has 23 files. They comprise eight harness/example files,
+the three generated runtime files, ten notices, the README and the manifest. The actual link map contains only libc, compiler-rt, emmalloc and
 stub runtime archive members. Build tools and test browsers stay external.
 Manifest verification rejects changed, unapproved, duplicate or unsafe entries,
 wrong notices and mismatched compiler/profile/build inputs. The build receipt
@@ -199,13 +198,14 @@ file fetching for tests; it does not exercise browser loading, CSP, rendering or
 navigation. Consult the [qualification receipt](qualification/2026-12-04-browser.md)
 for exact commits, hashes, completed checks and remaining gates.
 
-The observed browser is Linux Chromium 151.0.7922.34. The harness ran under
+The initial CL03 run used Linux Chromium 151.0.7922.34. The harness ran under
 its packaged CSP, including `script-src 'self' 'wasm-unsafe-eval'`,
 `worker-src 'self'` and `connect-src 'self'`. The test server served local
 HTTP with external requests refused; the report records none. Service workers
-were blocked. This qualifies local package serving and this harness policy,
-not an installed offline cache or another application's CSP. Firefox, Safari,
-mobile WebViews and PWA/Tauri packaging need their own acceptance results.
+were blocked. The later [CL08 package](qualification/2026-12-04-ple.md)
+passed all 13 standalone scenarios in both that Chromium version and Linux
+Firefox 153.0. The receipts cover local HTTP serving under the packaged CSP.
+Safari, mobile WebViews and installed PWA/Tauri packaging remain open.
 
 ## Intake and interruption — 2026-12-03
 
@@ -223,7 +223,7 @@ is not itself test evidence. A subsequent real-browser attempt was blocked by
 the host refusing Chromium's required socket before any page opened; the cloud
 browser could not reach the local server. No browser pass follows from those
 attempts. The later hosted execution closed that initial standalone gate;
-its actual report and package are preserved in the
+its report and the historical package digest are preserved in the
 [2026-12-04 receipt](qualification/2026-12-04-browser.md). PR #5 and Brickwright
-documentation PR #2198 are now merged. CL04 package admission is next; Code
+documentation PR #2198 are now merged. CL04 needs a refreshed consumer pin. Code
 integration must reconcile the live shared UI lanes and pass consumer checks.

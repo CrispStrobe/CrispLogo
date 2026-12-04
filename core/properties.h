@@ -4,9 +4,7 @@
 //
 //  Property list storage for Logo interpreter.
 //
-//  In Logo, any word can have a property list associated with it.
-//  A property list consists of property-value pairs.
-//  Properties are accessed by name using gprop/pprop/remprop.
+//  Store key/value pairs under an owner name for GPROP, PPROP and REMPROP.
 //
 
 #pragma once

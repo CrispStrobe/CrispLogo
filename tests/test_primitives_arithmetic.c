@@ -4,6 +4,7 @@
 //
 
 #include "test_scaffold.h"
+#include "core/random.h"
 
 void setUp(void)
 {
@@ -149,6 +150,29 @@ void test_random_default_mode_uses_device_source(void)
     Result r = eval_string("random 10");
     TEST_ASSERT_EQUAL(RESULT_OK, r.status);
     TEST_ASSERT_EQUAL_FLOAT(2.0f, r.value.as.number);
+}
+
+void test_rerandom_preserves_full_width_pcg_sequences(void)
+{
+    // Check all 32 bits before RANDOM reduces its result modulo the requested limit.
+    static const struct {
+        const char *seed_command;
+        uint32_t draws[4];
+    } fixtures[] = {
+        {"rerandom", {0xe823a24eu, 0x7a7ecbd9u, 0x89fd6c06u, 0xae646aa8u}},
+        {"(rerandom 42)", {0xc2f57bd6u, 0x6b07c4a9u, 0x72b7b29bu, 0x44215383u}},
+        {"(rerandom 2147483648)", {0x73b79d0au, 0xa7e4eef9u, 0x2262475fu, 0x4b6ea139u}},
+        {"(rerandom -1)", {0x64c7a822u, 0x46134030u, 0x23dd6c91u, 0x56bb945eu}}
+    };
+
+    for (size_t i = 0; i < sizeof(fixtures) / sizeof(fixtures[0]); i++)
+    {
+        run_string(fixtures[i].seed_command);
+        for (size_t j = 0; j < 4; j++)
+        {
+            TEST_ASSERT_EQUAL_HEX32(fixtures[i].draws[j], logo_random_next(&mock_io));
+        }
+    }
 }
 
 void test_rerandom_makes_random_reproducible(void)
@@ -1009,6 +1033,7 @@ int main(void)
     RUN_TEST(test_random);
     RUN_TEST(test_random_error_negative);
     RUN_TEST(test_random_default_mode_uses_device_source);
+    RUN_TEST(test_rerandom_preserves_full_width_pcg_sequences);
     RUN_TEST(test_rerandom_makes_random_reproducible);
     RUN_TEST(test_rerandom_no_input_is_reproducible);
     RUN_TEST(test_rerandom_different_seeds_differ);

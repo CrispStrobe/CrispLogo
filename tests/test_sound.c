@@ -7,7 +7,8 @@
 //  scripted mock sound backend.
 //
 
-#include "test_scaffold.h"
+#include "test_mock_fs.h"
+#include <stdio.h>
 
 void setUp(void)
 {
@@ -230,6 +231,29 @@ void test_play_queues_notes(void)
     TEST_ASSERT_EQUAL_INT(SOUND_QUEUE_LEN - 3, s->sound.free_slots[0]);
 }
 
+// Load the distributed score with the normal Logo loader and run it on the
+// mock PSG. The melody, bass and percussion all fan out to stereo pairs.
+static void test_distributed_signalround_score(void)
+{
+    mock_fs_reset();
+    logo_storage_init(&mock_storage, &mock_storage_ops);
+    mock_io.storage = &mock_storage;
+    MockFile *demo = mock_fs_get_file("sound", true);
+    TEST_ASSERT_NOT_NULL(demo);
+    FILE *file = fopen(SOUND_DEMO_SOURCE, "rb");
+    TEST_ASSERT_NOT_NULL_MESSAGE(file, SOUND_DEMO_SOURCE);
+    demo->size = fread(demo->data, 1, sizeof demo->data, file);
+    bool complete = !ferror(file) && fgetc(file) == EOF;
+    fclose(file);
+    TEST_ASSERT_TRUE_MESSAGE(complete, "sound demo exceeds mock storage");
+
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("load \"sound").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("signalround").status);
+    // 21 melody, 15 bass and 20 percussion events in each ear.
+    TEST_ASSERT_EQUAL_INT(2 * (21 + 15 + 20), snd()->sound.queued_count);
+    TEST_ASSERT_INT_WITHIN(1, 294, snd()->sound.queued[0].freq_hz);
+}
+
 void test_play_voice_argument(void)
 {
     TEST_ASSERT_EQUAL(RESULT_NONE, run_string("(play 1 [c])").status);
@@ -350,6 +374,7 @@ int main(void)
     RUN_TEST(test_setwave_noise_wave_on_tone_voice_errors);
     RUN_TEST(test_setwave_unknown_waveform_errors);
     RUN_TEST(test_play_queues_notes);
+    RUN_TEST(test_distributed_signalround_score);
     RUN_TEST(test_play_voice_argument);
     RUN_TEST(test_play_appends);
     RUN_TEST(test_play_fans_out);

@@ -201,6 +201,15 @@ static int run_batch(LogoIO *io, BatchSource *source)
         {
             start_line = source->line;
             procedure = repl_line_starts_with_to(line);
+            if (procedure)
+            {
+                Result title = proc_validate_title(line);
+                if (title.status == RESULT_ERROR)
+                {
+                    status = batch_error(source, start_line, error_format(title));
+                    break;
+                }
+            }
         }
 
         const char *syntax_error = scan_nesting(line, &brackets, &parens);

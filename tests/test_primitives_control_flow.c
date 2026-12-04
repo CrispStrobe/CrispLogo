@@ -507,6 +507,85 @@ void test_for_evaluated_step(void)
     TEST_ASSERT_EQUAL_STRING("0\n3\n6\n9\n", output_buffer);
 }
 
+void test_for_evaluates_word_bounds_in_the_callers_scope(void)
+{
+    TEST_ASSERT_EQUAL(RESULT_OK, proc_define_from_text(
+        "to backwards :start :limit :step\n"
+        "for [i :start :limit :step] [print :i]\nend").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("backwards 5 1 -2").status);
+    TEST_ASSERT_EQUAL_STRING("5\n3\n1\n", output_buffer);
+}
+
+void test_for_calls_a_word_reporter_once_before_the_loop(void)
+{
+    TEST_ASSERT_EQUAL(RESULT_OK, proc_define_from_text(
+        "to upper\nmake \"calls :calls + 1\noutput 2\nend").status);
+    run_string("make \"calls 0");
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("for [i 1 upper] [print :i]").status);
+    run_string("print :calls");
+    TEST_ASSERT_EQUAL_STRING("1\n2\n1\n", output_buffer);
+}
+
+void test_for_word_bound_propagates_errors_before_running_body(void)
+{
+    Result r = run_string("for [i 1 :missing] [print 99]");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_NO_VALUE, result_get_error_code(r));
+    run_string("make \"limit \"abc");
+    r = run_string("for [i 1 :limit] [print 99]");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_DOESNT_LIKE_INPUT, result_get_error_code(r));
+    TEST_ASSERT_EQUAL_STRING("", output_buffer);
+}
+
+void test_for_no_output_bound_names_the_original_word_after_recycle(void)
+{
+    TEST_ASSERT_EQUAL(RESULT_OK, proc_define_from_text(
+        "to upper\nrecycle\nmake \"colors (list \"red \"green \"blue \"orange)\nend").status);
+    Result r = run_string("for [i 1 upper] [print 99]");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_DOESNT_LIKE_INPUT, result_get_error_code(r));
+    TEST_ASSERT_EQUAL_STRING("upper", result_get_error_arg(r));
+    TEST_ASSERT_EQUAL_STRING("", output_buffer);
+}
+
+void test_for_self_call_in_final_instruction_returns_to_loop(void)
+{
+    TEST_ASSERT_EQUAL(RESULT_OK, proc_define_from_text(
+        "to bound\nif :entered [output 2]\nmake \"entered \"true\n"
+        "for [i 1 bound] [print :i]\nend").status);
+    run_string("make \"entered \"false");
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("bound").status);
+    TEST_ASSERT_EQUAL_STRING("1\n2\n", output_buffer);
+}
+
+void test_for_word_bound_propagates_throw_to_the_callers_catch(void)
+{
+    TEST_ASSERT_EQUAL(RESULT_OK, proc_define_from_text(
+        "to upper\nthrow \"done\nend").status);
+    Result r = run_string("catch \"done [for [i 1 upper] [print 99] print 88]");
+    TEST_ASSERT_EQUAL(RESULT_NONE, r.status);
+    run_string("print 23");
+    TEST_ASSERT_EQUAL_STRING("23\n", output_buffer);
+}
+
+void test_for_reuses_word_bounds_without_consuming_a_cell_per_loop(void)
+{
+    run_string("make \"n 1");
+    TEST_ASSERT_EQUAL(RESULT_NONE,
+        run_string("repeat 200000 [for [i 1 :n] []]").status);
+}
+
+void test_for_takes_its_operands_before_a_bound_edits_the_control_list(void)
+{
+    run_string("make \"control [i lower 3 1]");
+    TEST_ASSERT_EQUAL(RESULT_OK, proc_define_from_text(
+        "to lower\n.setfirst bf bf bf :control 2\noutput 1\nend").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("for :control [print :i]").status);
+    run_string("show :control");
+    TEST_ASSERT_EQUAL_STRING("1\n2\n3\n[i lower 3 2]\n", output_buffer);
+}
+
 void test_for_too_few_items(void)
 {
     // for with less than 3 items should error
@@ -746,6 +825,14 @@ int main(void)
     RUN_TEST(test_for_evaluated_start);
     RUN_TEST(test_for_evaluated_limit);
     RUN_TEST(test_for_evaluated_step);
+    RUN_TEST(test_for_evaluates_word_bounds_in_the_callers_scope);
+    RUN_TEST(test_for_calls_a_word_reporter_once_before_the_loop);
+    RUN_TEST(test_for_word_bound_propagates_errors_before_running_body);
+    RUN_TEST(test_for_no_output_bound_names_the_original_word_after_recycle);
+    RUN_TEST(test_for_self_call_in_final_instruction_returns_to_loop);
+    RUN_TEST(test_for_word_bound_propagates_throw_to_the_callers_catch);
+    RUN_TEST(test_for_reuses_word_bounds_without_consuming_a_cell_per_loop);
+    RUN_TEST(test_for_takes_its_operands_before_a_bound_edits_the_control_list);
     RUN_TEST(test_for_too_few_items);
     RUN_TEST(test_for_too_many_items);
     RUN_TEST(test_for_non_word_varname);

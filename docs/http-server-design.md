@@ -32,14 +32,14 @@ primitives, demon-driven events, tiny static memory footprint.
 What a working server looks like:
 
 ```logo
-wifi.connect "TimHortonsWiFi "double-double
-http.listen 80
+http.listen 8080
 when [http.request?] [
-  if equal? http.path "/forward [fd 20]
-  if equal? http.path "/right   [rt 90]
-  http.respond 200 sentence [heading is] heading
+  ifelse equal? http.path "/direction [
+    http.respond 200 sentence [current bearing] heading
+  ] [
+    http.respond 404 "unknown
+  ]
 ]
-pr sentence [serving at] wifi.ip
 ```
 
 The demon fires while the program runs *and while the user types at the
@@ -112,10 +112,9 @@ as a word.
 
 - `http.element tag content` / `(http.element tag content name1 value1
   ...)` — builds `<tag name1=value1 ...>content</tag>` as a word.
-  *content* is a word or list (formatted like `print`, so a list's
-  spaces come through and its brackets drop); since the result is a
-  word, elements nest by passing one `http.element` as another's
-  content. Attribute values are single words (escape `=`/`:` with a
+  Content may be a word or a list. Lists use their printed form without
+  outer brackets. An element returns a word, so another element can take
+  that word as its content. Attribute values are single words (escape `=`/`:` with a
   backslash). The HTML analog of the parenthesised name/value
   convention; a pure string builder that touches no server state, so it
   is usable outside a handler too.
@@ -140,18 +139,22 @@ already set. Both take Logo file paths routed through the storage
 router like every other file primitive, and the C side rejects `..`
 segments — `http.path` is attacker-supplied.
 
-A file server is then three lines:
+For example, this handler publishes one file from the SD card:
 
 ```logo
-http.listen 80
+http.listen 8080
 when [http.request?] [
-  if equal? http.method "GET [http.respondfile 200 http.path]
-  if equal? http.method "PUT [http.savebody http.path  http.respond 201 "saved]
+  ifelse (and equal? http.method "GET equal? http.path "/reading) [
+    http.respondfile 200 "/sd/reading.txt
+  ] [
+    http.respond 404 [no reading here]
+  ]
 ]
 ```
 
-paired with `curl -T invaders http://<ip>/games/invaders` to upload and
-`curl -o` to download.
+The URL path and the local file name are independent. A program accepting
+an upload can likewise choose the destination itself and pass it to
+`http.savebody`.
 
 ## 4. Execution model: a poll-driven pump
 

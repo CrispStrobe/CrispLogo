@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate palette_24bit and palette_16bit arrays for new palette layout."""
+"""Print the board palette in RGB888 and rounded RGB565 formats."""
 
 def rgb565_round(r, g, b):
     r5 = min(r + 4, 255) >> 3
@@ -12,14 +12,17 @@ def hex_to_rgb(h):
     return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
 
 text_colors = [
-    "000000", "555555", "AAAAAA", "FFFFFF", "18181E", "EA4747", "FF9650", "FFD250",
-    "FFF064", "82F082", "50C850", "50D2FF", "E664FF", "EA47C1", "FFDC14", "14B4FF",
+    "000000", "555555", "AAAAAA", "FFFFFF", "000000", "EA4747", "FFB450", "FFD250",
+    "FFF064", "A0F0A0", "50C850", "50D2FF", "E664FF", "EA47C1", "FFDC14", "14B4FF",
 ]
 
 hue_order = ["Red", "Orange", "Amber", "Yellow", "Lime", "Green", "Emerald", "Teal",
              "Cyan", "Sky", "Blue", "Indigo", "Violet", "Purple", "Fuchsia", "Pink",
              "Rose", "Slate", "Neutral", "Stone"]
 
+# Slots 16–175 match src/public/colors.js from Tailwind CSS v3.4.17, commit
+# 4f9f603e12b51cc53b8a09c7739b8f88c8eb87eb, in shade order 900 down to 200.
+# Copyright (c) Tailwind Labs, Inc. See third_party/tailwindcss/LICENSE.
 tailwind = {
     "Red":     ["7f1d1d", "991b1b", "b91c1c", "dc2626", "ef4444", "f87171", "fca5a5", "fecaca"],
     "Orange":  ["7c2d12", "9a3412", "c2410c", "ea580c", "f97316", "fb923c", "fdba74", "fed7aa"],
@@ -52,6 +55,12 @@ for h in text_colors:
     r, g, b = hex_to_rgb(h)
     palette_24.append((r << 16) | (g << 8) | b)
     palette_16.append(rgb565_round(r, g, b))
+
+# These three text colours have independent LCD values in devices/palette.h.
+# Keep the board appearance when regenerating both tables.
+palette_16[2] = 0xAD55
+palette_16[6] = 0xFCCA
+palette_16[9] = 0x8790
 
 for hue in hue_order:
     for h in tailwind[hue]:

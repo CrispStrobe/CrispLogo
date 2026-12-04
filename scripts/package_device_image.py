@@ -6,6 +6,7 @@ import hashlib
 from pathlib import Path
 import subprocess
 import tempfile
+import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     ("LICENSE", "LICENSE", "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e"),
     ("demos/graphics", "logo/demos/graphics", "70e0b9681a642895fcc12fd6fac495e065c1ab34d3a43dff361bed911875635b"),
-    ("demos/sound", "logo/demos/sound", "860a47b1389e195815139a3fed63e0e8ef6727b5699d07308ee50ccfddd38703"),
+    ("demos/sound", "logo/demos/sound", "4aa8f6784b8cc71ac3589b8c13a3aafdb2d27f07cc79956faefe6adb4f0f9c4c"),
     ("games/parcel", "logo/games/parcel", "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f"),
     ("network/ping", "logo/network/ping", "b79a8ec615b73895335dc59140e79c622d3fa72ad4b1a3232f37ed518b2099ac"),
     ("pfs", "logo/pfs", "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b"),
@@ -55,13 +56,35 @@ def build(root, tool, output):
         image.replace(output)
 
 
+def build_source_zip(root, output):
+    """Archive the same reviewed text as the restore image, without a build tool."""
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
+        stage = Path(temporary) / "contents"
+        artifact = Path(temporary) / "sources.zip"
+        stage_files(root, stage)
+        with zipfile.ZipFile(artifact, "x") as archive:
+            for name, _, _ in FILES:
+                # Fixed DOS epoch and stored members make the ZIP reproducible.
+                entry = zipfile.ZipInfo(name)
+                entry.create_system = 3
+                entry.external_attr = 0o100644 << 16
+                archive.writestr(entry, (stage / name).read_bytes())
+        artifact.replace(output)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mklfsimg", required=True, type=Path, help="built mklfsimg executable")
-    parser.add_argument("output", type=Path, help="destination .img file")
+    formats = parser.add_mutually_exclusive_group(required=True)
+    formats.add_argument("--source-zip", action="store_true", help="package reviewed MIT Logo sources")
+    formats.add_argument("--mklfsimg", type=Path, help="built mklfsimg executable")
+    parser.add_argument("output", type=Path, help="destination archive or image")
     args = parser.parse_args()
     try:
-        build(ROOT, args.mklfsimg.resolve(), args.output)
+        if args.source_zip:
+            build_source_zip(ROOT, args.output)
+        else:
+            build(ROOT, args.mklfsimg.resolve(), args.output)
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"device image: {exc}\n")
     print(f"{args.output}: {len(FILES)} reviewed files")

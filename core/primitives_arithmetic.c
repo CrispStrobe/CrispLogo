@@ -136,11 +136,7 @@ static Result prim_rerandom(Evaluator *eval, int argc, Value *args)
     return result_none();
 }
 
-// arctan - outputs arctangent of number in degrees
-// arctan number            -> arctangent of number, in degrees
-// (arctan x y)             -> arctangent of y/x, in degrees, using the signs
-//                             of both inputs to place the result in the full
-//                             -180..180 range (atan2, UCB two-input form).
+// Return an angle in degrees. The coordinate form calls atan2(y, x).
 static Result prim_arctan(Evaluator *eval, int argc, Value *args)
 {
     UNUSED(eval);
@@ -361,13 +357,8 @@ static Result prim_exp(Evaluator *eval, int argc, Value *args)
     return result_ok(value_number(expf(exponent)));
 }
 
-// form - outputs a word representing number formatted to fit in a field of
-// width characters with decimalplaces digits to the right of the decimal point.
-// If decimalplaces is zero, no decimal point is included. The number is rounded
-// to the specified number of decimal places.
-// If number is too large to fit in the specified width, form outputs a string
-// using the minimum length required for number with decimalplaces.
-// Error if width <= 0 or decimalplaces < 0.
+// Format to fixed precision, adding left padding when the field is wider
+// than the digits. A narrow field leaves the digits intact.
 static Result prim_form(Evaluator *eval, int argc, Value *args)
 {
     UNUSED(eval); UNUSED(argc);

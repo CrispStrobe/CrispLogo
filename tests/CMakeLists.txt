@@ -72,6 +72,8 @@ add_logo_test(test_demons)
 add_logo_test(test_primitives_hardware)
 add_logo_test(test_notation)
 add_logo_test(test_sound)
+target_compile_definitions(test_sound PRIVATE
+    SOUND_DEMO_SOURCE="${CMAKE_SOURCE_DIR}/logo/demos/sound")
 add_logo_test(test_phonemes)
 add_logo_test(test_speech_synth)
 add_logo_test(test_primitives_speech)
@@ -405,6 +407,10 @@ add_test(NAME test_host_session COMMAND test_host_session)
 set_tests_properties(test_host_session PROPERTIES TIMEOUT 20)
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME test_palette_data
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_palette_data.py)
+add_test(NAME test_firmware_ca_bundle
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_ca_bundle.py)
 add_test(NAME test_device_image_admission
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_device_image.py)
 add_test(NAME test_device_image_roundtrip

@@ -22,7 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts/package_host.py"
 BINARY = ROOT / "build-host/logo"
 EXPECTED = {"bin/logo", "licenses/pico-logo-MIT.txt",
-            "licenses/littlefs-BSD-3-Clause.txt", "examples/hello.lgo",
+            "licenses/littlefs-BSD-3-Clause.txt", "licenses/tailwindcss-MIT.txt",
+            "licenses/pcg-MIT.txt", "examples/hello.lgo",
             "README.md", "manifest.json"}
 
 
@@ -72,6 +73,8 @@ class PackageTests(unittest.TestCase):
         with tarfile.open(self.archive, "r:gz") as archive:
             self.assertEqual(set(archive.getnames()), EXPECTED)
             for path, source in (("licenses/pico-logo-MIT.txt", ROOT / "LICENSE"),
+                                 ("licenses/tailwindcss-MIT.txt", ROOT / "third_party/tailwindcss/LICENSE"),
+                                 ("licenses/pcg-MIT.txt", ROOT / "third_party/pcg/LICENSE-MIT.txt"),
                                  ("licenses/littlefs-BSD-3-Clause.txt", ROOT / "third_party/littlefs/LICENSE.md")):
                 self.assertEqual(archive.extractfile(path).read(), source.read_bytes())
             for path, expected in manifest["files"].items():
