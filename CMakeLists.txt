@@ -9,6 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Option to build tests instead of Pico target
 option(BUILD_TESTING "Build native host tests instead of Pico target" OFF)
 option(BUILD_FOR_HOST "Build for native host instead of Pico target" OFF)
+option(LOGO_BUILD_WASM_COMPILER "Build the worker-compatible logoc module with Emscripten" OFF)
 
 # If building tests or building for host, skip all Pico SDK setup
 if(NOT BUILD_TESTING AND NOT BUILD_FOR_HOST)
@@ -728,9 +729,9 @@ if(BUILD_FOR_HOST OR BUILD_TESTING)
     target_link_libraries(logo_session PUBLIC logo_core logo_devices m)
 endif()
 
-# CL11 currently qualifies the POSIX file compiler on Linux. Its generated
-# application has only C99 library dependencies and its own Logo host ABI.
-if(BUILD_FOR_HOST AND UNIX AND NOT EMSCRIPTEN)
+# The compiler uses a POSIX-style filesystem. The WASM build uses its own
+# in-memory filesystem and keeps the ordinary command-line build unchanged.
+if(BUILD_FOR_HOST AND UNIX AND (NOT EMSCRIPTEN OR LOGO_BUILD_WASM_COMPILER))
     set(embedded_runtime "${CMAKE_CURRENT_BINARY_DIR}/embedded_runtime.h")
     add_custom_command(
         OUTPUT "${embedded_runtime}"
@@ -751,4 +752,14 @@ if(BUILD_FOR_HOST AND UNIX AND NOT EMSCRIPTEN)
                    "${embedded_runtime}" "${embedded_compact_runtime}")
     target_include_directories(logoc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
     target_link_libraries(logoc PRIVATE logo_core logo_devices m)
+    if(EMSCRIPTEN)
+        set_target_properties(logoc PROPERTIES SUFFIX ".mjs")
+        configure_file(compiler/compiler-worker.mjs compiler-worker.mjs COPYONLY)
+        configure_file(compiler/compile-logo.mjs compile-logo.mjs COPYONLY)
+        target_link_options(logoc PRIVATE
+            "-sMODULARIZE=1" "-sEXPORT_ES6=1" "-sEXPORT_NAME=createLogoc"
+            "-sENVIRONMENT=web,worker,node" "-sDYNAMIC_EXECUTION=0"
+            "-sALLOW_MEMORY_GROWTH=0" "-sINITIAL_MEMORY=33554432" "-sSTACK_SIZE=1048576"
+            "-sEXPORTED_RUNTIME_METHODS=callMain,FS")
+    endif()
 endif()
