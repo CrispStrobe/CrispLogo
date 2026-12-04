@@ -1,0 +1,82 @@
+{
+  "ack_sha256": "b6c8ad1de41ffec86862b3cc6329132e3c18492b9338978deda7fcd2b9dd1dce",
+  "cases": {
+    "compact-console": {
+      "com_bytes": 13899,
+      "com_sha256": "55d1ba2955203bc4fc5d4b582f7a3adcfeb2275d99f2c956d51eccec33cb14d3",
+      "console": "5\r\n40\r\n007\r\n9\r\ndone\r\n",
+      "logo_sha256": "44da86426cfd40d289083c6dcc087c7a9bd8e01771a443e0de981694eb0931c6",
+      "memory": {
+        "gap_to_ceiling": 46685,
+        "guest_return_pc": 65278,
+        "heap_ceiling_exclusive": 63226,
+        "heap_growth": 512,
+        "peak_program_break": 16541,
+        "stack_base": 14193,
+        "stack_free_at_peak": 160,
+        "stack_peak": 352,
+        "stack_reservation": 512,
+        "static_end": 16029
+      },
+      "module_sha256": "5a0a219ac34d4e66e74a592edfba27d8e86942e4ca83d8e086c37f07063f2150",
+      "sections": {
+        "bss": {
+          "base": 14155,
+          "size": 1874
+        },
+        "data": {
+          "base": 14069,
+          "size": 86
+        },
+        "rom": {
+          "base": 13246,
+          "size": 823
+        },
+        "text": {
+          "base": 256,
+          "size": 12990
+        }
+      }
+    },
+    "compact-range-failure": {
+      "com_bytes": 11496,
+      "com_sha256": "a5854a7ff318b9dc0ba9788fbc78c32116d26915d66e7f19ec0152822b696826",
+      "console": "before\r\ncompact-range-failure.lgo:4:7: numeric word outside compact range -32767..32767\r\n",
+      "logo_sha256": "911b82caef7856e985474e30189be3a1352697e3bbd007a4a77dad88e302db0e",
+      "memory": {
+        "gap_to_ceiling": 48576,
+        "guest_return_pc": 65278,
+        "heap_ceiling_exclusive": 63226,
+        "heap_growth": 1024,
+        "peak_program_break": 14650,
+        "stack_base": 11790,
+        "stack_free_at_peak": 278,
+        "stack_peak": 234,
+        "stack_reservation": 512,
+        "static_end": 13626
+      },
+      "module_sha256": "d5a60eac5b595ca0a74e62155bf3dd637d472c64525ed5af24c2119766082253",
+      "sections": {
+        "bss": {
+          "base": 11752,
+          "size": 1874
+        },
+        "data": {
+          "base": 11666,
+          "size": 86
+        },
+        "rom": {
+          "base": 10925,
+          "size": 741
+        },
+        "text": {
+          "base": 256,
+          "size": 10669
+        }
+      }
+    }
+  },
+  "external_em_sha256": "38f09340be2cb3bbe7647d41522d5e7c2bd4f6564bb3b03299853813fa62f5fa",
+  "logoc_sha256": "e528f2e4a1734813a4c57c3535ac9835674ba0f993a98c6c17865bf421789b9e",
+  "runner_sha256": "a63aaf412e6b5bf430e0c69711a120e4d3327a6bbf4fd29a7a3cac8c8529134a"
+}

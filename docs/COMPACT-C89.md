@@ -1,0 +1,93 @@
+# Compact C89 console applications
+
+Use `logoc --target c89` to turn a Logo console program into a standalone C89
+application. The generated file includes its integer, word, variable and
+console support. Each Logo procedure becomes a C function. The normal
+`logoc SOURCE -o PROGRAM.c` command selects the C99 profile with its
+broader language and host callbacks.
+
+## Compile the example
+
+From the repository root on Linux, build the hosted compiler and compile the
+[console example](../tests/fixtures/compiler/compact-console.lgo).
+
+```sh
+cmake --preset=host -DCMAKE_C_COMPILER=clang
+cmake --build --preset=host --target logoc
+build-host/logoc --target c89 tests/fixtures/compiler/compact-console.lgo -o lesson.c
+clang -std=c89 -pedantic-errors -Wall -Wextra -Werror -O2 lesson.c -o lesson
+./lesson
+```
+
+```text
+5
+40
+007
+9
+done
+```
+
+In the fixture, `first.over` takes a local argument named `score`. Each
+call to `add.points` updates that argument. The second update reaches 5,
+where `OUTPUT` returns from inside the loop. The global score still prints
+as 40. Later, `announce -1` returns at `STOP`, while `announce "007`
+prints the original word and then the result of adding two.
+
+## Values and operations
+
+| Logo source | Compact behavior |
+| --- | --- |
+| Bare numeric literals | The shared frontend parses a finite decimal or E-notation literal to Pico's binary32 value. The compact compiler accepts it if that value is an integer in −32767…32767. Both `7.0` and `7e0` produce the number 7. |
+| Quoted words | Printable ASCII words retain their original bytes, including case and leading zeroes. `PRINT "007` writes `007` and a newline. |
+| Numeric word conversion | Arithmetic, numeric ordering and repeat counts accept an optional sign followed by decimal digits within the same range. `SUM "007 2` yields 9. A decimal point or exponent in a numeric word causes an error at the operation requesting conversion. |
+| Arithmetic | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * /`, unary minus and grouped expressions. Operands evaluate left to right. Each arithmetic operation checks its own result. Division requires a nonzero divisor and zero remainder. |
+| Comparison | `<` and `>` compare numeric inputs. `=`, `EQUAL?` and `NOTEQUAL?` compare two words case-insensitively, including their spelling. Thus `"007 = "7` is false and `"007 = 7` is true. An ordinary nonnumeric word compared to a number is unequal. Numeric word conversion errors apply to mixed numeric comparisons. The predicate aliases `EQUALP` and `NOTEQUALP` also work. |
+| Control and output | `PRINT/PR`, `IF`, `REPEAT`, `REPCOUNT`, procedure `OUTPUT/OP` and `STOP`. Conditions accept the words true and false, ignoring case. Square brackets in `IF` and `REPEAT` contain instructions. A procedure called inside a repeat can read its one-based counter. Outside a repeat, `REPCOUNT` is −1. |
+
+The compact profile covers console output. List data, general floating-point
+arithmetic, interactive input and turtle drawing require other profiles.
+The [shared frontend guide](LOGO-COMPILER.md#language-accepted-by-the-native-pilot)
+describes source syntax, procedure ordering, tail-call restrictions and the
+limits on source size, nesting and name length.
+
+## Bindings and capacity
+
+A procedure's parameters and declared locals shadow matching caller names.
+`:name` reads the nearest binding. `MAKE "name value` updates that binding
+or creates a global when the name is new. `LOCALMAKE` evaluates its
+initializer before declaring the local. A fresh procedure-local declared by
+`LOCAL` prints as an empty line until assigned. Reading an unassigned
+global reports an error.
+
+| Runtime resource | Limit |
+| --- | ---: |
+| Simultaneously active procedure calls, excluding the top level | 16 |
+| Distinct global bindings | 32 |
+| Distinct live local bindings summed across all active procedures | 64 |
+| Executed local declarations per activation, including parameters | 16 |
+
+Repeating a local declaration counts toward the per-call limit even when
+the name already has a slot. Updating an existing name with `MAKE` uses
+its existing slot. Each return releases the procedure's local slots and
+declaration count. Words and binding names refer to static strings in the
+generated file, with at most 127 source bytes per word or name. The compact
+Logo runtime uses fixed binding pools and allocates no Logo values on the
+heap.
+
+## Failures and replay
+
+The compiler checks every procedure, including unreachable ones. For an
+unsupported form, `logoc` returns status 1 and identifies the Logo file,
+one-based line and byte column. It preserves a previously generated file
+and refuses output paths that alias the input. The application also
+reports execution errors on stderr and returns status 1. For example,
+the [range fixture](../tests/fixtures/compiler/compact-range-failure.lgo)
+stores the word `"32768` and prints `before`. The subsequent
+`DIFFERENCE` tries to convert that word and fails at line 4, column 7.
+The earlier output remains visible.
+
+The [Linux x86-64 musl receipt](qualification/receipts/2026-12-04-compact/musl/README.md)
+records the provider inputs, object and archive membership, static ELF
+identity, relocation and replay command for the example above. The
+[compact and ACK roadmap](COMPILER-TARGETS.md#compact-c89-and-ack) tracks
+each data model and retro target separately.

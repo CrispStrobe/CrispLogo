@@ -57,7 +57,7 @@ static bool output_allowed(const struct stat *input, const char *output)
 }
 
 static bool publish(const LcProgram *program, const char *filename,
-                    const char *output)
+                    const char *output, bool compact)
 {
     const char suffix[] = ".tmp.XXXXXX";
     char *temp = malloc(strlen(output) + sizeof suffix);
@@ -76,9 +76,14 @@ static bool publish(const LcProgram *program, const char *filename,
     FILE *stream = fdopen(fd, "wb");
     bool ok = false;
     if (stream) {
-        ok = lc_emit(stream, program, filename);
-        if (fclose(stream) != 0) ok = false;
-        if (!ok) fprintf(stderr, "%s: unable to write generated C\n", output);
+        ok = compact ? lc_emit_compact(stream, program, filename, stderr)
+                     : lc_emit(stream, program, filename);
+        bool write_error = ferror(stream) != 0;
+        if (fclose(stream) != 0) write_error = true;
+        if (write_error) {
+            fprintf(stderr, "%s: unable to write generated C\n", output);
+            ok = false;
+        }
     } else {
         perror(temp);
         close(fd);
@@ -94,10 +99,20 @@ static bool publish(const LcProgram *program, const char *filename,
 
 int main(int argc, char **argv)
 {
-    const char *usage = "usage: logoc SOURCE.lgo -o PROGRAM.c\n";
+    const char *usage = "usage: logoc [--target c99|c89] SOURCE.lgo -o PROGRAM.c\n";
     if (argc == 2 && strcmp(argv[1], "--help") == 0) {
         fputs(usage, stdout);
         return 0;
+    }
+    bool compact = false;
+    if (argc == 6 && strcmp(argv[1], "--target") == 0) {
+        compact = strcmp(argv[2], "c89") == 0;
+        if (!compact && strcmp(argv[2], "c99") != 0) {
+            fputs(usage, stderr);
+            return 2;
+        }
+        argv += 2;
+        argc -= 2;
     }
     if (argc != 4 || strcmp(argv[2], "-o") != 0) {
         fputs(usage, stderr);
@@ -122,7 +137,7 @@ int main(int argc, char **argv)
     fclose(input);
     if (ok) ok = output_allowed(&st, argv[3]) &&
                  lc_parse(program, source, argv[1], stderr) &&
-                 publish(program, argv[1], argv[3]);
+                 publish(program, argv[1], argv[3], compact);
     free(source);
     free(program);
     return ok ? 0 : 1;

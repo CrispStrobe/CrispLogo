@@ -739,7 +739,16 @@ if(BUILD_FOR_HOST AND UNIX AND NOT EMSCRIPTEN)
         DEPENDS LICENSE core/format_number_impl.h compiler/runtime.h compiler/embed_runtime.cmake
         VERBATIM
     )
-    add_executable(logoc compiler/main.c compiler/frontend.c compiler/emit.c "${embedded_runtime}")
+    set(embedded_compact_runtime "${CMAKE_CURRENT_BINARY_DIR}/embedded_compact_runtime.h")
+    add_custom_command(
+        OUTPUT "${embedded_compact_runtime}"
+        COMMAND ${CMAKE_COMMAND} "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}" -DCOMPACT=ON
+                "-DOUTPUT=${embedded_compact_runtime}" -P "${CMAKE_CURRENT_SOURCE_DIR}/compiler/embed_runtime.cmake"
+        DEPENDS LICENSE compiler/compact_runtime.h compiler/embed_runtime.cmake
+        VERBATIM
+    )
+    add_executable(logoc compiler/main.c compiler/frontend.c compiler/emit.c compiler/compact.c
+                   "${embedded_runtime}" "${embedded_compact_runtime}")
     target_include_directories(logoc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
     target_link_libraries(logoc PRIVATE logo_core logo_devices m)
 endif()

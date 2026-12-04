@@ -50,5 +50,7 @@ typedef struct {
 // Errors go to the supplied stream. Both stages return false on failure.
 bool lc_parse(LcProgram *program, const char *source, const char *filename, FILE *errors);
 bool lc_emit(FILE *out, const LcProgram *program, const char *filename);
+bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, FILE *errors);
+void string_literal(FILE *out, const char *text);
 
 #endif

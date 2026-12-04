@@ -211,7 +211,12 @@ relocated execution, observable errors, dynamic scope, recursion and drawing.
 | CL11 portability | [CL11.1–2](COMPILER-TARGETS.md#desktop-and-distribution) qualify generated applications and hosted compilers by desktop ABI. [CL11.3–5](COMPILER-TARGETS.md#generated-firmware) cover generated Pico firmware. [CL11.6 and CL10.1–2](COMPILER-TARGETS.md#browser-execution-and-export) cover the application worker, static ES module and local compilation of edited source. |
 | CL12 compact targets | [CL12.1–4](COMPILER-TARGETS.md#compact-c89-and-ack) qualify a compact Logo profile through ACK C89, full EM44 and Linux/i386, then full EM22 and an 8080 CP/M program. Measurements determine whether to open a direct EM backend. |
 
-### CL12 — Compact bytecode and constrained targets (P3; research)
+### CL12 — Compact C89 and constrained targets
+
+The [compact console compiler](COMPACT-C89.md) and [target receipts](qualification/2026-12-04-compact.md)
+qualify the bounded profile on Linux, through ACK EM44/EM22 and for two
+8080 CP/M applications. CL12.5 covers the 512-byte CP/M startup stack before
+extending that fixture set.
 
 Measure a compact runtime and its admitted Logo operations before designing
 a bytecode VM. Generated C99 firmware on Pico 2 has its own CL11.3–4 tasks.

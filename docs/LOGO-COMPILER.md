@@ -10,6 +10,8 @@ notice and the same number formatter as the interpreter.
 
 ## Build and run a native program
 
+For a bounded integer console application, see the [compact C89 build and example](COMPACT-C89.md#compile-the-example).
+
 From the repository root on Linux with CMake, Ninja and a C compiler:
 
 ```sh

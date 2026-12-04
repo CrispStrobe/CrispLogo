@@ -4417,6 +4417,14 @@ pilot followed by a static JavaScript module, both checked against the same
 [original Logo fixture](../tests/fixtures/compiler/semantics.lgo). Code
 generation, compiled debugging and per-target qualification remain open.
 
+## 2026-12-04 — Compact C89 and the first CP/M-80 applications
+
+The [compact target](COMPACT-C89.md) compiles dynamic Logo procedures,
+words and checked integers to C89. The [qualification](qualification/2026-12-04-compact.md)
+follows the same fixture from the Linux file interpreter to native Clang,
+ACK EM44, Linux i386, ACK EM22 and an 8080 COM. CP/M stack headroom is
+measured separately for the console and positioned failure fixtures.
+
 ## 2026-12-04 — Compiler target selection and definitions of done
 
 The [compiler target roadmap](COMPILER-TARGETS.md) sets acceptance criteria for

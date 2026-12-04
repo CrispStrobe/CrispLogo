@@ -31,7 +31,7 @@ static void line(Emitter *e, const char *format, ...)
 
 // Encode source bytes independently of the C source character set. Three-digit
 // octal escapes cannot absorb a following digit. Escape '?' to avoid trigraphs.
-static void string_literal(FILE *out, const char *text)
+void string_literal(FILE *out, const char *text)
 {
     fputc('"', out);
     for (const unsigned char *p = (const unsigned char *)text; *p; p++) {

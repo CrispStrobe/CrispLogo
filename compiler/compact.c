@@ -1,0 +1,239 @@
+// Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
+#include "compiler.h"
+#include "embedded_compact_runtime.h"
+
+#include <stdarg.h>
+
+typedef struct {
+    FILE *out;
+    const LcProgram *program;
+    unsigned indent;
+} CompactEmitter;
+
+static char binary_operator(LcOp op)
+{
+    switch (op) {
+    case LC_ADD: return '+';
+    case LC_SUB: return '-';
+    case LC_MUL: return '*';
+    case LC_DIV: return '/';
+    case LC_LT: return '<';
+    case LC_GT: return '>';
+    case LC_EQ: return '=';
+    case LC_NE: return '!';
+    default: return '\0';
+    }
+}
+
+// Visit the entire source, including procedures which are never called.
+static bool validate(const LcProgram *program, const char *filename, FILE *errors)
+{
+    for (int i = 1; i <= program->node_count; ++i) {
+        const LcNode *node = &program->nodes[i];
+        switch (node->op) {
+        case LC_NUMBER:
+            if (node->number >= -32767 && node->number <= 32767 &&
+                (long)node->number == node->number) break;
+            fprintf(errors, "%s:%u:%u: compact C89 requires an exact integer from -32767 to 32767\n",
+                    filename, node->line, node->column);
+            return false;
+        case LC_WORD: case LC_VAR: case LC_CALL: case LC_NEG: case LC_REPCOUNT:
+        case LC_PRINT: case LC_MAKE: case LC_LOCAL: case LC_LOCALMAKE:
+        case LC_OUTPUT: case LC_STOP: case LC_IF: case LC_REPEAT:
+            break;
+        default:
+            if (binary_operator(node->op)) break;
+            fprintf(errors, "%s:%u:%u: %s is outside the compact C89 profile\n",
+                    filename, node->line, node->column,
+                    node->op == LC_LIST ? "a literal list" : node->text);
+            return false;
+        }
+    }
+    return true;
+}
+
+static void start(CompactEmitter *e, const char *format, ...)
+{
+    for (unsigned i = 0; i < e->indent; ++i) fputs("    ", e->out);
+    va_list ap;
+    va_start(ap, format);
+    vfprintf(e->out, format, ap);
+    va_end(ap);
+}
+
+static void location(CompactEmitter *e, const LcNode *node)
+{
+    start(e, "c_at(%uUL, %uUL);\n", node->line, node->column);
+}
+
+static void repeat_value(FILE *out, int loop)
+{
+    if (loop) fprintf(out, "iteration%d", loop);
+    else fputs("repcount", out);
+}
+
+// A child writes its result over its first operand. Keep earlier sibling
+// results alive while evaluating later siblings, including their side effects.
+static int temporary_count(const LcProgram *program, int id)
+{
+    int width = 1, retained = 0;
+    for (int a = program->nodes[id].first; a; a = program->nodes[a].next) {
+        int live = retained + temporary_count(program, a);
+        if (live > width) width = live;
+        ++retained;
+    }
+    return width;
+}
+
+static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs_value)
+{
+    const LcNode *node = &e->program->nodes[id];
+    int next_slot = slot;
+    for (int a = node->first; a; a = e->program->nodes[a].next)
+        expression(e, a, next_slot++, loop, true);
+
+    if (node->op != LC_WORD && node->op != LC_NUMBER && node->op != LC_REPCOUNT)
+        location(e, node);
+    start(e, "v[%d] = ", slot);
+    switch (node->op) {
+    case LC_NUMBER:
+        fprintf(e->out, "c_num(%ldL)", (long)node->number);
+        break;
+    case LC_WORD: case LC_VAR:
+        fputs(node->op == LC_WORD ? "c_word(" : "c_get(", e->out);
+        string_literal(e->out, node->text);
+        fputc(')', e->out);
+        break;
+    case LC_REPCOUNT:
+        fputs("c_num(", e->out);
+        repeat_value(e->out, loop);
+        fputc(')', e->out);
+        break;
+    case LC_CALL:
+        fprintf(e->out, "procedure%d(", node->proc);
+        repeat_value(e->out, loop);
+        for (int i = slot; i < next_slot; ++i) fprintf(e->out, ", v[%d]", i);
+        fputc(')', e->out);
+        break;
+    case LC_NEG:
+        fprintf(e->out, "c_neg(v[%d])", slot);
+        break;
+    default:
+        fprintf(e->out, "c_binary('%c', v[%d], v[%d])",
+                binary_operator(node->op), slot, slot + 1);
+        break;
+    }
+    fputs(";\n", e->out);
+    if (node->op == LC_CALL) {
+        location(e, node);  // callee may have moved the diagnostic position
+        if (needs_value) {
+            start(e, "c_require(v[%d], ", slot);
+            string_literal(e->out, e->program->procs[node->proc].name);
+            fputs(");\n", e->out);
+        } else {
+            start(e, "c_unused(v[%d]);\n", slot);
+        }
+    }
+}
+
+static void statements(CompactEmitter *e, int first, int loop)
+{
+    for (int id = first; id; id = e->program->nodes[id].next) {
+        const LcNode *node = &e->program->nodes[id];
+        int value = node->op == LC_CALL ? id : node->first;
+        start(e, "{\n");
+        ++e->indent;
+        if (value)
+            start(e, "CValue v[%d];\n", temporary_count(e->program, value));
+        if (node->op == LC_REPEAT)
+            start(e, "long count%d, iteration%d;\n", id, id);
+
+        if (value) expression(e, value, 0, loop, node->op != LC_CALL);
+        if (node->op != LC_CALL) location(e, node);
+        switch (node->op) {
+        case LC_PRINT:
+            start(e, "c_print(v[0]);\n");
+            break;
+        case LC_LOCAL: case LC_LOCALMAKE: case LC_MAKE: {
+            const char *function = node->op == LC_LOCAL ? "c_declare" :
+                                   node->op == LC_LOCALMAKE ? "c_localmake" : "c_make";
+            start(e, "%s(", function);
+            string_literal(e->out, node->text);
+            fputs(value ? ", v[0]);\n" : ");\n", e->out);
+            break;
+        }
+        case LC_STOP: case LC_OUTPUT:
+            start(e, "c_leave();\n");
+            start(e, "return %s;\n", value ? "v[0]" : "c_none()");
+            break;
+        case LC_IF:
+            start(e, "if (c_truth(v[0])) {\n");
+            ++e->indent;
+            statements(e, node->body, loop);
+            --e->indent;
+            start(e, "}\n");
+            break;
+        case LC_REPEAT:
+            start(e, "count%d = c_count(v[0]);\n", id);
+            start(e, "for (iteration%d = 1; iteration%d <= count%d; ++iteration%d) {\n",
+                  id, id, id, id);
+            ++e->indent;
+            statements(e, node->body, id);
+            --e->indent;
+            start(e, "}\n");
+            break;
+        default: break; // command calls were emitted above
+        }
+        --e->indent;
+        start(e, "}\n");
+    }
+}
+
+static void signature(CompactEmitter *e, int index)
+{
+    const LcProc *proc = &e->program->procs[index];
+    fprintf(e->out, "static CValue procedure%d(long repcount", index);
+    for (int i = 0; i < proc->arity; ++i) fprintf(e->out, ", CValue arg%d", i);
+    fputc(')', e->out);
+}
+
+bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, FILE *errors)
+{
+    if (!validate(program, filename, errors)) return false;
+    if (fwrite(lc_compact_runtime, 1, sizeof lc_compact_runtime, out) != sizeof lc_compact_runtime)
+        return false;
+    CompactEmitter e = { out, program, 1 };
+    fputs("\n/* Compiled Logo procedures */\n", out);
+    for (int i = 0; i < program->proc_count; ++i) {
+        signature(&e, i);
+        fputs(";\n", out);
+    }
+    for (int i = 0; i < program->proc_count; ++i) {
+        const LcProc *proc = &program->procs[i];
+        signature(&e, i);
+        fputs("\n{\n", out);
+        start(&e, "(void)repcount;\n");
+        start(&e, "c_enter();\n");
+        for (int j = 0; j < proc->arity; ++j) {
+            start(&e, "c_arg(");
+            string_literal(out, proc->params[j]);
+            fprintf(out, ", arg%d);\n", j);
+        }
+        statements(&e, proc->body, 0);
+        start(&e, "c_leave();\n");
+        start(&e, "return c_none();\n");
+        fputs("}\n", out);
+    }
+    fputs("\nint main(void)\n{\n", out);
+    start(&e, "const long repcount = -1;\n");
+    start(&e, "(void)repcount;\n");
+    for (int i = 0; i < program->proc_count; ++i) start(&e, "(void)procedure%d;\n", i);
+    start(&e, "c_init(");
+    string_literal(out, filename);
+    fputs(");\n", out);
+    statements(&e, program->main_body, 0);
+    start(&e, "c_finish();\n");
+    start(&e, "return 0;\n");
+    fputs("}\n", out);
+    return !ferror(out);
+}
