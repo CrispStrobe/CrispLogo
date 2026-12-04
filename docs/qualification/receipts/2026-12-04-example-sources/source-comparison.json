@@ -1,0 +1,32 @@
+{
+  "source": "95e128b517e8ca454129b92e0feebd65d4789b03",
+  "baseline": "6e23cfa5202c6bc2c39441ef31cbe9a5364c0e65",
+  "exactGitBlobComparison": {
+    "removedTrackedPaths": 106,
+    "identicalBlobsElsewhere": [
+      "An identical .codex/hooks.json also exists at the repository root. It is common development configuration. No removed program, drawing, game listing or ROM-data payload remains as an identical tracked blob."
+    ]
+  },
+  "excerptComparison": {
+    "method": "Compare five consecutive retained lines, after lowercasing, collapsing whitespace, and omitting lines of length 6 or less. A window must contain at least 130 characters. This textual heuristic detects exact normalized runs rather than structural adaptations.",
+    "removedSourceFilesCompared": 67,
+    "currentPathsCompared": 51,
+    "distinctWindows": 38918,
+    "readFailures": 0,
+    "reviewedMatches": [
+      {
+        "path": "docs/measurements/p15m0-bitmap-fast-pico2w-2026-08-29.md",
+        "rows": "Measured logic, drawing, and display timing numbers published in the upstream performance report."
+      },
+      {
+        "path": "docs/measurements/p15m0-fast-pico2w-2026-08-29.md",
+        "rows": "Measured erase/redraw frame times from the upstream benchmark."
+      },
+      {
+        "path": "logo/demos/graphics",
+        "rows": "Five completely transparent sprite rows. These encode background transparency and contain no drawn shape."
+      }
+    ]
+  },
+  "exampleExecution": "https://github.com/CrispStrobe/pico-logo/blob/2d662b111816a8c506dcf52dad245a78bcdf6522/docs/qualification/receipts/2026-12-04-curated-examples/wasm.json"
+}
