@@ -1,26 +1,106 @@
 # Compiling Pico Logo programs
 
-Design proposal for CL10 and CL11, with later experiments for CL12. The
-existing native CLI and browser worker execute the Pico Logo interpreter.
-The first proposed compiler target is Linux x86-64 through C99, followed by
-a JavaScript module emitted from the same analysed program. Each target has
-to pass its own execution tests.
+The host build produces `logoc`, a compiler for a console and single-turtle
+subset of Pico Logo. It generates a self-contained C99 translation unit.
+Each Logo procedure becomes a C function. Arithmetic operands are evaluated
+left to right into temporaries, and `IF` and `REPEAT` become C branches
+and loops. A small runtime implements Logo values, dynamic bindings, console
+output, drawing and cancellation. The generated program carries the MIT
+notice and the same number formatter as the interpreter.
 
-## First native implementation slice
+## Build and run a native program
 
-Build the Linux host tool `logoc` alongside `logo`. Its interface is
-`logoc SOURCE.lgo -o PROGRAM.c`. Give each parsed operation an authored
-location and use one analysed tree for all future emitters. The first
-acceptance program is [semantics.lgo](../tests/fixtures/compiler/semantics.lgo).
-Generate a standalone C99 translation unit, compile it outside the checkout,
-and compare the resulting process with both the production file interpreter
-and independent expected output. Exercise cancellation, nested loop state,
-procedure returns and refusal of unsupported forms in the same process suite.
+From the repository root on Linux with CMake, Ninja and a C compiler:
 
-Integration starts at `42ba07d`, after the grouped-infix interpreter fix in
-[PR #19](https://github.com/CrispStrobe/pico-logo/pull/19).
-[PR #17](https://github.com/CrispStrobe/pico-logo/pull/17) supplied the
-compiler design and its original oracle fixture.
+```sh
+cmake --preset=host
+cmake --build --preset=host
+build-host/logoc tests/fixtures/compiler/semantics.lgo -o program.c
+cc -std=c99 -O2 program.c -lm -o program
+./program
+```
+
+The fixture prints `5`, `90`, `0`, `-1`, `120`, `9`, `3` and `done`
+on separate lines. The executable may be moved and run on its compatible host
+without the original Logo source, generated C, compiler or interpreter.
+The compiler uses the production lexer and primitive catalogue. The generated
+application links to the target C library and uses binary32 floats. Build
+with ordinary floating-point semantics and the C numeric locale.
+
+```sh
+build-host/logoc examples/compiler/squares.lgo -o squares.c
+cc -std=c99 -O2 -DLOGO_NO_MAIN -include squares.c examples/compiler/svg_host.c -lm -o squares
+./squares > squares.svg
+```
+
+The example calls the same Logo procedure with sides of 40 and 20.5 units.
+It lifts the pen for the second edge of the smaller square and while moving
+between drawings. The [SVG host](../examples/compiler/svg_host.c) writes
+the seven drawn segments to stdout and Logo console output to stderr. Open
+`squares.svg` in any SVG viewer. The default executable host supports console
+programs. A turtle command requires a drawing callback.
+
+## Language accepted by the native pilot
+
+| Area | Admitted behavior |
+| --- | --- |
+| Procedures | Definitions precede top-level executable statements. Required parameters, forward calls between those definitions, and bounded recursion. Names and variable bindings are ASCII case-insensitive. |
+| Variables | `:name`, literal-name `MAKE` and `LOCAL`. A procedure can read or update the nearest binding in a caller. Globals and locals preserve their different initial binding behavior. |
+| Values | Finite decimal literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
+| Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus within the limits below, grouped expressions and `REPCOUNT`. |
+| Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, `IF` and `REPEAT` with literal instruction blocks. Nested loops and calls preserve the current repeat counter. |
+| Turtle | `FORWARD/FD`, `BACK/BK`, `RIGHT/RT`, `LEFT/LT`, `PENUP/PU`, `PENDOWN/PD`. Coordinates start at the origin, heading north, pen down. |
+
+Write each instruction, including its block or grouped expression, on one
+physical line. A procedure occupies a `TO` title line, body lines and a separate
+`END` line. Multiple commands can share a body line. The frontend rejects
+computed instruction lists, general list data, `RUN`, workspace mutation,
+file loading, optional inputs, general explicit-arity calls, escaped words and
+bare N-exponent literals. The interpreter can execute the broader dialect.
+`logoc` reports the authored filename, one-based line and byte column for
+an unsupported form. A failed compile preserves an existing output file.
+
+Direct self-calls in tail positions where the interpreter may reuse the
+current frame are refused. A recursive call with work left to do in the
+caller can use a fresh frame. The interpreter also has a reproducible
+negation discrepancy when a stored procedure negates a user reporter.
+The compiler rejects that expression in procedure bodies. See the
+[interpreter bug record](bugs.md#b119--unary-minus-can-be-lost-on-a-deferred-procedure-call).
+
+The hosted frontend caps source at 1 MiB, physical lines at 255 bytes,
+the source for each procedure definition at the interpreter's 4 KiB buffer, procedures at
+128, required inputs at eight per procedure, words and names at 127 bytes,
+finite decimal/E literals at 63 bytes,
+operations at 8,192 and nesting at 64. Compiled execution caps simultaneous
+procedure frames at 32, globals at 254 and executed local declarations per frame at 128, including parameters. Repeating a local declaration consumes this budget while preserving its current value. Binding names follow `[A-Za-z][A-Za-z0-9._]*`. A quoted N-notation numeral with an exponent larger than the host signed integer range receives a compile-time diagnosis (B120).
+Resource exhaustion produces a diagnostic.
+
+## Embedding generated code
+
+Define `LOGO_NO_MAIN` and include the generated translation unit in a C99
+adapter. Invoke `logo_run(&host)` with a `LogoHost` structure initialized
+using designated fields. Each call starts with fresh variable and turtle state.
+
+| Field | Contract |
+| --- | --- |
+| `context` | Application-owned pointer passed to callbacks. |
+| `write` | Accept a byte range. Returning false fails the run. |
+| `cancelled` | Optional cooperative poll at entry, before a procedure call and on each loop iteration, including empty bodies. Return true to stop the whole run. |
+| `diagnostic` | Receive file, line, byte column and message for execution failures and cancellation. |
+| `turtle` | Receive ordered `LOGO_LINE` and `LOGO_POSE` events with binary32 coordinates, heading and pen state. Return false to reject a drawing event. |
+
+`logo_run` returns 0 on completion, 1 on execution or host failure and 2 on
+host cancellation. Logo `STOP` returns from the current procedure. Host
+callbacks execute synchronously. A long-running callback must return before
+the next poll. A missing output or drawing callback raises an error when the
+program uses that capability. The [process tests](../tests/test_compiler.py)
+exercise cancellation, restart and diagnostic locations.
+
+The generated C also compiles to standalone application Wasm with the pinned
+Emscripten toolchain. A Node/WASI host executes the resulting binary.
+The [qualification record](qualification/2026-12-04-native-compiler.md)
+lists the executed targets and comparisons. The design below records the
+reasoning behind the shared frontend and the remaining target work.
 
 ## What to borrow
 

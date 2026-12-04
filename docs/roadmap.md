@@ -2,6 +2,8 @@
 
 The [fork’s example distribution record](EXAMPLE-PROVENANCE.md) lists the programs available in its device filesystem. The upstream milestone log below records earlier software and hardware configurations.
 
+The fork also has a [native Logo compiler](LOGO-COMPILER.md) and a [milestone table for the compiler backends](CRISPLOGO-PLAN.md#cl10--cl11--shared-logo-frontend-and-executable-compiler-targets).
+
 Tracks **features** — past, present and future. Defects live in
 [`bugs.md`](bugs.md); if an item adds capability it belongs here, if it means
 "this doesn't work as documented" it belongs there.

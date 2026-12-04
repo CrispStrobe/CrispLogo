@@ -3,10 +3,13 @@
 
 import argparse
 import hashlib
+import json
+import math
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,17 +73,40 @@ def observations(result):
     return result.returncode, result.stdout, result.stderr
 
 
+def check_svg(native, wasm):
+    expected = json.loads((ROOT / "tests/fixtures/compiler/squares-trace.json").read_text())["segments"]
+    ns = "{http://www.w3.org/2000/svg}"
+    for target, result in [("native C", native), ("Wasm", wasm)]:
+        if result.returncode or result.stderr:
+            raise AssertionError(f"{target} SVG host failed: {observations(result)!r}")
+        root = ET.fromstring(result.stdout)
+        if root.tag != ns + "svg" or root.get("viewBox") != "0 0 640 480" or len(root) != 1:
+            raise AssertionError(f"{target}: invalid SVG viewport")
+        group = root[0]
+        if (group.tag != ns + "g" or group.get("transform") != "translate(320 240) scale(1 -1)"
+                or len(group) != len(expected)):
+            raise AssertionError(f"{target}: invalid drawing group or segment count")
+        for line, ideal in zip(group, expected):
+            coords = [float(line.attrib[k]) for k in ("x1", "y1", "x2", "y2")]
+            if line.tag != ns + "line" or not all(math.isclose(a, b, rel_tol=0.0, abs_tol=0.0001)
+                                                  for a, b in zip(coords, ideal)):
+                raise AssertionError(f"{target}: segment {coords} differs from {ideal}")
+    print(f"SVG: seven ordered segments, native/Wasm byte-identical: {native.stdout == wasm.stdout}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", required=True, type=Path)
     parser.add_argument("--oracle", required=True, type=Path)
     parser.add_argument("--emcc", default="emcc")
     parser.add_argument("--node", default="node")
+    parser.add_argument("--cc", default="cc")
     args = parser.parse_args()
     compiler, oracle = args.compiler.resolve(), args.oracle.resolve()
     emcc, node = shutil.which(args.emcc), shutil.which(args.node)
-    if not emcc or not node:
-        parser.error("both emcc and Node are required")
+    cc = shutil.which(args.cc)
+    if not emcc or not node or not cc:
+        parser.error("emcc, Node and a native C compiler are required")
     version = require_success([emcc, "--version"], ROOT).stdout.decode().splitlines()[0]
     print(version)
     print("Node", require_success([node, "--version"], ROOT).stdout.decode().strip())
@@ -91,6 +117,7 @@ def main():
         ("semantics", semantics, (0, b"5\n90\n0\n-1\n120\n9\n3\ndone\n", b"")),
         ("runtime-error", b'print "before\nprint 1 / 0\nprint "after\n',
          (1, b"before\n", b"program.lgo:2:9: Can't divide by zero\n")),
+        ("turtle-svg", (ROOT / "examples/compiler/squares.lgo").read_bytes(), None),
         ("cancel-restart", b'print "start\nrepeat 12 []\nprint "done\n',
          (0, b"start\nstart\ndone\n", b"")),
     ]
@@ -102,17 +129,24 @@ def main():
             expected_native = expected
             if name == "runtime-error":
                 expected_native = (1, b"before\n", b"program.lgo:2: Can't divide by zero\n")
+            elif name == "turtle-svg":
+                expected_native = (0, b"", b"")  # console-only Logo CLI
             elif name == "cancel-restart":
                 expected_native = (0, b"start\ndone\n", b"")
             if observations(native) != expected_native:
                 raise AssertionError(f"{name} interpreter: {observations(native)!r}")
 
             require_success([compiler, "program.lgo", "-o", "program.c"], work)
-            entry = "program.c"
+            sources = ["program.c"]
+            native_svg = None
+            if name == "turtle-svg":
+                sources = ["-DLOGO_NO_MAIN", "-include", "program.c", ROOT / "examples/compiler/svg_host.c"]
+                require_success([cc, "-std=c99", "-O2", *sources, "-lm", "-o", "draw"], work)
+                native_svg = run([work / "draw"], work)
             if name == "cancel-restart":
-                entry = "restart.c"
-                (work / entry).write_text(RESTART_HOST, encoding="ascii")
-            require_success([emcc, *FLAGS, entry, "-o", "program.wasm"], work)
+                sources = ["restart.c"]
+                (work / "restart.c").write_text(RESTART_HOST, encoding="ascii")
+            require_success([emcc, *FLAGS, *sources, "-o", "program.wasm"], work)
             relocated = work / "relocated λ"
             relocated.mkdir()
             module = relocated / "program.wasm"
@@ -121,7 +155,9 @@ def main():
             (work / "program.c").unlink()
             result = run([node, "--no-warnings", "--input-type=module", "-e", RUNNER, module.name],
                          relocated, timeout=15)
-            if observations(result) != expected:
+            if native_svg is not None:
+                check_svg(native_svg, result)
+            elif observations(result) != expected:
                 raise AssertionError(f"{name} application: {observations(result)!r}")
             data = module.read_bytes()
             print(f"{name}: passed, {len(data)} bytes, sha256 {hashlib.sha256(data).hexdigest()}")
