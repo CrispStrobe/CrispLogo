@@ -18,6 +18,14 @@
 #error "The Logo numeric profile requires binary32 float"
 #endif
 
+// A generated program may use any subset of these internal helpers or of
+// its Logo definitions. Retain warnings in their bodies and at call sites.
+#if defined(__GNUC__) || defined(__clang__)
+#define LG_INLINE static inline __attribute__((__unused__))
+#else
+#define LG_INLINE static inline
+#endif
+
 typedef enum { LOGO_LINE, LOGO_POSE } LogoTurtleKind;
 typedef struct {
     LogoTurtleKind kind;
@@ -49,7 +57,7 @@ struct LgValue {
 #ifdef LOGO_LITERAL_LISTS
 // A terminated array of words and sublists. All arrays have static storage.
 enum { LG_TEXT_CAPACITY = 128 };
-static inline LgValue lg_list(const LgValue *items) { return (LgValue){ LG_LIST, { .list = items } }; }
+LG_INLINE LgValue lg_list(const LgValue *items) { return (LgValue){ LG_LIST, { .list = items } }; }
 #else
 enum { LG_TEXT_CAPACITY = 32 };
 #endif
@@ -75,19 +83,19 @@ typedef struct {
 
 enum { LG_MAX_GLOBALS = 254, LG_MAX_LOCALS = 128, LG_MAX_FRAMES = 32 };
 
-static inline LgValue lg_num(float n) { return (LgValue){ LG_NUMBER, { .number = n } }; }
-static inline LgValue lg_word(const char *s) { return (LgValue){ LG_WORD, { .word = s } }; }
-static inline LgValue lg_none(void) { return (LgValue){ .kind = LG_NO_OUTPUT }; }
-static inline LgValue lg_empty(void) { return (LgValue){ .kind = LG_EMPTY }; }
+LG_INLINE LgValue lg_num(float n) { return (LgValue){ LG_NUMBER, { .number = n } }; }
+LG_INLINE LgValue lg_word(const char *s) { return (LgValue){ LG_WORD, { .word = s } }; }
+LG_INLINE LgValue lg_none(void) { return (LgValue){ .kind = LG_NO_OUTPUT }; }
+LG_INLINE LgValue lg_empty(void) { return (LgValue){ .kind = LG_EMPTY }; }
 
-static inline void lg_at(LgRun *run, const LgFrame *frame, unsigned line, unsigned column)
+LG_INLINE void lg_at(LgRun *run, const LgFrame *frame, unsigned line, unsigned column)
 {
     run->procedure = frame->procedure;
     run->line = line;
     run->column = column;
 }
 
-static inline void lg_fail(LgRun *run, const char *format, ...)
+LG_INLINE void lg_fail(LgRun *run, const char *format, ...)
 {
     char message[512];
     va_list ap;
@@ -102,7 +110,7 @@ static inline void lg_fail(LgRun *run, const char *format, ...)
     longjmp(run->escape, 1);
 }
 
-static inline void lg_poll(LgRun *run)
+LG_INLINE void lg_poll(LgRun *run)
 {
     if (run->host->cancelled && run->host->cancelled(run->host->context)) {
         if (run->host->diagnostic)
@@ -111,7 +119,7 @@ static inline void lg_poll(LgRun *run)
     }
 }
 
-static inline void lg_write(LgRun *run, const char *s)
+LG_INLINE void lg_write(LgRun *run, const char *s)
 {
     if (!run->host->write || !run->host->write(run->host->context, s, strlen(s)))
         lg_fail(run, "Output failed");
@@ -119,7 +127,7 @@ static inline void lg_write(LgRun *run, const char *s)
 
 #ifdef LOGO_LITERAL_LISTS
 // PRINT streams all elements, with brackets only around sublists.
-static inline void lg_print_list(LgRun *run, const LgValue *items)
+LG_INLINE void lg_print_list(LgRun *run, const LgValue *items)
 {
     for (const LgValue *item = items; item->kind != LG_NO_OUTPUT; ++item) {
         if (item != items) lg_write(run, " ");
@@ -134,7 +142,7 @@ static inline void lg_print_list(LgRun *run, const LgValue *items)
 
 // Diagnostics include the outer brackets. The interpreter reserves the last
 // two bytes of its 128-byte value buffer for a closing bracket and terminator.
-static inline size_t lg_describe_list(const LgValue *items, char buf[LG_TEXT_CAPACITY], size_t pos)
+LG_INLINE size_t lg_describe_list(const LgValue *items, char buf[LG_TEXT_CAPACITY], size_t pos)
 {
     if (pos == LG_TEXT_CAPACITY - 1) return pos;
     buf[pos++] = '[';
@@ -153,7 +161,7 @@ static inline size_t lg_describe_list(const LgValue *items, char buf[LG_TEXT_CAP
 }
 #endif
 
-static inline const char *lg_text(LgValue v, char buf[LG_TEXT_CAPACITY])
+LG_INLINE const char *lg_text(LgValue v, char buf[LG_TEXT_CAPACITY])
 {
     if (v.kind == LG_WORD) return v.as.word;
     if (v.kind == LG_NUMBER) {
@@ -169,7 +177,7 @@ static inline const char *lg_text(LgValue v, char buf[LG_TEXT_CAPACITY])
     return "";
 }
 
-static inline void lg_print(LgRun *run, LgValue v)
+LG_INLINE void lg_print(LgRun *run, LgValue v)
 {
 #ifdef LOGO_LITERAL_LISTS
     if (v.kind == LG_LIST) lg_print_list(run, v.as.list);
@@ -182,12 +190,12 @@ static inline void lg_print(LgRun *run, LgValue v)
     lg_write(run, "\n");
 }
 
-static inline unsigned char lg_fold(unsigned char c)
+LG_INLINE unsigned char lg_fold(unsigned char c)
 {
     return c >= 'A' && c <= 'Z' ? (unsigned char)(c + ('a' - 'A')) : c;
 }
 
-static inline bool lg_same_word(const char *a, const char *b)
+LG_INLINE bool lg_same_word(const char *a, const char *b)
 {
     while (*a && lg_fold((unsigned char)*a) == lg_fold((unsigned char)*b)) {
         a++;
@@ -196,14 +204,14 @@ static inline bool lg_same_word(const char *a, const char *b)
     return lg_fold((unsigned char)*a) == lg_fold((unsigned char)*b);
 }
 
-static inline LgBinding *lg_find(LgFrame *frame, const char *name)
+LG_INLINE LgBinding *lg_find(LgFrame *frame, const char *name)
 {
     for (unsigned i = 0; i < frame->count; i++)
         if (strcmp(frame->cells[i].name, name) == 0) return &frame->cells[i];
     return NULL;
 }
 
-static inline LgBinding *lg_local(LgRun *run, LgFrame *frame, const char *name)
+LG_INLINE LgBinding *lg_local(LgRun *run, LgFrame *frame, const char *name)
 {
     LgBinding *cell = lg_find(frame, name);
     if (cell) return cell;
@@ -217,7 +225,7 @@ static inline LgBinding *lg_local(LgRun *run, LgFrame *frame, const char *name)
 // A procedure declaration consumes one interpreter frame entry even when
 // lookup of the same name still returns its earliest binding. Count executed
 // declarations separately from the storage needed for distinct names.
-static inline void lg_declare(LgRun *run, LgFrame *frame, const char *name)
+LG_INLINE void lg_declare(LgRun *run, LgFrame *frame, const char *name)
 {
     if (frame->caller) {
         if (frame->declarations >= LG_MAX_LOCALS) lg_fail(run, "Local declaration limit exceeded");
@@ -226,7 +234,7 @@ static inline void lg_declare(LgRun *run, LgFrame *frame, const char *name)
     (void)lg_local(run, frame, name);
 }
 
-static inline LgValue lg_get(LgRun *run, LgFrame *frame, const char *name)
+LG_INLINE LgValue lg_get(LgRun *run, LgFrame *frame, const char *name)
 {
     for (; frame; frame = frame->caller) {
         LgBinding *cell = lg_find(frame, name);
@@ -239,7 +247,7 @@ static inline LgValue lg_get(LgRun *run, LgFrame *frame, const char *name)
     return lg_empty();
 }
 
-static inline void lg_make(LgRun *run, LgFrame *frame, const char *name, LgValue v)
+LG_INLINE void lg_make(LgRun *run, LgFrame *frame, const char *name, LgValue v)
 {
     for (;;) {
         LgBinding *cell = lg_find(frame, name);
@@ -250,11 +258,11 @@ static inline void lg_make(LgRun *run, LgFrame *frame, const char *name, LgValue
     lg_local(run, frame, name)->value = v;
 }
 
-static inline bool lg_digit(char c) { return c >= '0' && c <= '9'; }
+LG_INLINE bool lg_digit(char c) { return c >= '0' && c <= '9'; }
 
 // Gate strtof on the interpreter's decimal grammar. Negative-exponent N words
 // use a sequence of binary32 divisions, as in core/value.c.
-static inline bool lg_as_number(LgValue v, float *out)
+LG_INLINE bool lg_as_number(LgValue v, float *out)
 {
     if (v.kind == LG_NUMBER) { *out = v.as.number; return true; }
     if (v.kind != LG_WORD) return false;
@@ -291,7 +299,7 @@ static inline bool lg_as_number(LgValue v, float *out)
     return true;
 }
 
-static inline float lg_numeric(LgRun *run, const char *op, LgValue v)
+LG_INLINE float lg_numeric(LgRun *run, const char *op, LgValue v)
 {
     char buf[LG_TEXT_CAPACITY];
     float n;
@@ -299,7 +307,7 @@ static inline float lg_numeric(LgRun *run, const char *op, LgValue v)
     return n;
 }
 
-static inline bool lg_truth(LgRun *run, LgValue v)
+LG_INLINE bool lg_truth(LgRun *run, LgValue v)
 {
     if (v.kind == LG_WORD) {
         if (lg_same_word(v.as.word, "true")) return true;
@@ -309,10 +317,10 @@ static inline bool lg_truth(LgRun *run, LgValue v)
     return false;
 }
 
-static inline LgValue lg_bool(bool value) { return lg_word(value ? "true" : "false"); }
+LG_INLINE LgValue lg_bool(bool value) { return lg_word(value ? "true" : "false"); }
 
 #ifdef LOGO_LITERAL_LISTS
-static inline bool lg_same_list(const LgValue *a, const LgValue *b)
+LG_INLINE bool lg_same_list(const LgValue *a, const LgValue *b)
 {
     if (a == b) return true;
     for (; a->kind == b->kind; ++a, ++b) {
@@ -327,7 +335,7 @@ static inline bool lg_same_list(const LgValue *a, const LgValue *b)
 }
 #endif
 
-static inline LgValue lg_equal(LgValue a, LgValue b)
+LG_INLINE LgValue lg_equal(LgValue a, LgValue b)
 {
 #ifdef LOGO_LITERAL_LISTS
     if (a.kind == LG_LIST && b.kind == LG_LIST) return lg_bool(lg_same_list(a.as.list, b.as.list));
@@ -337,13 +345,13 @@ static inline LgValue lg_equal(LgValue a, LgValue b)
     return lg_bool(lg_as_number(a, &left) && lg_as_number(b, &right) && left == right);
 }
 
-static inline LgValue lg_divide(LgRun *run, float a, float b)
+LG_INLINE LgValue lg_divide(LgRun *run, float a, float b)
 {
     if (b == 0.0f) lg_fail(run, "Can't divide by zero");
     return lg_num(a / b);
 }
 
-static inline int lg_count(LgRun *run, LgValue v)
+LG_INLINE int lg_count(LgRun *run, LgValue v)
 {
     float n = lg_numeric(run, "repeat", v);
     if (!isfinite(n) || (double)n > (double)INT_MAX || (double)n < (double)INT_MIN)
@@ -351,7 +359,7 @@ static inline int lg_count(LgRun *run, LgValue v)
     return (int)n;
 }
 
-static inline void lg_unused(LgRun *run, LgValue v)
+LG_INLINE void lg_unused(LgRun *run, LgValue v)
 {
     if (v.kind != LG_NO_OUTPUT) {
         char buf[LG_TEXT_CAPACITY];
@@ -359,18 +367,18 @@ static inline void lg_unused(LgRun *run, LgValue v)
     }
 }
 
-static inline void lg_require_turtle(LgRun *run)
+LG_INLINE void lg_require_turtle(LgRun *run)
 {
     if (!run->host->turtle) lg_fail(run, "Turtle host unavailable");
 }
 
-static inline void lg_turtle_event(LgRun *run, LogoTurtleKind kind, float x2, float y2)
+LG_INLINE void lg_turtle_event(LgRun *run, LogoTurtleKind kind, float x2, float y2)
 {
     LogoTurtleEvent event = { kind, run->x, run->y, x2, y2, run->heading, run->pen_down };
     if (!run->host->turtle(run->host->context, &event)) lg_fail(run, "Turtle host rejected event");
 }
 
-static inline void lg_move(LgRun *run, float distance)
+LG_INLINE void lg_move(LgRun *run, float distance)
 {
     lg_require_turtle(run);
     float radians = run->heading * (3.14159265358979323846f / 180.0f);
@@ -384,14 +392,14 @@ static inline void lg_move(LgRun *run, float distance)
     lg_turtle_event(run, LOGO_POSE, x, y);
 }
 
-static inline void lg_turn(LgRun *run, float angle)
+LG_INLINE void lg_turn(LgRun *run, float angle)
 {
     lg_require_turtle(run);
     run->heading += angle;
     lg_turtle_event(run, LOGO_POSE, run->x, run->y);
 }
 
-static inline void lg_pen(LgRun *run, bool down)
+LG_INLINE void lg_pen(LgRun *run, bool down)
 {
     lg_require_turtle(run);
     run->pen_down = down;

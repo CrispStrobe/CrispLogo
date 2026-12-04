@@ -271,8 +271,7 @@ static int local_count(const LcProgram *program, int first)
 static void signature(Emitter *e, int proc)
 {
     const LcProc *p = &e->program->procs[proc];
-    // An unused Logo definition must still compile with -Wall -Werror.
-    fprintf(e->out, "static inline LgValue procedure%d(LgRun *run, LgFrame *caller, int repcount", proc);
+    fprintf(e->out, "LG_INLINE LgValue procedure%d(LgRun *run, LgFrame *caller, int repcount", proc);
     for (int i = 0; i < p->arity; i++) fprintf(e->out, ", LgValue arg%d", i);
     fputc(')', e->out);
 }
