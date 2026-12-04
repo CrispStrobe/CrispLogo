@@ -1,0 +1,29 @@
+UpdateCTestConfiguration  from :/tmp/pico-trails-small-profile/DartConfiguration.tcl
+Test project /tmp/pico-trails-small-profile
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 61
+    Start 61: test_optional_turtle_trails
+
+61: Test command: /tmp/pico-trails-small-profile/tests/test_optional_turtle_trails
+61: Working Directory: /tmp/pico-trails-small-profile/tests
+61: Test timeout computed to be: 60
+61: /tmp/pico-trails-replay/tests/test_optional_turtle_trails.c:106:test_title_quits_to_the_prompt:PASS
+61: /tmp/pico-trails-replay/tests/test_optional_turtle_trails.c:107:test_space_starts_a_game_and_q_exits:PASS
+61: /tmp/pico-trails-replay/tests/test_optional_turtle_trails.c:108:test_costume_pixels_movement_paint_and_level_completion:PASS
+61: 
+61: -----------------------
+61: 3 Tests 0 Failures 0 Ignored 
+61: OK
+1/1 Test #61: test_optional_turtle_trails ......   Passed    0.34 sec
+
+The following tests passed:
+	test_optional_turtle_trails
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.35 sec

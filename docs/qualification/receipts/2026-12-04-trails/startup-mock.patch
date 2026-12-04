@@ -1,0 +1,53 @@
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+index 5d3f85a..68c5567 100644
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -108,6 +108,7 @@ target_compile_definitions(test_bench_throughput PRIVATE
+ add_logo_test(test_optional_turtle_trails)
+ target_compile_definitions(test_optional_turtle_trails PRIVATE
+     MOCK_FILE_SIZE=65536
++    STARTUP_SOURCE="${CMAKE_SOURCE_DIR}/logo/startup"
+     TRAILS_SOURCE="${CMAKE_SOURCE_DIR}/examples/optional/turtle-trails/trails")
+ set_tests_properties(test_optional_turtle_trails PROPERTIES TIMEOUT 60)
+ 
+diff --git a/tests/test_optional_turtle_trails.c b/tests/test_optional_turtle_trails.c
+index 01ae10b..20913ce 100644
+--- a/tests/test_optional_turtle_trails.c
++++ b/tests/test_optional_turtle_trails.c
+@@ -17,21 +17,27 @@ static void check_true(const char *source)
+     TEST_ASSERT_EQUAL_STRING_MESSAGE("true", value_to_string(result.value), source);
+ }
+ 
++static void install_fixture(const char *name, const char *host_path)
++{
++    MockFile *fixture = mock_fs_get_file(name, true);
++    TEST_ASSERT_NOT_NULL(fixture);
++    FILE *fp = fopen(host_path, "rb");
++    TEST_ASSERT_NOT_NULL_MESSAGE(fp, host_path);
++    fixture->size = fread(fixture->data, 1, sizeof fixture->data, fp);
++    const bool complete = !ferror(fp) && fgetc(fp) == EOF;
++    fclose(fp);
++    TEST_ASSERT_TRUE_MESSAGE(complete, host_path);
++}
++
+ void setUp(void)
+ {
+     test_scaffold_setUp_with_device_and_hardware();
+     mock_fs_reset();
+     logo_storage_init(&mock_storage, &mock_storage_ops);
+     mock_io.storage = &mock_storage;
+-
+-    MockFile *fixture = mock_fs_get_file("trails", true);
+-    TEST_ASSERT_NOT_NULL(fixture);
+-    FILE *fp = fopen(TRAILS_SOURCE, "rb");
+-    TEST_ASSERT_NOT_NULL_MESSAGE(fp, TRAILS_SOURCE);
+-    fixture->size = fread(fixture->data, 1, sizeof fixture->data, fp);
+-    const bool complete = !ferror(fp) && fgetc(fp) == EOF;
+-    fclose(fp);
+-    TEST_ASSERT_TRUE_MESSAGE(complete, "Turtle Trails exceeded the fixture capacity");
++    install_fixture("startup", STARTUP_SOURCE);
++    install_fixture("trails", TRAILS_SOURCE);
++    run("load \"startup");
+     run("load \"trails");
+ }
+ 
