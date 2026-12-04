@@ -19,6 +19,20 @@ if [ "$mode" = source ]; then
     exit 0
 fi
 
+mkdir -p dist/licenses
+cp LICENSE dist/licenses/pico-logo-MIT.txt
+cp third_party/littlefs/LICENSE.md dist/licenses/littlefs-BSD-3-Clause.txt
+cp third_party/tailwindcss/LICENSE dist/licenses/tailwindcss-MIT.txt
+cp third_party/pcg/LICENSE-MIT.txt dist/licenses/pcg-MIT.txt
+cat > dist/licenses/board-attributions.txt <<'EOF'
+Board font: Copyright (c) 2026 Pico Logo fork contributors, under MIT.
+See pico-logo-MIT.txt for the permission terms.
+PCG: Copyright 2014-2019 Melissa O'Neill <oneill@pcg-random.org>, and the
+PCG Project contributors. See pcg-MIT.txt for the upstream MIT notice.
+This directory covers Pico Logo, the board font, palette, PCG and littlefs.
+The SDK, toolchain and wireless components have additional terms.
+EOF
+
 for preset in $PRESETS; do
     echo "=== Building $preset ==="
     cmake --preset="$preset" -DLOGO_TLS_CA_BUNDLE=

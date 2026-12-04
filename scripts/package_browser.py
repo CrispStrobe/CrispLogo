@@ -45,6 +45,8 @@ PROFILE = {"memoryBytes": 33554432, "stackBytes": 1048576,
            "memoryGrowth": False, "filesystem": False,
            "singleTurtle": True, "boundaryMode": "window"}
 NOTICE_HASHES = {
+    "licenses/tailwindcss-MIT.txt": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+    "licenses/pcg-MIT.txt": "67cce7e631a9068dad37306bd8fbf51753c918bcbd3acaf312b8ecc4707a3dae",
     "licenses/pico-logo-MIT.txt": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
     "licenses/emscripten-MIT-NCSA.txt": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
     "licenses/emscripten-runtime-notices.txt": "baa6e9f64c97b6c82b7acb4f0ce5c7b5ef5acc604b74f4bde315ff6e3d757d59",
@@ -101,6 +103,9 @@ Python, Node and the test browser are build/test tools; their executables
 are not distributed in this archive. Generated Emscripten loader/runtime
 code and linked C library/compiler builtins are redistributed and have their
 own preserved notices. The application and original example use MIT.
+The palette uses Tailwind Labs' MIT-licensed colours. The PCG source carries
+Copyright 2014-2019 Melissa O'Neill <oneill@pcg-random.org>, and the PCG
+Project contributors. The upstream MIT license records the 2014-2017 notice.
 The portable math notice collection includes optional functions the linker
 may remove; complete notice inclusion is not a claim that they all execute.
 

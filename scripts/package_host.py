@@ -25,12 +25,16 @@ FILES = {
     "bin/logo": 0o755,
     "licenses/pico-logo-MIT.txt": 0o644,
     "licenses/littlefs-BSD-3-Clause.txt": 0o644,
+    "licenses/tailwindcss-MIT.txt": 0o644,
+    "licenses/pcg-MIT.txt": 0o644,
     "examples/hello.lgo": 0o644,
     "README.md": 0o644,
 }
 MEMBERS = {**FILES, "manifest.json": 0o644}
 DIRECTORIES = {"bin", "licenses", "examples"}
 NOTICE_HASHES = {
+    "licenses/tailwindcss-MIT.txt": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+    "licenses/pcg-MIT.txt": "67cce7e631a9068dad37306bd8fbf51753c918bcbd3acaf312b8ecc4707a3dae",
     "licenses/pico-logo-MIT.txt": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
     "licenses/littlefs-BSD-3-Clause.txt": "0cb4ff1daf5fdc1359c6a6ee3116092f08fc100c9d58b1b77ab17bfd801f856d",
 }
@@ -38,9 +42,11 @@ MAX_BINARY = 64 * 1024 * 1024
 MAX_TEXT = 1024 * 1024
 README = b"""# Pico Logo native console package
 
-This package contains the Linux x86-64 console interpreter, its MIT and
-littlefs BSD-3-Clause notices, and one original MIT example. It contains no
-firmware filesystem image, inherited games, fonts, artwork or SDK libraries.
+This package contains the Linux x86-64 console interpreter, an original MIT
+example, and notices for Pico Logo, littlefs, the palette and PCG.
+The palette uses Tailwind Labs' MIT-licensed colours. The PCG source carries
+Copyright 2014-2019 Melissa O'Neill <oneill@pcg-random.org>, and the PCG
+Project contributors. The upstream MIT license records the 2014-2017 notice.
 Portable host additions: Copyright 2026 CrispStrobe contributors, under MIT.
 
 From the extracted directory:
@@ -229,6 +235,8 @@ def build(binary, output):
     payload = {
         "bin/logo": read_regular(binary, MAX_BINARY),
         "licenses/pico-logo-MIT.txt": read_regular(ROOT / "LICENSE", MAX_TEXT),
+        "licenses/tailwindcss-MIT.txt": read_regular(ROOT / "third_party/tailwindcss/LICENSE", MAX_TEXT),
+        "licenses/pcg-MIT.txt": read_regular(ROOT / "third_party/pcg/LICENSE-MIT.txt", MAX_TEXT),
         "licenses/littlefs-BSD-3-Clause.txt": read_regular(ROOT / "third_party/littlefs/LICENSE.md", MAX_TEXT),
         "examples/hello.lgo": read_regular(ROOT / "examples/portable/hello.lgo", MAX_TEXT),
         "README.md": README,
