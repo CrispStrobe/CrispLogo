@@ -84,14 +84,16 @@ jobs:
         run: |
           source build-tools/emsdk/emsdk_env.sh
           npm install --prefix "$RUNNER_TEMP/logo-browser-tests" --package-lock=false --ignore-scripts playwright@1.62.1
-          node "$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/cli.js" install --with-deps chromium
+          node "$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/cli.js" install --with-deps chromium firefox webkit
 
-      - name: Run the standalone compiled applications in Chromium
+      - name: Run the same compiled applications in all three browser engines
         run: |
           source build-tools/emsdk/emsdk_env.sh
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs" \
-            node tests/test_compiled_browser.mjs --modules "$RUNNER_TEMP/logo-apps" \
-            --report dist/browser-evidence/compiled-applications.json
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs"
+          for engine in chromium firefox webkit; do
+            node tests/test_compiled_browser.mjs --engine "$engine" --modules "$RUNNER_TEMP/logo-apps" \
+              --report "dist/browser-evidence/compiled-$engine.json"
+          done
 
       - name: Execute the extracted standalone harness in Chromium
         run: |

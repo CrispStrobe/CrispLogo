@@ -68,6 +68,41 @@ revision. Release-package qualification uses the workflow's pinned SDK.
 | `turtle-reset` | 45,921 | `d0b7eb03fd61072760fac42225a7f8bf7d0b686472a8ca140fec96272e925894` |
 | `cancel-restart` | 14,774 | `98eeb96250efc87b8f3d99243d167a492008d26d8e45741abb50ca446f7f96d7` |
 
+## Standalone application execution in real browsers
+
+The [browser host](../../examples/compiler/browser_wasi.mjs) instantiated
+the same nine binaries in dedicated workers in three Playwright 1.62.1
+Linux browser engines. The [browser replay](../../tests/test_compiled_browser.mjs)
+served the host and those modules over loopback HTTP. Each engine computed
+the expected console results and source-positioned runtime error. The SVG
+from each drawing module was decoded and rendered to a 640 × 480 canvas.
+
+| Engine | Run receipt | Archived square raster |
+| --- | --- | --- |
+| Chromium 151.0.7922.34 | [module hashes and pixels](receipts/2026-12-04-compiler/compiled-chromium.json) | Pixel alpha 128 at four edge midpoints, 0 at the interior and exterior controls. |
+| Firefox 153.0 | [module hashes and pixels](receipts/2026-12-04-compiler/compiled-firefox.json) | Same six observations. |
+| WebKit 26.5 | [module hashes and pixels](receipts/2026-12-04-compiler/compiled-webkit.json) | Same six observations in the Linux Playwright build. |
+
+Rendering tests also checked the pen-up gap and the final two strokes left
+after clearing. Each worker ran a compiled module twice with fresh instances,
+accepted an exact combined output budget, rejected a budget one byte lower,
+rejected an unknown import and then ran hello again. The interpreter supplies language and turtle observations. Native generated
+code supplies the comparison SVG. Each browser supplies the pixel samples.
+
+Replay after building the compiler on Linux:
+
+```sh
+python3 tests/test_compiled_wasm.py --compiler build-host/logoc --oracle build-host/logo --keep-modules /tmp/logo-apps
+node tests/test_compiled_browser.mjs --modules /tmp/logo-apps --engine chromium
+```
+
+The first command uses the pinned Emscripten revision and Node/WASI. The
+second uses Playwright and its matching browser. It also accepts `firefox`
+and `webkit`. The repository browser workflow builds the modules once and
+reuses the binaries for all three engines. The static JavaScript emitter,
+in-browser compilation of Logo source and interactive UI Stop/replacement
+remain separate milestones.
+
 ## All eleven packaged programs
 
 The audit reads the reviewed ZIP, verifies each source digest against the

@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {createServer} from 'node:http';
 import {dirname, join} from 'node:path';
 import {parseArgs} from 'node:util';
 
@@ -10,8 +11,8 @@ const {values} = parseArgs({options: {
   modules: {type: 'string'}, engine: {type: 'string', default: 'chromium'},
   browser: {type: 'string'}, report: {type: 'string'}
 }});
-if (!values.modules || !['chromium', 'firefox'].includes(values.engine)) {
-  throw Error('Use --modules DIR [--engine chromium|firefox] [--browser EXECUTABLE] [--report FILE]');
+if (!values.modules || !['chromium', 'firefox', 'webkit'].includes(values.engine)) {
+  throw Error('Use --modules DIR [--engine chromium|firefox|webkit] [--browser EXECUTABLE] [--report FILE]');
 }
 const consoleCases = {
   'archived-hello': [0, 'Hello from Pico Logo\n', ''],
@@ -66,7 +67,6 @@ async function workerMessage({data}) {
   }
 }
 
-const origin = 'http://127.0.0.1';
 const assets = new Map([
   ['/', ['text/html', '<!doctype html><title>Compiled Logo browser test</title>']],
   ['/run.mjs', ['text/javascript', 'self.onmessage = ' + workerMessage.toString()]],
@@ -80,17 +80,20 @@ for (const name of [...Object.keys(consoleCases), ...Object.keys(drawings)]) {
 }
 const playwright = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browser = await playwright[values.engine].launch({headless: true, executablePath: values.browser});
+const server = createServer((request, response) => {
+  const asset = assets.get(request.url);
+  response.writeHead(asset ? 200 : 404, {'Content-Type': asset?.[0] || 'text/plain'});
+  response.end(asset?.[1]);
+});
 try {
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
   report.version = browser.version();
   const context = await browser.newContext({serviceWorkers: 'block'});
-  await context.route('**/*', async route => {
-    const url = new URL(route.request().url());
-    const asset = url.origin === origin && assets.get(url.pathname);
-    if (asset) await route.fulfill({contentType: asset[0], body: asset[1]});
-    else await route.abort();
-  });
   const page = await context.newPage();
-  await page.goto(origin);
+  await page.goto('http://127.0.0.1:' + server.address().port);
   // One owned worker handles all calls, including the run following rejection.
   await page.evaluate(() => { globalThis.logoWorker = new Worker('./run.mjs', {type: 'module'}); });
   const run = (name, mode, options) => page.evaluate(request => new Promise((resolve, reject) => {
@@ -150,6 +153,7 @@ try {
   assert.deepEqual(await run('archived-hello'), {value: consoleCases['archived-hello']});
   await page.evaluate(() => globalThis.logoWorker.terminate());
 } finally {
+  server.close();
   await browser.close();
 }
 if (values.report) {
