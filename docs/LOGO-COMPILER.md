@@ -31,6 +31,14 @@ operations as calls into a supplied host. A REPEAT remains a loop so an
 input-dependent count and cancellation both work. Both C and JavaScript
 must distinguish a procedure's STOP from a host Stop request.
 
+There are two practical paths into ACK. CrispBASIC's
+[compact EM route](https://github.com/CrispStrobe/crispbasic/blob/80d53fa36c5c9874c63b3a5dd7f9f99eb8e5f9cd/docs/ack-em-roadmap.md)
+feeds its restricted C89 output to ACK's C frontend. A small Logo pilot can
+try this route first by emitting a C dialect accepted by ACK, with only the
+helpers available for the named target. The baseline C99 profile and the
+binary32 requirement still need their own toolchain checks. If the C route
+already achieves the target's size and diagnostics goals, keep using it.
+
 Cowgol gives a concrete pattern for an eventual direct EM backend. Its
 [EM44 backend](https://github.com/CrispStrobe/cowgol/blob/8e9d82b0be6fa39b0f815b97913a29cb8225f0b7/doc/ack-em-backend.md)
 writes readable EM and bridges to the C calling convention at the runtime
@@ -45,7 +53,10 @@ Translating Logo source into Cowgol would force the general runtime to
 simulate recursion and dynamic bindings inside Cowgol's static allocation
 model. A compact profile could earn that route if its call graph is fixed,
 the needed activation/storage bounds can be proved, and a representative
-program is smaller on a named target. A recursive spiral drawing is a good
+program is smaller on a named target. Cowgol's [Brickwright host interface](https://github.com/CrispStrobe/cowgol/blob/8e9d82b0be6fa39b0f815b97913a29cb8225f0b7/rt/cgen/brickwright.coh)
+uses integer coordinates. Preserve Logo's fractional turtle state and define rounding at the
+rendering boundary before adopting a coordinate interface.
+A recursive spiral drawing is a good
 counterexample for the general design. The same procedure must preserve a
 different length at each level when it has work to do after returning.
 Until code-size and RAM measurements justify another backend, the C emitter
