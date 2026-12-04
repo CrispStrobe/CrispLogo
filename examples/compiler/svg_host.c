@@ -26,7 +26,9 @@ static void diagnostic(void *ctx, const char *file, unsigned line,
 static bool draw(void *ctx, const LogoTurtleEvent *event)
 {
     Drawing *drawing = ctx;
+#ifdef LOGO_TURTLE_HAS_CLEAR
     if (event->kind == LOGO_CLEAR) drawing->count = 0;
+#endif
     if (event->kind != LOGO_LINE) return true;
     if (drawing->count == drawing->capacity) {
         if (drawing->capacity > SIZE_MAX / sizeof(Segment) / 2) return false;

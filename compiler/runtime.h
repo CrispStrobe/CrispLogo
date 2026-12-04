@@ -26,6 +26,8 @@
 #define LG_INLINE static inline
 #endif
 
+#define LOGO_TURTLE_HAS_CLEAR 1
+
 typedef enum { LOGO_LINE, LOGO_POSE, LOGO_CLEAR } LogoTurtleKind;
 typedef struct {
     LogoTurtleKind kind;
