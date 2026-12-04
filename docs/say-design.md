@@ -59,18 +59,10 @@ name `say` is unclaimed.
 
 ### 2.2 Terrapin Logo — the strongest precedent, and a correction
 
-Terrapin Logo (the continuation of the Apple Logo line) has exactly the surface
-this design wants, and its semantics are the ones to copy:
-
-> **Say** *list* / **Say** *word* — Speaks its parameter using the operating
-> system voice synthesizer. The command returns immediately — i.e., it does not
-> wait for the speech to finish before continuing. If you need it to, use
-> WaitForSpeech. You can change the voice used by Say by using the SetVoice
-> command.
-
-with `SetVoice`, `Voice`, `Voices` and `WaitForSpeech` around it. Terrapin's
-web Logo adds the rule that matters most to us: *"On computers without a speech
-synthesizer, SAY does nothing."*
+Terrapin Logo accepts a word or list for speech, queues it on the host's
+speech synthesiser and returns control to the program. It offers separate
+commands to choose a voice and wait for speech to finish. The web version
+also lets a program continue when the host has no speech output.
 
 **This corrects [Berzerk §14.3](https://github.com/BlairLeduc/pico-logo/blob/9fc26ed547e9d5153a3cc8b415e81e6460536287/docs/berzerk-design.md), which says "Apple Logo had
 `SAY`."** Apple Logo II is silent — [sound-design.md](sound-design.md) §3.2
@@ -89,8 +81,8 @@ letter by letter, and lower case produced "UH OH". (It is a BASIC command, not
 a Logo one — TI Logo II is not the precedent here either.)
 
 The lesson is the one this design is built to avoid: **a vocabulary is a
-ceiling, and the ceiling is where the fun stops.** A word-ROM voice can say
-`INTRUDER` and cannot say the child's name. That is the difference between a
+ceiling, and the ceiling is where the fun stops.** A word-ROM voice cannot pronounce a child's name unless the name happens
+to be in its vocabulary. That is the difference between a
 sound effect for one game and a primitive for the interpreter.
 
 ### 2.4 The arcade parts
@@ -114,9 +106,8 @@ voice character, and the right architecture — the split this document uses in
 §4 is SAM's split.
 
 **Its code is not usable.** The widely circulated C port is a reverse
-engineering of commercial software whose publisher no longer exists; its own
-README states that as long as the abandonware status continues *"the code
-cannot be put under any specific open source software license."* That is the
+engineering of commercial software whose publisher no longer exists; its
+README identifies no open-source licence for the underlying software That is the
 same objection Berzerk §14.3 made to the Stern ROM, and it does not stop
 applying because the data would be convenient this time. SAM is a **reference
 point**, cited in this document and copied from nowhere.
@@ -202,7 +193,7 @@ Six primitives. Each is justified below; §15 Q1 asks whether that is too many.
 
 ```logo
 say [rain at noon]           ; a list — the sentence
-say "chicken                   ; a word
+say "rainfall                ; a word
 ```
 
 `say text`. Non-blocking: the phonemes are queued and Logo continues at once
@@ -230,9 +221,8 @@ surface — a child can see what the machine thinks a word is made of.
 ### 5.3 `sayphonemes`
 
 ```logo
-?show phonemes [robot]
-[r aa b aa t]
-?sayphonemes [r ow b ax t]     ; the rules put the wrong vowels in
+?sayphonemes [m uw n]
+?sayphonemes [s ah n]
 ```
 
 `sayphonemes phonemelist`. Skips the rules entirely. Appends, like `say`.
@@ -557,8 +547,7 @@ size of mistake that does it. Worth a test that checks the link map rather than
 a comment that asks nicely.
 
 `SPEECH_QUEUE_LEN` goes in `core/limits.h` beside `SOUND_QUEUE_LEN`, per the
-house rule. 128 phonemes is about eight seconds — "the humanoid must not
-escape" is 22.
+house rule. The 128 slots hold about eight seconds, well over a short 22-phoneme phrase.
 
 ### 9.2 CPU, in the IRQ
 
@@ -598,7 +587,7 @@ flash regardless.
 The rules are C, not Logo, so the 60–180× host→board ratios in the roadmap do
 not apply; the cost is a bucketed scan of ~13 rules per letter, each a short
 context compare. Estimated **~10 µs a letter on a board**, so
-"the humanoid must not escape" (25 letters) is **~0.25 ms**.
+a 25-letter utterance costs approximately **0.25 ms**.
 
 Against Berzerk's 50 ms frame gate that is 0.5 %, so **Berzerk can call `say`
 directly in its frame loop** — the concern that motivated `sayphonemes` as a
@@ -706,9 +695,7 @@ The speech queue accepts successive calls. The fork's listening tests use indepe
   to the whole §6 table, plus the transition machinery of §8.3;
   `core/primitives_speech.c`, three device ops (`speech_queue`,
   `speech_status`, `speech_stop`), their mocks, and
-  `tests/test_primitives_speech.c`. The gate renders `intruder alert
-  humanoid chicken robot fight escape destroy shoot kill` and the sentence
-  "INTRUDER ALERT! INTRUDER ALERT!" to `.wav`.
+  `tests/test_primitives_speech.c`. The historical gate rendered ten words and one repeated phrase to WAV. The fork uses the replacement listening fixtures described in §11.
 
   §9.1's numbers came out right where it said: the table links at **492 B**
   of `.rodata` against the predicted ~500 B, and it is `.rodata` — the one

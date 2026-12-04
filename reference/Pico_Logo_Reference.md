@@ -73,8 +73,9 @@ unavailable on the current host.
 
 On the PicoCalc, EDIT opens procedures in the on-device editor. In the
 normal key layout, Escape accepts the buffer and Break discards the edit.
-After `setvimode true`, Escape leaves insert mode and `:w` or `ZZ` accepts
-the edit. Break still cancels. Use EDITFILE for plain file contents.
+After `setvimode true`, Escape leaves insert mode. Use `ZZ` to accept or
+Break to cancel. EDITFILE opens a plain file, where `:w` writes the changes
+and keeps the editor open.
 
 ## edit (ed)
 
@@ -626,7 +627,8 @@ Report the selection as a single number or a list for multiple turtles.
 
 `operation`
 
-Test whether the drawn costume pixels of the two turtles overlap.
+Test whether the two shown turtles overlap at any nontransparent costume
+pixels. A hidden turtle cannot trigger this test.
 
 ## over? (overp)
 
@@ -634,7 +636,8 @@ Test whether the drawn costume pixels of the two turtles overlap.
 
 `operation`
 
-Test whether a visible costume pixel covers canvas ink of the given colour.
+Check the first selected turtle's costume against the canvas. A nontransparent
+pixel over the requested colour counts even when the turtle is hidden.
 
 ## colourunder (colorunder)
 
@@ -2411,7 +2414,7 @@ Test whether a directory exists at this path.
 
 `rename :old :new`
 
-`operation`
+`command`
 
 Change the name or location of a filesystem entry.
 

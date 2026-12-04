@@ -225,13 +225,9 @@ const char *editor_vi_status(const ViState *st);
 //   what lets a `:%s` over a large buffer still be undone.
 // out_cursor: set to the start of the last line changed.
 //
-// Returns the number of substitutions. Nothing is changed when there is no
-// match, or when the result would not fit in capacity. Returns SIZE_MAX --
-// again the out-of-band value, as editor_pattern_expand uses it -- when the
-// pattern exhausted the matcher's step budget (B36) and the substitute was
-// abandoned before a byte moved; the caller reports that, and it is not a
-// count of zero, because "your pattern is too dear to run" is a different
-// thing to say than "nothing matched".
+// Return the count replaced. Leave the buffer alone on a miss or if it is
+// too small for the new text. SIZE_MAX means the matcher exhausted its step
+// budget before applying edits (B36). Distinguish this from zero matches.
 // Move the lines in [start, end) to `dest`, or copy them there when `copy`.
 // Both are byte offsets into buf, the range linewise and `dest` a line start or
 // the end of the buffer; the caller has already refused a move into its own
@@ -300,8 +296,8 @@ typedef enum
 
 // `Ctrl` `A` and `Ctrl` `X` (§24.4): add `delta` to the number under the cursor,
 // or to the first one to its right on the same line, and leave the cursor on
-// the last digit of the result. A `-` against the digits is part of the number,
-// so `fd -100` counts down to `-101`; a `.` is not, so `10.5` is two numbers.
+// the last digit after replacement. Count an adjoining minus in the integer;
+// the decimal point separates the independently editable digit runs.
 //
 // Here rather than in editor.c for the reason the three rewrites above are: it
 // is a scan, a re-render and a splice that changes the line's length, and this
