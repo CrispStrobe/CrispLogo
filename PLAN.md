@@ -30,7 +30,14 @@ build. CL10.1–2 cover static JavaScript and local browser compilation.
 [#25](https://github.com/CrispStrobe/pico-logo/pull/25) are merged. The
 C99 compiler runs the unchanged parcel game on scripted shelves and input,
 and `samples/stars` is the next language fixture. The compact compiler shares
-this frontend and selects its admitted operations separately.
+this frontend and selects its admitted operations separately. Its first four
+target receipts landed in [#27](https://github.com/CrispStrobe/pico-logo/pull/27).
+
+For CL11.1, generate the console, fractional drawing, error and parcel C99
+fixtures on Linux and replay those exact files on native macOS ARM64.
+Rebuild `logoc` there, regenerate the sources and replay them again. Record
+the Apple SDK, architecture and linked libraries of the compiler and each
+application alongside the observed bytes, drawing and authored error location.
 
 ## Delivery order
 
