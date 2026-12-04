@@ -35,17 +35,21 @@ typedef struct {
     bool pen_down, visible;
 } LogoTurtleEvent;
 
+enum { LOGO_INPUT_EOF = -1, LOGO_INPUT_ERROR = -2, LOGO_INPUT_STOP = -3 };
+
 typedef struct {
     void *context;
     bool (*write)(void *, const char *, size_t);
     bool (*cancelled)(void *);
     void (*diagnostic)(void *, const char *, unsigned, unsigned, const char *);
     bool (*turtle)(void *, const LogoTurtleEvent *);
+    int (*read_byte)(void *);  // 0..255 or LOGO_INPUT_*; NULL denotes EOF
 } LogoHost;
 
 int logo_run(const LogoHost *host);
 
 typedef enum { LG_NO_OUTPUT, LG_EMPTY, LG_NUMBER, LG_WORD, LG_UNBOUND_GLOBAL, LG_LIST } LgKind;
+typedef struct LgHeapBlock LgHeapBlock;
 typedef struct LgValue LgValue;
 struct LgValue {
     LgKind kind;
@@ -54,12 +58,31 @@ struct LgValue {
         const char *word;
         const LgValue *list;
     } as;
+#ifdef LOGO_COMPUTED_LISTS
+    LgHeapBlock *owner;  // NULL for literals and immediate values
+#endif
 };
 
+#ifdef LOGO_COMPUTED_LISTS
+// Each run owns its heap. Word blocks hold formatted numeric atoms; list
+// blocks hold a terminated value array. Neither kind moves during collection.
+#ifndef LOGO_LIST_HEAP_BYTES
+#define LOGO_LIST_HEAP_BYTES (1024u * 1024u)
+#endif
+enum { LG_MAX_LIST_DEPTH = 64 };
+struct LgHeapBlock {
+    LgHeapBlock *next;
+    size_t bytes;
+    unsigned depth;  // zero for a word
+    bool marked;
+    LgValue items[];
+};
+#endif
+
 #ifdef LOGO_LITERAL_LISTS
-// A terminated array of words and sublists. All arrays have static storage.
+// Lists are terminated arrays of words and sublists. Literal arrays have static storage.
 enum { LG_TEXT_CAPACITY = 128 };
-LG_INLINE LgValue lg_list(const LgValue *items) { return (LgValue){ LG_LIST, { .list = items } }; }
+LG_INLINE LgValue lg_list(const LgValue *items) { return (LgValue){ .kind = LG_LIST, .as.list = items }; }
 #else
 enum { LG_TEXT_CAPACITY = 32 };
 #endif
@@ -80,13 +103,19 @@ typedef struct {
     unsigned line, column;
     float x, y, heading;
     bool pen_down, visible;
+#ifdef LOGO_COMPUTED_LISTS
+    LgHeapBlock *heap;
+    size_t heap_bytes;
+    unsigned traversal_steps;
+    unsigned list_call_depth;
+#endif
     jmp_buf escape;
 } LgRun;
 
 enum { LG_MAX_GLOBALS = 254, LG_MAX_LOCALS = 128, LG_MAX_FRAMES = 32 };
 
-LG_INLINE LgValue lg_num(float n) { return (LgValue){ LG_NUMBER, { .number = n } }; }
-LG_INLINE LgValue lg_word(const char *s) { return (LgValue){ LG_WORD, { .word = s } }; }
+LG_INLINE LgValue lg_num(float n) { return (LgValue){ .kind = LG_NUMBER, .as.number = n }; }
+LG_INLINE LgValue lg_word(const char *s) { return (LgValue){ .kind = LG_WORD, .as.word = s }; }
 LG_INLINE LgValue lg_none(void) { return (LgValue){ .kind = LG_NO_OUTPUT }; }
 LG_INLINE LgValue lg_empty(void) { return (LgValue){ .kind = LG_EMPTY }; }
 
@@ -96,6 +125,18 @@ LG_INLINE void lg_at(LgRun *run, const LgFrame *frame, unsigned line, unsigned c
     run->line = line;
     run->column = column;
 }
+
+#ifdef LOGO_COMPUTED_LISTS
+LG_INLINE void lg_heap_clear(LgRun *run)
+{
+    while (run->heap) {
+        LgHeapBlock *block = run->heap;
+        run->heap = block->next;
+        free(block);
+    }
+    run->heap_bytes = 0;
+}
+#endif
 
 LG_INLINE void lg_fail(LgRun *run, const char *format, ...)
 {
@@ -109,17 +150,185 @@ LG_INLINE void lg_fail(LgRun *run, const char *format, ...)
         snprintf(message + used, sizeof message - used, " in %s", run->procedure);
     if (run->host->diagnostic)
         run->host->diagnostic(run->host->context, run->file, run->line, run->column, message);
+#ifdef LOGO_COMPUTED_LISTS
+    lg_heap_clear(run);
+#endif
     longjmp(run->escape, 1);
+}
+
+LG_INLINE void lg_stopped(LgRun *run)
+{
+    if (run->host->diagnostic)
+        run->host->diagnostic(run->host->context, run->file, run->line, run->column, "Stopped!");
+#ifdef LOGO_COMPUTED_LISTS
+    lg_heap_clear(run);
+#endif
+    longjmp(run->escape, 2);
 }
 
 LG_INLINE void lg_poll(LgRun *run)
 {
-    if (run->host->cancelled && run->host->cancelled(run->host->context)) {
-        if (run->host->diagnostic)
-            run->host->diagnostic(run->host->context, run->file, run->line, run->column, "Stopped!");
-        longjmp(run->escape, 2);
+    if (run->host->cancelled && run->host->cancelled(run->host->context)) lg_stopped(run);
+}
+
+#ifdef LOGO_COMPUTED_LISTS
+// Shared sublists can expand to many more visits than the size of their heap.
+LG_INLINE void lg_visit_item(LgRun *run)
+{
+    if (++run->traversal_steps % 256 == 0) lg_poll(run);
+}
+
+LG_INLINE void lg_mark_value(LgValue value)
+{
+    LgHeapBlock *block = value.owner;
+    if (!block || block->marked) return;
+    block->marked = true;
+    if (block->depth)
+        for (const LgValue *p = block->items; p->kind != LG_NO_OUTPUT; ++p)
+            lg_mark_value(*p);
+}
+
+// Statement boundaries have no live expression temporaries in this frame.
+// A called procedure must also preserve its caller's unfinished expression:
+// every object that existed on entry is at or below floor in this heap.
+LG_INLINE void lg_list_checkpoint(LgRun *run, const LgFrame *frame, LgHeapBlock *floor)
+{
+    if (run->heap == floor) return;
+    for (LgHeapBlock *block = run->heap; block; block = block->next) block->marked = false;
+    for (; frame; frame = frame->caller)
+        for (unsigned i = 0; i < frame->count; ++i)
+            lg_mark_value(frame->cells[i].value);
+    LgHeapBlock **link = &run->heap;
+    while (*link != floor) {
+        LgHeapBlock *block = *link;
+        if (block->marked) {
+            link = &block->next;
+        } else {
+            *link = block->next;
+            run->heap_bytes -= block->bytes;
+            free(block);
+        }
     }
 }
+
+LG_INLINE LgHeapBlock *lg_heap_block(LgRun *run, size_t payload, unsigned depth)
+{
+    size_t remaining = LOGO_LIST_HEAP_BYTES - run->heap_bytes;
+    if (remaining < sizeof(LgHeapBlock) || payload > remaining - sizeof(LgHeapBlock))
+        lg_fail(run, "Out of space");
+    size_t bytes = sizeof(LgHeapBlock) + payload;
+    LgHeapBlock *block = malloc(bytes);
+    if (!block) lg_fail(run, "Out of space");
+    block->next = run->heap;
+    block->bytes = bytes;
+    block->depth = depth;
+    block->marked = false;
+    run->heap = block;
+    run->heap_bytes += bytes;
+    return block;
+}
+
+LG_INLINE unsigned lg_list_depth(LgValue list)
+{
+    if (list.owner) return list.owner->depth;
+    unsigned depth = 1;
+    for (const LgValue *p = list.as.list; p->kind != LG_NO_OUTPUT; ++p) {
+        if (p->kind == LG_LIST) {
+            unsigned nested = 1 + lg_list_depth(*p);
+            if (nested > depth) depth = nested;
+        }
+    }
+    return depth;
+}
+
+LG_INLINE LgValue lg_owned_word(LgRun *run, const char *data, size_t length)
+{
+    if (!length) return lg_word("");
+    LgHeapBlock *block = lg_heap_block(run, length + 1, 0);
+    char *word = (char *)(block + 1);
+    memcpy(word, data, length);
+    word[length] = '\0';
+    return (LgValue){ .kind = LG_WORD, .as.word = word, .owner = block };
+}
+
+LG_INLINE LgValue lg_number_word(LgRun *run, float number)
+{
+    char buf[32];
+    size_t length = (size_t)logo_format_number(buf, sizeof buf, number);
+    return lg_owned_word(run, buf, length);
+}
+
+LG_INLINE LgValue lg_build_list(LgRun *run, bool sentence, unsigned argc, const LgValue *args)
+{
+    size_t count = 0;
+    unsigned depth = 1;
+    const size_t max_cells = LOGO_LIST_HEAP_BYTES / sizeof(LgValue);
+    for (unsigned i = 0; i < argc; ++i) {
+        LgValue value = args[i];
+        size_t add = 1;
+        if (value.kind == LG_LIST) {
+            unsigned nested = lg_list_depth(value) + (sentence ? 0u : 1u);
+            if (nested > depth) depth = nested;
+            if (sentence) {
+                add = 0;
+                while (value.as.list[add].kind != LG_NO_OUTPUT) ++add;
+            }
+        } else if (value.kind != LG_NUMBER && value.kind != LG_WORD) {
+            continue; // LIST and SENTENCE skip an unassigned procedure local.
+        }
+        if (add > max_cells - count) lg_fail(run, "Out of space");
+        count += add;
+    }
+    if (depth > LG_MAX_LIST_DEPTH) lg_fail(run, "Compiled list nesting limit exceeded");
+    if (!count) {
+        static const LgValue empty[] = {{ .kind = LG_NO_OUTPUT }};
+        return lg_list(empty);
+    }
+    if (count == max_cells) lg_fail(run, "Out of space"); // reserve the terminator
+    LgHeapBlock *result = lg_heap_block(run, (count + 1) * sizeof(LgValue), depth);
+    LgValue *out = result->items;
+    for (unsigned i = 0; i < argc; ++i) {
+        LgValue value = args[i];
+        if (value.kind == LG_LIST && sentence) {
+            for (const LgValue *p = value.as.list; p->kind != LG_NO_OUTPUT; ++p) *out++ = *p;
+        } else if (value.kind == LG_NUMBER) {
+            *out++ = lg_number_word(run, value.as.number);
+        } else if (value.kind == LG_LIST || value.kind == LG_WORD) {
+            *out++ = value;
+        }
+    }
+    *out = lg_none();
+    return (LgValue){ .kind = LG_LIST, .as.list = result->items, .owner = result };
+}
+#endif
+
+#ifdef LOGO_READWORD
+enum { LG_INPUT_WORD_BYTES = 255 };  // interpreter atom payload
+
+LG_INLINE LgValue lg_readword(LgRun *run)
+{
+    char data[LG_INPUT_WORD_BYTES + 1]; // one extra byte for the CR in CRLF
+    size_t length = 0;
+    lg_poll(run);
+    for (;;) {
+        int ch = run->host->read_byte ? run->host->read_byte(run->host->context) : LOGO_INPUT_EOF;
+        lg_poll(run); // a blocking callback can return after cancellation
+        if (ch == LOGO_INPUT_STOP) lg_stopped(run);
+        if (ch == LOGO_INPUT_EOF && !length) {
+            static const LgValue empty[] = {{ .kind = LG_NO_OUTPUT }};
+            return lg_list(empty);
+        }
+        if (ch == LOGO_INPUT_EOF || ch == '\n') break;
+        if (ch < 0 || ch > 255) lg_fail(run, "Input failed");
+        if (ch == 0) lg_fail(run, "READWORD input contains a NUL byte");
+        if (length == sizeof data || (length == LG_INPUT_WORD_BYTES && ch != '\r'))
+            lg_fail(run, "READWORD input exceeds %u bytes", (unsigned)LG_INPUT_WORD_BYTES);
+        data[length++] = (char)ch;
+    }
+    if (length && data[length - 1] == '\r') --length;
+    return lg_owned_word(run, data, length);
+}
+#endif
 
 LG_INLINE void lg_write(LgRun *run, const char *s)
 {
@@ -132,6 +341,9 @@ LG_INLINE void lg_write(LgRun *run, const char *s)
 LG_INLINE void lg_print_list(LgRun *run, const LgValue *items)
 {
     for (const LgValue *item = items; item->kind != LG_NO_OUTPUT; ++item) {
+#ifdef LOGO_COMPUTED_LISTS
+        lg_visit_item(run);
+#endif
         if (item != items) lg_write(run, " ");
         if (item->kind == LG_WORD) lg_write(run, item->as.word);
         else {
@@ -319,27 +531,30 @@ LG_INLINE float lg_numeric(LgRun *run, const char *op, LgValue v)
     return n;
 }
 
-LG_INLINE bool lg_truth(LgRun *run, LgValue v)
+LG_INLINE bool lg_truth(LgRun *run, const char *op, LgValue v)
 {
     if (v.kind == LG_WORD) {
         if (lg_same_word(v.as.word, "true")) return true;
         if (lg_same_word(v.as.word, "false")) return false;
     }
-    lg_fail(run, "if is not true or false");
+    lg_fail(run, "%s is not true or false", op);
     return false;
 }
 
 LG_INLINE LgValue lg_bool(bool value) { return lg_word(value ? "true" : "false"); }
 
 #ifdef LOGO_LITERAL_LISTS
-LG_INLINE bool lg_same_list(const LgValue *a, const LgValue *b)
+LG_INLINE bool lg_same_list(LgRun *run, const LgValue *a, const LgValue *b)
 {
     if (a == b) return true;
     for (; a->kind == b->kind; ++a, ++b) {
+#ifdef LOGO_COMPUTED_LISTS
+        lg_visit_item(run);
+#endif
         if (a->kind == LG_NO_OUTPUT) return true;
         if (a->kind == LG_WORD) {
             if (!lg_same_word(a->as.word, b->as.word)) return false;
-        } else if (!lg_same_list(a->as.list, b->as.list)) {
+        } else if (!lg_same_list(run, a->as.list, b->as.list)) {
             return false;
         }
     }
@@ -350,12 +565,52 @@ LG_INLINE bool lg_same_list(const LgValue *a, const LgValue *b)
 LG_INLINE bool lg_equal(LgRun *run, LgValue a, LgValue b)
 {
 #ifdef LOGO_LITERAL_LISTS
-    if (a.kind == LG_LIST && b.kind == LG_LIST) return lg_same_list(a.as.list, b.as.list);
+    if (a.kind == LG_LIST && b.kind == LG_LIST) return lg_same_list(run, a.as.list, b.as.list);
 #endif
     if (a.kind == LG_WORD && b.kind == LG_WORD) return lg_same_word(a.as.word, b.as.word);
     if (a.kind != LG_NUMBER && b.kind != LG_NUMBER) return false;
     float left, right;
     return lg_as_number(run, a, &left) && lg_as_number(run, b, &right) && left == right;
+}
+
+#ifdef LOGO_COMPUTED_LISTS
+LG_INLINE LgValue lg_lowercase(LgRun *run, const char *op, LgValue value)
+{
+    if (value.kind == LG_NUMBER) return lg_number_word(run, value.as.number);
+    char buf[LG_TEXT_CAPACITY];
+    if (value.kind != LG_WORD) lg_fail(run, "%s doesn't like %s as input", op, lg_text(value, buf));
+    const char *word = value.as.word;
+    size_t first = 0;
+    while (word[first] && lg_fold((unsigned char)word[first]) == (unsigned char)word[first]) ++first;
+    if (!word[first]) return value;
+    size_t length = strlen(word);
+    LgValue result = lg_owned_word(run, word, length);
+    char *folded = (char *)(result.owner + 1);
+    for (size_t i = first; i < length; ++i) folded[i] = (char)lg_fold((unsigned char)word[i]);
+    return result;
+}
+#endif
+
+LG_INLINE bool lg_member_p(LgRun *run, const char *op, LgValue needle, LgValue group)
+{
+    if (group.kind == LG_LIST) {
+        for (const LgValue *p = group.as.list; p->kind != LG_NO_OUTPUT; ++p)
+            if (lg_equal(run, needle, *p)) return true;
+        return false;
+    }
+    char outer_buf[LG_TEXT_CAPACITY], inner_buf[LG_TEXT_CAPACITY];
+    if (group.kind != LG_WORD && group.kind != LG_NUMBER)
+        lg_fail(run, "%s doesn't like %s as input", op, lg_text(group, outer_buf));
+    if (needle.kind != LG_WORD && needle.kind != LG_NUMBER) return false;
+    const char *word = lg_text(group, outer_buf), *part = lg_text(needle, inner_buf);
+    size_t length = strlen(word), n = strlen(part);
+    if (!n || n > length) return false;
+    for (size_t i = 0; i <= length - n; ++i) {
+        size_t j = 0;
+        while (j < n && lg_fold((unsigned char)word[i + j]) == lg_fold((unsigned char)part[j])) ++j;
+        if (j == n) return true;
+    }
+    return false;
 }
 
 LG_INLINE bool lg_number_p(LgRun *run, LgValue value)
@@ -407,8 +662,12 @@ LG_INLINE LgValue lg_item(LgRun *run, const char *op, LgValue position, LgValue 
         lg_fail(run, "%s doesn't like %s as input", op, lg_text(object, buf));
     const char *word = lg_text(object, buf);
     if ((size_t)index > strlen(word)) lg_fail(run, "Too few items in %s", word);
-    // All source words and formatted numbers in this profile are printable
-    // ASCII. Each selected character must outlive this call and its frame.
+    // READWORD can supply tabs and bytes outside printable ASCII. A selected
+    // byte must outlive the current call, including after its source is freed.
+#ifdef LOGO_READWORD
+    unsigned char ch = (unsigned char)word[index - 1];
+    if (ch < ' ' || ch > '~') return lg_owned_word(run, word + index - 1, 1);
+#endif
     static const char letters[][2] = {
         " ", "!", "\"", "#", "$", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/",
         "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ":", ";", "<", "=", ">", "?",
@@ -500,6 +759,16 @@ LG_INLINE void lg_pen(LgRun *run, bool down)
 }
 
 #ifndef LOGO_NO_MAIN
+#ifdef LOGO_READWORD
+static int lg_console_read(void *ctx)
+{
+    (void)ctx;
+    int ch = fgetc(stdin);
+    if (ch == EOF) return ferror(stdin) ? LOGO_INPUT_ERROR : LOGO_INPUT_EOF;
+    return ch;
+}
+#endif
+
 static bool lg_console_write(void *ctx, const char *data, size_t size)
 {
     (void)ctx;
@@ -515,6 +784,12 @@ static void lg_console_error(void *ctx, const char *file, unsigned line, unsigne
 int main(void)
 {
     LogoHost host = { .write = lg_console_write, .diagnostic = lg_console_error };
+#ifdef LOGO_READWORD
+    // A parent running the CLI through pipes must see each PRINT prompt
+    // before it sends the answer. The interpreter flushes after PRINT.
+    if (setvbuf(stdout, NULL, _IOLBF, 0) != 0) return EXIT_FAILURE;
+    host.read_byte = lg_console_read;
+#endif
     int status = logo_run(&host);
     return fflush(stdout) == 0 ? status : EXIT_FAILURE;
 }

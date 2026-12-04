@@ -23,6 +23,7 @@ import { WASI } from 'node:wasi';
 const wasi = new WASI({ version: 'preview1', returnOnExit: true });
 const module = await WebAssembly.compile(readFileSync(process.argv[1]));
 const allowed = new Set(['proc_exit', 'fd_close', 'fd_write', 'fd_seek']);
+if (process.argv[2] === 'stdin') allowed.add('fd_read');
 for (const imp of WebAssembly.Module.imports(module)) {
     if (imp.module !== 'wasi_snapshot_preview1' || !allowed.has(imp.name))
         throw Error('unexpected import: ' + imp.module + '.' + imp.name);
@@ -33,7 +34,7 @@ process.exitCode = wasi.start(instance);
 """
 
 # Both logo_run calls execute in one module instance. Cancellation must unwind
-# the first run's empty loop without resuming its final PRINT.
+# the first run's empty loop while a computed list is bound in its workspace.
 RESTART_HOST = '''
 #define LOGO_NO_MAIN
 #include "program.c"
@@ -57,10 +58,44 @@ int main(void) {
 }
 '''
 
+# A guest for the browser host's WASI contract. Return a distinct exit status
+# for each failed assertion; ordinary Logo applications never supply raw iovecs.
+READ_PROBE = '''
+#include <stdint.h>
+typedef struct { void *base; uint32_t size; } Vec;
+__attribute__((import_module("wasi_snapshot_preview1"), import_name("fd_read")))
+extern int read_vec(int fd, Vec *vectors, uint32_t count, uint32_t *nread);
+__attribute__((import_module("wasi_snapshot_preview1"), import_name("fd_close")))
+extern int close_fd(int fd);
+int main(void) {
+    unsigned char out[4] = {7, 7, 7, 7};
+    uint32_t n = 42;
+    void *bad = (void *)(uintptr_t)UINT32_MAX;
+    Vec v[2] = { {out, 1}, {bad, 8} };
+    if (read_vec(1, v, 1, &n) != 8) return 1;
+    if (read_vec(0, bad, 1, &n) != 21) return 2;
+    if (read_vec(0, v, 1, bad) != 21) return 3;
+    if (read_vec(0, v, 2, &n) != 21 || out[0] != 7 || n != 42) return 4;
+    if (read_vec(0, v, 0, &n) || n) return 5;
+    // The first destination overlaps the second descriptor. All five bytes
+    // must still reach their original destinations in order, even on short read.
+    v[0] = (Vec){ &v[1], 2 };
+    v[1] = (Vec){ out, 4 };
+    if (read_vec(0, v, 2, &n) || n != 5) return 6;
+    unsigned char *first = (unsigned char *)&v[1];
+    if (first[0] != 0 || first[1] != 0x81 ||
+        out[0] != 0x42 || out[1] != 0xf0 || out[2] != 0x99 || out[3] != 7) return 7;
+    if (read_vec(0, v, 1, &n) || n) return 8;
+    if (close_fd(0) || read_vec(0, v, 1, &n) != 8 || close_fd(0) != 8) return 9;
+    return 0;
+}
+'''
 
-def run(args, cwd, timeout=90):
+
+def run(args, cwd, timeout=90, stdin=None):
     return subprocess.run(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                          stdin=subprocess.DEVNULL, timeout=timeout, check=False)
+                          stdin=subprocess.DEVNULL if stdin is None else None, input=stdin,
+                          timeout=timeout, check=False)
 
 
 def require_success(args, cwd):
@@ -121,6 +156,17 @@ def main():
     with zipfile.ZipFile(archive) as reviewed:
         hello = reviewed.read("samples/hello")
         square = reviewed.read("samples/square")
+        parcel_game = reviewed.read("games/parcel")
+        parcel = parcel_game.splitlines(keepends=True)
+    # Run through the first real prompt for each weight. Reuse the game's
+    # own closing bracket, END and invocation after omitting its input body.
+    parcel_prompts = b"".join([*parcel[:10], parcel[23], *parcel[25:]])
+    prompt_output = (b"Four parcels weigh 2 3 4 5. Balance the two shelves.\n" +
+                     b"".join(f"Parcel weight {n} Choose blue or gold.\n".encode("ascii")
+                              for n in (2, 3, 4, 5)))
+    fixtures = ROOT / "tests/fixtures/compiler"
+    parcel_scenarios = [(case["name"], case["stdin"].encode(), (0, case["stdout"].encode(), b""))
+                        for case in json.loads((fixtures / "parcel-transcripts.json").read_text())]
     drawing = json.loads((ROOT / "tests/fixtures/compiler/squares-trace.json").read_text())
     reset = json.loads((ROOT / "tests/fixtures/compiler/turtle-reset.json").read_text())
     svg_segments = {
@@ -134,6 +180,10 @@ def main():
          b'print relay [Words [007 :ref] "099 []]\nprint []\n'
          b'print [A [B]] = [a [b]]\nprint [01] = [1]\n',
          (0, b'Words [007 :ref] "099 []\n\ntrue\nfalse\n', b"")),
+        ("computed-lists", (fixtures / "computed-lists.lgo").read_bytes(),
+         (0, (fixtures / "computed-lists.stdout").read_bytes(), b"")),
+        ("archived-parcel-prompts", parcel_prompts, (0, prompt_output, b"")),
+        ("archived-parcel", parcel_game, None),
         ("predicates", (ROOT / "tests/fixtures/compiler/predicates.lgo").read_bytes(),
          (0, b"3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n"
           b"3\n4\ntrue\nfalse\ntrue\nfalse\n", b"")),
@@ -150,23 +200,26 @@ def main():
         ("turtle-svg", (ROOT / "examples/compiler/squares.lgo").read_bytes(), (0, b"", b"")),
         ("archived-square", square, (0, b"Square complete\n", b"")),
         ("turtle-reset", ("\n".join(reset["instructions"]) + "\n").encode("ascii"), (0, b"", b"")),
-        ("cancel-restart", b'print "start\nrepeat 12 []\nprint "done\n',
+        ("cancel-restart", b'make "message sentence [start] []\n'
+         b'print :message\nrepeat 12 []\nprint "done\n',
          (0, b"start\nstart\ndone\n", b"")),
     ]
     for name, source, expected in cases:
         with tempfile.TemporaryDirectory(prefix="Logo application ") as directory:
             work = Path(directory)
             (work / "program.lgo").write_bytes(source)
-            native = run([oracle, "program.lgo"], work)
-            expected_native = expected
-            if name == "runtime-error":
-                expected_native = (1, b"before\n", b"program.lgo:2: Can't divide by zero\n")
-            elif name == "block-runtime-error":
-                expected_native = (1, b"1\n2\n", b"program.lgo:9: Can't divide by zero in weigh\n")
-            elif name == "cancel-restart":
-                expected_native = (0, b"start\ndone\n", b"")
-            if observations(native) != expected_native:
-                raise AssertionError(f"{name} interpreter: {observations(native)!r}")
+            scenarios = parcel_scenarios if name == "archived-parcel" else [(name, None, expected)]
+            for label, stdin, wanted in scenarios:
+                native = run([oracle, "program.lgo"], work, stdin=stdin)
+                expected_native = wanted
+                if name == "runtime-error":
+                    expected_native = (1, b"before\n", b"program.lgo:2: Can't divide by zero\n")
+                elif name == "block-runtime-error":
+                    expected_native = (1, b"1\n2\n", b"program.lgo:9: Can't divide by zero in weigh\n")
+                elif name == "cancel-restart":
+                    expected_native = (0, b"start\ndone\n", b"")
+                if observations(native) != expected_native:
+                    raise AssertionError(f"{label} interpreter: {observations(native)!r}")
 
             require_success([compiler, "program.lgo", "-o", "program.c"], work)
             sources = ["program.c"]
@@ -185,17 +238,30 @@ def main():
             (work / "program.wasm").replace(module)
             (work / "program.lgo").unlink()
             (work / "program.c").unlink()
-            result = run([node, "--no-warnings", "--input-type=module", "-e", RUNNER, module.name],
-                         relocated, timeout=15)
-            if native_svg is not None:
-                # The SVG host writes Logo console output to stderr.
-                check_svg(native_svg, result, svg_segments[name], expected[1])
-            elif observations(result) != expected:
-                raise AssertionError(f"{name} application: {observations(result)!r}")
+            for label, stdin, wanted in scenarios:
+                command = [node, "--no-warnings", "--input-type=module", "-e", RUNNER, module.name]
+                if stdin is not None:
+                    command.append("stdin")
+                result = run(command, relocated, timeout=15, stdin=stdin)
+                if native_svg is not None:
+                    # The SVG host writes Logo console output to stderr.
+                    check_svg(native_svg, result, svg_segments[name], wanted[1])
+                elif observations(result) != wanted:
+                    raise AssertionError(f"{label} application: {observations(result)!r}")
+                if name == "archived-parcel":
+                    print(f"{name} {label}: matched interpreter, {len(wanted[1])} stdout bytes")
             data = module.read_bytes()
             if args.keep_modules is not None:
                 (args.keep_modules / f"{name}.wasm").write_bytes(data)
             print(f"{name}: passed, {len(data)} bytes, sha256 {hashlib.sha256(data).hexdigest()}")
+
+    if args.keep_modules is not None:
+        probes = args.keep_modules.resolve() / "browser-probes"
+        probes.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="Logo browser host ") as directory:
+            work = Path(directory)
+            (work / "probe.c").write_text(READ_PROBE, encoding="ascii")
+            require_success([emcc, *FLAGS, "probe.c", "-o", probes / "fd-read.wasm"], work)
 
 
 if __name__ == "__main__":

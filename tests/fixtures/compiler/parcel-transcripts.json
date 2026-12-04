@@ -1,0 +1,22 @@
+[
+  {
+    "name": "balanced",
+    "stdin": "bLuE\ngold\ngold\nBLUE\n",
+    "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n"
+  },
+  {
+    "name": "uneven",
+    "stdin": "blue\nblue\nblue\nblue\n",
+    "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 5 Gold 0\nParcel weight 4 Choose blue or gold.\nBlue 9 Gold 0\nParcel weight 5 Choose blue or gold.\nBlue 14 Gold 0\nUneven delivery.\n"
+  },
+  {
+    "name": "invalid",
+    "stdin": "red\n",
+    "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended. Enter parcel to start again.\n"
+  },
+  {
+    "name": "eof",
+    "stdin": "",
+    "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended.\n"
+  }
+]

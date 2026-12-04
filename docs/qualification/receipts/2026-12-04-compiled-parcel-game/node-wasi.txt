@@ -1,0 +1,25 @@
+emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 4.0.23-git (7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed)
+Node v24.22.3
+Application flags: -std=c99 -O2 -sSTANDALONE_WASM=1 -sSUPPORT_LONGJMP=wasm -sALLOW_MEMORY_GROWTH=0 -sINITIAL_MEMORY=2097152 -sSTACK_SIZE=262144
+archived-hello: passed, 12688 bytes, sha256 026cf52cb31e0749ffe4524440889270d3799a5cffcab49aea8220ddf94d3e32
+literal-lists: passed, 16143 bytes, sha256 e2d3af9fa023e49d50ec6982dddd53f6f1e80f2faffe4b4fb1bd615e13c2efa4
+computed-lists: passed, 57807 bytes, sha256 03d321821a5aa8312b0e0e1ea38cbb723560be34616590e0226483489b6bc1ea
+archived-parcel-prompts: passed, 43049 bytes, sha256 f0a61c9c09f18716ceaf1faafa6d4d82fe8ded4a3651624df0f5609067dfe924
+archived-parcel balanced: matched interpreter, 276 stdout bytes
+archived-parcel uneven: matched interpreter, 275 stdout bytes
+archived-parcel invalid: matched interpreter, 135 stdout bytes
+archived-parcel eof: matched interpreter, 106 stdout bytes
+archived-parcel: passed, 57353 bytes, sha256 0178d6b6b0f57e37e32335176ed60f711ed21854c80cdb4270ab1459b4e17a48
+predicates: passed, 38476 bytes, sha256 7a5f81cf15a79dd65136b893309daf3bcf80788c07e2ca9206db94a4c1cd1a09
+parcel-block: passed, 33477 bytes, sha256 52d804f3521ca83f7871301d61fb0bcfb9a1143e9dd6c51b71cbf4ee7cd5abea
+item: passed, 39133 bytes, sha256 0001cec31bea2513757be41c915f8680cc672345aae4c9332453d27fe0d89bae
+block-runtime-error: passed, 31920 bytes, sha256 6605ef7e49818e6c6cf60323d293d0fb977cd3a00ce24c8b9fe1cff0841ec3bb
+semantics: passed, 38478 bytes, sha256 4a29ba1265af6ab68a6fea518fbe40134499454f4bae2d9bab1a8c058da96035
+runtime-error: passed, 30891 bytes, sha256 18abccf7cf4f1125f1d2eac466804ca29768a147339101895ade3cbc0be781a8
+SVG: 7 ordered segments, native/Wasm byte-identical: True
+turtle-svg: passed, 49757 bytes, sha256 8eff864ceb0fa997552dc73b4c94ff848006c79fb6e9f32767c73fe6d156ee61
+SVG: 4 ordered segments, native/Wasm byte-identical: True
+archived-square: passed, 48345 bytes, sha256 acebb5c8b93a3afbd23751d900d7f7b7b95791a6991737a984dc4e2c33ec7279
+SVG: 2 ordered segments, native/Wasm byte-identical: True
+turtle-reset: passed, 46027 bytes, sha256 a85edae34f323808bc21ce7f2e69d11534ecd6702780c03a91811ced6859ccb6
+cancel-restart: passed, 22958 bytes, sha256 b215bd20379c34710d3526565180103767727bee1478c03828173aed7467fc6a

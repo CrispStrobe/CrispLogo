@@ -3,7 +3,7 @@
 The host build produces `logoc`, a compiler for a console and single-turtle
 subset of Pico Logo. It generates a self-contained C99 translation unit.
 Each Logo procedure becomes a C function. Arithmetic operands are evaluated
-left to right into temporaries, and `IF` and `REPEAT` become C branches
+left to right into temporaries, and `IF`, `IFELSE` and `REPEAT` become C branches
 and loops. A small runtime implements Logo values, dynamic bindings, console
 output, drawing and cancellation. The generated program carries the MIT
 notice and the same number formatter as the interpreter.
@@ -50,10 +50,12 @@ programs. A turtle command requires a drawing callback.
 | Variables | `:name`, literal-name `MAKE`, `LOCAL` and `LOCALMAKE`. The initializer of `LOCALMAKE` evaluates in the existing environment before declaring the local. A procedure can read or update the nearest binding in a caller. Globals and locals preserve their different initial binding behavior. |
 | Values | Finite decimal literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
 | Literal lists | Empty and nested lists are immutable values. In a procedure, a literal list may span physical lines. They can be passed, returned, stored in variables, printed and compared structurally. Within a list, `007`, `:name` and `"word` retain their exact spelling. |
+| Computed lists | `LIST` retains each input as one element. `SENTENCE` (alias `SE`) splices each list input one level. Both take two inputs by default and zero through sixteen in parentheses. Inputs evaluate in order. Numeric inputs become words in their printed Logo spelling. |
 | Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus within the limits below, grouped expressions and `REPCOUNT`. |
 | Predicates and counts | `EQUAL?`, `NOTEQUAL?`, `EMPTY?`, `LIST?`, `WORD?` and `NUMBER?` also accept the corresponding names ending in `P`. `COUNT` counts immediate list elements or the characters of a word. A number is counted using its printed Logo spelling. |
 | Indexing | `ITEM index object` selects a one-based list element or one character of a word. Nested lists and the spelling of words such as `003` survive selection. A numeric object supplies its printed spelling. The interpreter truncates a representable fractional index toward zero. |
-| Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, `IF` and `REPEAT` with literal instruction blocks. Nested loops and calls preserve the current repeat counter. |
+| Input and words | `READWORD/RW` reads one line. A blank line returns an empty word, while EOF before any input returns an empty list. `LOWERCASE` folds ASCII capitals. `MEMBER?/MEMBERP` tests list elements or a case-insensitive substring of a word. `NOT` negates a Logo boolean. |
+| Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, `IF`, `IFELSE` and `REPEAT` with literal instruction blocks. Only the selected arm of `IFELSE` executes. Nested loops and calls preserve the current repeat counter. |
 | Turtle | `FORWARD/FD`, `BACK/BK`, `RIGHT/RT`, `LEFT/LT`, `PENUP/PU`, `PENDOWN/PD`, `CLEARSCREEN/CS`, `HIDETURTLE/HT` and `SHOWTURTLE/ST`. The turtle starts visible at the origin, heading north, pen down. Clearing removes strokes, homes the turtle and preserves pen and visibility. |
 
 A procedure has a `TO` title, a body and a separate `END` line. An open
@@ -65,7 +67,7 @@ line. In a stored data list, a semicolon comment counts as one word and
 retains its spaces. In an executable block it comments out the rest of the
 line. Use single-line instructions at file scope and keep a grouped expression
 on one line unless it is already inside an open bracket. The frontend rejects
-computed instruction lists, list construction and mutation primitives, `RUN`, workspace mutation,
+computed instruction lists, destructive list operations, `RUN`, workspace mutation,
 file loading, optional inputs, general explicit-arity calls, escaped words and
 bare N-exponent literals. The interpreter can execute the broader dialect.
 `logoc` reports the authored filename, one-based line and byte column for
@@ -92,7 +94,8 @@ requesting the conversion.
 
 ## Shipped example coverage
 
-Two of the eleven programs in the reviewed ZIP compile unchanged.
+Three of the eleven programs in the reviewed ZIP compile unchanged.
+`games/parcel` prompts for four shelf assignments and reports the totals.
 `samples/hello` prints `Hello from Pico Logo`. `samples/square` draws four
 80-unit edges and prints `Square complete`. Compile the shipped drawing
 from the repository root:
@@ -107,7 +110,8 @@ cc -std=c99 -O2 -DLOGO_NO_MAIN -include square.c examples/compiler/svg_host.c -l
 The SVG host writes the picture to stdout and the Logo message to stderr.
 The [square acceptance and example audit](qualification/2026-12-04-compiler-square.md)
 record the ordered strokes and final pose. The [parcel qualification](qualification/2026-12-04-compiler-parcel.md)
-updates the archive audit and runs an excerpt that selects all four parcel weights.
+runs the original weight-loop excerpt. The [whole-game receipt](qualification/2026-12-04-compiled-parcel-game.md)
+includes the current archive audit and four complete input/output transcripts.
 Repeat the inventory with `python3 scripts/audit_compiler_examples.py`.
 
 ```logo
@@ -119,8 +123,15 @@ print [007 [a b] :message]
 This prints `Hello from Pico Logo` and then `007 [a b] :message`. The nested
 brackets survive, the leading zeroes survive, and the colon inside the data
 list is literal. In `REPEAT 2 [print :message]` the bracketed instruction
-body is compiled as code. List storage lives for the lifetime of the generated
-program, so returning a literal list from a procedure leaves its elements valid.
+body is compiled as code. Literal lists have static storage. Computed lists and their
+formatted numeric words live in a per-run heap. A procedure may return a list, and a
+caller may retain a selected element after replacing the original binding. The
+heap budget defaults to 1 MiB including block headers and can be set at C build
+time with `-DLOGO_LIST_HEAP_BYTES=8192`, for example. Computed lists have at most
+64 levels. An explicit call in a stored procedure occupies one of eight shared
+staging slots while its inputs evaluate. A user procedure used as an input must
+return a value. The [qualification](qualification/2026-12-04-compiler-computed-lists.md) records
+the file interpreter’s special handling of a missing value at file scope.
 
 ## Embedding generated code
 
@@ -134,6 +145,7 @@ using designated fields. Each call starts with fresh variable and turtle state.
 | `write` | Accept a byte range. Returning false fails the run. |
 | `cancelled` | Optional cooperative poll at entry, before a procedure call and on each loop iteration, including empty bodies. Return true to stop the whole run. |
 | `diagnostic` | Receive file, line, byte column and message for execution failures and cancellation. |
+| `read_byte` | Optional synchronous input callback. Return a byte (0–255), `LOGO_INPUT_EOF`, `LOGO_INPUT_ERROR` or `LOGO_INPUT_STOP`. Omitting the callback supplies EOF. |
 | `turtle` | Receive `LOGO_LINE`, `LOGO_POSE` and `LOGO_CLEAR` events with coordinates, heading, pen state and visibility. A clear discards previous strokes. Two following poses home the turtle, first its position, then its heading. Return false to reject a drawing event. |
 
 `logo_run` returns 0 on completion, 1 on execution or host failure and 2 on
@@ -142,6 +154,12 @@ callbacks execute synchronously. A long-running callback must return before
 the next poll. A missing output or drawing callback raises an error when the
 program uses that capability. The [process tests](../tests/test_compiler.py)
 exercise cancellation, restart and diagnostic locations.
+
+The native console host reads from stdin and flushes printed prompts before
+waiting for a reply. Input words may contain up to 255 bytes, including spaces,
+tabs and high bytes. LF ends a line and a final CR is stripped. A final
+unterminated word is returned before EOF. Embedded NUL and oversized input
+produce a diagnostic at the reporter.
 
 ## Run a compiled application in a browser worker
 
@@ -175,8 +193,18 @@ carries both Logo console text and any diagnostics. The two byte streams
 share a default 1 MiB output limit. Pass `{maxOutputBytes: n}` to set it.
 The module executes synchronously inside the worker once instantiated.
 The calling page owns worker termination for an immediate Stop. This host
-provides the four WASI Preview 1 functions used by the tested applications.
-A guest requiring another import receives an error.
+provides WASI Preview 1 console writes, close, seek and process exit. Input
+programs additionally use `fd_read` on descriptor zero. To run the complete
+parcel game with scripted replies in a worker:
+
+```js
+const stdin = new TextEncoder().encode("bLuE\ngold\ngold\nBLUE\n");
+const {status, stdout} = await runCompiledLogo(parcelModule, {stdin});
+```
+
+Each invocation starts at the beginning of its supplied bytes. Omission supplies EOF.
+The [parcel qualification](qualification/2026-12-04-compiled-parcel-game.md)
+records the runtime and module identities.
 
 The [execution receipt](qualification/2026-12-04-compiler-square.md) ties
 the browser observations to the same nine module hashes as the Node replay.
@@ -356,19 +384,13 @@ fixture prompts for a length and draws multiple squares from that input.
 
 ## Next shipped-program acceptance
 
-The parcel game's first remaining diagnostic is the parenthesized `SENTENCE`
-at line 10, byte column 12. Its three inputs are a literal list, the weight
-selected by `ITEM`, and another literal list. The next milestone is a
-computed list whose elements survive return from a procedure and assignment
-to a variable. Cover default and explicit arities, one-level splicing,
-nested lists, numeric spelling, empty inputs, and left-to-right evaluation.
-Compare printing, `COUNT`, `ITEM` and equality on the result with the file
-interpreter. Give computed storage an explicit, tested bound.
-
-Later instructions need `READWORD`, `LOWERCASE`, `NOT`, `MEMBER?` and
-`IFELSE`. The [game transcript outcomes](qualification/2026-12-04-compiler-parcel.md)
-give acceptance cases for a balanced delivery, an uneven delivery, an
-invalid shelf and end of input.
+After the [complete parcel game](qualification/2026-12-04-compiled-parcel-game.md),
+the smallest remaining reviewed sample is `samples/stars`. Its first diagnostic
+is `FS` at 2:6. Add display modes and palette state, absolute positioning and
+seeded one-input `RANDOM`. The file defines `stars` and assigns `[stars]` to
+`startup`. Invoke the definition explicitly in the first replay and separately
+qualify any automatic startup behavior. Compare 50 stars, 250 drawn edges,
+pen-up repositioning and color changes against the interpreter.
 
 Use the same [predicate fixture](../tests/fixtures/compiler/predicates.lgo),
 [dynamic-scope fixture](../tests/fixtures/compiler/semantics.lgo) and

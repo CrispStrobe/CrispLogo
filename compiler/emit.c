@@ -1,6 +1,7 @@
 // Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
 #include "compiler.h"
 #include "embedded_runtime.h"
+#include "core/eval_ops.h"
 
 #include <math.h>
 #include <stdarg.h>
@@ -10,6 +11,7 @@ typedef struct {
     FILE *out;
     const LcProgram *program;
     unsigned indent;
+    bool uses_heap;
 } Emitter;
 
 static void indent(Emitter *e)
@@ -92,10 +94,10 @@ static void list_literal(Emitter *e, int id)
         const LcNode *item = &e->program->nodes[child];
         indent(e);
         if (item->op == LC_LIST) {
-            fputs("{ LG_LIST, { .list = ", e->out);
+            fputs("{ .kind = LG_LIST, .as = { .list = ", e->out);
             list_reference(e, child);
         } else {
-            fputs("{ LG_WORD, { .word = ", e->out);
+            fputs("{ .kind = LG_WORD, .as = { .word = ", e->out);
             string_literal(e->out, item->text);
         }
         fputs(" } },\n", e->out);
@@ -110,6 +112,14 @@ static void list_literal(Emitter *e, int id)
 static void expression(Emitter *e, int id, int loop, bool needs_value)
 {
     const LcNode *n = &e->program->nodes[id];
+    // Stored procedures stage explicit-arity primitive operands in a shared
+    // spill area. The slot stays occupied even across calls to other procedures.
+    if (n->stages_list_inputs) {
+        location(e, n);
+        line(e, "if (run->list_call_depth >= %d) lg_fail(run, \"Too many nested operations\");",
+             MAX_PRIM_ARG_SPILL_CALLS);
+        line(e, "run->list_call_depth++;");
+    }
     if (n->op == LC_LIST) {
         list_literal(e, id);
     } else {
@@ -120,6 +130,8 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     int a = n->first, b = e->program->nodes[a].next;
     if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
         n->op == LC_COUNT || n->op == LC_ITEM || n->op == LC_NUMBER_P ||
+        n->op == LC_MAKE_LIST || n->op == LC_SENTENCE ||
+        n->op == LC_READWORD || n->op == LC_LOWERCASE || n->op == LC_NOT || n->op == LC_MEMBER_P ||
         n->op == LC_EQ || n->op == LC_NE || is_numeric_op(n->op))
         location(e, n);
     if (n->op == LC_CALL) line(e, "lg_poll(run);");
@@ -150,6 +162,21 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         list_reference(e, id);
         fputc(')', e->out);
         break;
+    case LC_MAKE_LIST: case LC_SENTENCE: {
+        int count = 0;
+        for (int arg = a; arg; arg = e->program->nodes[arg].next) count++;
+        fprintf(e->out, "lg_build_list(run, %s, %d, ",
+                n->op == LC_SENTENCE ? "true" : "false", count);
+        if (a) {
+            fputs("(const LgValue[]){ ", e->out);
+            for (int arg = a; arg; arg = e->program->nodes[arg].next)
+                fprintf(e->out, "%svalue%d", arg == a ? "" : ", ", arg);
+            fputs(" })", e->out);
+        } else {
+            fputs("NULL)", e->out);
+        }
+        break;
+    }
     case LC_VAR:
         fputs("lg_get(run, frame, ", e->out);
         string_literal(e->out, n->text);
@@ -194,6 +221,16 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         string_literal(e->out, n->text);
         fprintf(e->out, ", value%d, value%d)", a, b);
         break;
+    case LC_READWORD: fputs("lg_readword(run)", e->out); break;
+    case LC_LOWERCASE: case LC_NOT: case LC_MEMBER_P:
+        if (n->op == LC_LOWERCASE) fputs("lg_lowercase(run, ", e->out);
+        else if (n->op == LC_NOT) fputs("lg_bool(!lg_truth(run, ", e->out);
+        else fputs("lg_bool(lg_member_p(run, ", e->out);
+        string_literal(e->out, n->text);
+        fprintf(e->out, ", value%d", a);
+        if (n->op == LC_MEMBER_P) fprintf(e->out, ", value%d", b);
+        fputs(n->op == LC_LOWERCASE ? ")" : "))", e->out);
+        break;
     case LC_LIST_P: fprintf(e->out, "lg_bool(value%d.kind == LG_LIST)", a); break;
     case LC_WORD_P:
         fprintf(e->out, "lg_bool(value%d.kind == LG_WORD || value%d.kind == LG_NUMBER)", a, a);
@@ -202,6 +239,7 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     default: break;  // only expression operations reach this emitter
     }
     fputs(";\n", e->out);
+    if (n->stages_list_inputs) line(e, "run->list_call_depth--;");
     if (n->op == LC_CALL) {
         // Calls can report a value on one path and STOP on another.
         location(e, n);
@@ -222,6 +260,7 @@ static void statements(Emitter *e, int first, int loop)
         // Each Logo statement has its own C temporaries and lifetime.
         line(e, "{");
         e->indent++;
+        if (e->uses_heap) line(e, "lg_list_checkpoint(run, frame, list_floor);");
         if (n->op == LC_CALL) {
             expression(e, id, loop, false);
             line(e, "lg_unused(run, value%d);", id);
@@ -260,11 +299,20 @@ static void statements(Emitter *e, int first, int loop)
             case LC_SHOWTURTLE: line(e, "lg_visible(run, true);"); break;
             case LC_STOP: line(e, "return lg_none();"); break;
             case LC_OUTPUT: line(e, "return value%d;", a); break;
-            case LC_IF:
-                line(e, "if (lg_truth(run, value%d)) {", a);
+            case LC_IF: case LC_IFELSE:
+                indent(e);
+                fputs("if (lg_truth(run, ", e->out);
+                string_literal(e->out, n->text);
+                fprintf(e->out, ", value%d)) {\n", a);
                 e->indent++;
                 statements(e, n->body, loop);
                 e->indent--;
+                if (n->op == LC_IFELSE) {
+                    line(e, "} else {");
+                    e->indent++;
+                    statements(e, n->else_body, loop);
+                    e->indent--;
+                }
                 line(e, "}");
                 break;
             case LC_REPEAT:
@@ -293,6 +341,7 @@ static int local_count(const LcProgram *program, int first)
         const LcNode *n = &program->nodes[id];
         if (n->op == LC_LOCAL || n->op == LC_LOCALMAKE) count++;
         if (n->body) count += local_count(program, n->body);
+        if (n->else_body) count += local_count(program, n->else_body);
     }
     return count;
 }
@@ -327,6 +376,8 @@ static void procedure(Emitter *e, int index)
     line(e, "LgFrame *frame = &activation;");
     line(e, "(void)frame;");
     line(e, "(void)repcount;");
+    if (e->uses_heap && p->body)
+        line(e, "LgHeapBlock *const list_floor = run->heap;");
     for (int i = 0; i < p->arity; i++) {
         indent(e);
         fputs("lg_local(run, frame, ", e->out);
@@ -340,15 +391,21 @@ static void procedure(Emitter *e, int index)
 
 bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
 {
-    Emitter e = { out, program, 0 };
-    bool lists = false, empty_list = false;
+    Emitter e = { .out = out, .program = program };
+    bool lists = false, empty_list = false, readword = false;
     for (int i = 1; i <= program->node_count; i++) {
-        if (program->nodes[i].op == LC_LIST) {
+        LcOp op = program->nodes[i].op;
+        if (op == LC_LIST) {
             lists = true;
             if (!program->nodes[i].first) empty_list = true;
         }
+        if (op == LC_READWORD) readword = true;
+        if (op == LC_MAKE_LIST || op == LC_SENTENCE || op == LC_READWORD || op == LC_LOWERCASE)
+            e.uses_heap = true;
     }
-    if (lists) fputs("#define LOGO_LITERAL_LISTS 1\n", out);
+    if (lists || e.uses_heap) fputs("#define LOGO_LITERAL_LISTS 1\n", out);
+    if (e.uses_heap) fputs("#define LOGO_COMPUTED_LISTS 1\n", out);
+    if (readword) fputs("#define LOGO_READWORD 1\n", out);
     if (fwrite(lc_runtime, 1, sizeof lc_runtime, out) != sizeof lc_runtime) return false;
     if (empty_list) fputs("\nstatic const LgValue lg_nil[] = { { .kind = LG_NO_OUTPUT } };\n", out);
     fputs("\n/* Logo program */\n", out);
@@ -385,9 +442,12 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
     line(&e, "const int repcount = -1;");
     line(&e, "(void)frame;");
     line(&e, "(void)repcount;");
+    if (e.uses_heap && program->main_body)
+        line(&e, "LgHeapBlock *const list_floor = NULL;");
     line(&e, "switch (setjmp(run->escape)) { case 1: return 1; case 2: return 2; }");
     line(&e, "lg_poll(run);");
     statements(&e, program->main_body, 0);
+    if (e.uses_heap) line(&e, "lg_heap_clear(run);");
     line(&e, "return 0;");
     fputs("}\n", out);
     return !ferror(out);

@@ -1,0 +1,25 @@
+to mark :label
+  make "visits sentence :visits :label
+  output :label
+end
+
+to assemble :weight
+  localmake "pair list :weight "007
+  output (se [Parcel] :pair [[blue gold]] [])
+end
+
+make "visits []
+make "record assemble 2
+print :record
+print item 3 :record
+print count item 4 :record
+print equal? :record [parcel 2 007 [BLUE GOLD]]
+print (list [] [a [b]] (sentence "c "d))
+print (sentence [] [a [b]] (list "c "d))
+print count (list)
+print count (se)
+print count (list [])
+print count (se [])
+print (list mark "one mark "two mark "three)
+print :visits
+print (sentence 1 + 2 product 3 4 -1.25)

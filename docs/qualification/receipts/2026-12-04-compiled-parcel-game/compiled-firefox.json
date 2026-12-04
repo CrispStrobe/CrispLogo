@@ -1,0 +1,199 @@
+{
+  "engine": "firefox",
+  "modules": {
+    "archived-hello": {
+      "bytes": 12688,
+      "sha256": "026cf52cb31e0749ffe4524440889270d3799a5cffcab49aea8220ddf94d3e32"
+    },
+    "literal-lists": {
+      "bytes": 16143,
+      "sha256": "e2d3af9fa023e49d50ec6982dddd53f6f1e80f2faffe4b4fb1bd615e13c2efa4"
+    },
+    "computed-lists": {
+      "bytes": 57807,
+      "sha256": "03d321821a5aa8312b0e0e1ea38cbb723560be34616590e0226483489b6bc1ea"
+    },
+    "archived-parcel-prompts": {
+      "bytes": 43049,
+      "sha256": "f0a61c9c09f18716ceaf1faafa6d4d82fe8ded4a3651624df0f5609067dfe924"
+    },
+    "semantics": {
+      "bytes": 38478,
+      "sha256": "4a29ba1265af6ab68a6fea518fbe40134499454f4bae2d9bab1a8c058da96035"
+    },
+    "predicates": {
+      "bytes": 38476,
+      "sha256": "7a5f81cf15a79dd65136b893309daf3bcf80788c07e2ca9206db94a4c1cd1a09"
+    },
+    "parcel-block": {
+      "bytes": 33477,
+      "sha256": "52d804f3521ca83f7871301d61fb0bcfb9a1143e9dd6c51b71cbf4ee7cd5abea"
+    },
+    "item": {
+      "bytes": 39133,
+      "sha256": "0001cec31bea2513757be41c915f8680cc672345aae4c9332453d27fe0d89bae"
+    },
+    "block-runtime-error": {
+      "bytes": 31920,
+      "sha256": "6605ef7e49818e6c6cf60323d293d0fb977cd3a00ce24c8b9fe1cff0841ec3bb"
+    },
+    "runtime-error": {
+      "bytes": 30891,
+      "sha256": "18abccf7cf4f1125f1d2eac466804ca29768a147339101895ade3cbc0be781a8"
+    },
+    "cancel-restart": {
+      "bytes": 22958,
+      "sha256": "b215bd20379c34710d3526565180103767727bee1478c03828173aed7467fc6a"
+    },
+    "archived-square": {
+      "bytes": 48345,
+      "sha256": "acebb5c8b93a3afbd23751d900d7f7b7b95791a6991737a984dc4e2c33ec7279"
+    },
+    "turtle-reset": {
+      "bytes": 46027,
+      "sha256": "a85edae34f323808bc21ce7f2e69d11534ecd6702780c03a91811ced6859ccb6"
+    },
+    "turtle-svg": {
+      "bytes": 49757,
+      "sha256": "8eff864ceb0fa997552dc73b4c94ff848006c79fb6e9f32767c73fe6d156ee61"
+    },
+    "archived-parcel": {
+      "bytes": 57353,
+      "sha256": "0178d6b6b0f57e37e32335176ed60f711ed21854c80cdb4270ab1459b4e17a48"
+    }
+  },
+  "drawings": {
+    "archived-square": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          80
+        ],
+        [
+          0,
+          80,
+          80,
+          80
+        ],
+        [
+          80,
+          80,
+          79.9999924,
+          0
+        ],
+        [
+          79.9999924,
+          0,
+          -0.00000762939453,
+          9.5399048e-7
+        ]
+      ],
+      "ink": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "blank": [
+        0,
+        0
+      ]
+    },
+    "turtle-reset": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          4,
+          0,
+          7
+        ]
+      ],
+      "ink": [
+        128
+      ],
+      "blank": [
+        0
+      ]
+    },
+    "turtle-svg": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          40
+        ],
+        [
+          0,
+          40,
+          40,
+          40
+        ],
+        [
+          40,
+          40,
+          39.9999962,
+          0
+        ],
+        [
+          39.9999962,
+          0,
+          -0.00000381469727,
+          4.7699524e-7
+        ],
+        [
+          59.9999962,
+          0.00000882125096,
+          60,
+          20.5000095
+        ],
+        [
+          80.5,
+          20.5000114,
+          80.5,
+          0.0000114440918
+        ],
+        [
+          80.5,
+          0.0000114440918,
+          60,
+          0.00000549772449
+        ]
+      ],
+      "ink": [
+        128,
+        255
+      ],
+      "blank": [
+        0
+      ]
+    }
+  },
+  "parcel": {
+    "balanced": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n",
+      "status": 0
+    },
+    "uneven": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 5 Gold 0\nParcel weight 4 Choose blue or gold.\nBlue 9 Gold 0\nParcel weight 5 Choose blue or gold.\nBlue 14 Gold 0\nUneven delivery.\n",
+      "status": 0
+    },
+    "invalid": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended. Enter parcel to start again.\n",
+      "status": 0
+    },
+    "eof": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended.\n",
+      "status": 0
+    }
+  },
+  "version": "153.0"
+}

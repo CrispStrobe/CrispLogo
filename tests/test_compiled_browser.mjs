@@ -17,6 +17,9 @@ if (!values.modules || !['chromium', 'firefox', 'webkit'].includes(values.engine
 const consoleCases = {
   'archived-hello': [0, 'Hello from Pico Logo\n', ''],
   'literal-lists': [0, 'Words [007 :ref] "099 []\n\ntrue\nfalse\n', ''],
+  'computed-lists': [0, await readFile(new URL('./fixtures/compiler/computed-lists.stdout', import.meta.url), 'utf8'), ''],
+  'archived-parcel-prompts': [0, 'Four parcels weigh 2 3 4 5. Balance the two shelves.\n' +
+    [2, 3, 4, 5].map(n => `Parcel weight ${n} Choose blue or gold.\n`).join(''), ''],
   'semantics': [0, '5\n90\n0\n-1\n120\n9\n3\ndone\n', ''],
   'predicates': [0, '3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n', ''],
   'parcel-block': [0, '1\n2\n3\n4\n7\nDelivery ended.\n', ''],
@@ -38,6 +41,7 @@ const drawings = {
   'turtle-svg': {segments: (await fixture('squares-trace.json')).segments, console: '',
     ink: [[380,230],[400,230]], blank: [[390,219]]}
 };
+const parcelScenarios = await fixture('parcel-transcripts.json');
 
 // The normal ES module runs inside a dedicated worker. Overall deadlines belong to its parent.
 async function workerMessage({data}) {
@@ -75,12 +79,14 @@ const assets = new Map([
   ['/run.mjs', ['text/javascript', 'self.onmessage = ' + workerMessage.toString()]],
   ['/browser_wasi.mjs', ['text/javascript', await readFile(new URL('../examples/compiler/browser_wasi.mjs', import.meta.url))]]
 ]);
-const report = {engine: values.engine, modules: {}, drawings: {}};
-for (const name of [...Object.keys(consoleCases), ...Object.keys(drawings)]) {
+const report = {engine: values.engine, modules: {}, drawings: {}, parcel: {}};
+for (const name of [...Object.keys(consoleCases), ...Object.keys(drawings), 'archived-parcel']) {
   const bytes = await readFile(join(values.modules, name + '.wasm'));
   assets.set('/' + name + '.wasm', ['application/wasm', bytes]);
   report.modules[name] = {bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex')};
 }
+assets.set('/fd-read-probe.wasm', ['application/wasm',
+  await readFile(join(values.modules, 'browser-probes', 'fd-read.wasm'))]);
 const playwright = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browser = await playwright[values.engine].launch({headless: true, executablePath: values.browser});
 const server = createServer((request, response) => {
@@ -109,7 +115,17 @@ try {
   for (const [name, expected] of Object.entries(consoleCases)) {
     assert.deepEqual(await run(name), {value: expected}, name);
   }
-  assert.deepEqual(await run('predicates', 'repeat'), {value: [consoleCases.predicates, consoleCases.predicates]});
+  for (const {name, stdin, stdout} of parcelScenarios) {
+    const observed = await run('archived-parcel', 'scripted', {stdin: new TextEncoder().encode(stdin)});
+    assert.deepEqual(observed, {value: [0, stdout, '']}, name);
+    report.parcel[name] = {stdout: observed.value[1], status: observed.value[0]};
+  }
+  assert.deepEqual(await run('fd-read-probe', 'scripted', {stdin: Uint8Array.of(0, 0x81, 0x42, 0xf0, 0x99)}),
+    {value: [0, '', '']}, 'WASI stdin short read, I/O vectors, descriptors and EOF');
+  assert.match((await run('archived-parcel', 'scripted', {stdin: 'blue'})).error || '', /Uint8Array/);
+  for (const name of ['predicates', 'computed-lists']) {
+    assert.deepEqual(await run(name, 'repeat'), {value: [consoleCases[name], consoleCases[name]]}, name);
+  }
   for (const [name, expected] of Object.entries(drawings)) {
     const response = await run(name);
     assert.ok(!response.error, response.error);
