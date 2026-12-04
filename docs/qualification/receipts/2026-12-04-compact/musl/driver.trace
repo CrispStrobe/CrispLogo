@@ -1,0 +1,6 @@
+Debian clang version 19.1.7 (3+b1)
+Target: x86_64-unknown-linux-musl
+Thread model: posix
+InstalledDir: ${MUSL_PROVIDER}/lib/llvm-19/bin
+ (in-process)
+ "${MUSL_PROVIDER}/lib/llvm-19/bin/clang" "-cc1" "-triple" "x86_64-unknown-linux-musl" "-emit-obj" "-disable-free" "-clear-ast-before-backend" "-disable-llvm-verifier" "-discard-value-names" "-main-file-name" "compact-console.c" "-mrelocation-model" "pic" "-pic-level" "2" "-pic-is-pie" "-mframe-pointer=none" "-ffp-contract=on" "-fno-rounding-math" "-mconstructor-aliases" "-funwind-tables=2" "-target-cpu" "x86-64" "-tune-cpu" "generic" "-debugger-tuning=gdb" "-fdebug-compilation-dir=${BUILD}" "-ffunction-sections" "-fdata-sections" "-fcoverage-compilation-dir=${BUILD}" "-nostdsysteminc" "-nobuiltininc" "-resource-dir" "${MUSL_PROVIDER}/lib/llvm-19/lib/clang/19" "-dependency-file" "headers.d" "-MT" "application.o" "-sys-header-deps" "-isystem" "musl-include" "-O2" "-Wall" "-Wextra" "-Werror" "-pedantic-errors" "-std=c89" "-ferror-limit" "19" "-fgnuc-version=4.2.1" "-fskip-odr-check-in-gmf" "-vectorize-loops" "-vectorize-slp" "-faddrsig" "-D__GCC_HAVE_DWARF2_CFI_ASM=1" "-o" "application.o" "-x" "c" "compact-console.c"
