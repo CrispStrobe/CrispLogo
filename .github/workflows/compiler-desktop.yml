@@ -49,7 +49,7 @@ jobs:
       - name: Generate the four C99 programs
         run: python3 scripts/qualify_desktop_applications.py prepare --compiler build-host/logoc --output generated
 
-      - name: Identify the corpus transferred to the Mac
+      - name: Identify the corpus transferred to the ARM64 runners
         id: identify
         run: |
           hash=$(sha256sum generated/manifest.json | cut -d' ' -f1)
@@ -80,10 +80,26 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  macos:
-    name: Execute transferred C99 and native logoc on Apple Silicon
+  arm64:
+    name: Execute transferred C99 and native logoc on ${{ matrix.platform }}
     needs: linux
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Apple Silicon
+            runner: macos-15
+            target: macos-arm64
+            receipts: macos
+          - platform: Linux ARM64
+            runner: ubuntu-24.04-arm
+            target: linux-arm64
+            receipts: linux-arm64
+    runs-on: ${{ matrix.runner }}
+    env:
+      CC: clang
+      RECEIPTS: ${{ matrix.receipts }}
+      ABI_TARGET: ${{ matrix.target }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -95,39 +111,43 @@ jobs:
           name: desktop-generated-c99
           path: transferred
 
-      - name: Execute the Linux-generated C with Apple Clang
+      - name: Select Apple Clang from the active SDK
+        if: runner.os == 'macOS'
+        run: echo "CC=$(xcrun --find clang)" >> "$GITHUB_ENV"
+
+      - name: Execute the Linux-generated C with native Clang
         env:
           EXPECTED_MANIFEST: ${{ needs.linux.outputs.manifest }}
         run: |
-          cc=$(xcrun --find clang)
-          python3 scripts/qualify_desktop_applications.py run --cc "$cc" --inputs transferred \
-            --manifest-sha256 "$EXPECTED_MANIFEST" --output macos/transferred
+          python3 scripts/qualify_desktop_applications.py run --cc "$CC" --inputs transferred \
+            --manifest-sha256 "$EXPECTED_MANIFEST" --output "$RECEIPTS/transferred"
 
       - name: Build and exercise the native arm64 compiler
         run: |
-          cc=$(xcrun --find clang)
-          cmake --preset host -DCMAKE_C_COMPILER="$cc" -DCMAKE_OSX_ARCHITECTURES=arm64
+          options=(-DCMAKE_C_COMPILER="$CC")
+          if [[ "$RUNNER_OS" == macOS ]]; then options+=(-DCMAKE_OSX_ARCHITECTURES=arm64); fi
+          cmake --preset host "${options[@]}"
           cmake --build --preset host --target logoc
-          python3 scripts/qualify_desktop_driver.py --compiler build-host/logoc --output macos/driver
+          python3 scripts/qualify_desktop_driver.py --compiler build-host/logoc --output "$RECEIPTS/driver"
           python3 scripts/qualify_desktop_applications.py prepare --compiler build-host/logoc --output regenerated
           for name in hello squares runtime-error parcel; do cmp "transferred/$name.c" "regenerated/$name.c"; done
-          python3 scripts/qualify_desktop_applications.py run --cc "$cc" --inputs regenerated --output macos/native
+          python3 scripts/qualify_desktop_applications.py run --cc "$CC" --inputs regenerated --output "$RECEIPTS/native"
 
-      - name: Verify all nine native Mach-O executables and record the SDK
+      - name: Verify all nine native executables and record the toolchain
         run: |
           binaries=(--binary build-host/logoc)
-          for file in macos/{transferred,native}/'relocated applications'/*; do binaries+=(--binary "$file"); done
-          python3 scripts/inspect_desktop_abi.py --target macos-arm64 --cc "$(xcrun --find clang)" \
-            --output macos/abi.json "${binaries[@]}"
-          git rev-parse HEAD > macos/source.txt
-          cp regenerated/manifest.json macos/native/manifest.json
-          cp transferred/manifest.json macos/transferred/manifest.json
+          for file in "$RECEIPTS"/{transferred,native}/'relocated applications'/*; do binaries+=(--binary "$file"); done
+          python3 scripts/inspect_desktop_abi.py --target "$ABI_TARGET" --cc "$CC" \
+            --output "$RECEIPTS/abi.json" "${binaries[@]}"
+          git rev-parse HEAD > "$RECEIPTS/source.txt"
+          cp regenerated/manifest.json "$RECEIPTS/native/manifest.json"
+          cp transferred/manifest.json "$RECEIPTS/transferred/manifest.json"
 
       - uses: actions/upload-artifact@v7
         with:
-          name: desktop-macos-arm64-receipts
+          name: desktop-${{ matrix.target }}-receipts
           path: |
-            macos/**/*.json
-            macos/source.txt
+            ${{ matrix.receipts }}/**/*.json
+            ${{ matrix.receipts }}/source.txt
           if-no-files-found: error
           retention-days: 30

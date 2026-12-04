@@ -10,6 +10,14 @@ import re
 import subprocess
 
 
+NATIVE_HOSTS = {
+    "macos-arm64": ("Darwin", "arm64"),
+    "linux-x86_64": ("Linux", "x86_64"),
+    "linux-arm64": ("Linux", "aarch64"),
+}
+ELF_MACHINES = {"x86_64": "Advanced Micro Devices X86-64", "aarch64": "AArch64"}
+
+
 def query(*args):
     return subprocess.check_output(args, text=True, env={**os.environ, "LC_ALL": "C"}).strip()
 
@@ -20,8 +28,7 @@ def require(condition, message):
 
 
 def inspect_host(target, cc):
-    macos = target == "macos-arm64"
-    expected = ("Darwin", "arm64") if macos else ("Linux", "x86_64")
+    expected = NATIVE_HOSTS[target]
     actual = (platform.system(), platform.machine())
     require(actual == expected, f"expected {expected}, running on {actual}")
     version = query(cc, "--version")
@@ -31,7 +38,7 @@ def inspect_host(target, cc):
         "compiler": {"command": cc, "version": version, "default_target": query(cc, "-dumpmachine"),
                      "resource_dir": query(cc, "-print-resource-dir")},
     }
-    if macos:
+    if target == "macos-arm64":
         # sysctl -i accepts the absent proc_translated key on a native process.
         arm64 = query("sysctl", "-n", "hw.optional.arm64")
         translated = query("sysctl", "-in", "sysctl.proc_translated")
@@ -64,14 +71,16 @@ def inspect_binary(path, target):
     else:
         header = query("readelf", "-hW", path)
         fields = dict(re.findall(r"^\s*([^:\n]+?):\s+(.+)$", header, re.MULTILINE))
-        require(fields.get("Class") == "ELF64" and fields.get("Machine") == "Advanced Micro Devices X86-64"
+        architecture = NATIVE_HOSTS[target][1]
+        require(fields.get("Class") == "ELF64" and fields.get("Machine") == ELF_MACHINES[architecture]
+                and fields.get("Data") == "2's complement, little endian"
                 and fields.get("Type", "").split()[:1] in (["EXEC"], ["DYN"])
                 and int(fields.get("Entry point address", "0"), 16) != 0,
-                f"expected executable ELF x86-64: {path}")
+                f"expected executable little-endian ELF64 {architecture}: {path}")
         segments = query("readelf", "-lW", path)
         interpreter = re.search(r"Requesting program interpreter: (.+?)\]", segments)
         needed = re.findall(r"\(NEEDED\).*?\[(.+?)\]", query("readelf", "-dW", path))
-        item.update({"format": "ELF64", "architectures": ["x86_64"], "header": header,
+        item.update({"format": "ELF64", "architectures": [architecture], "header": header,
                      "interpreter": interpreter.group(1) if interpreter else None,
                      "dependencies": needed})
     return item
@@ -79,7 +88,7 @@ def inspect_binary(path, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target", choices=("macos-arm64", "linux-x86_64"), required=True)
+    parser.add_argument("--target", choices=tuple(NATIVE_HOSTS), required=True)
     parser.add_argument("--cc", required=True)
     parser.add_argument("--binary", type=Path, action="append", required=True)
     parser.add_argument("--output", type=Path, required=True)
