@@ -1,0 +1,44 @@
+{
+  "source": {
+    "dirty": false,
+    "revision": "95e128b517e8ca454129b92e0feebd65d4789b03",
+    "tree": "342acf8e6d1b52284bb1d244ae081e846fc2f5b0"
+  },
+  "system": "Linux x86_64",
+  "compiler": "GCC 14.2.0",
+  "native": {
+    "ctest": 81,
+    "e2eGroups": 4,
+    "hostCli": 41,
+    "hostPackages": 11,
+    "referenceHeadings": 455
+  },
+  "wasm": {
+    "toolchain": "4.0.23",
+    "compilerRevision": "7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed",
+    "independentBuilds": 2,
+    "outputsAndBuildReceiptIdentical": true,
+    "compileInputsMatchingPreviouslyAdmittedRuntime": 108,
+    "outputs": [
+      {
+        "path": "pico-logo.mjs",
+        "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e",
+        "size": 28829
+      },
+      {
+        "path": "pico-logo.wasm",
+        "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728",
+        "size": 285894
+      }
+    ],
+    "nodeCases": 58,
+    "browserPackageCases": 18,
+    "browser": "Chrome for Testing 151.0.7922.34",
+    "scenariosPassed": 13,
+    "externalRequests": 0,
+    "freshBrowserPackageSha256": "e7b60a8f07e445ac6816852ca917145f5ed1b0e539d57199495143fb122cd44e"
+  },
+  "deviceImageEvidence": "91ce69534b6b3a7799ccbdb36aee1bc979248e3a",
+  "trailsEvidence": "a8f0685c7fb5c0b323074120efa62dc6c60b4bea",
+  "archiveSha256": "59d1eeacf0ff1d22cd4d28bebe9f0ab38bb7f6c5eed0a754518e8efb09d6a63c"
+}

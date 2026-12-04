@@ -1,0 +1,23 @@
+{
+  "source": "f5187cab9a231269a2dad907314af22de5ebff00",
+  "path": "examples/optional/turtle-trails/",
+  "historicalSource": "7cca284a2ca9d4077c9bc099c685099558b45d3d",
+  "archive": "pico-logo-turtle-trails-source.zip",
+  "bytes": 59549,
+  "sha256": "7542a59cd18bce33258ea9a930b87e7aa36ec8cd84a6e1deb0b4cf2f28ec9ce4",
+  "contents": {
+    "LICENSE": {
+      "sha256": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
+      "bytes": 1072
+    },
+    "README.md": {
+      "sha256": "28435a2e122c636fe563a3653083cd652d45e4364b69ca26a7abf88dad11d8b0",
+      "bytes": 2397
+    },
+    "trails": {
+      "sha256": "c130b74f55182e122ad7db91454f2cce845c9670db76d7a6c28c40a9da752565",
+      "bytes": 55786
+    }
+  },
+  "qualification": "https://github.com/CrispStrobe/pico-logo/tree/a8f0685c7fb5c0b323074120efa62dc6c60b4bea/docs/qualification/receipts/2026-12-04-trails"
+}
