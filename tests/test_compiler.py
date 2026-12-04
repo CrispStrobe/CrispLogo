@@ -2,6 +2,7 @@
 """Process-level qualification for the native C99 Logo compiler pilot."""
 
 import argparse
+import json
 import os
 from pathlib import Path
 import re
@@ -16,8 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "tests/fixtures/compiler/semantics.lgo"
 
 
-def execute(args, cwd, **kwargs):
-    return subprocess.run(args, cwd=cwd, capture_output=True, stdin=subprocess.DEVNULL,
+def execute(args, cwd, *, stdin=None, **kwargs):
+    return subprocess.run(args, cwd=cwd, capture_output=True, input=stdin,
+                          stdin=subprocess.DEVNULL if stdin is None else None,
                           check=False, timeout=10, **kwargs)
 
 
@@ -49,16 +51,17 @@ class CompilerTests(unittest.TestCase):
         self.source.unlink()
         return moved_c
 
-    def differential(self, source, expected_stdout, status=0, *, flags=()):
+    def differential(self, source, expected_stdout, status=0, *, flags=(), stdin=None):
         self.source.write_bytes(source.encode() if isinstance(source, str) else source)
-        oracle = execute([ORACLE, self.source], self.cwd)
+        oracle = execute([ORACLE, self.source], self.cwd, stdin=stdin)
         self.assertEqual(oracle.returncode, status, (oracle.stdout, oracle.stderr))
-        self.assertEqual(oracle.stdout, expected_stdout.encode())
+        expected = expected_stdout.encode() if isinstance(expected_stdout, str) else expected_stdout
+        self.assertEqual(oracle.stdout, expected)
         moved_c = self.generate()
         exe = self.moved / "program"
         self.build(moved_c, exe, *flags)
         moved_c.unlink()
-        result = execute([exe], self.moved, env={**os.environ, "PATH": ""})
+        result = execute([exe], self.moved, stdin=stdin, env={**os.environ, "PATH": ""})
         self.assertEqual(result.stdout, oracle.stdout)
         self.assertEqual(result.returncode, oracle.returncode, (result.stdout, result.stderr))
         if status:
@@ -314,6 +317,48 @@ int main(void) {
         self.differential(source.replace(b"\n", b"\r\n").rstrip(b"\r\n"),
                           "1\n2\n3\n4\n7\nDelivery ended.\n")
 
+    def test_unchanged_packaged_parcel_with_four_input_streams(self):
+        archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+        with zipfile.ZipFile(archive) as reviewed:
+            shipped = reviewed.read("games/parcel")
+        transcripts = json.loads((FIXTURE.parent / "parcel-transcripts.json").read_text())
+        self.source.write_bytes(shipped)
+        for case in transcripts:
+            with self.subTest(runtime="interpreter", case=case["name"]):
+                result = execute([ORACLE, self.source], self.cwd, stdin=case["stdin"].encode())
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (0, case["stdout"].encode(), b""))
+        exe = self.moved / "parcel"
+        c_source = self.generate()
+        self.build(c_source, exe)
+        c_source.unlink()
+        for case in transcripts:
+            with self.subTest(runtime="compiled", case=case["name"]):
+                result = execute([exe], self.moved, stdin=case["stdin"].encode(), env={"PATH": ""})
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (0, case["stdout"].encode(), b""))
+
+    def test_ifelse_evaluates_only_the_selected_arm(self):
+        self.differential(
+            'to choose :value\nIFELSE :value [\n  print "left output "A\n] [\n'
+            '  localmake "picked "B\n  ifelse true [output :picked] [print :absent]\n'
+            ']\nprint :unreachable\nend\nprint choose true\nprint choose false\n',
+            "left\nA\nB\n")
+        self.refusal('ifelse true [print 1]\n', 1)
+        self.refusal('to p\nifelse true [print 1] [\n  run :unknown\n]\nend\n', 3, 3)
+        self.refusal('to p :x\nifelse false [stop] [p :x]\nend\n', 2, 22)
+
+    def test_member_case_folding_and_boolean_diagnostics(self):
+        self.differential(
+            'print member? "BLu "blue\nprint memberp " "blue\nprint member? [b] "blue\n'
+            'print member? [a [b]] [[A [B]] c]\nprint member? "001 [1 2]\n'
+            'print member? 1 [001 2]\nprint lowercase "AbC.123\n'
+            'print lowercase 1.25\nprint not "FaLsE\n', "true\nfalse\nfalse\ntrue\nfalse\ntrue\nabc.123\n1.25\ntrue\n")
+        for expression in ('iFeLsE 9 [] []', 'print NoT []', 'print LoWeRcAsE [a]'):
+            with self.subTest(expression=expression):
+                result, oracle = self.differential(expression + "\n", "", status=1)
+                self.assertEqual(result.stderr.split(b": ", 1)[1], oracle.stderr.split(b": ", 1)[1])
+
     def test_packaged_parcel_weight_loop_excerpt(self):
         archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
         with zipfile.ZipFile(archive) as reviewed:
@@ -478,6 +523,97 @@ int main(void) {
                 result, oracle = self.differential(source, prefix, status=1)
                 self.assertEqual(result.stderr, f"{self.source}:{line}:{col}: {cause}\n".encode())
                 self.assertEqual(oracle.stderr, f"{self.source}:{batch_line}: {batch_cause}\n".encode())
+
+    def test_readword_preserves_bytes_and_distinguishes_blank_from_eof(self):
+        source = ('to inspect.reply\nmake "x rw\nprint list? :x\nprint count :x\n'
+                  'if word? :x [print lowercase :x if 0 < count :x [print item 1 :x]]\n'
+                  'end\nrepeat 6 [inspect.reply]\n')
+        data = b'\r\n\xc3\x84 B\tA\r\n\tX\n' + b'Q' * 255 + b'\r\nFinal'
+        expected = (b'false\n0\n\nfalse\n6\n\xc3\x84 b\ta\n\xc3\nfalse\n2\n\tx\n\t\nfalse\n255\n'
+                    + b'q' * 255 + b'\nQ\nfalse\n5\nfinal\nF\ntrue\n0\n')
+        self.differential(source, expected, stdin=data)
+
+    def test_readword_refuses_nul_and_oversize_input_at_the_reporter(self):
+        self.source.write_text('print "ready\nprint rw\n')
+        app = self.moved / "read"
+        self.build(self.generate(), app)
+        for data, cause in ((b'a\x00b\n', "READWORD input contains a NUL byte"),
+                            (b'a' * 256, "READWORD input exceeds 255 bytes")):
+            with self.subTest(cause=cause):
+                result = execute([app], self.moved, stdin=data)
+                self.assertEqual((result.returncode, result.stdout), (1, b"ready\n"))
+                self.assertEqual(result.stderr, f"{self.source}:2:7: {cause}\n".encode())
+
+    def test_readword_prompt_is_visible_before_sending_reply(self):
+        import asyncio
+
+        self.source.write_text('print "Choose\nprint readword\n')
+        app = self.moved / "prompt"
+        self.build(self.generate(), app)
+
+        async def conversation():
+            proc = await asyncio.create_subprocess_exec(app, stdin=asyncio.subprocess.PIPE,
+                                                        stdout=asyncio.subprocess.PIPE,
+                                                        stderr=asyncio.subprocess.PIPE)
+            try:
+                self.assertEqual(await asyncio.wait_for(proc.stdout.readline(), 5), b'Choose\n')
+                stdout, stderr = await asyncio.wait_for(proc.communicate(b'blue\n'), 5)
+                self.assertEqual((proc.returncode, stdout, stderr), (0, b'blue\n', b''))
+            finally:
+                if proc.returncode is None:
+                    proc.kill()
+                    await proc.wait()
+
+        asyncio.run(conversation())
+
+    def test_readword_callback_outcomes_release_prior_input_and_allow_restart(self):
+        self.source.write_text('make "kept rw\nmake "next rw\n')
+        self.generate()
+        adapter = self.moved / "reader.c"
+        adapter.write_text(r'''#include <stdlib.h>
+static unsigned live;
+static void *allocate(size_t bytes) {
+    void *p = malloc(bytes);
+    if (p) ++live;
+    return p;
+}
+static void release(void *p) { if (p) --live; free(p); }
+#define malloc allocate
+#define free release
+#define LOGO_NO_MAIN
+#include "program.c"
+
+typedef struct { int calls, outcome; bool stop_on_return; } Probe;
+
+static int read_byte(void *ctx) {
+    Probe *p = ctx;
+    ++p->calls;
+    if (p->calls == 1) return 'A';
+    if (p->calls == 2) return '\n';
+    return p->outcome;
+}
+static bool cancelled(void *ctx) {
+    Probe *p = ctx;
+    return p->calls == 3 && p->stop_on_return;
+}
+int main(void) {
+    const int outcomes[] = { LOGO_INPUT_STOP, LOGO_INPUT_ERROR, 256, -4, LOGO_INPUT_EOF };
+    for (size_t i = 0; i < sizeof outcomes / sizeof outcomes[0]; ++i) {
+        for (int stop = 0; stop <= 1; ++stop) {
+            Probe p = { 0, outcomes[i], stop != 0 };
+            LogoHost host = { .context = &p, .read_byte = read_byte, .cancelled = cancelled };
+            int expected = stop || p.outcome == LOGO_INPUT_STOP ? 2 :
+                           (p.outcome == LOGO_INPUT_EOF ? 0 : 1);
+            if (logo_run(&host) != expected || p.calls != 3 || live) return 1;
+        }
+    }
+    return 0;
+}
+''')
+        app = self.moved / "reader"
+        self.build(adapter, app)
+        result = execute([app], self.moved)
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b"", b""))
 
     def test_unary_minus_on_procedure_call(self):
         definition = 'to zoo\noutput 2\nend\n'
