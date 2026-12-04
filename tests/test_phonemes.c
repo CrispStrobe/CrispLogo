@@ -475,7 +475,7 @@ void test_a_small_buffer_gives_the_same_answer(void)
 {
     // A spelled-out letter ("w" is seven phonemes, the longest any rule
     // emits) and a digit, so the seam is tested where it is tightest.
-    const char *text = "the w 4 humanoid must not escape";
+    const char *text = "the w 4 marks the fourth bench";
 
     uint8_t whole[128];
     int next = 0;
@@ -523,7 +523,7 @@ void test_every_letter_says_something(void)
 
 void test_translation_cost(void)
 {
-    const char *sentence = "the humanoid must not escape";
+    const char *sentence = "the morning mist hides the reeds";
     const int letters = (int)strlen(sentence);
     const int reps = 20000;
 

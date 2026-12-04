@@ -92,8 +92,8 @@
 ; stops, and an unwritten file is lost with it.
 
 make "p16.n 4000
-make "p16.words [intruder alert humanoid chicken robot fight escape destroy shoot kill]
-make "p16.line [the humanoid must not escape]
+make "p16.words [river boat cloud leaf sand wave sun tree rain stone]
+make "p16.line [the morning mist hides the reeds]
 
 
 ; ------------------------------------------------------------------
@@ -115,8 +115,8 @@ to p16m3.hear
   wait 60
   pr :p16.words
   pr []
-  pr [Q1b what Berzerk says.]
-  say [intruder alert. intruder alert.]
+  pr [Q1b listen for the word boundaries.]
+  say [river stones. paper boats.]
   p16m3.hush
   wait 30
   say :p16.line
@@ -180,7 +180,7 @@ to p16m3.mix.tune
   pr [Q2c a tune under the voice.]
   play [c e g c5 g e c e g c5 g e]
   wait 30
-  say [destroy the intruder]
+  say [measure the current]
   p16m3.hush
   stopsound
 end
@@ -266,7 +266,7 @@ to p16m3.round
   ; 128 phonemes is about eight seconds, which has to outlast one loop or
   ; the reading is diluted by the silence after it.
   say :p16.line
-  say [destroy the humanoid before it can escape]
+  say [the narrow channel opens into a wide pool]
   make "p16.speaking (:p16.speaking + p16m3.loop)
   if not speaking? [make "p16.dry "true]
   stopsound

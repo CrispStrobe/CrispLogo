@@ -9,8 +9,7 @@ and running the tests.
 - `core/` — the interpreter: lexer, evaluator, memory, and the primitives
 - `devices/` — device-specific code (`host/` for the desktop build,
   `picocalc/` for the real thing)
-- `logo/` — the Logo programs that ship on the device (games, demos, samples,
-  tools, themes, the `startup` file)
+- `logo/` — source for the device programs. The [image builder](scripts/package_device_image.py) selects the files that ship.
 - `reference/` — the language reference, error messages and documentation
 - `tests/` — unit tests (Unity), end-to-end scripts, and Logo test programs
 - `tools/` — host-side utilities, such as `mklfsimg`, the LittleFS image builder
@@ -19,27 +18,7 @@ and running the tests.
 
 ## Dependencies
 
-Install the following with [Homebrew](https://brew.sh/):
-
-```sh
-brew install cmake pandoc librsvg
-brew install --cask font-iosevka
-brew install --cask basictex
-```
-
-After installing BasicTeX, add the required LaTeX packages:
-
-```sh
-sudo tlmgr update --self
-sudo tlmgr install latexmk framed
-```
-
-> [!NOTE]
-> You may need to restart your terminal after installing BasicTeX for the TeX
-> commands to be available, or run `eval "$(/usr/libexec/path_helper)"`.
-
-Pandoc, librsvg and BasicTeX are only needed to produce the PDF reference
-manual in `dist.sh`; you can build and test the interpreter without them.
+The native presets use CMake, Ninja, Python 3 and a C compiler. On macOS you can install the build tools with `brew install cmake ninja python`. Firmware builds also use the Pico SDK and ARM toolchain described below.
 
 ## Visual Studio Code
 
@@ -130,8 +109,7 @@ Flashes the Pico firmware over SWD, using `openocd` under the hood.
 
 ### dist.sh
 
-Builds the release files — a UF2 per board, the `logo.img` filesystem image,
-and the PDF reference manual — into a `dist` directory.
+Builds a UF2 for each board and a curated LittleFS restore image in `dist/`. The [image-only command and source inventory](docs/EXAMPLE-PROVENANCE.md#building-the-curated-device-filesystem) can be used on a host without the Pico SDK. The full reference PDF is excluded pending provenance review.
 
 ```sh
 ./dist.sh
@@ -166,5 +144,9 @@ same list for agent sessions.
   [`reference/Pico_Logo_Reference.md`](reference/Pico_Logo_Reference.md); a
   change to behaviour is a change to that manual too.
 
-CI runs the unit tests, the end-to-end scripts, all three firmware builds, and
-a reference link check on every pull request.
+CI runs the unit tests, the end-to-end scripts and a reference link check on
+every pull request. The three firmware builds and the standalone browser
+qualification run on `main`, and on a pull request labelled `ci:firmware`,
+`ci:browser` or `ci:full`: the runner pool is shared across all CrispStrobe
+repositories, so add a label when your change needs that evidence before
+merge. Push in batches, and fold small related PRs into one.

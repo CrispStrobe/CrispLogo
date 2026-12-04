@@ -14,12 +14,7 @@ BSD-3-Clause notice. Preserve both notices. The native host build is text-only
 and uses POSIX host facilities. Upstream RP2350 support does not establish a
 Windows, browser, RP2040 or AVR port.
 
-The repository root license is not a blanket grant for every file. For
-example, `docs/DungeonsOfDaggorath/PROVENANCE.md` explicitly records that a
-historical grant does not establish downstream distribution permission, and
-historical game source and xkcd material also occur in the repository. The
-inherited `dist.sh` builds a filesystem image from the whole `logo/` tree.
-**Do not use that image as the permissive portable runtime distribution.**
+The [example provenance record](EXAMPLE-PROVENANCE.md) gives file-specific decisions for the upstream games, demonstrations, startup utilities and historical candidates. The fork's `dist.sh` stages the PicoCalc restore image from pinned inputs. The review also identified inherited manual prose in native help and a separate Atari-derived board font. Host binaries, board firmware, reference documentation and the browser package each require their own distribution evidence.
 
 CL00 owns an explicit packaging allowlist and notice inventory, using core,
 selected host/device code and reviewed dependencies only. Excluded inherited

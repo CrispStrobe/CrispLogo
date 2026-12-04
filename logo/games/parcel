@@ -1,0 +1,28 @@
+; SPDX-License-Identifier: MIT
+; Original Pico Logo fork example. Load to play; enter parcel to play again.
+to parcel
+  localmake "blue 0
+  localmake "gold 0
+  localmake "weights [2 3 4 5]
+  print [Four parcels weigh 2 3 4 5. Balance the two shelves.]
+  repeat 4 [
+    localmake "weight item repcount :weights
+    print (sentence [Parcel weight] :weight [Choose blue or gold.])
+    localmake "shelf readword
+    if emptyp :shelf [print [Delivery ended.] stop]
+    make "shelf lowercase :shelf
+    if not member? :shelf [blue gold] [
+      print [Delivery ended. Enter parcel to start again.]
+      stop
+    ]
+    ifelse equal? :shelf "blue [
+      make "blue sum :blue :weight
+    ] [
+      make "gold sum :gold :weight
+    ]
+    print (sentence [Blue] :blue [Gold] :gold)
+  ]
+  ifelse equal? :blue :gold [print [Balanced delivery!]] [print [Uneven delivery.]]
+end
+
+parcel

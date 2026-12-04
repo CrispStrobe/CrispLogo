@@ -953,8 +953,8 @@ table, which is the one thing the native tests cannot judge.
 - [Multi-sprite design](multi-sprite-design.md) for compositor and costume
   constraints (mono shapes tinted by pen colour, lower turtle number on
   top, `stamp`).
-- [Space Invaders design](space-invaders-design.md) and
-  [Galaxian design](galaxian-design.md) for the proven pure-Logo game loop,
+- [Space Invaders design](https://github.com/BlairLeduc/pico-logo/blob/9fc26ed547e9d5153a3cc8b415e81e6460536287/docs/space-invaders-design.md) and
+  [Galaxian design](https://github.com/BlairLeduc/pico-logo/blob/9fc26ed547e9d5153a3cc8b415e81e6460536287/docs/galaxian-design.md) for the proven pure-Logo game loop,
   mutable-list, HUD, testing, and memory patterns.
 - [The Pac-Man Dossier](https://www.gamedeveloper.com/design/the-pac-man-dossier)
   as a *mechanics* study of the genre (tile model, pursuit targeting,

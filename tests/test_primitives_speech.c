@@ -42,16 +42,16 @@ static const MockDeviceState *spk(void)
 
 void test_sayphonemes_queues_each_phoneme_in_order(void)
 {
-    Result r = run_string("sayphonemes [ih n t r uw d er]");
+    Result r = run_string("sayphonemes [k ae l ax n d er]");
     TEST_ASSERT_EQUAL(RESULT_NONE, r.status);
 
     const MockDeviceState *s = spk();
     TEST_ASSERT_EQUAL_INT(7, s->speech.queued_count);
-    TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_IH, s->speech.queued[0].phoneme);
-    TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_N, s->speech.queued[1].phoneme);
-    TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_T, s->speech.queued[2].phoneme);
-    TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_R, s->speech.queued[3].phoneme);
-    TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_UW, s->speech.queued[4].phoneme);
+    TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_K, s->speech.queued[0].phoneme);
+    TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_AE, s->speech.queued[1].phoneme);
+    TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_L, s->speech.queued[2].phoneme);
+    TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_AX, s->speech.queued[3].phoneme);
+    TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_N, s->speech.queued[4].phoneme);
     TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_D, s->speech.queued[5].phoneme);
     TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_ER, s->speech.queued[6].phoneme);
 
@@ -68,17 +68,16 @@ void test_sayphonemes_is_case_insensitive(void)
     TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_N, spk()->speech.queued[1].phoneme);
 }
 
-// The append contract (§5.3): a sentence can be assembled a word at a time,
-// which is what Berzerk's sentence assembly needs.
+// The append contract (§5.3) lets callers assemble a sentence a word at a time.
 void test_sayphonemes_appends_on_a_second_call(void)
 {
-    run_string("sayphonemes [ih n t r uw d er]");
-    run_string("sayphonemes [ax l er t]");
+    run_string("sayphonemes [k ae l ax n d er]");
+    run_string("sayphonemes [s t ow n]");
 
     const MockDeviceState *s = spk();
     TEST_ASSERT_EQUAL_INT(11, s->speech.queued_count);
-    TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_AX, s->speech.queued[7].phoneme);
-    TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_T, s->speech.queued[10].phoneme);
+    TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_S, s->speech.queued[7].phoneme);
+    TEST_ASSERT_EQUAL_UINT8(SPEECH_PH_N, s->speech.queued[10].phoneme);
 }
 
 void test_sayphonemes_takes_the_pause(void)
@@ -119,7 +118,7 @@ void test_sayphonemes_accepts_an_empty_list(void)
 void test_sayphonemes_waits_for_a_full_queue(void)
 {
     mock_speech_set_status(true, 0);
-    Result r = run_string("sayphonemes [ax l er t]");
+    Result r = run_string("sayphonemes [s t ow n]");
     TEST_ASSERT_EQUAL(RESULT_NONE, r.status);
     TEST_ASSERT_EQUAL_INT(4, spk()->speech.queued_count);
 }
@@ -177,8 +176,7 @@ void test_say_speaks_a_number_as_digits(void)
     assert_say("say 42", "f ao r t uw");
 }
 
-// Appending, like `sayphonemes` and like `play` -- Berzerk assembles a
-// sentence a word at a time (§5.1).
+// Successive calls append to the same queue (§5.1).
 void test_say_appends_on_a_second_call(void)
 {
     assert_say("say \"go", "g ow");
@@ -202,11 +200,11 @@ void test_say_requires_an_input(void)
 // the mock log: the two halves must match phoneme for phoneme.
 void test_say_is_sayphonemes_of_phonemes(void)
 {
-    run_string("say [the humanoid must not escape]");
+    run_string("say [the morning mist hides the reeds]");
     int half = spk()->speech.queued_count;
     TEST_ASSERT_GREATER_THAN_INT(0, half);
 
-    run_string("sayphonemes phonemes [the humanoid must not escape]");
+    run_string("sayphonemes phonemes [the morning mist hides the reeds]");
     TEST_ASSERT_EQUAL_INT(2 * half, spk()->speech.queued_count);
 
     char first[256], second[256];
@@ -219,11 +217,11 @@ void test_say_is_sayphonemes_of_phonemes(void)
 // bufferful at a time, split between words, and nothing is lost.
 void test_say_streams_a_sentence_longer_than_the_join_buffer(void)
 {
-    run_string("say [the humanoid must not escape the humanoid must not escape "
-               "the humanoid must not escape the humanoid must not escape "
-               "the humanoid must not escape]");
+    run_string("say [the morning mist hides the reeds the morning mist hides the reeds "
+               "the morning mist hides the reeds the morning mist hides the reeds "
+               "the morning mist hides the reeds]");
     int five = spk()->speech.queued_count;
-    run_string("say [the humanoid must not escape]");
+    run_string("say [the morning mist hides the reeds]");
     int one = spk()->speech.queued_count - five;
     TEST_ASSERT_EQUAL_INT(5 * one, five);
 }
@@ -273,7 +271,7 @@ void test_speaking_false_when_idle(void)
 
 void test_speaking_true_after_sayphonemes(void)
 {
-    run_string("sayphonemes [ax l er t]");
+    run_string("sayphonemes [s t ow n]");
     Result r = eval_string("speaking?");
     TEST_ASSERT_EQUAL_STRING("true", mem_word_ptr(r.value.as.node));
 }
@@ -295,7 +293,7 @@ void test_speaking_takes_no_input(void)
 
 void test_stopsound_stops_speech_too(void)
 {
-    run_string("sayphonemes [ax l er t]");
+    run_string("sayphonemes [s t ow n]");
     Result r = run_string("stopsound");
     TEST_ASSERT_EQUAL(RESULT_NONE, r.status);
 
@@ -322,8 +320,8 @@ void test_speech_is_silent_and_successful_with_no_device_ops(void)
     ops->speech_status = NULL;
     ops->speech_stop = NULL;
 
-    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("sayphonemes [ax l er t]").status);
-    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("say [intruder alert]").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("sayphonemes [s t ow n]").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("say [river stones]").status);
     TEST_ASSERT_EQUAL_STRING("false", mem_word_ptr(eval_string("speaking?").value.as.node));
     TEST_ASSERT_EQUAL(RESULT_NONE, run_string("stopsound").status);
     TEST_ASSERT_EQUAL_INT(0, spk()->speech.queued_count);
@@ -392,7 +390,7 @@ void test_voice_takes_no_input(void)
 void test_stopsound_leaves_the_voice_alone(void)
 {
     run_string("setvoice [30 150 200 90]");
-    run_string("sayphonemes [ax l er t]");
+    run_string("sayphonemes [s t ow n]");
     run_string("stopsound");
     TEST_ASSERT_EQUAL_STRING("[30 150 200 90]", value_to_string(eval_string("voice").value));
 }
@@ -481,7 +479,7 @@ void test_the_volume_and_the_voice_are_independent(void)
 void test_stopsound_leaves_the_volume_alone(void)
 {
     run_string("setsayvolume 4");
-    run_string("sayphonemes [ax l er t]");
+    run_string("sayphonemes [s t ow n]");
     run_string("stopsound");
     TEST_ASSERT_EQUAL_STRING("4", value_to_string(eval_string("sayvolume").value));
 }

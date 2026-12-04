@@ -951,8 +951,8 @@ a test), and §14.2 (the mock must be able to observe what was drawn).
   costume, demon, and memory budgets.
 - [Turtle Trails design](turtle-trails-design.md), which has the same
   map-versus-picture problem and the same need for §14.2.
-- [Space Invaders design](space-invaders-design.md) and
-  [Galaxian design](galaxian-design.md) for proven pure-Logo state loops,
+- [Space Invaders design](https://github.com/BlairLeduc/pico-logo/blob/9fc26ed547e9d5153a3cc8b415e81e6460536287/docs/space-invaders-design.md) and
+  [Galaxian design](https://github.com/BlairLeduc/pico-logo/blob/9fc26ed547e9d5153a3cc8b415e81e6460536287/docs/galaxian-design.md) for proven pure-Logo state loops,
   canvas/sprite separation, mutable fixed lists, sound, and native tests.
 - [Midway Rally-X Parts and Operating Manual](https://arcarc.xmission.com/PDF_Arcade_Bally_Midway/Rally-X_Parts%20and%20Operating_Manual_%28Jan_1981%29_%28Bad_Scan%29.pdf)
   for the contemporary control, radar, checkpoint, multiplier, fuel, smoke, and
