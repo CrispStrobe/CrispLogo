@@ -53,6 +53,9 @@ jobs:
           cmake --preset=host
           cmake --build --preset=host
 
+      - name: Compile and run original Logo programs as C99 applications
+        run: python3 tests/test_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc cc
+
       - name: Run end-to-end golden tests
         run: tests/e2e/run_e2e.sh
 

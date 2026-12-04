@@ -727,3 +727,19 @@ if(BUILD_FOR_HOST OR BUILD_TESTING)
     target_include_directories(logo_session PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
     target_link_libraries(logo_session PUBLIC logo_core logo_devices m)
 endif()
+
+# CL11 currently qualifies the POSIX file compiler on Linux. Its generated
+# application has only C99 library dependencies and its own Logo host ABI.
+if(BUILD_FOR_HOST AND UNIX AND NOT EMSCRIPTEN)
+    set(embedded_runtime "${CMAKE_CURRENT_BINARY_DIR}/embedded_runtime.h")
+    add_custom_command(
+        OUTPUT "${embedded_runtime}"
+        COMMAND ${CMAKE_COMMAND} "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}"
+                "-DOUTPUT=${embedded_runtime}" -P "${CMAKE_CURRENT_SOURCE_DIR}/compiler/embed_runtime.cmake"
+        DEPENDS LICENSE core/format_number_impl.h compiler/runtime.h compiler/embed_runtime.cmake
+        VERBATIM
+    )
+    add_executable(logoc compiler/main.c compiler/frontend.c compiler/emit.c "${embedded_runtime}")
+    target_include_directories(logoc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+    target_link_libraries(logoc PRIVATE logo_core logo_devices m)
+endif()

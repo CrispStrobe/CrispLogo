@@ -118,6 +118,7 @@ static const Builtin builtins[] = {
     {"sum", LC_ADD, 2, false}, {"difference", LC_SUB, 2, false},
     {"product", LC_MUL, 2, false}, {"quotient", LC_DIV, 2, false},
     {"repcount", LC_REPCOUNT, 0, false},
+    {"true", LC_WORD, 0, false}, {"false", LC_WORD, 0, false},
     {"print", LC_PRINT, 1, true}, {"pr", LC_PRINT, 1, true},
     {"make", LC_MAKE, 1, true}, {"local", LC_LOCAL, 0, true},
     {"output", LC_OUTPUT, 1, true}, {"op", LC_OUTPUT, 1, true},
@@ -167,7 +168,7 @@ static int call(Parser *p, bool command, unsigned depth, bool tail)
     node->proc = callee;
     copy_text(p, token, 0, true, node->text);
     advance(p);
-    if ((op == LC_STOP || op == LC_OUTPUT || op == LC_LOCAL) && p->proc < 0)
+    if ((op == LC_STOP || op == LC_OUTPUT) && p->proc < 0)
         fail_at(p, token, "this instruction requires a procedure in the compiler pilot");
     if (op == LC_LOCAL || op == LC_MAKE) {
         if (p->token.type != TOKEN_QUOTED)
@@ -190,6 +191,8 @@ static int call(Parser *p, bool command, unsigned depth, bool tail)
     return index;
 }
 
+static int infix(TokenType type, LcOp *op);
+
 static int primary(Parser *p, unsigned depth, bool tail)
 {
     check_depth(p, depth);
@@ -198,10 +201,16 @@ static int primary(Parser *p, unsigned depth, bool tail)
         return call(p, false, depth, tail);
     advance(p);
     if (token.type == TOKEN_LEFT_PAREN) {
-        // A primitive immediately after '(' is an explicit-arity call. Even
-        // in its default arity it has distinct rules; leave that form out.
-        if (p->token.type == TOKEN_WORD && primitive_find_n(p->token.start, p->token.length))
-            fail_at(p, p->token, "parenthesized primitive calls are outside the compiler pilot");
+        // A zero-input primitive followed by an infix operator starts a
+        // grouped expression (B90). Other leading primitives use Pico's
+        // explicit-arity syntax, which this profile does not implement.
+        if (p->token.type == TOKEN_WORD) {
+            const Primitive *prim = primitive_find_n(p->token.start, p->token.length);
+            LcOp op;
+            if (prim && (prim->default_args != 0 ||
+                         !infix(lexer_peek_token(&p->lexer).type, &op)))
+                fail_at(p, p->token, "parenthesized primitive calls are outside the compiler pilot");
+        }
         int inner = expression(p, 1, depth + 1, false);
         if (p->token.type != TOKEN_RIGHT_PAREN)
             fail_at(p, p->token, "expected closing parenthesis on this line");

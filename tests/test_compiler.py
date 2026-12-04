@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Process-level qualification for the native C99 Logo compiler pilot."""
+
+import argparse
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURE = ROOT / "tests/fixtures/compiler/semantics.lgo"
+
+
+def execute(args, cwd, **kwargs):
+    return subprocess.run(args, cwd=cwd, capture_output=True, stdin=subprocess.DEVNULL,
+                          check=False, timeout=10, **kwargs)
+
+
+class CompilerTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory(prefix="logo compiler ")
+        self.addCleanup(directory.cleanup)
+        self.cwd = Path(directory.name)
+        self.source = self.cwd / "example.lgo"
+        self.generated = self.cwd / "example.c"
+        self.moved = self.cwd / "relocated C99"
+        self.moved.mkdir()
+
+    def compile_logo(self):
+        return execute([COMPILER, self.source, "-o", self.generated], self.cwd)
+
+    def build(self, c_source, executable):
+        result = execute([CC, "-std=c99", "-pedantic-errors", "-O2", c_source,
+                          "-lm", "-o", executable], self.moved)
+        self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+
+    def generate(self):
+        result = self.compile_logo()
+        self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+        self.assertTrue(self.generated.is_file())
+        moved_c = self.moved / "program.c"
+        self.generated.replace(moved_c)
+        self.source.unlink()
+        return moved_c
+
+    def differential(self, source, expected_stdout, status=0):
+        self.source.write_bytes(source.encode() if isinstance(source, str) else source)
+        oracle = execute([ORACLE, self.source], self.cwd)
+        self.assertEqual(oracle.returncode, status, (oracle.stdout, oracle.stderr))
+        self.assertEqual(oracle.stdout, expected_stdout.encode())
+        moved_c = self.generate()
+        exe = self.moved / "program"
+        self.build(moved_c, exe)
+        moved_c.unlink()
+        result = execute([exe], self.moved, env={**os.environ, "PATH": ""})
+        self.assertEqual(result.stdout, oracle.stdout)
+        self.assertEqual(result.returncode, oracle.returncode, (result.stdout, result.stderr))
+        if status:
+            self.assertTrue(oracle.stderr.strip())
+            self.assertRegex(result.stderr, rb"example\.lgo:\d+:\d+: [^\n]+")
+        else:
+            self.assertEqual(result.stderr, oracle.stderr)
+            self.assertEqual(result.stderr, b"")
+        return result
+
+    def refusal(self, source, line, column=None):
+        self.source.write_bytes(source.encode() if isinstance(source, str) else source)
+        sentinel = b"previous successful build\n"
+        self.generated.write_bytes(sentinel)
+        result = self.compile_logo()
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        position = rb":%d:" % line + (str(column).encode() if column else rb"[1-9]\d*")
+        self.assertRegex(result.stderr, re.escape(os.fsencode(self.source.name)) + position + rb":")
+        self.assertEqual(self.generated.read_bytes(), sentinel)
+        self.generated.unlink()
+        result = self.compile_logo()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(self.generated.exists())
+
+    def test_existing_semantics_fixture(self):
+        self.differential(FIXTURE.read_bytes(), "5\n90\n0\n-1\n120\n9\n3\ndone\n")
+
+    def test_prefix_infix_and_grouped_procedure_calls(self):
+        self.differential(
+            'to counter\noutput 29\nend\n'
+            'print 1 + 2 * 3\nprint (1 + 2) * 3\nprint difference 9 2 + 1\n'
+            'repeat 2 [print (repcount + counter * 2)]\n',
+            "7\n9\n6\n59\n60\n")
+
+    def test_case_folding_forward_procedures_crlf_and_no_final_newline(self):
+        self.differential(
+            b'TO later.p :Mixed\r\nOUTPUT double.it :mIXED\r\nEND\r\n'
+            b'to double.it :x\r\noutput :x * 2\r\nend\r\nPRINT LATER.P 7 ; call',
+            "14\n")
+
+    def test_dynamic_locals(self):
+        self.differential(
+            'to alter.p\nmake "x sum :x 1\nend\n'
+            'to outer.p :n\nlocal "x\nprint :x\nmake "x :n\nalter.p\nprint :x\nend\n'
+            'make "x 9\nouter.p 4\nprint :x\n',
+            "\n5\n9\n")
+
+    def test_nested_repeat_scope_and_return(self):
+        self.differential(
+            'to relay\noutput repcount\nend\n'
+            'to first.p\nrepeat 3 [output repcount]\nend\n'
+            'print repcount\nrepeat 2 [print repcount repeat 3 [print relay] print repcount]\n'
+            'print first.p\nprint repcount\nrepeat 2.5 [print repcount]\n'
+            'repeat -1 [print 99]\n',
+            "-1\n1\n1\n2\n3\n1\n2\n1\n2\n3\n2\n1\n-1\n1\n2\n")
+
+    def test_word_spelling_coercion_and_number_format(self):
+        self.differential(
+            'print "MiXeD\nprint "007\nprint sum "007 2\nprint 1 = 2\n'
+            'print 1 / 8\nprint 1.234567\nprint -0\n',
+            "MiXeD\n007\n9\nfalse\n0.125\n1.23456\n0\n")
+
+    def test_legal_255_byte_source_line(self):
+        source = b"print" + b" " * 248 + b"42"
+        self.assertEqual(len(source), 255)
+        self.differential(source + b"\r\n", "42\n")
+
+    def test_runtime_failures_preserve_prior_output(self):
+        cases = (
+            ('', 'print 1 / 0'),
+            ('', 'print :missing'),
+            ('', 'print sum "x 1'),
+            ('to silent.p\nstop\nend\n', 'print silent.p'),
+            ('to report.p\noutput 8\nend\n', 'report.p'),
+        )
+        for definition, bad in cases:
+            with self.subTest(bad=bad):
+                self.differential(definition + 'print "before\n' + bad +
+                                  '\nprint "after\n', "before\n", status=1)
+
+    def test_dynamic_run_and_unsupported_syntax_refused_atomically(self):
+        cases = (
+            ('print "first\n  run :body\n', 2, 3),
+            ('to p\n  if 1 [run :body]\nend\n', 2, 9),
+            ('print sum 1\n', 1, None),
+            ('repeat 3 [print 1\n', 1, None),
+            ('to forward\nend\n', 1, None),
+            ('print 1\n' + ' ' * 256 + '\n', 2, None),
+            (b'print 1\nprint "ok\x00print 2\n', 2, None),
+        )
+        for source, line, column in cases:
+            with self.subTest(source=source):
+                self.refusal(source, line, column)
+
+    def test_self_tail_call_with_caller_local(self):
+        # The interpreter can reuse the activation. An ordinary C call would
+        # instead expose the caller's x to the recursive invocation.
+        source = ('to inspect.p :n\nif :n < 1 [print :x stop]\n'
+                  'local "x\nmake "x 77\ninspect.p 0\nend\n'
+                  'make "x 8\ninspect.p 1\n')
+        self.source.write_text(source, encoding="ascii")
+        result = execute([ORACLE, self.source], self.cwd)
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b"8\n", b""))
+        self.refusal(source, 5, None)
+
+    def test_output_cannot_alias_input(self):
+        original = b'print 42\n'
+        for alias_type in ("same", "hardlink", "symlink"):
+            self.source.write_bytes(original)
+            target = self.source
+            if alias_type == "hardlink":
+                target = self.cwd / "hardlink.lgo"
+                os.link(self.source, target)
+            if alias_type == "symlink":
+                target = self.cwd / "symlink.lgo"
+                target.symlink_to(self.source)
+            with self.subTest(alias_type=alias_type):
+                result = execute([COMPILER, self.source, "-o", target], self.cwd)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertTrue(result.stderr.strip())
+                self.assertEqual(self.source.read_bytes(), original)
+                self.assertEqual(target.read_bytes(), original)
+
+    def test_host_cancellation_and_same_process_restart(self):
+        # Empty loop iterations must poll even when there are no turtle or
+        # console callbacks in the body. A cancelled run may be restarted.
+        self.source.write_text('print "start\nrepeat 300 []\nprint "done\n', encoding="ascii")
+        self.generate()
+        adapter = self.moved / "adapter.c"
+        adapter.write_text(r'''#include <stdbool.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <string.h>
+#define LOGO_NO_MAIN
+#include "program.c"
+
+typedef struct {
+    unsigned polls;
+    bool interrupt;
+    char output[32];
+    size_t used;
+} Probe;
+
+static bool capture(void *ctx, const char *data, size_t length) {
+    Probe *p = ctx;
+    if (length >= sizeof(p->output) - p->used) return false;
+    memcpy(p->output + p->used, data, length);
+    p->used += length;
+    p->output[p->used] = '\0';
+    return true;
+}
+
+static bool poll_stop(void *ctx) {
+    Probe *p = ctx;
+    p->polls++;
+    return p->interrupt && p->polls >= 8;
+}
+
+int main(void) {
+    Probe p = { .interrupt = true };
+    LogoHost host = { .context = &p, .write = capture, .cancelled = poll_stop };
+    int stopped = logo_run(&host);
+    if (stopped != 2 || strcmp(p.output, "start\n")) {
+        fprintf(stderr, "Stop: status %d, polls %u, output %s", stopped, p.polls, p.output);
+        return 1;
+    }
+    memset(&p, 0, sizeof p);
+    int completed = logo_run(&host);
+    if (completed != 0 || strcmp(p.output, "start\ndone\n")) {
+        fprintf(stderr, "Restart: status %d, output %s", completed, p.output);
+        return 1;
+    }
+    return 0;
+}
+''', encoding="ascii")
+        exe = self.moved / "host"
+        self.build(adapter, exe)
+        result = execute([exe], self.moved)
+        self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--compiler", type=Path, required=True)
+    parser.add_argument("--oracle", type=Path, required=True)
+    parser.add_argument("--cc", default="cc")
+    args = parser.parse_args()
+    COMPILER = args.compiler.resolve()
+    ORACLE = args.oracle.resolve()
+    CC = shutil.which(args.cc)
+    if not CC:
+        parser.error("C compiler unavailable: " + args.cc)
+    unittest.main(argv=[__file__], verbosity=2)
