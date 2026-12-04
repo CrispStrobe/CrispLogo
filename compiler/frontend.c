@@ -215,6 +215,35 @@ static int call(Parser *p, bool command, unsigned depth, bool tail)
     return index;
 }
 
+// In a data list every non-bracket token is a word, including numbers,
+// operators, parentheses, and a leading quote or colon. Escape/bar syntax
+// is outside this profile, so the original token bytes are the element value.
+static int literal_list(Parser *p, unsigned depth)
+{
+    check_depth(p, depth);
+    int index = add_node(p, p->token, LC_LIST);
+    int *next = &p->program->nodes[index].first;
+    advance(p);  // opening bracket
+    while (p->token.type != TOKEN_RIGHT_BRACKET) {
+        int item;
+        if (p->token.type == TOKEN_LEFT_BRACKET) {
+            item = literal_list(p, depth + 1);
+        } else {
+            if (p->token.type == TOKEN_EOF)
+                fail_at(p, p->token, "expected closing data-list bracket on this line");
+            if (p->token.type == TOKEN_ERROR)
+                fail_at(p, p->token, "unsupported data-list token");
+            item = add_node(p, p->token, LC_WORD);
+            copy_text(p, p->token, 0, false, p->program->nodes[item].text);
+            advance(p);
+        }
+        *next = item;
+        next = &p->program->nodes[item].next;
+    }
+    advance(p);
+    return index;
+}
+
 static int infix(TokenType type, LcOp *op);
 
 static int primary(Parser *p, unsigned depth, bool tail)
@@ -223,6 +252,8 @@ static int primary(Parser *p, unsigned depth, bool tail)
     Token token = p->token;
     if (token.type == TOKEN_WORD)
         return call(p, false, depth, tail);
+    if (token.type == TOKEN_LEFT_BRACKET)
+        return literal_list(p, depth);
     advance(p);
     if (token.type == TOKEN_LEFT_PAREN) {
         // A zero-input primitive followed by an infix operator starts a

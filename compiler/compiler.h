@@ -16,13 +16,13 @@ typedef enum {
     LC_NUMBER, LC_WORD, LC_VAR, LC_CALL, LC_ADD, LC_SUB, LC_MUL, LC_DIV,
     LC_NEG, LC_LT, LC_GT, LC_EQ, LC_PRINT, LC_MAKE, LC_LOCAL, LC_OUTPUT,
     LC_STOP, LC_IF, LC_REPEAT, LC_REPCOUNT,
-    LC_FORWARD, LC_BACK, LC_RIGHT, LC_LEFT, LC_PENUP, LC_PENDOWN
+    LC_FORWARD, LC_BACK, LC_RIGHT, LC_LEFT, LC_PENUP, LC_PENDOWN, LC_LIST
 } LcOp;
 
 typedef struct {
     LcOp op;
     unsigned line, column;             // 1-based authored byte positions
-    int first, next;                   // first child and next sibling (0 = none)
+    int first, next;                   // first operand/list item and next sibling (0 = none)
     int body;                          // first statement of IF or REPEAT
     int proc;                          // callee index for LC_CALL
     float number;

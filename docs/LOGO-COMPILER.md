@@ -75,6 +75,17 @@ operations at 8,192 and nesting at 64. Compiled execution caps simultaneous
 procedure frames at 32, globals at 254 and executed local declarations per frame at 128, including parameters. Repeating a local declaration consumes this budget while preserving its current value. Binding names follow `[A-Za-z][A-Za-z0-9._]*`. A quoted N-notation numeral with an exponent larger than the host signed integer range receives a compile-time diagnosis (B120).
 Resource exhaustion produces a diagnostic.
 
+## Shipped example coverage
+
+The curated archive has eleven Logo programs and the MIT license. The first
+C99 pilot at `fda4e14` rejected all eleven. In particular, the complete
+[portable hello program](../examples/portable/hello.lgo) consists of
+`print [Hello from Pico Logo]` and requires a literal list. The next
+frontend slice admits immutable literal list data, preserving the spelling
+of each atom and the distinction between nested data and instruction
+blocks. The acceptance test uses the reviewed ZIP bytes. Reproduce the
+complete admission inventory with `python3 scripts/audit_compiler_examples.py`.
+
 ## Embedding generated code
 
 Define `LOGO_NO_MAIN` and include the generated translation unit in a C99
