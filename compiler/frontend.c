@@ -157,13 +157,16 @@ static const Builtin builtins[] = {
     {"count", LC_COUNT, 1, false}, {"item", LC_ITEM, 2, false},
     {"list", LC_MAKE_LIST, 2, false}, {"sentence", LC_SENTENCE, 2, false},
     {"se", LC_SENTENCE, 2, false},
+    {"readword", LC_READWORD, 0, false}, {"rw", LC_READWORD, 0, false},
+    {"lowercase", LC_LOWERCASE, 1, false}, {"not", LC_NOT, 1, false},
+    {"memberp", LC_MEMBER_P, 2, false}, {"member?", LC_MEMBER_P, 2, false},
     {"true", LC_WORD, 0, false}, {"false", LC_WORD, 0, false},
     {"print", LC_PRINT, 1, true}, {"pr", LC_PRINT, 1, true},
     {"localmake", LC_LOCALMAKE, 1, true},
     {"make", LC_MAKE, 1, true}, {"local", LC_LOCAL, 0, true},
     {"output", LC_OUTPUT, 1, true}, {"op", LC_OUTPUT, 1, true},
     {"stop", LC_STOP, 0, true}, {"if", LC_IF, 1, true},
-    {"repeat", LC_REPEAT, 1, true},
+    {"ifelse", LC_IFELSE, 1, true}, {"repeat", LC_REPEAT, 1, true},
     {"forward", LC_FORWARD, 1, true}, {"fd", LC_FORWARD, 1, true},
     {"back", LC_BACK, 1, true}, {"bk", LC_BACK, 1, true},
     {"right", LC_RIGHT, 1, true}, {"rt", LC_RIGHT, 1, true},
@@ -220,7 +223,9 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
     node->proc = callee;
     node->stages_list_inputs = form == PAREN_LIST_REPORTER && p->proc >= 0;
     // These reporters include the authored spelling in their type diagnostics.
-    bool diagnostic_spelling = op == LC_COUNT || op == LC_EMPTY_P || op == LC_ITEM;
+    bool diagnostic_spelling = op == LC_COUNT || op == LC_EMPTY_P || op == LC_ITEM ||
+                               op == LC_IF || op == LC_IFELSE || op == LC_NOT ||
+                               op == LC_LOWERCASE || op == LC_MEMBER_P;
     copy_text(p, token, 0, !diagnostic_spelling, node->text);
     advance(p);
     if ((op == LC_STOP || op == LC_OUTPUT) && p->proc < 0)
@@ -243,11 +248,17 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         *next = input;
         next = &p->program->nodes[input].next;
     }
-    if (op == LC_IF || op == LC_REPEAT) {
+    if (op == LC_IF || op == LC_IFELSE || op == LC_REPEAT) {
         if (p->token.type != TOKEN_LEFT_BRACKET)
             fail_at(p, p->token, "expected a literal instruction block");
         advance(p);
         node->body = statements(p, true, depth + 1);
+        if (op == LC_IFELSE) {
+            if (p->token.type != TOKEN_LEFT_BRACKET)
+                fail_at(p, p->token, "expected a second literal instruction block");
+            advance(p);
+            node->else_body = statements(p, true, depth + 1);
+        }
     }
     return index;
 }
@@ -562,8 +573,10 @@ static bool validate_tree(Parser *p, int id, unsigned depth, int proc, bool tail
             bool input_calls = validate_tree(p, n->first, depth + 1, proc, false);
             if (proc >= 0 && n->op == LC_NEG && input_calls)
                 error = "unary minus with a user procedure input is outside the compiler pilot";
-            // Only a final IF forwards its enclosing command's tail position.
-            validate_tree(p, n->body, depth + 1, proc, last && n->op == LC_IF);
+            // Either branch of a final conditional inherits command tail position.
+            bool branch_tail = last && (n->op == LC_IF || n->op == LC_IFELSE);
+            validate_tree(p, n->body, depth + 1, proc, branch_tail);
+            validate_tree(p, n->else_body, depth + 1, proc, branch_tail);
             if (input_calls || n->op == LC_CALL)
                 has_call = true;
         }

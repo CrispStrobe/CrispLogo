@@ -3,7 +3,7 @@
 The host build produces `logoc`, a compiler for a console and single-turtle
 subset of Pico Logo. It generates a self-contained C99 translation unit.
 Each Logo procedure becomes a C function. Arithmetic operands are evaluated
-left to right into temporaries, and `IF` and `REPEAT` become C branches
+left to right into temporaries, and `IF`, `IFELSE` and `REPEAT` become C branches
 and loops. A small runtime implements Logo values, dynamic bindings, console
 output, drawing and cancellation. The generated program carries the MIT
 notice and the same number formatter as the interpreter.
@@ -52,7 +52,8 @@ programs. A turtle command requires a drawing callback.
 | Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus within the limits below, grouped expressions and `REPCOUNT`. |
 | Predicates and counts | `EQUAL?`, `NOTEQUAL?`, `EMPTY?`, `LIST?`, `WORD?` and `NUMBER?` also accept the corresponding names ending in `P`. `COUNT` counts immediate list elements or the characters of a word. A number is counted using its printed Logo spelling. |
 | Indexing | `ITEM index object` selects a one-based list element or one character of a word. Nested lists and the spelling of words such as `003` survive selection. A numeric object supplies its printed spelling. The interpreter truncates a representable fractional index toward zero. |
-| Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, `IF` and `REPEAT` with literal instruction blocks. Nested loops and calls preserve the current repeat counter. |
+| Input and words | `READWORD/RW` reads one line. A blank line returns an empty word, while EOF before any input returns an empty list. `LOWERCASE` folds ASCII capitals. `MEMBER?/MEMBERP` tests list elements or a case-insensitive substring of a word. `NOT` negates a Logo boolean. |
+| Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, `IF`, `IFELSE` and `REPEAT` with literal instruction blocks. Only the selected arm of `IFELSE` executes. Nested loops and calls preserve the current repeat counter. |
 | Turtle | `FORWARD/FD`, `BACK/BK`, `RIGHT/RT`, `LEFT/LT`, `PENUP/PU`, `PENDOWN/PD`, `CLEARSCREEN/CS`, `HIDETURTLE/HT` and `SHOWTURTLE/ST`. The turtle starts visible at the origin, heading north, pen down. Clearing removes strokes, homes the turtle and preserves pen and visibility. |
 
 A procedure has a `TO` title, a body and a separate `END` line. An open
@@ -91,7 +92,8 @@ requesting the conversion.
 
 ## Shipped example coverage
 
-Two of the eleven programs in the reviewed ZIP compile unchanged.
+Three of the eleven programs in the reviewed ZIP compile unchanged.
+`games/parcel` prompts for four shelf assignments and reports the totals.
 `samples/hello` prints `Hello from Pico Logo`. `samples/square` draws four
 80-unit edges and prints `Square complete`. Compile the shipped drawing
 from the repository root:
@@ -106,7 +108,8 @@ cc -std=c99 -O2 -DLOGO_NO_MAIN -include square.c examples/compiler/svg_host.c -l
 The SVG host writes the picture to stdout and the Logo message to stderr.
 The [square acceptance and example audit](qualification/2026-12-04-compiler-square.md)
 record the ordered strokes and final pose. The [parcel qualification](qualification/2026-12-04-compiler-parcel.md)
-updates the archive audit and runs an excerpt that selects all four parcel weights.
+runs the original weight-loop excerpt. The [whole-game receipt](qualification/2026-12-04-compiled-parcel-game.md)
+includes the current archive audit and four complete input/output transcripts.
 Repeat the inventory with `python3 scripts/audit_compiler_examples.py`.
 
 ```logo
@@ -140,6 +143,7 @@ using designated fields. Each call starts with fresh variable and turtle state.
 | `write` | Accept a byte range. Returning false fails the run. |
 | `cancelled` | Optional cooperative poll at entry, before a procedure call and on each loop iteration, including empty bodies. Return true to stop the whole run. |
 | `diagnostic` | Receive file, line, byte column and message for execution failures and cancellation. |
+| `read_byte` | Optional synchronous input callback. Return a byte (0–255), `LOGO_INPUT_EOF`, `LOGO_INPUT_ERROR` or `LOGO_INPUT_STOP`. Omitting the callback supplies EOF. |
 | `turtle` | Receive `LOGO_LINE`, `LOGO_POSE` and `LOGO_CLEAR` events with coordinates, heading, pen state and visibility. A clear discards previous strokes. Two following poses home the turtle, first its position, then its heading. Return false to reject a drawing event. |
 
 `logo_run` returns 0 on completion, 1 on execution or host failure and 2 on
@@ -148,6 +152,12 @@ callbacks execute synchronously. A long-running callback must return before
 the next poll. A missing output or drawing callback raises an error when the
 program uses that capability. The [process tests](../tests/test_compiler.py)
 exercise cancellation, restart and diagnostic locations.
+
+The native console host reads from stdin and flushes printed prompts before
+waiting for a reply. Input words may contain up to 255 bytes, including spaces,
+tabs and high bytes. LF ends a line and a final CR is stripped. A final
+unterminated word is returned before EOF. Embedded NUL and oversized input
+produce a diagnostic at the reporter.
 
 ## Run a compiled application in a browser worker
 
@@ -181,8 +191,18 @@ carries both Logo console text and any diagnostics. The two byte streams
 share a default 1 MiB output limit. Pass `{maxOutputBytes: n}` to set it.
 The module executes synchronously inside the worker once instantiated.
 The calling page owns worker termination for an immediate Stop. This host
-provides the four WASI Preview 1 functions used by the tested applications.
-A guest requiring another import receives an error.
+provides WASI Preview 1 console writes, close, seek and process exit. Input
+programs additionally use `fd_read` on descriptor zero. To run the complete
+parcel game with scripted replies in a worker:
+
+```js
+const stdin = new TextEncoder().encode("bLuE\ngold\ngold\nBLUE\n");
+const {status, stdout} = await runCompiledLogo(parcelModule, {stdin});
+```
+
+Each invocation starts at the beginning of its supplied bytes. Omission supplies EOF.
+The [parcel qualification](qualification/2026-12-04-compiled-parcel-game.md)
+records the runtime and module identities.
 
 The [execution receipt](qualification/2026-12-04-compiler-square.md) ties
 the browser observations to the same nine module hashes as the Node replay.
@@ -362,12 +382,13 @@ fixture prompts for a length and draws multiple squares from that input.
 
 ## Next shipped-program acceptance
 
-The [computed-list qualification](qualification/2026-12-04-compiler-computed-lists.md)
-covers the four authored prompts in the parcel game. The next instruction is
-`READWORD` at line 11, byte column 22. Qualify the unchanged archived game with
-scripted input, including EOF, case folding, membership, and both branches of
-`IFELSE`. The [expected game outcomes](qualification/2026-12-04-compiler-parcel.md)
-include balanced, uneven and invalid deliveries.
+After the [complete parcel game](qualification/2026-12-04-compiled-parcel-game.md),
+the smallest remaining reviewed sample is `samples/stars`. Its first diagnostic
+is `FS` at 2:6. Add display modes and palette state, absolute positioning and
+seeded one-input `RANDOM`. The file defines `stars` and assigns `[stars]` to
+`startup`. Invoke the definition explicitly in the first replay and separately
+qualify any automatic startup behavior. Compare 50 stars, 250 drawn edges,
+pen-up repositioning and color changes against the interpreter.
 
 Use the same [predicate fixture](../tests/fixtures/compiler/predicates.lgo),
 [dynamic-scope fixture](../tests/fixtures/compiler/semantics.lgo) and

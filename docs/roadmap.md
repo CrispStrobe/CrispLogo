@@ -4444,3 +4444,7 @@ qualification](qualification/2026-12-04-compiler-parcel.md) executes the
 shipped game's weight lookup and compares twelve compiled applications in
 Node/WASI and three browser engines. Computed lists for `SENTENCE` are the
 next parcel milestone.
+
+## 2026-12-04 — CL11 complete parcel game
+
+Three of eleven archived programs compile unchanged. The [complete parcel game](qualification/2026-12-04-compiled-parcel-game.md) accepts four scripted shelf choices in native C99 and standalone Wasm. The [compiler plan](LOGO-COMPILER.md#next-shipped-program-acceptance) scopes the next drawing, `samples/stars`, including explicit invocation and seeded output comparison.

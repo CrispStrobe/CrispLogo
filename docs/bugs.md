@@ -22,6 +22,7 @@ edge case)
 
 | ID | Bug | Area | Severity | Found | Status |
 |---|---|---|---|---|---|
+| [B123](#b123--readword-can-return-an-empty-word-for-oversized-input) | `READWORD` silently loses a line that exceeds the atom limit | interpreter input | medium | 2026-12-04 | open |
 | [B121](#b121--item-converts-an-unrepresentable-index-to-int) | A nonfinite or out-of-range index reaches a float-to-int cast in `ITEM` | interpreter | medium | 2026-12-04 | open |
 | [B119](#b119--unary-minus-can-be-lost-on-a-deferred-procedure-call) | Unary minus on a user reporter inside a stored procedure can return the positive operand | evaluator | medium | 2026-12-04 | open |
 | [B120](#b120--a-large-n-exponent-overflows-the-interpreters-integer-accumulator) | Very long N exponents can give incorrect numeric-word conversion | numeric input | medium | 2026-12-04 | open |
@@ -31,6 +32,15 @@ edge case)
 | [B51](#b51--an-arithmetic-statement-got-23--slower-on-the-board-and-only-on-the-board) | An arithmetic statement got 23 % slower on the board, and only on the board | interpreter | medium | 2026-08-24 | open |
 | [B19](#b19--collision-tests-ignore-the-wrapped-playfield) | Collision tests ignore the wrapped playfield (Asteroids) | games | low | 2026-08-12 | open |
 | [B6](#b6--penreverse-ignores-pen-size-always-1-px) | `penreverse` ignores pen size (always 1 px) | graphics | low | 2026-07-18 | won't fix (documented) |
+
+### B123 — READWORD can return an empty word for oversized input
+
+With 255 ASCII letters followed by LF, the native file host returns a word of
+length 255. With 256 or 257 letters it succeeds with a word of length zero.
+`prim_readword` wraps the result of `mem_atom` without checking that the word
+was allocated. The compiled profile reports an input-limit error at `READWORD`
+for the same oversized line. Preserve blank-line and EOF behavior when repairing
+the interpreter and requalify the packaged interpreter builds.
 
 ### B119 — Unary minus can be lost on a deferred procedure call
 
