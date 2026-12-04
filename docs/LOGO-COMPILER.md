@@ -295,3 +295,18 @@ ordered segments, pen state, final position/heading and rendered output using
 the same origin and tolerance as the browser harness. Console and turtle
 capabilities should remain independently selectable. A useful subsequent
 fixture prompts for a length and draws multiple squares from that input.
+
+## Next shipped-program acceptance
+
+1. Compile the exact `samples/square` bytes from the reviewed example ZIP.
+   Compare its four 80-unit segments, console output and final turtle state
+   with the interpreter. Exercise clearing after a previous drawing, preserving
+   pen and visibility, rejecting a host event, and restarting a run. Run the
+   compiled application both natively and through Node/WASI.
+2. Admit forms used by several shipped examples. Cover procedure names ending
+   in `?`, equality and empty-list tests, word and list counts, and literal-name
+   `LOCALMAKE`. Compare nested lists, numeric words and dynamically scoped
+   locals with the file interpreter. Include an initializer that reads a
+   caller's binding before the new local shadows it.
+3. Repeat the eleven-program audit. Use each next diagnostic and its authored
+   location to distinguish missing language features from host capabilities.
