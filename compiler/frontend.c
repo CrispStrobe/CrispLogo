@@ -424,7 +424,7 @@ static void declare_proc(Parser *p)
 // comments, quoted words and escapes have the same bracket boundaries in
 // declaration discovery and in code generation. Keep physical newlines for
 // lexer whitespace and diagnostics, including on CRLF input.
-static size_t read_record(Parser *p, const char **source, unsigned *lines)
+static size_t read_record(Parser *p, const char **source, unsigned *lines, size_t *procedure_bytes)
 {
     size_t used = 0;
     unsigned depth = 0;
@@ -454,13 +454,24 @@ static size_t read_record(Parser *p, const char **source, unsigned *lines)
         if (p->proc < 0) break;
         Lexer lexer;
         lexer_init(&lexer, line);
-        for (Token t = lexer_next_token(&lexer); t.type != TOKEN_EOF; t = lexer_next_token(&lexer)) {
+        Token first = lexer_next_token(&lexer);
+        bool terminator = *lines == 1 && keyword(first, "end");
+        for (Token t = first; t.type != TOKEN_EOF; t = lexer_next_token(&lexer)) {
             if (t.type == TOKEN_LEFT_BRACKET) {
                 if (depth++ == 0) open = t;
             } else if (t.type == TOKEN_RIGHT_BRACKET && depth) {
                 depth--;
             }
         }
+        // The file host reserves one newline and "end" plus NUL even
+        // when checking the terminator itself. Empty lines inside an
+        // open bracket occupy a byte; empty body records occupy none.
+        size_t stored = terminator ? 0 : length;
+        if (*procedure_bytes + stored + 5 > REPL_MAX_PROC_BUFFER) {
+            fprintf(p->errors, "%s:%u:1: procedure exceeds native file limit\n", p->filename, row);
+            longjmp(p->failed, 1);
+        }
+        if (stored || depth) *procedure_bytes += stored + 1;
         if (depth) {
             if (!**source) fail_at(p, open, "unclosed bracket in procedure");
             p->buffer[used++] = '\n';
@@ -479,7 +490,7 @@ static void scan(Parser *p, const char *source, bool declarations)
     p->line = 1;
     while (*source) {
         unsigned lines = 0;
-        size_t length = read_record(p, &source, &lines);
+        size_t length = read_record(p, &source, &lines, &procedure_bytes);
         lexer_init(&p->lexer, p->buffer);
         advance(p);
         if (keyword(p->token, "to")) {
@@ -489,7 +500,7 @@ static void scan(Parser *p, const char *source, bool declarations)
                 declare_proc(p);
             p->proc = next_proc++;
             next = &p->program->procs[p->proc].body;
-            procedure_bytes = 0;
+            procedure_bytes = length + 1;  // TO title and newline
         } else if (keyword(p->token, "end")) {
             if (p->proc < 0)
                 fail_at(p, p->token, "END outside a procedure");
@@ -506,11 +517,6 @@ static void scan(Parser *p, const char *source, bool declarations)
                 while (*next)
                     next = &p->program->nodes[*next].next;
             }
-        }
-        if (p->proc >= 0) {
-            procedure_bytes += length + 1;
-            if (procedure_bytes + 4 > REPL_MAX_PROC_BUFFER)
-                fail_at(p, p->token, "procedure exceeds native file limit");
         }
         if (!*source) break;
         p->line += lines;

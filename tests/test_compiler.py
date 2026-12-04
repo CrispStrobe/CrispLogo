@@ -304,6 +304,38 @@ class CompilerTests(unittest.TestCase):
         self.assertEqual(result.stderr,
                          f"{self.source}:3:12: Too many nested operations in depth.p\n".encode())
 
+    def test_stored_procedure_capacity_at_closing_end(self):
+        # The file host reserves five bytes at END. Empty lines outside the
+        # REPEAT do not occupy procedure storage, while one inside costs a byte.
+        body = "to bounded\nrepeat 1 [\nprint 7\n]\n"
+        lines, remainder = divmod(4091 - len(body), 255)
+        body += (";" + "x" * 253 + "\n") * lines + ";" + "x" * (remainder - 2) + "\n"
+        self.assertEqual(len(body), 4091)
+        for outside in ("", "\n\n\n"):
+            with self.subTest(outside=len(outside)):
+                valid = body.replace("to bounded\n", "to bounded\n" + outside) + "end\nbounded\n"
+                self.source.write_text(valid)
+                oracle = execute([ORACLE, self.source], self.cwd)
+                self.assertEqual((oracle.returncode, oracle.stdout, oracle.stderr), (0, b"7\n", b""))
+                compiled = self.compile_logo()
+                self.assertEqual(compiled.returncode, 0, compiled.stderr)
+                saved = self.generated.read_bytes()
+                executable = self.moved / "capacity"
+                self.build(self.generated, executable)
+
+                invalid = valid.replace("repeat 1 [\n", "repeat 1 [\n\n")
+                self.source.write_text(invalid)
+                oracle = execute([ORACLE, self.source], self.cwd)
+                end_line = invalid.splitlines().index("end") + 1
+                self.assertEqual((oracle.returncode, oracle.stdout), (1, b""))
+                self.assertEqual(oracle.stderr, f"{self.source}:{end_line}: Procedure too long\n".encode())
+                refused = self.compile_logo()
+                self.assertNotEqual(refused.returncode, 0)
+                self.assertIn(f"{self.source}:{end_line}:".encode(), refused.stderr)
+                self.assertEqual(self.generated.read_bytes(), saved)
+                prior = execute([executable], self.moved)
+                self.assertEqual((prior.returncode, prior.stdout, prior.stderr), (0, b"7\n", b""))
+
     def test_legal_255_byte_source_line(self):
         source = b"print" + b" " * 248 + b"42"
         self.assertEqual(len(source), 255)

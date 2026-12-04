@@ -22,6 +22,7 @@ edge case)
 
 | ID | Bug | Area | Severity | Found | Status |
 |---|---|---|---|---|---|
+| [B121](#b121--item-converts-an-unrepresentable-index-to-int) | A nonfinite or out-of-range index reaches a float-to-int cast in `ITEM` | interpreter | medium | 2026-12-04 | open |
 | [B119](#b119--unary-minus-can-be-lost-on-a-deferred-procedure-call) | Unary minus on a user reporter inside a stored procedure can return the positive operand | evaluator | medium | 2026-12-04 | open |
 | [B120](#b120--a-large-n-exponent-overflows-the-interpreters-integer-accumulator) | Very long N exponents can give incorrect numeric-word conversion | numeric input | medium | 2026-12-04 | open |
 | [B93](#b93--a-top-level-repeat-command-abandons-its-body-cells-which-reads-as-atom-loss-below-logo_atom_limit) | A top-level repeat-command abandons its body cells, which reads as atom loss below `LOGO_ATOM_LIMIT` | interpreter | low | 2026-09-04 | open |
@@ -51,6 +52,15 @@ accumulation exceeds the signed integer range. The literal path in
 `core/eval_expr.c` also uses a signed exponent accumulator. Preserve ordinary
 N-notation results and establish a bounded conversion in both interpreter
 paths before extending compiler admission to these inputs.
+
+### B121 — ITEM converts an unrepresentable index to int
+
+The file interpreter's `prim_item` converts the numeric input to a signed
+`int` before its one-based bounds check. An input such as 2147483648 on a
+32-bit-int host has no defined result for that conversion. Compiled applications
+check finiteness and the integer range before converting. The interpreter needs
+a corresponding range check with a defined Logo error. The [compiler process
+tests](../tests/test_compiler.py) exercise the rejected inputs in generated code.
 
 ### B93 — A top-level repeat-command abandons its body cells, which reads as atom loss below `LOGO_ATOM_LIMIT`
 
@@ -283,6 +293,7 @@ pixels twice and speckle the line. Thick reverse drawing is therefore left at
 
 | Date | Bug | Area | Fix | Ref |
 |---|---|---|---|---|
+| 2026-12-04 | Compiler procedure capacity differed from the file host by one byte at `END`, and empty body lines could use phantom capacity (B122) | compiler frontend | Count stored newlines per physical line and reserve the five bytes required by the file host at `END`. The process test executes the last legal size and checks preservation of generated C on refusal. | [Compiler tests](../tests/test_compiler.py) |
 | 2026-12-04 | A parenthesized zero-input reporter loses its left operand across a nested call (B90) | interpreter | Grouped infix expressions now use the resumable parser. | [Qualification](qualification/2026-12-04-grouped-infix.md) |
 | 2026-12-04 | A word used as a `FOR` start, limit or step fails before the body (B117) | control flow | Evaluate word and list bounds in the caller's scope. A reporter supplies one numeric result before iteration. The unchanged PLE triples program reproduces the defect with a nested loop limit. See the [fixtures](../tests/fixtures/ple/README.md) and [regressions](../tests/test_primitives_control_flow.c). | |
 | 2026-12-04 | `LOAD` splits a source line in the middle of a value or procedure name (B118) | file loader | Reject a physical source line longer than 255 bytes before executing it or installing its enclosing procedure. The earlier loader could silently print 234 for 2345 and report success. A legal 255-byte line works with LF, CRLF and EOF. | [#18](https://github.com/CrispStrobe/pico-logo/pull/18) |
