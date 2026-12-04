@@ -1,9 +1,12 @@
 // Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
 // Supply a Wasm BufferSource or compiled module. Each call creates a fresh instance.
 // _start runs synchronously. Use a caller-owned worker that can be terminated for Stop.
-export async function runCompiledLogo(input, {maxOutputBytes = 1024 * 1024} = {}) {
+export async function runCompiledLogo(input, {maxOutputBytes = 1024 * 1024, stdin = new Uint8Array()} = {}) {
     if (!Number.isSafeInteger(maxOutputBytes) || maxOutputBytes < 0)
         throw new RangeError('maxOutputBytes must be a nonnegative safe integer');
+    if (!(stdin instanceof Uint8Array)) throw new TypeError('stdin must be a Uint8Array');
+    const inputBytes = new Uint8Array(stdin);
+    let inputOffset = 0, inputClosed = false;
     const module = input instanceof WebAssembly.Module ? input : await WebAssembly.compile(input);
     const streams = new Map([1, 2].map(fd =>
         [fd, {data: new Uint8Array(0), used: 0, closed: false}]));
@@ -15,6 +18,33 @@ export async function runCompiledLogo(input, {maxOutputBytes = 1024 * 1024} = {}
     let outputError;
 
     const wasi = {
+        fd_read(fd, iovPointer, iovCount, readPointer) {
+            if (fd !== 0 || inputClosed) return EBADF;
+            if (!memory) throw new Error('fd_read called before the application entry point');
+            const bytes = new Uint8Array(memory.buffer);
+            const view = new DataView(bytes.buffer);
+            const iov = iovPointer >>> 0, count = iovCount >>> 0, nread = readPointer >>> 0;
+            if (nread + 4 > bytes.length || iov + count * 8 > bytes.length) return EFAULT;
+
+            // A destination may overlap the iovec table. Freeze its descriptors
+            // and validate every range before consuming stdin or writing memory.
+            const vectors = new DataView(bytes.slice(iov, iov + count * 8).buffer);
+            for (let i = 0; i < count; i++) {
+                const start = vectors.getUint32(i * 8, true), length = vectors.getUint32(i * 8 + 4, true);
+                if (start + length > bytes.length) return EFAULT;
+            }
+            const remaining = Math.min(inputBytes.length - inputOffset, 0xffffffff);
+            let copied = 0;
+            for (let i = 0; i < count && copied < remaining; i++) {
+                const start = vectors.getUint32(i * 8, true);
+                const length = Math.min(vectors.getUint32(i * 8 + 4, true), remaining - copied);
+                bytes.set(inputBytes.subarray(inputOffset + copied, inputOffset + copied + length), start);
+                copied += length;
+            }
+            inputOffset += copied;
+            view.setUint32(nread, copied, true);
+            return 0;
+        },
         fd_write(fd, iovPointer, iovCount, writtenPointer) {
             const stream = streams.get(fd);
             if (!stream || stream.closed) return EBADF;
@@ -57,12 +87,14 @@ export async function runCompiledLogo(input, {maxOutputBytes = 1024 * 1024} = {}
             return 0;
         },
         fd_close(fd) {
+            if (fd === 0 && !inputClosed) { inputClosed = true; return 0; }
             const stream = streams.get(fd);
             if (!stream || stream.closed) return EBADF;
             stream.closed = true;
             return 0;
         },
         fd_seek(fd) {
+            if (fd === 0) return inputClosed ? EBADF : ESPIPE;
             const stream = streams.get(fd);
             return stream && !stream.closed ? ESPIPE : EBADF;
         },

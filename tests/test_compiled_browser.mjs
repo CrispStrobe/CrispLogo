@@ -41,6 +41,7 @@ const drawings = {
   'turtle-svg': {segments: (await fixture('squares-trace.json')).segments, console: '',
     ink: [[380,230],[400,230]], blank: [[390,219]]}
 };
+const parcelScenarios = await fixture('parcel-transcripts.json');
 
 // The normal ES module runs inside a dedicated worker. Overall deadlines belong to its parent.
 async function workerMessage({data}) {
@@ -78,12 +79,14 @@ const assets = new Map([
   ['/run.mjs', ['text/javascript', 'self.onmessage = ' + workerMessage.toString()]],
   ['/browser_wasi.mjs', ['text/javascript', await readFile(new URL('../examples/compiler/browser_wasi.mjs', import.meta.url))]]
 ]);
-const report = {engine: values.engine, modules: {}, drawings: {}};
-for (const name of [...Object.keys(consoleCases), ...Object.keys(drawings)]) {
+const report = {engine: values.engine, modules: {}, drawings: {}, parcel: {}};
+for (const name of [...Object.keys(consoleCases), ...Object.keys(drawings), 'archived-parcel']) {
   const bytes = await readFile(join(values.modules, name + '.wasm'));
   assets.set('/' + name + '.wasm', ['application/wasm', bytes]);
   report.modules[name] = {bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex')};
 }
+assets.set('/fd-read-probe.wasm', ['application/wasm',
+  await readFile(join(values.modules, 'browser-probes', 'fd-read.wasm'))]);
 const playwright = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browser = await playwright[values.engine].launch({headless: true, executablePath: values.browser});
 const server = createServer((request, response) => {
@@ -112,6 +115,14 @@ try {
   for (const [name, expected] of Object.entries(consoleCases)) {
     assert.deepEqual(await run(name), {value: expected}, name);
   }
+  for (const {name, stdin, stdout} of parcelScenarios) {
+    const observed = await run('archived-parcel', 'scripted', {stdin: new TextEncoder().encode(stdin)});
+    assert.deepEqual(observed, {value: [0, stdout, '']}, name);
+    report.parcel[name] = {stdout: observed.value[1], status: observed.value[0]};
+  }
+  assert.deepEqual(await run('fd-read-probe', 'scripted', {stdin: Uint8Array.of(0, 0x81, 0x42, 0xf0, 0x99)}),
+    {value: [0, '', '']}, 'WASI stdin short read, I/O vectors, descriptors and EOF');
+  assert.match((await run('archived-parcel', 'scripted', {stdin: 'blue'})).error || '', /Uint8Array/);
   for (const name of ['predicates', 'computed-lists']) {
     assert.deepEqual(await run(name, 'repeat'), {value: [consoleCases[name], consoleCases[name]]}, name);
   }
