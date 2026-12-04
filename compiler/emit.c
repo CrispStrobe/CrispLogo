@@ -229,6 +229,9 @@ static void statements(Emitter *e, int first, int loop)
             }
             case LC_PENDOWN: line(e, "lg_pen(run, true);"); break;
             case LC_PENUP: line(e, "lg_pen(run, false);"); break;
+            case LC_CLEARSCREEN: line(e, "lg_clearscreen(run);"); break;
+            case LC_HIDETURTLE: line(e, "lg_visible(run, false);"); break;
+            case LC_SHOWTURTLE: line(e, "lg_visible(run, true);"); break;
             case LC_STOP: line(e, "return lg_none();"); break;
             case LC_OUTPUT: line(e, "return value%d;", a); break;
             case LC_IF:
@@ -336,7 +339,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
     indent(&e);
     fputs("LgRun state = { .host = host, .file = ", out);
     string_literal(out, filename);
-    fputs(", .line = 1, .column = 1, .pen_down = true };\n", out);
+    fputs(", .line = 1, .column = 1, .pen_down = true, .visible = true };\n", out);
     line(&e, "LgRun *run = &state;");
     // Every global cell originates at a literal MAKE or LOCAL site. The
     // static site count bounds the workspace even across repeated calls.

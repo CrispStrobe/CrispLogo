@@ -26,11 +26,11 @@
 #define LG_INLINE static inline
 #endif
 
-typedef enum { LOGO_LINE, LOGO_POSE } LogoTurtleKind;
+typedef enum { LOGO_LINE, LOGO_POSE, LOGO_CLEAR } LogoTurtleKind;
 typedef struct {
     LogoTurtleKind kind;
     float x1, y1, x2, y2, heading;
-    bool pen_down;
+    bool pen_down, visible;
 } LogoTurtleEvent;
 
 typedef struct {
@@ -77,7 +77,7 @@ typedef struct {
     const char *procedure;
     unsigned line, column;
     float x, y, heading;
-    bool pen_down;
+    bool pen_down, visible;
     jmp_buf escape;
 } LgRun;
 
@@ -374,7 +374,7 @@ LG_INLINE void lg_require_turtle(LgRun *run)
 
 LG_INLINE void lg_turtle_event(LgRun *run, LogoTurtleKind kind, float x2, float y2)
 {
-    LogoTurtleEvent event = { kind, run->x, run->y, x2, y2, run->heading, run->pen_down };
+    LogoTurtleEvent event = { kind, run->x, run->y, x2, y2, run->heading, run->pen_down, run->visible };
     if (!run->host->turtle(run->host->context, &event)) lg_fail(run, "Turtle host rejected event");
 }
 
@@ -396,6 +396,25 @@ LG_INLINE void lg_turn(LgRun *run, float angle)
 {
     lg_require_turtle(run);
     run->heading += angle;
+    lg_turtle_event(run, LOGO_POSE, run->x, run->y);
+}
+
+LG_INLINE void lg_visible(LgRun *run, bool visible)
+{
+    lg_require_turtle(run);
+    run->visible = visible;
+    lg_turtle_event(run, LOGO_POSE, run->x, run->y);
+}
+
+LG_INLINE void lg_clearscreen(LgRun *run)
+{
+    lg_require_turtle(run);
+    lg_turtle_event(run, LOGO_CLEAR, run->x, run->y);
+    // The single-turtle interpreter homes in two observable steps. Moving
+    // home leaves no stroke and preserves the pen and visibility settings.
+    run->x = run->y = 0.0f;
+    lg_turtle_event(run, LOGO_POSE, run->x, run->y);
+    run->heading = 0.0f;
     lg_turtle_event(run, LOGO_POSE, run->x, run->y);
 }
 

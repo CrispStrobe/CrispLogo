@@ -147,7 +147,10 @@ static const Builtin builtins[] = {
     {"right", LC_RIGHT, 1, true}, {"rt", LC_RIGHT, 1, true},
     {"left", LC_LEFT, 1, true}, {"lt", LC_LEFT, 1, true},
     {"penup", LC_PENUP, 0, true}, {"pu", LC_PENUP, 0, true},
-    {"pendown", LC_PENDOWN, 0, true}, {"pd", LC_PENDOWN, 0, true}
+    {"pendown", LC_PENDOWN, 0, true}, {"pd", LC_PENDOWN, 0, true},
+    {"clearscreen", LC_CLEARSCREEN, 0, true}, {"cs", LC_CLEARSCREEN, 0, true},
+    {"hideturtle", LC_HIDETURTLE, 0, true}, {"ht", LC_HIDETURTLE, 0, true},
+    {"showturtle", LC_SHOWTURTLE, 0, true}, {"st", LC_SHOWTURTLE, 0, true}
 };
 
 static const Builtin *lookup(Token token)
