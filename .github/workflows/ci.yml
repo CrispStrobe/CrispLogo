@@ -59,6 +59,9 @@ jobs:
           python3 tests/test_compiler_turtle.py --compiler build-host/logoc --cc cc
           python3 scripts/audit_compiler_examples.py --compiler build-host/logoc
 
+      - name: Compile and run compact Logo programs as strict C89
+        run: python3 tests/test_compact_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc clang
+
       - name: Run end-to-end golden tests
         run: tests/e2e/run_e2e.sh
 
