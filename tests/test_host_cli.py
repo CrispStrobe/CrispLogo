@@ -186,6 +186,7 @@ print :x
     def test_missing_procedure_name_fails_on_its_own_line(self):
         for header, tail in [("to", 'end\npo "end\n'),
                              ("  To \t; missing name", "nextline\nend\n"),
+                             ("TO; name omitted", "nextline\nend\n"),
                              ("TO\t", ""),
                              ("to", "x" * 256 + "\n")]:
             with self.subTest(header=header, tail=tail[:12]):
@@ -204,6 +205,19 @@ print :x
 
     def test_explicit_procedure_name_end_is_still_a_word(self):
         self.success(self.run_logo("--eval", "to end print 13 end\nend\n"), "13\n")
+
+    def test_multiline_procedure_named_end_waits_for_its_terminator(self):
+        source = 'to end\nprint "inside\nend\nprint "outside\nend\n'
+        self.success(self.run_logo("--eval", source), "outside\ninside\n")
+
+    def test_repl_to_inside_multiline_list_is_data(self):
+        for middle in ["to", "to; comment containing a ]"]:
+            with self.subTest(middle=middle):
+                source = f'show [alpha\n{middle}\nomega]\nprint "after\n'
+                result = self.run_logo(source=source)
+                self.assertEqual(result.returncode, 0)
+                self.assertEqual(result.stderr, b"")
+                self.assertTrue(result.stdout.endswith(b"[alpha to omega]\nafter\n"), result.stdout)
 
     def test_unmatched_delimiters_fail(self):
         for source in ["print ]", "print )", "print [one]]"]:

@@ -463,3 +463,5 @@ line, before interning a name or reading the body. A comment after `to` leaves
 the name missing as well. The interactive REPL and editor resume at the next
 line. Batch execution and `load` stop at the malformed title. Explicitly naming
 a procedure `end` still works when its definition has a separate terminator.
+Within an open top-level list, the REPL keeps `to` as data and preserves
+physical newlines so comments end before the following line.
