@@ -1,0 +1,17 @@
+b0ebf8ade54665fcd9b4d14275eba2c3fdcff0c4
+OK: all internal links resolve (391 headings)
+44009
+00b2899c94de48cd295b294b287e5a8d55510a7fe7ba0bbd2d1608a5011fe130  dist/pico-logo-example-sources.zip
+00b2899c94de48cd295b294b287e5a8d55510a7fe7ba0bbd2d1608a5011fe130  docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip
+LICENSE
+demos/graphics
+demos/sound
+games/parcel
+network/ping
+pfs
+samples/hello
+samples/square
+samples/stars
+samples/webturtle
+startup
+tools/migrate
