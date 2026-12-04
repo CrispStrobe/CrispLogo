@@ -83,6 +83,7 @@ extern "C"
     #define ERR_BACKUP_LOCATION        70
     #define ERR_BACKUP_INVALID         71
     #define ERR_UNCLOSED_BRACKET       72
+    #define ERR_SOURCE_LINE_TOO_LONG   73
 
     // Format an error message from a Result
     // Returns pointer to static buffer - do not free
