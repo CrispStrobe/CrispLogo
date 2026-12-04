@@ -125,7 +125,7 @@ heap budget defaults to 1 MiB including block headers and can be set at C build
 time with `-DLOGO_LIST_HEAP_BYTES=8192`, for example. Computed lists have at most
 64 levels. An explicit call in a stored procedure occupies one of eight shared
 staging slots while its inputs evaluate. A user procedure used as an input must
-return a value. The [qualification](qualification/2026-12-04-compiler-lists.md) records
+return a value. The [qualification](qualification/2026-12-04-compiler-computed-lists.md) records
 the file interpreter’s special handling of a missing value at file scope.
 
 ## Embedding generated code
@@ -361,7 +361,7 @@ fixture prompts for a length and draws multiple squares from that input.
 
 ## Next shipped-program acceptance
 
-The [computed-list qualification](qualification/2026-12-04-compiler-lists.md)
+The [computed-list qualification](qualification/2026-12-04-compiler-computed-lists.md)
 covers the four authored prompts in the parcel game. The next instruction is
 `READWORD` at line 11, byte column 22. Qualify the unchanged archived game with
 scripted input, including EOF, case folding, membership, and both branches of
