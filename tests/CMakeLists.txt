@@ -407,6 +407,8 @@ add_test(NAME test_host_session COMMAND test_host_session)
 set_tests_properties(test_host_session PROPERTIES TIMEOUT 20)
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME test_palette_data
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_palette_data.py)
 add_test(NAME test_firmware_ca_bundle
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_ca_bundle.py)
 add_test(NAME test_device_image_admission
