@@ -1,0 +1,55 @@
+test_batch_does_not_load_ambient_startup (__main__.HostCliTests.test_batch_does_not_load_ambient_startup) ... ok
+test_caught_error_remains_a_successful_language_operation (__main__.HostCliTests.test_caught_error_remains_a_successful_language_operation) ... ok
+test_compiler_design_semantics_on_native_interpreter (__main__.HostCliTests.test_compiler_design_semantics_on_native_interpreter) ... ok
+test_crlf_source (__main__.HostCliTests.test_crlf_source) ... ok
+test_curated_startup_loads_alongside_builtin_sort (__main__.HostCliTests.test_curated_startup_loads_alongside_builtin_sort) ... ok
+test_dash_leading_file_name (__main__.HostCliTests.test_dash_leading_file_name) ... ok
+test_divide_by_zero_preserves_prior_program_output (__main__.HostCliTests.test_divide_by_zero_preserves_prior_program_output) ... ok
+test_dynamic_scope_and_global_restoration (__main__.HostCliTests.test_dynamic_scope_and_global_restoration) ... ok
+test_embedded_nul_never_executes_a_truncated_line (__main__.HostCliTests.test_embedded_nul_never_executes_a_truncated_line) ... ok
+test_embedded_reference_explains_forward_and_its_alias (__main__.HostCliTests.test_embedded_reference_explains_forward_and_its_alias) ... ok
+test_empty_expression_and_source (__main__.HostCliTests.test_empty_expression_and_source) ... ok
+test_explicit_procedure_name_end_is_still_a_word (__main__.HostCliTests.test_explicit_procedure_name_end_is_still_a_word) ... ok
+test_expression (__main__.HostCliTests.test_expression) ... ok
+test_expression_source_preserves_program_stdin (__main__.HostCliTests.test_expression_source_preserves_program_stdin) ... ok
+test_file_error_identifies_source (__main__.HostCliTests.test_file_error_identifies_source) ... ok
+test_file_name_with_spaces (__main__.HostCliTests.test_file_name_with_spaces) ... ok
+test_file_operations_use_working_directory (__main__.HostCliTests.test_file_operations_use_working_directory) ... ok
+test_file_source_preserves_program_stdin (__main__.HostCliTests.test_file_source_preserves_program_stdin) ... ok
+test_first_error_stops_same_line (__main__.HostCliTests.test_first_error_stops_same_line) ... ok
+test_help (__main__.HostCliTests.test_help) ... ok
+test_incomplete_input_is_a_failure (__main__.HostCliTests.test_incomplete_input_is_a_failure) ... ok
+test_line_length_boundary (__main__.HostCliTests.test_line_length_boundary) ... ok
+test_list_processing_and_runtime_evaluation (__main__.HostCliTests.test_list_processing_and_runtime_evaluation) ... ok
+test_load_physical_line_limit (__main__.HostCliTests.test_load_physical_line_limit) ... ok
+test_missing_procedure_name_fails_on_its_own_line (__main__.HostCliTests.test_missing_procedure_name_fails_on_its_own_line) ... ok
+test_missing_source_file (__main__.HostCliTests.test_missing_source_file) ... ok
+test_multiline_comments_keep_line_boundaries (__main__.HostCliTests.test_multiline_comments_keep_line_boundaries) ... ok
+test_multiline_parenthesized_expression (__main__.HostCliTests.test_multiline_parenthesized_expression) ... ok
+test_multiline_procedure_named_end_waits_for_its_terminator (__main__.HostCliTests.test_multiline_procedure_named_end_waits_for_its_terminator) ... ok
+test_no_argument_repl_still_recovers_after_errors (__main__.HostCliTests.test_no_argument_repl_still_recovers_after_errors) ... ok
+test_no_final_newline (__main__.HostCliTests.test_no_final_newline) ... ok
+test_original_reference_examples (__main__.HostCliTests.test_original_reference_examples) ... ok
+test_output_failure_is_not_reported_as_success (__main__.HostCliTests.test_output_failure_is_not_reported_as_success) ... ok
+test_oversized_procedure_and_expression_fail (__main__.HostCliTests.test_oversized_procedure_and_expression_fail) ... ok
+test_parcel_example (__main__.HostCliTests.test_parcel_example) ... ok
+test_parentheses_inside_lists_are_data (__main__.HostCliTests.test_parentheses_inside_lists_are_data) ... ok
+test_pause_fails_before_interactive_input (__main__.HostCliTests.test_pause_fails_before_interactive_input) ... ok
+test_recursive_procedure (__main__.HostCliTests.test_recursive_procedure) ... ok
+test_repl_recovers_immediately_after_missing_procedure_name (__main__.HostCliTests.test_repl_recovers_immediately_after_missing_procedure_name) ... ok
+test_repl_to_inside_multiline_list_is_data (__main__.HostCliTests.test_repl_to_inside_multiline_list_is_data) ... ok
+test_source_read_error (__main__.HostCliTests.test_source_read_error) ... ok
+test_stdin_batch_never_uses_source_as_program_input (__main__.HostCliTests.test_stdin_batch_never_uses_source_as_program_input) ... ok
+test_stdin_source (__main__.HostCliTests.test_stdin_source) ... ok
+test_step_fails_before_interactive_input (__main__.HostCliTests.test_step_fails_before_interactive_input) ... ok
+test_stop_and_output_keep_top_level_errors (__main__.HostCliTests.test_stop_and_output_keep_top_level_errors) ... ok
+test_top_level_reporter_is_not_silently_discarded (__main__.HostCliTests.test_top_level_reporter_is_not_silently_discarded) ... ok
+test_uncaught_throw_is_a_batch_failure (__main__.HostCliTests.test_uncaught_throw_is_a_batch_failure) ... ok
+test_unknown_procedure_stops_following_lines (__main__.HostCliTests.test_unknown_procedure_stops_following_lines) ... ok
+test_unmatched_delimiters_fail (__main__.HostCliTests.test_unmatched_delimiters_fail) ... ok
+test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.121s
+
+OK

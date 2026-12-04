@@ -1,0 +1,57 @@
+{
+  "files": {
+    "README.md": {
+      "mode": "0644",
+      "sha256": "36b0a8b0a3c5e2ef1c5e3f281f4e2ed0b5de72c6bb633b85e4a7cc9e284912b6",
+      "size": 1792
+    },
+    "bin/logo": {
+      "mode": "0755",
+      "sha256": "b9b605a3095614ac652d700a15c397dcb899b86827c6528c67c3d343f61f48ad",
+      "size": 576616
+    },
+    "examples/hello.lgo": {
+      "mode": "0644",
+      "sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+      "size": 113
+    },
+    "licenses/littlefs-BSD-3-Clause.txt": {
+      "mode": "0644",
+      "sha256": "0cb4ff1daf5fdc1359c6a6ee3116092f08fc100c9d58b1b77ab17bfd801f856d",
+      "size": 1523
+    },
+    "licenses/pcg-MIT.txt": {
+      "mode": "0644",
+      "sha256": "67cce7e631a9068dad37306bd8fbf51753c918bcbd3acaf312b8ecc4707a3dae",
+      "size": 1093
+    },
+    "licenses/pico-logo-MIT.txt": {
+      "mode": "0644",
+      "sha256": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
+      "size": 1072
+    },
+    "licenses/tailwindcss-MIT.txt": {
+      "mode": "0644",
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+      "size": 1071
+    }
+  },
+  "product": "pico-logo-host",
+  "schemaVersion": 1,
+  "source": {
+    "repository": "https://github.com/CrispStrobe/pico-logo",
+    "revision": "11f4f5b5de53a55d64627c971e2c2ee53d3deb0f",
+    "suppliedBinaryBuildAttested": false,
+    "worktreeDirty": false
+  },
+  "target": {
+    "interpreter": "/lib64/ld-linux-x86-64.so.2",
+    "neededSharedLibraries": [
+      "libm.so.6",
+      "libc.so.6"
+    ],
+    "platform": "linux-x86_64",
+    "systemLibrariesBundled": false,
+    "transitiveDependenciesAudited": false
+  }
+}

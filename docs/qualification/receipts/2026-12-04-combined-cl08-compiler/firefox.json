@@ -1,0 +1,5431 @@
+{
+  "schema": "pico-logo-browser-qualification-v1",
+  "started": "2026-12-04T14:15:12.137Z",
+  "node": "v24.22.3",
+  "runtime": "real browser, real Web Workers, compiled local WASM",
+  "expectedScenarios": 13,
+  "screenshot": "logo-int-18f26-remote-firefox.png",
+  "inputs": {
+    "index.html": {
+      "size": 3385,
+      "sha256": "7c2489a628986722ba3c5a5ff94948220ae652039160b05e9a695e857a775287"
+    },
+    "harness.mjs": {
+      "size": 3272,
+      "sha256": "40033895e7e5e0732d5c633af092c5bcd7e7b982e3eb5facc23c847e784b9fce"
+    },
+    "session.mjs": {
+      "size": 9736,
+      "sha256": "1e4986e963d72b82b625cec49cf09a2db7c3d9548f0e8e0cd629cd3c554b406b"
+    },
+    "worker.mjs": {
+      "size": 7967,
+      "sha256": "9db5a35a9ffa74495b4b30f86630b1988efb026d04d32bb7a597d17a43f4df26"
+    },
+    "protocol.mjs": {
+      "size": 4977,
+      "sha256": "0a1c4a78ce975e59dc7000e1b91cca23d023353053e97f3c88b3753aab8861b5"
+    },
+    "turtle.mjs": {
+      "size": 1987,
+      "sha256": "961237a4892fcf7d52a3fb4391ab117e2531b36dbf8c7a47c72d1adc66b4eaab"
+    },
+    "runtime/build.json": {
+      "size": 17842,
+      "sha256": "594b6102248bfc3a028084e5996991f5a051ebc2e885411b6fd6e43ebc73f97a"
+    },
+    "runtime/pico-logo.mjs": {
+      "size": 28829,
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e"
+    },
+    "runtime/pico-logo.wasm": {
+      "size": 286616,
+      "sha256": "d30e10618e5a31eef34649bd17b27e97e0feea2fffe1798c4729f375ed29a4cc"
+    }
+  },
+  "scenarios": [
+    {
+      "name": "execution",
+      "status": "passed",
+      "observed": {
+        "observations": [
+          {
+            "source": "print sum 20 22\n",
+            "result": {
+              "status": "ok",
+              "nativeStatus": 0,
+              "polls": "0:6",
+              "outputBytes": 3,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 592,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 3,
+              "generation": 1,
+              "requestId": 1,
+              "nativeRunId": "0:1"
+            },
+            "stdout": "42\n",
+            "stderr": "",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "42",
+                "bytes": 2,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "\n",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              }
+            ]
+          },
+          {
+            "source": "to fact :n\nif equal? :n 0 [output 1]\noutput product :n fact difference :n 1\nend\nprint fact 6\n",
+            "result": {
+              "status": "ok",
+              "nativeStatus": 0,
+              "polls": "0:30",
+              "outputBytes": 4,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 594,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 4,
+              "generation": 1,
+              "requestId": 2,
+              "nativeRunId": "0:2"
+            },
+            "stdout": "720\n",
+            "stderr": "",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "stdout",
+                "text": "720",
+                "bytes": 3,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "stdout",
+                "text": "\n",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              }
+            ]
+          },
+          {
+            "source": "make \"secret 7\n",
+            "result": {
+              "status": "ok",
+              "nativeStatus": 0,
+              "polls": "0:4",
+              "outputBytes": 0,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 512,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 0,
+              "generation": 1,
+              "requestId": 3,
+              "nativeRunId": "0:3"
+            },
+            "stdout": "",
+            "stderr": "",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3"
+              }
+            ]
+          },
+          {
+            "source": "print name? \"secret\n",
+            "result": {
+              "status": "ok",
+              "nativeStatus": 0,
+              "polls": "0:6",
+              "outputBytes": 6,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 595,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 6,
+              "generation": 1,
+              "requestId": 4,
+              "nativeRunId": "0:4"
+            },
+            "stdout": "false\n",
+            "stderr": "",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4"
+              },
+              {
+                "kind": "stdout",
+                "text": "false",
+                "bytes": 5,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4"
+              },
+              {
+                "kind": "stdout",
+                "text": "\n",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4"
+              }
+            ]
+          }
+        ],
+        "diagnostics": {
+          "rejectedMessages": 0,
+          "acceptedMessages": 12,
+          "terminatedWorkers": 0
+        },
+        "workers": [
+          {
+            "terminations": 0,
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 1,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "42",
+                    "bytes": 2
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:6",
+                  "outputBytes": 3,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "720",
+                    "bytes": 3
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:30",
+                  "outputBytes": 4,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:4",
+                  "outputBytes": 0,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "false",
+                    "bytes": 5
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:6",
+                  "outputBytes": 6,
+                  "turtleEvents": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "errors",
+      "status": "passed",
+      "observed": {
+        "observations": [
+          {
+            "source": "notaprocedure\nprint 7\n",
+            "result": {
+              "status": "error",
+              "nativeStatus": 1,
+              "polls": "0:7",
+              "outputBytes": 47,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 717,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 47,
+              "generation": 1,
+              "requestId": 1,
+              "nativeRunId": "0:1"
+            },
+            "stdout": "",
+            "stderr": "<browser>:1: I don't know how to notaprocedure\n",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stderr",
+                "text": "<browser>",
+                "bytes": 9,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stderr",
+                "text": ":1: ",
+                "bytes": 4,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stderr",
+                "text": "I don't know how to notaprocedure",
+                "bytes": 33,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stderr",
+                "text": "\n",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              }
+            ]
+          },
+          {
+            "source": "print quotient 1 0\nprint 7\n",
+            "result": {
+              "status": "error",
+              "nativeStatus": 1,
+              "polls": "0:7",
+              "outputBytes": 34,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 704,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 34,
+              "generation": 1,
+              "requestId": 2,
+              "nativeRunId": "0:2"
+            },
+            "stdout": "",
+            "stderr": "<browser>:1: Can't divide by zero\n",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "stderr",
+                "text": "<browser>",
+                "bytes": 9,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "stderr",
+                "text": ":1: ",
+                "bytes": 4,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "stderr",
+                "text": "Can't divide by zero",
+                "bytes": 20,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "stderr",
+                "text": "\n",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              }
+            ]
+          },
+          {
+            "source": "repeat 4 [forward 1\n",
+            "result": {
+              "status": "error",
+              "nativeStatus": 1,
+              "polls": "0:7",
+              "outputBytes": 57,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 727,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 57,
+              "generation": 1,
+              "requestId": 3,
+              "nativeRunId": "0:3"
+            },
+            "stdout": "",
+            "stderr": "<browser>:1: Unfinished list or parenthesized expression\n",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3"
+              },
+              {
+                "kind": "stderr",
+                "text": "<browser>",
+                "bytes": 9,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3"
+              },
+              {
+                "kind": "stderr",
+                "text": ":1: ",
+                "bytes": 4,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3"
+              },
+              {
+                "kind": "stderr",
+                "text": "Unfinished list or parenthesized expression",
+                "bytes": 43,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3"
+              },
+              {
+                "kind": "stderr",
+                "text": "\n",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3"
+              }
+            ]
+          },
+          {
+            "source": "to unfinished :x\nprint :x\n",
+            "result": {
+              "status": "error",
+              "nativeStatus": 1,
+              "polls": "0:8",
+              "outputBytes": 59,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 729,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 59,
+              "generation": 1,
+              "requestId": 4,
+              "nativeRunId": "0:4"
+            },
+            "stdout": "",
+            "stderr": "<browser>:1: Unfinished procedure definition (missing END)\n",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4"
+              },
+              {
+                "kind": "stderr",
+                "text": "<browser>",
+                "bytes": 9,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4"
+              },
+              {
+                "kind": "stderr",
+                "text": ":1: ",
+                "bytes": 4,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4"
+              },
+              {
+                "kind": "stderr",
+                "text": "Unfinished procedure definition (missing END)",
+                "bytes": 45,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4"
+              },
+              {
+                "kind": "stderr",
+                "text": "\n",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4"
+              }
+            ]
+          },
+          {
+            "source": "print 7\nto\nend\npo \"end\n",
+            "result": {
+              "status": "error",
+              "nativeStatus": 1,
+              "polls": "0:10",
+              "outputBytes": 39,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 787,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 39,
+              "generation": 1,
+              "requestId": 5,
+              "nativeRunId": "0:5"
+            },
+            "stdout": "7\n",
+            "stderr": "<browser>:2: Not enough inputs to to\n",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 5,
+                "nativeRunId": "0:5"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 5,
+                "nativeRunId": "0:5"
+              },
+              {
+                "kind": "stdout",
+                "text": "7",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 5,
+                "nativeRunId": "0:5"
+              },
+              {
+                "kind": "stdout",
+                "text": "\n",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 5,
+                "nativeRunId": "0:5"
+              },
+              {
+                "kind": "stderr",
+                "text": "<browser>",
+                "bytes": 9,
+                "generation": 1,
+                "requestId": 5,
+                "nativeRunId": "0:5"
+              },
+              {
+                "kind": "stderr",
+                "text": ":2: ",
+                "bytes": 4,
+                "generation": 1,
+                "requestId": 5,
+                "nativeRunId": "0:5"
+              },
+              {
+                "kind": "stderr",
+                "text": "Not enough inputs to to",
+                "bytes": 23,
+                "generation": 1,
+                "requestId": 5,
+                "nativeRunId": "0:5"
+              },
+              {
+                "kind": "stderr",
+                "text": "\n",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 5,
+                "nativeRunId": "0:5"
+              }
+            ]
+          },
+          {
+            "source": "print 9\n",
+            "result": {
+              "status": "ok",
+              "nativeStatus": 0,
+              "polls": "0:6",
+              "outputBytes": 2,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 591,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 2,
+              "generation": 1,
+              "requestId": 6,
+              "nativeRunId": "0:6"
+            },
+            "stdout": "9\n",
+            "stderr": "",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 6,
+                "nativeRunId": "0:6"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 6,
+                "nativeRunId": "0:6"
+              },
+              {
+                "kind": "stdout",
+                "text": "9",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 6,
+                "nativeRunId": "0:6"
+              },
+              {
+                "kind": "stdout",
+                "text": "\n",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 6,
+                "nativeRunId": "0:6"
+              }
+            ]
+          }
+        ],
+        "diagnostics": {
+          "rejectedMessages": 0,
+          "acceptedMessages": 18,
+          "terminatedWorkers": 0
+        },
+        "workers": [
+          {
+            "terminations": 0,
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 1,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "<browser>",
+                    "bytes": 9
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": ":1: ",
+                    "bytes": 4
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "I don't know how to notaprocedure",
+                    "bytes": 33
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "error",
+                  "nativeStatus": 1,
+                  "polls": "0:7",
+                  "outputBytes": 47,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "<browser>",
+                    "bytes": 9
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": ":1: ",
+                    "bytes": 4
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "Can't divide by zero",
+                    "bytes": 20
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "error",
+                  "nativeStatus": 1,
+                  "polls": "0:7",
+                  "outputBytes": 34,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "<browser>",
+                    "bytes": 9
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": ":1: ",
+                    "bytes": 4
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "Unfinished list or parenthesized expression",
+                    "bytes": 43
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "error",
+                  "nativeStatus": 1,
+                  "polls": "0:7",
+                  "outputBytes": 57,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "<browser>",
+                    "bytes": 9
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": ":1: ",
+                    "bytes": 4
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "Unfinished procedure definition (missing END)",
+                    "bytes": 45
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "error",
+                  "nativeStatus": 1,
+                  "polls": "0:8",
+                  "outputBytes": 59,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 5,
+                "nativeRunId": "0:5",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 5,
+                "nativeRunId": "0:5",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "7",
+                    "bytes": 1
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "<browser>",
+                    "bytes": 9
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": ":2: ",
+                    "bytes": 4
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "Not enough inputs to to",
+                    "bytes": 23
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 5,
+                "nativeRunId": "0:5",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "error",
+                  "nativeStatus": 1,
+                  "polls": "0:10",
+                  "outputBytes": 39,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 6,
+                "nativeRunId": "0:6",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 6,
+                "nativeRunId": "0:6",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "9",
+                    "bytes": 1
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 6,
+                "nativeRunId": "0:6",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:6",
+                  "outputBytes": 2,
+                  "turtleEvents": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "input-storage",
+      "status": "passed",
+      "observed": {
+        "observations": [
+          {
+            "result": {
+              "status": "ok",
+              "nativeStatus": 0,
+              "polls": "0:8",
+              "outputBytes": 9,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 598,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 9,
+              "generation": 1,
+              "requestId": 1,
+              "nativeRunId": "0:1"
+            },
+            "stdout": "original\n"
+          },
+          {
+            "source": "print readword\n",
+            "result": {
+              "status": "ok",
+              "nativeStatus": 0,
+              "polls": "0:8",
+              "outputBytes": 4,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 593,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 4,
+              "generation": 1,
+              "requestId": 2,
+              "nativeRunId": "0:2"
+            },
+            "stdout": "new\n",
+            "stderr": "",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "stdout",
+                "text": "new",
+                "bytes": 3,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "stdout",
+                "text": "\n",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              }
+            ]
+          },
+          {
+            "source": "open \"record\n",
+            "result": {
+              "status": "error",
+              "nativeStatus": 1,
+              "polls": "0:7",
+              "outputBytes": 46,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 716,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 46,
+              "generation": 1,
+              "requestId": 3,
+              "nativeRunId": "0:3"
+            },
+            "stdout": "",
+            "stderr": "<browser>:1: I'm having trouble with the disk\n",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3"
+              },
+              {
+                "kind": "stderr",
+                "text": "<browser>",
+                "bytes": 9,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3"
+              },
+              {
+                "kind": "stderr",
+                "text": ":1: ",
+                "bytes": 4,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3"
+              },
+              {
+                "kind": "stderr",
+                "text": "I'm having trouble with the disk",
+                "bytes": 32,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3"
+              },
+              {
+                "kind": "stderr",
+                "text": "\n",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3"
+              }
+            ]
+          },
+          {
+            "source": "print file? \"record\n",
+            "result": {
+              "status": "ok",
+              "nativeStatus": 0,
+              "polls": "0:6",
+              "outputBytes": 6,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 595,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 6,
+              "generation": 1,
+              "requestId": 4,
+              "nativeRunId": "0:4"
+            },
+            "stdout": "false\n",
+            "stderr": "",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4"
+              },
+              {
+                "kind": "stdout",
+                "text": "false",
+                "bytes": 5,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4"
+              },
+              {
+                "kind": "stdout",
+                "text": "\n",
+                "bytes": 1,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4"
+              }
+            ]
+          }
+        ],
+        "diagnostics": {
+          "rejectedMessages": 0,
+          "acceptedMessages": 12,
+          "terminatedWorkers": 0
+        },
+        "workers": [
+          {
+            "terminations": 0,
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 1,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "original",
+                    "bytes": 8
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:8",
+                  "outputBytes": 9,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "new",
+                    "bytes": 3
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:8",
+                  "outputBytes": 4,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "<browser>",
+                    "bytes": 9
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": ":1: ",
+                    "bytes": 4
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "I'm having trouble with the disk",
+                    "bytes": 32
+                  },
+                  {
+                    "kind": "stderr",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "error",
+                  "nativeStatus": 1,
+                  "polls": "0:7",
+                  "outputBytes": 46,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "false",
+                    "bytes": 5
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 4,
+                "nativeRunId": "0:4",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:6",
+                  "outputBytes": 6,
+                  "turtleEvents": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "drawing",
+      "status": "passed",
+      "observed": {
+        "observations": [
+          {
+            "source": "clearscreen\nhideturtle\nrepeat 4 [forward 80 right 90]\n",
+            "result": {
+              "status": "ok",
+              "nativeStatus": 0,
+              "polls": "0:20",
+              "outputBytes": 0,
+              "turtleEvents": 18,
+              "messages": 3,
+              "messageBytes": 2116,
+              "deliveredTurtleEvents": 18,
+              "deliveredOutputBytes": 0,
+              "generation": 1,
+              "requestId": 1,
+              "nativeRunId": "0:1"
+            },
+            "stdout": "",
+            "stderr": "",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": false
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "line",
+                  "x1": 0,
+                  "y1": 0,
+                  "x2": 0,
+                  "y2": 80,
+                  "colour": 16777215,
+                  "width": 1,
+                  "pen": 1
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 80,
+                  "heading": 0,
+                  "visible": false
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 80,
+                  "heading": 90,
+                  "visible": false
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "line",
+                  "x1": 0,
+                  "y1": 80,
+                  "x2": 80,
+                  "y2": 80,
+                  "colour": 16777215,
+                  "width": 1,
+                  "pen": 1
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 80,
+                  "y": 80,
+                  "heading": 90,
+                  "visible": false
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 80,
+                  "y": 80,
+                  "heading": 180,
+                  "visible": false
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "line",
+                  "x1": 80,
+                  "y1": 80,
+                  "x2": 79.99999237060547,
+                  "y2": 0,
+                  "colour": 16777215,
+                  "width": 1,
+                  "pen": 1
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 79.99999237060547,
+                  "y": 0,
+                  "heading": 180,
+                  "visible": false
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 79.99999237060547,
+                  "y": 0,
+                  "heading": 270,
+                  "visible": false
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "line",
+                  "x1": 79.99999237060547,
+                  "y1": 0,
+                  "x2": -0.00000762939453125,
+                  "y2": 9.539904795019538e-7,
+                  "colour": 16777215,
+                  "width": 1,
+                  "pen": 1
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": -0.00000762939453125,
+                  "y": 9.539904795019538e-7,
+                  "heading": 270,
+                  "visible": false
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": -0.00000762939453125,
+                  "y": 9.539904795019538e-7,
+                  "heading": 360,
+                  "visible": false
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              }
+            ]
+          },
+          {
+            "edgePixels": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "interiorAlpha": 0
+          },
+          {
+            "source": "clearscreen hideturtle forward 20 penup forward 10 pendown forward 20\n",
+            "result": {
+              "status": "ok",
+              "nativeStatus": 0,
+              "polls": "0:10",
+              "outputBytes": 0,
+              "turtleEvents": 11,
+              "messages": 3,
+              "messageBytes": 1288,
+              "deliveredTurtleEvents": 11,
+              "deliveredOutputBytes": 0,
+              "generation": 1,
+              "requestId": 2,
+              "nativeRunId": "0:2"
+            },
+            "stdout": "",
+            "stderr": "",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": false
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "line",
+                  "x1": 0,
+                  "y1": 0,
+                  "x2": 0,
+                  "y2": 20,
+                  "colour": 16777215,
+                  "width": 1,
+                  "pen": 1
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 20,
+                  "heading": 0,
+                  "visible": false
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 30,
+                  "heading": 0,
+                  "visible": false
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "line",
+                  "x1": 0,
+                  "y1": 30,
+                  "x2": 0,
+                  "y2": 50,
+                  "colour": 16777215,
+                  "width": 1,
+                  "pen": 1
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 50,
+                  "heading": 0,
+                  "visible": false
+                },
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2"
+              }
+            ]
+          }
+        ],
+        "diagnostics": {
+          "rejectedMessages": 0,
+          "acceptedMessages": 6,
+          "terminatedWorkers": 0
+        },
+        "workers": [
+          {
+            "terminations": 0,
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 1,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "line",
+                      "x1": 0,
+                      "y1": 0,
+                      "x2": 0,
+                      "y2": 80,
+                      "colour": 16777215,
+                      "width": 1,
+                      "pen": 1
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 80,
+                      "heading": 0,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 80,
+                      "heading": 90,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "line",
+                      "x1": 0,
+                      "y1": 80,
+                      "x2": 80,
+                      "y2": 80,
+                      "colour": 16777215,
+                      "width": 1,
+                      "pen": 1
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 80,
+                      "y": 80,
+                      "heading": 90,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 80,
+                      "y": 80,
+                      "heading": 180,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "line",
+                      "x1": 80,
+                      "y1": 80,
+                      "x2": 79.99999237060547,
+                      "y2": 0,
+                      "colour": 16777215,
+                      "width": 1,
+                      "pen": 1
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 79.99999237060547,
+                      "y": 0,
+                      "heading": 180,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 79.99999237060547,
+                      "y": 0,
+                      "heading": 270,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "line",
+                      "x1": 79.99999237060547,
+                      "y1": 0,
+                      "x2": -0.00000762939453125,
+                      "y2": 9.539904795019538e-7,
+                      "colour": 16777215,
+                      "width": 1,
+                      "pen": 1
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": -0.00000762939453125,
+                      "y": 9.539904795019538e-7,
+                      "heading": 270,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": -0.00000762939453125,
+                      "y": 9.539904795019538e-7,
+                      "heading": 360,
+                      "visible": false
+                    }
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:20",
+                  "outputBytes": 0,
+                  "turtleEvents": 18
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "line",
+                      "x1": 0,
+                      "y1": 0,
+                      "x2": 0,
+                      "y2": 20,
+                      "colour": 16777215,
+                      "width": 1,
+                      "pen": 1
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 20,
+                      "heading": 0,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 30,
+                      "heading": 0,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "line",
+                      "x1": 0,
+                      "y1": 30,
+                      "x2": 0,
+                      "y2": 50,
+                      "colour": 16777215,
+                      "width": 1,
+                      "pen": 1
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 50,
+                      "heading": 0,
+                      "visible": false
+                    }
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:10",
+                  "outputBytes": 0,
+                  "turtleEvents": 11
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "stop-stale",
+      "status": "passed",
+      "observed": {
+        "observations": [
+          {
+            "source": "print 7\n",
+            "result": {
+              "status": "ok",
+              "nativeStatus": 0,
+              "polls": "0:6",
+              "outputBytes": 2,
+              "turtleEvents": 2,
+              "messages": 3,
+              "messageBytes": 591,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 2,
+              "generation": 3,
+              "requestId": 3,
+              "nativeRunId": "0:1"
+            },
+            "stdout": "7\n",
+            "stderr": "",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 3,
+                "requestId": 3,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 3,
+                "requestId": 3,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "7",
+                "bytes": 1,
+                "generation": 3,
+                "requestId": 3,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "\n",
+                "bytes": 1,
+                "generation": 3,
+                "requestId": 3,
+                "nativeRunId": "0:1"
+              }
+            ]
+          },
+          {
+            "stopAndRestartMs": 297,
+            "rejectedMessages": 2
+          }
+        ],
+        "diagnostics": {
+          "rejectedMessages": 2,
+          "acceptedMessages": 5,
+          "terminatedWorkers": 2
+        },
+        "workers": [
+          {
+            "terminations": 1,
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 1,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              }
+            ]
+          },
+          {
+            "terminations": 1,
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 2,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 2,
+                "requestId": 2,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              }
+            ]
+          },
+          {
+            "terminations": 0,
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 3,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 3,
+                "requestId": 3,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 3,
+                "requestId": 3,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "7",
+                    "bytes": 1
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 3,
+                "requestId": 3,
+                "nativeRunId": "0:1",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:6",
+                  "outputBytes": 2,
+                  "turtleEvents": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "dispose",
+      "status": "passed",
+      "observed": {
+        "observations": [
+          {
+            "result": {
+              "reason": "disposed",
+              "status": "cancelled",
+              "generation": 1,
+              "requestId": 1,
+              "nativeRunId": "0:1"
+            },
+            "state": "disposed"
+          }
+        ],
+        "diagnostics": {
+          "rejectedMessages": 0,
+          "acceptedMessages": 1,
+          "terminatedWorkers": 1
+        },
+        "workers": [
+          {
+            "terminations": 1,
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 1,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "initial-stop",
+      "status": "passed",
+      "observed": {
+        "observations": [],
+        "diagnostics": {
+          "rejectedMessages": 0,
+          "acceptedMessages": 3,
+          "terminatedWorkers": 1
+        },
+        "workers": [
+          {
+            "terminations": 1,
+            "messages": []
+          },
+          {
+            "terminations": 0,
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 2,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 2,
+                "requestId": 2,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 2,
+                "requestId": 2,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "8",
+                    "bytes": 1
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 2,
+                "requestId": 2,
+                "nativeRunId": "0:1",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:6",
+                  "outputBytes": 2,
+                  "turtleEvents": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "limit-output",
+      "status": "passed",
+      "observed": {
+        "observations": [
+          {
+            "source": "forever [type \"abcdefghij]\n",
+            "result": {
+              "status": "limit",
+              "nativeStatus": 3,
+              "polls": "0:8",
+              "outputBytes": 10,
+              "turtleEvents": 2,
+              "reason": "native-budget",
+              "messages": 3,
+              "messageBytes": 590,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 10,
+              "generation": 1,
+              "requestId": 1,
+              "nativeRunId": "0:1"
+            },
+            "stdout": "abcdefghij",
+            "stderr": "",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              }
+            ]
+          },
+          {
+            "messages": 3,
+            "serializedBytes": 590
+          }
+        ],
+        "diagnostics": {
+          "rejectedMessages": 0,
+          "acceptedMessages": 3,
+          "terminatedWorkers": 0
+        },
+        "workers": [
+          {
+            "terminations": 0,
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 1,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "limit",
+                  "nativeStatus": 3,
+                  "polls": "0:8",
+                  "outputBytes": 10,
+                  "turtleEvents": 2,
+                  "reason": "native-budget"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "limit-turtle",
+      "status": "passed",
+      "observed": {
+        "observations": [
+          {
+            "source": "forever [forward 1 right 1]\n",
+            "result": {
+              "status": "limit",
+              "nativeStatus": 2,
+              "polls": "0:7",
+              "outputBytes": 0,
+              "turtleEvents": 5,
+              "reason": "turtle-events",
+              "messages": 3,
+              "messageBytes": 812,
+              "deliveredTurtleEvents": 5,
+              "deliveredOutputBytes": 0,
+              "generation": 1,
+              "requestId": 1,
+              "nativeRunId": "0:1"
+            },
+            "stdout": "",
+            "stderr": "",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "line",
+                  "x1": 0,
+                  "y1": 0,
+                  "x2": 0,
+                  "y2": 1,
+                  "colour": 16777215,
+                  "width": 1,
+                  "pen": 1
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 1,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 1,
+                  "heading": 1,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              }
+            ]
+          },
+          {
+            "messages": 3,
+            "serializedBytes": 812
+          }
+        ],
+        "diagnostics": {
+          "rejectedMessages": 0,
+          "acceptedMessages": 3,
+          "terminatedWorkers": 0
+        },
+        "workers": [
+          {
+            "terminations": 0,
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 1,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "line",
+                      "x1": 0,
+                      "y1": 0,
+                      "x2": 0,
+                      "y2": 1,
+                      "colour": 16777215,
+                      "width": 1,
+                      "pen": 1
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 1,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 1,
+                      "heading": 1,
+                      "visible": true
+                    }
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "limit",
+                  "nativeStatus": 2,
+                  "polls": "0:7",
+                  "outputBytes": 0,
+                  "turtleEvents": 5,
+                  "reason": "turtle-events"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "limit-count",
+      "status": "passed",
+      "observed": {
+        "observations": [
+          {
+            "source": "forever [type \"abcdefghij]\n",
+            "result": {
+              "status": "limit",
+              "nativeStatus": 2,
+              "polls": "0:0",
+              "outputBytes": 0,
+              "turtleEvents": 1,
+              "reason": "message-count",
+              "messages": 3,
+              "messageBytes": 457,
+              "deliveredTurtleEvents": 1,
+              "deliveredOutputBytes": 0,
+              "generation": 1,
+              "requestId": 1,
+              "nativeRunId": "0:1"
+            },
+            "stdout": "",
+            "stderr": "",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              }
+            ]
+          },
+          {
+            "messages": 3,
+            "serializedBytes": 457
+          }
+        ],
+        "diagnostics": {
+          "rejectedMessages": 0,
+          "acceptedMessages": 3,
+          "terminatedWorkers": 0
+        },
+        "workers": [
+          {
+            "terminations": 0,
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 1,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "limit",
+                  "nativeStatus": 2,
+                  "polls": "0:0",
+                  "outputBytes": 0,
+                  "turtleEvents": 1,
+                  "reason": "message-count"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "limit-bytes",
+      "status": "passed",
+      "observed": {
+        "observations": [
+          {
+            "source": "forever [type \"abcdefghij]\n",
+            "result": {
+              "status": "limit",
+              "nativeStatus": 4,
+              "polls": "0:92",
+              "outputBytes": 290,
+              "turtleEvents": 2,
+              "reason": "message-bytes",
+              "messages": 5,
+              "messageBytes": 1778,
+              "deliveredTurtleEvents": 2,
+              "deliveredOutputBytes": 210,
+              "generation": 1,
+              "requestId": 1,
+              "nativeRunId": "0:1"
+            },
+            "stdout": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij",
+            "stderr": "",
+            "events": [
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "clear",
+                  "colour": 0
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "turtle",
+                "event": {
+                  "type": "turtle",
+                  "x": 0,
+                  "y": 0,
+                  "heading": 0,
+                  "visible": true
+                },
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              },
+              {
+                "kind": "stdout",
+                "text": "abcdefghij",
+                "bytes": 10,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1"
+              }
+            ]
+          },
+          {
+            "messages": 5,
+            "serializedBytes": 1778
+          }
+        ],
+        "diagnostics": {
+          "rejectedMessages": 0,
+          "acceptedMessages": 5,
+          "terminatedWorkers": 0
+        },
+        "workers": [
+          {
+            "terminations": 0,
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 1,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 2,
+                "events": [
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 3,
+                "events": [
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "abcdefghij",
+                    "bytes": 10
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "result",
+                "sequence": 4,
+                "result": {
+                  "status": "limit",
+                  "nativeStatus": 4,
+                  "polls": "0:92",
+                  "outputBytes": 290,
+                  "turtleEvents": 2,
+                  "reason": "message-bytes"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "rendered-ui-journey",
+      "status": "passed",
+      "observed": {
+        "outputs": [
+          "21\n",
+          "17\n",
+          "42\n",
+          "9\n",
+          "Square complete\n"
+        ],
+        "immediateRestart": {
+          "text": "Loading…"
+        },
+        "workers": [
+          {
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 1,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "21",
+                    "bytes": 2
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:6",
+                  "outputBytes": 3,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "17",
+                    "bytes": 2
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:6",
+                  "outputBytes": 3,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 3,
+                "nativeRunId": "0:3",
+                "type": "begin",
+                "sequence": 0
+              }
+            ],
+            "terminations": 1
+          },
+          {
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 2,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 2,
+                "requestId": 4,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 2,
+                "requestId": 4,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "42",
+                    "bytes": 2
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 2,
+                "requestId": 4,
+                "nativeRunId": "0:1",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:6",
+                  "outputBytes": 3,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 2,
+                "requestId": 5,
+                "nativeRunId": "0:2",
+                "type": "begin",
+                "sequence": 0
+              }
+            ],
+            "terminations": 1
+          },
+          {
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "ready",
+                "generation": 1,
+                "requestId": 0,
+                "nativeRunId": null
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "9",
+                    "bytes": 1
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 1,
+                "nativeRunId": "0:1",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:6",
+                  "outputBytes": 2,
+                  "turtleEvents": 2
+                }
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "begin",
+                "sequence": 0
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "events",
+                "sequence": 1,
+                "events": [
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "clear",
+                      "colour": 0
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": true
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 0,
+                      "heading": 0,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "line",
+                      "x1": 0,
+                      "y1": 0,
+                      "x2": 0,
+                      "y2": 80,
+                      "colour": 16777215,
+                      "width": 1,
+                      "pen": 1
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 80,
+                      "heading": 0,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 0,
+                      "y": 80,
+                      "heading": 90,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "line",
+                      "x1": 0,
+                      "y1": 80,
+                      "x2": 80,
+                      "y2": 80,
+                      "colour": 16777215,
+                      "width": 1,
+                      "pen": 1
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 80,
+                      "y": 80,
+                      "heading": 90,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 80,
+                      "y": 80,
+                      "heading": 180,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "line",
+                      "x1": 80,
+                      "y1": 80,
+                      "x2": 79.99999237060547,
+                      "y2": 0,
+                      "colour": 16777215,
+                      "width": 1,
+                      "pen": 1
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 79.99999237060547,
+                      "y": 0,
+                      "heading": 180,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": 79.99999237060547,
+                      "y": 0,
+                      "heading": 270,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "line",
+                      "x1": 79.99999237060547,
+                      "y1": 0,
+                      "x2": -0.00000762939453125,
+                      "y2": 9.539904795019538e-7,
+                      "colour": 16777215,
+                      "width": 1,
+                      "pen": 1
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": -0.00000762939453125,
+                      "y": 9.539904795019538e-7,
+                      "heading": 270,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "turtle",
+                    "event": {
+                      "type": "turtle",
+                      "x": -0.00000762939453125,
+                      "y": 9.539904795019538e-7,
+                      "heading": 360,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "Square",
+                    "bytes": 6
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": " ",
+                    "bytes": 1
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "complete",
+                    "bytes": 8
+                  },
+                  {
+                    "kind": "stdout",
+                    "text": "\n",
+                    "bytes": 1
+                  }
+                ]
+              },
+              {
+                "protocol": 1,
+                "generation": 1,
+                "requestId": 2,
+                "nativeRunId": "0:2",
+                "type": "result",
+                "sequence": 2,
+                "result": {
+                  "status": "ok",
+                  "nativeStatus": 0,
+                  "polls": "0:26",
+                  "outputBytes": 16,
+                  "turtleEvents": 18
+                }
+              }
+            ],
+            "terminations": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing-wasm",
+      "status": "passed",
+      "observed": {
+        "observations": [
+          {
+            "source": "print 1\n",
+            "result": {
+              "reason": "package-load",
+              "message": "Local Logo package could not load: ./runtime/pico-logo.wasm is missing (HTTP 404)",
+              "status": "error",
+              "generation": 1,
+              "requestId": 1,
+              "nativeRunId": null
+            },
+            "stdout": "",
+            "stderr": "",
+            "events": []
+          }
+        ],
+        "diagnostics": {
+          "rejectedMessages": 0,
+          "acceptedMessages": 0,
+          "terminatedWorkers": 1
+        },
+        "workers": [
+          {
+            "terminations": 1,
+            "messages": [
+              {
+                "protocol": 1,
+                "type": "fatal",
+                "generation": 1,
+                "requestId": 0,
+                "nativeRunId": null,
+                "message": "Local Logo package could not load: ./runtime/pico-logo.wasm is missing (HTTP 404)"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 3385
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 3271
+    },
+    {
+      "path": "/harness.mjs",
+      "status": 200,
+      "bytes": 3272
+    },
+    {
+      "path": "/turtle.mjs",
+      "status": 200,
+      "bytes": 1987
+    },
+    {
+      "path": "/session.mjs",
+      "status": 200,
+      "bytes": 9736
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 3385
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 3271
+    },
+    {
+      "path": "/harness.mjs",
+      "status": 200,
+      "bytes": 3272
+    },
+    {
+      "path": "/session.mjs",
+      "status": 200,
+      "bytes": 9736
+    },
+    {
+      "path": "/turtle.mjs",
+      "status": 200,
+      "bytes": 1987
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 3385
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 3271
+    },
+    {
+      "path": "/harness.mjs",
+      "status": 200,
+      "bytes": 3272
+    },
+    {
+      "path": "/session.mjs",
+      "status": 200,
+      "bytes": 9736
+    },
+    {
+      "path": "/turtle.mjs",
+      "status": 200,
+      "bytes": 1987
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 3385
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 3271
+    },
+    {
+      "path": "/harness.mjs",
+      "status": 200,
+      "bytes": 3272
+    },
+    {
+      "path": "/session.mjs",
+      "status": 200,
+      "bytes": 9736
+    },
+    {
+      "path": "/turtle.mjs",
+      "status": 200,
+      "bytes": 1987
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 3385
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 3271
+    },
+    {
+      "path": "/harness.mjs",
+      "status": 200,
+      "bytes": 3272
+    },
+    {
+      "path": "/session.mjs",
+      "status": 200,
+      "bytes": 9736
+    },
+    {
+      "path": "/turtle.mjs",
+      "status": 200,
+      "bytes": 1987
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 3385
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 3271
+    },
+    {
+      "path": "/harness.mjs",
+      "status": 200,
+      "bytes": 3272
+    },
+    {
+      "path": "/session.mjs",
+      "status": 200,
+      "bytes": 9736
+    },
+    {
+      "path": "/turtle.mjs",
+      "status": 200,
+      "bytes": 1987
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 3385
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 3271
+    },
+    {
+      "path": "/harness.mjs",
+      "status": 200,
+      "bytes": 3272
+    },
+    {
+      "path": "/turtle.mjs",
+      "status": 200,
+      "bytes": 1987
+    },
+    {
+      "path": "/session.mjs",
+      "status": 200,
+      "bytes": 9736
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 3385
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 3271
+    },
+    {
+      "path": "/harness.mjs",
+      "status": 200,
+      "bytes": 3272
+    },
+    {
+      "path": "/session.mjs",
+      "status": 200,
+      "bytes": 9736
+    },
+    {
+      "path": "/turtle.mjs",
+      "status": 200,
+      "bytes": 1987
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 3385
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 3271
+    },
+    {
+      "path": "/harness.mjs",
+      "status": 200,
+      "bytes": 3272
+    },
+    {
+      "path": "/session.mjs",
+      "status": 200,
+      "bytes": 9736
+    },
+    {
+      "path": "/turtle.mjs",
+      "status": 200,
+      "bytes": 1987
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 3385
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 3271
+    },
+    {
+      "path": "/harness.mjs",
+      "status": 200,
+      "bytes": 3272
+    },
+    {
+      "path": "/session.mjs",
+      "status": 200,
+      "bytes": 9736
+    },
+    {
+      "path": "/turtle.mjs",
+      "status": 200,
+      "bytes": 1987
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 3385
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 3271
+    },
+    {
+      "path": "/harness.mjs",
+      "status": 200,
+      "bytes": 3272
+    },
+    {
+      "path": "/session.mjs",
+      "status": 200,
+      "bytes": 9736
+    },
+    {
+      "path": "/turtle.mjs",
+      "status": 200,
+      "bytes": 1987
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 3385
+    },
+    {
+      "path": "/harness.mjs",
+      "status": 200,
+      "bytes": 3272
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 3271
+    },
+    {
+      "path": "/session.mjs",
+      "status": 200,
+      "bytes": 9736
+    },
+    {
+      "path": "/turtle.mjs",
+      "status": 200,
+      "bytes": 1987
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 200,
+      "bytes": 286616
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 3385
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 3271
+    },
+    {
+      "path": "/harness.mjs",
+      "status": 200,
+      "bytes": 3272
+    },
+    {
+      "path": "/session.mjs",
+      "status": 200,
+      "bytes": 9736
+    },
+    {
+      "path": "/turtle.mjs",
+      "status": 200,
+      "bytes": 1987
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/worker.mjs",
+      "status": 200,
+      "bytes": 7967
+    },
+    {
+      "path": "/protocol.mjs",
+      "status": 200,
+      "bytes": 4977
+    },
+    {
+      "path": "/runtime/build.json",
+      "status": 200,
+      "bytes": 17842
+    },
+    {
+      "path": "/runtime/pico-logo.mjs",
+      "status": 200,
+      "bytes": 28829
+    },
+    {
+      "path": "/runtime/pico-logo.wasm",
+      "status": 404,
+      "bytes": 11
+    }
+  ],
+  "externalRequests": [],
+  "browser": "153.0",
+  "finished": "2026-12-04T14:15:23.300Z",
+  "passed": 13,
+  "failed": 0,
+  "status": "passed"
+}

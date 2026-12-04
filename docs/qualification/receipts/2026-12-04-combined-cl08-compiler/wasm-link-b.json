@@ -1,0 +1,16 @@
+{
+  "runtime": "/tmp/logo-int-18f26-rwasm-rebuilt",
+  "workDir": "/tmp/logo-int-18f26-rwasm-b",
+  "outputs": [
+    {
+      "path": "pico-logo.mjs",
+      "size": 28829,
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e"
+    },
+    {
+      "path": "pico-logo.wasm",
+      "size": 286616,
+      "sha256": "d30e10618e5a31eef34649bd17b27e97e0feea2fffe1798c4729f375ed29a4cc"
+    }
+  ]
+}

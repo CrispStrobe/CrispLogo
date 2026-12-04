@@ -1,0 +1,133 @@
+{
+  "authenticity": "external-sha256-required",
+  "files": {
+    "README.md": {
+      "mode": "0644",
+      "sha256": "57b20baf5f48c5a4af1cdac1baa3c2c98f2300a7958ff669925bb7ec133d3abd",
+      "size": 2634
+    },
+    "examples/square.lgo": {
+      "mode": "0644",
+      "sha256": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79",
+      "size": 149
+    },
+    "harness.mjs": {
+      "mode": "0644",
+      "sha256": "40033895e7e5e0732d5c633af092c5bcd7e7b982e3eb5facc23c847e784b9fce",
+      "size": 3272
+    },
+    "index.html": {
+      "mode": "0644",
+      "sha256": "7c2489a628986722ba3c5a5ff94948220ae652039160b05e9a695e857a775287",
+      "size": 3385
+    },
+    "licenses/compiler-rt-Apache-LLVM.txt": {
+      "mode": "0644",
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "size": 16708
+    },
+    "licenses/emscripten-AUTHORS.txt": {
+      "mode": "0644",
+      "sha256": "8585fa1b981f576f52806833481323007ccac5c00f31a873215e31c0f42820f0",
+      "size": 29004
+    },
+    "licenses/emscripten-MIT-NCSA.txt": {
+      "mode": "0644",
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+      "size": 5093
+    },
+    "licenses/emscripten-runtime-notices.txt": {
+      "mode": "0644",
+      "sha256": "baa6e9f64c97b6c82b7acb4f0ce5c7b5ef5acc604b74f4bde315ff6e3d757d59",
+      "size": 3053
+    },
+    "licenses/musl-MIT.txt": {
+      "mode": "0644",
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "size": 6204
+    },
+    "licenses/musl-extra-notices.txt": {
+      "mode": "0644",
+      "sha256": "459535eaca798b770b7173fd7b521f88e087e9ac68f906dbcb78c9a17d98cc32",
+      "size": 1552
+    },
+    "licenses/musl-math-notices.txt": {
+      "mode": "0644",
+      "sha256": "9beab8831a8c3e2dd7126b254ceb59c88d21f6b0d7e8784dceab4f57c42eb99e",
+      "size": 89973
+    },
+    "licenses/pcg-MIT.txt": {
+      "mode": "0644",
+      "sha256": "67cce7e631a9068dad37306bd8fbf51753c918bcbd3acaf312b8ecc4707a3dae",
+      "size": 1093
+    },
+    "licenses/pico-logo-MIT.txt": {
+      "mode": "0644",
+      "sha256": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
+      "size": 1072
+    },
+    "licenses/tailwindcss-MIT.txt": {
+      "mode": "0644",
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+      "size": 1071
+    },
+    "protocol.mjs": {
+      "mode": "0644",
+      "sha256": "0a1c4a78ce975e59dc7000e1b91cca23d023353053e97f3c88b3753aab8861b5",
+      "size": 4977
+    },
+    "runtime/build.json": {
+      "mode": "0644",
+      "sha256": "594b6102248bfc3a028084e5996991f5a051ebc2e885411b6fd6e43ebc73f97a",
+      "size": 17842
+    },
+    "runtime/pico-logo.mjs": {
+      "mode": "0644",
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e",
+      "size": 28829
+    },
+    "runtime/pico-logo.wasm": {
+      "mode": "0644",
+      "sha256": "d30e10618e5a31eef34649bd17b27e97e0feea2fffe1798c4729f375ed29a4cc",
+      "size": 286616
+    },
+    "session.mjs": {
+      "mode": "0644",
+      "sha256": "1e4986e963d72b82b625cec49cf09a2db7c3d9548f0e8e0cd629cd3c554b406b",
+      "size": 9736
+    },
+    "styles.css": {
+      "mode": "0644",
+      "sha256": "fbdc1034c21c0e47e760939e4dc6b71d3099fe8946917b3edb7c4ff7e523d455",
+      "size": 3271
+    },
+    "turtle.mjs": {
+      "mode": "0644",
+      "sha256": "961237a4892fcf7d52a3fb4391ab117e2531b36dbf8c7a47c72d1adc66b4eaab",
+      "size": 1987
+    },
+    "worker.mjs": {
+      "mode": "0644",
+      "sha256": "9db5a35a9ffa74495b4b30f86630b1988efb026d04d32bb7a597d17a43f4df26",
+      "size": 7967
+    }
+  },
+  "product": "pico-logo-browser",
+  "runtimeBuild": {
+    "receipt": "runtime/build.json",
+    "sha256": "594b6102248bfc3a028084e5996991f5a051ebc2e885411b6fd6e43ebc73f97a",
+    "source": {
+      "dirty": false,
+      "revision": "11f4f5b5de53a55d64627c971e2c2ee53d3deb0f",
+      "tree": "75f271f8fa596b67b5f85414e99e57df8d5338a4"
+    },
+    "toolchainVersion": "4.0.23"
+  },
+  "schemaVersion": 1,
+  "source": {
+    "dirty": false,
+    "repository": "https://github.com/CrispStrobe/pico-logo",
+    "revision": "11f4f5b5de53a55d64627c971e2c2ee53d3deb0f",
+    "tree": "75f271f8fa596b67b5f85414e99e57df8d5338a4"
+  }
+}

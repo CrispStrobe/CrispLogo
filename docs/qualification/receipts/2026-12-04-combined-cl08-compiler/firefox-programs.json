@@ -1,0 +1,50 @@
+{
+  "engine": "153.0",
+  "results": [
+    {
+      "name": "semantics.lgo",
+      "result": {
+        "status": "ok",
+        "stdout": "5\n90\n0\n-1\n120\n9\n3\ndone\n",
+        "stderr": "",
+        "sourceLabel": "<browser>"
+      }
+    },
+    {
+      "name": "group.lgo",
+      "result": {
+        "status": "ok",
+        "stdout": "-7\n-6\n",
+        "stderr": "",
+        "sourceLabel": "<browser>"
+      }
+    },
+    {
+      "name": "hello.lgo",
+      "result": {
+        "status": "ok",
+        "stdout": "Hello, World!\n",
+        "stderr": "",
+        "sourceLabel": "<browser>"
+      }
+    },
+    {
+      "name": "triple.lgo",
+      "result": {
+        "status": "ok",
+        "stdout": "3, 4, 5\n6, 8, 10\n5, 12, 13\n9, 12, 15\n8, 15, 17\n12, 16, 20\n15, 20, 25\n7, 24, 25\n10, 24, 26\n20, 21, 29\n18, 24, 30\n16, 30, 34\n21, 28, 35\n12, 35, 37\n15, 36, 39\n24, 32, 40\n",
+        "stderr": "",
+        "sourceLabel": "<browser>"
+      }
+    },
+    {
+      "name": "clockhands.lgo",
+      "result": {
+        "status": "error",
+        "stdout": "",
+        "stderr": "<browser>:5: IFELSE doesn't like 12 as input\n",
+        "sourceLabel": "<browser>"
+      }
+    }
+  ]
+}
