@@ -58,9 +58,7 @@ CMake actually selected. All three presets receive the SDK's notice.
 Pico 2 W and Pimoroni Pico Plus 2 W also receive [lwIP's notice](https://github.com/lwip-tcpip/lwip/blob/77dcd25a72509eb83f72b033d219b1d40cd8eb95/COPYING)
 and [the CYW43 driver's Raspberry Pi license](https://github.com/georgerobotics/cyw43-driver/blob/055d64274b014dd7b1c2fc94d26e8a18face7124/LICENSE.RP).
 The latter restricts use and redistribution to the specified Raspberry Pi
-semiconductor devices and requires its notice for binaries. The Pimoroni
-TLS preset also receives [mbedTLS's dual-license text](https://github.com/Mbed-TLS/mbedtls/blob/0bebf8b8c7f07abe3571ded48a11aa907a1ffb20/LICENSE);
-Apache-2.0 is an available choice.
+semiconductor devices and requires its notice for binaries. The default device distribution clears the CA bundle and builds the Pimoroni image without Mbed TLS. For a custom HTTPS build, include the [Mbed TLS license](https://github.com/Mbed-TLS/mbedtls/blob/0bebf8b8c7f07abe3571ded48a11aa907a1ffb20/LICENSE) with the notices for your selected roots. Apache-2.0 is available for Mbed TLS.
 
 Commercial release of a UF2 still requires review of the actual linked SDK
 and toolchain runtime components and, for wireless boards, of the radio

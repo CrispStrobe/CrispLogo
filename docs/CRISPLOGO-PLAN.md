@@ -14,7 +14,7 @@ BSD-3-Clause notice. Preserve both notices. The native host build is text-only
 and uses POSIX host facilities. Upstream RP2350 support does not establish a
 Windows, browser, RP2040 or AVR port.
 
-The [example provenance record](EXAMPLE-PROVENANCE.md) identifies the admitted programs, removed ports and artifact-specific terms. Running `./dist.sh` builds a reproducible MIT example ZIP. Use `./dist.sh --device` for local firmware builds. The native and board targets generate help from the fork's original reference. PicoCalc also uses the new 128-glyph font. The [firmware dependency review](EXAMPLE-PROVENANCE.md#runtime-and-board-dependencies) records the additional terms for each target.
+The [example provenance record](EXAMPLE-PROVENANCE.md) identifies the admitted programs, removed ports and artifact-specific terms. Running `./dist.sh` builds a reproducible MIT example ZIP. Use `./dist.sh --device` for local firmware builds. The current Linux and WASM package inventories include the [Tailwind and PCG notices](qualification/2026-12-04-runtime-notices.md). Consumers with the previous WASM pin need a qualified replacement. The native and board targets generate help from the fork's original reference. PicoCalc also uses the new 128-glyph font. The [firmware dependency review](EXAMPLE-PROVENANCE.md#runtime-and-board-dependencies) records the additional terms for each target.
 
 CL00 owns an explicit packaging allowlist and notice inventory, using core,
 selected host/device code and reviewed dependencies only. Excluded inherited

@@ -54,9 +54,6 @@ for preset in $PRESETS; do
             cp "$sdk_path/lib/cyw43-driver/LICENSE.RP" "$notices/cyw43-LICENSE.RP"
             ;;
     esac
-    if [ "$preset" = "pico+2w" ]; then
-        cp "$sdk_path/lib/mbedtls/LICENSE" "$notices/mbedtls.txt"
-    fi
     cp "build-$preset/pico-logo.uf2" "dist/logo-$preset.uf2"
     echo "=== Built dist/logo-$preset.uf2 ==="
 done

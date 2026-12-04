@@ -11,7 +11,7 @@
 
 | Milestone | State | Evidence |
 | --- | --- | --- |
-| CL00 runtime/package admission | Initial six-file host package done; further admission per package | [portable-host receipt](docs/qualification/2026-12-03-portable-host.md) |
+| CL00 runtime/package admission | Reviewed MIT example ZIP, eight-file Linux and 23-file browser package inventories | [portable-host receipt](docs/qualification/2026-12-03-portable-host.md) |
 | CL01 native CLI | Done for Linux x86-64 (text only) | [host guide](docs/HOST-CLI.md) |
 | CL02 hosted sessions | Done for Linux x86-64, serial | [session guide](docs/HOST-SESSIONS.md), [receipt](docs/qualification/2026-12-03-host-sessions.md) |
 | CL03 browser/WASM runtime | Done: 13 real-browser scenarios on Linux Chromium (PR #5, #6) | [harness](docs/BROWSER-HARNESS.md), [record](docs/qualification/2026-12-04-browser.md) |
@@ -36,7 +36,7 @@ cmake --build --preset=host
 File, `--eval` and `--batch` modes stop on uncaught errors, send diagnostics to
 stderr and return a nonzero status. No arguments retain the existing REPL.
 The [host guide](docs/HOST-CLI.md) explains program input, limits, native
-tests and the minimal Linux x86-64 package with MIT/BSD notices. This route is
+tests and the Linux x86-64 package with the project, palette, PCG and littlefs notices. This route is
 text-only; native turtle graphics are CL06. Current Linux builds include the [original command reference](reference/Pico_Logo_Reference.md). The two archived Linux packages that embedded earlier help were withdrawn from the active PRs.
 
 ## Embedding in a hosted application
