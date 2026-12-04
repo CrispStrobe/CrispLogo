@@ -6,6 +6,7 @@ These original regression inputs are covered by the repository MIT license.
 """
 
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -80,6 +81,25 @@ class HostCliTests(unittest.TestCase):
         self.assertIn(b"--eval", result.stdout)
         self.assertIn(b"--batch", result.stdout)
         self.assertEqual(result.stderr, b"")
+
+    def test_original_reference_examples(self):
+        manual = (ROOT / "reference/Pico_Logo_Reference.md").read_text(encoding="utf-8")
+        programs = re.findall(r"^```logo\n(.*?)^```$", manual, re.MULTILINE | re.DOTALL)
+        expected = ["14\n7\n14\n21\n", "[washers 17]\n"]
+        self.assertEqual(len(programs), len(expected))
+        for program, output in zip(programs, expected):
+            with self.subTest(program=program):
+                self.success(self.run_logo("--batch", source=program), output)
+
+    def test_embedded_reference_explains_forward_and_its_alias(self):
+        for name in ("forward", "FD"):
+            with self.subTest(name=name):
+                result = self.run_logo("--eval", 'help "' + name)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stderr, b"")
+                self.assertEqual(b" ".join(result.stdout.split()),
+                                 b"forward :length Travel the given distance along the "
+                                 b"turtle's heading. A lowered pen draws along the path.")
 
     def test_usage_errors_do_not_execute(self):
         for args in [("--unknown",), ("--eval",), ("--batch", "extra"),
