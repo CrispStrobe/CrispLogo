@@ -2,7 +2,7 @@
 
 The [original fixture](../../../../../tests/fixtures/compiler/compact-console.lgo)
 ran as a native static ELF on Linux x86-64. Two clean builds using
-[implementation 54a2868](https://github.com/CrispStrobe/pico-logo/commit/54a2868ad493b8f29c7eddbbe973c3882402485b)
+[reconciled implementation fdba3a0](https://github.com/CrispStrobe/pico-logo/commit/fdba3a0ad9b6029d899b324254c4b85fbb482383)
 produced identical C, object, link map and executable. Each executable was
 moved to a directory named `relocated Größe` and run there. Both wrote
 `5\n40\n007\n9\ndone\n`, matching the file interpreter, with exit status
@@ -66,3 +66,5 @@ python3 scripts/qualify_compact_musl.py \
   --builtins "$MUSL_PROVIDER/lib/llvm-19/lib/clang/19/lib/linux/libclang_rt.builtins-x86_64.a" \
   --readelf /usr/bin/readelf --output compact-musl-replay
 ```
+
+The checked-in ELF inspection omits trailing display padding from readelf.

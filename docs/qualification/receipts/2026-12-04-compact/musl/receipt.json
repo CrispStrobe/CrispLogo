@@ -146,13 +146,13 @@
     "readelf": "GNU readelf (GNU Binutils for Debian) 2.44"
   },
   "tools": {
-    "logoc": "a0ce71062982ecc0eda0156203b1ad753b78d354b61dd8bea562190ff47caaa6",
+    "logoc": "e528f2e4a1734813a4c57c3535ac9835674ba0f993a98c6c17865bf421789b9e",
     "oracle": "8b7ab8d33a0fa181600db76b9212ba2a7327e1c4b40012c5ce7eb44dba88bfa7",
     "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
     "lld": "7a2fd87d82662beac4371a1a21067b37cd4b7d43777aa61c089d85c45f772f6e",
     "readelf": "4a387d80a70e6e97ef940a666fab59d5c38e7cf19ff907192fa983cb8505a7de"
   },
-  "implementation": "54a2868ad493b8f29c7eddbbe973c3882402485b",
+  "implementation": "fdba3a0ad9b6029d899b324254c4b85fbb482383",
   "linuxRunner": "Linux 6.18.64 x86_64",
   "providerPackages": [
     {
