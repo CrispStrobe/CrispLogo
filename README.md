@@ -1,18 +1,30 @@
 # Pico Logo
 
-> This is the `CrispStrobe/pico-logo` fork. The portable Logo work discussed as
-> **CrispLogo** is scoped in [PLAN.md](PLAN.md) and the
-> [portable runtime and compiler roadmap](docs/CRISPLOGO-PLAN.md). The existing
-> PicoCalc implementation and upstream documentation follow below. The native
-> CLI, serial sessions and initial standalone browser runtime are qualified
-> within their documented platform scopes. Consumer integration, desktop
-> graphics and compiler targets retain separate acceptance gates. Portable
-> distributions use an explicit license-reviewed file set; the inherited games/assets are not
-> automatically included by the root MIT license.
+> This is the `CrispStrobe/pico-logo` fork. It turns the PicoCalc interpreter
+> into a portable Logo runtime (discussed as **CrispLogo**) that runs natively,
+> inside host applications and in the browser, with Brickwright as its first
+> consumer. Scope and acceptance gates: [PLAN.md](PLAN.md) and the
+> [portable runtime and compiler roadmap](docs/CRISPLOGO-PLAN.md). The PicoCalc guide below describes the fork's curated device filesystem.
+> The [example provenance record](docs/EXAMPLE-PROVENANCE.md) identifies the programs we can ship and the upstream material removed.
+
+## Fork status — 2026-12-04
+
+| Milestone | State | Evidence |
+| --- | --- | --- |
+| CL00 runtime/package admission | Initial six-file host package done; further admission per package | [portable-host receipt](docs/qualification/2026-12-03-portable-host.md) |
+| CL01 native CLI | Done for Linux x86-64 (text only) | [host guide](docs/HOST-CLI.md) |
+| CL02 hosted sessions | Done for Linux x86-64, serial | [session guide](docs/HOST-SESSIONS.md), [receipt](docs/qualification/2026-12-03-host-sessions.md) |
+| CL03 browser/WASM runtime | Done: 13 real-browser scenarios on Linux Chromium (PR #5, #6) | [harness](docs/BROWSER-HARNESS.md), [record](docs/qualification/2026-12-04-browser.md) |
+| CL04 Brickwright integration | Package admitted with exact asset identity ([Brickwright #2208](https://github.com/CrispStrobe/brickwright/pull/2208)); the Code/Controller run journey is not yet done | — |
+| CL05 source stepping | Not started; the consumer-side contract now exists (see below) | — |
+| CL08 compatibility corpus | In review: nameless `TO` title fix ([#7](https://github.com/CrispStrobe/pico-logo/pull/7)), first three MIT PLE fixtures and a `FOR` bound repair ([#8](https://github.com/CrispStrobe/pico-logo/pull/8), stacked on #7) | linked from each PR |
+| CL06–CL07, CL09–CL13 | Planned | [roadmap](docs/CRISPLOGO-PLAN.md) |
+
+"Done" means qualified within the named platform scope only. Other operating
+systems, browser engines, boards and the Brickwright profile each need their
+own results; see the platform table in the roadmap.
 
 ## Portable host CLI
-
-The fork now adds explicit native source execution:
 
 ```sh
 cmake --preset=host
@@ -24,8 +36,8 @@ cmake --build --preset=host
 File, `--eval` and `--batch` modes stop on uncaught errors, send diagnostics to
 stderr and return a nonzero status. No arguments retain the existing REPL.
 The [host guide](docs/HOST-CLI.md) explains program input, limits, native
-tests and the minimal Linux x86-64 package with MIT/BSD notices. This first
-host route is text-only. The separately qualified browser route is described below.
+tests and the minimal Linux x86-64 package with MIT/BSD notices. This route is
+text-only; native turtle graphics are CL06. Existing Linux executables incorporate reference-derived help. See the [distribution review](docs/EXAMPLE-PROVENANCE.md#other-inherited-material) before redistributing earlier binaries.
 
 ## Embedding in a hosted application
 
@@ -48,27 +60,54 @@ is owned by the parent, with worker replacement, native run IDs and separate
 console, turtle and message budgets. The package uses only selected runtime
 files, reviewed notices and an original square example.
 
-The initial standalone CL03 scope is merged in
-[PR #5](https://github.com/CrispStrobe/pico-logo/pull/5). All **13 real-browser
-scenarios passed** in Linux Chromium 151.0.7922.34 against an extracted,
-relocated package, including rendered turtle pixels, infinite-loop Stop,
-immediate restart and stale-message refusal. The
+All **13 real-browser scenarios passed** in Linux Chromium 151.0.7922.34
+against an extracted, relocated package, including rendered turtle pixels,
+infinite-loop Stop, immediate restart and stale-message refusal. The
 [qualification record](docs/qualification/2026-12-04-browser.md) identifies
 the tested source, [176,423-byte package](docs/qualification/receipts/2026-12-04-browser/pico-logo-browser-7b9519e.tar.gz),
-hashes, screenshot and successful native/Node/package checks.
+hashes, screenshot and successful native/Node/package checks. 
 
 The later CL08 package passed the same 13 scenarios in Linux Chromium and
 Firefox. It also runs two of the three unchanged MIT examples from Ray Toal's
 PLE collection, including the program that enumerates all 16 Pythagorean
 triples through 40. The clock example reaches an `IFELSE` branch outside the
 Pico dialect. The [CL08 receipt](docs/qualification/2026-12-04-ple.md)
-contains the browser and Linux CLI downloads, exact source and results.
+contains the browser download, Linux CLI package digest, tested source and results.
 
 Serve the extracted package over local HTTP as described in the
-[harness guide](docs/BROWSER-HARNESS.md). Installed PWA caching and the
-Brickwright Code/Controller journey have separate acceptance criteria.
-[Brickwright PR #2208](https://github.com/CrispStrobe/brickwright/pull/2208)
-stages the earlier qualified CL03 archive.
+[harness guide](docs/BROWSER-HARNESS.md). It makes no external package
+requests. Installed PWA caching and Safari still need qualification.
+
+## Brickwright integration
+
+Brickwright pins this package by archive hash and preserves its notices
+([#2208](https://github.com/CrispStrobe/brickwright/pull/2208)). A Brickwright
+Logo profile is not yet marked available. That still needs CL04: authored Logo
+in the Code tab, turtle output in the Controller, Run/Stop ownership,
+save/reopen and rendered checks.
+
+**Debugging (CL05).** Brickwright's Code tab now has a shared source-debug
+contract, first implemented for authored C on its 8051 emulator
+([Brickwright #2230](https://github.com/CrispStrobe/brickwright/pull/2230),
+[contract](https://github.com/CrispStrobe/brickwright/blob/feat/code-ide-source-debug/docs/CODE-IDE.md#source-level-debugging)).
+Code shows gutter breakpoints, the current line, statement/line steps with
+step into/over/out, Run to cursor and a named reason for each stop. To join
+it, an interpreter must supply three things from the program it is actually
+running:
+
+- **Source spans for executable units.** Each Logo instruction or procedure
+  call it can stop before is tied to the exact source text it was read from.
+  Lines with no executable unit must be reported as such, not guessed.
+- **A real suspension point at those units.** Execution must pause there and
+  resume the same activation later, under the parent's Stop. Posting "now at
+  line 12" from a worker that keeps running is not enough, because it will
+  already be past line 12.
+- **Procedure activations** (with dynamic-scope variable bindings), so step
+  over/out and frames have a meaning, and errors name their source.
+
+Brickwright supplies the editor, breakpoint bindings, stop identity and the
+step rules (statement vs line, into/over/out). Logo-specific evidence stays in
+this runtime.
 
 ## Upstream PicoCalc overview
 
@@ -99,16 +138,14 @@ the [Pico Logo Reference](reference/Pico_Logo_Reference.md).
 
 ## Install
 
-1. Download the UF2 for your board and the `logo.img` file from the
-   [Releases](https://github.com/BlairLeduc/pico-logo/releases) page.
+1. Build the fork with [`./dist.sh`](CONTRIBUTING.md#distsh). Use `dist/logo.img` and the `dist/logo-*.uf2` for your board.
 2. Copy `logo.img` to the root of an SD card and insert it into the PicoCalc.
 3. With the PicoCalc off, hold the BOOTSEL button (reachable through the back)
    while plugging a USB cable into the Pico's USB port — the one nearest the
    bottom of the device.
 4. Release BOOTSEL once `RPI-RP2` appears as a drive, and drag the UF2 onto it.
 5. Unplug, turn the PicoCalc on, and at the prompt run `.restore "/sd/logo.img`
-   to lay down the factory filesystem — the games, demos, samples and editor
-   themes described below.
+   to install the curated filesystem described below.
 
 ```
 Copyright 2025-2026 Blair Leduc
@@ -170,10 +207,7 @@ every palette slot is yours to change with `setpalette`/`palette`/
 - `refresh`/`refreshmode`/`sync` for hand control over when the screen is
   redrawn, which is what makes a smooth game frame possible.
 
-### Eight turtles, and games
-
-<!-- SHOT: game -->
-![Asteroids running on the PicoCalc](assets/asteroids.jpg)
+### Eight turtles
 
 There are eight live turtles. `tell`, `ask`, `each` and `who` address them
 individually or as a set; each can wear a bitmap or full-colour **costume**,
@@ -208,9 +242,7 @@ talking.
 A full-screen editor for procedures, variables and files (`edit`, `edall`,
 `edn`, `editfile`), with Logo syntax highlighting — keywords, procedure names,
 variables, strings, numbers, comments, and rainbow bracket-depth colouring —
-plus incremental search and replace. Nine colour themes ship with it
-(Dracula, Monokai, One Dark, Ayu, Cobalt2, GitHub, Dark+, and more); load one
-with `load "/themes/dracula.theme`.
+plus incremental search and replace. The editor has a built-in palette. Logo programs can customise it with `setpalette`.
 
 `setvimode true` turns on a modal vi layer over the same editor: operators and
 motions with counts, text objects (`diw`, `ci[`, `da(` — the group is the unit
@@ -263,32 +295,9 @@ the bootloader so the next UF2 is a drag away.
 
 ## What comes on the device
 
-`.restore` lays all of this into the filesystem:
+Load `"/games/parcel` for a short text game. Four parcels arrive in order. Choose a shelf for each parcel and try to finish with equal weights. Enter `parcel` to play again. On the desktop the same file runs with `./build-host/logo logo/games/parcel`.
 
-**Games** (`/games`) — every one written in Logo, and readable with `po`:
-
-| Game | What it is |
-|---|---|
-| `asteroids` | The 1979 vector arcade game, drawn as vectors: `fd`/`rt` with the pen down *is* a display list. Rocks, splitting, a shooting saucer, hyperspace, the heartbeat that speeds up as the board thins, and a top-ten score table that survives the power switch. |
-| `battlezone` | The 1980 vector tank game, in 3D: a wireframe plain that wraps, cubes and pyramids projected from four ground columns each, a mountain range and a crescent moon at infinity, and two treads on four keys -- `1`/`Q` the left tread, `0`/`P` the right, one key per tread per direction the way the cabinet's two sticks worked. Four enemies come at you in turn -- a tank, a missile that kills by arriving, a supertank and a saucer worth 5,000 -- and being hit shatters the periscope until your next tank. Radar, an engine idle that revs with the treads, an alarm whose tempo closes as the enemy does, and a top-ten score table. Steer with the arrows or with one key per tread, whichever suits — `C` on the title screen picks. Needs the fast clock: it asks the board for 300 MHz and says so rather than playing badly if the board will not take it. |
-| `berzerk` | The 1980 raster arcade game, drawn back as vectors: a five-by-three grid of electrified rooms, robots that talk before they die, and Evil Otto — the smiley face that walks through walls and gets faster the longer you stay in a room. Speaks through the built-in synthesizer, the way the Vectrex port did. |
-| `daggorath` | The 1982 first-person dungeon crawl, ported from its original 6809 source: a wireframe maze seen from inside it, drawn one visible wall at a time, that keeps moving while you type — creatures walk, your torch burns down and your heart beats whether or not you've decided what to do next. Turn-driven rather than a frame loop, the first game in the tree that is. Needs a Pico 2 W or Pico Plus 2 W (not the Pico 2) and the fast clock. |
-| `temple` | The Snake Temple, after RAX's Oric BASIC 10-liner: a dark labyrinth crawl drawn entirely on the text screen -- no turtle, no sprites, no tiles, just `setcursor` and `type`. |
-| `ttt` | Tic-tac-toe, for a quieter afternoon. |
-
-**Demos** (`/demos`) — `graphics` is a tour of sprites, stamped scenery,
-collision and animation; `sound` is a tour of the synthesizer. Both are written to be
-read as much as run, and every scene is a procedure you can call on its own.
-
-**Samples** (`/samples`) — `stars` is a short drawing; `webturtle` drives the
-turtle from a phone browser; `xkcd2601` is the full transcription of xkcd
-#2601, "Instructions".
-
-**Tools** — `pfs`, the Pico Logo File Server: browse, download, upload and
-delete files over WiFi from a browser or `curl`. `ping` for reachability, and
-`migrate` for moving directories around.
-
-**Themes** (`/themes`) — nine editor colour schemes.
+The restore image includes the `graphics` and `sound` demonstrations, the `hello`, `square`, `stars` and `webturtle` samples, and the `pfs`, `network/ping` and `tools/migrate` utilities. Networking examples require a compatible wireless board. [Image contents and source licenses](docs/EXAMPLE-PROVENANCE.md) lists the reviewed files and the historical games.
 
 
 ## Which board is inside your PicoCalc?

@@ -142,6 +142,10 @@ Those system libraries are recorded from the ELF file and are **not shipped**
 in the archive. This is not a statically self-contained binary, a complete
 toolchain/system-library license audit, or a minimum-glibc portability claim.
 
+## Generated native help
+
+The native executable embeds descriptions extracted from the language reference. Its six-file archive inventory cannot establish the origin of those embedded words. The [example and manual review](EXAMPLE-PROVENANCE.md#other-inherited-material) records identified Berkeley- and Apple-derived passages, the current replacements and the outstanding review of other manual sections. Earlier builds retain their original help bytes. Treat their test receipts as execution evidence. Commercial redistribution of the complete native help still requires review.
+
 ## Verification
 
 ```sh

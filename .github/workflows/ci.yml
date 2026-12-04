@@ -4,13 +4,15 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 jobs:
   host:
+    if: ${{ github.event.action != 'labeled' }}
     name: Host tests + e2e
     runs-on: ubuntu-latest
     steps:
@@ -60,6 +62,7 @@ jobs:
           retention-days: 14
 
   firmware:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:firmware')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:firmware')) }}
     name: Firmware (${{ matrix.preset }})
     runs-on: ubuntu-latest
     strategy:
@@ -92,6 +95,7 @@ jobs:
           cmake --build --preset='${{ matrix.preset }}'
 
   reference:
+    if: ${{ github.event.action != 'labeled' }}
     name: Reference link check
     runs-on: ubuntu-latest
     steps:

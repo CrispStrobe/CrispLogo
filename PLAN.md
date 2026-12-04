@@ -19,15 +19,15 @@ text interpreter, not a desktop graphics runtime or a Logo compiler.
 
 | ID | Scoped item | Status / next acceptance |
 | --- | --- | --- |
-| CL00 | Source, dependency and distribution admission | Initial Linux package implemented in PR #2. Fixed six-file inventory, MIT/BSD notices, original example and hashes; excluded inherited assets. Full SDK/other-target admission remains open. |
+| CL00 | Source, dependency and distribution admission | Initial Linux package implemented in PR #2. Fixed six-file inventory, MIT/BSD notices, original example and hashes; excluded inherited assets. The [device image review](docs/EXAMPLE-PROVENANCE.md) pins the programs staged for PicoCalc restore. Full SDK and native help review remain open. |
 | CL01 | Native command-line execution | Initial Linux implementation in PR #2. File/eval/batch inputs, separate program input, nonzero failures and deterministic startup; 39 actual-process tests pass. See [host guide](docs/HOST-CLI.md). |
 | CL02 | Portable host/session boundary | Initial Linux hosted session implementation in PR #4. Fresh serial runs, tagged callbacks, latched Stop, resource limits and cleanup; see [session contract](docs/HOST-SESSIONS.md) and [qualification](docs/qualification/2026-12-03-host-sessions.md). |
 | CL03 | Browser/WASM interpreter | Initial standalone Linux Chromium scope qualified and merged in PR #5: 13/13 real-browser scenarios, pinned WASM and admitted package. See [receipt](docs/qualification/2026-12-04-browser.md) and [guide](docs/BROWSER-HARNESS.md). The [CL08 build](docs/qualification/2026-12-04-ple.md) passed the same 13 scenarios in Linux Chromium and Firefox. |
-| CL04 | Brickwright Code and turtle integration | The exact CL03 package is staged in [Brickwright PR #2208](https://github.com/CrispStrobe/brickwright/pull/2208). Code/Controller integration follows admission and reconciliation of the shared Code lanes. Authored source, import/export, examples, save/reopen and rendered Run/Stop remain consumer gates; no available profile is claimed. |
+| CL04 | Brickwright Code and turtle integration | [Brickwright #2208](https://github.com/CrispStrobe/brickwright/pull/2208) pins the supplier package. Next is Code/Controller integration after reconciling active shared Code lanes. Authored source, import/export, examples, save/reopen and rendered Run/Stop remain consumer gates; no available profile is claimed. |
 | CL05 | Source stepper/debugger | Planned. Procedure/source locations, step/continue/breakpoints and variable inspection, with cancellation and Code-tab acceptance. |
 | CL06 | Native graphics and application bundles | Planned. SDL-based turtle/input/audio adapter and relocatable packages; qualify each OS/architecture separately. |
 | CL07 | GPIO, sensors and robots | Planned. Capability-based host operations, simulator tests, then separately measured firmware/device paths. |
-| CL08 | Dialect compatibility and corpus curation | B110 title-line handling implemented in [PR #7](https://github.com/CrispStrobe/pico-logo/pull/7). The REPL, loader, editor, batch host and WASM reject a missing name on the opening line. [PR #8](https://github.com/CrispStrobe/pico-logo/pull/8) admits three unchanged MIT PLE examples and repairs word-valued `FOR` bounds (B117). Two programs match their output oracles. The third has a documented `IFELSE` dialect exclusion. See the [receipt](docs/qualification/2026-12-04-ple.md). |
+| CL08 | Dialect compatibility and corpus curation | [Upstream program review](docs/EXAMPLE-PROVENANCE.md) covers games, demos and samples. [PR #7](https://github.com/CrispStrobe/pico-logo/pull/7) repairs B110 title-line handling across the REPL, loader, editor, batch host and WASM. [PR #8](https://github.com/CrispStrobe/pico-logo/pull/8) admits three unchanged MIT PLE fixtures and repairs word-valued `FOR` bounds (B117). Two programs match their output oracles. The third has a documented `IFELSE` dialect exclusion. |
 | CL09 | Standalone executable bundling | Planned. Package source plus interpreter with reproducible identity; distinguish bundling from Logo compilation. |
 | CL10 | Logo-to-JavaScript compiler experiment | Planned design gate. Explicit subset and semantics, diagnostics for unsupported constructs, differential execution. |
 | CL11 | Logo-to-C compiler experiment | Planned design gate. C99 output, defined runtime/ABI and subset; no claim that ACK/BASIC backends already compile Logo. |
@@ -137,5 +137,5 @@ This closes the initial CL03 standalone scope: a single-turtle window-mode
 runtime served from local HTTP with all package requests local. It does not
 qualify Firefox, Safari, installed PWA/offline caching, native desktop graphics
 or physical board execution. Brickwright's earlier documentation PR #2198 is
-also merged. CL04 starts with exact package admission; its shared Code UI,
+also merged. Brickwright has since admitted the exact package in #2208. Its shared Code UI,
 persistence and Controller journey still require their own qualification.

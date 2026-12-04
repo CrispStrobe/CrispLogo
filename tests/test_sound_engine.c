@@ -79,30 +79,25 @@ static int peak_of_one_block(void)
 // board's 150 MHz clock -- so a note shorter than that has exactly one
 // block in which to be heard. B99: the block that retired the note also
 // stepped the envelope, and the retirement went first, so the attack never
-// ran and the note came out at amplitude zero. Every percussive effect in
-// the ROM's sound table is written this way (SOUNDS.ASM starts its sounds
-// at full amplitude and lets the envelope generator fall), which is why
-// Daggorath's KLINK, CLANK, CHUCK and all three KLANKs were silent while
-// the 83 ms WHOOSH beside them was not.
+// ran and the note came out at amplitude zero.
 void test_a_note_shorter_than_a_refill_block_is_still_heard(void)
 {
     TEST_ASSERT_TRUE_MESSAGE(g_block_us > 1000,
                              "the block is under a millisecond; this test proves nothing");
 
-    sound_env(1, 0, 0, 15, 107); // Daggorath's KLINK: instant rise, long fall
-    sound_gate(1, 3174, 1, 15);
+    sound_env(1, 0, 0, 15, 70);
+    sound_gate(1, 880, 1, 15);
 
     TEST_ASSERT_GREATER_THAN_INT_MESSAGE(0, peak_of_one_block(),
                                          "a one-millisecond note made no sound at all");
 }
 
 // ...and it goes on sounding through its release, rather than being cut off
-// with the gate. A 1 ms gate and a 107 ms release is 107 ms of audible
-// note: about thirty blocks, and the amplitude falls the whole way.
+// with the 1 ms gate. A 70 ms release spans about twenty blocks.
 void test_a_percussive_note_falls_through_its_release(void)
 {
-    sound_env(1, 0, 0, 15, 107);
-    sound_gate(1, 3174, 1, 15);
+    sound_env(1, 0, 0, 15, 70);
+    sound_gate(1, 880, 1, 15);
 
     const int first = peak_of_one_block();
     TEST_ASSERT_GREATER_THAN_INT(0, first);
@@ -114,8 +109,8 @@ void test_a_percussive_note_falls_through_its_release(void)
         blocks++;
     }
     TEST_ASSERT_LESS_THAN_INT_MESSAGE(200, blocks, "the note never ended");
-    // 107 ms of release at ~3.5 ms a block, plus the block the gate held.
-    TEST_ASSERT_INT_WITHIN_MESSAGE(4, 32, blocks, "the release was not 107 ms long");
+    // 70 ms of release at ~3.5 ms a block, plus the block the gate held.
+    TEST_ASSERT_INT_WITHIN_MESSAGE(4, 21, blocks, "the release was not 70 ms long");
     TEST_ASSERT_LESS_THAN_INT_MESSAGE(first, last, "the note did not fade");
 }
 
@@ -142,7 +137,7 @@ void test_a_note_longer_than_a_block_holds_for_its_whole_duration(void)
 // gates the voice off, and the shortest possible rest must not click.
 void test_a_short_rest_makes_no_sound(void)
 {
-    sound_env(1, 0, 0, 15, 107);
+    sound_env(1, 0, 0, 15, 70);
     sound_gate(1, 0, 1, 15);
 
     TEST_ASSERT_EQUAL_INT_MESSAGE(0, peak_of_one_block(), "a rest made a noise");

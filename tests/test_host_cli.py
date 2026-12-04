@@ -47,6 +47,33 @@ class HostCliTests(unittest.TestCase):
         path.write_bytes(text.encode() if isinstance(text, str) else text)
         return path
 
+    def test_curated_startup_loads_alongside_builtin_sort(self):
+        self.write_source((ROOT / "logo/startup").read_bytes(), "startup")
+        source = (
+            'setprefix ".\nload "startup\n'
+            'print divisor? 4 20\n'
+            'print divisor? 4 22\n'
+            'show insert "b [a c]\n'
+            'show sort.into [red blue] [green]\n'
+            'show sort [9 1 2]\n'
+        )
+        self.success(self.run_logo("--eval", source),
+                     "true\nfalse\n[a b c]\n[blue green red]\n[1 2 9]\n")
+
+    def test_parcel_example(self):
+        game = ROOT / "logo/games/parcel"
+        for choices, ending in [
+            ("Blue\ngold\ngold\nblue\n", "Blue 7 Gold 7\nBalanced delivery!\n"),
+            ("blue\nblue\nblue\nblue\n", "Blue 14 Gold 0\nUneven delivery.\n"),
+            ("violet\n", "Delivery ended. Enter parcel to start again.\n"),
+            ("", "Delivery ended.\n"),
+        ]:
+            with self.subTest(choices=choices):
+                result = self.run_logo(game, source=choices)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stderr, b"")
+                self.assertTrue(result.stdout.decode().endswith(ending), result.stdout)
+
     def test_help(self):
         result = self.run_logo("--help")
         self.assertEqual(result.returncode, 0)

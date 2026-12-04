@@ -96,100 +96,20 @@ add_logo_test(test_graphics_demo)
 target_compile_definitions(test_graphics_demo PRIVATE
     GRAPHICS_DEMO_SOURCE="${CMAKE_SOURCE_DIR}/logo/demos/graphics")
 
-add_logo_test(test_xkcd2601)
-target_compile_definitions(test_xkcd2601 PRIVATE
-    XKCD2601_SOURCE="${CMAKE_SOURCE_DIR}/logo/samples/xkcd2601")
-
-# Asteroids (P11), M4: rocks, ship, shots, lives, the saucer and the sound. The
-# game is pure Logo -- the file loads and its init path runs on the mock, and
-# wrap, slot allocation, the split table and the outline walks are checked
-# directly. The frame budget itself needs a board (tests/logo/p11m4).
-add_logo_test(test_asteroids)
-target_compile_definitions(test_asteroids PRIVATE
-    ASTEROIDS_SOURCE="${CMAKE_SOURCE_DIR}/logo/games/asteroids"
-    P11M4_SOURCE="${CMAKE_SOURCE_DIR}/tests/logo/p11m4")
-
-# The P11 M0 timing harness, which decided how an Asteroids frame gets erased.
-# A separate binary from test_asteroids because both Logo files define `place`
-# and `draw.rock`, and the harness has to keep the shape it was measured in.
-add_logo_test(test_p11rocks)
-target_compile_definitions(test_p11rocks PRIVATE
-    P11ROCKS_SOURCE="${CMAKE_SOURCE_DIR}/tests/logo/p11rocks")
-
-add_logo_test(test_p13m0)
-target_compile_definitions(test_p13m0 PRIVATE
-    P13M0_SOURCE="${CMAKE_SOURCE_DIR}/tests/logo/p13m0")
-
-# Dungeons of Daggorath (P17), M0: the harness, and the three questions --
-# which of section 6.3's list walks, does the fade land, does 1.25x land,
-# does the board take `hw.setcpu "fast`. What the host can check is that the
-# three walks agree (a "fastest" one that draws nothing is not a result) and
-# that the transform matches section 6.2's hand-worked numbers. The gate
-# itself -- a worst-case redraw under 100 ms at 300 MHz -- needs a board
-# (tests/logo/p17m0).
-add_logo_test(test_p17m0)
-target_compile_definitions(test_p17m0 PRIVATE
-    P17M0_SOURCE="${CMAKE_SOURCE_DIR}/tests/logo/p17m0")
-
-# Berzerk (P15), M0: the measurement harness that decides section 3's erase
-# strategy and reads section 15's frame budget off a board. What the host can
-# check is that the room generator reproduces, that `IQ` clears the right bits
-# and that the scene holds still -- the last of which the erase comparison
-# rests on and no board can see.
-add_logo_test(test_p15m0)
-target_compile_definitions(test_p15m0 PRIVATE
-    P15M0_SOURCE="${CMAKE_SOURCE_DIR}/tests/logo/p15m0")
-
-# Battlezone (P13), M1: the world, the camera, the treads, the horizon and the
-# gunsight. The game is pure Logo -- what the host can check is that the
-# projection is RIGHT, which is the half of this milestone a board cannot see.
-# The frame budget itself needs a board (tests/logo/p13m0).
-add_logo_test(test_battlezone)
-target_compile_definitions(test_battlezone PRIVATE
-    BATTLEZONE_SOURCE="${CMAKE_SOURCE_DIR}/logo/games/battlezone")
-
-# Berzerk (P15), M1: the room. The game is pure Logo -- what the host can check
-# is that the maze is a FUNCTION of the room coordinates, which is the half of
-# this milestone a board cannot see, and that the drawn walls and the wall masks
-# describe the same maze. What a room costs was measured by M0 on a board
-# (tests/logo/p15m0).
-add_logo_test(test_berzerk)
-target_compile_definitions(test_berzerk PRIVATE
-    BERZERK_SOURCE="${CMAKE_SOURCE_DIR}/logo/games/berzerk")
-
-# Dungeons of Daggorath (P17), M1: the dungeon and the view. The game is
-# pure Logo, and the maze is generated into the game file itself, so loading
-# it is the whole setup -- no data file, no mock filesystem. What the host
-# can check is the generated block (five levels of the right shape), the
-# transform (M0-confirmed numbers), the cell's side-code extraction and
-# stepping, the forward view stopping at a wall, the level colours, the fade
-# table, MOVE/TURN legality, and the procedure-table budget. The redraw
-# timing needs a board (tests/logo/p17m0, already run at M0); the mazes
-# themselves are gated against the published maps by the generator.
-add_logo_test(test_daggorath)
-target_compile_definitions(test_daggorath PRIVATE
-    DAGGORATH_SOURCE="${CMAKE_SOURCE_DIR}/logo/games/daggorath")
-
 # P10 M0 interpreter throughput benchmark -- repeatable baseline plus a
 # regression guard on relative numbers (interpreter-throughput-design.md §6).
-# P14 M1 added the two vector-game subjects (Asteroids, Battlezone) that
-# replace Galaxian/Invaders/Trails as those get removed (M2-M4).
 add_logo_test(test_bench_throughput)
 target_compile_definitions(test_bench_throughput PRIVATE
-    ASTEROIDS_SOURCE="${CMAKE_SOURCE_DIR}/logo/games/asteroids"
-    BATTLEZONE_SOURCE="${CMAKE_SOURCE_DIR}/logo/games/battlezone"
     P10M0_SOURCE="${CMAKE_SOURCE_DIR}/tests/logo/p10m0"
     # Every BENCH line is written here as well as to the terminal, so the
     # numbers can be pasted into a design doc instead of read off a screen.
     BENCH_REPORT="${CMAKE_BINARY_DIR}/bench-throughput.txt")
 
-# The Snake Temple -- the one game that is pure text screen. Its test loads the
-# program (proving it parses and that no procedure name collides with a
-# primitive), checks the generated maze as data, calls the rules that a random
-# bite makes untestable through the loop, and drives the loop with held keys.
-add_logo_test(test_temple)
-target_compile_definitions(test_temple PRIVATE
-    TEMPLE_SOURCE="${CMAKE_SOURCE_DIR}/logo/games/temple")
+add_logo_test(test_optional_turtle_trails)
+target_compile_definitions(test_optional_turtle_trails PRIVATE
+    MOCK_FILE_SIZE=65536
+    TRAILS_SOURCE="${CMAKE_SOURCE_DIR}/examples/optional/turtle-trails/trails")
+set_tests_properties(test_optional_turtle_trails PROPERTIES TIMEOUT 60)
 
 # File-server example test — loads logo/pfs into the interpreter and
 # drives real HTTP requests through the mock connection. The source path is
@@ -483,3 +403,10 @@ add_executable(test_host_session test_host_session.c unity.c)
 target_link_libraries(test_host_session PRIVATE logo_session)
 add_test(NAME test_host_session COMMAND test_host_session)
 set_tests_properties(test_host_session PROPERTIES TIMEOUT 20)
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME test_device_image_admission
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_device_image.py)
+add_test(NAME test_device_image_roundtrip
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_device_image.py
+            --round-trip $<TARGET_FILE:mklfsimg> $<TARGET_FILE:test_mklfsimg>)
