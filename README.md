@@ -57,11 +57,18 @@ immediate restart and stale-message refusal. The
 the tested source, [176,423-byte package](docs/qualification/receipts/2026-12-04-browser/pico-logo-browser-7b9519e.tar.gz),
 hashes, screenshot and successful native/Node/package checks.
 
+The later CL08 package passed the same 13 scenarios in Linux Chromium and
+Firefox. It also runs two of the three unchanged MIT examples from Ray Toal's
+PLE collection, including the program that enumerates all 16 Pythagorean
+triples through 40. The clock example reaches an `IFELSE` branch outside the
+Pico dialect. The [CL08 receipt](docs/qualification/2026-12-04-ple.md)
+contains the browser and Linux CLI downloads, exact source and results.
+
 Serve the extracted package over local HTTP as described in the
-[harness guide](docs/BROWSER-HARNESS.md). It makes no external package requests;
-installed PWA caching and other browser engines still need qualification.
-Brickwright package admission and its Code/Controller journey are the next
-consumer stage; an available Brickwright Logo profile is not yet claimed.
+[harness guide](docs/BROWSER-HARNESS.md). Installed PWA caching and the
+Brickwright Code/Controller journey have separate acceptance criteria.
+[Brickwright PR #2208](https://github.com/CrispStrobe/brickwright/pull/2208)
+stages the earlier qualified CL03 archive.
 
 ## Upstream PicoCalc overview
 

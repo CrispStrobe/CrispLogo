@@ -4396,3 +4396,15 @@ explicitly named `end` can have a body and its own terminator. A line containing
 The [B110 qualification](qualification/2026-12-04-procedure-titles.md) identifies
 the original failing binaries and the clean corrected build. Existing CL03
 consumers can continue to identify their precise package by its published hash.
+
+## 2026-12-04 — First CL08 public compatibility fixtures and FOR word bounds
+
+[PR #8](https://github.com/CrispStrobe/pico-logo/pull/8) admits the three
+MIT-licensed FMSLogo programs in the pinned PLE directory for testing.
+`hello.lgo` prints its greeting. `triple.lgo` exposed B117 when an inner
+loop read its outer loop's counter as a bound. The corrected evaluator
+runs word or list bounds in the caller's scope, without spending a workspace
+cell on each word evaluation. The unmodified program produces all 16 ordered
+triples through 40. `clockhands.lgo` is recorded as a dialect exclusion at
+its first scalar `IFELSE` branch. The [receipt](qualification/2026-12-04-ple.md)
+links the independent oracles, runtime results and scope of this small corpus.
