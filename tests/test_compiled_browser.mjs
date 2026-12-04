@@ -1,0 +1,159 @@
+// Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
+// Run standalone compiled applications in a browser worker and render their actual SVGs.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {dirname, join} from 'node:path';
+import {parseArgs} from 'node:util';
+
+const {values} = parseArgs({options: {
+  modules: {type: 'string'}, engine: {type: 'string', default: 'chromium'},
+  browser: {type: 'string'}, report: {type: 'string'}
+}});
+if (!values.modules || !['chromium', 'firefox'].includes(values.engine)) {
+  throw Error('Use --modules DIR [--engine chromium|firefox] [--browser EXECUTABLE] [--report FILE]');
+}
+const consoleCases = {
+  'archived-hello': [0, 'Hello from Pico Logo\n', ''],
+  'literal-lists': [0, 'Words [007 :ref] "099 []\n\ntrue\nfalse\n', ''],
+  'semantics': [0, '5\n90\n0\n-1\n120\n9\n3\ndone\n', ''],
+  'predicates': [0, '3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n', ''],
+  'runtime-error': [1, 'before\n', "program.lgo:2:9: Can't divide by zero\n"],
+  'cancel-restart': [0, 'start\nstart\ndone\n', '']
+};
+async function fixture(name) {
+  return JSON.parse(await readFile(new URL('./fixtures/compiler/' + name, import.meta.url), 'utf8'));
+}
+const drawings = {
+  'archived-square': {
+    segments: [[0,0,0,80],[0,80,80,80],[80,80,80,0],[80,0,0,0]], console: 'Square complete\n',
+    ink: [[320,200],[360,160],[400,200],[360,240]], blank: [[360,200],[420,200]]
+  },
+  'turtle-reset': {segments: (await fixture('turtle-reset.json')).visible_segments, console: '',
+    ink: [[320,236]], blank: [[325,235]]},
+  'turtle-svg': {segments: (await fixture('squares-trace.json')).segments, console: '',
+    ink: [[380,230],[400,230]], blank: [[390,219]]}
+};
+
+// The normal ES module runs inside a dedicated worker. Overall deadlines belong to its parent.
+async function workerMessage({data}) {
+  try {
+    const {runCompiledLogo} = await import('./browser_wasi.mjs');
+    const bytes = new Uint8Array(await (await fetch('./' + data.name + '.wasm')).arrayBuffer());
+    async function observe(input, options) {
+      const {status, stdout, stderr} = await runCompiledLogo(input, options);
+      if (!(stdout instanceof Uint8Array) || !(stderr instanceof Uint8Array)) throw Error('Expected byte streams');
+      const decoder = new TextDecoder('utf-8', {fatal: true});
+      return [status, decoder.decode(stdout), decoder.decode(stderr)];
+    }
+    if (data.mode === 'repeat') {
+      const module = await WebAssembly.compile(bytes);
+      postMessage({value: [await observe(module), await observe(module)]});
+    } else if (data.mode === 'imports') {
+      // Keep the executable intact apart from the WASI namespace. This module
+      // compiles and still exports its real memory and _start entry point.
+      const namespace = new TextEncoder().encode('wasi_snapshot_preview1');
+      const index = bytes.findIndex((_, start) => namespace.every((b, i) => bytes[start+i] === b));
+      if (index < 0) throw Error('Fixture has no WASI namespace');
+      bytes[index + namespace.length - 1] = 88;
+      const module = await WebAssembly.compile(bytes);
+      postMessage({value: await observe(module)});
+    } else {
+      postMessage({value: await observe(bytes, data.options)});
+    }
+  } catch (error) {
+    postMessage({error: String(error.message || error)});
+  }
+}
+
+const origin = 'http://127.0.0.1';
+const assets = new Map([
+  ['/', ['text/html', '<!doctype html><title>Compiled Logo browser test</title>']],
+  ['/run.mjs', ['text/javascript', 'self.onmessage = ' + workerMessage.toString()]],
+  ['/browser_wasi.mjs', ['text/javascript', await readFile(new URL('../examples/compiler/browser_wasi.mjs', import.meta.url))]]
+]);
+const report = {engine: values.engine, modules: {}, drawings: {}};
+for (const name of [...Object.keys(consoleCases), ...Object.keys(drawings)]) {
+  const bytes = await readFile(join(values.modules, name + '.wasm'));
+  assets.set('/' + name + '.wasm', ['application/wasm', bytes]);
+  report.modules[name] = {bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex')};
+}
+const playwright = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const browser = await playwright[values.engine].launch({headless: true, executablePath: values.browser});
+try {
+  report.version = browser.version();
+  const context = await browser.newContext({serviceWorkers: 'block'});
+  await context.route('**/*', async route => {
+    const url = new URL(route.request().url());
+    const asset = url.origin === origin && assets.get(url.pathname);
+    if (asset) await route.fulfill({contentType: asset[0], body: asset[1]});
+    else await route.abort();
+  });
+  const page = await context.newPage();
+  await page.goto(origin);
+  // One owned worker handles all calls, including the run following rejection.
+  await page.evaluate(() => { globalThis.logoWorker = new Worker('./run.mjs', {type: 'module'}); });
+  const run = (name, mode, options) => page.evaluate(request => new Promise((resolve, reject) => {
+    const worker = globalThis.logoWorker;
+    const timer = setTimeout(() => { worker.terminate(); reject(Error('Wasm worker timed out')); }, 10000);
+    worker.onerror = e => { clearTimeout(timer); reject(Error(e.message)); };
+    worker.onmessage = e => { clearTimeout(timer); resolve(e.data); };
+    worker.postMessage(request);
+  }), {name, mode, options});
+  for (const [name, expected] of Object.entries(consoleCases)) {
+    assert.deepEqual(await run(name), {value: expected}, name);
+  }
+  assert.deepEqual(await run('predicates', 'repeat'), {value: [consoleCases.predicates, consoleCases.predicates]});
+  for (const [name, expected] of Object.entries(drawings)) {
+    const response = await run(name);
+    assert.ok(!response.error, response.error);
+    const [status, svg, stderr] = response.value;
+    assert.equal(status, 0, name);
+    assert.equal(stderr, expected.console, name);
+    const display = await page.evaluate(async ({svg, ink, blank}) => {
+      const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
+      if (root.namespaceURI !== 'http://www.w3.org/2000/svg' || root.localName !== 'svg' ||
+          root.getAttribute('viewBox') !== '0 0 640 480' || root.children.length !== 1) throw Error('Invalid SVG');
+      const group = root.firstElementChild;
+      if (group.localName !== 'g' || group.getAttribute('transform') !== 'translate(320 240) scale(1 -1)') {
+        throw Error('Unexpected turtle coordinate system');
+      }
+      const segments = [...group.children].map(line => {
+        if (line.localName !== 'line') throw Error('Unexpected drawing element');
+        return ['x1','y1','x2','y2'].map(k => parseFloat(line.getAttribute(k)));
+      });
+      root.setAttribute('width', '640');
+      root.setAttribute('height', '480');
+      const image = new Image();
+      image.src = 'data:image/svg+xml,' + encodeURIComponent(new XMLSerializer().serializeToString(root));
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = 640; canvas.height = 480;
+      document.body.replaceChildren(canvas);
+      const ctx = canvas.getContext('2d', {willReadFrequently: true});
+      ctx.drawImage(image, 0, 0);
+      const alpha = ([x,y]) => ctx.getImageData(x, y, 1, 1).data[3];
+      return {segments, ink: ink.map(alpha), blank: blank.map(alpha)};
+    }, {svg, ink: expected.ink, blank: expected.blank});
+    assert.equal(display.segments.length, expected.segments.length, name);
+    display.segments.forEach((line, i) => line.forEach((n, j) => {
+      assert.ok(Math.abs(n - expected.segments[i][j]) <= 0.0001, name + ' segment ' + i);
+    }));
+    assert.ok(display.ink.every(a => a > 0) && display.blank.every(a => a === 0), name + ' pixels');
+    report.drawings[name] = display;
+  }
+  const errorCase = consoleCases['runtime-error'];
+  const budget = Buffer.byteLength(errorCase[1]) + Buffer.byteLength(errorCase[2]);
+  assert.deepEqual(await run('runtime-error', 'bounded', {maxOutputBytes: budget}), {value: errorCase});
+  assert.match((await run('runtime-error', 'bounded', {maxOutputBytes: budget - 1})).error || '', /output|byte|budget/i);
+  assert.match((await run('archived-hello', 'imports')).error || '', /import|namespace/i);
+  assert.deepEqual(await run('archived-hello'), {value: consoleCases['archived-hello']});
+  await page.evaluate(() => globalThis.logoWorker.terminate());
+} finally {
+  await browser.close();
+}
+if (values.report) {
+  await mkdir(dirname(values.report), {recursive: true});
+  await writeFile(values.report, JSON.stringify(report, null, 2) + '\n');
+}
+console.log(values.engine, report.version, 'passed all nine compiled Wasm applications, rendered SVGs, restart, output and import checks');

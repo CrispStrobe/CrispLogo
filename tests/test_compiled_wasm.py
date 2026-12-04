@@ -101,12 +101,16 @@ def main():
     parser.add_argument("--emcc", default="emcc")
     parser.add_argument("--node", default="node")
     parser.add_argument("--cc", default="cc")
+    parser.add_argument("--keep-modules", type=Path, metavar="DIR",
+                        help="save each validated application as DIR/<case-name>.wasm")
     args = parser.parse_args()
     compiler, oracle = args.compiler.resolve(), args.oracle.resolve()
     emcc, node = shutil.which(args.emcc), shutil.which(args.node)
     cc = shutil.which(args.cc)
     if not emcc or not node or not cc:
         parser.error("emcc, Node and a native C compiler are required")
+    if args.keep_modules is not None:
+        args.keep_modules.mkdir(parents=True, exist_ok=True)
     version = require_success([emcc, "--version"], ROOT).stdout.decode().splitlines()[0]
     print(version)
     print("Node", require_success([node, "--version"], ROOT).stdout.decode().strip())
@@ -180,6 +184,8 @@ def main():
             elif observations(result) != expected:
                 raise AssertionError(f"{name} application: {observations(result)!r}")
             data = module.read_bytes()
+            if args.keep_modules is not None:
+                (args.keep_modules / f"{name}.wasm").write_bytes(data)
             print(f"{name}: passed, {len(data)} bytes, sha256 {hashlib.sha256(data).hexdigest()}")
 
 

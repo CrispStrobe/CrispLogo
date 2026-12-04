@@ -54,7 +54,7 @@ jobs:
           cmake --preset=host
           cmake --build --preset=host --target logoc logo
           source build-tools/emsdk/emsdk_env.sh
-          python3 tests/test_compiled_wasm.py --compiler build-host/logoc --oracle build-host/logo
+          python3 tests/test_compiled_wasm.py --compiler build-host/logoc --oracle build-host/logo --keep-modules "$RUNNER_TEMP/logo-apps"
 
       - name: Build twice and compare runtime bytes
         run: |
@@ -85,6 +85,13 @@ jobs:
           source build-tools/emsdk/emsdk_env.sh
           npm install --prefix "$RUNNER_TEMP/logo-browser-tests" --package-lock=false --ignore-scripts playwright@1.62.1
           node "$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/cli.js" install --with-deps chromium
+
+      - name: Run the standalone compiled applications in Chromium
+        run: |
+          source build-tools/emsdk/emsdk_env.sh
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs" \
+            node tests/test_compiled_browser.mjs --modules "$RUNNER_TEMP/logo-apps" \
+            --report dist/browser-evidence/compiled-applications.json
 
       - name: Execute the extracted standalone harness in Chromium
         run: |
