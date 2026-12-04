@@ -243,6 +243,8 @@ class CompilerTests(unittest.TestCase):
         # program can additionally name the procedure body and operator column.
         divide = "Can't divide by zero"
         cases = (
+            ("to inspect.p :x\nprint :x\nend\n", "inspect.p -[red]", "before\n", 5, 5, 11,
+             "I don't know what to do with [red]", "I don't know what to do with [red]"),
             ("", "print 1 / 0", "before\n", 2, 2, 9, divide, divide),
             ("", "print sum [red [blue]] 1", "before\n", 2, 2, 7,
              "sum doesn't like [red [blue]] as input", "sum doesn't like [red [blue]] as input"),

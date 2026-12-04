@@ -305,7 +305,11 @@ LG_INLINE float lg_numeric(LgRun *run, const char *op, LgValue v)
 {
     char buf[LG_TEXT_CAPACITY];
     float n;
-    if (!lg_as_number(v, &n)) lg_fail(run, "%s doesn't like %s as input", op, lg_text(v, buf));
+    if (!lg_as_number(v, &n)) {
+        const char *text = lg_text(v, buf);
+        if (!op) lg_fail(run, "I don't know what to do with %s", text);
+        lg_fail(run, "%s doesn't like %s as input", op, text);
+    }
     return n;
 }
 

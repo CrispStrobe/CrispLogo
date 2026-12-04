@@ -120,10 +120,6 @@ int main(void) {
                          RESET["events"])
 
     def test_turtle_capability_and_rejection(self):
-        self.generate('print "before\nback -2\nprint "after\n')
-        absent = self.application()
-        self.assertEqual((absent.returncode, absent.stdout), (1, b"before\n"))
-        self.assertIn(b"draw.lgo:2:1: Turtle host unavailable", absent.stderr)
         adapter = self.cwd / "refuse.c"
         adapter.write_text("""
 static bool write_out(void *ctx, const char *s, size_t size) {
@@ -141,9 +137,15 @@ int main(void) {
     return logo_run(&host);
 }
 """)
-        rejected = self.application(adapter)
-        self.assertEqual((rejected.returncode, rejected.stdout), (1, b"before\n"))
-        self.assertIn(b"draw.lgo:2:1: Turtle host rejected event", rejected.stderr)
+        for instruction in ("back -2", "cs", "ht", "st"):
+            with self.subTest(instruction=instruction):
+                self.generate(f'print "before\n{instruction}\nprint "after\n')
+                absent = self.application()
+                self.assertEqual((absent.returncode, absent.stdout), (1, b"before\n"))
+                self.assertIn(b"draw.lgo:2:1: Turtle host unavailable", absent.stderr)
+                rejected = self.application(adapter)
+                self.assertEqual((rejected.returncode, rejected.stdout), (1, b"before\n"))
+                self.assertIn(b"draw.lgo:2:1: Turtle host rejected event", rejected.stderr)
 
 
 if __name__ == "__main__":

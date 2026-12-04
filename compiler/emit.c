@@ -126,7 +126,8 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         for (int child = a; child; child = e->program->nodes[child].next) {
             indent(e);
             fprintf(e->out, "float number%d = lg_numeric(run, ", child);
-            string_literal(e->out, operator_text(n));
+            if (n->op == LC_NEG) fputs("NULL", e->out);
+            else string_literal(e->out, operator_text(n));
             fprintf(e->out, ", value%d);\n", child);
         }
     }
