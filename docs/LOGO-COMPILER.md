@@ -74,8 +74,8 @@ const generatedC = await compileLogo('print sum 40 2\n', {
 (the default), a Logo filename for diagnostics, a deadline and an optional
 `AbortSignal`. It creates a fresh worker and private in-memory filesystem per
 call. Cancellation or timeout terminates that worker. The compiler accepts
-up to 1 MiB of UTF-8 source and has 32 MiB of fixed linear memory. It does
-not execute the compiled program.
+up to 1 MiB of UTF-8 source and has 32 MiB of fixed linear memory. Build and
+run the returned C with the chosen target toolchain.
 
 For an offline end-to-end check with a Brickwright checkout and its locked
 dependencies, run the console fixture through Brickwright's pinned ACK
@@ -88,11 +88,12 @@ BRICKWRIGHT_TREE=/path/to/brickwright node --test tests/test_retro_wasm_pipeline
 This qualification checks exact output under 8080 and Z80 CP/M, the 8086
 DOS bench, a BIOS-booted 8086 floppy, and EM22 and EM44. The DOS negative
 case checks the preceding output, authored source location and status.
-These checks exercise Node workers and the app's execution modules.
+Set `LOGOC_LINUX386_KERNEL` to the verified Debian kernel listed in the
+[qualification record](qualification/2026-12-04-wasm-compiler.md) to also
+boot and check the Linux/i386 ELF in `qemu-system-i386`.
+The checks exercise Node workers and the app's execution modules.
 Rendered Code and Controller integration, browser CSP, and a redistributable
 package with pinned build inputs and notices each need separate qualification.
-See the [local qualification record](qualification/2026-12-04-wasm-compiler.md)
-for the exact Brickwright inputs and toolchain.
 
 ## Language accepted by the native pilot
 

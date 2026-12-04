@@ -13,6 +13,7 @@ source positions, invalid input, cancellation, timeout, and a fresh run.
 | Brickwright 8086 PC floppy | BIOS boot, same five lines on screen, ACK boot halt and no DOS interrupt services called |
 | ACK EM22 | Same five lines and exit 0 |
 | ACK EM44 | Same five lines and exit 0 |
+| Linux/i386 on QEMU | Same five lines through the Linux serial console and exit 0 |
 | Brickwright 8086 DOS range control | `before`, `compact-range-failure.lgo:4:7` with the numeric-range diagnostic, exit 1 |
 
 The Logo worker regenerated the C from the original fixtures before each
@@ -29,7 +30,22 @@ The module SHA-256 was `9534b75d1db178d9d442314baf78a5a7919db8f6e059426d66ed0910
 These are local build observations. A distributed compiler package needs
 its own authenticated, reproducible artifact and build notices.
 
-The worker and retro suite passed all 11 checks. The native compact compiler
-suite passed all 16. The full native CTest suite passed 83 of 84; its
-throughput benchmark reported different timing thresholds on the full run
-and isolated repeat. Neither check executed a browser or physical board.
+The optional Linux/i386 replay uses QEMU 11.0.2 and the
+[Debian bookworm i386 installer kernel](https://deb.debian.org/debian/dists/bookworm/main/installer-i386/current/images/netboot/debian-installer/i386/linux)
+`6.1.0-50-686` (Debian 6.1.176-1). The replay requires SHA-256
+`c77cd9c37609b8b1b1cdfbb91b644a44d606d3d75da8656a0c79635be0b89c21` for the kernel.
+The 10,998-byte ELF had SHA-256
+`ca34a80a0bf4d962c9fec7d9733c40ad236b1d384eea6e15d3d650acb454add8`.
+The test starts that ELF as PID 1 from a temporary initramfs and reads its
+zero exit code from the kernel's expected PID 1 exit message. The first
+successful boot and run took 44.95 seconds on the local host. The subsequent
+automated compile, boot and run took 21.65 seconds.
+
+The worker and retro suite passed all 12 checks with the kernel supplied.
+The native compact compiler suite passed all 16 checks. The full native
+CTest suite passed 83 of 84. Its throughput benchmark hit different timing
+thresholds on the full run and isolated repeat. An independent build from
+the parent revision passed the isolated benchmark. Reconfiguring the
+original build directory with the parent CMake file preserved the benchmark
+executable byte-for-byte. Browser and physical-board execution require
+their own qualification.

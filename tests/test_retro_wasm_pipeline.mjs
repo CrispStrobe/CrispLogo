@@ -1,9 +1,13 @@
 // Copyright 2026 CrispStrobe contributors. MIT; see LICENSE.
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {execFile} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {test} from 'node:test';
 import {pathToFileURL} from 'node:url';
+import {promisify} from 'node:util';
 
 const wasmDir = resolve(process.env.LOGOC_WASM_DIR ?? 'build-logoc-wasm');
 assert.ok(process.env.BRICKWRIGHT_TREE, 'Set BRICKWRIGHT_TREE to a checkout with its locked dependencies installed');
@@ -104,4 +108,40 @@ test('compact execution reports the authored range failure on the DOS bench', as
     assert.equal(result.terminated, true);
     assert.equal(result.exitCode, 1);
     assert.equal(result.screen.replaceAll('\r', ''), `before\n${errorMessage}\n`);
+});
+
+// newc preserves the console device in the archive without creating one on the host.
+function cpioEntry(name, mode, bytes = Buffer.alloc(0), major = 0, minor = 0) {
+    const fields = [0, mode, 0, 0, 1, 0, bytes.length, 0, 0, major, minor, name.length + 1, 0];
+    const header = Buffer.from(`070701${fields.map(number => number.toString(16).padStart(8, '0')).join('')}${name}\0`);
+    return Buffer.concat([header, Buffer.alloc((4 - header.length % 4) % 4), bytes, Buffer.alloc((4 - bytes.length % 4) % 4)]);
+}
+
+const linuxKernel = process.env.LOGOC_LINUX386_KERNEL;
+test('compact Logo runs under Linux/i386 in QEMU', {
+    skip: !linuxKernel && 'Set LOGOC_LINUX386_KERNEL to the pinned Debian installer kernel'
+}, async t => {
+    const kernel = resolve(linuxKernel);
+    const hash = createHash('sha256').update(await readFile(kernel)).digest('hex');
+    assert.equal(hash, 'c77cd9c37609b8b1b1cdfbb91b644a44d606d3d75da8656a0c79635be0b89c21', 'Debian kernel identity');
+    const work = await mkdtemp(join(tmpdir(), 'logo-linux386-test-'));
+    t.after(() => rm(work, {recursive: true, force: true}));
+    const artifact = await link('linux386', await build('compact-console.lgo'));
+    const initramfs = join(work, 'initramfs.cpio');
+    await writeFile(initramfs, Buffer.concat([
+        cpioEntry('dev', 0o40755),
+        cpioEntry('dev/console', 0o20600, undefined, 5, 1),
+        cpioEntry('init', 0o100755, artifact),
+        cpioEntry('TRAILER!!!', 0)
+    ]));
+    const {stdout} = await promisify(execFile)(process.env.QEMU_SYSTEM_I386 ?? 'qemu-system-i386', [
+        '-machine', 'pc', '-accel', 'tcg,thread=multi', '-cpu', 'qemu32', '-m', '256', '-nic', 'none',
+        '-display', 'none', '-serial', 'stdio', '-monitor', 'none', '-no-reboot',
+        '-kernel', kernel, '-initrd', initramfs, '-append',
+        'console=ttyS0,115200 earlyprintk=serial rdinit=/init panic=1 edd=off nokaslr acpi=off pci=off ' +
+            'noisapnp random.trust_cpu=on mitigations=off'
+    ], {timeout: 120000});
+    const serial = stdout.replaceAll('\r', '');
+    assert.ok(serial.includes(transcript), 'Logo transcript is missing');
+    assert.match(serial, /Attempted to kill init! exitcode=0x00000000/);
 });
