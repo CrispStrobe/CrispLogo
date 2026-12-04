@@ -205,6 +205,48 @@ class CompilerTests(unittest.TestCase):
             'repeat -1 [print 99]\n',
             "-1\n1\n1\n2\n3\n1\n2\n1\n2\n3\n2\n1\n-1\n1\n2\n")
 
+    def test_parcel_style_procedure_block(self):
+        source = (FIXTURE.parent / "parcel-block.lgo").read_bytes()
+        self.differential(source.replace(b"\n", b"\r\n").rstrip(b"\r\n"),
+                          "1\n2\n3\n4\n7\nDelivery ended.\n")
+
+    def test_line_breaks_inside_instruction_list_are_whitespace(self):
+        self.differential(
+            'to unpack\n  repeat 1 [\n'
+            '    print sum 4 ; the second input follows the comment\n      -2\n'
+            '    print 3\n      - 2\n'
+            '    print (repcount\n      + 3)\n'
+            '    if true\n      [print [parcel [blue gold]]]\n'
+            '  ]\nend\nunpack\n',
+            "2\n1\n4\nparcel [blue gold]\n")
+
+    def test_runtime_error_inside_a_multiline_procedure_block(self):
+        source = ('to unpack\n  repeat 2 [\n    print repcount\n'
+                  '    if repcount = 2 [\n      print quotient 8 0\n'
+                  '    ]\n  ]\nend\nunpack\n')
+        result, oracle = self.differential(source, "1\n2\n", status=1)
+        cause = "Can't divide by zero in unpack\n"
+        self.assertEqual(result.stderr, f"{self.source}:5:13: {cause}".encode())
+        self.assertEqual(oracle.stderr, f"{self.source}:9: {cause}".encode())
+
+    def test_bad_multiline_blocks_preserve_source_locations_and_output(self):
+        cases = (
+            ('to visit\n  repeat 2 [\n    if true [\n      run :script\n'
+             '    ]\n  ]\nend\n', 4, 7),
+            ('to visit\n  repeat 1 [\n    print 1\nend\n'
+             'to another\nprint 2\nend\n', 2, 12),
+            ('to visit\n  repeat 1 [\n    print 1\n  ] ]\nend\n', 4, 5),
+            ('to visit\n  repeat 1 [\n' + ' ' * 256 + '\n  ]\nend\n', 3, 256),
+            # A complete statement still ends at its physical line. A missing
+            # input outside the block cannot be taken from the following line.
+            ('to visit\n  repeat 1 [\n    print 1\n  ] print\n42\nend\n',
+             4, None),
+            ('repeat 1 [\n  print 1\n]\n', 1, None),
+        )
+        for source, line, column in cases:
+            with self.subTest(source=source):
+                self.refusal(source, line, column)
+
     def test_word_spelling_coercion_and_number_format(self):
         self.differential(
             'print "MiXeD\nprint "007\nprint sum "007 2\nprint 1 = 2\n'
