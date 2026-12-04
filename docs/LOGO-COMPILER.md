@@ -1,10 +1,173 @@
 # Compiling Pico Logo programs
 
-Design proposal for CL10 and CL11, with later experiments for CL12. The
-existing native CLI and browser worker execute the Pico Logo interpreter.
-The first proposed compiler target is Linux x86-64 through C99, followed by
-a JavaScript module emitted from the same analysed program. Each target has
-to pass its own execution tests.
+The host build produces `logoc`, a compiler for a console and single-turtle
+subset of Pico Logo. It generates a self-contained C99 translation unit.
+Each Logo procedure becomes a C function. Arithmetic operands are evaluated
+left to right into temporaries, and `IF` and `REPEAT` become C branches
+and loops. A small runtime implements Logo values, dynamic bindings, console
+output, drawing and cancellation. The generated program carries the MIT
+notice and the same number formatter as the interpreter.
+
+## Build and run a native program
+
+From the repository root on Linux with CMake, Ninja and a C compiler:
+
+```sh
+cmake --preset=host
+cmake --build --preset=host
+build-host/logoc tests/fixtures/compiler/semantics.lgo -o program.c
+cc -std=c99 -O2 program.c -lm -o program
+./program
+```
+
+The fixture prints `5`, `90`, `0`, `-1`, `120`, `9`, `3` and `done`
+on separate lines. The executable may be moved and run on its compatible host
+without the original Logo source, generated C, compiler or interpreter.
+The compiler uses the production lexer and primitive catalogue. The generated
+application links to the target C library and uses binary32 floats. Build
+with ordinary floating-point semantics and the C numeric locale.
+
+```sh
+build-host/logoc examples/compiler/squares.lgo -o squares.c
+cc -std=c99 -O2 -DLOGO_NO_MAIN -include squares.c examples/compiler/svg_host.c -lm -o squares
+./squares > squares.svg
+```
+
+The example calls the same Logo procedure with sides of 40 and 20.5 units.
+It lifts the pen for the second edge of the smaller square and while moving
+between drawings. The [SVG host](../examples/compiler/svg_host.c) writes
+the seven drawn segments to stdout and Logo console output to stderr. Open
+`squares.svg` in any SVG viewer. The default executable host supports console
+programs. A turtle command requires a drawing callback.
+
+## Language accepted by the native pilot
+
+| Area | Admitted behavior |
+| --- | --- |
+| Procedures | Definitions precede top-level executable statements. Required parameters, forward calls between those definitions, and bounded recursion. Names and variable bindings are ASCII case-insensitive. |
+| Variables | `:name`, literal-name `MAKE`, `LOCAL` and `LOCALMAKE`. The initializer of `LOCALMAKE` evaluates in the existing environment before declaring the local. A procedure can read or update the nearest binding in a caller. Globals and locals preserve their different initial binding behavior. |
+| Values | Finite decimal literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
+| Literal lists | Empty and nested single-line lists are immutable values. They can be passed, returned, stored in variables, printed and compared structurally. Within a list, `007`, `:name` and `"word` retain their exact spelling. |
+| Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus within the limits below, grouped expressions and `REPCOUNT`. |
+| Predicates and counts | `EQUAL?`, `NOTEQUAL?`, `EMPTY?`, `LIST?`, `WORD?` and `NUMBER?` also accept the corresponding names ending in `P`. `COUNT` counts immediate list elements or the characters of a word. A number is counted using its printed Logo spelling. |
+| Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, `IF` and `REPEAT` with literal instruction blocks. Nested loops and calls preserve the current repeat counter. |
+| Turtle | `FORWARD/FD`, `BACK/BK`, `RIGHT/RT`, `LEFT/LT`, `PENUP/PU`, `PENDOWN/PD`, `CLEARSCREEN/CS`, `HIDETURTLE/HT` and `SHOWTURTLE/ST`. The turtle starts visible at the origin, heading north, pen down. Clearing removes strokes, homes the turtle and preserves pen and visibility. |
+
+Write each instruction, including its block or grouped expression, on one
+physical line. A procedure occupies a `TO` title line, body lines and a separate
+`END` line. Multiple commands can share a body line. The frontend rejects
+computed instruction lists, list construction and mutation primitives, `RUN`, workspace mutation,
+file loading, optional inputs, general explicit-arity calls, escaped words and
+bare N-exponent literals. The interpreter can execute the broader dialect.
+`logoc` reports the authored filename, one-based line and byte column for
+an unsupported form. A failed compile preserves an existing output file.
+
+Direct self-calls in tail positions where the interpreter may reuse the
+current frame are refused. A recursive call with work left to do in the
+caller can use a fresh frame. The interpreter also has a reproducible
+negation discrepancy when a stored procedure negates a user reporter.
+The compiler rejects that expression in procedure bodies. See the
+[interpreter bug record](bugs.md#b119--unary-minus-can-be-lost-on-a-deferred-procedure-call).
+
+The hosted frontend caps source at 1 MiB, physical lines at 255 bytes,
+the source for each procedure definition at the interpreter's 4 KiB buffer, procedures at
+128, required inputs at eight per procedure, words and names at 127 bytes,
+finite decimal/E literals at 63 bytes,
+operations at 8,192 and nesting at 64. Compiled execution caps simultaneous
+procedure frames at 32, globals at 254 and executed local declarations per frame at 128, including parameters. Repeating a local declaration consumes this budget while preserving its current value. Names start with an ASCII letter, accept letters, digits, dots and underscores, and can end in a single `?`. A quoted N-notation numeral with an exponent larger than the host signed integer range receives a compile-time diagnosis (B120).
+Resource exhaustion produces a diagnostic.
+
+## Shipped example coverage
+
+Two of the eleven programs in the reviewed ZIP compile unchanged.
+`samples/hello` prints `Hello from Pico Logo`. `samples/square` draws four
+80-unit edges and prints `Square complete`. Compile the shipped drawing
+from the repository root:
+
+```sh
+unzip -p docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip samples/square > square.lgo
+build-host/logoc square.lgo -o square.c
+cc -std=c99 -O2 -DLOGO_NO_MAIN -include square.c examples/compiler/svg_host.c -lm -o square
+./square > square.svg
+```
+
+The SVG host writes the picture to stdout and the Logo message to stderr.
+The [square acceptance and example audit](qualification/2026-12-04-compiler-square.md)
+record the ordered strokes, final pose and next diagnostic for each remaining
+program. Repeat the inventory with `python3 scripts/audit_compiler_examples.py`.
+
+```logo
+make "message [Hello from Pico Logo]
+print :message
+print [007 [a b] :message]
+```
+
+This prints `Hello from Pico Logo` and then `007 [a b] :message`. The nested
+brackets survive, the leading zeroes survive, and the colon inside the data
+list is literal. In `REPEAT 2 [print :message]` the bracketed instruction
+body is compiled as code. List storage lives for the lifetime of the generated
+program, so returning a literal list from a procedure leaves its elements valid.
+
+## Embedding generated code
+
+Define `LOGO_NO_MAIN` and include the generated translation unit in a C99
+adapter. Invoke `logo_run(&host)` with a `LogoHost` structure initialized
+using designated fields. Each call starts with fresh variable and turtle state.
+
+| Field | Contract |
+| --- | --- |
+| `context` | Application-owned pointer passed to callbacks. |
+| `write` | Accept a byte range. Returning false fails the run. |
+| `cancelled` | Optional cooperative poll at entry, before a procedure call and on each loop iteration, including empty bodies. Return true to stop the whole run. |
+| `diagnostic` | Receive file, line, byte column and message for execution failures and cancellation. |
+| `turtle` | Receive `LOGO_LINE`, `LOGO_POSE` and `LOGO_CLEAR` events with coordinates, heading, pen state and visibility. A clear discards previous strokes. Two following poses home the turtle, first its position, then its heading. Return false to reject a drawing event. |
+
+`logo_run` returns 0 on completion, 1 on execution or host failure and 2 on
+host cancellation. Logo `STOP` returns from the current procedure. Host
+callbacks execute synchronously. A long-running callback must return before
+the next poll. A missing output or drawing callback raises an error when the
+program uses that capability. The [process tests](../tests/test_compiler.py)
+exercise cancellation, restart and diagnostic locations.
+
+## Run a compiled application in a browser worker
+
+The same Wasm bytes run under Node/WASI and in a browser's
+`WebAssembly` engine. To build the square above with the pinned Emscripten
+toolchain, use:
+
+```sh
+emcc -std=c99 -O2 -sSTANDALONE_WASM=1 -sSUPPORT_LONGJMP=wasm \
+  -sALLOW_MEMORY_GROWTH=0 -sINITIAL_MEMORY=2097152 -sSTACK_SIZE=262144 \
+  -DLOGO_NO_MAIN -include square.c examples/compiler/svg_host.c -o square.wasm
+```
+
+Serve the module and the [browser host](../examples/compiler/browser_wasi.mjs)
+beside your ES module worker. Inside that worker:
+
+```js
+import {runCompiledLogo} from './browser_wasi.mjs';
+
+const response = await fetch('./square.wasm');
+if (!response.ok) throw new Error(`square.wasm: HTTP ${response.status}`);
+const {status, stdout, stderr} = await runCompiledLogo(await response.arrayBuffer());
+const decoder = new TextDecoder();
+postMessage({status, svg: decoder.decode(stdout), console: decoder.decode(stderr)});
+```
+
+The host accepts Wasm bytes or a compiled `WebAssembly.Module`. Each call
+creates a fresh instance. For an ordinary console program, stdout carries
+Logo output. For the SVG adapter above, stdout carries the SVG and stderr
+carries both Logo console text and any diagnostics. The two byte streams
+share a default 1 MiB output limit. Pass `{maxOutputBytes: n}` to set it.
+The module executes synchronously inside the worker once instantiated.
+The calling page owns worker termination for an immediate Stop. This host
+provides the four WASI Preview 1 functions used by the tested applications.
+A guest requiring another import receives an error.
+
+The [execution receipt](qualification/2026-12-04-compiler-square.md) ties
+the browser observations to the same nine module hashes as the Node replay.
+Generating a static JavaScript application directly from the Logo frontend
+remains the separate CL10 milestone.
 
 ## What to borrow
 
@@ -175,3 +338,22 @@ ordered segments, pen state, final position/heading and rendered output using
 the same origin and tolerance as the browser harness. Console and turtle
 capabilities should remain independently selectable. A useful subsequent
 fixture prompts for a length and draws multiple squares from that input.
+
+## Next shipped-program acceptance
+
+The parcel game now reaches its first multiline `REPEAT`. Use this as the
+next frontend fixture. Preserve the physical line and byte column of every
+statement and operator across a bracketed procedure body, including a bad
+input on the second line. Compare nested blocks, comments, blank lines and
+unterminated brackets with the file interpreter. The later instructions
+in this game also require list indexing, variable-arity `SENTENCE`, text
+input, conditionals and word operations. Script a complete game before
+claiming coverage.
+
+Use the same [predicate fixture](../tests/fixtures/compiler/predicates.lgo),
+[dynamic-scope fixture](../tests/fixtures/compiler/semantics.lgo) and
+[turtle trace](../tests/fixtures/compiler/turtle-reset.json) for the future
+static ES module emitter. The target must preserve binary32 arithmetic,
+numeric-word coercion, caller mutation and error locations. Measure the
+helpers, frame storage and output size of an EM44 prototype on these same
+programs before choosing a smaller ACK target.

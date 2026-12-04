@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Compile emitted C99 to standalone Wasm and execute the relocated application in Node/WASI."""
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import xml.etree.ElementTree as ET
+import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+FLAGS = ["-std=c99", "-O2", "-sSTANDALONE_WASM=1", "-sSUPPORT_LONGJMP=wasm",
+         "-sALLOW_MEMORY_GROWTH=0", "-sINITIAL_MEMORY=2097152", "-sSTACK_SIZE=262144"]
+
+RUNNER = """
+import { readFileSync } from 'node:fs';
+import { WASI } from 'node:wasi';
+const wasi = new WASI({ version: 'preview1', returnOnExit: true });
+const module = await WebAssembly.compile(readFileSync(process.argv[1]));
+const allowed = new Set(['proc_exit', 'fd_close', 'fd_write', 'fd_seek']);
+for (const imp of WebAssembly.Module.imports(module)) {
+    if (imp.module !== 'wasi_snapshot_preview1' || !allowed.has(imp.name))
+        throw Error('unexpected import: ' + imp.module + '.' + imp.name);
+}
+const instance = await WebAssembly.instantiate(module, wasi.getImportObject());
+if (instance.exports.memory.buffer.byteLength !== 2097152) throw Error('unexpected memory size');
+process.exitCode = wasi.start(instance);
+"""
+
+# Both logo_run calls execute in one module instance. Cancellation must unwind
+# the first run's empty loop without resuming its final PRINT.
+RESTART_HOST = '''
+#define LOGO_NO_MAIN
+#include "program.c"
+
+typedef struct { unsigned polls; bool stop; } Probe;
+static bool cancel(void *ctx) {
+    Probe *p = ctx;
+    return ++p->polls == 4 && p->stop;
+}
+static bool write_bytes(void *ctx, const char *s, size_t size) {
+    (void)ctx;
+    return fwrite(s, 1, size, stdout) == size;
+}
+int main(void) {
+    Probe p = { .stop = true };
+    LogoHost host = { .context = &p, .write = write_bytes, .cancelled = cancel };
+    int status = logo_run(&host);
+    if (status != 2 || p.polls != 4) return 10;
+    p = (Probe){0};
+    return logo_run(&host);
+}
+'''
+
+
+def run(args, cwd, timeout=90):
+    return subprocess.run(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          stdin=subprocess.DEVNULL, timeout=timeout, check=False)
+
+
+def require_success(args, cwd):
+    result = run(args, cwd)
+    if result.returncode:
+        raise RuntimeError(f"{args} failed ({result.returncode}): {result.stderr.decode(errors='replace')}")
+    return result
+
+
+def observations(result):
+    return result.returncode, result.stdout, result.stderr
+
+
+def check_svg(native, wasm, expected, console):
+    ns = "{http://www.w3.org/2000/svg}"
+    for target, result in [("native C", native), ("Wasm", wasm)]:
+        if result.returncode or result.stderr != console:
+            raise AssertionError(f"{target} SVG host failed: {observations(result)!r}")
+        root = ET.fromstring(result.stdout)
+        if root.tag != ns + "svg" or root.get("viewBox") != "0 0 640 480" or len(root) != 1:
+            raise AssertionError(f"{target}: invalid SVG viewport")
+        group = root[0]
+        if (group.tag != ns + "g" or group.get("transform") != "translate(320 240) scale(1 -1)"
+                or len(group) != len(expected)):
+            raise AssertionError(f"{target}: invalid drawing group or segment count")
+        for line, ideal in zip(group, expected):
+            coords = [float(line.attrib[k]) for k in ("x1", "y1", "x2", "y2")]
+            if line.tag != ns + "line" or not all(math.isclose(a, b, rel_tol=0.0, abs_tol=0.0001)
+                                                  for a, b in zip(coords, ideal)):
+                raise AssertionError(f"{target}: segment {coords} differs from {ideal}")
+    print(f"SVG: {len(expected)} ordered segments, native/Wasm byte-identical: {native.stdout == wasm.stdout}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--compiler", required=True, type=Path)
+    parser.add_argument("--oracle", required=True, type=Path)
+    parser.add_argument("--emcc", default="emcc")
+    parser.add_argument("--node", default="node")
+    parser.add_argument("--cc", default="cc")
+    parser.add_argument("--keep-modules", type=Path, metavar="DIR",
+                        help="save each validated application as DIR/<case-name>.wasm")
+    args = parser.parse_args()
+    compiler, oracle = args.compiler.resolve(), args.oracle.resolve()
+    emcc, node = shutil.which(args.emcc), shutil.which(args.node)
+    cc = shutil.which(args.cc)
+    if not emcc or not node or not cc:
+        parser.error("emcc, Node and a native C compiler are required")
+    if args.keep_modules is not None:
+        args.keep_modules.mkdir(parents=True, exist_ok=True)
+    version = require_success([emcc, "--version"], ROOT).stdout.decode().splitlines()[0]
+    print(version)
+    print("Node", require_success([node, "--version"], ROOT).stdout.decode().strip())
+    print("Application flags:", " ".join(FLAGS))
+
+    semantics = (ROOT / "tests/fixtures/compiler/semantics.lgo").read_bytes()
+    archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+    with zipfile.ZipFile(archive) as reviewed:
+        hello = reviewed.read("samples/hello")
+        square = reviewed.read("samples/square")
+    drawing = json.loads((ROOT / "tests/fixtures/compiler/squares-trace.json").read_text())
+    reset = json.loads((ROOT / "tests/fixtures/compiler/turtle-reset.json").read_text())
+    svg_segments = {
+        "turtle-svg": drawing["segments"],
+        "archived-square": [[0, 0, 0, 80], [0, 80, 80, 80], [80, 80, 80, 0], [80, 0, 0, 0]],
+        "turtle-reset": reset["visible_segments"],
+    }
+    cases = [
+        ("archived-hello", hello, (0, b"Hello from Pico Logo\n", b"")),
+        ("literal-lists", b'to relay :x\noutput :x\nend\n'
+         b'print relay [Words [007 :ref] "099 []]\nprint []\n'
+         b'print [A [B]] = [a [b]]\nprint [01] = [1]\n',
+         (0, b'Words [007 :ref] "099 []\n\ntrue\nfalse\n', b"")),
+        ("predicates", (ROOT / "tests/fixtures/compiler/predicates.lgo").read_bytes(),
+         (0, b"3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n"
+          b"3\n4\ntrue\nfalse\ntrue\nfalse\n", b"")),
+        ("semantics", semantics, (0, b"5\n90\n0\n-1\n120\n9\n3\ndone\n", b"")),
+        ("runtime-error", b'print "before\nprint 1 / 0\nprint "after\n',
+         (1, b"before\n", b"program.lgo:2:9: Can't divide by zero\n")),
+        ("turtle-svg", (ROOT / "examples/compiler/squares.lgo").read_bytes(), (0, b"", b"")),
+        ("archived-square", square, (0, b"Square complete\n", b"")),
+        ("turtle-reset", ("\n".join(reset["instructions"]) + "\n").encode("ascii"), (0, b"", b"")),
+        ("cancel-restart", b'print "start\nrepeat 12 []\nprint "done\n',
+         (0, b"start\nstart\ndone\n", b"")),
+    ]
+    for name, source, expected in cases:
+        with tempfile.TemporaryDirectory(prefix="Logo application ") as directory:
+            work = Path(directory)
+            (work / "program.lgo").write_bytes(source)
+            native = run([oracle, "program.lgo"], work)
+            expected_native = expected
+            if name == "runtime-error":
+                expected_native = (1, b"before\n", b"program.lgo:2: Can't divide by zero\n")
+            elif name == "cancel-restart":
+                expected_native = (0, b"start\ndone\n", b"")
+            if observations(native) != expected_native:
+                raise AssertionError(f"{name} interpreter: {observations(native)!r}")
+
+            require_success([compiler, "program.lgo", "-o", "program.c"], work)
+            sources = ["program.c"]
+            native_svg = None
+            if name in svg_segments:
+                sources = ["-DLOGO_NO_MAIN", "-include", "program.c", ROOT / "examples/compiler/svg_host.c"]
+                require_success([cc, "-std=c99", "-O2", *sources, "-lm", "-o", "draw"], work)
+                native_svg = run([work / "draw"], work)
+            if name == "cancel-restart":
+                sources = ["restart.c"]
+                (work / "restart.c").write_text(RESTART_HOST, encoding="ascii")
+            require_success([emcc, *FLAGS, *sources, "-o", "program.wasm"], work)
+            relocated = work / "relocated λ"
+            relocated.mkdir()
+            module = relocated / "program.wasm"
+            (work / "program.wasm").replace(module)
+            (work / "program.lgo").unlink()
+            (work / "program.c").unlink()
+            result = run([node, "--no-warnings", "--input-type=module", "-e", RUNNER, module.name],
+                         relocated, timeout=15)
+            if native_svg is not None:
+                # The SVG host writes Logo console output to stderr.
+                check_svg(native_svg, result, svg_segments[name], expected[1])
+            elif observations(result) != expected:
+                raise AssertionError(f"{name} application: {observations(result)!r}")
+            data = module.read_bytes()
+            if args.keep_modules is not None:
+                (args.keep_modules / f"{name}.wasm").write_bytes(data)
+            print(f"{name}: passed, {len(data)} bytes, sha256 {hashlib.sha256(data).hexdigest()}")
+
+
+if __name__ == "__main__":
+    main()

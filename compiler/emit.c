@@ -1,0 +1,388 @@
+// Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
+#include "compiler.h"
+#include "embedded_runtime.h"
+
+#include <math.h>
+#include <stdarg.h>
+#include <string.h>
+
+typedef struct {
+    FILE *out;
+    const LcProgram *program;
+    unsigned indent;
+} Emitter;
+
+static void indent(Emitter *e)
+{
+    for (unsigned i = 0; i < e->indent; i++) fputs("    ", e->out);
+}
+
+static void line(Emitter *e, const char *format, ...)
+{
+    indent(e);
+    va_list ap;
+    va_start(ap, format);
+    vfprintf(e->out, format, ap);
+    va_end(ap);
+    fputc('\n', e->out);
+}
+
+// Encode source bytes independently of the C source character set. Three-digit
+// octal escapes cannot absorb a following digit. Escape '?' to avoid trigraphs.
+static void string_literal(FILE *out, const char *text)
+{
+    fputc('"', out);
+    for (const unsigned char *p = (const unsigned char *)text; *p; p++) {
+        if (*p == '"' || *p == '\\' || *p == '?') fputc('\\', out);
+        if (*p >= 32 && *p < 127) fputc(*p, out);
+        else fprintf(out, "\\%03o", (unsigned)*p);
+    }
+    fputc('"', out);
+}
+
+static void location(Emitter *e, const LcNode *node)
+{
+    line(e, "lg_at(run, frame, %u, %u);", node->line, node->column);
+}
+
+static void repeat_value(FILE *out, int loop)
+{
+    if (loop) fprintf(out, "iteration%d + 1", loop);
+    else fputs("repcount", out);
+}
+
+static bool is_numeric_op(LcOp op)
+{
+    return op == LC_ADD || op == LC_SUB || op == LC_MUL || op == LC_DIV ||
+           op == LC_LT || op == LC_GT || op == LC_NEG;
+}
+
+static const char *operator_text(const LcNode *node)
+{
+    if (*node->text) return node->text;
+    switch (node->op) {
+    case LC_ADD: return "+";
+    case LC_SUB: case LC_NEG: return "-";
+    case LC_MUL: return "*";
+    case LC_DIV: return "/";
+    case LC_LT: return "<";
+    case LC_GT: return ">";
+    default: return "=";
+    }
+}
+
+// Build each literal's immutable subarrays before the array that refers to
+// them. Static block scope keeps symbols local and gives returned lists the
+// lifetime of the program, including lists retained by a caller or global.
+static void list_reference(Emitter *e, int id)
+{
+    if (e->program->nodes[id].first) fprintf(e->out, "items%d", id);
+    else fputs("lg_nil", e->out);
+}
+
+static void list_literal(Emitter *e, int id)
+{
+    int first = e->program->nodes[id].first;
+    if (!first) return;
+    for (int child = first; child; child = e->program->nodes[child].next)
+        if (e->program->nodes[child].op == LC_LIST) list_literal(e, child);
+    line(e, "static const LgValue items%d[] = {", id);
+    e->indent++;
+    for (int child = first; child; child = e->program->nodes[child].next) {
+        const LcNode *item = &e->program->nodes[child];
+        indent(e);
+        if (item->op == LC_LIST) {
+            fputs("{ LG_LIST, { .list = ", e->out);
+            list_reference(e, child);
+        } else {
+            fputs("{ LG_WORD, { .word = ", e->out);
+            string_literal(e->out, item->text);
+        }
+        fputs(" } },\n", e->out);
+    }
+    line(e, "{ .kind = LG_NO_OUTPUT }");
+    e->indent--;
+    line(e, "};");
+}
+
+// A child is always evaluated into its own temporary before its sibling.
+// The generated C therefore has no dependency on C argument evaluation order.
+static void expression(Emitter *e, int id, int loop, bool needs_value)
+{
+    const LcNode *n = &e->program->nodes[id];
+    if (n->op == LC_LIST) {
+        list_literal(e, id);
+    } else {
+        for (int a = n->first; a; a = e->program->nodes[a].next)
+            expression(e, a, loop, true);
+    }
+
+    int a = n->first, b = e->program->nodes[a].next;
+    if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
+        n->op == LC_COUNT || is_numeric_op(n->op))
+        location(e, n);
+    if (n->op == LC_CALL) line(e, "lg_poll(run);");
+    if (is_numeric_op(n->op)) {
+        for (int child = a; child; child = e->program->nodes[child].next) {
+            indent(e);
+            fprintf(e->out, "float number%d = lg_numeric(run, ", child);
+            if (n->op == LC_NEG) fputs("NULL", e->out);
+            else string_literal(e->out, operator_text(n));
+            fprintf(e->out, ", value%d);\n", child);
+        }
+    }
+
+    indent(e);
+    fprintf(e->out, "LgValue value%d = ", id);
+    switch (n->op) {
+    case LC_NUMBER:
+        if (isinf(n->number)) fputs(signbit(n->number) ? "lg_num(-INFINITY)" : "lg_num(INFINITY)", e->out);
+        else fprintf(e->out, "lg_num(%af)", (double)n->number);
+        break;
+    case LC_WORD:
+        fputs("lg_word(", e->out);
+        string_literal(e->out, n->text);
+        fputc(')', e->out);
+        break;
+    case LC_LIST:
+        fputs("lg_list(", e->out);
+        list_reference(e, id);
+        fputc(')', e->out);
+        break;
+    case LC_VAR:
+        fputs("lg_get(run, frame, ", e->out);
+        string_literal(e->out, n->text);
+        fputc(')', e->out);
+        break;
+    case LC_REPCOUNT:
+        fputs("lg_num((float)(", e->out);
+        repeat_value(e->out, loop);
+        fputs("))", e->out);
+        break;
+    case LC_CALL:
+        fprintf(e->out, "procedure%d(run, frame, ", n->proc);
+        repeat_value(e->out, loop);
+        for (int arg = a; arg; arg = e->program->nodes[arg].next)
+            fprintf(e->out, ", value%d", arg);
+        fputc(')', e->out);
+        break;
+    case LC_ADD:
+        // SUM folds from +0.0f. Its result for two negative zeros differs
+        // from the infix addition of those same two inputs.
+        if (strcmp(n->text, "sum") == 0)
+            fprintf(e->out, "lg_num((0.0f + number%d) + number%d)", a, b);
+        else
+            fprintf(e->out, "lg_num(number%d + number%d)", a, b);
+        break;
+    case LC_SUB: fprintf(e->out, "lg_num(number%d - number%d)", a, b); break;
+    case LC_MUL: fprintf(e->out, "lg_num(number%d * number%d)", a, b); break;
+    case LC_DIV: fprintf(e->out, "lg_divide(run, number%d, number%d)", a, b); break;
+    case LC_NEG: fprintf(e->out, "lg_num(-number%d)", a); break;
+    case LC_LT: fprintf(e->out, "lg_bool(number%d < number%d)", a, b); break;
+    case LC_GT: fprintf(e->out, "lg_bool(number%d > number%d)", a, b); break;
+    case LC_EQ: case LC_NE:
+        fprintf(e->out, "lg_bool(%slg_equal(value%d, value%d))", n->op == LC_NE ? "!" : "", a, b);
+        break;
+    case LC_EMPTY_P: case LC_COUNT:
+        fputs(n->op == LC_EMPTY_P ? "lg_bool(lg_empty_p(run, " : "lg_num((float)lg_length(run, ", e->out);
+        string_literal(e->out, n->text);
+        fprintf(e->out, ", value%d))", a);
+        break;
+    case LC_LIST_P: fprintf(e->out, "lg_bool(value%d.kind == LG_LIST)", a); break;
+    case LC_WORD_P:
+        fprintf(e->out, "lg_bool(value%d.kind == LG_WORD || value%d.kind == LG_NUMBER)", a, a);
+        break;
+    case LC_NUMBER_P: fprintf(e->out, "lg_bool(lg_number_p(value%d))", a); break;
+    default: break;  // only expression operations reach this emitter
+    }
+    fputs(";\n", e->out);
+    if (n->op == LC_CALL) {
+        // Calls can report a value on one path and STOP on another.
+        location(e, n);
+        if (needs_value) {
+            indent(e);
+            fprintf(e->out, "if (value%d.kind == LG_NO_OUTPUT) lg_fail(run, \"%%s didn't output\", ", id);
+            string_literal(e->out, e->program->procs[n->proc].name);
+            fputs(");\n", e->out);
+        }
+    }
+}
+
+static void statements(Emitter *e, int first, int loop)
+{
+    for (int id = first; id; id = e->program->nodes[id].next) {
+        const LcNode *n = &e->program->nodes[id];
+        int a = n->first;
+        // Each Logo statement has its own C temporaries and lifetime.
+        line(e, "{");
+        e->indent++;
+        if (n->op == LC_CALL) {
+            expression(e, id, loop, false);
+            line(e, "lg_unused(run, value%d);", id);
+        } else {
+            if (a) expression(e, a, loop, true);
+            location(e, n);
+            switch (n->op) {
+            case LC_PRINT: line(e, "lg_print(run, value%d);", a); break;
+            case LC_LOCALMAKE:
+                indent(e);
+                fputs("lg_declare(run, frame, ", e->out);
+                string_literal(e->out, n->text);
+                fprintf(e->out, ")->value = value%d;\n", a);
+                break;
+            case LC_LOCAL: case LC_MAKE:
+                indent(e);
+                fputs(n->op == LC_LOCAL ? "lg_declare(run, frame, " : "lg_make(run, frame, ", e->out);
+                string_literal(e->out, n->text);
+                if (n->op == LC_MAKE) fprintf(e->out, ", value%d", a);
+                fputs(");\n", e->out);
+                break;
+            case LC_FORWARD: case LC_BACK: case LC_RIGHT: case LC_LEFT: {
+                bool move = n->op == LC_FORWARD || n->op == LC_BACK;
+                bool negative = n->op == LC_BACK || n->op == LC_LEFT;
+                indent(e);
+                fprintf(e->out, "%s(run, %slg_numeric(run, ", move ? "lg_move" : "lg_turn",
+                        negative ? "-" : "");
+                string_literal(e->out, n->text);
+                fprintf(e->out, ", value%d));\n", a);
+                break;
+            }
+            case LC_PENDOWN: line(e, "lg_pen(run, true);"); break;
+            case LC_PENUP: line(e, "lg_pen(run, false);"); break;
+            case LC_CLEARSCREEN: line(e, "lg_clearscreen(run);"); break;
+            case LC_HIDETURTLE: line(e, "lg_visible(run, false);"); break;
+            case LC_SHOWTURTLE: line(e, "lg_visible(run, true);"); break;
+            case LC_STOP: line(e, "return lg_none();"); break;
+            case LC_OUTPUT: line(e, "return value%d;", a); break;
+            case LC_IF:
+                line(e, "if (lg_truth(run, value%d)) {", a);
+                e->indent++;
+                statements(e, n->body, loop);
+                e->indent--;
+                line(e, "}");
+                break;
+            case LC_REPEAT:
+                line(e, "int count%d = lg_count(run, value%d);", id, a);
+                line(e, "for (int iteration%d = 0; iteration%d < count%d; iteration%d++) {",
+                     id, id, id, id);
+                e->indent++;
+                location(e, n);
+                line(e, "lg_poll(run);");
+                statements(e, n->body, id);
+                e->indent--;
+                line(e, "}");
+                break;
+            default: break;
+            }
+        }
+        e->indent--;
+        line(e, "}");
+    }
+}
+
+static int local_count(const LcProgram *program, int first)
+{
+    int count = 0;
+    for (int id = first; id; id = program->nodes[id].next) {
+        const LcNode *n = &program->nodes[id];
+        if (n->op == LC_LOCAL || n->op == LC_LOCALMAKE) count++;
+        if (n->body) count += local_count(program, n->body);
+    }
+    return count;
+}
+
+static void signature(Emitter *e, int proc)
+{
+    const LcProc *p = &e->program->procs[proc];
+    fprintf(e->out, "LG_INLINE LgValue procedure%d(LgRun *run, LgFrame *caller, int repcount", proc);
+    for (int i = 0; i < p->arity; i++) fprintf(e->out, ", LgValue arg%d", i);
+    fputc(')', e->out);
+}
+
+static void procedure(Emitter *e, int index)
+{
+    const LcProc *p = &e->program->procs[index];
+    int cells = p->arity + local_count(e->program, p->body);
+    signature(e, index);
+    fputs("\n{\n", e->out);
+    e->indent = 1;
+    line(e, "if (caller->depth >= LG_MAX_FRAMES) lg_fail(run, \"Too many nested operations\");");
+    if (cells) {
+        line(e, "LgBinding slots[%d < LG_MAX_LOCALS ? %d : LG_MAX_LOCALS];", cells, cells);
+        indent(e);
+        fputs("LgFrame activation = { caller, slots, 0, sizeof slots / sizeof slots[0], ", e->out);
+    } else {
+        indent(e);
+        fputs("LgFrame activation = { caller, NULL, 0, 0, ", e->out);
+    }
+    fputs("caller->depth + 1, ", e->out);
+    string_literal(e->out, p->name);
+    fprintf(e->out, ", %d };\n", p->arity);
+    line(e, "LgFrame *frame = &activation;");
+    line(e, "(void)frame;");
+    line(e, "(void)repcount;");
+    for (int i = 0; i < p->arity; i++) {
+        indent(e);
+        fputs("lg_local(run, frame, ", e->out);
+        string_literal(e->out, p->params[i]);
+        fprintf(e->out, ")->value = arg%d;\n", i);
+    }
+    statements(e, p->body, 0);
+    line(e, "return lg_none();");
+    fputs("}\n\n", e->out);
+}
+
+bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
+{
+    Emitter e = { out, program, 0 };
+    bool lists = false, empty_list = false;
+    for (int i = 1; i <= program->node_count; i++) {
+        if (program->nodes[i].op == LC_LIST) {
+            lists = true;
+            if (!program->nodes[i].first) empty_list = true;
+        }
+    }
+    if (lists) fputs("#define LOGO_LITERAL_LISTS 1\n", out);
+    if (fwrite(lc_runtime, 1, sizeof lc_runtime, out) != sizeof lc_runtime) return false;
+    if (empty_list) fputs("\nstatic const LgValue lg_nil[] = { { .kind = LG_NO_OUTPUT } };\n", out);
+    fputs("\n/* Logo program */\n", out);
+    for (int i = 0; i < program->proc_count; i++) {
+        signature(&e, i);
+        fputs(";\n", out);
+    }
+    fputc('\n', out);
+    for (int i = 0; i < program->proc_count; i++) procedure(&e, i);
+
+    fputs("int logo_run(const LogoHost *host)\n{\n", out);
+    e.indent = 1;
+    line(&e, "if (!host) return 1;");
+    indent(&e);
+    fputs("LgRun state = { .host = host, .file = ", out);
+    string_literal(out, filename);
+    fputs(", .line = 1, .column = 1, .pen_down = true, .visible = true };\n", out);
+    line(&e, "LgRun *run = &state;");
+    // Every global cell originates at a literal MAKE or LOCAL site. The
+    // static site count bounds the workspace even across repeated calls.
+    int global_sites = 0;
+    for (int i = 1; i <= program->node_count; i++) {
+        LcOp op = program->nodes[i].op;
+        if (op == LC_MAKE || op == LC_LOCAL || op == LC_LOCALMAKE) global_sites++;
+    }
+    if (global_sites) {
+        line(&e, "LgBinding globals[%d < LG_MAX_GLOBALS ? %d : LG_MAX_GLOBALS];",
+             global_sites, global_sites);
+        line(&e, "LgFrame root = { NULL, globals, 0, sizeof globals / sizeof globals[0], 0, NULL, 0 };");
+    } else {
+        line(&e, "LgFrame root = { NULL, NULL, 0, 0, 0, NULL, 0 };");
+    }
+    line(&e, "LgFrame *frame = &root;");
+    line(&e, "const int repcount = -1;");
+    line(&e, "(void)frame;");
+    line(&e, "(void)repcount;");
+    line(&e, "switch (setjmp(run->escape)) { case 1: return 1; case 2: return 2; }");
+    line(&e, "lg_poll(run);");
+    statements(&e, program->main_body, 0);
+    line(&e, "return 0;");
+    fputs("}\n", out);
+    return !ferror(out);
+}

@@ -1,0 +1,431 @@
+#!/usr/bin/env python3
+"""Process-level qualification for the native C99 Logo compiler pilot."""
+
+import argparse
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURE = ROOT / "tests/fixtures/compiler/semantics.lgo"
+
+
+def execute(args, cwd, **kwargs):
+    return subprocess.run(args, cwd=cwd, capture_output=True, stdin=subprocess.DEVNULL,
+                          check=False, timeout=10, **kwargs)
+
+
+class CompilerTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory(prefix="logo compiler ")
+        self.addCleanup(directory.cleanup)
+        self.cwd = Path(directory.name)
+        self.source = self.cwd / "example.lgo"
+        self.generated = self.cwd / "example.c"
+        self.moved = self.cwd / "relocated C99"
+        self.moved.mkdir()
+
+    def compile_logo(self):
+        return execute([COMPILER, self.source, "-o", self.generated], self.cwd)
+
+    def build(self, c_source, executable):
+        result = execute([CC, "-std=c99", "-pedantic-errors", "-Wall", "-Wextra", "-Werror",
+                          "-O2", c_source,
+                          "-lm", "-o", executable], self.moved)
+        self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+
+    def generate(self):
+        result = self.compile_logo()
+        self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+        self.assertTrue(self.generated.is_file())
+        moved_c = self.moved / "program.c"
+        self.generated.replace(moved_c)
+        self.source.unlink()
+        return moved_c
+
+    def differential(self, source, expected_stdout, status=0):
+        self.source.write_bytes(source.encode() if isinstance(source, str) else source)
+        oracle = execute([ORACLE, self.source], self.cwd)
+        self.assertEqual(oracle.returncode, status, (oracle.stdout, oracle.stderr))
+        self.assertEqual(oracle.stdout, expected_stdout.encode())
+        moved_c = self.generate()
+        exe = self.moved / "program"
+        self.build(moved_c, exe)
+        moved_c.unlink()
+        result = execute([exe], self.moved, env={**os.environ, "PATH": ""})
+        self.assertEqual(result.stdout, oracle.stdout)
+        self.assertEqual(result.returncode, oracle.returncode, (result.stdout, result.stderr))
+        if status:
+            self.assertTrue(oracle.stderr.strip())
+            self.assertRegex(result.stderr, rb"example\.lgo:\d+:\d+: [^\n]+")
+        else:
+            self.assertEqual(result.stderr, oracle.stderr)
+            self.assertEqual(result.stderr, b"")
+        return result, oracle
+
+    def refusal(self, source, line, column=None):
+        self.source.write_bytes(source.encode() if isinstance(source, str) else source)
+        sentinel = b"previous successful build\n"
+        self.generated.write_bytes(sentinel)
+        result = self.compile_logo()
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        position = rb":%d:" % line + (str(column).encode() if column else rb"[1-9]\d*")
+        self.assertRegex(result.stderr, re.escape(os.fsencode(self.source.name)) + position + rb":")
+        self.assertEqual(self.generated.read_bytes(), sentinel)
+        self.generated.unlink()
+        result = self.compile_logo()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(self.generated.exists())
+
+    def test_existing_semantics_fixture(self):
+        self.differential(FIXTURE.read_bytes(), "5\n90\n0\n-1\n120\n9\n3\ndone\n")
+
+    def test_unchanged_packaged_hello(self):
+        archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+        with zipfile.ZipFile(archive) as reviewed:
+            shipped = reviewed.read("samples/hello")
+        self.assertEqual(shipped, (ROOT / "examples/portable/hello.lgo").read_bytes())
+        self.differential(shipped, "Hello from Pico Logo\n")
+
+    def test_print_literal_and_nested_lists(self):
+        self.differential(
+            'print []\nprint [a   [b [c]]  [ ] ]\n'
+            'make "n 99\nprint [002 "007 :n []]\n'
+            'repeat 2 [print [print [hi]]]\n',
+            '\na [b [c]] []\n002 "007 :n []\nprint [hi]\nprint [hi]\n')
+
+    def test_lists_in_dynamic_bindings_and_procedure_results(self):
+        self.differential(
+            'to swap.p\nmake "saved :payload\nmake "payload [local [replacement]]\nend\n'
+            'to relay.p :payload\nlocal "saved\nswap.p\nprint :payload\noutput :saved\nend\n'
+            'make "payload [outside]\nprint relay.p [Red [007 :x] []]\nprint :payload\n',
+            "local [replacement]\nRed [007 :x] []\noutside\n")
+
+    def test_list_equality_observes_boundaries_and_word_spelling(self):
+        self.differential(
+            'print [Red [01 :x]] = [red [01 :X]]\nprint [01] = [1]\n'
+            'print [a b] = [ab]\nprint [a [b]] = [[a] b]\nprint ["007] = [007]\n'
+            'print [] = []\nprint [[]] = []\nprint [] = "x\nprint [a] = "a\n'
+            'print [] = 0\nprint [] = "\n',
+            "true\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\nfalse\n")
+
+    def test_list_mutation_and_computed_run_still_refused(self):
+        # Each program is meaningful in the full interpreter. The immutable
+        # literal-data profile diagnoses the unavailable operation before output.
+        cases = (
+            ('make "items [2]\n.setfirst :items 1\nprint :items\n', "1\n"),
+            ('make "commands [print 7]\nrun :commands\n', "7\n"),
+        )
+        for source, output in cases:
+            with self.subTest(source=source):
+                self.source.write_text(source, encoding="ascii")
+                result = execute([ORACLE, self.source], self.cwd)
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (0, output.encode(), b""))
+                self.refusal(source, 2, 1)
+
+    def test_prefix_infix_and_grouped_procedure_calls(self):
+        self.differential(
+            'to counter\noutput 29\nend\n'
+            'print 1 + 2 * 3\nprint (1 + 2) * 3\nprint difference 9 2 + 1\n'
+            'repeat 2 [print (repcount + counter * 2)]\n',
+            "7\n9\n6\n59\n60\n")
+
+    def test_case_folding_forward_procedures_crlf_and_no_final_newline(self):
+        self.differential(
+            b'TO later.p :Mixed\r\nOUTPUT double.it :mIXED\r\nEND\r\n'
+            b'to double.it :x\r\noutput :x * 2\r\nend\r\nPRINT LATER.P 7 ; call',
+            "14\n")
+
+    def test_localmake_evaluates_initializer_before_shadowing(self):
+        self.differential(
+            'to adjust :n\nmake "balance sum :balance :n\noutput :balance\nend\n'
+            'to charge\nlocalmake "balance adjust 3\nprint :balance\n'
+            'localmake "balance sum :balance 10\nprint :balance\nend\n'
+            'localmake "balance 4\ncharge\nprint :balance\n',
+            "7\n17\n7\n")
+
+    def test_predicates_and_counts_preserve_logo_types(self):
+        self.differential(
+            (FIXTURE.parent / "predicates.lgo").read_bytes(),
+            "3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n"
+            "3\n4\ntrue\nfalse\ntrue\nfalse\n")
+
+    def test_empty_local_diagnostics_keep_the_authored_reporter_spelling(self):
+        for name in ("EmPtY?", "EMPTYp", "CoUnT"):
+            with self.subTest(name=name):
+                source = f'to probe?\nlocal "blank\nprint {name} :blank\nend\nprobe?\n'
+                result, oracle = self.differential(source, "", status=1)
+                cause = f"{name} doesn't like  as input in probe?\n"
+                self.assertEqual(oracle.stderr, f"{self.source}:5: {cause}".encode())
+                self.assertEqual(result.stderr, f"{self.source}:3:7: {cause}".encode())
+
+    def test_predicate_names_still_obey_binding_and_reserved_name_rules(self):
+        self.refusal('to bad?name\nend\n', 1, 4)
+        self.refusal('to empty? :x\noutput :x\nend\n', 1, 4)
+        self.refusal('localmake [computed] 1\n', 1, 11)
+
+    def test_dynamic_locals(self):
+        self.differential(
+            'to alter.p\nmake "x sum :x 1\nend\n'
+            'to outer.p :n\nlocal "x\nprint :x\nmake "x :n\nalter.p\nprint :x\nend\n'
+            'make "x 9\nouter.p 4\nprint :x\n',
+            "\n5\n9\n")
+
+    def test_repeated_local_declaration_budget(self):
+        # Arguments already occupy slots. A repeated LOCAL preserves the
+        # first binding's value while each execution consumes its budget.
+        proc = ('to bounded :name\nrepeat :name [local "name]\nprint :name\nend\n')
+        self.differential(proc + 'bounded 127\n', "127\n")
+        self.source.write_text(proc + 'print "before\nbounded 128\n', encoding="ascii")
+        app = self.moved / "bounded"
+        self.build(self.generate(), app)
+        result = execute([app], self.moved)
+        self.assertEqual((result.returncode, result.stdout), (1, b"before\n"))
+        self.assertIn(b":2:15: Local declaration limit exceeded in bounded", result.stderr)
+
+    def test_make_global_from_uninitialized_local(self):
+        self.differential(
+            'to copy.blank\nlocal "temporary\nmake "saved :temporary\nend\n'
+            'copy.blank\nprint :saved\nprint "continued\n',
+            "\ncontinued\n")
+
+    def test_nested_repeat_scope_and_return(self):
+        self.differential(
+            'to relay\noutput repcount\nend\n'
+            'to first.p\nrepeat 3 [output repcount]\nend\n'
+            'print repcount\nrepeat 2 [print repcount repeat 3 [print relay] print repcount]\n'
+            'print first.p\nprint repcount\nrepeat 2.5 [print repcount]\n'
+            'repeat -1 [print 99]\n',
+            "-1\n1\n1\n2\n3\n1\n2\n1\n2\n3\n2\n1\n-1\n1\n2\n")
+
+    def test_word_spelling_coercion_and_number_format(self):
+        self.differential(
+            'print "MiXeD\nprint "007\nprint sum "007 2\nprint 1 = 2\n'
+            'print 1 / 8\nprint 1.234567\nprint -0\nprint sum "1n3 0\n',
+            "MiXeD\n007\n9\nfalse\n0.125\n1.23456\n0\n0.001\n")
+
+    def test_comparison_distinguishes_numbers_from_numeric_words(self):
+        self.differential(
+            'print "a = "A\nprint "007 = "7\nprint "007 = 7\n'
+            'print 7 = "007\nprint "1x = 1\nprint "03 < "06\n'
+            'if true [print "yes]\nif false [print "no]\n',
+            "true\nfalse\ntrue\ntrue\nfalse\ntrue\nyes\n")
+
+    def test_recursion_budget(self):
+        procedure = ('to depth.p :n\nif :n < 1 [output 0]\n'
+                     'output 1 + depth.p (:n - 1)\nend\n')
+        self.differential(procedure + "print depth.p 31\n", "31\n")
+        # At n=32 the interpreter uses 33 live calls successfully. The
+        # compiler explicitly bounds its native application profile at 32.
+        self.source.write_text(procedure + "print depth.p 32\n", encoding="ascii")
+        oracle = execute([ORACLE, self.source], self.cwd)
+        self.assertEqual((oracle.returncode, oracle.stdout, oracle.stderr), (0, b"32\n", b""))
+        moved_c = self.generate()
+        exe = self.moved / "bounded"
+        self.build(moved_c, exe)
+        result = execute([exe], self.moved)
+        self.assertEqual((result.returncode, result.stdout), (1, b""))
+        self.assertEqual(result.stderr,
+                         f"{self.source}:3:12: Too many nested operations in depth.p\n".encode())
+
+    def test_legal_255_byte_source_line(self):
+        source = b"print" + b" " * 248 + b"42"
+        self.assertEqual(len(source), 255)
+        self.differential(source + b"\r\n", "42\n")
+
+    def test_runtime_failures_preserve_prior_output_and_cause(self):
+        # The batch oracle names the active top-level instruction. The generated
+        # program can additionally name the procedure body and operator column.
+        divide = "Can't divide by zero"
+        cases = (
+            ("to inspect.p :x\nprint :x\nend\n", "inspect.p -[red]", "before\n", 5, 5, 11,
+             "I don't know what to do with [red]", "I don't know what to do with [red]"),
+            ("", "print 1 / 0", "before\n", 2, 2, 9, divide, divide),
+            ("", "print sum [red [blue]] 1", "before\n", 2, 2, 7,
+             "sum doesn't like [red [blue]] as input", "sum doesn't like [red [blue]] as input"),
+            ("", "if [] [print 7]", "before\n", 2, 2, 1,
+             "if is not true or false", "if is not true or false"),
+            ("", "repeat [] [print 7]", "before\n", 2, 2, 1,
+             "repeat doesn't like [] as input", "repeat doesn't like [] as input"),
+            ("to words.p\noutput [one two]\nend\n", "words.p", "before\n", 5, 5, 1,
+             "I don't know what to do with [one two]", "I don't know what to do with [one two]"),
+            ("", "print :missing", "before\n", 2, 2, 7,
+             "missing has no value", "missing has no value"),
+            ("", 'print sum "x 1', "before\n", 2, 2, 7,
+             "sum doesn't like x as input", "sum doesn't like x as input"),
+            ("to silent.p\nstop\nend\n", "print silent.p", "before\n", 5, 5, 7,
+             "Not enough inputs to print", "silent.p didn't output"),
+            ("to report.p\noutput 8\nend\n", "report.p", "before\n", 5, 5, 1,
+             "I don't know what to do with 8", "I don't know what to do with 8"),
+            ('to outer.p\nprint "entered\n  print quotient 3 0\nend\n', 'outer.p',
+             "before\nentered\n", 6, 3, 9, divide + " in outer.p", divide + " in outer.p"),
+        )
+        for definition, bad, prefix, batch_line, line, col, batch_cause, cause in cases:
+            with self.subTest(bad=bad):
+                source = definition + 'print "before\n' + bad + '\nprint "after\n'
+                result, oracle = self.differential(source, prefix, status=1)
+                self.assertEqual(result.stderr, f"{self.source}:{line}:{col}: {cause}\n".encode())
+                self.assertEqual(oracle.stderr, f"{self.source}:{batch_line}: {batch_cause}\n".encode())
+
+    def test_unary_minus_on_procedure_call(self):
+        definition = 'to zoo\noutput 2\nend\n'
+        self.differential(definition + 'print -zoo\n', "-2\n")
+        in_procedure = definition + 'to test.me\nprint -zoo\nend\ntest.me\n'
+        self.source.write_text(in_procedure, encoding="ascii")
+        oracle = execute([ORACLE, self.source], self.cwd)
+        self.assertEqual((oracle.stdout, oracle.stderr, oracle.returncode), (b"2\n", b"", 0))
+        self.refusal(in_procedure, 5, 7)
+
+    def test_dynamic_run_and_unsupported_syntax_refused_atomically(self):
+        cases = (
+            ('print "first\n  run :body\n', 2, 3),
+            ('to p\n  if 1 [run :body]\nend\n', 2, 9),
+            ('print sum 1\n', 1, None),
+            ('print sum "1n2147483648 0\n', 1, 11),
+            ('print 1n3\n', 1, 7),
+            ('repeat 3 [print 1\n', 1, None),
+            ('to forward\nend\n', 1, None),
+            ('print 1\n' + ' ' * 256 + '\n', 2, None),
+            (b'print 1\nprint "ok\x00print 2\n', 2, None),
+        )
+        for source, line, column in cases:
+            with self.subTest(source=source):
+                self.refusal(source, line, column)
+
+    def test_self_tail_call_with_caller_local(self):
+        # The interpreter can reuse the activation. An ordinary C call would
+        # instead expose the caller's x to the recursive invocation.
+        source = ('to inspect.p :n\nif :n < 1 [print :x stop]\n'
+                  'local "x\nmake "x 77\ninspect.p 0\nend\n'
+                  'make "x 8\ninspect.p 1\n')
+        self.source.write_text(source, encoding="ascii")
+        result = execute([ORACLE, self.source], self.cwd)
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b"8\n", b""))
+        self.refusal(source, 5, 1)
+        final_if = source.replace("inspect.p 0\nend", "if true [inspect.p 0]\nend")
+        self.refusal(final_if, 5, 10)
+        followed = source.replace("inspect.p 0\nend", "inspect.p 0\nprint :n\nend")
+        self.differential(followed, "77\n1\n")
+        in_repeat = source.replace("inspect.p 0\nend", "repeat 1 [inspect.p 0]\nend")
+        self.differential(in_repeat, "77\n")
+
+    def test_output_cannot_alias_input(self):
+        original = b'print 42\n'
+        for alias_type in ("same", "hardlink", "symlink"):
+            self.source.write_bytes(original)
+            target = self.source
+            if alias_type == "hardlink":
+                target = self.cwd / "hardlink.lgo"
+                os.link(self.source, target)
+            if alias_type == "symlink":
+                target = self.cwd / "symlink.lgo"
+                target.symlink_to(self.source)
+            with self.subTest(alias_type=alias_type):
+                result = execute([COMPILER, self.source, "-o", target], self.cwd)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertTrue(result.stderr.strip())
+                self.assertEqual(self.source.read_bytes(), original)
+                self.assertEqual(target.read_bytes(), original)
+
+    def test_host_cancellation_and_same_process_restart(self):
+        # Empty loop iterations must poll even when there are no turtle or
+        # console callbacks in the body. A cancelled run may be restarted.
+        adapter = self.moved / "adapter.c"
+        adapter.write_text(r'''#include <stdbool.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <string.h>
+#define LOGO_NO_MAIN
+#include "program.c"
+
+typedef struct {
+    unsigned polls;
+    bool interrupt;
+    bool fail_write;
+    char diagnostic[64];
+    char output[32];
+    size_t used;
+} Probe;
+
+static bool capture(void *ctx, const char *data, size_t length) {
+    Probe *p = ctx;
+    if (p->fail_write || length >= sizeof(p->output) - p->used) return false;
+    memcpy(p->output + p->used, data, length);
+    p->used += length;
+    p->output[p->used] = '\0';
+    return true;
+}
+
+static bool poll_stop(void *ctx) {
+    Probe *p = ctx;
+    p->polls++;
+    return p->interrupt && p->polls >= 8;
+}
+
+static void diagnose(void *ctx, const char *file, unsigned line, unsigned column,
+                     const char *message) {
+    Probe *p = ctx;
+    if (file && line && column) snprintf(p->diagnostic, sizeof p->diagnostic, "%s", message);
+}
+
+int main(void) {
+    Probe p = { .interrupt = true };
+    LogoHost host = { .context = &p, .write = capture, .cancelled = poll_stop,
+                      .diagnostic = diagnose };
+    int stopped = logo_run(&host);
+    if (stopped != 2 || strcmp(p.output, "start\n")) {
+        fprintf(stderr, "Stop: status %d, polls %u, output %s", stopped, p.polls, p.output);
+        return 1;
+    }
+    memset(&p, 0, sizeof p);
+    int completed = logo_run(&host);
+    if (completed != 0 || strcmp(p.output, "start\ndone\n")) {
+        fprintf(stderr, "Restart: status %d, output %s", completed, p.output);
+        return 1;
+    }
+    memset(&p, 0, sizeof p);
+    p.fail_write = true;
+    int failed = logo_run(&host);
+    if (failed != 1 || strcmp(p.diagnostic, "Output failed")) {
+        fprintf(stderr, "Write failure: status %d, diagnostic %s", failed, p.diagnostic);
+        return 1;
+    }
+    return 0;
+}
+''', encoding="ascii")
+        recursion = ('to count.p :n\nif :n < 1 [output 0]\n'
+                     'output 1 + count.p (:n - 1)\nend\n')
+        programs = {
+            "loop": 'print "start\nrepeat 300 []\nprint "done\n',
+            "recursion": recursion + 'print "start\nmake "result count.p 12\nprint "done\n',
+        }
+        for name, program in programs.items():
+            with self.subTest(program=name):
+                self.source.write_text(program, encoding="ascii")
+                self.generate()
+                exe = self.moved / "host"
+                self.build(adapter, exe)
+                result = execute([exe], self.moved)
+                self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--compiler", type=Path, required=True)
+    parser.add_argument("--oracle", type=Path, required=True)
+    parser.add_argument("--cc", default="cc")
+    args = parser.parse_args()
+    COMPILER = args.compiler.resolve()
+    ORACLE = args.oracle.resolve()
+    CC = shutil.which(args.cc)
+    if not CC:
+        parser.error("C compiler unavailable: " + args.cc)
+    CC = Path(CC).resolve()
+    unittest.main(argv=[__file__], verbosity=2)

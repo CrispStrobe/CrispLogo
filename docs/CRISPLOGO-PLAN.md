@@ -195,22 +195,21 @@ relocation and execution without a development checkout. Describe it as an
 interpreter bundle; an executable file alone is not evidence of Logo-to-native
 compilation.
 
-### CL10 / CL11 — Compiler experiments (P2; design gate)
+### CL10 / CL11 — Shared Logo frontend and executable compiler targets
 
-The [compiler design proposal](LOGO-COMPILER.md) specifies the first shared
-frontend experiment and how to check it against the existing interpreter.
-CL10 explores Logo-to-JavaScript; CL11 explores Logo-to-C99. Specify an initial
-subset before implementing either backend: procedures, locals/dynamic name
-resolution, numeric behavior, strings/lists, control flow and host calls.
-Choose how runtime procedure definitions and `run` on constructed lists are
-handled, and reject unsupported cases at the authored source location.
+The [compiler guide](LOGO-COMPILER.md) defines the admitted grammar, resource
+limits and host callbacks. CL11 now includes a positioned frontend, C99
+emitter and runtime for console and a single window-mode turtle. The
+[qualification record](qualification/2026-12-04-native-compiler.md) covers
+relocated execution, observable errors, dynamic scope, recursion and drawing.
 
-Acceptance: execute the same permissive semantic corpus through interpreter
-and generated code, compare results/errors, and reject out-of-subset inputs
-instead of silently changing semantics. Native object/binary generation needs
-target ABI and runtime evidence. ACK, CrispBASIC and Cowgol may supply existing
-qualified build/packaging contracts, but none is a Logo frontend merely by
-association. A full optimizing Logo compiler is not the first milestone.
+| Next item | Acceptance |
+| --- | --- |
+| CL11 dialect coverage | Shipped hello and square execute unchanged. The [current example audit](qualification/2026-12-04-compiler-square.md) covers `LOCALMAKE`, `COUNT`, predicates, clear and visibility. Next, parse the parcel game’s multiline blocks with exact physical source locations. Then qualify list indexing, variable-arity `SENTENCE`, scripted input and branching before claiming the whole game. Tail-call and deferred unary behavior still need separate fixtures. |
+| CL05 compiler locations | Extend operation starts into authored ranges with stable statement and procedure IDs. Demonstrate step into, over and out through a nested call and loop. |
+| CL10 ES module | Emit a static module from the same frontend. Compare the console and fractional turtle fixtures in Node and a real browser. Exercise occupied-loop Stop, stale-run refusal and restart in a worker. |
+| CL11 portability | The Node/WASI modules now run in dedicated workers in Chromium, Firefox and WebKit on Linux through a small console adapter. Qualify interactive Stop/replacement, browser-hosted source compilation and each desktop ABI separately. Record compiler/runtime versions, imports, sizes and execution. |
+| CL12 compact targets | Compare C through ACK with direct EM44 on the same workload. Measure code, static data, stack and linked helpers before selecting an EM22 machine. |
 
 ### CL12 — Compact bytecode and constrained targets (P3; research)
 

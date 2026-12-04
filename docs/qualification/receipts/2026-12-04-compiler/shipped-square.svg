@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+<g stroke="black" fill="none" transform="translate(320 240) scale(1 -1)">
+<line x1="0" y1="0" x2="0" y2="80"/>
+<line x1="0" y1="80" x2="80" y2="80"/>
+<line x1="80" y1="80" x2="79.9999924" y2="0"/>
+<line x1="79.9999924" y1="0" x2="-7.62939453e-06" y2="9.5399048e-07"/>
+</g>
+</svg>

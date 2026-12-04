@@ -110,6 +110,40 @@ test('compiler design semantics on the actual WASM interpreter', async t => {
   assert.equal(run.stdout, '5\n90\n0\n-1\n120\n9\n3\ndone\n');
 });
 
+test('compiler square fixture agrees with the interpreter turtle', async t => {
+  const h = await host(t);
+  const source = await readFile(new URL('../examples/compiler/squares.lgo', import.meta.url), 'utf8');
+  const expected = JSON.parse(await readFile(new URL('fixtures/compiler/squares-trace.json', import.meta.url), 'utf8'));
+  const result = h.run(source);
+  assert.equal(result.result.status, 0, result.stderr);
+  const lines = result.turtle.filter(event => event.type === 'line');
+  assert.equal(lines.length, expected.segments.length);
+  lines.forEach((line, i) => {
+    ['x1', 'y1', 'x2', 'y2'].forEach((key, j) =>
+      assert.ok(Math.abs(line[key] - expected.segments[i][j]) < 0.0001, key + ' edge ' + i));
+    assert.equal(line.pen, 1);
+  });
+  const pose = result.turtle.filter(event => event.type === 'turtle').at(-1);
+  ['x', 'y', 'heading'].forEach((key, i) =>
+    assert.ok(Math.abs(pose[key] - expected.pose[i]) < 0.0001, key));
+});
+
+test('clear restores home while preserving pen and visibility in the compiler fixture', async t => {
+  const h = await host(t);
+  const fixture = JSON.parse(await readFile(new URL('fixtures/compiler/turtle-reset.json', import.meta.url), 'utf8'));
+  const run = h.run(fixture.instructions.join('\n') + '\n');
+  assert.equal(run.result.status, 0, run.stderr);
+  assert.equal(run.stdout, '');
+  const events = run.turtle.map(e => {
+    if (e.type === 'clear') return ['clear'];
+    if (e.type === 'line') return ['line', e.x1, e.y1, e.x2, e.y2];
+    if (e.type === 'turtle') return ['pose', e.x, e.y, e.heading, e.visible];
+    assert.fail('unexpected turtle event ' + e.type);
+  });
+  // The interpreter starts the device before executing the first Logo instruction.
+  assert.deepEqual(events, [['clear'], ['pose', 0, 0, 0, true], ...fixture.events]);
+});
+
 test('native source errors fail fast, then a later run succeeds', async t => {
   const h = await host(t);
   for (const source of [

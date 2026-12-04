@@ -1,0 +1,30 @@
+{
+  "instructions": [
+    "forward 3 right 90 penup ht",
+    "cs forward 5 st pendown forward 2",
+    "hideturtle clearscreen forward 4 showturtle forward 3"
+  ],
+  "events": [
+    ["line", 0, 0, 0, 3],
+    ["pose", 0, 3, 0, true],
+    ["pose", 0, 3, 90, true],
+    ["pose", 0, 3, 90, false],
+    ["clear"],
+    ["pose", 0, 0, 90, false],
+    ["pose", 0, 0, 0, false],
+    ["pose", 0, 5, 0, false],
+    ["pose", 0, 5, 0, true],
+    ["line", 0, 5, 0, 7],
+    ["pose", 0, 7, 0, true],
+    ["pose", 0, 7, 0, false],
+    ["clear"],
+    ["pose", 0, 0, 0, false],
+    ["pose", 0, 0, 0, false],
+    ["line", 0, 0, 0, 4],
+    ["pose", 0, 4, 0, false],
+    ["pose", 0, 4, 0, true],
+    ["line", 0, 4, 0, 7],
+    ["pose", 0, 7, 0, true]
+  ],
+  "visible_segments": [[0, 0, 0, 4], [0, 4, 0, 7]]
+}
