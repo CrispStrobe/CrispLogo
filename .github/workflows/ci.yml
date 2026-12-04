@@ -63,6 +63,7 @@ jobs:
           ./dist.sh
           test "$(find dist -mindepth 1 -printf '%P\n')" = 'pico-logo-example-sources.zip'
           unzip -t dist/pico-logo-example-sources.zip
+          cmp dist/pico-logo-example-sources.zip docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip
 
       - name: Upload the verified example sources
         uses: actions/upload-artifact@v7
