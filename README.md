@@ -109,9 +109,6 @@ this runtime.
 
 **A complete Logo machine for the [PicoCalc](https://www.clockworkpi.com/picocalc).**
 
-<!-- SHOT: hero -->
-![A PicoCalc running Pico Logo](assets/hero.jpg)
-
 Flash it, turn the PicoCalc on, and you are at a `?` prompt. Everything you need
 is in the device: the language, a full-screen editor, a filesystem, turtle
 graphics, sprites, sound, and — on a wireless board — the network. There is no
@@ -134,7 +131,7 @@ the [Pico Logo Reference](reference/Pico_Logo_Reference.md).
 
 ## Install
 
-1. Build the fork with [`./dist.sh`](CONTRIBUTING.md#distsh). Use `dist/logo.img` and the `dist/logo-*.uf2` for your board.
+1. Build the firmware for your own device with [`./dist.sh --device`](CONTRIBUTING.md#distsh). Use `dist/logo.img` and the `dist/logo-*.uf2` for your board.
 2. Copy `logo.img` to the root of an SD card and insert it into the PicoCalc.
 3. With the PicoCalc off, hold the BOOTSEL button (reachable through the back)
    while plugging a USB cable into the Pico's USB port — the one nearest the
@@ -231,9 +228,6 @@ sound, in the background while your program keeps running. `phonemes` and
 talking.
 
 ### The editor
-
-<!-- SHOT: editor -->
-![The Logo editor with syntax highlighting](assets/editor.jpg)
 
 A full-screen editor for procedures, variables and files (`edit`, `edall`,
 `edn`, `editfile`), with Logo syntax highlighting — keywords, procedure names,

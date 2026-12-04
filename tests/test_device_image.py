@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 import unittest
 from unittest.mock import patch
 
@@ -63,6 +64,23 @@ class DeviceImageTests(unittest.TestCase):
             package.build(self.root, "mklfsimg", self.output)
             builder.assert_called_once()
         self.assertEqual(self.output.read_bytes(), b"image produced by verified invocation")
+
+    def test_source_zip_matches_reviewed_device_files(self):
+        output = self.output.with_suffix(".zip")
+        (self.root / "logo/games/unreviewed").write_text("unreviewed")
+        package.build_source_zip(self.root, output)
+        first = output.read_bytes()
+        with zipfile.ZipFile(output) as archive:
+            self.assertCountEqual(archive.namelist(), EXPECTED)
+            for name, source in EXPECTED.items():
+                self.assertEqual(archive.read(name), (self.root / source).read_bytes()
+                                 .replace(b"\r\n", b"\n"))
+        package.build_source_zip(self.root, output)
+        self.assertEqual(first, output.read_bytes())
+        (self.root / "logo/demos/sound").write_text("unreviewed")
+        with self.assertRaisesRegex(ValueError, "demos/sound"):
+            package.build_source_zip(self.root, output)
+        self.assertEqual(first, output.read_bytes())
 
     def test_changed_or_missing_input_preserves_previous_image(self):
         self.output.parent.mkdir()

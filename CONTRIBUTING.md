@@ -109,11 +109,9 @@ Flashes the Pico firmware over SWD, using `openocd` under the hood.
 
 ### dist.sh
 
-Builds a UF2 for each board and a curated LittleFS restore image in `dist/`. The [image-only command and source inventory](docs/EXAMPLE-PROVENANCE.md#building-the-curated-device-filesystem) can be used on a host without the Pico SDK. The full reference PDF is excluded pending provenance review.
+Run `./dist.sh` to create `dist/pico-logo-example-sources.zip`. It contains the reviewed Logo programs and their MIT license. Only Python 3 is required. Changes to a program's bytes must pass the [device source inventory](scripts/package_device_image.py) before packaging.
 
-```sh
-./dist.sh
-```
+Run `./dist.sh --device` to also create the three board-specific UF2 files and `dist/logo.img` for local installation. Firmware has additional runtime and wireless terms. The [image-only command](docs/EXAMPLE-PROVENANCE.md#building-the-curated-device-filesystem) works without the Pico SDK. Each invocation replaces the previous contents of `dist/`.
 
 ## House rules
 

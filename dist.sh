@@ -1,12 +1,23 @@
 #!/bin/sh
 set -e
 
+case "$#:$1" in
+    0:) mode=source ;;
+    1:--device) mode=device ;;
+    *) echo "Usage: ./dist.sh [--device]" >&2; exit 2 ;;
+esac
+
 PRESETS="pico2 pico2w pico+2w"
 
 # Start each dist from a clean slate so artifacts from a previous run (e.g. a
 # uf2 for a preset that was since removed) do not linger in the output.
 rm -rf dist
 mkdir -p dist
+
+python3 scripts/package_device_image.py --source-zip dist/pico-logo-example-sources.zip
+if [ "$mode" = source ]; then
+    exit 0
+fi
 
 for preset in $PRESETS; do
     echo "=== Building $preset ==="
