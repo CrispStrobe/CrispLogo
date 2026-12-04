@@ -143,6 +143,32 @@ class CompilerTests(unittest.TestCase):
             b'to double.it :x\r\noutput :x * 2\r\nend\r\nPRINT LATER.P 7 ; call',
             "14\n")
 
+    def test_localmake_evaluates_initializer_before_shadowing(self):
+        self.differential(
+            'to adjust :n\nmake "balance sum :balance :n\noutput :balance\nend\n'
+            'to charge\nlocalmake "balance adjust 3\nprint :balance\n'
+            'localmake "balance sum :balance 10\nprint :balance\nend\n'
+            'localmake "balance 4\ncharge\nprint :balance\n',
+            "7\n17\n7\n")
+
+    def test_predicates_and_counts_preserve_logo_types(self):
+        self.differential(
+            'to packet? :items\noutput list? :items\nend\n'
+            'print packet? [a []]\nprint listp "hello\n'
+            'print equal? [Red [007]] [red [007]]\nprint equalp "007 "7\n'
+            'print notequal? [a] [[a]]\nprint notequalp "007 7\n'
+            'print empty? []\nprint emptyp [[]]\nprint empty? "\nprint empty? 0\n'
+            'print count [one [two three] []]\nprint count "007\nprint count 12.5\n'
+            'print word? 12\nprint wordp []\n'
+            'print number? "7n2\nprint numberp [7]\n',
+            "true\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n"
+            "3\n3\n4\ntrue\nfalse\ntrue\nfalse\n")
+
+    def test_predicate_names_still_obey_binding_and_reserved_name_rules(self):
+        self.refusal('to bad?name\nend\n', 1, 4)
+        self.refusal('to empty? :x\noutput :x\nend\n', 1, 4)
+        self.refusal('localmake [computed] 1\n', 1, 11)
+
     def test_dynamic_locals(self):
         self.differential(
             'to alter.p\nmake "x sum :x 1\nend\n'
