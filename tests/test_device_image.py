@@ -30,9 +30,11 @@ class DeviceImageTests(unittest.TestCase):
         intruder.write_text("arbitrary additional program")
         expected = {name: (package.ROOT / src).read_bytes().replace(b"\r\n", b"\n")
                     for name, src, _ in package.FILES}
-        self.assertIn("LICENSE", expected)
-        self.assertIn("samples/square", expected)
-        self.assertIn("samples/hello", expected)
+        self.assertEqual(set(expected), {
+            "LICENSE", "demos/graphics", "demos/sound", "games/parcel", "network/ping",
+            "pfs", "samples/hello", "samples/square", "samples/stars", "samples/webturtle",
+            "tools/migrate",
+        })
 
         def inspect(command, check):
             tool, stage, image = command

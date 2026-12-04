@@ -16,13 +16,13 @@ FILES = (
     ("LICENSE", "LICENSE", "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e"),
     ("demos/graphics", "logo/demos/graphics", "70e0b9681a642895fcc12fd6fac495e065c1ab34d3a43dff361bed911875635b"),
     ("demos/sound", "logo/demos/sound", "860a47b1389e195815139a3fed63e0e8ef6727b5699d07308ee50ccfddd38703"),
+    ("games/parcel", "logo/games/parcel", "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f"),
     ("network/ping", "logo/network/ping", "b79a8ec615b73895335dc59140e79c622d3fa72ad4b1a3232f37ed518b2099ac"),
     ("pfs", "logo/pfs", "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b"),
     ("samples/hello", "examples/portable/hello.lgo", "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883"),
     ("samples/square", "web/examples/square.lgo", "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79"),
     ("samples/stars", "logo/samples/stars", "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e"),
     ("samples/webturtle", "logo/samples/webturtle", "7216f22eab05a89e4bffc4c8d73c8cbde36c2835cd9c4ee43a08158fef1ca5c5"),
-    ("startup", "logo/startup", "08f688438c1001a143df4d03ff7d1f04cf3e402b0df798aba7cc59d630b3a458"),
     ("tools/migrate", "logo/tools/migrate", "68529da0a9f06d10e8552514d70e0b5dface5d00b2057e9844a80fdbd4d84ea4"),
 )
 
