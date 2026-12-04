@@ -33,7 +33,7 @@ process.exitCode = wasi.start(instance);
 """
 
 # Both logo_run calls execute in one module instance. Cancellation must unwind
-# the first run's empty loop without resuming its final PRINT.
+# the first run's empty loop while a computed list is bound in its workspace.
 RESTART_HOST = '''
 #define LOGO_NO_MAIN
 #include "program.c"
@@ -121,6 +121,14 @@ def main():
     with zipfile.ZipFile(archive) as reviewed:
         hello = reviewed.read("samples/hello")
         square = reviewed.read("samples/square")
+        parcel = reviewed.read("games/parcel").splitlines(keepends=True)
+    # Run through the first real prompt for each weight. Reuse the game's
+    # own closing bracket, END and invocation after omitting its input body.
+    parcel_prompts = b"".join([*parcel[:10], parcel[23], *parcel[25:]])
+    prompt_output = (b"Four parcels weigh 2 3 4 5. Balance the two shelves.\n" +
+                     b"".join(f"Parcel weight {n} Choose blue or gold.\n".encode("ascii")
+                              for n in (2, 3, 4, 5)))
+    fixtures = ROOT / "tests/fixtures/compiler"
     drawing = json.loads((ROOT / "tests/fixtures/compiler/squares-trace.json").read_text())
     reset = json.loads((ROOT / "tests/fixtures/compiler/turtle-reset.json").read_text())
     svg_segments = {
@@ -134,6 +142,9 @@ def main():
          b'print relay [Words [007 :ref] "099 []]\nprint []\n'
          b'print [A [B]] = [a [b]]\nprint [01] = [1]\n',
          (0, b'Words [007 :ref] "099 []\n\ntrue\nfalse\n', b"")),
+        ("computed-lists", (fixtures / "computed-lists.lgo").read_bytes(),
+         (0, (fixtures / "computed-lists.stdout").read_bytes(), b"")),
+        ("archived-parcel-prompts", parcel_prompts, (0, prompt_output, b"")),
         ("predicates", (ROOT / "tests/fixtures/compiler/predicates.lgo").read_bytes(),
          (0, b"3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n"
           b"3\n4\ntrue\nfalse\ntrue\nfalse\n", b"")),
@@ -150,7 +161,8 @@ def main():
         ("turtle-svg", (ROOT / "examples/compiler/squares.lgo").read_bytes(), (0, b"", b"")),
         ("archived-square", square, (0, b"Square complete\n", b"")),
         ("turtle-reset", ("\n".join(reset["instructions"]) + "\n").encode("ascii"), (0, b"", b"")),
-        ("cancel-restart", b'print "start\nrepeat 12 []\nprint "done\n',
+        ("cancel-restart", b'make "message sentence [start] []\n'
+         b'print :message\nrepeat 12 []\nprint "done\n',
          (0, b"start\nstart\ndone\n", b"")),
     ]
     for name, source, expected in cases:

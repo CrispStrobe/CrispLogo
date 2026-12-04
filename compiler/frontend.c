@@ -1,5 +1,6 @@
 // Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
 #include "compiler.h"
+#include "core/eval_ops.h"
 #include "core/lexer.h"
 #include "core/primitives.h"
 #include "core/repl.h"
@@ -154,6 +155,8 @@ static const Builtin builtins[] = {
     {"wordp", LC_WORD_P, 1, false}, {"word?", LC_WORD_P, 1, false},
     {"numberp", LC_NUMBER_P, 1, false}, {"number?", LC_NUMBER_P, 1, false},
     {"count", LC_COUNT, 1, false}, {"item", LC_ITEM, 2, false},
+    {"list", LC_MAKE_LIST, 2, false}, {"sentence", LC_SENTENCE, 2, false},
+    {"se", LC_SENTENCE, 2, false},
     {"true", LC_WORD, 0, false}, {"false", LC_WORD, 0, false},
     {"print", LC_PRINT, 1, true}, {"pr", LC_PRINT, 1, true},
     {"localmake", LC_LOCALMAKE, 1, true},
@@ -183,17 +186,20 @@ static const Builtin *lookup(Token token)
 static int expression(Parser *p, int min_precedence, unsigned depth, bool tail);
 static int statements(Parser *p, bool in_block, unsigned depth);
 
+typedef enum { COMMAND, REPORTER, PAREN_LIST_REPORTER } CallForm;
+
 // 'tail' is propagated only to the first primary of an OUTPUT input. The
 // evaluator can reuse a self-call's frame there before it sees a following
 // infix operator. Inputs to ordinary calls, grouped expressions, and the
 // right-hand operand of an infix operator are evaluated outside that context.
-static int call(Parser *p, bool command, unsigned depth, bool tail)
+static int call(Parser *p, CallForm form, unsigned depth, bool tail)
 {
     Token token = p->token;
     int arity, callee = -1;
     LcOp op;
     const Builtin *builtin = lookup(token);
     if (builtin) {
+        bool command = form == COMMAND;
         if (command != builtin->command)
             fail_at(p, token, command ? "expected a command" : "expected a reporter");
         op = builtin->op;
@@ -212,6 +218,7 @@ static int call(Parser *p, bool command, unsigned depth, bool tail)
     int index = add_node(p, token, op);
     LcNode *node = &p->program->nodes[index];
     node->proc = callee;
+    node->stages_list_inputs = form == PAREN_LIST_REPORTER && p->proc >= 0;
     // These reporters include the authored spelling in their type diagnostics.
     bool diagnostic_spelling = op == LC_COUNT || op == LC_EMPTY_P || op == LC_ITEM;
     copy_text(p, token, 0, !diagnostic_spelling, node->text);
@@ -225,7 +232,13 @@ static int call(Parser *p, bool command, unsigned depth, bool tail)
         advance(p);
     }
     int *next = &node->first;
-    for (int i = 0; i < arity; ++i) {
+    for (int i = 0; form == PAREN_LIST_REPORTER ? p->token.type != TOKEN_RIGHT_PAREN : i < arity; ++i) {
+        if (form == PAREN_LIST_REPORTER) {
+            if (p->token.type == TOKEN_EOF || p->token.type == TOKEN_RIGHT_BRACKET)
+                fail_at(p, p->token, "expected closing parenthesis on this line");
+            if (i == MAX_PRIM_ARGS)
+                fail_at(p, p->token, "too many inputs to parenthesized list reporter");
+        }
         int input = expression(p, 1, depth + 1, op == LC_OUTPUT);
         *next = input;
         next = &p->program->nodes[input].next;
@@ -279,22 +292,26 @@ static int primary(Parser *p, unsigned depth, bool tail)
     check_depth(p, depth);
     Token token = p->token;
     if (token.type == TOKEN_WORD)
-        return call(p, false, depth, tail);
+        return call(p, REPORTER, depth, tail);
     if (token.type == TOKEN_LEFT_BRACKET)
         return literal_list(p, depth);
     advance(p);
     if (token.type == TOKEN_LEFT_PAREN) {
         // A zero-input primitive followed by an infix operator starts a
-        // grouped expression (B90). Other leading primitives use Pico's
-        // explicit-arity syntax, which this profile does not implement.
+        // grouped expression (B90). LIST and SENTENCE accept an explicit
+        // number of inputs. Other explicit-arity primitives remain deferred.
+        int inner = 0;
         if (p->token.type == TOKEN_WORD) {
+            const Builtin *builtin = lookup(p->token);
             const Primitive *prim = primitive_find_n(p->token.start, p->token.length);
             LcOp op;
-            if (prim && (prim->default_args != 0 ||
-                         !infix(lexer_peek_token(&p->lexer).type, &op)))
+            if (builtin && (builtin->op == LC_MAKE_LIST || builtin->op == LC_SENTENCE))
+                inner = call(p, PAREN_LIST_REPORTER, depth + 1, false);
+            else if (prim && (prim->default_args != 0 ||
+                              !infix(lexer_peek_token(&p->lexer).type, &op)))
                 fail_at(p, p->token, "parenthesized primitive calls are outside the compiler pilot");
         }
-        int inner = expression(p, 1, depth + 1, false);
+        if (!inner) inner = expression(p, 1, depth + 1, false);
         if (p->token.type != TOKEN_RIGHT_PAREN)
             fail_at(p, p->token, "expected closing parenthesis on this line");
         advance(p);
@@ -374,7 +391,7 @@ static int statements(Parser *p, bool in_block, unsigned depth)
     while (p->token.type != TOKEN_EOF && p->token.type != TOKEN_RIGHT_BRACKET) {
         if (p->token.type != TOKEN_WORD)
             fail_at(p, p->token, "expected a command in the compiler subset");
-        *next = call(p, true, depth, false);
+        *next = call(p, COMMAND, depth, false);
         next = &p->program->nodes[*next].next;
     }
     if (in_block) {

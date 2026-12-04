@@ -34,9 +34,9 @@ class CompilerTests(unittest.TestCase):
     def compile_logo(self):
         return execute([COMPILER, self.source, "-o", self.generated], self.cwd)
 
-    def build(self, c_source, executable):
+    def build(self, c_source, executable, *flags):
         result = execute([CC, "-std=c99", "-pedantic-errors", "-Wall", "-Wextra", "-Werror",
-                          "-O2", c_source,
+                          "-O2", *flags, c_source,
                           "-lm", "-o", executable], self.moved)
         self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
 
@@ -49,14 +49,14 @@ class CompilerTests(unittest.TestCase):
         self.source.unlink()
         return moved_c
 
-    def differential(self, source, expected_stdout, status=0):
+    def differential(self, source, expected_stdout, status=0, *, flags=()):
         self.source.write_bytes(source.encode() if isinstance(source, str) else source)
         oracle = execute([ORACLE, self.source], self.cwd)
         self.assertEqual(oracle.returncode, status, (oracle.stdout, oracle.stderr))
         self.assertEqual(oracle.stdout, expected_stdout.encode())
         moved_c = self.generate()
         exe = self.moved / "program"
-        self.build(moved_c, exe)
+        self.build(moved_c, exe, *flags)
         moved_c.unlink()
         result = execute([exe], self.moved, env={**os.environ, "PATH": ""})
         self.assertEqual(result.stdout, oracle.stdout)
@@ -114,6 +114,110 @@ class CompilerTests(unittest.TestCase):
             'print [] = []\nprint [[]] = []\nprint [] = "x\nprint [a] = "a\n'
             'print [] = 0\nprint [] = "\n',
             "true\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\nfalse\n")
+
+    def test_computed_list_construction_and_splicing(self):
+        source = (FIXTURE.parent / "computed-lists.lgo").read_bytes()
+        expected = (FIXTURE.parent / "computed-lists.stdout").read_text()
+        self.differential(source, expected)
+
+    def test_computed_list_word_formatting_and_empty_locals(self):
+        self.differential(
+            'to values.p\nlocal "blank\nprint (LiSt "before :blank "after)\n'
+            'print (Se "before :blank "after)\nprint count (list " :blank)\nend\n'
+            'values.p\nprint item 1 list 1.234567 9\nprint equal? list 7 "008 [7 008]\n'
+            'print equal? item 1 list 7 "008 "007\n',
+            "before after\nbefore after\n1\n1.23456\ntrue\nfalse\n")
+
+    def test_list_reporter_arities_and_malformed_group_locations(self):
+        numbers = " ".join(str(i) for i in range(1, 17))
+        self.differential(f"print (sEntence {numbers})\n", numbers + "\n")
+        too_many = f"print (list {numbers} 17)\n"
+        self.refusal(too_many, 1, too_many.index("17") + 1)
+        self.refusal('to draw\nrepeat 1 [\n  print (se [a] [b]\n]\nend\n', 4, 1)
+        self.refusal('print list [one]\n', 1)
+
+    def test_explicit_list_calls_share_staging_only_in_procedures(self):
+        def nested(count):
+            return "(se " * count + '"end' + ")" * count
+
+        self.differential('to p\noutput ' + nested(8) + '\nend\nprint (list p)\n'
+                          + 'print ' + nested(10) + '\n', "[end]\nend\n")
+        source = 'to p\noutput ' + nested(9) + '\nend\nprint p\n'
+        result, oracle = self.differential(source, "", status=1)
+        self.assertIn(b"Too many nested operations in p", result.stderr)
+        self.assertIn(b"Too many nested operations in p", oracle.stderr)
+
+    def test_no_output_procedure_as_an_explicit_list_operand(self):
+        self.source.write_text('to silence\nstop\nend\nprint (list "left silence)\n')
+        oracle = execute([ORACLE, self.source], self.cwd)
+        self.assertEqual((oracle.returncode, oracle.stdout, oracle.stderr), (0, b"left\n", b""))
+        exe = self.moved / "app"
+        self.build(self.generate(), exe)
+        result = execute([exe], self.moved)
+        self.assertEqual((result.returncode, result.stdout), (1, b""))
+        self.assertEqual(result.stderr, f"{self.source}:4:19: silence didn't output\n".encode())
+
+    def test_compiled_list_bounds_and_cleanup(self):
+        # Byte and nesting limits produce distinct errors. Calling the same
+        # application again must begin with zero retained allocations.
+        for setup, body, cause in (
+            ('make "value [a]\n', 'repeat 20 [make "value se :value :value]\n', "Out of space"),
+            ('make "value []\n', 'repeat 64 [make "value (list :value)]\n',
+             "Compiled list nesting limit exceeded"),
+        ):
+            self.source.write_text(setup + body)
+            self.generate()
+            adapter = self.moved / "bounded.c"
+            adapter.write_text('''#include <stdlib.h>
+#include <string.h>
+static size_t live;
+static void *allocate(size_t bytes) {
+    void *p = malloc(bytes);
+    if (p) ++live;
+    return p;
+}
+static void release(void *p) {
+    if (p) --live;
+    free(p);
+}
+#define malloc allocate
+#define free release
+#define LOGO_LIST_HEAP_BYTES 8192
+#define LOGO_NO_MAIN
+#include "program.c"
+
+static bool stop(void *ctx) { return *(bool *)ctx; }
+static void diagnose(void *ctx, const char *file, unsigned line, unsigned col, const char *msg) {
+    (void)ctx; (void)file;
+    fprintf(stderr, "%u:%u %s\\n", line, col, msg);
+}
+int main(void) {
+    bool interrupted = false;
+    LogoHost host = { .context = &interrupted, .diagnostic = diagnose, .cancelled = stop };
+    for (int i = 0; i < 3; ++i) {
+        interrupted = (i == 1);
+        if (logo_run(&host) != (interrupted ? 2 : 1) || live != 0) return 1;
+    }
+    return 0;
+}
+''', encoding="ascii")
+            app = self.moved / "bounded"
+            self.build(adapter, app)
+            result = execute([app], self.moved)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stderr.decode().count(cause), 2)
+            self.assertEqual(result.stderr.decode().count("Stopped!"), 1)
+
+    def test_lists_and_selected_words_survive_collection_in_nested_calls(self):
+        # A later input runs enough statements to collect before the caller
+        # has had a chance to bind its first input. Then keep only two ITEMs.
+        self.differential(
+            'to churn :n\nrepeat :n [make "trash (list repcount (se [r] repcount))]\n'
+            'output (list 5 6)\nend\nto collect.p\nlocal "trash\n'
+            'output (list (sentence 1 2) churn 400)\nend\nmake "held collect.p\n'
+            'make "firstword item 1 item 1 :held\nmake "sublist item 2 :held\n'
+            'make "held []\nmake "again churn 400\nprint :firstword\nprint :sublist\n',
+            "1\n5 6\n", flags=("-DLOGO_LIST_HEAP_BYTES=8192",))
 
     def test_list_mutation_and_computed_run_still_refused(self):
         # Each program is meaningful in the full interpreter. The immutable

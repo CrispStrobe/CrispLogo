@@ -1,0 +1,177 @@
+{
+  "engine": "webkit",
+  "modules": {
+    "archived-hello": {
+      "bytes": 12687,
+      "sha256": "8fbba243f4808c6386be6b8f9986b360047a5e93d4a74dabdc3bcaa27658faca"
+    },
+    "literal-lists": {
+      "bytes": 16148,
+      "sha256": "3614454a9efe76268ef731e3d375386c376bbe4f5eb57fe9dee9be3ea0e478a1"
+    },
+    "computed-lists": {
+      "bytes": 57782,
+      "sha256": "1bd0b7d742b242d4d67d2affe1faef7ac8ba029ad4ef868e88d16879ba52a211"
+    },
+    "archived-parcel-prompts": {
+      "bytes": 43019,
+      "sha256": "50ad7dc52155f35283f92034fe4726c0371381f47ea73b73ae1735711a096302"
+    },
+    "semantics": {
+      "bytes": 38452,
+      "sha256": "1b94e0bd6d29702be40885abb84cf66e182f78455f155e57c51d3c64f885056c"
+    },
+    "predicates": {
+      "bytes": 38477,
+      "sha256": "0ced269e3ed5c7ef2a2589ae7e606f376279837089d92083b7b44730d25e34c6"
+    },
+    "parcel-block": {
+      "bytes": 33463,
+      "sha256": "0acf0e3ec3d3fcbc230b35ec8a7351e1b4f27d6a157bce08a60dd9c69f4f88e0"
+    },
+    "item": {
+      "bytes": 39132,
+      "sha256": "209ea1d57426917715384aac101a0455a691542d0a62ba10b936934d2fc83af7"
+    },
+    "block-runtime-error": {
+      "bytes": 31904,
+      "sha256": "5402f8a6c514409cec0b1d6677471851cf3450623381e252f346f857c2132ccf"
+    },
+    "runtime-error": {
+      "bytes": 30896,
+      "sha256": "9c337895ad8dc599f4ca69ec92a064bb2189c0ed50e2d24993e5e0f11c7102a8"
+    },
+    "cancel-restart": {
+      "bytes": 22957,
+      "sha256": "be3d229cc6704574a5e0d3e737963ca6f5852273611bc99d25e1944ddca035c5"
+    },
+    "archived-square": {
+      "bytes": 48338,
+      "sha256": "c43603fb8082219aa02775481575665f7059c3331b2d33a22523d7f229b4906b"
+    },
+    "turtle-reset": {
+      "bytes": 46020,
+      "sha256": "26795613cd5c3e9a4c166242cd68c64967ce58743efb2828903af150c9ece252"
+    },
+    "turtle-svg": {
+      "bytes": 49732,
+      "sha256": "bc5540decc35ee8ec7b373419cdcfc4199bd1ed2e20cf0c6670687b6f1f09025"
+    }
+  },
+  "drawings": {
+    "archived-square": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          80
+        ],
+        [
+          0,
+          80,
+          80,
+          80
+        ],
+        [
+          80,
+          80,
+          79.9999924,
+          0
+        ],
+        [
+          79.9999924,
+          0,
+          -0.00000762939453,
+          9.5399048e-7
+        ]
+      ],
+      "ink": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "blank": [
+        0,
+        0
+      ]
+    },
+    "turtle-reset": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          4,
+          0,
+          7
+        ]
+      ],
+      "ink": [
+        128
+      ],
+      "blank": [
+        0
+      ]
+    },
+    "turtle-svg": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          40
+        ],
+        [
+          0,
+          40,
+          40,
+          40
+        ],
+        [
+          40,
+          40,
+          39.9999962,
+          0
+        ],
+        [
+          39.9999962,
+          0,
+          -0.00000381469727,
+          4.7699524e-7
+        ],
+        [
+          59.9999962,
+          0.00000882125096,
+          60,
+          20.5000095
+        ],
+        [
+          80.5,
+          20.5000114,
+          80.5,
+          0.0000114440918
+        ],
+        [
+          80.5,
+          0.0000114440918,
+          60,
+          0.00000549772449
+        ]
+      ],
+      "ink": [
+        128,
+        255
+      ],
+      "blank": [
+        0
+      ]
+    }
+  },
+  "version": "26.5"
+}
