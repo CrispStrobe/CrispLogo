@@ -520,18 +520,6 @@ if(BUILD_FOR_HOST)
     if(DEFINED LOGO_EDITOR_BUFFER_SIZE)
         target_compile_definitions(logo_core PUBLIC LOGO_EDITOR_BUFFER_SIZE=${LOGO_EDITOR_BUFFER_SIZE})
     endif()
-
-    # mklfsimg: build a LittleFS backup image from a host directory tree. Only
-    # needs the shared backup code + littlefs, all bundled in logo_devices.
-    add_executable(mklfsimg
-        tools/mklfsimg.c
-        tools/mklfsimg_lib.c
-    )
-    target_link_libraries(mklfsimg logo_devices)
-    target_include_directories(mklfsimg PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}
-        ${CMAKE_CURRENT_SOURCE_DIR}/tools
-    )
 endif()
 
 # ============================================================================
@@ -701,6 +689,18 @@ endif()
 # Reusable serial sessions are hosted code only. Firmware keeps its existing
 # entry point and memory layout. Consumers explicitly link this target.
 if(BUILD_FOR_HOST OR BUILD_TESTING)
+    # mklfsimg: build a LittleFS backup image from a host directory tree. Only
+    # needs the shared backup code + littlefs, all bundled in logo_devices.
+    add_executable(mklfsimg
+        tools/mklfsimg.c
+        tools/mklfsimg_lib.c
+    )
+    target_link_libraries(mklfsimg logo_devices)
+    target_include_directories(mklfsimg PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/tools
+    )
+
     add_library(logo_session
         devices/host/host_session.c
         devices/host/host_batch.c

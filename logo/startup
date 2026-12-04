@@ -1,45 +1,52 @@
+; Copyright 2026 CrispStrobe contributors. SPDX-License-Identifier: MIT.
+; Optional workspace helpers for the device's startup file.
+
+to arc.walk :radius :sweep
+  if equal? :sweep 0 [stop]
+  localmake "pieces 1 + int ((abs :sweep) / 8)
+  localmake "halfturn :sweep / (2 * :pieces)
+  localmake "chord 2 * :radius * sin (abs :halfturn)
+  repeat :pieces [right :halfturn forward :chord right :halfturn]
+end
+
 to arcr :radius :degrees
-  local "step local "rem
-  make "step 2 * :radius * 3.1416 / 36
-  make "rem remainder :degrees 10
-  repeat :degrees / 10 [ rt 5 fd :step rt 5 ]
-  if :rem > 0 [ fd :step * :rem / 10 rt :rem ]
+  arc.walk :radius :degrees
 end
 
 to arcl :radius :degrees
-  local "step local "rem
-  make "step 2 * :radius * 3.1416 / 36
-  make "rem remainder :degrees 10
-  repeat :degrees / 10 [ lt 5 fd :step lt 5 ]
-  if :rem > 0 [ fd :step * :rem / 10 lt :rem ]
+  arc.walk :radius (0 - :degrees)
 end
 
 to circler :radius
-  local "step
-  make "step 2 * :radius * 3.1416 / 36
-  repeat 36 [ rt 5 fd :step rt 5 ]
+  arc.walk :radius 360
 end
 
 to circlel :radius
-  local "step
-  make "step 2 * :radius * 3.1416 / 36
-  repeat 36 [ lt 5 fd :step lt 5 ]
+  arc.walk :radius -360
 end
 
-to divisor? :a :b
-  op 0 = remainder :b :a
+to divisor? :factor :number
+  output equal? (remainder :number :factor) 0
 end
 
-to sort :arg :list
-  if empty? :arg [ op :list ]
-  make "list insert first :arg :list
-  op sort bf :arg :list
+to insert :value :ordered
+  localmake "prefix.items []
+  while [not empty? :ordered] [
+    if before? :value first :ordered [
+      output sentence (reverse :prefix.items) (fput :value :ordered)
+    ]
+    make "prefix.items fput (first :ordered) :prefix.items
+    make "ordered butfirst :ordered
+  ]
+  output reverse (fput :value :prefix.items)
 end
 
-to insert :a :l
-  if empty? :l [ op ( list :a ) ]
-  if before? :a first :l [op fput :a :l ]
-  op fput first :l insert :a bf :l
+to sort.into :words :ordered
+  while [not empty? :words] [
+    make "ordered insert (first :words) :ordered
+    make "words butfirst :words
+  ]
+  output :ordered
 end
 
 make "startup [buryall]

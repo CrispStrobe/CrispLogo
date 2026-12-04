@@ -4,10 +4,8 @@
 > into a portable Logo runtime (discussed as **CrispLogo**) that runs natively,
 > inside host applications and in the browser, with Brickwright as its first
 > consumer. Scope and acceptance gates: [PLAN.md](PLAN.md) and the
-> [portable runtime and compiler roadmap](docs/CRISPLOGO-PLAN.md). The upstream
-> PicoCalc implementation and documentation follow unchanged below.
-> Portable distributions use an explicit license-reviewed file set; the
-> inherited games and assets are not automatically covered by the root MIT license.
+> [portable runtime and compiler roadmap](docs/CRISPLOGO-PLAN.md). The PicoCalc guide below describes the fork's curated device filesystem.
+> The [example provenance record](docs/EXAMPLE-PROVENANCE.md) identifies the programs we can ship and the upstream material removed.
 
 ## Fork status — 2026-12-04
 
@@ -39,7 +37,7 @@ File, `--eval` and `--batch` modes stop on uncaught errors, send diagnostics to
 stderr and return a nonzero status. No arguments retain the existing REPL.
 The [host guide](docs/HOST-CLI.md) explains program input, limits, native
 tests and the minimal Linux x86-64 package with MIT/BSD notices. This route is
-text-only; native turtle graphics are CL06.
+text-only; native turtle graphics are CL06. Existing Linux executables incorporate reference-derived help. See the [distribution review](docs/EXAMPLE-PROVENANCE.md#other-inherited-material) before redistributing earlier binaries.
 
 ## Embedding in a hosted application
 
@@ -136,16 +134,14 @@ the [Pico Logo Reference](reference/Pico_Logo_Reference.md).
 
 ## Install
 
-1. Download the UF2 for your board and the `logo.img` file from the
-   [Releases](https://github.com/BlairLeduc/pico-logo/releases) page.
+1. Build the fork with [`./dist.sh`](CONTRIBUTING.md#distsh). Use `dist/logo.img` and the `dist/logo-*.uf2` for your board.
 2. Copy `logo.img` to the root of an SD card and insert it into the PicoCalc.
 3. With the PicoCalc off, hold the BOOTSEL button (reachable through the back)
    while plugging a USB cable into the Pico's USB port — the one nearest the
    bottom of the device.
 4. Release BOOTSEL once `RPI-RP2` appears as a drive, and drag the UF2 onto it.
 5. Unplug, turn the PicoCalc on, and at the prompt run `.restore "/sd/logo.img`
-   to lay down the factory filesystem — the games, demos, samples and editor
-   themes described below.
+   to install the curated filesystem described below.
 
 ```
 Copyright 2025-2026 Blair Leduc
@@ -207,10 +203,7 @@ every palette slot is yours to change with `setpalette`/`palette`/
 - `refresh`/`refreshmode`/`sync` for hand control over when the screen is
   redrawn, which is what makes a smooth game frame possible.
 
-### Eight turtles, and games
-
-<!-- SHOT: game -->
-![Asteroids running on the PicoCalc](assets/asteroids.jpg)
+### Eight turtles
 
 There are eight live turtles. `tell`, `ask`, `each` and `who` address them
 individually or as a set; each can wear a bitmap or full-colour **costume**,
@@ -245,9 +238,7 @@ talking.
 A full-screen editor for procedures, variables and files (`edit`, `edall`,
 `edn`, `editfile`), with Logo syntax highlighting — keywords, procedure names,
 variables, strings, numbers, comments, and rainbow bracket-depth colouring —
-plus incremental search and replace. Nine colour themes ship with it
-(Dracula, Monokai, One Dark, Ayu, Cobalt2, GitHub, Dark+, and more); load one
-with `load "/themes/dracula.theme`.
+plus incremental search and replace. The editor has a built-in palette. Logo programs can customise it with `setpalette`.
 
 `setvimode true` turns on a modal vi layer over the same editor: operators and
 motions with counts, text objects (`diw`, `ci[`, `da(` — the group is the unit
@@ -300,32 +291,9 @@ the bootloader so the next UF2 is a drag away.
 
 ## What comes on the device
 
-`.restore` lays all of this into the filesystem:
+Load `"/games/parcel` for a short text game. Four parcels arrive in order. Choose a shelf for each parcel and try to finish with equal weights. Enter `parcel` to play again. On the desktop the same file runs with `./build-host/logo logo/games/parcel`.
 
-**Games** (`/games`) — every one written in Logo, and readable with `po`:
-
-| Game | What it is |
-|---|---|
-| `asteroids` | The 1979 vector arcade game, drawn as vectors: `fd`/`rt` with the pen down *is* a display list. Rocks, splitting, a shooting saucer, hyperspace, the heartbeat that speeds up as the board thins, and a top-ten score table that survives the power switch. |
-| `battlezone` | The 1980 vector tank game, in 3D: a wireframe plain that wraps, cubes and pyramids projected from four ground columns each, a mountain range and a crescent moon at infinity, and two treads on four keys -- `1`/`Q` the left tread, `0`/`P` the right, one key per tread per direction the way the cabinet's two sticks worked. Four enemies come at you in turn -- a tank, a missile that kills by arriving, a supertank and a saucer worth 5,000 -- and being hit shatters the periscope until your next tank. Radar, an engine idle that revs with the treads, an alarm whose tempo closes as the enemy does, and a top-ten score table. Steer with the arrows or with one key per tread, whichever suits — `C` on the title screen picks. Needs the fast clock: it asks the board for 300 MHz and says so rather than playing badly if the board will not take it. |
-| `berzerk` | The 1980 raster arcade game, drawn back as vectors: a five-by-three grid of electrified rooms, robots that talk before they die, and Evil Otto — the smiley face that walks through walls and gets faster the longer you stay in a room. Speaks through the built-in synthesizer, the way the Vectrex port did. |
-| `daggorath` | The 1982 first-person dungeon crawl, ported from its original 6809 source: a wireframe maze seen from inside it, drawn one visible wall at a time, that keeps moving while you type — creatures walk, your torch burns down and your heart beats whether or not you've decided what to do next. Turn-driven rather than a frame loop, the first game in the tree that is. Needs a Pico 2 W or Pico Plus 2 W (not the Pico 2) and the fast clock. |
-| `temple` | The Snake Temple, after RAX's Oric BASIC 10-liner: a dark labyrinth crawl drawn entirely on the text screen -- no turtle, no sprites, no tiles, just `setcursor` and `type`. |
-| `ttt` | Tic-tac-toe, for a quieter afternoon. |
-
-**Demos** (`/demos`) — `graphics` is a tour of sprites, stamped scenery,
-collision and animation; `sound` is a tour of the synthesizer. Both are written to be
-read as much as run, and every scene is a procedure you can call on its own.
-
-**Samples** (`/samples`) — `stars` is a short drawing; `webturtle` drives the
-turtle from a phone browser; `xkcd2601` is the full transcription of xkcd
-#2601, "Instructions".
-
-**Tools** — `pfs`, the Pico Logo File Server: browse, download, upload and
-delete files over WiFi from a browser or `curl`. `ping` for reachability, and
-`migrate` for moving directories around.
-
-**Themes** (`/themes`) — nine editor colour schemes.
+The restore image includes the `graphics` and `sound` demonstrations, the `hello`, `square`, `stars` and `webturtle` samples, and the `pfs`, `network/ping` and `tools/migrate` utilities. Networking examples require a compatible wireless board. [Image contents and source licenses](docs/EXAMPLE-PROVENANCE.md) lists the reviewed files and the historical games.
 
 
 ## Which board is inside your PicoCalc?
