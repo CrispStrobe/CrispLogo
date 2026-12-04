@@ -64,1501 +64,722 @@ unavailable on the current host.
 
 ## edit (ed)
 
-edit _name_  
-edit _namelist_  
-ed _name_  
-ed _namelist_  
-(edit)  
-(ed)  
+`edit :names`  
+`(edit)`
 
 `command`
 
-Starts the Pico Logo Editor. Starts the Logo Editor with the procedure named _name_ (or procedures in the list _namelist_) and their definitions in it. This is the same output as [`pops`](#pops). 
-
-If `edit` does not have an input the current contents of the buffer are used.
-
-**Example**:
-
-```logo
-?to rink  pr [Zamboni break]  end
-?edit "rink
-; Opens the editor with the rink procedure
-```
+Open the procedure editor for a name or a list of names. The empty call
+reopens the editor buffer.
 
 ## edall
 
-edall
+`edall`
 
 `command`
 
-Starts the Pico Logo Editor with all procedures and variables. Procedures are formatted using [`to`](#to)/[`end`](#end) syntax, variables as [`make`](#make) commands, and property lists as [`pprop`](#pprop) commands. This is the same output as [`poall`](#poall). The format ensures that when you exit the editor, all definitions can be re-executed to recreate the workspace state.
-
-**Example**:
-
-```logo
-?make "snack "butter\ tart
-?to pack  pr [Packed:] pr :snack  end
-?edall
-; Opens the editor with all procedures and variables
-```
+Open the unburied procedures and variable definitions together for editing.
 
 ## edn
 
-edn _name_  
-edn _namelist_
-
+`edn :names`
 
 `command`
 
-Stands for `ed`it `n`ame (name must be quoted). Starts the Logo Editor with the variable named _name_ (or variables in the list _namelist_) and their values in it. This is the same output as [`pon`](#pon). When you exit the editor the [`make`](#make) are run, so whatever variables and values have been changed in the editor are changed in Logo.
-
-**Example**:
-
-```logo
-?make "snack "ketchup\ chips
-?edn "snack
-; Opens the editor with: make "snack "ketchup\ chips
-```
+Edit assignments for the variable names supplied as a word or list.
 
 ## edns
 
-edns
+`edns`
 
 `command`
 
-Stands for `ed`it `n`ame`s`. Starts the Logo Editor with all the names and their values in it. This is the same output as [`pons`](#pons). When you exit the editor the [`make`](#make) are run, so whatever variables and values have been changed in the editor are changed in Logo.
-
-**Example**:
-
-```logo
-?make "snack "ketchup\ chips
-?make "temp -17
-?edns
-; Opens the editor with all variables
-```
+Open an editor buffer containing assignments for the unburied variables.
 
 ## setvimode
 
-setvimode _flag_
+`setvimode :flag`
 
 `command`
 
-Chooses which set of keys the Logo Editor uses. `setvimode true` selects the modal, vi-style layer described in [Vi Mode](#vi-mode); `setvimode false`, which is how Logo starts, selects the keys described in [Editing actions](#editing-actions).
-
-The setting applies to every command that opens the Editor — [`edit`](#edit-ed), [`edall`](#edall), [`edn`](#edn), [`edns`](#edns) and [`editfile`](#editfile-edf) — and lasts until you change it or Logo restarts. Put it in your [startup](#startup) file to have it every time.
-
-**Example**:
-
-```logo
-?setvimode "true
-?edall
-; Opens the editor in vi mode, in normal mode, showing -- NORMAL --
-```
+Choose the vi editing keys with true or the ordinary editing keys with false.
 
 ## vimode?
 
-vimode?
+`vimode?`
 
 `operation`
 
-Outputs `true` if the Logo Editor is set to use vi mode, `false` otherwise.
-
-**Example**:
-
-```logo
-?setvimode "true
-?show vimode?
-true
-```
+Report whether the editor is set to use vi keys.
 
 ## to
 
-to _name_ _input1_ _input2_ ...
+`to name :input ...`
 
 `command`
 
-`to` tells Logo you are defining a procedure called _name_ with the inputs (if any) as indicated. From top level, the prompt character changes from `?` to `>` to remind you that you are defining a procedure. While you are defining a procedure, Logo does not carry out the instructions.
-
-> You need not put a quotation mark before name because TO puts one there automatically.
-
-To complete the procedure and return Logo to top level, type the word [`end`](#end) as the last word of the procedure. The special
-word [`end`](#end) must be the last word on its line; it is usually on a line of its own, but a short procedure may be written
-entirely on one line, as in `to rink  pr [Zamboni break]  end`.
-
-If you change your mind while defining a procedure with `to`,
-press `Brk` to stop the definition. 
-
-**Example**:
-
-```logo
-?to square :size
->repeat 4 [fd :size rt 90]
->end
-```
+Begin a procedure definition. Give its name first, followed by its input
+names. Put the instructions on the following lines.
 
 ## end
 
-end
+`end`
 
 `command`
 
-`end` is necessary, when you are using [`to`](#to), to tell Logo that you are done defining a procedure. It must be the last word on its line, so that `end` inside a list (`pr [the end]`) or after a quotation mark (`pr "end`) is an ordinary word. `end` also must be used to separate procedures when defining multiple procedures in the Logo Editor.
-
-**Example**:
-
-```logo
-?to announce :thing
->pr se [Freshly zambonied] :thing
->end
-?announce "ice
-Freshly zambonied ice
-```
-
-
-
-===
+Finish reading the definition begun by TO.
 
 # Turtle Graphics
 
 ## back (bk)
 
-back _distance_  
-bk _distance_   
+`back :length`
 
 `command`
 
-Travel the given distance opposite the turtle's heading. Its orientation stays fixed. The current pen mode determines the trace of the move.
-
-**Example**:
-
-```logo
-?bk 18
-```
+Travel in the direction opposite the turtle's heading. The pen determines the
+mark made during the move.
 
 ## clearscreen (cs)
 
-clearscreen  
-cs
+`clearscreen`
 
 `command`
 
-Start a fresh drawing. Logo clears the canvas, stops turtle motion and addresses turtle 0 at the origin, facing north. It returns home with the pen temporarily lifted.
-
-**Example**:
-
-```logo
-?cs
-```
+Erase the graphics and reset the turtles to their starting state.
 
 ## forward (fd)
 
-forward _distance_  
-fd _distance_
+`forward :length`
 
 `command`
 
-Travel the given distance along the current heading. Use a negative distance to reverse direction. When drawing is enabled, the path appears on the canvas.
-
-**Example**:
-
-```logo
-?fd 26
-```
+Travel the given distance along the turtle's heading. A lowered pen draws
+along the path.
 
 ## getsh
 
-getsh _shapenumber_  
+`getsh :slot`
 
 `operation`
 
-Outputs the turtle shape _shapenumber_ (an integer between 1 and 23) as a list of words, one word for each row of the shape from the top row down. Note that shape number cannot be 0.
-
-Each word describes that row's pixels from left to right, **two hexadecimal digits for each pixel**, and each pair is a [colour number](#setpc-setpencolor) written in hexadecimal - `00` is colour 0, `0c` is colour 12, and `a0` is colour 160.
-
-Two of the 256 colour numbers do not name a fixed colour, and they are the two a shape needs most:
-
-| Digits | Colour number | Meaning |
-|---|---|---|
-| `ff` | 255 | The background: the pixel is transparent, and whatever is behind the turtle shows through. |
-| `fe` | 254 | The pen: the pixel is drawn in the wearing turtle's own pen colour. One shape can be worn by several turtles in several colours, and [`setpc`](#setpc-setpencolor) tints each of them. |
-
-Every row is the same length. A shape is 8 to 32 pixels wide and 8 to 32 rows tall. A shape slot you have not put a shape in outputs the empty list.
-
-A shape is one thing however it was made, so `getsh` reads back a picture captured with [`snapsh`](#snapsh) exactly as it reads back one written with [`putsh`](#putsh).
-
-```logo
->show getsh 3
-[fffffffefeffffff fffffefefefeffff fffefefefefefeff fefefefefefefefe fefefefefefefefe fffefefefefefeff fffffefefefeffff fffffffefeffffff]
-```
+Read a stored costume as a list of hex rows. An unassigned slot yields an
+empty list.
 
 ## hideturtle (ht)
 
-hideturtle  
-ht
+`hideturtle`
 
 `command`
 
-Hide the turtle marker while keeping its drawing and movement active. Restore the marker with [showturtle](#showturtle-st).
-
-**Example**:
-
-```logo
-?ht
-?fd 16
-?st
-```
+Hide the turtle's on-screen marker. Its movements can still draw.
 
 ## home
 
-home  
+`home`
 
 `command`
 
-Return to `[0 0]` and face north. Lift the pen first to travel home without a visible stroke.
-
-**Example**:
-
-```logo
-?pu
-?home
-?pd
-```
+Move to [0 0] and face north.
 
 ## left (lt)
 
-left _degrees_  
-lt _degrees_
+`left :angle`
 
 `command`
 
-Rotate in place by the given angle in degrees. A positive angle turns counterclockwise from the current heading.
-
-**Example**:
-
-```logo
-?lt 35
-```
+Subtract degrees from the turtle's heading.
 
 ## putsh
 
-putsh _shapenumber_ _shapespec_
+`putsh :slot :rows`
 
 `command`
 
-Gives _shapenumber_ the picture described by _shapespec_ as its shape. _shapenumber_ is in the range of 1 to 25. Shape 0 cannot be changed.
-
-_shapespec_ is a list of words, one for each row of the shape from the top down, two hexadecimal digits for each pixel: `ff` is transparent, `fe` is the wearing turtle's pen colour, and every other pair is the [colour number](#setpc-setpencolor) it looks like. See [`getsh`](#getsh), whose output is exactly what `putsh` takes.
-
-Every row must be the same length. A shape is 8 to 32 pixels wide and 8 to 32 rows tall; Logo does not like a _shapespec_ outside that, one whose rows are not all the same length, or one with a character that is not a hexadecimal digit.
-
-A shape slot holds one shape, so `putsh` replaces whatever the slot held, including a picture captured there with [`snapsh`](#snapsh). Shapes are stored in a fixed memory pool; if the pool is full, Logo says it is out of space.
-
-```logo
-; A diamond in the pen colour, 8 pixels by 8
->putsh 1 [fffffffefeffffff
-          fffffefefefeffff
-          fffefefefefefeff
-          fefefefefefefefe
-          fefefefefefefefe
-          fffefefefefefeff
-          fffffefefefeffff
-          fffffffefeffffff]
->setsh 1 setpc 4
-```
+Store a costume in slot 1 through 23. Each row is a word with two hex digits
+per pixel. FE uses the pen colour and FF leaves a hole.
 
 ## right (rt)
 
-right _degrees_  
-rt _degrees_
+`right :angle`
 
 `command`
 
-Rotate in place by the given angle in degrees. A positive angle turns clockwise from the current heading.
-
-**Example**:
-
-```logo
-?rt 35
-```
+Add degrees to the turtle's heading. A quarter turn to the right uses 90.
 
 ## setheading (seth)
 
-setheading _degrees_  
-seth _degrees_
+`setheading :angle`
 
 `command`
 
-Point the turtle along an absolute compass bearing in degrees. Zero faces north and 90 faces east. Angles that differ by 360 give the same orientation.
+Choose an absolute direction in degrees. Zero points north and 90 points east.
 
-**Example**:
+## setpos
 
-```logo
-?seth 225
-```
-
-## setpos 
-
-setpos [_xcor_ _ycor_]
-(setpos _xcor_ _ycor_)
+`setpos :point`  
+`(setpos :x :y)`
 
 `command`
 
-Move directly to an absolute point. Give its coordinates as `[x y]`, or supply two separate numbers in the parenthesized form. A lowered pen traces the direct path.
-
-**Example**:
-
-```logo
-?(setpos 16 28)
-```
+Move directly to the supplied coordinates. A lowered pen connects the old and
+new positions.
 
 ## setsh
 
-setsh _shapenumber_
+`setsh :slot`
 
 `command`
 
-Stands for `set sh`ape. Sets the shape of each turtle you are talking to. _shapenumber_ 0 is the line-drawn turtle; slots 1 to 25 hold shapes you define, written with [`putsh`](#putsh) or captured with [`snapsh`](#snapsh) - the same kind of shape either way. Shapes 1 through 25 are empty when Logo starts, and a turtle wearing an empty shape shows nothing.
-
-Whatever the slot holds, the shape is centred on the turtle's position, and [`setrot`](#setrot) does not change that. Two turtles at the same position line up whichever rotation styles they wear.
-
-**Example**:
-
-```logo
-?setsh 1
-```
+Select the costume worn by the active turtles. Slot zero selects the built-in
+turtle.
 
 ## setx
 
-setx _xcor_  
+`setx :x`
 
 `command`
 
-Move horizontally to the supplied x coordinate. The y coordinate and heading stay fixed.
-
-**Example**:
-
-```logo
-?setx 33
-```
+Move horizontally to the specified x coordinate and keep the current y.
 
 ## sety
 
-sety _ycor_  
+`sety :y`
 
 `command`
 
-Move vertically to the supplied y coordinate. The x coordinate and heading stay fixed.
-
-**Example**:
-
-```logo
-?sety -27
-```
+Move vertically to the specified y coordinate and keep the current x.
 
 ## shape
 
-shape
+`shape`
 
 `operation`
 
-Output the shape number of the current turtle. The normal turtle shape is 0. 
-
-**Example**:
-
-```logo
-?pr shape
-0
-```
+Report the selected turtle's costume slot.
 
 ## showturtle (st)
 
-showturtle  
-st  
+`showturtle`
 
 `command`
 
-`showturtle` makes the turtle visible. See [`hideturtle`](#hideturtle-ht). 
-
-**Example**:
-
-```logo
-?ht
-?repeat 4 [fd 50 rt 90]
-?st
-```
+Make the active turtles visible on the graphics display.
 
 ## heading
 
-heading  
+`heading`
 
 `operation`
 
-Read the turtle's compass bearing in degrees. The reported angle runs from zero up to, but excluding, 360.
-
-**Example**:
-
-```logo
-?seth 450
-?print heading
-90
-```
+Read the direction as an angle in degrees measured from north.
 
 ## pos
 
-pos
+`pos`
 
 `operation`
 
-Read both coordinates as `[x y]`. The origin is in the centre of the drawing area, with positive x to the right and positive y upward.
-
-**Example**:
-
-```logo
-?setpos [-8 15]
-?show pos
-[-8 15]
-```
+Read the current coordinates as a two-item list, x first.
 
 ## shown? (shownp)
 
-shown?  
-shownp  
+`shown?`
 
 `operation`
 
-Check whether the turtle marker is visible. Drawing with a hidden marker still changes the canvas.
-
-**Example**:
-
-```logo
-?ht
-?print shown?
-false
-```
+Test whether the turtle's marker is visible.
 
 ## towards
 
-towards [_xcor_ _ycor_]  
+`towards :point`
 
 `operation`
 
-Calculate the compass bearing from the turtle to a target `[x y]`. The calculation leaves the turtle in place. Pass the result to [setheading](#setheading-seth) to aim at that point.
-
-**Example**:
-
-```logo
-?home
-?print towards [12 12]
-45
-```
+Find the heading from the turtle to a destination given as [x y].
 
 ## xcor
 
-xcor  
+`xcor`
 
 `operation`
 
-Read the turtle's horizontal coordinate. Positions to the left of the origin have negative x.
-
-**Example**:
-
-```logo
-?setpos [-17 2]
-?print xcor
--17
-```
+Read the horizontal coordinate of the selected turtle.
 
 ## ycor
 
-ycor  
+`ycor`
 
 `operation`
 
-Read the turtle's vertical coordinate. Positions above the origin have positive y.
-
-**Example**:
-
-```logo
-?setpos [2 17]
-?print ycor
-17
-```
+Read the vertical coordinate of the selected turtle.
 
 ## arc
 
-arc _angle_ _radius_  
+`arc :sweep :radius`
 
 `command`
 
-The `arc` command draws an arc of a circle centred on the turtle, with the given _radius_. The arc starts at the turtle's heading and extends clockwise through _angle_ degrees (counterclockwise if _angle_ is negative). The turtle itself does not move.
-
-The arc is drawn with the current pen state and colour: with the pen up nothing is drawn, and [`penerase`](#penerase-pe) and [`penreverse`](#penreverse-px) work as they do for [`forward`](#forward-fd). An _angle_ beyond 360 draws one full circle. In [`fence`](#fence) mode, an arc that would cross the edge of the screen draws up to the boundary and then reports "Turtle out of bounds".
-
-**Example**:
-
-```logo
-; Draw a face: head, two eyes, and a smile
-?arc 360 80
-?pu setpos [-30 30] pd arc 360 8
-?pu setpos [30 30] pd arc 360 8
-?pu setpos [0 10] pd seth 90 arc 180 40
-```
+Draw around the turtle as centre, starting in its heading direction. Positive
+sweeps go clockwise. The operation leaves the turtle in place.
 
 ## clean
 
-clean  
+`clean`
 
 `command`
 
-Erase the drawing while leaving the turtle's position and bearing alone. Use [clearscreen](#clearscreen-cs) when the turtle should also start over at home.
-
-**Example**:
-
-```logo
-?fd 32
-?clean
-```
+Erase the drawing and keep the turtle's position and direction.
 
 ## dot
 
-dot [_xcor_ _ycor_]  
+`dot :point`
 
 `command`
 
-Mark one point on the canvas using the pen colour. Supply the location as `[x y]`. The turtle stays where it was.
-
-**Example**:
-
-```logo
-?dot [-6 13]
-```
+Plot a point at [x y] without travelling there.
 
 ## fence
 
-fence
+`fence`
 
 `command`
 
-Use the screen boundary as a movement limit. A move that would cross it reports an out-of-bounds error. On PicoCalc, changing from window mode while the turtle is off screen sends it home.
-
-**Example**:
-
-```logo
-?fence
-?fd 9
-```
+Confine turtle travel to the graphics area.
 
 ## fill
 
-fill  
+`fill`
 
 `command`
 
-Flood the canvas starting at the turtle. On PicoCalc, pen-down mode fills with the pen colour and stops at pixels already of that colour. Erase mode uses the background. A lifted or reversing pen leaves the picture alone.
-
-**Example**:
-
-```logo
-?pd
-?setpc 36
-?arc 360 18
-?fill
-```
+Flood the connected region at the turtle's position with the active ink.
 
 ## pendown (pd)
 
-pendown  
-pd 
+`pendown`
 
 `command`
 
-Select drawing mode for subsequent turtle movement. Strokes use the colour selected by [setpc](#setpc-setpencolor).
-
-**Example**:
-
-```logo
-?pu
-?fd 5
-?pd
-?fd 12
-```
+Make subsequent movement draw in the pen colour.
 
 ## penerase (pe)
 
-penerase  
-pe  
+`penerase`
 
 `command`
 
-Switch to erase mode. Subsequent strokes use the background colour. Select [pendown](#pendown-pd) to draw with the pen colour again.
-
-**Example**:
-
-```logo
-?fd 22
-?pe
-?bk 6
-?pd
-```
+Make movement erase pixels along the turtle's path.
 
 ## penreverse (px)
 
-penreverse  
-px  
+`penreverse`
 
 `command`
 
-Select reversible strokes. On the PicoCalc canvas this combines the pen colour with the existing pixels. Retracing the same pixels with the same settings reverses the effect.
-
-**Example**:
-
-```logo
-?px
-?fd 20
-?bk 20
-?pd
-```
+Make movement reverse the pixels it crosses.
 
 ## penup (pu)
 
-penup  
-pu
+`penup`
 
 `command`
 
-Disable strokes during movement. The turtle can now travel to a new starting point without connecting it to the previous one.
-
-**Example**:
-
-```logo
-?pu
-?setpos [14 -9]
-?pd
-```
+Move without leaving a line on the canvas.
 
 ## setbg (setbackground)
 
-setbg _colournumber_  
-setbackground _colournumber_  
+`setbg :index`
 
 `command`
 
-Choose a palette index from 0 through 254 for the graphics background. To change the text display colours, use [settextcolor](#settextcolor-settc).
-
-**Example**:
-
-```logo
-?setbg 22
-```
+Select the background colour for the graphics area.
 
 ## setpc (setpencolor)
 
-setpc _colournumber_  
+`setpc :index`
 
 `command`
 
-Choose the pen's palette index for subsequent marks. See [Colours](#appendix-e-colour-palette-for-pico-logo) for the Pico palette.
-
-**Example**:
-
-```logo
-?setpc 42
-?fd 14
-```
+Select the palette index for the active turtles' drawing pens.
 
 ## setpensize
 
-setpensize _size_  
+`setpensize :width`
 
 `command`
 
-The `setpensize` command sets the width of the pen, in pixels, where _size_ is a whole number of 1 or more. The value is rounded to the nearest whole number and clamped to a maximum of 32. When you start up Logo, the pen size is 1.
-
-A pen wider than one pixel draws by stamping a filled disc at each point along the line, so lines have the same apparent width at every angle and round ends. The reversing pen ([`penreverse`](#penreverse-px)) always draws one pixel wide, regardless of the pen size.
-
-**Example**:
-
-```logo
-; Draw a thick square
-?setpensize 5
-?repeat 4 [fd 60 rt 90]
-```
+Choose the stroke width in pixels.
 
 ## setpendash
 
-setpendash _period_  
+`setpendash :period`
 
 `command`
 
-The `setpendash` command makes the pen dashed: it puts the pen down on one point in every _period_ along a line, where _period_ is a whole number of 1 or more. The value is rounded to the nearest whole number and clamped to a maximum of 255. When you start up Logo, the pen dash is 1, which puts the pen down at every point and draws a solid line.
-
-A dashed line is not slower than a solid one - it puts fewer pixels on the screen, not more - so drawing with a dashed pen is a way to make a picture look faint that costs nothing. The counter starts again at the beginning of each line, so the first dot of a line is _period_ points along it.
-
-The dash applies to lines the turtle draws as it moves and to [`arc`](#arc). It does not apply to [`dot`](#dot), [`fill`](#fill), [`write`](#write) or [`stamp`](#stamp), which put the pen down once rather than draw along a line. It works together with [`setpensize`](#setpensize): a wide dashed pen stamps its disc at the same spacing.
-
-**Example**:
-
-```logo
-; A faint square, drawn with one dot in every four
-?setpendash 4
-?repeat 4 [fd 60 rt 90]
-?setpendash 1              ; solid again
-```
+Draw one point per period along a stroke. Set the period to one for a
+continuous line.
 
 ## settextcolor (settc)
 
-settextcolor [_foreground_ _background_]  
-settc [_foreground_ _background_]
+`settextcolor :pair`
 
 `command`
 
-The `settextcolor` command sets the _foreground_ and _background_ colours for text. The input is a list of two colour numbers, where each colour number is a value between 0 and 15. 
-
-See [Colours](#appendix-e-colour-palette-for-pico-logo) for the default palette.
-
-**Example**:
-
-```logo
-; White text on red background
-?settc [15 4]
-?pr [Depot open at dawn]
-```
+Choose text foreground and background indices with a list in that order.
 
 ## setpalette
 
-setpalette _colournumber_ _list_
+`setpalette :index :rgb`
 
 `command`
 
-Assign an RGB colour to a palette slot numbered 0 through 255. Give red, green and blue in that order, on the 0–255 scale. [Colours](#appendix-e-colour-palette-for-pico-logo) lists the initial palette.
-
-**Example**:
-
-```logo
-?setpalette 132 [32 160 184]
-?show palette 132
-[32 160 184]
-```
+Assign red, green and blue components to one palette entry. Give the
+components as a three-number list.
 
 ## palette
 
-palette _colournumber_
+`palette :index`
 
 `operation`
 
-Read the RGB triplet for a palette slot. The three numbers give its red, green and blue components on the 0–255 scale. Use [setpalette](#setpalette) to change a slot.
-
-**Example**:
-
-```logo
-?setpalette 131 [96 40 112]
-?show palette 131
-[96 40 112]
-```
+Read the red, green and blue components assigned to this palette index.
 
 ## restorepalette
 
-restorepalette
+`restorepalette`
 
 `command`
 
-Restores the palette's default colours. This command only restores colour numbers 0 through 127.
-
-**Example**:
-
-```logo
-?setpalette 4 [255 0 0]
-?restorepalette
-```
+Reset the user palette entries to their startup colours.
 
 ## window
 
-window  
+`window`
 
 `command`
 
-Allow turtle coordinates to pass beyond the visible canvas. Drawing outside its edges stays out of view. To change the edge behaviour, use [wrap](#wrap) or [fence](#fence).
-
-**Example**:
-
-```logo
-?window
-?setx 200
-?setx 12
-```
+Allow the turtle's position to extend beyond the display edges.
 
 ## wrap
 
-wrap  
+`wrap`
 
 `command`
 
-Join opposite edges of the graphics canvas for movement. A turtle that crosses the right edge reappears at the left, and the top and bottom connect in the same way.
-
-**Example**:
-
-```logo
-?wrap
-?seth 90
-?fd 330
-```
+Continue travel on the opposite edge when the turtle crosses a boundary.
 
 ## background (bg)
 
-background  
-bg  
+`background`
 
 `operation`
 
-`background` outputs a number representing the colour of the background and is a value between 0 and 255. 
-
-See [Colours](#appendix-e-colour-palette-for-pico-logo) for the default palette.
-
-**Example**:
-
-```logo
-?setbg 4
-?pr background
-4
-```
+Read the palette index selected for the graphics background.
 
 ## dot? (dotp)
 
-dot? [_xcor_ _ycor_]  
-dotp [_xcor_ _ycor_]  
+`dot? :point`
 
 `operation`
 
-Test the canvas at `[x y]`. PicoCalc reports `true` when the stored pixel differs from the default background pixel.
-
-**Example**:
-
-```logo
-?setpc 18
-?dot [7 -3]
-?print dot? [7 -3]
-true
-```
+Ask the graphics device whether a mark is present at [x y].
 
 ## pen
 
-pen  
+`pen`
 
 `operation`
 
-Read the current pen mode. The returned word is `pendown`, `penup`, `penerase` or `penreverse`.
-
-**Example**:
-
-```logo
-?pe
-?print pen
-penerase
-```
+Report the drawing mode as pendown, penup, penerase or penreverse.
 
 ## pencolor (pc)
 
-pencolor  
-pc  
+`pencolor`
 
 `operation`
 
-Read the palette index selected for the turtle's pen. To change it, use [setpc](#setpc-setpencolor).
-
-**Example**:
-
-```logo
-?setpc 21
-?print pc
-21
-```
+Read the ink index of the selected pen.
 
 ## pensize
 
-pensize  
+`pensize`
 
 `operation`
 
-`pensize` outputs a number representing the current width of the pen, in pixels. When the turtle first starts up, `pensize` outputs 1.
-
-**Example**:
-
-```logo
-?setpensize 5
-?pr pensize
-5
-```
+Read the stroke width in pixels.
 
 ## pendash
 
-pendash  
+`pendash`
 
 `operation`
 
-`pendash` outputs a number representing the current dash period of the pen, in points along a line. When the turtle first starts up, `pendash` outputs 1, which is a solid pen.
-
-**Example**:
-
-```logo
-?setpendash 4
-?pr pendash
-4
-```
+Read the spacing between drawn points on a stroke.
 
 ## textcolor (tc)
 
-textcolor  
-tc
+`textcolor`
 
 `operation`
 
-`textcolor` outputs a list of two colour numbers representing the foreground and background colours for text. Each colour number is a value between 0 and 15.
-
-See [Colours](#appendix-e-colour-palette-for-pico-logo) for the default palette.
-
-**Example**:
-
-```logo
-?settc [15 4]
-?show textcolor
-[15 4]
-```
+Read the text foreground and background as a pair of indices.
 
 ## setmag
 
-setmag _magnification_
+`setmag :scale`
 
 `command`
 
-Stands for `set mag`nification. `setmag 2` draws the turtle you are talking to at double size; `setmag 1` returns it to normal. Magnification applies to the turtle's appearance on screen - the line-drawn turtle and the shapes in slots 1 to 25 alike - and to [`stamp`](#stamp). It does not change how far the turtle moves. The drawn turtle is limited to 32 by 32 pixels, so shapes larger than 16 by 16 always appear at normal size.
-
-**Example**:
-
-```logo
-?tell 1 st setmag 2   ; turtle 1 appears double size
-```
+Display the costume at normal size (1) or double size (2).
 
 ## setrot
 
-setrot _style_
+`setrot :mode`
 
 `command`
 
-Stands for `set rot`ation style. Chooses how the turtle's shape follows its heading. The _style_ is one of three words:
-
-- `"fixed` - the shape never rotates (how shapes behaved on period machines; the default).
-- `"full` - the shape rotates smoothly to point along the heading.
-- `"flip` - the shape mirrors left or right depending on which way the turtle faces; most game characters are drawn side-on, and this makes them walk both directions with one picture.
-
-The rotation style applies to the shapes in slots 1 to 25; shape 0, the line-drawn turtle, always rotates. Shapes larger than about 22 pixels may lose their corners at diagonal headings with `"full`, since the drawn turtle is limited to 32 by 32 pixels.
-
-**Example**:
-
-```logo
-?setsh 1 setrot "flip
-?seth 90 fd 40      ; facing east: shape as drawn
-?seth 270 fd 40     ; facing west: shape mirrored
-```
+Choose how a costume follows heading using the word full, flip or fixed.
 
 ## snapsh
 
-snapsh _shapenumber_ _width_ _height_
+`snapsh :slot :width :height`
 
 `command`
 
-Stands for `snap sh`ape. `snapsh` captures the rectangle of the graphics screen centred on the turtle - _width_ by _height_ pixels, each from 8 to 32 - and stores it as the shape in slot _shapenumber_ (1 to 25). Background pixels become transparent, so the captured image keeps its outline when worn as a shape or placed with [`stamp`](#stamp). Draw a picture with the pen you already know, pick it up with `snapsh`, and wear it with [`setsh`](#setsh).
-
-What `snapsh` captures is an ordinary shape: [`getsh`](#getsh) reads it back as rows of pixels, and [`putsh`](#putsh) can write one like it by hand. A shape slot holds one shape, so a capture replaces whatever the slot held. When you are talking to several turtles, `snapsh` captures around the lowest-numbered one. Shapes are stored in a fixed memory pool; if the pool is full, Logo says it is out of space.
-
-**Example**:
-
-```logo
-?repeat 4 [fd 12 rt 90]     ; draw a small box
-?fill
-?snapsh 1 16 16             ; capture it as shape 1
-?cs setsh 1                 ; wear it
-```
+Save a rectangle of canvas pixels centred on the turtle into a costume slot.
 
 ## stamp
 
-stamp
+`stamp`
 
 `command`
 
-`stamp` copies the turtle's current shape into the picture at the turtle's position, exactly as it appears on screen. The turtle does not move, and the stamped image becomes part of the drawing - it stays when the turtle walks away, and [`savepic`](#savepic) saves it. Use it for scenery, repeated decorations, or particle trails. Each turtle you are talking to stamps its own shape.
-
-**Example**:
-
-```logo
-?setsh 1
-?repeat 6 [stamp fd 30]     ; a trail of shape 1
-```
+Copy the turtle's current costume onto the drawing surface. It then remains
+when the turtle moves away.
 
 ## write
 
-write _object_  
-(write _object_ _colour_)  
-(write _object_ _colour_ _background_)
+`write :value`  
+`(write :value :ink)`  
+`(write :value :ink :paper)`
 
 `command`
 
-`write` draws _object_ as text on the graphics screen at the turtle's position, in the current pen colour. The text is always upright and reads left to right: it begins at the turtle's x and is centred vertically on the turtle's y, so the turtle sits at the middle of the first letter's left edge. The turtle does not move and its heading is ignored. The letters become part of the drawing: they stay when the turtle walks away, and [`savepic`](#savepic) saves them. _object_ is written the same way [`print`](#print-pr) writes it, so a list loses its outer brackets and numbers appear in their usual form. Each turtle you are talking to writes at its own position.
-
-Ordinarily `write` lights only the pixels the letters themselves are made of, and whatever was already on the screen shows through between them. Given a _background_, it fills the whole of each letter's cell instead: the letter in _colour_ and the rest of the cell in _background_. The cells sit side by side with no gap, so a line of text written this way is a solid bar - which is how you draw a status line in inverse video, and the only way to cover something already drawn with text.
-
-_colour_ and _background_ are colour numbers between 0 and 255, the same numbers [`setpc`](#setpc-setpencolor) uses, where 255 is the current background colour. So `(write :old 255 255)` erases text you wrote earlier, which nothing else but [`clean`](#clean) can do: [`penerase`](#penerase-pe) does not erase writing, and writing spaces over it erases nothing.
-
-**Example**:
-
-```logo
-?setpc 2
-?write [Score: 100]        ; label the picture
-?pu setpos [0 60] pd
-?write count [a b c]       ; writes 3
-?pu setpos [-100 -80] pd
-?(write [ PAUSED ] 0 254)  ; black on white: an inverse bar
-```
+Draw text at the turtle without moving it. The ordinary form uses pen ink and
+lets the drawing show between letters. Supply paper for an opaque text
+background.
 
 ## tell
 
-tell _turtlenumber_  
-tell _turtlenumberlist_
+`tell :selection`
 
 `command`
 
-Pico Logo has eight turtles, numbered 0 to 7. `tell` chooses which of them your commands talk to. After `tell 3`, turtle commands such as `fd` and `rt` move turtle 3; after `tell [0 1 2]`, each command applies to turtles 0, 1, and 2 in that order. Operations such as `pos` and `heading` answer for the lowest-numbered turtle you are talking to. Duplicate numbers are ignored, and a number outside 0 to 7 causes an error.
-
-When Logo starts, and after [`clearscreen`](#clearscreen-cs), you are talking to turtle 0 only - programs written for one turtle work unchanged. Turtles 1 to 7 start hidden at the home position; use [`showturtle`](#showturtle-st) to reveal them. When turtles overlap on the screen, the lower-numbered turtle appears on top.
-
-Because `tell` accepts a list, you can name a group with a variable: `make "flock [1 2 3]` then `tell :flock`.
-
-**Example**:
-
-```logo
-?tell [0 1]
-?setsh 0
-?st
-?fd 40          ; both turtles move
-?tell 1
-?rt 90          ; only turtle 1 turns
-```
+Select one turtle by number or several by list. Movement commands then address
+that selection.
 
 ## ask
 
-ask _turtlenumber_ _commandlist_  
-ask _turtlenumberlist_ _commandlist_
+`ask :selection :instructions`
 
 `command` or `operation`
 
-`ask` runs _commandlist_ with your commands temporarily redirected to the named turtle or turtles, then goes back to talking to the turtles you had before - even if the list stops with an error. It is the quick way to give one turtle an instruction without changing who you are talking to. Like [`run`](#run), if _commandlist_ is an operation, `ask` outputs whatever it outputs - handy for reading one turtle's state (`ask 2 [xcor]`) without changing who you are talking to.
-
-**Example**:
-
-```logo
-?tell [0 1 2]
-?ask 1 [fd 20]      ; only turtle 1 moves
-?fd 10              ; turtles 0, 1 and 2 move
-?pr ask 1 [xcor]    ; read turtle 1's x without retelling
-20
-```
+Run the instructions with this turtle selection, then restore the previous
+selection.
 
 ## each
 
-each _commandlist_
+`each :instructions`
 
 `command`
 
-`each` runs _commandlist_ once for every turtle you are talking to, in ascending order, talking to just that one turtle each time. Inside the list, [`who`](#who) is the current turtle's number, so each turtle can behave differently.
-
-**Example**:
-
-```logo
-?tell [0 1 2 3]
-?each [seth who * 90 fd 50]   ; four turtles walk in four directions
-```
+Execute the list once for every selected turtle. During each execution WHO
+identifies the individual turtle.
 
 ## who
 
-who
+`who`
 
 `operation`
 
-`who` outputs the turtle number you are talking to, or a list of numbers when you are talking to more than one turtle. Inside [`each`](#each), `who` is always the single turtle currently being addressed.
-
-**Example**:
-
-```logo
-?tell [2 5]
-?show who
-[2 5]
-?each [pr who]
-2
-5
-```
+Report the selection as a single number or a list for multiple turtles.
 
 ## touching? (touchingp)
 
-touching? _turtlenumber_ _turtlenumber_
+`touching? :a :b`
 
 `operation`
 
-`touching?` outputs `true` when the two named turtles overlap on the screen and `false` otherwise. The test is exact to the pixel: it compares the turtles' rendered shapes - including any rotation and magnification - not just the squares that hold them, so two turtles report a touch only when their actual glyphs meet. Both turtles must be shown; a hidden turtle never touches anything. In [`wrap`](#wrap) mode a turtle that straddles an edge is tested on both sides, so contact across the screen edge counts.
-
-**Example**:
-
-```logo
-?tell [0 1]
-?st
-?ask 1 [setpos [10 0]]
-?if touching? 0 1 [pr [crash!]]
-```
+Test whether the drawn costume pixels of the two turtles overlap.
 
 ## over? (overp)
 
-over? _colour_
+`over? :index`
 
 `operation`
 
-`over?` outputs `true` when any part of the turtle's shape lies over a canvas pixel drawn in palette slot _colour_, and `false` otherwise. It senses the drawing - lines, dots, fills and [`stamp`](#stamp) marks - not other turtles, which are never part of the canvas. When you are talking to more than one turtle, `over?` answers for the lowest-numbered one; address a specific turtle with [`ask`](#ask). Unlike [`touching?`](#touching-touchingp), `over?` reports for a hidden turtle too.
-
-**Example**:
-
-```logo
-?setpc 12  fd 50  bk 50     ; draw a line in colour 12
-?if over? 12 [pr [on the wall]]
-```
+Test whether a visible costume pixel covers canvas ink of the given colour.
 
 ## colourunder (colorunder)
 
-colourunder
+`colourunder`
 
 `operation`
 
-`colourunder` outputs the palette slot of the canvas pixel directly beneath the turtle's position. Like [`over?`](#over-overp) it sees only the drawing, never other turtles, and answers for the lowest-numbered turtle you are talking to. Where nothing has been drawn it outputs the background slot.
-
-**Example**:
-
-```logo
-?setpc 9  fill                ; flood the area under the turtle
-?pr colourunder
-9
-```
+Read the canvas index at the turtle's position, ignoring sprite overlays.
 
 ## distance
 
-distance _turtlenumber_
+`distance :other`
 
 `operation`
 
-`distance` outputs the straight-line distance, in turtle steps, from the turtle you are talking to (the lowest-numbered one) to the turtle named _turtlenumber_. It complements [`towards`](#towards), which gives the heading between points.
-
-**Example**:
-
-```logo
-?tell [0 1]
-?ask 1 [setpos [30 40]]
-?pr distance 1
-50
-```
+Measure the straight-line distance from the selected turtle to the numbered
+turtle.
 
 ## setspeed
 
-setspeed _speed_
+`setspeed :rate`
 
 `command`
 
-`setspeed` sets how fast each turtle you are talking to moves on its own, in turtle steps per second. Once a turtle has a speed it glides forward along its heading all by itself - drawing with its pen and obeying [`wrap`](#wrap), [`window`](#window) and [`fence`](#fence) exactly as [`forward`](#forward-fd) would - while your program does other things or waits at the prompt. A speed of 0 stops the turtle. Autonomous motion is paused by [`freeze`](#freeze) and cleared by [`clearscreen`](#clearscreen-cs).
-
-**Example**:
-
-```logo
-?setspeed 30      ; glide forward 30 steps every second
-?seth 90          ; head east; it keeps moving as you type
-```
+Set autonomous travel in turtle units per second. Zero stops this motion.
 
 ## speed
 
-speed
+`speed`
 
 `operation`
 
-`speed` outputs the autonomous speed, in turtle steps per second, of the turtle you are talking to (the lowest-numbered one). It outputs 0 when the turtle is not moving on its own.
-
-**Example**:
-
-```logo
-?setspeed 45
-?pr speed
-45
-```
+Read the autonomous travel rate of the selected turtle.
 
 ## setanim
 
-setanim _first_ _last_ _interval_
+`setanim :first :last :milliseconds`
 
 `command`
 
-`setanim` animates each turtle you are talking to by cycling its shape from _first_ through _last_ (shape numbers 0 to 23), advancing to the next frame every _interval_ milliseconds and looping back to _first_ after _last_. The frames flip on their own during a program and at the prompt, just like autonomous motion. An _interval_ of 0 stops the animation and leaves the current shape in place. Animation is paused by [`freeze`](#freeze) and cleared by [`clearscreen`](#clearscreen-cs).
-
-**Example**:
-
-```logo
-?setanim 1 4 100    ; walk cycle: shapes 1..4, 100 ms per frame
-?setspeed 20        ; stroll across the screen, legs moving
-```
+Cycle through these costume slots with the given frame time. A zero interval
+disables the animation.
 
 ## when
 
-when _condition_ _action_
+`when :condition :instructions`  
+`(when)`
 
 `command`
 
-`when` arms a _demon_: a rule that runs _action_ the moment _condition_ becomes true. _condition_ and _action_ are both instruction lists. The condition is checked continually - while your program runs and while you type at the prompt - and its _action_ fires once each time the condition changes from false to true (so a collision fires once on contact, not over and over while the turtles stay touching). Give the same _condition_ an empty _action_ list to disarm that demon; the bare form `(when)` prints the demons currently armed. Up to eight demons can be armed at once. Demons are paused by [`freeze`](#freeze), resumed by [`thaw`](#thaw), and all cleared by [`cleardemons`](#cleardemons) or when a program stops with an error. [`clearscreen`](#clearscreen-cs) does not touch them: clearing the screen is a drawing matter, and your demons keep watching.
-
-**Example**:
-
-```logo
-?when [touching? 0 1] [pr [crash!] setspeed 0]
-?when [over? 12] [seth heading + 90]
-?when [key?] []                ; disarm the key demon
-```
+Arm a condition and action for event polling. Use an empty action to remove
+that condition. The empty call lists the registrations.
 
 ## cleardemons
 
-cleardemons
+`cleardemons`
 
 `command`
 
-`cleardemons` disarms every [`when`](#when) demon at once: nothing is watching afterwards. It touches nothing else - the screen is not cleared, turtles gliding under [`setspeed`](#setspeed) or animating under [`setanim`](#setanim) carry on, a [`freeze`](#freeze) stays in force until [`thaw`](#thaw), and an HTTP server keeps listening (though with its serving demon gone, close it with [`http.unlisten`](#http.unlisten) unless you arm another handler). To disarm a single demon, give its condition an empty action list with `when`.
-
-**Example**:
-
-```logo
-?cleardemons     ; nothing is watching now
-```
+Remove all registered WHEN conditions and actions.
 
 ## freeze
 
-freeze
+`freeze`
 
 `command`
 
-`freeze` suspends all autonomous activity at once: [`when`](#when) demons stop firing and turtles given a [`setspeed`](#setspeed) or [`setanim`](#setanim) hold their position and frame. Use it to pause a game. Resume everything exactly where it left off with [`thaw`](#thaw).
-
-**Example**:
-
-```logo
-?freeze     ; the action holds still
-?thaw       ; and carries on
-```
+Suspend autonomous motion and event processing until THAW.
 
 ## thaw
 
-thaw
+`thaw`
 
 `command`
 
-`thaw` resumes the autonomous activity suspended by [`freeze`](#freeze): [`when`](#when) demons are checked again and moving or animating turtles carry on from where they stopped. `thaw` when nothing is frozen does nothing.
-
-**Example**:
-
-```logo
-?freeze
-?thaw
-```
-
-
-===
+Resume autonomous activity after FREEZE.
 
 # Text and Screen Commands
 
 ## cleartext (ct)
 
-cleartext  
-ct  
+`cleartext`
 
 `command`
 
-Clear text output and reset its insertion position. In PicoCalc split view the insertion position returns to the start of the visible text area.
-
-**Example**:
-
-```logo
-?print [Temporary message]
-?ct
-```
+Clear the text area.
 
 ## cursor
 
-cursor
+`cursor`
 
 `operation`
 
-Read the text insertion position as `[column row]`. Coordinates are zero-based. See [setcursor](#setcursor) to choose where the next character appears.
-
-**Example**:
-
-```logo
-?setcursor [7 26]
-?show cursor
-[7 26]
-```
+Read the text cursor as a list of column and row.
 
 ## fullscreen (fs)
 
-fullscreen  
-fs  
+`fullscreen`
 
 `command`
 
-Show the graphics canvas across the PicoCalc display. Logo can still execute commands while the text buffer is hidden. Use [splitscreen](#splitscreen-ss) to see text with graphics.
-
-**Example**:
-
-```logo
-?fs
-?fd 23
-?ss
-```
+Give the display to the graphics area.
 
 ## refresh
 
-refresh  
+`refresh`
 
 `command`
 
-`refresh` presents any pending graphics drawing on the display immediately. Use it in manual refresh mode (see [setrefresh](#setrefresh)) to control exactly when each frame appears - for example, once per pass around a game loop, after all the drawing for that frame is done.
-
-`refresh` works in either refresh mode and does not change the mode. In automatic mode it is rarely needed, since drawing is presented as it happens.
-
-**Example**:
-
-```logo
-?setrefresh "manual
-?repeat 100 [fd 2 rt 3.6 refresh]
-?setrefresh "auto
-```
+Present pending drawing to the display immediately.
 
 ## refreshmode
 
-refreshmode  
+`refreshmode`
 
 `operation`
 
-`refreshmode` outputs the word `auto`, `manual` or `sync`, naming the current display refresh policy (see [setrefresh](#setrefresh)).
-
-**Example**:
-
-```logo
-?print refreshmode
-auto
-```
+Read the current update policy as auto, manual or sync.
 
 ## setcursor
 
-setcursor [_columnnumber_ _linenumber_]  
+`setcursor :position`
 
 `command`
 
-Position the next text output by column and row. PicoCalc accepts columns 0–39 and rows 0–31. In split view, rows 24–31 are visible. An off-view row can still receive text, which becomes visible in [textscreen](#textscreen-ts). Printing a newline on row 31 scrolls the text.
-
-**Example**:
-
-```logo
-?setcursor [4 25]
-?type [Ready]
-```
+Place the text cursor using a [column row] pair.
 
 ## setrefresh
 
-setrefresh "auto  
-setrefresh "manual  
-setrefresh "sync  
-(setrefresh "sync _rate_)  
+`setrefresh :mode`  
+`(setrefresh "sync :rate)`
 
 `command`
 
-`setrefresh` selects how graphics drawing reaches the display.
-
-In `auto` mode (the default), Logo presents drawing on the display as it happens. In `manual` mode, drawing accumulates off-screen and nothing appears until you say [refresh](#refresh) - useful for building a complex picture that should appear all at once, or for pacing the frames of a game or animation yourself.
-
-`sync` mode is `manual` with an even cadence built in for games and animation. Drawing still accumulates off-screen, but each pass of your loop ends with [sync](#sync) instead of `refresh`: `sync` presents the frame and then waits until the next frame boundary, so the loop runs at a steady _rate_ (frames per second) no matter how much work any one frame did. Without a _rate_ the default is 30; supply your own with the parenthesised form, for example `(setrefresh "sync 25)`. Pacing to a fixed boundary - rather than sleeping a fixed amount after each frame with [wait](#wait) - is what keeps motion smooth, the way a game locked to the television's vertical blank did.
-
-So that a program cannot leave the screen out of date (or the prompt paced) after it stops, Logo restores `auto` mode when an error stops your program, when it runs `throw "toplevel`, or when you clear the screen with `cs`.
-
-**Example**:
-
-```logo
-; Draw a complex scene off-screen, then show it all at once
-?setrefresh "manual
-?repeat 36 [repeat 8 [fd 40 rt 45] rt 10]
-?refresh
-?setrefresh "auto
-
-; Run a game loop at a steady 30 frames per second
-?setrefresh "sync
-?until [key?] [update.world  draw.world  sync]
-?setrefresh "auto
-```
+Choose automatic updates, manual presentation with REFRESH, or frame pacing
+with SYNC. The sync form can include a frame rate.
 
 ## sync
 
-sync  
+`sync`
 
 `command`
 
-`sync` presents any pending graphics drawing on the display (exactly like [refresh](#refresh)) and then, in `sync` refresh mode, waits until the next frame boundary so your loop keeps the steady rate set with [setrefresh](#setrefresh) `"sync`. Call it once per pass around a game or animation loop, after all the drawing for that frame is done.
-
-Because `sync` waits for a boundary measured from a fixed cadence - not for a fixed delay after variable work, as [wait](#wait) would - the loop advances at an even rate even when some frames do more work than others, so motion stays smooth. If a frame overruns its budget `sync` does not wait and does not try to catch up; the loop simply runs late from there.
-
-Outside `sync` mode (or on a device with no clock) `sync` just presents the frame and returns at once, so it is a safe drop-in for [refresh](#refresh).
-
-**Example**:
-
-```logo
-?setrefresh "sync           ; 30 frames per second
-?until [key?] [
-?  ask 0 [fd 3]
-?  sync
-?]
-?setrefresh "auto
-```
+Present the current drawing and wait for the next frame boundary.
 
 ## splitscreen (ss)
 
-splitscreen  
-ss  
+`splitscreen`
 
 `command`
 
-`splitscreen` devotes the top 24 lines of the screen to graphics and the bottom eight lines to text. The eight are lines 24 to 31 of the text screen; see [`setcursor`](#setcursor) for putting text on them.
-
-**Example**:
-
-```logo
-?ss
-?repeat 4 [fd 80 rt 90]
-```
+Show graphics and the text console together.
 
 ## textscreen (ts)
 
-textscreen  
-ts  
+`textscreen`
 
 `command`
 
-Show the whole PicoCalc text buffer. Turtle instructions still update the graphics canvas in the background. Return to [fullscreen](#fullscreen-fs) or [splitscreen](#splitscreen-ss) to see that drawing.
-
-**Example**:
-
-```logo
-?ts
-?fd 19
-?ss
-```
-
-
-===
+Give the display to the text console.
 
 # Words and Lists
 
