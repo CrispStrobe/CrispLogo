@@ -83,6 +83,9 @@ def main():
     symbols = {n: (int(a, 16) - FLASH, int(s, 16)) for a, s, n in
                re.findall(r"^([0-9a-f]+) ([0-9a-f]+) \w (\S+)$", nm, re.M)}
 
+    require("ca_certs_pem" not in symbols and b"-----BEGIN CERTIFICATE-----" not in binary,
+            "default firmware contains a PEM trust bundle")
+
     pos, size = symbols["logo_font"]
     font = binary[pos:pos + size]
     require(pos >= 0 and size == 1280 and digest(font) == FONT_SHA256, "wrong board font")
@@ -121,7 +124,7 @@ def main():
                       "board": board, "preset": args.preset, "elf_sha256": digest(elf.read_bytes()),
                       "uf2_sha256": digest(blocks), "uf2_bytes": len(blocks),
                       "binary_sha256": digest(binary), "font_sha256": digest(font),
-                      "retired_font_occurrences": 0, "reference_sha256": digest(manual.read_bytes()),
+                      "retired_font_occurrences": 0, "embedded_pem_roots": False, "reference_sha256": digest(manual.read_bytes()),
                       "verified_help_entries": len(expected)}, indent=2))
 
 

@@ -305,7 +305,7 @@ is the radio and the memory.
 | Flash / PSRAM | 4 MB / — | 4 MB / — | 16 MB / 8 MB |
 | Internal filesystem | 2 MB | 2 MB | 8 MB |
 | Recursion depth | 192 | 128 | 128 |
-| Networking | — | WiFi, `http://` | WiFi, `http://` and `https://` |
+| Networking | — | WiFi, HTTP | WiFi, HTTP and optional HTTPS with configured CA roots |
 | HTTP response size | — | ~2 KB | ~512 KB |
 | Words over 255 characters | — | — | yes (PSRAM) |
 | Editor buffer | 24 KB | 24 KB | 256 KB |

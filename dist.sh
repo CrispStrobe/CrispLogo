@@ -21,7 +21,7 @@ fi
 
 for preset in $PRESETS; do
     echo "=== Building $preset ==="
-    cmake --preset="$preset"
+    cmake --preset="$preset" -DLOGO_TLS_CA_BUNDLE=
     cmake --build --preset="$preset"
     cp "build-$preset/pico-logo.uf2" "dist/logo-$preset.uf2"
     echo "=== Built dist/logo-$preset.uf2 ==="
