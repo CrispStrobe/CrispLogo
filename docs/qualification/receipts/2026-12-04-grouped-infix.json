@@ -1,0 +1,93 @@
+{
+  "implementation": "a97a0489eee4dec896e9bb7f1f62661aeb783c2c",
+  "tree": "c3fccebd03bec6167dae2243454869f978ce1519",
+  "runtime": [
+    {
+      "path": "pico-logo.mjs",
+      "size": 28829,
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e"
+    },
+    {
+      "path": "pico-logo.wasm",
+      "size": 286581,
+      "sha256": "940201a5a9b6f7fdae26e8bca132afa7485095f1aec361d63a5be09dec64ada8"
+    }
+  ],
+  "archives": {
+    "previous": {
+      "sha256": "7cd124859f71039d5f6695a5ad8d97f6550eb97d5330116021f739ea5397e540",
+      "source": "https://github.com/CrispStrobe/pico-logo/blob/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/pico-logo-browser.tar.gz"
+    },
+    "rebuilt": {
+      "sha256": "22df2afe5074798cd1861079b304cae64c7e6725d0bfff160d2552c64b71622d",
+      "members": 23
+    }
+  },
+  "input": "to twice :n\n  output 2 * :n\nend\nto sample\n  repeat 2 [print (repcount - (twice 3) - (twice 1))]\nend\nsample\n",
+  "engines": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "node": "v24.22.3",
+      "offline_requests_outside_package": 0,
+      "standalone_scenarios": {
+        "execution": "passed",
+        "errors": "passed",
+        "input-storage": "passed",
+        "drawing": "passed",
+        "stop-stale": "passed",
+        "dispose": "passed",
+        "initial-stop": "passed",
+        "limit-output": "passed",
+        "limit-turtle": "passed",
+        "limit-count": "passed",
+        "limit-bytes": "passed",
+        "rendered-ui-journey": "passed",
+        "missing-wasm": "passed"
+      },
+      "run_button": {
+        "previous": {
+          "result": "error",
+          "stdout": "4\n",
+          "stderr": "<browser>:7: ) without ( in sample\n"
+        },
+        "rebuilt": {
+          "result": "ok",
+          "stdout": "-7\n-6\n",
+          "stderr": ""
+        }
+      }
+    },
+    "firefox": {
+      "version": "153.0",
+      "node": "v24.22.3",
+      "offline_requests_outside_package": 0,
+      "standalone_scenarios": {
+        "execution": "passed",
+        "errors": "passed",
+        "input-storage": "passed",
+        "drawing": "passed",
+        "stop-stale": "passed",
+        "dispose": "passed",
+        "initial-stop": "passed",
+        "limit-output": "passed",
+        "limit-turtle": "passed",
+        "limit-count": "passed",
+        "limit-bytes": "passed",
+        "rendered-ui-journey": "passed",
+        "missing-wasm": "passed"
+      },
+      "run_button": {
+        "previous": {
+          "result": "error",
+          "stdout": "4\n",
+          "stderr": "<browser>:7: ) without ( in sample\n"
+        },
+        "rebuilt": {
+          "result": "ok",
+          "stdout": "-7\n-6\n",
+          "stderr": ""
+        }
+      }
+    }
+  }
+}
