@@ -2,6 +2,7 @@
  * Standalone compact console support, copied into each generated C89 file.
  * All names and words point into program-lifetime string literals.
  */
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -41,10 +42,31 @@ void c_at(unsigned long line, unsigned long column)
     c_column = column;
 }
 
+/* Only integers are printable in this profile. Using stdio's general
+ * formatter would also link floating conversion into small applications. */
+static int c_write_unsigned(FILE *stream, unsigned long value)
+{
+    char digits[sizeof(value) * CHAR_BIT / 3 + 2];
+    char *next = digits + sizeof digits;
+    *--next = '\0';
+    do {
+        *--next = (char)('0' + value % 10UL);
+        value /= 10UL;
+    } while (value);
+    return fputs(next, stream);
+}
+
 static void c_fail(const char *detail, const char *message)
 {
-    fprintf(stderr, "%s:%lu:%lu: %s%s\n", c_file, c_line, c_column,
-            detail, message);
+    fputs(c_file, stderr);
+    fputc(':', stderr);
+    c_write_unsigned(stderr, c_line);
+    fputc(':', stderr);
+    c_write_unsigned(stderr, c_column);
+    fputs(": ", stderr);
+    fputs(detail, stderr);
+    fputs(message, stderr);
+    fputc('\n', stderr);
     exit(1);
 }
 
@@ -306,11 +328,17 @@ void c_unused(CValue value)
 void c_print(CValue value)
 {
     int written;
-    if (value.kind == C_NUMBER)
-        written = printf("%ld\n", value.as.number);
-    else
-        written = puts(value.kind == C_WORD ? value.as.word : "");
-    if (written < 0) c_fail("", "output failed");
+    if (value.kind == C_NUMBER) {
+        long n = value.as.number;
+        if (n < 0) {
+            if (fputc('-', stdout) == EOF) c_fail("", "output failed");
+            n = -n;
+        }
+        written = c_write_unsigned(stdout, (unsigned long)n);
+    } else {
+        written = fputs(value.kind == C_WORD ? value.as.word : "", stdout);
+    }
+    if (written < 0 || fputc('\n', stdout) == EOF) c_fail("", "output failed");
 }
 
 void c_finish(void)
