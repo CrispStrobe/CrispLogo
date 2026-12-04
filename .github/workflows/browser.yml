@@ -2,6 +2,7 @@ name: Standalone browser qualification
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
   push:
     branches: [main]
 
@@ -9,11 +10,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: browser-${{ github.ref }}
+  group: browser-${{ github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 jobs:
   browser:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:browser')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:browser')) }}
     name: Pinned WASM and real browser
     runs-on: ubuntu-latest
     timeout-minutes: 30

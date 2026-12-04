@@ -166,5 +166,9 @@ same list for agent sessions.
   [`reference/Pico_Logo_Reference.md`](reference/Pico_Logo_Reference.md); a
   change to behaviour is a change to that manual too.
 
-CI runs the unit tests, the end-to-end scripts, all three firmware builds, and
-a reference link check on every pull request.
+CI runs the unit tests, the end-to-end scripts and a reference link check on
+every pull request. The three firmware builds and the standalone browser
+qualification run on `main`, and on a pull request labelled `ci:firmware`,
+`ci:browser` or `ci:full`: the runner pool is shared across all CrispStrobe
+repositories, so add a label when your change needs that evidence before
+merge. Push in batches, and fold small related PRs into one.
