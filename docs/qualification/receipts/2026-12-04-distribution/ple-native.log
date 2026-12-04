@@ -1,0 +1,13 @@
+▶ pinned PLE fixtures through the native file CLI
+  ✔ logo/hello.lgo (greeting) (7.739978ms)
+  ✔ logo/triple.lgo (pythagorean-triples) (12.72446ms)
+  ✔ logo/clockhands.lgo (dialect-exclusion) (3.997877ms)
+✔ pinned PLE fixtures through the native file CLI (28.974625ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.198724

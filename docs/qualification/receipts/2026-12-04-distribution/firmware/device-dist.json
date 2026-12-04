@@ -1,0 +1,89 @@
+{
+  "board_reports": [
+    {
+      "source": "b0ebf8ade54665fcd9b4d14275eba2c3fdcff0c4",
+      "board": "pico2",
+      "preset": "pico2",
+      "elf_sha256": "8146a548ac12ed0c9c536417c8eef8838f265a6023296d4f4c8e9f088ca1f58f",
+      "uf2_sha256": "fb1eaea8668055694fd3c63a042b9c54f34ddcf9a402aa536609ecc76b7e87a7",
+      "uf2_bytes": 880128,
+      "binary_sha256": "afd8290bb18d363b95d87b62871c4208e7baa22a97ddde03acb2addf8c51b283",
+      "font_sha256": "d08f2c4a288b31946a6710476bc44493a8cf3c406912d114402a9a3d7578012f",
+      "retired_font_occurrences": 0,
+      "embedded_pem_roots": false,
+      "reference_sha256": "4363bdb8bac742dfe13fe6ffdf89861528c046845a4b270d93891cf94e634c0c",
+      "verified_help_entries": 430,
+      "runtime_symbols": {
+        "lfs_mount": true,
+        "cyw43_init": false,
+        "lwip_init": false,
+        "mbedtls_ssl_init": false,
+        "ca_certs_pem": false
+      }
+    },
+    {
+      "source": "b0ebf8ade54665fcd9b4d14275eba2c3fdcff0c4",
+      "board": "pico2_w",
+      "preset": "pico2w",
+      "elf_sha256": "178fdf1460d63e06eae8f8aab372bf222794fa3f599d14be896f4b7330173047",
+      "uf2_sha256": "06da7595da944bf09c9dd3ca7477a694d57548d411bd630792c2f21dff5e64f7",
+      "uf2_bytes": 1531392,
+      "binary_sha256": "2fda30ab27b18ee14699c6ad2d1e30f0fb9472befa626a9a19ccd0f67e85bbde",
+      "font_sha256": "d08f2c4a288b31946a6710476bc44493a8cf3c406912d114402a9a3d7578012f",
+      "retired_font_occurrences": 0,
+      "embedded_pem_roots": false,
+      "reference_sha256": "4363bdb8bac742dfe13fe6ffdf89861528c046845a4b270d93891cf94e634c0c",
+      "verified_help_entries": 430,
+      "runtime_symbols": {
+        "lfs_mount": true,
+        "cyw43_init": true,
+        "lwip_init": true,
+        "mbedtls_ssl_init": false,
+        "ca_certs_pem": false
+      }
+    },
+    {
+      "source": "b0ebf8ade54665fcd9b4d14275eba2c3fdcff0c4",
+      "board": "pimoroni_pico_plus2_w_rp2350",
+      "preset": "pico+2w",
+      "elf_sha256": "688454209594c03e34c50a613454e5365bacee35fa10fbd19d556afef97b195c",
+      "uf2_sha256": "e5ed2abd5c54654bee451cd790a3e58c1b246efd49c1f836528618991814c846",
+      "uf2_bytes": 1536000,
+      "binary_sha256": "8969c88ca13c2b305ad238e1e09926e6e5ce51b037e5eac2a44425bccdb6b270",
+      "font_sha256": "d08f2c4a288b31946a6710476bc44493a8cf3c406912d114402a9a3d7578012f",
+      "retired_font_occurrences": 0,
+      "embedded_pem_roots": false,
+      "reference_sha256": "4363bdb8bac742dfe13fe6ffdf89861528c046845a4b270d93891cf94e634c0c",
+      "verified_help_entries": 430,
+      "runtime_symbols": {
+        "lfs_mount": true,
+        "cyw43_init": true,
+        "lwip_init": true,
+        "mbedtls_ssl_init": false,
+        "ca_certs_pem": false
+      }
+    }
+  ],
+  "artifacts": {
+    "logo.img": "a9f2ebc033372e0be3a4b99962c18bb17463ef034b62df8585205085bf3739a1",
+    "logo-pico+2w.uf2": "e5ed2abd5c54654bee451cd790a3e58c1b246efd49c1f836528618991814c846",
+    "logo-pico2w.uf2": "06da7595da944bf09c9dd3ca7477a694d57548d411bd630792c2f21dff5e64f7",
+    "logo-pico2.uf2": "fb1eaea8668055694fd3c63a042b9c54f34ddcf9a402aa536609ecc76b7e87a7",
+    "pico-logo-example-sources.zip": "00b2899c94de48cd295b294b287e5a8d55510a7fe7ba0bbd2d1608a5011fe130"
+  },
+  "notice_hashes": {
+    "board-attributions.txt": "b87b7d4543cc9b92f89df4c1e3c32a703e2c0fe466d72adc153d0dfeab504951",
+    "littlefs-BSD-3-Clause.txt": "0cb4ff1daf5fdc1359c6a6ee3116092f08fc100c9d58b1b77ab17bfd801f856d",
+    "pcg-MIT.txt": "67cce7e631a9068dad37306bd8fbf51753c918bcbd3acaf312b8ecc4707a3dae",
+    "pico+2w/cyw43-LICENSE.RP": "67aca4f10d9edf489871f64cd8f0dcd6c5df3e4ce75bd39e1914fc54f99e40b3",
+    "pico+2w/lwip.txt": "ef4aac92e05e87cd1cdc140870ed52206ba03d4a7fe46c1e11d7ffa6c87d252b",
+    "pico+2w/pico-sdk.txt": "483f865953435b66c443dee7558debe3cc3cf8fcbb6a112fd9fc6a795d53f1f6",
+    "pico-logo-MIT.txt": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
+    "pico-sdk-psram-BSD-3-Clause.txt": "483f865953435b66c443dee7558debe3cc3cf8fcbb6a112fd9fc6a795d53f1f6",
+    "pico2/pico-sdk.txt": "483f865953435b66c443dee7558debe3cc3cf8fcbb6a112fd9fc6a795d53f1f6",
+    "pico2w/cyw43-LICENSE.RP": "67aca4f10d9edf489871f64cd8f0dcd6c5df3e4ce75bd39e1914fc54f99e40b3",
+    "pico2w/lwip.txt": "ef4aac92e05e87cd1cdc140870ed52206ba03d4a7fe46c1e11d7ffa6c87d252b",
+    "pico2w/pico-sdk.txt": "483f865953435b66c443dee7558debe3cc3cf8fcbb6a112fd9fc6a795d53f1f6",
+    "tailwindcss-MIT.txt": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "source": "b0ebf8ade54665fcd9b4d14275eba2c3fdcff0c4",
+  "board": "pico2",
+  "preset": "pico2",
+  "elf_sha256": "8146a548ac12ed0c9c536417c8eef8838f265a6023296d4f4c8e9f088ca1f58f",
+  "uf2_sha256": "fb1eaea8668055694fd3c63a042b9c54f34ddcf9a402aa536609ecc76b7e87a7",
+  "uf2_bytes": 880128,
+  "binary_sha256": "afd8290bb18d363b95d87b62871c4208e7baa22a97ddde03acb2addf8c51b283",
+  "font_sha256": "d08f2c4a288b31946a6710476bc44493a8cf3c406912d114402a9a3d7578012f",
+  "retired_font_occurrences": 0,
+  "embedded_pem_roots": false,
+  "reference_sha256": "4363bdb8bac742dfe13fe6ffdf89861528c046845a4b270d93891cf94e634c0c",
+  "verified_help_entries": 430
+}

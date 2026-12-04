@@ -1,0 +1,38 @@
+{
+  "commit": "b0ebf8ade54665fcd9b4d14275eba2c3fdcff0c4",
+  "target": "Pimoroni Pico Plus 2 W",
+  "physical_device_test": false,
+  "generator_cases_per_python_environment": 3,
+  "python_versions": [
+    "Python 3.12.16",
+    "Python 3.13.5"
+  ],
+  "ephemeral_public_root_der_sha256": "6f79cc5be0469e365594bf6336c9b4494c302bf7f8854292cdd06ce264adc0a8",
+  "opt_in": {
+    "bin_bytes": 877476,
+    "uf2_bytes": 1755648,
+    "elf_sha256": "fe728db77510fd46c34e882e37e04d99dd29beb1c4f06b1fef5e478f72af9038",
+    "bin_sha256": "9bb74f6225d81dd0ebe5780ee2a126e8f6004de5bccef253a4753be650056a13",
+    "uf2_sha256": "b2a64ec875bbdbd0a25f6a816a0a64497f29056fe0b26a1cc002d462ecc0f25a",
+    "pimoroni_board": true,
+    "rp2350_uf2_coverage_matches_bin": true,
+    "tls_connect_symbol": true,
+    "ca_certs_pem_symbol": true,
+    "configured_ca_count": 1,
+    "selected_root_der_sha256": "6f79cc5be0469e365594bf6336c9b4494c302bf7f8854292cdd06ce264adc0a8",
+    "linked_pem_including_nul_bytes": 665,
+    "linked_pem_matches_supplied_file": true
+  },
+  "default": {
+    "bin_bytes": 767508,
+    "uf2_bytes": 1536000,
+    "elf_sha256": "688454209594c03e34c50a613454e5365bacee35fa10fbd19d556afef97b195c",
+    "bin_sha256": "8969c88ca13c2b305ad238e1e09926e6e5ce51b037e5eac2a44425bccdb6b270",
+    "uf2_sha256": "e5ed2abd5c54654bee451cd790a3e58c1b246efd49c1f836528618991814c846",
+    "pimoroni_board": true,
+    "rp2350_uf2_coverage_matches_bin": true,
+    "tls_connect_symbol": false,
+    "ca_certs_pem_symbol": false,
+    "pem_certificate_headers_in_binary": 0
+  }
+}

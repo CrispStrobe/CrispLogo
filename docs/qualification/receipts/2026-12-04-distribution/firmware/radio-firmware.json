@@ -1,0 +1,21 @@
+{
+  "application_source": "b0ebf8ade54665fcd9b4d14275eba2c3fdcff0c4",
+  "radio_driver_revision": "055d64274b014dd7b1c2fc94d26e8a18face7124",
+  "source_header": "w43439A0_7_95_49_00_combined.h",
+  "bytes": 225240,
+  "sha256": "95fec95d0bdbe59ab0906cfc4f56d9dbea089fe5f8f668650d2d5c160ccc0c81",
+  "linked_images": {
+    "pico2": {
+      "flash_address": null,
+      "bytewise_matches": 0
+    },
+    "pico2w": {
+      "flash_address": "0x1007218c",
+      "bytewise_matches": 1
+    },
+    "pico+2w": {
+      "flash_address": "0x1007285c",
+      "bytewise_matches": 1
+    }
+  }
+}

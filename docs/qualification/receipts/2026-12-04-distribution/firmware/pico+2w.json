@@ -1,0 +1,14 @@
+{
+  "source": "b0ebf8ade54665fcd9b4d14275eba2c3fdcff0c4",
+  "board": "pimoroni_pico_plus2_w_rp2350",
+  "preset": "pico+2w",
+  "elf_sha256": "688454209594c03e34c50a613454e5365bacee35fa10fbd19d556afef97b195c",
+  "uf2_sha256": "e5ed2abd5c54654bee451cd790a3e58c1b246efd49c1f836528618991814c846",
+  "uf2_bytes": 1536000,
+  "binary_sha256": "8969c88ca13c2b305ad238e1e09926e6e5ce51b037e5eac2a44425bccdb6b270",
+  "font_sha256": "d08f2c4a288b31946a6710476bc44493a8cf3c406912d114402a9a3d7578012f",
+  "retired_font_occurrences": 0,
+  "embedded_pem_roots": false,
+  "reference_sha256": "4363bdb8bac742dfe13fe6ffdf89861528c046845a4b270d93891cf94e634c0c",
+  "verified_help_entries": 430
+}
