@@ -1,0 +1,27 @@
+; Copyright 2026 Pico Logo fork contributors. MIT.
+to packet? :items
+  output list? :items
+end
+to review :items
+  localmake "items.count count :items
+  print :items.count
+  print packet? :items
+end
+make "items.count 9
+review [one [two three] []]
+print :items.count
+print listp "hello
+print equal? [Red [007]] [red [007]]
+print equalp "007 "7
+print notequal? [a] [[a]]
+print notequalp "007 7
+print empty? []
+print emptyp [[]]
+print empty? "
+print empty? 0
+print count "007
+print count 12.5
+print word? 12
+print wordp []
+print number? "7n2
+print numberp [7]

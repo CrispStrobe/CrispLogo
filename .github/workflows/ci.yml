@@ -57,6 +57,7 @@ jobs:
         run: |
           python3 tests/test_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc cc
           python3 tests/test_compiler_turtle.py --compiler build-host/logoc --cc cc
+          python3 scripts/audit_compiler_examples.py --compiler build-host/logoc
 
       - name: Run end-to-end golden tests
         run: tests/e2e/run_e2e.sh

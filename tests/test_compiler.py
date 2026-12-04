@@ -153,16 +153,9 @@ class CompilerTests(unittest.TestCase):
 
     def test_predicates_and_counts_preserve_logo_types(self):
         self.differential(
-            'to packet? :items\noutput list? :items\nend\n'
-            'print packet? [a []]\nprint listp "hello\n'
-            'print equal? [Red [007]] [red [007]]\nprint equalp "007 "7\n'
-            'print notequal? [a] [[a]]\nprint notequalp "007 7\n'
-            'print empty? []\nprint emptyp [[]]\nprint empty? "\nprint empty? 0\n'
-            'print count [one [two three] []]\nprint count "007\nprint count 12.5\n'
-            'print word? 12\nprint wordp []\n'
-            'print number? "7n2\nprint numberp [7]\n',
-            "true\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n"
-            "3\n3\n4\ntrue\nfalse\ntrue\nfalse\n")
+            (FIXTURE.parent / "predicates.lgo").read_bytes(),
+            "3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n"
+            "3\n4\ntrue\nfalse\ntrue\nfalse\n")
 
     def test_predicate_names_still_obey_binding_and_reserved_name_rules(self):
         self.refusal('to bad?name\nend\n', 1, 4)

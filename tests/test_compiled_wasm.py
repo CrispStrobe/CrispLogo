@@ -130,6 +130,9 @@ def main():
          b'print relay [Words [007 :ref] "099 []]\nprint []\n'
          b'print [A [B]] = [a [b]]\nprint [01] = [1]\n',
          (0, b'Words [007 :ref] "099 []\n\ntrue\nfalse\n', b"")),
+        ("predicates", (ROOT / "tests/fixtures/compiler/predicates.lgo").read_bytes(),
+         (0, b"3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n"
+          b"3\n4\ntrue\nfalse\ntrue\nfalse\n", b"")),
         ("semantics", semantics, (0, b"5\n90\n0\n-1\n120\n9\n3\ndone\n", b"")),
         ("runtime-error", b'print "before\nprint 1 / 0\nprint "after\n',
          (1, b"before\n", b"program.lgo:2:9: Can't divide by zero\n")),
