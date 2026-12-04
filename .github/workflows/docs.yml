@@ -1,0 +1,29 @@
+name: Reference manual
+
+# Cheap check for edits to the reference manual; it was part of CI, which now
+# skips documentation-only changes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'reference/**'
+      - 'scripts/check_reference_anchors.py'
+      - '.github/workflows/docs.yml'
+  pull_request:
+    paths:
+      - 'reference/**'
+      - 'scripts/check_reference_anchors.py'
+      - '.github/workflows/docs.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    name: Reference link check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check internal anchors
+        run: python3 scripts/check_reference_anchors.py

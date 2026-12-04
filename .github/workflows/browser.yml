@@ -1,9 +1,27 @@
 name: Standalone browser qualification
 
 on:
-  pull_request:
   push:
     branches: [main]
+    # Documentation-only changes (Markdown, docs/) skip this workflow. The
+    # reference manual is compiled into the built-in `help` and third-party
+    # LICENSE.md files are packaged with pinned hashes, so they still count.
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - 'reference/**'
+      - 'third_party/**'
+  pull_request:
+    # Documentation-only changes (Markdown, docs/) skip this workflow. The
+    # reference manual is compiled into the built-in `help` and third-party
+    # LICENSE.md files are packaged with pinned hashes, so they still count.
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - 'reference/**'
+      - 'third_party/**'
 
 permissions:
   contents: read

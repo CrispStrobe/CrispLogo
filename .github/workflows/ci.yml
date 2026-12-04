@@ -3,7 +3,25 @@ name: CI
 on:
   push:
     branches: [main]
+    # Documentation-only changes (Markdown, docs/) skip this workflow. The
+    # reference manual is compiled into the built-in `help` and third-party
+    # LICENSE.md files are packaged with pinned hashes, so they still count.
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - 'reference/**'
+      - 'third_party/**'
   pull_request:
+    # Documentation-only changes (Markdown, docs/) skip this workflow. The
+    # reference manual is compiled into the built-in `help` and third-party
+    # LICENSE.md files are packaged with pinned hashes, so they still count.
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - 'reference/**'
+      - 'third_party/**'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -87,12 +105,3 @@ jobs:
           # ninja path; override it with the system ninja on CI.
           cmake --preset='${{ matrix.preset }}' -DCMAKE_MAKE_PROGRAM="$(command -v ninja)"
           cmake --build --preset='${{ matrix.preset }}'
-
-  reference:
-    name: Reference link check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Check internal anchors
-        run: python3 scripts/check_reference_anchors.py
