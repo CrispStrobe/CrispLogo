@@ -13,6 +13,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import package_device_image as package
 
 
+# This device layout is independent of the builder's admission table.
+EXPECTED = {
+    "LICENSE": "LICENSE",
+    "demos/graphics": "logo/demos/graphics",
+    "demos/sound": "logo/demos/sound",
+    "games/parcel": "logo/games/parcel",
+    "network/ping": "logo/network/ping",
+    "pfs": "logo/pfs",
+    "samples/hello": "examples/portable/hello.lgo",
+    "samples/square": "web/examples/square.lgo",
+    "samples/stars": "logo/samples/stars",
+    "samples/webturtle": "logo/samples/webturtle",
+    "startup": "logo/startup",
+    "tools/migrate": "logo/tools/migrate",
+}
+
+
 class DeviceImageTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -28,13 +45,8 @@ class DeviceImageTests(unittest.TestCase):
         intruder = self.root / "logo/games/unreviewed"
         intruder.parent.mkdir(parents=True, exist_ok=True)
         intruder.write_text("arbitrary additional program")
-        expected = {name: (package.ROOT / src).read_bytes().replace(b"\r\n", b"\n")
-                    for name, src, _ in package.FILES}
-        self.assertEqual(set(expected), {
-            "LICENSE", "demos/graphics", "demos/sound", "games/parcel", "network/ping",
-            "pfs", "samples/hello", "samples/square", "samples/stars", "samples/webturtle",
-            "tools/migrate",
-        })
+        expected = {name: (package.ROOT / source).read_bytes().replace(b"\r\n", b"\n")
+                    for name, source in EXPECTED.items()}
 
         def inspect(command, check):
             tool, stage, image = command
@@ -81,5 +93,34 @@ class DeviceImageTests(unittest.TestCase):
         self.assertEqual(self.output.read_bytes(), b"previous")
 
 
+def compare_restored_image(builder, reader):
+    with tempfile.TemporaryDirectory() as temporary:
+        work = Path(temporary)
+        image = work / "device image.img"
+        subprocess.run([sys.executable, package.__file__, "--mklfsimg", builder, image], check=True)
+
+        expected = work / "expected"
+        for name, source in EXPECTED.items():
+            path = expected / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((package.ROOT / source).read_bytes().replace(b"\r\n", b"\n"))
+
+        for path in [expected, *sorted(expected.rglob("*"))]:
+            device = "/" if path == expected else "/" + path.relative_to(expected).as_posix()
+            if path.is_dir():
+                entries = [(b"d" if p.is_dir() else b"f") + p.name.encode() for p in path.iterdir()]
+                actual = subprocess.check_output([reader, "--list", image, device])
+                wanted = sorted(entries)
+                found = sorted(actual.split(b"\0")[:-1])
+                if found != wanted or not actual.endswith(b"\0"):
+                    raise AssertionError(f"restored directory {device}: {found!r}, expected {wanted!r}")
+            elif subprocess.check_output([reader, "--read", image, device]) != path.read_bytes():
+                raise AssertionError(f"restored bytes differ at {device}")
+        print(f"Verified all {len(EXPECTED)} files and complete restored directory listings.")
+
+
 if __name__ == "__main__":
-    unittest.main()
+    if len(sys.argv) == 4 and sys.argv[1] == "--round-trip":
+        compare_restored_image(sys.argv[2], sys.argv[3])
+    else:
+        unittest.main()

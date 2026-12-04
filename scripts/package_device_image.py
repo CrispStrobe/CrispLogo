@@ -23,6 +23,7 @@ FILES = (
     ("samples/square", "web/examples/square.lgo", "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79"),
     ("samples/stars", "logo/samples/stars", "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e"),
     ("samples/webturtle", "logo/samples/webturtle", "7216f22eab05a89e4bffc4c8d73c8cbde36c2835cd9c4ee43a08158fef1ca5c5"),
+    ("startup", "logo/startup", "97019a7bcac0f2d469ce3223b5c9de85443573639693ce3bf695a7bb54f344ff"),
     ("tools/migrate", "logo/tools/migrate", "68529da0a9f06d10e8552514d70e0b5dface5d00b2057e9844a80fdbd4d84ea4"),
 )
 

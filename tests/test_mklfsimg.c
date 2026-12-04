@@ -117,6 +117,55 @@ static void check_lfs_file(lfs_t *lfs, const char *name, const char *expected)
     TEST_ASSERT_EQUAL_STRING(expected, got);
 }
 
+static bool restore_image(const char *path, lfs_t *lfs, const struct lfs_config *cfg)
+{
+    FILE *f = fopen(path, "rb");
+    if (!f) return false;
+    long size = fseek(f, 0, SEEK_END) == 0 ? ftell(f) : -1;
+    rewind(f);
+    Blob blob = {.buf = size > 0 ? malloc((size_t)size) : NULL};
+    bool ok = blob.buf && fread(blob.buf, 1, (size_t)size, f) == (size_t)size;
+    fclose(f);
+    if (ok) {
+        blob.len = (size_t)size;
+        LogoStream in = {.type = LOGO_STREAM_FILE, .ops = &blob_ops,
+                         .context = &blob, .is_open = true};
+        ok = lfs_format(lfs, cfg) == 0 && lfs_mount(lfs, cfg) == 0 &&
+             logo_lfs_restore(lfs, &in);
+    }
+    free(blob.buf);
+    return ok;
+}
+
+// Read only the requested device path. The packaging test independently knows
+// the complete expected tree and compares each directory and file byte-for-byte.
+static bool list_directory(lfs_t *lfs, const char *path)
+{
+    lfs_dir_t dir;
+    if (lfs_dir_open(lfs, &dir, path) < 0) return false;
+    struct lfs_info info;
+    int rc;
+    while ((rc = lfs_dir_read(lfs, &dir, &info)) > 0) {
+        if (strcmp(info.name, ".") == 0 || strcmp(info.name, "..") == 0) continue;
+        putchar(info.type == LFS_TYPE_DIR ? 'd' : 'f');
+        fwrite(info.name, 1, strlen(info.name) + 1, stdout);
+    }
+    return lfs_dir_close(lfs, &dir) == 0 && rc == 0 && !ferror(stdout);
+}
+
+static bool read_file(lfs_t *lfs, const char *path)
+{
+    lfs_file_t file;
+    uint8_t cache[CS], data[1024];
+    struct lfs_file_config fc = {.buffer = cache};
+    if (lfs_file_opencfg(lfs, &file, path, LFS_O_RDONLY, &fc) < 0) return false;
+    lfs_ssize_t size;
+    while ((size = lfs_file_read(lfs, &file, data, sizeof(data))) > 0) {
+        if (fwrite(data, 1, (size_t)size, stdout) != (size_t)size) break;
+    }
+    return lfs_file_close(lfs, &file) == 0 && size == 0 && !ferror(stdout);
+}
+
 static void test_build_restore_round_trip(void)
 {
     // Build a small host tree: a root file, a subdirectory with a file, and a
@@ -138,25 +187,9 @@ static void test_build_restore_round_trip(void)
     bool built = mklfsimg_build(tmp_root, img, err, sizeof(err));
     TEST_ASSERT_TRUE_MESSAGE(built, err);
 
-    // Read the image into memory and restore it into a fresh volume.
-    FILE *f = fopen(img, "rb");
-    TEST_ASSERT_NOT_NULL(f);
-    fseek(f, 0, SEEK_END);
-    long sz = ftell(f);
-    fseek(f, 0, SEEK_SET);
-    TEST_ASSERT_TRUE(sz > 0);
-    uint8_t *bytes = malloc((size_t)sz);
-    TEST_ASSERT_EQUAL_INT(sz, (long)fread(bytes, 1, (size_t)sz, f));
-    fclose(f);
-
-    Blob blob = {.buf = bytes, .len = (size_t)sz, .rpos = 0};
-    LogoStream in = {.type = LOGO_STREAM_FILE, .ops = &blob_ops, .context = &blob, .is_open = true};
-
     struct lfs_config cfg = make_cfg();
     lfs_t lfs;
-    TEST_ASSERT_EQUAL_INT(0, lfs_format(&lfs, &cfg));
-    TEST_ASSERT_EQUAL_INT(0, lfs_mount(&lfs, &cfg));
-    TEST_ASSERT_TRUE(logo_lfs_restore(&lfs, &in));
+    TEST_ASSERT_TRUE(restore_image(img, &lfs, &cfg));
 
     // The tree is intact...
     check_lfs_file(&lfs, "/startup", "to greet pr [hi] end");
@@ -167,7 +200,6 @@ static void test_build_restore_round_trip(void)
     TEST_ASSERT_EQUAL_INT(LFS_ERR_NOENT, lfs_stat(&lfs, "/.DS_Store", &info));
 
     lfs_unmount(&lfs);
-    free(bytes);
 }
 
 static void test_missing_source_dir_reports_error(void)
@@ -179,8 +211,18 @@ static void test_missing_source_dir_reports_error(void)
     TEST_ASSERT_TRUE(strlen(err) > 0);
 }
 
-int main(void)
+int main(int argc, char **argv)
 {
+    if (argc == 4 && (strcmp(argv[1], "--list") == 0 || strcmp(argv[1], "--read") == 0)) {
+        memset(ram, 0xff, sizeof(ram));
+        struct lfs_config cfg = make_cfg();
+        lfs_t lfs;
+        if (!restore_image(argv[2], &lfs, &cfg)) return 1;
+        bool ok = strcmp(argv[1], "--list") == 0 ? list_directory(&lfs, argv[3]) :
+                                                   read_file(&lfs, argv[3]);
+        return lfs_unmount(&lfs) == 0 && ok && fflush(stdout) == 0 ? 0 : 1;
+    }
+    if (argc != 1) return 2;
     UNITY_BEGIN();
     RUN_TEST(test_build_restore_round_trip);
     RUN_TEST(test_missing_source_dir_reports_error);
