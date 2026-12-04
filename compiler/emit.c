@@ -167,6 +167,18 @@ static void statements(Emitter *e, int first, int loop)
                 if (n->op == LC_MAKE) fprintf(e->out, ", value%d", a);
                 fputs(");\n", e->out);
                 break;
+            case LC_FORWARD: case LC_BACK: case LC_RIGHT: case LC_LEFT: {
+                bool move = n->op == LC_FORWARD || n->op == LC_BACK;
+                bool negative = n->op == LC_BACK || n->op == LC_LEFT;
+                indent(e);
+                fprintf(e->out, "%s(run, %slg_numeric(run, ", move ? "lg_move" : "lg_turn",
+                        negative ? "-" : "");
+                string_literal(e->out, n->text);
+                fprintf(e->out, ", value%d));\n", a);
+                break;
+            }
+            case LC_PENDOWN: line(e, "lg_pen(run, true);"); break;
+            case LC_PENUP: line(e, "lg_pen(run, false);"); break;
             case LC_STOP: line(e, "return lg_none();"); break;
             case LC_OUTPUT: line(e, "return value%d;", a); break;
             case LC_IF:
@@ -266,7 +278,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
     indent(&e);
     fputs("LgRun state = { .host = host, .file = ", out);
     string_literal(out, filename);
-    fputs(", .line = 1, .column = 1 };\n", out);
+    fputs(", .line = 1, .column = 1, .pen_down = true };\n", out);
     line(&e, "LgRun *run = &state;");
     line(&e, "LgBinding globals[LG_MAX_GLOBALS];");
     line(&e, "LgFrame root = { NULL, globals, 0, LG_MAX_GLOBALS, 0, NULL };");

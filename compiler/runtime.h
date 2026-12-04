@@ -18,16 +18,24 @@
 #error "The Logo numeric profile requires binary32 float"
 #endif
 
+typedef enum { LOGO_LINE, LOGO_POSE } LogoTurtleKind;
+typedef struct {
+    LogoTurtleKind kind;
+    float x1, y1, x2, y2, heading;
+    bool pen_down;
+} LogoTurtleEvent;
+
 typedef struct {
     void *context;
     bool (*write)(void *, const char *, size_t);
     bool (*cancelled)(void *);
     void (*diagnostic)(void *, const char *, unsigned, unsigned, const char *);
+    bool (*turtle)(void *, const LogoTurtleEvent *);
 } LogoHost;
 
 int logo_run(const LogoHost *host);
 
-typedef enum { LG_NO_OUTPUT, LG_EMPTY, LG_NUMBER, LG_WORD } LgKind;
+typedef enum { LG_NO_OUTPUT, LG_EMPTY, LG_NUMBER, LG_WORD, LG_UNBOUND_GLOBAL } LgKind;
 typedef struct {
     LgKind kind;
     float number;
@@ -47,6 +55,8 @@ typedef struct {
     const char *file;
     const char *procedure;
     unsigned line, column;
+    float x, y, heading;
+    bool pen_down;
     jmp_buf escape;
 } LgRun;
 
@@ -135,7 +145,7 @@ static inline LgBinding *lg_local(LgRun *run, LgFrame *frame, const char *name)
     if (frame->count == frame->capacity) lg_fail(run, "Out of space");
     cell = &frame->cells[frame->count++];
     cell->name = name;
-    cell->value = lg_empty();
+    cell->value = frame->caller ? lg_empty() : (LgValue){ LG_UNBOUND_GLOBAL, 0, NULL };
     return cell;
 }
 
@@ -144,7 +154,7 @@ static inline LgValue lg_get(LgRun *run, LgFrame *frame, const char *name)
     for (; frame; frame = frame->caller) {
         LgBinding *cell = lg_find(frame, name);
         if (cell) {
-            if (cell->value.kind == LG_EMPTY && !frame->caller) break;
+            if (cell->value.kind == LG_UNBOUND_GLOBAL) break;
             return cell->value;
         }
     }
@@ -254,6 +264,44 @@ static inline void lg_unused(LgRun *run, LgValue v)
     }
 }
 
+static inline void lg_require_turtle(LgRun *run)
+{
+    if (!run->host->turtle) lg_fail(run, "Turtle host unavailable");
+}
+
+static inline void lg_turtle_event(LgRun *run, LogoTurtleKind kind, float x2, float y2)
+{
+    LogoTurtleEvent event = { kind, run->x, run->y, x2, y2, run->heading, run->pen_down };
+    if (!run->host->turtle(run->host->context, &event)) lg_fail(run, "Turtle host rejected event");
+}
+
+static inline void lg_move(LgRun *run, float distance)
+{
+    lg_require_turtle(run);
+    float radians = run->heading * (3.14159265358979323846f / 180.0f);
+    float x = run->x + sinf(radians) * distance;
+    float y = run->y + cosf(radians) * distance;
+    if (!isfinite(x) || !isfinite(y) || fabsf(x) > 1e9f || fabsf(y) > 1e9f)
+        lg_fail(run, "Turtle out of bounds");
+    if (run->pen_down) lg_turtle_event(run, LOGO_LINE, x, y);
+    run->x = x;
+    run->y = y;
+    lg_turtle_event(run, LOGO_POSE, x, y);
+}
+
+static inline void lg_turn(LgRun *run, float angle)
+{
+    lg_require_turtle(run);
+    run->heading += angle;
+    lg_turtle_event(run, LOGO_POSE, run->x, run->y);
+}
+
+static inline void lg_pen(LgRun *run, bool down)
+{
+    lg_require_turtle(run);
+    run->pen_down = down;
+}
+
 #ifndef LOGO_NO_MAIN
 static bool lg_console_write(void *ctx, const char *data, size_t size)
 {
@@ -269,7 +317,7 @@ static void lg_console_error(void *ctx, const char *file, unsigned line, unsigne
 
 int main(void)
 {
-    LogoHost host = { NULL, lg_console_write, NULL, lg_console_error };
+    LogoHost host = { .write = lg_console_write, .diagnostic = lg_console_error };
     int status = logo_run(&host);
     return fflush(stdout) == 0 ? status : EXIT_FAILURE;
 }

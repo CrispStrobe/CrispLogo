@@ -1,0 +1,13 @@
+; Copyright 2026 Pico Logo fork contributors. MIT.
+; Draw one closed square and leave the second edge of a smaller square open.
+to draw.square :side :gap
+  repeat 4 [if repcount = :gap [pu] fd :side pd rt 90]
+end
+
+draw.square 40 0
+penup
+right 90
+forward 60
+left 90
+pendown
+draw.square 20.5 2

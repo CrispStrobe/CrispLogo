@@ -123,7 +123,13 @@ static const Builtin builtins[] = {
     {"make", LC_MAKE, 1, true}, {"local", LC_LOCAL, 0, true},
     {"output", LC_OUTPUT, 1, true}, {"op", LC_OUTPUT, 1, true},
     {"stop", LC_STOP, 0, true}, {"if", LC_IF, 1, true},
-    {"repeat", LC_REPEAT, 1, true}
+    {"repeat", LC_REPEAT, 1, true},
+    {"forward", LC_FORWARD, 1, true}, {"fd", LC_FORWARD, 1, true},
+    {"back", LC_BACK, 1, true}, {"bk", LC_BACK, 1, true},
+    {"right", LC_RIGHT, 1, true}, {"rt", LC_RIGHT, 1, true},
+    {"left", LC_LEFT, 1, true}, {"lt", LC_LEFT, 1, true},
+    {"penup", LC_PENUP, 0, true}, {"pu", LC_PENUP, 0, true},
+    {"pendown", LC_PENDOWN, 0, true}, {"pd", LC_PENDOWN, 0, true}
 };
 
 static const Builtin *lookup(Token token)
@@ -394,6 +400,36 @@ static void scan(Parser *p, const char *source, bool declarations)
         fail_at(p, p->token, "missing END");
 }
 
+// The parser iterates a left-associative infix chain; its resulting tree can
+// be deeper than the parser stack. Bound both before giving the tree to a
+// recursive emitter. Also detect the interpreter's deferred-unary case: in a
+// procedure, a user call can yield to the evaluator before negation takes
+// place. Such an input would produce different native and compiled values.
+static bool validate_tree(Parser *p, int id, unsigned depth, bool in_procedure)
+{
+    bool has_call = false;
+    while (id) {
+        const LcNode *n = &p->program->nodes[id];
+        const char *error = NULL;
+        if (depth > LC_MAX_DEPTH) {
+            error = "compiler nesting limit exceeded";
+        } else {
+            bool input_calls = validate_tree(p, n->first, depth + 1, in_procedure);
+            if (in_procedure && n->op == LC_NEG && input_calls)
+                error = "unary minus with a user procedure input is outside the compiler pilot";
+            validate_tree(p, n->body, depth + 1, in_procedure);
+            if (input_calls || n->op == LC_CALL)
+                has_call = true;
+        }
+        if (error) {
+            fprintf(p->errors, "%s:%u:%u: %s\n", p->filename, n->line, n->column, error);
+            longjmp(p->failed, 1);
+        }
+        id = n->next;
+    }
+    return has_call;
+}
+
 bool lc_parse(LcProgram *program, const char *source, const char *filename, FILE *errors)
 {
     Parser p = {.program = program, .filename = filename, .errors = errors};
@@ -402,5 +438,8 @@ bool lc_parse(LcProgram *program, const char *source, const char *filename, FILE
     primitives_init();
     scan(&p, source, true);
     scan(&p, source, false);
+    validate_tree(&p, program->main_body, 0, false);
+    for (int i = 0; i < program->proc_count; ++i)
+        validate_tree(&p, program->procs[i].body, 0, true);
     return true;
 }
