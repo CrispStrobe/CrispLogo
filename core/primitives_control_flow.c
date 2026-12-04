@@ -130,38 +130,36 @@ static Result prim_until(Evaluator *eval, int argc, Value *args)
     return eval_push_until(eval, args[0].as.node, args[1].as.node);
 }
 
-// Helper to evaluate a word or list to get a number
-// If the value is a word that looks like a number, use it directly
-// If the value is a list, run it and expect a number output
-static Result eval_to_number(Evaluator *eval, Value v, float *out)
+// Evaluate one start, limit or step in the caller's scope.
+static Result eval_for_bound(Evaluator *eval, Node member, float *out)
 {
-    // First, try to interpret directly as a number
-    if (value_to_number(v, out))
+    Node expression = member;
+    if (mem_is_word(member))
     {
-        return result_none();
+        if (value_to_number(value_word(member), out))
+            return result_none();
+
+        // Evaluate a single word with the same token rules as a list member.
+        expression = mem_cons(member, NODE_NIL);
+        if (mem_is_nil(expression))
+            return result_error(ERR_OUT_OF_SPACE);
     }
-    
-    // If it's a list, run it to get a number
-    if (value_is_list(v))
+
+    // The loop still needs the value. A reporter here is never a tail call.
+    bool saved_tail = eval->in_tail_position;
+    eval->in_tail_position = false;
+    Result r = eval_run_list_expr(eval, expression);
+    eval->in_tail_position = saved_tail;
+    if (r.status == RESULT_NONE)
     {
-        Result r = eval_run_list_expr(eval, v.as.node);
-        if (r.status == RESULT_ERROR)
-        {
-            return r;
-        }
-        if (r.status != RESULT_OK)
-        {
-            return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(v));
-        }
-        if (!value_to_number(r.value, out))
-        {
-            return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(r.value));
-        }
-        return result_none();
+        Value input = mem_is_word(member) ? value_word(member) : value_list(member);
+        return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(input));
     }
-    
-    // Not a number and not a list
-    return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(v));
+    if (r.status != RESULT_OK)
+        return r;
+    if (!value_to_number(r.value, out))
+        return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(r.value));
+    return result_none();
 }
 
 // for forcontrol instructionlist
@@ -208,19 +206,17 @@ static Result prim_for(Evaluator *eval, int argc, Value *args)
     const char *varname = mem_word_ptr(elem1);
     
     // Evaluate start value
-    Value start_val = mem_is_word(elem2) ? value_word(elem2) : value_list(elem2);
     float start;
-    Result r = eval_to_number(eval, start_val, &start);
-    if (r.status == RESULT_ERROR)
+    Result r = eval_for_bound(eval, elem2, &start);
+    if (r.status != RESULT_NONE)
     {
         return r;
     }
     
     // Evaluate limit value
-    Value limit_val = mem_is_word(elem3) ? value_word(elem3) : value_list(elem3);
     float limit;
-    r = eval_to_number(eval, limit_val, &limit);
-    if (r.status == RESULT_ERROR)
+    r = eval_for_bound(eval, elem3, &limit);
+    if (r.status != RESULT_NONE)
     {
         return r;
     }
@@ -231,9 +227,8 @@ static Result prim_for(Evaluator *eval, int argc, Value *args)
     if (has_explicit_step)
     {
         Node elem4 = mem_car(rest3);
-        Value step_val = mem_is_word(elem4) ? value_word(elem4) : value_list(elem4);
-        r = eval_to_number(eval, step_val, &step);
-        if (r.status == RESULT_ERROR)
+        r = eval_for_bound(eval, elem4, &step);
+        if (r.status != RESULT_NONE)
         {
             return r;
         }

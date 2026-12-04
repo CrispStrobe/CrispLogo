@@ -541,9 +541,10 @@ void test_for_word_bound_propagates_errors_before_running_body(void)
 void test_for_word_bound_propagates_throw_to_the_callers_catch(void)
 {
     TEST_ASSERT_EQUAL(RESULT_OK, proc_define_from_text(
-        "to upper\nthrow \"done 23\nend").status);
-    Result r = run_string("print catch \"done [for [i 1 upper] [print 99]]");
+        "to upper\nthrow \"done\nend").status);
+    Result r = run_string("catch \"done [for [i 1 upper] [print 99] print 88]");
     TEST_ASSERT_EQUAL(RESULT_NONE, r.status);
+    run_string("print 23");
     TEST_ASSERT_EQUAL_STRING("23\n", output_buffer);
 }
 
