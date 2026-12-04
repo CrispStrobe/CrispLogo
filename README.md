@@ -1,383 +1,70 @@
-# Pico Logo
+# CrispLogo
 
-> This is the `CrispStrobe/pico-logo` fork. It turns the PicoCalc interpreter
-> into a portable Logo runtime (discussed as **CrispLogo**) that runs natively,
-> inside host applications and in the browser, with Brickwright as its first
-> consumer. Scope and acceptance gates: [PLAN.md](PLAN.md) and the
-> [portable runtime and compiler roadmap](docs/CRISPLOGO-PLAN.md). The PicoCalc guide below describes the fork's curated device filesystem.
-> [Download the MIT example sources](docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip) or reproduce the ZIP with `./dist.sh`. The [provenance record](docs/EXAMPLE-PROVENANCE.md) identifies the included programs, the optional game and the upstream material removed. [Download the verified restore image, Linux interpreter or browser interpreter](https://github.com/CrispStrobe/pico-logo/blob/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/README.md) with the checksums and notices for each package.
+CrispLogo is a portable Logo interpreter and compiler derived from [Blair Leduc’s Pico Logo](https://github.com/BlairLeduc/pico-logo) for the PicoCalc. You can draw with a turtle in a browser, run Logo files from a shell, or compile a program into a standalone application. The PicoCalc edition puts the editor, turtle graphics, sound and filesystem on the handheld itself.
 
-## Fork status — 2026-12-04
+This fork lives at **`CrispStrobe/pico-logo`**. Its interpreter is `logo` and its compiler is `logoc`. The language follows the Pico Logo dialect, modeled on Apple Logo II. The [Pico Logo Reference](reference/Pico_Logo_Reference.md) documents the interpreter’s commands. Each compiler target supports a defined subset.
 
-| Milestone | State | Evidence |
-| --- | --- | --- |
-| CL00 runtime/package admission | Reviewed MIT example ZIP, eight-file Linux and 23-file browser package inventories | [portable-host receipt](docs/qualification/2026-12-03-portable-host.md) |
-| CL01 native CLI | Done for Linux x86-64 (text only) | [host guide](docs/HOST-CLI.md) |
-| CL02 hosted sessions | Done for Linux x86-64, serial | [session guide](docs/HOST-SESSIONS.md), [receipt](docs/qualification/2026-12-03-host-sessions.md) |
-| CL03 browser/WASM runtime | Done: 13 real-browser scenarios on Linux Chromium (PR #5, #6) | [harness](docs/BROWSER-HARNESS.md), [record](docs/qualification/2026-12-04-browser.md) |
-| CL04 Brickwright integration | Package admitted with exact asset identity ([Brickwright #2208](https://github.com/CrispStrobe/brickwright/pull/2208)); the Code/Controller run journey is not yet done | — |
-| CL05 source stepping | Not started; the consumer-side contract now exists (see below) | — |
-| CL08 compatibility corpus | Procedure titles and word-valued `FOR` bounds repaired. Two of three MIT PLE fixtures execute, one records a dialect exclusion. | [PLE receipt](docs/qualification/2026-12-04-ple.md) |
-| CL11 native compiler | `logoc` emits standalone C99 for console and turtle programs. [Native macOS ARM64, Linux ARM64 and Linux x86-64](docs/qualification/2026-12-04-desktop-arm64.md), plus the same standalone application Wasm under Node/WASI and in Chromium, Firefox and WebKit workers on Linux | [compile a program or draw an SVG](docs/LOGO-COMPILER.md), [execution record](docs/qualification/2026-12-04-native-compiler.md), [shipped hello and square](docs/qualification/2026-12-04-compiler-square.md), [complete parcel game, four transcripts and archive audit](docs/qualification/2026-12-04-compiled-parcel-game.md) |
-| CL12 compact compiler | `logoc --target c89` emits standalone C89 for bounded integer and word programs. Fixtures run on Linux x86-64, full ACK EM44 and EM22, emulated Linux i386 and CP/M-80. | [compile the example](docs/COMPACT-C89.md), [measurements and replay](docs/qualification/2026-12-04-compact.md) |
-| CL06–CL07, CL09–CL10, CL13 | Planned | [roadmap](docs/CRISPLOGO-PLAN.md) |
+## Draw in a browser
 
-"Done" means qualified within the named platform scope only. Other operating
-systems, browser engines, boards and the Brickwright profile each need their
-own results; see the platform table in the roadmap.
-
-## Portable host CLI
+[Download the browser interpreter](https://raw.githubusercontent.com/CrispStrobe/pico-logo/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/pico-logo-browser.tar.gz). Extract it and start a local server from the directory containing the download.
 
 ```sh
-cmake --preset=host
-cmake --build --preset=host
+mkdir crisplogo-browser
+tar -xzf pico-logo-browser.tar.gz -C crisplogo-browser
+python3 -m http.server 8000 --bind 127.0.0.1 --directory crisplogo-browser
+```
+
+Open [the local editor](http://127.0.0.1:8000/) and select **Run**. The starter program draws a square with four 80-unit sides. To turn that square into a spiral, enter the following program in the editor or at the PicoCalc prompt.
+
+```logo
+clearscreen
+repeat 220 [forward repcount right 88]
+```
+
+![A square spiral drawn by the PicoCalc turtle](assets/sqiral.png)
+
+`repcount` gives the current iteration, so the turtle moves one unit farther each time. The 88-degree turn rotates each new side slightly away from a right angle. In the browser, the interpreter runs in a WebAssembly worker. **Stop** can interrupt a busy loop, and the next run starts with a fresh workspace. [Browser guide](docs/BROWSER-HARNESS.md) · [Verified downloads and checksums](https://github.com/CrispStrobe/pico-logo/blob/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/README.md)
+
+## Run Logo from a shell
+
+The Linux host build uses Clang, CMake, Ninja and Python 3. Run these commands from the repository root.
+
+```sh
+cmake --preset=host -DCMAKE_C_COMPILER=clang
+cmake --build --preset=host --target logo logoc
 ./build-host/logo --eval 'print sum 20 22'
 ./build-host/logo examples/portable/hello.lgo
 ```
 
-File, `--eval` and `--batch` modes stop on uncaught errors, send diagnostics to
-stderr and return a nonzero status. No arguments retain the existing REPL.
-The [host guide](docs/HOST-CLI.md) explains program input, limits, native
-tests and the Linux x86-64 package with the project, palette, PCG and littlefs notices. This route is
-text-only; native turtle graphics are CL06. Current Linux builds include the [original command reference](reference/Pico_Logo_Reference.md). The two archived Linux packages that embedded earlier help were withdrawn from the active PRs.
+The expression prints `42`. The example file prints `Hello from Pico Logo`. Run `./build-host/logo` on its own for the interactive prompt. The native CLI is text-only. File and batch runs send uncaught errors to stderr and return a nonzero exit status. Applications embedding the C11 interpreter can use `logo_session` for input, output, cancellation and optional turtle callbacks. [CLI guide](docs/HOST-CLI.md) · [Embedding guide](docs/HOST-SESSIONS.md)
 
-## Embedding in a hosted application
+## Compile a Logo program
 
-The native build also provides a C11 `logo_session` target. It runs a fresh
-Logo workspace for each execution and exposes tagged output/error callbacks,
-cooperative Stop, poll/time/output limits and cleanup. Input, clocks,
-randomness, storage and optional turtle operations use the existing device
-interfaces. The explicit CLI modes use this same execution lifecycle.
+Compile the same hello file and run it as a native executable.
 
-See the [session API guide](docs/HOST-SESSIONS.md) for a C example and the
-[qualification receipt](docs/qualification/2026-12-03-host-sessions.md) for
-executed Linux evidence. Sessions are synchronous and serial. The browser
-adapter below supplies its own worker lifecycle and drawing interface.
-
-## Standalone browser runtime
-
-The [CL03 harness](docs/BROWSER-HARNESS.md) builds the admitted C runtime with
-pinned Emscripten 4.0.23 and provides a standalone worker/canvas interface. Stop
-is owned by the parent, with worker replacement, native run IDs and separate
-console, turtle and message budgets. The package uses only selected runtime
-files, reviewed notices and an original square example.
-
-All **13 real-browser scenarios passed** in Linux Chromium 151.0.7922.34
-against an extracted, relocated package, including rendered turtle pixels,
-infinite-loop Stop, immediate restart and stale-message refusal. The
-[qualification record](docs/qualification/2026-12-04-browser.md) identifies
-the tested source, historical 176,423-byte package,
-hashes, screenshot and successful native/Node/package checks. 
-
-The later CL08 package passed the same 13 scenarios in Linux Chromium and
-Firefox. It also runs two of the three unchanged MIT examples from Ray Toal's
-PLE collection, including the program that enumerates all 16 Pythagorean
-triples through 40. The clock example reaches an `IFELSE` branch outside the
-Pico dialect. The [CL08 receipt](docs/qualification/2026-12-04-ple.md)
-contains the historical browser and Linux CLI package digests, tested source and results.
-
-Serve the extracted package over local HTTP as described in the
-[harness guide](docs/BROWSER-HARNESS.md). It makes no external package
-requests. Installed PWA caching and Safari still need qualification.
-
-## Brickwright integration
-
-Brickwright pinned an earlier browser archive by hash. That archive predates the palette and random-generator notice review. The [replacement browser package](https://raw.githubusercontent.com/CrispStrobe/pico-logo/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/pico-logo-browser.tar.gz) passed all 13 scenarios in both Chromium and Firefox. Its SHA-256 is `7cd124859f71039d5f6695a5ad8d97f6550eb97d5330116021f739ea5397e540`. The consumer pin in [#2208](https://github.com/CrispStrobe/brickwright/pull/2208) still needs updating. A Brickwright
-Logo profile is not yet marked available. That still needs CL04: authored Logo
-in the Code tab, turtle output in the Controller, Run/Stop ownership,
-save/reopen and rendered checks.
-
-**Debugging (CL05).** Brickwright's Code tab now has a shared source-debug
-contract, first implemented for authored C on its 8051 emulator
-([Brickwright #2230](https://github.com/CrispStrobe/brickwright/pull/2230),
-[contract](https://github.com/CrispStrobe/brickwright/blob/feat/code-ide-source-debug/docs/CODE-IDE.md#source-level-debugging)).
-Code shows gutter breakpoints, the current line, statement/line steps with
-step into/over/out, Run to cursor and a named reason for each stop. To join
-it, an interpreter must supply three things from the program it is actually
-running:
-
-- **Source spans for executable units.** Each Logo instruction or procedure
-  call it can stop before is tied to the exact source text it was read from.
-  Lines with no executable unit must be reported as such, not guessed.
-- **A real suspension point at those units.** Execution must pause there and
-  resume the same activation later, under the parent's Stop. Posting "now at
-  line 12" from a worker that keeps running is not enough, because it will
-  already be past line 12.
-- **Procedure activations** (with dynamic-scope variable bindings), so step
-  over/out and frames have a meaning, and errors name their source.
-
-Brickwright supplies the editor, breakpoint bindings, stop identity and the
-step rules (statement vs line, into/over/out). Logo-specific evidence stays in
-this runtime.
-
-## Upstream PicoCalc overview
-
-**A complete Logo machine for the [PicoCalc](https://www.clockworkpi.com/picocalc).**
-
-Flash it, turn the PicoCalc on, and you are at a `?` prompt. Everything you need
-is in the device: the language, a full-screen editor, a filesystem, turtle
-graphics, sprites, sound, and — on a wireless board — the network. There is no
-host computer in the loop, no toolchain, and nothing to install on the SD card
-after the first boot. It is the 1983 experience of sitting down in front of a
-computer that is ready to be programmed, on hardware that fits in your hand.
-
-![sqiral](assets/sqiral.png)
-
-```logo
-repeat 220 [ fd repcount rt 88 ]
+```sh
+./build-host/logoc examples/portable/hello.lgo -o hello.c
+clang -std=c99 -O2 hello.c -lm -o hello
+./hello
 ```
 
-Pico Logo follows the LCSI dialect (Apple Logo II is the model), with
-influences from MIT and Berkeley Logo, so the Logo books of the 1980s and
-1990s work here with little or no modification. It is written in C11 for the
-RP2350, and there are **more than 350 primitives**, all of them documented in
-the [Pico Logo Reference](reference/Pico_Logo_Reference.md).
+`logoc` translates each Logo procedure into a C function. The executable runs without a Logo interpreter. Choose a target according to the operations your program uses.
 
+| Target | Language and execution |
+| --- | --- |
+| **C99** (default) | Procedures, dynamically scoped variables, words, lists and single-turtle drawing through host callbacks. The hello and square examples and the interactive parcel game compile directly from the reviewed collection. The compiler and its C99 applications run natively on [macOS ARM64, Linux ARM64 and Linux x86-64](docs/qualification/2026-12-04-desktop-arm64.md). Generated applications also run as standalone WebAssembly under Node/WASI and in Chromium, Firefox and WebKit workers. [Compiler guide and SVG example](docs/LOGO-COMPILER.md) · [Parcel transcripts](docs/qualification/2026-12-04-compiled-parcel-game.md) |
+| **Compact C89** (`--target c89`) | A console subset with procedures, words and checked integers from −32767 through 32767. Through the Amsterdam Compiler Kit (ACK), the test programs ran on the full EM44 and EM22 interpreters, on Linux/i386 under QEMU, and as CP/M-80 executables in an 8080 emulator. The CP/M console example occupies 13,899 bytes and uses 352 of the startup’s 512 stack bytes. [Build the compact example](docs/COMPACT-C89.md) · [Target measurements](docs/qualification/2026-12-04-compact.md) |
 
-## Install
+## Use a PicoCalc
 
-1. Build the firmware for your own device with [`./dist.sh --device`](CONTRIBUTING.md#distsh). Use `dist/logo.img` and the `dist/logo-*.uf2` for your board.
-2. Copy `logo.img` to the root of an SD card and insert it into the PicoCalc.
-3. With the PicoCalc off, hold the BOOTSEL button (reachable through the back)
-   while plugging a USB cable into the Pico's USB port — the one nearest the
-   bottom of the device.
-4. Release BOOTSEL once `RPI-RP2` appears as a drive, and drag the UF2 onto it.
-5. Unplug, turn the PicoCalc on, and at the prompt run `.restore "/sd/logo.img`
-   to install the curated filesystem described below.
+The firmware interpreter runs on a PicoCalc fitted with a Raspberry Pi Pico 2, Raspberry Pi Pico 2 W or Pimoroni Pico Plus 2 W. From the board prompt you can edit procedures, draw with up to eight turtles, play sound and save your work. The wireless boards also support network commands.
 
-```
-Copyright 2025-2026 Blair Leduc
-Welcome to Pico Logo.
-?_
-```
+To install the fork on a device, follow the [firmware build instructions](CONTRIBUTING.md) and the [installation chapter](reference/Pico_Logo_Reference.md#installation). Choose the UF2 for the board inside your PicoCalc. The separate `logo.img` supplies the curated filesystem. Restoring it replaces the current internal filesystem, so save any programs you want to keep first.
 
-Full details, including how to restore the filesystem later, are in the
-reference manual's [Installation](reference/Pico_Logo_Reference.md#installation)
-chapter.
+## Examples, development and licensing
 
+- [Download the example sources](docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip) for eleven reviewed Logo programs and their MIT notice. Run `./dist.sh` to reproduce the ZIP. The [example inventory](docs/EXAMPLE-PROVENANCE.md) describes the collection and the optional Turtle Trails game.
+- [Build and contribute](CONTRIBUTING.md) or read the [project plan](PLAN.md) and [compiler target roadmap](docs/COMPILER-TARGETS.md). Brickwright integration, Logo source stepping and generated Pico firmware have their own milestones. The existing PicoCalc firmware runs the interpreter.
+- Blair Leduc created Pico Logo. CrispStrobe maintains this portable fork. The [MIT license](LICENSE) carries the upstream copyright and permission notice. Native, browser and board builds have additional component notices, including those for the wireless firmware. See the [runtime and board dependency inventory](docs/EXAMPLE-PROVENANCE.md#runtime-and-board-dependencies).
 
-## A tour
-
-### The language
-
-Classic Logo, taken seriously. Words and lists, dynamically scoped variables,
-procedures you can inspect and edit while they run, `if`/`ifelse`/`test`,
-`repeat`/`repcount`/`forever`/`while`/`until`, `run` and `runresult`,
-`catch`/`throw`, and `trace`/`step` for watching what your program actually
-does.
-
-- **Tail call optimisation** — a self tail-recursive call reuses its frame, so
-  recursive loops run in constant space and never hit the recursion limit.
-- **List processing** — `apply`, `foreach`, `map`, `map.se`, `filter`, `find`,
-  `reduce` and `crossmap`, with named lambdas rather than `?` templates.
-- **Property lists** — `pprop`/`gprop`/`plist`/`remprop` hang key-value data
-  off any name.
-- **Bitwise arithmetic** — `bitand`, `bitor`, `bitxor`, `bitnot`, `ashift`,
-  `lshift`, for the bit-twiddling a game ends up wanting.
-- **Workspace tools** — `po`/`pot`/`pon`/`pops` to print things out,
-  `bury`/`unbury` to keep your own utilities out of the way, `nodes`/`atoms`
-  and `recycle` to see and reclaim storage.
-- **Built-in help** — `help "fput` explains a primitive and its inputs; give it
-  a word that isn't one and it searches every name and description for you;
-  `(help)` lists every primitive by manual chapter. Misspell a procedure name
-  and Logo suggests what you probably meant.
-- **Single-precision floats**, hardware-accelerated on the RP2350.
-
-### Turtle graphics
-
-<!-- SHOT: graphics -->
-![Turtle graphics on the PicoCalc](assets/graphics.jpg)
-
-320×320 pixels, 256 colours on screen chosen from a palette of 65,536 — and
-every palette slot is yours to change with `setpalette`/`palette`/
-`restorepalette`.
-
-- `fd`/`bk`/`rt`/`lt`/`seth`/`setpos` and the rest, plus `arc`, `dot`, `fill`,
-  `clean`, `stamp` and `write` (text drawn at the turtle, in the pen colour).
-- Pen sizes 1–32 (`setpensize`), pen modes including `penerase` and
-  `penreverse`, and `dot?` to ask what colour a pixel is.
-- `window`, `wrap` and `fence` edge behaviour.
-- `loadpic`/`savepic` to keep a drawing on disk.
-- Three screen modes — full-screen text, full-screen graphics, and a split
-  screen with graphics above and eight lines of text below — switched with
-  `textscreen`/`splitscreen`/`fullscreen` or the `F1`–`F3` keys, at the prompt
-  or from inside a running program.
-- `refresh`/`refreshmode`/`sync` for hand control over when the screen is
-  redrawn, which is what makes a smooth game frame possible.
-
-### Eight turtles
-
-There are eight live turtles. `tell`, `ask`, `each` and `who` address them
-individually or as a set; each can wear a bitmap or full-colour **costume**,
-scale and rotate it, move and animate autonomously (`setspeed`, `setanim`)
-while your program does something else, and collide pixel-accurately
-(`touching?`, `over?`, `colourunder`, `distance`).
-
-For input, `pollkeys` samples the whole keyboard at once and `keydown?` /
-`keyhit?` answer from that snapshot, so a game can tell *held* from *pressed*
-and read several keys in the same frame.
-
-### Sound
-
-An eight-voice stereo PSG synthesizer: three tone voices and one noise voice
-per ear, each with its own waveform (`setwave`) and ADSR envelope (`setenv`).
-`toot` is the one-liner, `sound` fires a note and returns immediately, and
-`play` queues a background melody in note notation that goes on playing while
-your program runs.
-
-`say` speaks text out loud through a built-in formant synthesizer — no sample
-data and no speech ROM, just spelling turned into phonemes and phonemes into
-sound, in the background while your program keeps running. `phonemes` and
-`sayphonemes` let you see and override the pronunciation it chose,
-`speaking?` tells you when it has finished, and `setvoice` picks who is
-talking.
-
-### The editor
-
-A full-screen editor for procedures, variables and files (`edit`, `edall`,
-`edn`, `editfile`), with Logo syntax highlighting — keywords, procedure names,
-variables, strings, numbers, comments, and rainbow bracket-depth colouring —
-plus incremental search and replace. The editor has a built-in palette. Logo programs can customise it with `setpalette`.
-
-`setvimode true` turns on a modal vi layer over the same editor: operators and
-motions with counts, text objects (`diw`, `ci[`, `da(` — the group is the unit
-a Logo program is edited in), visual mode, `/` search and `:%s` substitution,
-undo, and `.` to repeat the last change, including a repeated insert.
-
-At the prompt itself you get full line editing and history.
-
-### Files
-
-An internal LittleFS filesystem at `/` (2 MB, or 8 MB on a 16 MB board) and a
-FAT32 SD card mounted at `/sd`, with `catalog`/`cat`, `files`, `directories`,
-`createdir`, `setprefix`, `rename`, `copyfile`, `erasefile` and `free`.
-`load`/`save` move Logo programs; `open`/`reader`/`writer`/`setread`/`setwrite`
-give you streams; `dribble` records a whole session to a file; `backup` and
-`.restore` take and replay an image of the internal filesystem.
-
-### Networking
-
-<!-- SHOT: network -->
-![The Pico Logo file server open in a browser](assets/pfs.jpg)
-
-On a wireless board: `wifi.connect`, or the non-blocking `wifi.start` /
-`wifi.status` pair so a startup file reaches the prompt straight away;
-`wifi.scan`, `network.resolve`, `network.ntp` to set the clock, and
-`network.ping`.
-
-An HTTP **client** — `http.get`, `http.post`, `http.put`, `http.patch`,
-`http.delete`, with `json.get`/`json.count`/`json.object`/`json.array`/
-`json.make` for reading and building JSON — and an HTTP **server**:
-`http.listen` plus a `when [http.request?]` demon makes the PicoCalc a web
-server answering at `http://picologo.local/`. Plain `http://` works on any
-wireless board. HTTPS requires the Pimoroni board's PSRAM and [builder-configured CA certificates](CONTRIBUTING.md#pico-firmware-rp2350).
-
-### Events and time
-
-`when` arms a demon that fires the moment a condition turns true — up to eight
-at once, running alongside your program or while you sit at the prompt — and
-`cleardemons` puts them away. `date`/`time`/`setdate`/`settime` drive a
-real-time clock (kept honest over WiFi with `network.ntp`), and `ticks` is a
-monotonic millisecond counter for timing a frame.
-
-### The hardware
-
-`hw.battery` reports charge, `hw.temperature` reads the RP2350's own
-temperature sensor, `hw.setlight` and `hw.light?` work the little LED on the
-processor board, `goodbye` powers down, and `.bootsel` reboots into
-the bootloader so the next UF2 is a drag away.
-
-
-## What comes on the device
-
-Load `"/games/parcel` for a short text game. Four parcels arrive in order. Choose a shelf for each parcel and try to finish with equal weights. Enter `parcel` to play again. On the desktop the same file runs with `./build-host/logo logo/games/parcel`.
-
-The restore image includes the `graphics` and `sound` demonstrations, the `hello`, `square`, `stars` and `webturtle` samples, and the `pfs`, `network/ping` and `tools/migrate` utilities. Networking examples require a compatible wireless board. [Image contents and source licenses](docs/EXAMPLE-PROVENANCE.md) lists the reviewed files and the historical games.
-
-
-## Which board is inside your PicoCalc?
-
-Pico Logo is built for the PicoCalc, and runs on three RP2350 boards you can
-put in it. The language and its limits are the same on all three; what differs
-is the radio and the memory.
-
-| | Raspberry Pi Pico 2 | Raspberry Pi Pico 2 W | Pimoroni Pico Plus 2 W |
-|---|---|---|---|
-| Flash / PSRAM | 4 MB / — | 4 MB / — | 16 MB / 8 MB |
-| Internal filesystem | 2 MB | 2 MB | 8 MB |
-| Recursion depth | 192 | 128 | 128 |
-| Networking | — | WiFi, HTTP | WiFi, HTTP and optional HTTPS with configured CA roots |
-| HTTP response size | — | ~2 KB | ~512 KB |
-| Words over 255 characters | — | — | yes (PSRAM) |
-| Editor buffer | 24 KB | 24 KB | 256 KB |
-| Vi undo journal | 1 KB | 1 KB | 64 KB |
-| Tile bank / map | 4 KB / 64×64 | 4 KB / 64×64 | 255 tiles / 512×512 |
-
-Self tail-recursive calls do not count against the recursion depth.
-
-The Pico Plus 2 W is the one to want. The Pico 2 has no radio, so it is the
-offline machine — which for turtle graphics, games and sound is no loss at
-all.
-
-
-# Learn Logo
-
-Start with the included [Pico Logo Reference](reference/Pico_Logo_Reference.md).
-Then keep going — basic Logo and turtle graphics from these books work here
-with little or no modification.
-
-## Beginning Logo
-- [Primarily Logo](https://archive.org/details/primarilylogo/page/n37/mode/2up) by Donna Bearden, Kathleen Martin, Brad Foster
-- [Logo for Kids: An Introduction](https://www.snee.com/logo/logo4kids.pdf) by Bob DuCharme
-- [The Great Logo Adventure](https://softronix.com/download/tgla.zip) by Jim Muller
-- [Introducing Logo](https://archive.org/details/tibook_introducing-logo/) by Peter Ross
-
-## Science with Logo
-
-- [Exploring Language with Logo](https://archive.org/details/exploringlanguag00gold) by E. Paul Goldenberg and Wallace Feurzeig
-- [Logo Physics](https://archive.org/details/logo-physics-1985) by James P. Hurley
-
-## Advanced Logo
-- [Advanced Logo: A Language for Learning](https://www.routledge.com/Advanced-Logo-A-Language-for-Learning/Friendly/p/book/9780805800746) by Michael Friendly
-- [LogoWorks: Challenging Programs in Logo](https://logothings.github.io/logothings/logoworks/Home.html) by Cynthia Solomon, Margaret Minsky, Brian Harvey
-- [Turtle Geometry: The Computer as a Medium for Exploring Mathematics](https://direct.mit.edu/books/oa-monograph/4663/Turtle-GeometryThe-Computer-as-a-Medium-for) by Harold Abelson, Andrea diSessa
-- <ins>Computer Science Logo Style</ins> by Brian Harvey
-  - [Volume 1: Intermediate programming](https://archive.org/details/computersciencel0000harv)
-  - [Volume 2: Projects, styles, and techniques](https://archive.org/details/computersciencel02harv)
-  - [Volume 3: Advanced Topics](https://archive.org/details/computersciencel03harv)
-
-Many more books are freely available on the internet.
-
-
-# About Logo
-- [Mindstorms](http://worrydream.com/refs/Papert%20-%20Mindstorms%201st%20ed.pdf) by Seymour Papert
-- [Logo's Lineage](https://www.atarimagazines.com/v2n12/logoslineage.php) by Ian Chadwick
-- [History of Logo](https://escholarship.org/uc/item/1623m1p3) by Cynthia Solomon, Brian Harvey, Ken Kahn, Henry Lieberman, Mark L. Miller, Margaret Minsky, Artemis Papert, Brian Silverman
-- [Logo Philosophy and Implementation](http://www.microworlds.com/support/logo-philosophy-implementation.html) by Seymour Papert, Clotilde Fonseca, Geraldine Kozberg and Michael Tempel, Sergei Soprunov and Elena Yakovleva, Horacio C. Reggini, Jeff Richardson, Maria Elizabeth B. Almeida, David Cavallo
-- [Logo Tree project](https://web.archive.org/web/20180820132053/http://elica.net/download/papers/LogoTreeProject.pdf) by Pavel Boytchev
-
-
-# Contributing
-
-Build instructions, the toolchain, the test suite and the release scripts are
-in [CONTRIBUTING.md](CONTRIBUTING.md). The design documents behind each major
-feature live in [`docs/`](docs/), alongside the
-[roadmap](docs/roadmap.md) and the [bug tracker](docs/bugs.md).
-
-
-## Credits
-
-Pico Logo was created by an experienced software engineer collaborating with
-[GitHub Copilot](https://github.com/features/copilot),
-[Claude Code](https://claude.com/claude-code), and
-[Codex](https://openai.com/codex/).
-
-This is my safe, side open-source project where I experiment with agentic
-engineering. I am not making a point on what can be or not be done in this new
-world where we find ourselves. This is not an example of vibe coding. I am
-applying engineering principles vigorously.
-
-
-## License
-
-Pico Logo and the fork-authored examples, display font and reference use MIT. Keep Blair Leduc's [upstream notice](LICENSE) and the notices in each distributed file. The [distribution inventory](docs/EXAMPLE-PROVENANCE.md#runtime-and-board-dependencies) identifies the additional licenses in native, browser and board builds.
+Raspberry Pi is a trademark of Raspberry Pi Ltd.

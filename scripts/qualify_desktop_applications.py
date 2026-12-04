@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
@@ -108,6 +109,11 @@ def run_applications(inputs, cc, output, expected_digest):
     version = subprocess.check_output([cc, '--version'], text=True, timeout=10)
     if 'clang' not in version.lower():
         raise ValueError(f'expected Clang, found {version.splitlines()[0]}')
+    flags = FLAGS
+    if sys.platform == 'darwin':
+        sdk = subprocess.check_output(['xcrun', '--sdk', 'macosx', '--show-sdk-path'],
+                                      text=True, timeout=10).strip()
+        flags = [*FLAGS, '-isysroot', sdk]
     destination = output / 'relocated applications'
     destination.mkdir()
     programs = {}
@@ -118,7 +124,7 @@ def run_applications(inputs, cc, output, expected_digest):
             if name == 'squares':
                 units = ['-DLOGO_NO_MAIN', '-include', generated, SVG_HOST]
             binary = Path(directory) / name
-            subprocess.run([cc, *FLAGS, *units, '-lm', '-o', binary], cwd=directory,
+            subprocess.run([cc, *flags, *units, '-lm', '-o', binary], cwd=directory,
                            check=True, timeout=90)
             installed = destination / name
             shutil.move(binary, installed)
@@ -135,7 +141,7 @@ def run_applications(inputs, cc, output, expected_digest):
         observations.append(replay(destination / 'parcel', 'parcel-' + case['name'], case['stdin'],
                                    0, case['stdout'], ''))
     write_report(output / 'report.json', {
-        'cc': cc, 'cc_version': version.splitlines()[0], 'cflags': FLAGS,
+        'cc': cc, 'cc_version': version.splitlines()[0], 'cflags': flags,
         'manifest_sha256': manifest_sha, 'compiler_sha256': manifest['compiler_sha256'],
         'svg_host_sha256': digest(SVG_HOST.read_bytes()), 'programs': programs,
         'observations': observations,
