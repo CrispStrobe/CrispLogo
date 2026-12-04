@@ -1,0 +1,65 @@
+name: Verify revised manual and startup
+on:
+  push:
+    branches: [recovery/reference-examples-20261204]
+permissions:
+  contents: read
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the host CLI
+        run: |
+          cmake --preset=host
+          cmake --build --preset=host --parallel 2
+          python3 scripts/check_reference_anchors.py
+      - name: Execute reference, startup file and turtle examples
+        run: |
+          python - <<'PY'
+          import hashlib, pathlib, re, subprocess, tempfile, shutil
+          root=pathlib.Path.cwd()
+          cli=root/'build-host'/'logo'
+          manual=(root/'reference/Pico_Logo_Reference.md').read_text()
+          def run(src, expected, label, cwd=root):
+              result=subprocess.run([str(cli),'--batch'],input=src,text=True,capture_output=True,cwd=cwd,timeout=30)
+              assert (result.returncode,result.stdout,result.stderr)==(0,expected,''),(label,result)
+              print(label, 'PASS', repr(result.stdout))
+          for name in ["for","map.se","foreach","map","apply","crossmap","filter","find","ashift","lshift","bitnot","bitxor","bitand","bitor","setpalette","palette","untrace","setprefix (sp)","prefix"]:
+              sect=manual.split('\n## '+name+'\n',1)[1].split('\n##',1)[0]
+              lines=sect.split('```logo\n',1)[1].split('\n```',1)[0].splitlines()
+              source='\n'.join(row[1:] for row in lines if row.startswith(('?','>')))+'\n'
+              expected=''.join(row+'\n' for row in lines if not row.startswith(('?','>')))
+              run(source,expected,name)
+          with tempfile.TemporaryDirectory() as tmp:
+              p=pathlib.Path(tmp); shutil.copyfile(root/'logo/startup',p/'startup')
+              run('load "startup\nprint divisor? 4 20\nprint divisor? 4 22\nshow insert "b [a c]\nshow insert "a []\nshow sort.into [red blue] [green]\nshow sort [9 1 2]\n','true\nfalse\n[a b c]\n[a]\n[blue green red]\n[1 2 9]\n','device startup via LOAD',p)
+          print('startup SHA-256', hashlib.sha256((root/'logo/startup').read_bytes()).hexdigest())
+          PY
+          archive=docs/qualification/receipts/2026-12-04-browser/pico-logo-browser-7b9519e.tar.gz
+          echo "68c1ae9ddc0e45c6e785875cccff58ca0fa07e36eae874a218b4b04e3c1bde37  $archive" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/qual-wasm"
+          tar -xf "$archive" -C "$RUNNER_TEMP/qual-wasm"
+          export PICO_LOGO_RUNTIME="$(dirname "$(find "$RUNNER_TEMP/qual-wasm" -name pico-logo.wasm -print -quit)")"
+          cp tests/test_wasm_adapter.mjs tests/qualify-startup.mjs
+          cat >> tests/qualify-startup.mjs <<'JS'
+          test('reviewed startup arc and circle geometry', async t => {
+            const h = await host(t);
+            const definitions = await readFile('logo/startup','utf8');
+            for (const [cmd,x,y,angle] of [
+              ['arcr 20 90',20,20,90], ['arcl 20 90',-20,20,270],
+              ['circler 14',0,0,0], ['circlel 14',0,0,0],
+              ['arcr 18 0',0,0,0]
+            ]) {
+              const r = h.run(definitions+'\n'+cmd+'\nprint xcor\nprint ycor\nprint heading\n');
+              assert.equal(r.result.status,0,r.stderr);
+              const vals = r.stdout.trim().split(/\s+/).map(Number);
+              assert.equal(vals.length,3,r.stdout);
+              assert.ok(Math.abs(vals[0]-x)<0.01 && Math.abs(vals[1]-y)<0.01,cmd+': '+r.stdout);
+              assert.ok(Math.abs(((vals[2]-angle+540)%360)-180)<0.01,cmd+': '+r.stdout);
+            }
+          });
+          JS
+          node --test --test-name-pattern='reviewed startup' tests/qualify-startup.mjs
+          
