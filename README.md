@@ -18,7 +18,7 @@
 | CL04 Brickwright integration | Package admitted with exact asset identity ([Brickwright #2208](https://github.com/CrispStrobe/brickwright/pull/2208)); the Code/Controller run journey is not yet done | — |
 | CL05 source stepping | Not started; the consumer-side contract now exists (see below) | — |
 | CL08 compatibility corpus | Procedure titles and word-valued `FOR` bounds repaired. Two of three MIT PLE fixtures execute, one records a dialect exclusion. | [PLE receipt](docs/qualification/2026-12-04-ple.md) |
-| CL11 native compiler | `logoc` emits standalone C99 for console and turtle programs. Linux x86-64 and standalone application Wasm under Node/WASI exercised | [compile a program or draw an SVG](docs/LOGO-COMPILER.md), [execution record](docs/qualification/2026-12-04-native-compiler.md), [shipped example coverage](docs/qualification/2026-12-04-compiler-lists.md) |
+| CL11 native compiler | `logoc` emits standalone C99 for console and turtle programs. Linux x86-64 and standalone application Wasm under Node/WASI exercised | [compile a program or draw an SVG](docs/LOGO-COMPILER.md), [execution record](docs/qualification/2026-12-04-native-compiler.md), [shipped hello and square, plus the nine remaining diagnostics](docs/qualification/2026-12-04-compiler-square.md) |
 | CL06–CL07, CL09–CL10, CL12–CL13 | Planned | [roadmap](docs/CRISPLOGO-PLAN.md) |
 
 "Done" means qualified within the named platform scope only. Other operating

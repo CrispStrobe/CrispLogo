@@ -45,12 +45,13 @@ programs. A turtle command requires a drawing callback.
 | Area | Admitted behavior |
 | --- | --- |
 | Procedures | Definitions precede top-level executable statements. Required parameters, forward calls between those definitions, and bounded recursion. Names and variable bindings are ASCII case-insensitive. |
-| Variables | `:name`, literal-name `MAKE` and `LOCAL`. A procedure can read or update the nearest binding in a caller. Globals and locals preserve their different initial binding behavior. |
+| Variables | `:name`, literal-name `MAKE`, `LOCAL` and `LOCALMAKE`. The initializer of `LOCALMAKE` evaluates in the existing environment before declaring the local. A procedure can read or update the nearest binding in a caller. Globals and locals preserve their different initial binding behavior. |
 | Values | Finite decimal literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
 | Literal lists | Empty and nested single-line lists are immutable values. They can be passed, returned, stored in variables, printed and compared structurally. Within a list, `007`, `:name` and `"word` retain their exact spelling. |
 | Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus within the limits below, grouped expressions and `REPCOUNT`. |
+| Predicates and counts | `EQUAL?`, `NOTEQUAL?`, `EMPTY?`, `LIST?`, `WORD?` and `NUMBER?` also accept the corresponding names ending in `P`. `COUNT` counts immediate list elements or the characters of a word. A number is counted using its printed Logo spelling. |
 | Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, `IF` and `REPEAT` with literal instruction blocks. Nested loops and calls preserve the current repeat counter. |
-| Turtle | `FORWARD/FD`, `BACK/BK`, `RIGHT/RT`, `LEFT/LT`, `PENUP/PU`, `PENDOWN/PD`. Coordinates start at the origin, heading north, pen down. |
+| Turtle | `FORWARD/FD`, `BACK/BK`, `RIGHT/RT`, `LEFT/LT`, `PENUP/PU`, `PENDOWN/PD`, `CLEARSCREEN/CS`, `HIDETURTLE/HT` and `SHOWTURTLE/ST`. The turtle starts visible at the origin, heading north, pen down. Clearing removes strokes, homes the turtle and preserves pen and visibility. |
 
 Write each instruction, including its block or grouped expression, on one
 physical line. A procedure occupies a `TO` title line, body lines and a separate
@@ -73,19 +74,27 @@ the source for each procedure definition at the interpreter's 4 KiB buffer, proc
 128, required inputs at eight per procedure, words and names at 127 bytes,
 finite decimal/E literals at 63 bytes,
 operations at 8,192 and nesting at 64. Compiled execution caps simultaneous
-procedure frames at 32, globals at 254 and executed local declarations per frame at 128, including parameters. Repeating a local declaration consumes this budget while preserving its current value. Binding names follow `[A-Za-z][A-Za-z0-9._]*`. A quoted N-notation numeral with an exponent larger than the host signed integer range receives a compile-time diagnosis (B120).
+procedure frames at 32, globals at 254 and executed local declarations per frame at 128, including parameters. Repeating a local declaration consumes this budget while preserving its current value. Names start with an ASCII letter, accept letters, digits, dots and underscores, and can end in a single `?`. A quoted N-notation numeral with an exponent larger than the host signed integer range receives a compile-time diagnosis (B120).
 Resource exhaustion produces a diagnostic.
 
 ## Shipped example coverage
 
-The curated archive has eleven Logo programs and the MIT license. All eleven
-were refused by the first C99 pilot at `fda4e14`. The [literal list
-implementation](https://github.com/CrispStrobe/pico-logo/pull/21) compiles
-the shipped hello program from unchanged archive bytes. Its native executable
-and standalone application Wasm both print `Hello from Pico Logo`. The
-[example audit](qualification/2026-12-04-compiler-lists.md) records a first
-diagnostic for each of the other ten programs. Reproduce the inventory with
-`python3 scripts/audit_compiler_examples.py` after building the host tools.
+Two of the eleven programs in the reviewed ZIP compile unchanged.
+`samples/hello` prints `Hello from Pico Logo`. `samples/square` draws four
+80-unit edges and prints `Square complete`. Compile the shipped drawing
+from the repository root:
+
+```sh
+unzip -p docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip samples/square > square.lgo
+build-host/logoc square.lgo -o square.c
+cc -std=c99 -O2 -DLOGO_NO_MAIN -include square.c examples/compiler/svg_host.c -lm -o square
+./square > square.svg
+```
+
+The SVG host writes the picture to stdout and the Logo message to stderr.
+The [square acceptance and example audit](qualification/2026-12-04-compiler-square.md)
+record the ordered strokes, final pose and next diagnostic for each remaining
+program. Repeat the inventory with `python3 scripts/audit_compiler_examples.py`.
 
 ```logo
 make "message [Hello from Pico Logo]
@@ -111,7 +120,7 @@ using designated fields. Each call starts with fresh variable and turtle state.
 | `write` | Accept a byte range. Returning false fails the run. |
 | `cancelled` | Optional cooperative poll at entry, before a procedure call and on each loop iteration, including empty bodies. Return true to stop the whole run. |
 | `diagnostic` | Receive file, line, byte column and message for execution failures and cancellation. |
-| `turtle` | Receive ordered `LOGO_LINE` and `LOGO_POSE` events with binary32 coordinates, heading and pen state. Return false to reject a drawing event. |
+| `turtle` | Receive `LOGO_LINE`, `LOGO_POSE` and `LOGO_CLEAR` events with coordinates, heading, pen state and visibility. A clear discards previous strokes. Two following poses home the turtle, first its position, then its heading. Return false to reject a drawing event. |
 
 `logo_run` returns 0 on completion, 1 on execution or host failure and 2 on
 host cancellation. Logo `STOP` returns from the current procedure. Host
@@ -298,15 +307,19 @@ fixture prompts for a length and draws multiple squares from that input.
 
 ## Next shipped-program acceptance
 
-1. Compile the exact `samples/square` bytes from the reviewed example ZIP.
-   Compare its four 80-unit segments, console output and final turtle state
-   with the interpreter. Exercise clearing after a previous drawing, preserving
-   pen and visibility, rejecting a host event, and restarting a run. Run the
-   compiled application both natively and through Node/WASI.
-2. Admit forms used by several shipped examples. Cover procedure names ending
-   in `?`, equality and empty-list tests, word and list counts, and literal-name
-   `LOCALMAKE`. Compare nested lists, numeric words and dynamically scoped
-   locals with the file interpreter. Include an initializer that reads a
-   caller's binding before the new local shadows it.
-3. Repeat the eleven-program audit. Use each next diagnostic and its authored
-   location to distinguish missing language features from host capabilities.
+The parcel game now reaches its first multiline `REPEAT`. Use this as the
+next frontend fixture. Preserve the physical line and byte column of every
+statement and operator across a bracketed procedure body, including a bad
+input on the second line. Compare nested blocks, comments, blank lines and
+unterminated brackets with the file interpreter. The later instructions
+in this game also require list indexing, variable-arity `SENTENCE`, text
+input, conditionals and word operations. Script a complete game before
+claiming coverage.
+
+Use the same [predicate fixture](../tests/fixtures/compiler/predicates.lgo),
+[dynamic-scope fixture](../tests/fixtures/compiler/semantics.lgo) and
+[turtle trace](../tests/fixtures/compiler/turtle-reset.json) for the future
+static ES module emitter. The target must preserve binary32 arithmetic,
+numeric-word coercion, caller mutation and error locations. Measure the
+helpers, frame storage and output size of an EM44 prototype on these same
+programs before choosing a smaller ACK target.

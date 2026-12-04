@@ -205,7 +205,7 @@ relocated execution, observable errors, dynamic scope, recursion and drawing.
 
 | Next item | Acceptance |
 | --- | --- |
-| CL11 dialect coverage | Resolve the remaining dynamic tail-call and unary cases against interpreter fixtures. Immutable literal lists now pass the shipped hello program on native and Wasm. Qualify list reporters, predicate names and explicit-arity calls against the [example audit](qualification/2026-12-04-compiler-lists.md). Implement `CLEARSCREEN` and turtle visibility, then compile and render the unchanged shipped square. |
+| CL11 dialect coverage | Shipped hello and square execute unchanged. The [current example audit](qualification/2026-12-04-compiler-square.md) covers `LOCALMAKE`, `COUNT`, predicates, clear and visibility. Next, parse the parcel game’s multiline blocks with exact physical source locations. Then qualify list indexing, variable-arity `SENTENCE`, scripted input and branching before claiming the whole game. Tail-call and deferred unary behavior still need separate fixtures. |
 | CL05 compiler locations | Extend operation starts into authored ranges with stable statement and procedure IDs. Demonstrate step into, over and out through a nested call and loop. |
 | CL10 ES module | Emit a static module from the same frontend. Compare the console and fractional turtle fixtures in Node and a real browser. Exercise occupied-loop Stop, stale-run refusal and restart in a worker. |
 | CL11 portability | Extend the qualified Node/WASI application route to a browser and qualify each desktop ABI separately. Record compiler/runtime versions, imports, sizes and execution. Browser-hosted compilation needs a separate build and test. |
