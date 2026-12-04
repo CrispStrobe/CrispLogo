@@ -1,16 +1,29 @@
 name: Standalone browser qualification
 
 on:
+  workflow_dispatch:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled]
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - 'reference/**'
+      - 'third_party/**'
   push:
     branches: [main]
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - 'reference/**'
+      - 'third_party/**'
 
 permissions:
   contents: read
 
 concurrency:
-  group: browser-${{ github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
+  group: browser-${{ github.ref }}-${{ github.event.action == 'labeled' && format('label-{0}', github.event.label.name) || github.event_name }}
   cancel-in-progress: true
 
 jobs:

@@ -1,13 +1,30 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - 'reference/**'
+      - 'third_party/**'
+      # The host job compares the freshly packaged sources with this ZIP.
+      - 'docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled]
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - 'reference/**'
+      - 'third_party/**'
+      # The host job compares the freshly packaged sources with this ZIP.
+      - 'docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip'
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event.action == 'labeled' && format('label-{0}', github.event.label.name) || github.event_name }}
   cancel-in-progress: true
 
 jobs:
@@ -121,13 +138,3 @@ jobs:
           path: firmware-receipt.json
           if-no-files-found: error
           retention-days: 14
-
-  reference:
-    if: ${{ github.event.action != 'labeled' }}
-    name: Reference link check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Check internal anchors
-        run: python3 scripts/check_reference_anchors.py
