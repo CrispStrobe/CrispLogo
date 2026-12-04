@@ -11,13 +11,22 @@ supplies HELP on the native interpreter and on the PicoCalc.
 ## Installation
 
 For a PicoCalc, run `./dist.sh --device` to build the board-specific UF2s
-and the curated filesystem. See the [distribution instructions](../CONTRIBUTING.md#distsh). Put `logo.img`
-at the top of the SD card. With BOOTSEL held, connect the Pico over USB and
+and the curated filesystem. Follow the [distribution instructions](../CONTRIBUTING.md#distsh).
+Put `logo.img` at the top of the SD card. With BOOTSEL held, connect the Pico over USB and
 copy the UF2 for that exact board to its bootloader drive. Once Logo starts,
 `.restore "/sd/logo.img` replaces the internal filesystem with the image.
 Back up files you want to keep before restoring. For a native text session,
 use the [host CLI instructions](../docs/HOST-CLI.md). Hardware commands
 depend on the services provided by the selected device.
+
+## Find a topic
+
+For language fundamentals, see [word and list operations](#words-and-lists),
+[variables](#variables), [arithmetic](#arithmetic-operations) and
+[conditionals and loops](#conditionals-and-control-of-flow). For interactive
+programs, see [drawing](#turtle-graphics), [keyboard and sound](#the-outside-world)
+and [files](#file-management). Equipment-specific operations depend on which
+callbacks a host implements.
 
 ## Read and run an instruction
 
@@ -61,6 +70,11 @@ to see the categories. Device-specific entries can describe services
 unavailable on the current host.
 
 # Using the Logo Editor
+
+On the PicoCalc, EDIT opens procedures in the on-device editor. In the
+normal key layout, Escape accepts the buffer and Break discards the edit.
+After `setvimode true`, Escape leaves insert mode and `:w` or `ZZ` accepts
+the edit. Break still cancels. Use EDITFILE for plain file contents.
 
 ## edit (ed)
 
@@ -118,8 +132,8 @@ Report whether the editor is set to use vi keys.
 
 `command`
 
-Begin a procedure definition. Give its name first, followed by its input
-names. Put the instructions on the following lines.
+Begin a procedure definition. The name must appear on the TO line, followed
+by its input names. Put the instructions on the following lines.
 
 ## end
 
@@ -146,7 +160,8 @@ mark made during the move.
 
 `command`
 
-Erase the graphics and reset the turtles to their starting state.
+Erase the drawing, stop autonomous turtle motion and select turtle zero at
+home. Registered WHEN actions stay armed.
 
 ## forward (fd)
 
@@ -1505,7 +1520,8 @@ Mark a location in the procedure for GO.
 `command`
 
 Count from start to limit while executing the list. Supply [name start limit]
-or include a fourth item for the increment.
+or include a fourth item for the increment. Word bounds such as :limit are
+evaluated in the caller before iteration.
 
 ## do.while
 
