@@ -73,7 +73,8 @@ static void copy_text(Parser *p, Token token, size_t skip, bool binding, char *d
         fail_at(p, token, "expected a name starting with an ASCII letter");
     for (size_t i = 0; i < len; ++i) {
         char c = token.start[skip + i];
-        if (binding && !(ascii_letter(c) || (c >= '0' && c <= '9') || c == '_' || c == '.'))
+        if (binding && !(ascii_letter(c) || (c >= '0' && c <= '9') || c == '_' || c == '.' ||
+                         (c == '?' && i + 1 == len)))
             fail_at(p, token, "unsupported character in binding name");
         if ((unsigned char)c < ' ' || (unsigned char)c > '~' || c == '\\' || c == '|')
             fail_at(p, token, "escaped or non-ASCII words are outside the compiler pilot");
@@ -136,8 +137,16 @@ static const Builtin builtins[] = {
     {"sum", LC_ADD, 2, false}, {"difference", LC_SUB, 2, false},
     {"product", LC_MUL, 2, false}, {"quotient", LC_DIV, 2, false},
     {"repcount", LC_REPCOUNT, 0, false},
+    {"equalp", LC_EQ, 2, false}, {"equal?", LC_EQ, 2, false},
+    {"notequalp", LC_NE, 2, false}, {"notequal?", LC_NE, 2, false},
+    {"emptyp", LC_EMPTY_P, 1, false}, {"empty?", LC_EMPTY_P, 1, false},
+    {"listp", LC_LIST_P, 1, false}, {"list?", LC_LIST_P, 1, false},
+    {"wordp", LC_WORD_P, 1, false}, {"word?", LC_WORD_P, 1, false},
+    {"numberp", LC_NUMBER_P, 1, false}, {"number?", LC_NUMBER_P, 1, false},
+    {"count", LC_COUNT, 1, false},
     {"true", LC_WORD, 0, false}, {"false", LC_WORD, 0, false},
     {"print", LC_PRINT, 1, true}, {"pr", LC_PRINT, 1, true},
+    {"localmake", LC_LOCALMAKE, 1, true},
     {"make", LC_MAKE, 1, true}, {"local", LC_LOCAL, 0, true},
     {"output", LC_OUTPUT, 1, true}, {"op", LC_OUTPUT, 1, true},
     {"stop", LC_STOP, 0, true}, {"if", LC_IF, 1, true},
@@ -197,7 +206,7 @@ static int call(Parser *p, bool command, unsigned depth, bool tail)
     advance(p);
     if ((op == LC_STOP || op == LC_OUTPUT) && p->proc < 0)
         fail_at(p, token, "this instruction requires a procedure in the compiler pilot");
-    if (op == LC_LOCAL || op == LC_MAKE) {
+    if (op == LC_LOCAL || op == LC_MAKE || op == LC_LOCALMAKE) {
         if (p->token.type != TOKEN_QUOTED)
             fail_at(p, p->token, "expected a quoted literal variable name");
         copy_text(p, p->token, 1, true, node->text);

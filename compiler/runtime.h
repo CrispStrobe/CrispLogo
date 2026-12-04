@@ -227,13 +227,13 @@ LG_INLINE LgBinding *lg_local(LgRun *run, LgFrame *frame, const char *name)
 // A procedure declaration consumes one interpreter frame entry even when
 // lookup of the same name still returns its earliest binding. Count executed
 // declarations separately from the storage needed for distinct names.
-LG_INLINE void lg_declare(LgRun *run, LgFrame *frame, const char *name)
+LG_INLINE LgBinding *lg_declare(LgRun *run, LgFrame *frame, const char *name)
 {
     if (frame->caller) {
         if (frame->declarations >= LG_MAX_LOCALS) lg_fail(run, "Local declaration limit exceeded");
         frame->declarations++;
     }
-    (void)lg_local(run, frame, name);
+    return lg_local(run, frame, name);
 }
 
 LG_INLINE LgValue lg_get(LgRun *run, LgFrame *frame, const char *name)
@@ -337,14 +337,44 @@ LG_INLINE bool lg_same_list(const LgValue *a, const LgValue *b)
 }
 #endif
 
-LG_INLINE LgValue lg_equal(LgValue a, LgValue b)
+LG_INLINE bool lg_equal(LgValue a, LgValue b)
 {
 #ifdef LOGO_LITERAL_LISTS
-    if (a.kind == LG_LIST && b.kind == LG_LIST) return lg_bool(lg_same_list(a.as.list, b.as.list));
+    if (a.kind == LG_LIST && b.kind == LG_LIST) return lg_same_list(a.as.list, b.as.list);
 #endif
-    if (a.kind == LG_WORD && b.kind == LG_WORD) return lg_bool(lg_same_word(a.as.word, b.as.word));
+    if (a.kind == LG_WORD && b.kind == LG_WORD) return lg_same_word(a.as.word, b.as.word);
     float left, right;
-    return lg_bool(lg_as_number(a, &left) && lg_as_number(b, &right) && left == right);
+    return lg_as_number(a, &left) && lg_as_number(b, &right) && left == right;
+}
+
+LG_INLINE bool lg_number_p(LgValue value)
+{
+    float number;
+    return lg_as_number(value, &number);
+}
+
+LG_INLINE bool lg_empty_p(LgRun *run, const char *op, LgValue value)
+{
+    if (value.kind == LG_WORD) return value.as.word[0] == '\0';
+    if (value.kind == LG_NUMBER) return false;
+    if (value.kind == LG_LIST) return value.as.list[0].kind == LG_NO_OUTPUT;
+    lg_fail(run, "%s doesn't like  as input", op);
+    return false;
+}
+
+LG_INLINE size_t lg_length(LgRun *run, LgValue value)
+{
+    if (value.kind == LG_LIST) {
+        size_t count = 0;
+        while (value.as.list[count].kind != LG_NO_OUTPUT) count++;
+        return count;
+    }
+    if (value.kind == LG_WORD || value.kind == LG_NUMBER) {
+        char buf[LG_TEXT_CAPACITY];
+        return strlen(lg_text(value, buf));
+    }
+    lg_fail(run, "count doesn't like  as input");
+    return 0;
 }
 
 LG_INLINE LgValue lg_divide(LgRun *run, float a, float b)
