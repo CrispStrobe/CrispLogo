@@ -785,2423 +785,1072 @@ Give the display to the text console.
 
 ## butfirst (bf)
 
-butfirst _object_  
-bf _object_
+`butfirst :sequence`
 
 `operation`
 
-`butfirst` outputs all but the first element of _object_. `butfirst` of the empty word or the empty list is an error.
-
-**Examples**:
-
-```logo
-?pr butfirst "hello
-ello
-?show butfirst [a b c d]
-[b c d]
-```
+Drop the leading character of a word or the leading item of a list and return
+the rest.
 
 ## butlast (bl)
 
-butlast _object_  
-bl _object_
+`butlast :sequence`
 
 `operation`
 
-`butlast` outputs all but the last element of _object_.
-
-**Examples**:
-
-```logo
-?pr butlast "windmills
-windmill
-?show butlast [a b c d]
-[a b c]
-```
+Return everything before the final character or list item.
 
 ## first
 
-first _object_
+`first :sequence`
 
 `operation`
 
-`first` outputs the first element of _object_. `first` of the empty word or the empty list is an error. Note that `first` of a word is a single character; `first` of a list can be a word or a list.
-
-**Examples**:
-
-```logo
-?pr first "hello
-h
-?show first [a b c d]
-a
-```
+Read the leading character of a word or the leading member of a list.
 
 ## replace
 
-replace _integer_ _object_ _value_
+`replace :index :sequence :value`
 
 `operation`
 
-`replace` returns a new list with the element of _object_ whose position within _object_ corresponds to _integer_ replaced with _value_. For example, if _integer_ is 3, `replace` returns a list with the third element in the object replaced with _value_. _Object_ is a word or a list. An error occurs if _integer_ is greater than the length of _object_ or if _object_ is the empty word or list.
-
-**Examples**:
-
-```logo
-?pr replace 2 "dig "u
-dug
-?show replace 4 [a b c d] "x
-[a b c x]
-?make "greet "hello
-?pr replace 1 :greet uppercase item 1 :greet
-Hello
-```
+Build a result with the indicated position replaced. Number positions from
+one.
 
 ## .setfirst
 
-.setfirst _list_ _value_
+`.setfirst :list :value`
 
 `command`
 
-`.setfirst` destructively replaces the first member of _list_ with _value_, changing the list in place instead of returning a new one. _List_ must be a non-empty list. Because lists share structure - [`butfirst`](#butfirst-bf) returns the tail of a list without copying it - a cursor obtained with `butfirst` refers to the same cells as the original, and `.setfirst` through that cursor is visible in the original. This makes it possible to update one element of a long list without allocating a new list; unlike [`replace`](#replace), which builds and returns a fresh list, `.setfirst` outputs nothing.
-
-The leading dot marks `.setfirst` as dangerous: overwriting a cell that other structure depends on, or using it to build a circular list, corrupts those references. Prefer [`replace`](#replace) unless you specifically need in-place mutation.
-
-**Examples**:
-
-```logo
-?make "l [a b c]
-?.setfirst :l "x
-?show :l
-[x b c]
-?make "flags [1 1 1 1]
-?.setfirst (butfirst butfirst :flags) 0
-?show :flags
-[1 1 0 1]
-```
+Overwrite the first cell of an existing list. Other references to the same
+cell see the edit.
 
 ## .setbf
 
-.setbf _list_ _value_
+`.setbf :list :tail`
 
 `command`
 
-`.setbf` destructively replaces the butfirst (the tail) of _list_ with _value_, in place. _List_ must be a non-empty list and _value_ must be a list, since the tail of a list is itself a list. Setting the tail to the empty list truncates _list_ to a single member. Like [`.setfirst`](#setfirst), `.setbf` outputs nothing and mutates every list that shares the affected cell.
-
-The leading dot marks `.setbf` as dangerous: pointing the tail back into the same list builds a circular list, which most list operations cannot handle.
-
-**Examples**:
-
-```logo
-?make "l [a b c]
-?.setbf :l [x y]
-?show :l
-[a x y]
-?.setbf :l []
-?show :l
-[a]
-```
+Attach a new tail after the first element of a list, modifying the shared
+structure.
 
 ## .setitem
 
-.setitem _integer_ _list_ _value_
+`.setitem :index :list :value`
 
 `command`
 
-`.setitem` destructively replaces the member of _list_ at position _integer_ (counting from 1) with _value_, in place - the same result as walking to that member with [`butfirst`](#butfirst-bf) and applying [`.setfirst`](#setfirst), but the walk is done for you. An error occurs if _integer_ is less than 1 or greater than the length of _list_. Unlike [`replace`](#replace), which returns a fresh list, `.setitem` outputs nothing and allocates no list cells, so it can update one member of a long list cheaply. It is not free of *word* storage, though: storing a number the workspace has not held before interns it, which costs word-table bytes that only [`recycle`](#recycle) returns. Writing the same value back costs nothing, so a slot holding a bounded counter settles and a slot holding an ever-growing one does not — check [`atoms`](#atoms), not [`nodes`](#nodes), when budgeting a loop that writes numbers into lists.
-
-The leading dot marks `.setitem` as dangerous for the same reason as the other in-place setters: it overwrites a shared cell.
-
-**Examples**:
-
-```logo
-?make "l [a b c d]
-?.setitem 3 :l "x
-?show :l
-[a b x d]
-```
+Overwrite the element at a one-based position in the existing list.
 
 ## item
 
-item _integer_ _object_
+`item :index :sequence`
 
 `operation`
 
-`item` outputs the element of _object_ whose position within _object_ corresponds to _integer_. For example, if _integer_ is 3, `item` outputs the third element in the object. _Object_ is a word or a list. An error occurs if _integer_ is greater than the length of _object_ or if _object_ is the empty word or list.
-
-**Examples**:
-
-```logo
-?pr item 4 "windmills
-d
-?show item 2 [a b c d]
-b
-```
+Select a character or list element. Position 1 selects the first.
 
 ## last
 
-last _object_
+`last :sequence`
 
 `operation`
 
-`last` outputs the last element of _object_. `last` of the empty word or the empty list is an error.
-
-**Examples**:
-
-```logo
-?pr last "Maple
-e
-?show last [a b c d]
-d
-```
+Read the final character or list element.
 
 ## member
 
-member _object1_ _object2_
+`member :needle :sequence`
 
 `operation`
 
-`member` outputs the part of _object2_ in which _object1_ is the first element. If _object1_ is not an element of _object2_, `member` outputs the empty list or the empty word. This operation is useful for accessing information in a file or for sorting long lists.
-
-**Examples**:
-
-```logo
-?show member "b [a b c d]
-[b c d]
-?pr member "x "example
-xample
-?show member "x [a b c d]
-[]
-?pr member ". 3.14159
-.14159
-```
+Return the suffix starting at the first match, or an empty word or list if no
+match exists.
 
 ## pick
 
-pick _object_
+`pick :sequence`
 
 `operation`
 
-`pick` outputs a randomly chosen element of _object_: an element of a list, or a character of a word. An error occurs if _object_ is empty.
-
-**Examples**:
-
-```logo
-?pr pick [butter\ tart nanaimo\ bar beavertail]
-nanaimo bar
-?pr pick "abcdef
-d
-```
+Choose a member at random from a nonempty word or list.
 
 ## remdup
 
-remdup _object_
+`remdup :sequence`
 
 `operation`
 
-`remdup` outputs a copy of _object_ with duplicate members removed: the elements of a list, or the characters of a word. When two or more members are equal, only the last one is kept, so the survivors appear in the order of their final occurrence. As with `equal?`, words are compared without regard to case.
-
-**Examples**:
-
-```logo
-?show remdup [a b a c b]
-[a c b]
-?pr remdup "mississippi
-mspi
-```
+Keep the last occurrence of each distinct character or list item.
 
 ## remove
 
-remove _thing_ _object_
+`remove :needle :sequence`
 
 `operation`
 
-`remove` outputs a copy of _object_ with every member equal to _thing_ removed: the elements of a list, or the characters of a word. Because the members of a word are its characters, _thing_ removes characters only when it is itself a single character. As with `equal?`, the comparison ignores case.
-
-**Examples**:
-
-```logo
-?show remove "b [a b c b d]
-[a c d]
-?pr remove "l "hello\ world
-heo word
-```
+Build a sequence omitting matching members.
 
 ## reverse
 
-reverse _object_
+`reverse :sequence`
 
 `operation`
 
-`reverse` outputs _object_ with its elements in the opposite order: the elements of a list, or the characters of a word. Elements that are themselves lists are not reversed internally.
-
-**Examples**:
-
-```logo
-?show reverse [a b c d]
-[d c b a]
-?pr reverse "stressed
-desserts
-?show reverse [a [b c] d]
-[d [b c] a]
-```
+Read the members in the opposite order and return the resulting sequence.
 
 ## shuffle
 
-shuffle _object_
+`shuffle :sequence`
 
 `operation`
 
-`shuffle` outputs _object_ with its elements rearranged in random order: the elements of a list, or the characters of a word. Every element of the input appears exactly once in the output.
-
-**Example**:
-
-```logo
-?show shuffle [1 2 3 4 5]
-[3 1 5 2 4]
-```
+Rearrange the members randomly while retaining all of them.
 
 ## sort
 
-sort _object_
+`sort :sequence`
 
 `operation`
 
-`sort` outputs _object_ with its elements in ascending order: the elements of a list, or the characters of a word. Every element of a list must be a word - an element that is itself a list is an error. When every word is a number the elements are ordered numerically, otherwise they are ordered lexicographically - the order [`before?`](#before-beforep) uses, comparing ASCII values, so uppercase sorts before lowercase. Elements that compare equal keep their original relative order. The characters of a word are always ordered by ASCII value, which for digits is the numeric order anyway.
-
-**Examples**:
-
-```logo
-?show sort [30 4 100 2]
-[2 4 30 100]
-?show sort [pear Apple banana]
-[Apple banana pear]
-?pr sort "stressed
-deerssst
-```
+Order a word's characters or a list of words. A list of numbers sorts by
+numerical value. Other words sort by character code.
 
 ## fput
 
-fput _object_ _list_
+`fput :value :list`
 
 `operation`
 
-The `fput` (for first put) operation outputs a new list formed by putting _object_ at the beginning of _list_.
-
-**Example**:
-
-```logo
-?show fput "a [b c d]
-[a b c d]
-```
+Return a list with the new value before the existing items.
 
 ## list
 
-list _object1_ _object2_  
-(list _object1_ _object2_ _object3_ _object4_ ...)
+`list :a :b`  
+`(list :a :b :c ...)`
 
 `operation`
 
-The `list` operation outputs a list whose elements are _object1_, _object2_, and so on.
-
-**Examples**:
-
-```logo
-?show (list "d "o "g)
-[d o g]
-? show list "Hello "there
-[Hello there]
-```
+Collect each input as one item. A list input stays nested.
 
 ## lput
 
-lput _object_ _list_
+`lput :value :list`
 
 `operation`
 
-The `lput` (for last put) operation outputs a new list formed by putting _object_ at the end of _list_.
-
-**Example**:
-
-```logo
-?show lput "d [a b c]
-[a b c d]
-```
+Return a list with the new value after the existing items.
 
 ## parse
 
-parse _word_
+`parse :word`
 
 `operation`
 
-`parse` outputs a list that is obtained from parsing _word_. `parse` is useful for converting the output of [`readword`](#readword-rw) into a list.
-
-**Example**:
-
-```logo
-?show parse "a\ b\ c\ d
-[a b c d]
-```
-
-When `parse` tokenizes a word that contains vertical bars (see
-[Vertical Bars](#vertical-bars)), the bars do not appear in the result but the
-characters between them are tokenized as though they were letters. So a word
-read by [`readword`](#readword-rw) that contains `|a b|` parses into the
-single word `a b`.
+Read the word as Logo data and return its elements in a list.
 
 ## sentence (se)
 
-sentence _object1_ _object2_  
-(sentence _object1_ _object2_ _object3_ ...)  
-se _object1_ _object2_  
-(se _object1_ _object2_ _object3_ ...)  
+`sentence :a :b`  
+`(sentence :a :b :c ...)`
 
 `operation`
 
-`sentence` outputs a list made up of the contents in its inputs.
-
-**Examples**:
-
-```logo
-?show (sentence "a [b c] "d)
-[a b c d]
-?show se "hello "world
-[hello world]
-```
+Join inputs into one list. A list contributes its items and a word contributes
+a single item.
 
 ## word
 
-word _word1_ _word2_  
-(word _word1_ _word2_ _word3_ ...)  
+`word :a :b`  
+`(word :a :b :c ...)`
 
 `operation`
 
-`word` outputs a word made up of its inputs.
-
-A word normally holds up to 255 characters. On a board with PSRAM (the
-Pimoroni Pico Plus 2 W) `word` may build a [`longer result`](#supported-pico-boards);
-on boards without PSRAM a result over 255 characters raises an out-of-space
-error rather than being truncated.
-
-**Examples**:
-
-```logo
-?pr (word "Hello, char 32  "world!)
-Hello, world!
-?pr word "123 "456
-123456
-?pr word 10 0 + 1
-101
-```
+Join words end to end without intervening spaces.
 
 ## ascii
 
-ascii _character_  
+`ascii :word`
 
 `operation`
 
-`ascii` outputs the American Standard Code for Information Interchange (ASCII) code for _character_. If the input word contains more than one character, `ascii` uses only its first character. Also see [`char`](#char).
-
-
-**Examples**:
-
-```logo
-?pr ascii "A
-65
-?pr ascii "z
-122
-```
+Read the byte code of the word's first character.
 
 ## before? (beforep)
 
-before? _word1_ _word2_  
-beforep _word1_ _word2_  
+`before? :a :b`
 
 `operation`
 
-`before?` outputs `true` if _word1_ comes before _word2_. To make the comparison, Logo uses the ASCII codes of the characters in the words. Note that all uppercase letters come before all lowercase letters.
-
-
-**Examples**:
-
-```logo
-?pr before? "Apple "Banana
-true
-?pr before? "apple "Banana
-false
-?pr before? "Cat "cat
-true
-```
+Compare two words by character code and report whether the first sorts
+earlier.
 
 ## char
 
-char _integer_  
+`char :code`
 
 `operation`
 
-The `char` operation outputs the character whose ASCII code is _integer_. An error occurs if _integer_ is not the ASCIl code for any character.
-
-**Examples**:
-
-```logo
-?pr char 65
-A
-?pr char 122
-z
-```
+Construct a one-character word from a byte value between 0 and 255.
 
 ## count
 
-count _object_  
+`count :sequence`
 
 `operation`
 
-`count` outputs the number of elements in _object_, which is a word or a list.
-
-**Examples**:
-
-```logo
-?pr count "hello
-5
-?pr count [a b c d]
-4
-```
+Count the characters in a word or the top-level items in a list.
 
 ## empty? (emptyp)
 
-empty? _object_  
-emptyp _object_  
+`empty? :value`
 
 `operation`
 
-`empty?` outputs `true` if _object_ is the empty word or the empty list; otherwise it outputs `false`.
-
-**Examples**:
-
-```logo
-?pr empty? "
-true
-?pr empty? []
-true
-?pr empty? "abc
-false
-?pr empty? [a b c]
-false
-```
+Recognise an empty word or an empty list.
 
 ## equal? (equalp)
 
-equal? _object1_ _object2_  
-equalp _object1_ _object2_  
+`equal? :a :b`
 
 `operation`
 
-`equal?` outputs `true` if _object1_ and _object2_ are equal numbers, identical words, or identical lists; otherwise `equal?` outputs `false`. This operation is equivalent to the equal sign (`=`).
-
-Words are compared without regard to case, just as Logo treats names: `equal? "Hello "hello` outputs `true`. Lists are compared element by element under the same rule. (To compare words by their exact character codes, use [`before?`](#before-beforep), which compares ASCII values.) For the opposite test, use [`notequal?`](#notequal-notequalp).
-
-**Examples**:
-
-```logo
-?pr equal? "hello "hello
-true
-?pr equal? "Hello "hello
-true
-?pr equal? [a b c] [a b c]
-true
-?pr equal? 10 10
-true
-?pr equal? "hello "world
-false
-?pr equal? [a b c] [a b d]
-false
-?pr equal? 10 20
-false
-```
+Compare two Logo values for equality, including the contents of lists.
 
 ## list? (listp)
 
-list? _object_  
-listp _object_  
+`list? :value`
 
 `operation`
 
-`list?` outputs `true` if _object_ is a list; otherwise it outputs `false`.
-
-**Examples**:
-
-```logo
-?pr list? [a b c]
-true
-?pr list? "hello
-false
-?pr list? 123
-false
-```
+Recognise a list, including an empty one.
 
 ## member? (memberp)
 
-member? _object1_ _object2_  
-memberp _object1_ _object2_  
+`member? :needle :sequence`
 
 `operation`
 
-`member?` outputs `true` if _object1_ is an element of _object2_; otherwise it outputs `false`.
-
-**Examples**:
-
-```logo
-?pr member? "b [a b c d]
-true
-?pr member? "b "example
-false
-?pr member? ". 3.14159
-true
-```
+Test whether a word contains the requested text or a list contains the
+requested item.
 
 ## notequal? (notequalp)
 
-notequal? _object1_ _object2_  
-notequalp _object1_ _object2_  
+`notequal? :a :b`
 
 `operation`
 
-`notequal?` outputs `true` if _object1_ and _object2_ are not equal; otherwise it outputs `false`. It is the opposite of [`equal?`](#equal-equalp) in every case, and follows the same rules: numbers are compared by value, words without regard to case, and lists element by element.
-
-**Examples**:
-
-```logo
-?pr notequal? "hello "world
-true
-?pr notequal? "Hello "hello
-false
-?pr notequal? [a b c] [a b d]
-true
-?pr notequal? 10 10
-false
-?if notequal? :flavour "ketchup [pr [Not the right chips]]
-Not the right chips
-```
+Return the opposite of EQUAL? on the same inputs.
 
 ## number? (numberp)
 
-number? _object_  
-numberp _object_  
+`number? :value`
 
 `operation`
 
-`number?` outputs `true` if _object_ is a number; otherwise it outputs `false`.
-
-**Examples**:
-
-```logo
-?pr number? 123
-true
-?pr number? "hello
-false
-?pr number? [a b c]
-false
-```
+Test whether the input is numeric or can be read as a number.
 
 ## word? (wordp)
 
-word? _object_  
-wordp _object_  
+`word? :value`
 
 `operation`
 
-`word?` outputs `true` if _object_ is a word; otherwise it outputs `false`. A self-quoted number is word.
-
-**Examples**:
-
-```logo
-?pr word? "hello
-true
-?pr word? 123
-true
-?pr word? [a b c]
-false
-```
+Recognise a word. Logo counts a numeric input as a word here.
 
 ## lowercase
 
-lowercase _word_  
+`lowercase :word`
 
 `operation`
 
-`lowercase` outputs _word_ in all lowercase letters.
-
-**Examples**:
-
-```logo
-?pr lowercase "HelloWorld
-helloworld
-?pr lowercase "AB123
-ab123
-```
+Return the word with letters converted to lower case.
 
 ## uppercase
 
-uppercase _word_  
+`uppercase :word`
 
 `operation`
 
-`uppercase` outputs _word_ in all uppercase letters.
-
-**Examples**:
-
-```logo
-?pr uppercase "HelloWorld
-HELLOWORLD
-?pr uppercase "ab123
-AB123
-```
-
-
-===
+Return the word with letters converted to capitals.
 
 # Variables
 
 ## local
 
-local _name_  
-local _list_  
+`local :names`
 
 `command`
 
-The `local` command makes its input(s) local to the procedure within which the `local` occurs. A local variable is accessible only to that procedure and to procedures it calls; in this regard it resembles inputs to the procedure.
-
-**Example**:
-
-```logo
-?to greet
->local "snack
->make "snack "butter\ tart
->pr se [Saved for later:] :snack
->end
-?greet
-Saved for later: butter tart
-?pr name? "snack
-false
-```
+Reserve bindings in this procedure for a name or a list of names. An
+assignment there then leaves the caller's binding alone.
 
 ## localmake
 
-localmake _name_ _object_  
+`localmake :key :value`
 
 `command`
 
-The `localmake` command makes _name_ local to the procedure within which it occurs and gives it the value _object_, in one step. It is equivalent to `local "name` followed by `make "name object`.
-
-**Example**:
-
-```logo
-?to greet
->localmake "snack "butter\ tart
->pr se [Saved for later:] :snack
->end
-?greet
-Saved for later: butter tart
-?pr name? "snack
-false
-```
+Create a local binding and assign its value in one instruction.
 
 ## make
 
-make _name_ _object_  
+`make :key :value`
 
 `command`
 
-The `make` command puts _object_ in _name_'s container, that is, it gives the variable name the value object.
-
-**Example**:
-
-```logo
-?make "team "house\ league
-?pr :team
-house league
-```
+Assign to the visible binding of the named variable, creating a global if
+necessary.
 
 ## name
 
-name _object_ _name_  
+`name :value :key`
 
 `command`
 
-The `name` command puts _object_ in _name_'s container, that is, it gives the variable name the value object.
-
-`name` is equivalent to [`make`](#make) with the order of the inputs reversed. Thus `name "welder "job` has the same effect as `make "job "welder`.
-
-**Example**:
-
-```logo
-?name "double\ double "order
-?pr :order
-double double
-```
+Assign the first input to the variable named by the second.
 
 ## name? (namep)
 
-name? _word_  
-namep _word_  
+`name? :key`
 
 `operation`
 
-`name?` outputs `true` if _word_ has a value, that is, if `:word` exists; it outputs `false` otherwise.
-
-**Example**:
-
-```logo
-?make "permit "yes
-?pr name? "permit
-true
-?pr name? "ticket
-false
-```
+Test whether this variable name has a value in the current scope.
 
 ## thing
 
-thing _name_  
+`thing :key`
 
 `operation`
 
-`thing` outputs the thing in the container _name_, that is, the value of the variable _name_. `thing "any` is equivalent to `:any`.
-
-**Example**:
-
-```logo
-?make "forecast "flurries
-?pr thing "forecast
-flurries
-?pr :forecast
-flurries
-```
-
-
-
-===
+Read the value bound to this name. The name may itself be computed.
 
 # Arithmetic Operations
 
 ## abs
 
-abs _number_
+`abs :x`
 
 `operation`
 
-Outputs the absolute _number_. If _number_ less than zero the negative of _number_ is returned.
-
-**Example**:
-
-```logo
-; Absolute value of a wind-chill complaint
-?pr abs -40
-40
-```
+Measure the distance of x from zero.
 
 ## arctan
 
-arctan _number_  
-(arctan _x_ _y_)  
+`arctan :ratio`  
+`(arctan :x :y)`
 
 `operation`
 
-With one input, outputs the arctangent of _number_ in degrees.
-
-With two inputs, `(arctan x y)` outputs the arctangent of _y_/_x_ in degrees, using the signs of both inputs to place the result in the full range from -180 to 180. Unlike the one-input form, it is defined when _x_ is zero.
-
-**Examples**:
-
-```logo
-?pr arctan 1
-45
-?pr (arctan -1 1)
-135
-```
+Find the angle in degrees with this tangent. With two inputs, use the signs of
+both coordinates to choose the quadrant.
 
 ## cos
 
-cos _number_  
+`cos :degrees`
 
 `operation`
 
-Outputs the cosine of _number_ in degrees.
-
-**Examples**:
-
-```logo
-?pr cos 0
-1
-?pr cos 60
-0.5
-```
+Compute the cosine of an angle measured in degrees.
 
 ## difference
 
-difference _number1_ _number2_  
+`difference :a :b`
 
 `operation`
 
-Outputs _number2_ subtracted from _number1_.
-
-**Example**:
-
-```logo
-; Difference between two snow-route ticket numbers
-?pr difference 705 416
-289
-```
+Subtract b from a.
 
 ## exp
 
-exp _exponent_
+`exp :x`
 
 `operation`
 
-Outputs _e_ raised to the power of _exponent_.
-
-**Example**:
-
-```logo
-?pr exp 1
-2.71828
-```
+Raise the natural logarithm's base e to this power.
 
 ## form
 
-form _number_ _width_ _decimalplaces_
+`form :x :width :places`
 
 `operation`
 
-`form` outputs a word representing _number_ formatted to fit in a field of _width_ characters with _decimalplaces_ digits to the right of the decimal point. If _decimalplaces_ is zero, no decimal point is included. The number is rounded to the specified number of decimal places.
-
-If _number_ is negative, the minus sign takes up one position in the field. If _number_ is too large to fit in the specified width, `form` outputs a string using the minimum length required for _number_ with _decimalplaces_.
-
-If _width_ is less than or equal to zero, or if _decimalplaces_ is less than zero, an error occurs.
-
-**Examples**:
-
-```logo
-; Format the total after a farmers market pierogi run
-?pr word "$ form 1234.56 10 2
-$   1234.56
-?pr form -17.8 6 1
--17.8
-```
+Format a number as a word using the requested field width and number of
+decimal places.
 
 ## greater? (greaterp)
 
-greater? _number1_ _number2_  
-greaterp _number1_ _number2_  
+`greater? :a :b`
 
 `operation`
 
-`greater?` outputs `true` if _number1_ is greater than _number2_; otherwise it outputs `false`. This operation is equivalent to the greater-than sign (`>`). An error occurs if either input is not a number. Words that spell a number are accepted, as they are everywhere else in Logo; words that do not are refused, as are lists.
-
-**Examples**:
-
-```logo
-?pr greater? 5 4
-true
-?pr greater? 4 4
-false
-?pr greater? -2 -1.5
-false
-?pr greater? "Apple 4
-greater? doesn't like Apple as input
-```
+Test whether a is numerically larger than b.
 
 ## greaterequal? (greaterequalp)
 
-greaterequal? _number1_ _number2_  
-greaterequalp _number1_ _number2_  
+`greaterequal? :a :b`
 
 `operation`
 
-`greaterequal?` outputs `true` if _number1_ is greater than or equal to _number2_; otherwise it outputs `false`. Pico Logo has no `>=` operator, so this is the way to write that test. An error occurs if either input is not a number. Words that spell a number are accepted, as they are everywhere else in Logo; words that do not are refused, as are lists.
-
-**Examples**:
-
-```logo
-?pr greaterequal? 5 4
-true
-?pr greaterequal? 4 4
-true
-?pr greaterequal? 3 4
-false
-?pr greaterequal? "Apple 4
-greaterequal? doesn't like Apple as input
-?if greaterequal? :temperature 0 [pr [The rink is melting]]
-The rink is melting
-```
+Accept equal inputs as well as numbers in descending order.
 
 ## int
 
-int _number_  
+`int :x`
 
 `operation`
 
-Returns the integer part of _number_; any decimal part is stripped off. No rounding occurs when `int` is used (contrast this with the [`round`](#round) operation described later in this chapter).
-
-**Examples**:
-
-```logo
-; Truncate a temperature reading
-?pr int -17.8
--17
-?pr int 3.9
-3
-```
+Discard the fractional part, rounding towards zero.
 
 ## intquotient
 
-intquotient _integer1_ _integer2_  
+`intquotient :a :b`
 
 `operation`
 
-`intquotient` outputs the result of dividing _integer1_ by _integer2_, truncated to an integer. An error occurs if _integer2_ is zero. If either input is a decimal number, it is truncated.
-
-**Example**:
-
-```logo
-; How many full four-person curling teams from 18 players?
-?pr intquotient 18 4
-4
-```
+Divide the integer values and discard the fractional part of the quotient.
 
 ## less? (lessp)
 
-less? _number1_ _number2_  
-lessp _number1_ _number2_  
+`less? :a :b`
 
 `operation`
 
-`less?` outputs `true` if _number1_ is less than _number2_; otherwise it outputs `false`. This operation is equivalent to the less-than sign (`<`). An error occurs if either input is not a number: a word spells a number only if it is written the way Logo writes one, so `less? "3 4` is fine but `less? "three 4` is an error.
-
-**Examples**:
-
-```logo
-?pr less? 3 4
-true
-?pr less? 4 4
-false
-?pr less? -1.5 -2
-false
-?pr less? "Apple 4
-less? doesn't like Apple as input
-```
+Test whether a is numerically smaller than b.
 
 ## lessequal? (lessequalp)
 
-lessequal? _number1_ _number2_  
-lessequalp _number1_ _number2_  
+`lessequal? :a :b`
 
 `operation`
 
-`lessequal?` outputs `true` if _number1_ is less than or equal to _number2_; otherwise it outputs `false`. Pico Logo has no `<=` operator, so this is the way to write that test. An error occurs if either input is not a number. Words that spell a number are accepted, as they are everywhere else in Logo; words that do not are refused, as are lists.
-
-**Examples**:
-
-```logo
-?pr lessequal? 3 4
-true
-?pr lessequal? 4 4
-true
-?pr lessequal? 5 4
-false
-?pr lessequal? "Apple 4
-lessequal? doesn't like Apple as input
-?make "call 1
-?do.while [pr :call  make "call :call + 1] [lessequal? :call 3]
-1
-2
-3
-```
+Accept equal inputs as well as numbers in ascending order.
 
 ## ln
 
-ln _number_
+`ln :x`
 
 `operation`
 
-Outputs natural logarithm of _number_. An error is returned if _number_ is less than or equal to zero.
-
-**Example**:
-
-```logo
-?pr ln 1
-0
-?pr ln exp 1
-1
-```
+Compute the natural logarithm of a positive number.
 
 ## log
 
-log _number_
+`log :x`
 
 `operation`
 
-Outputs the base-10 logarithm of _number_. An error is returned if _number_ is less than or equal to zero.
-
-**Example**:
-
-```logo
-?pr log 100
-2
-?pr log 1000
-3
-```
+Compute the base-ten logarithm of a positive number.
 
 ## modulo
 
-modulo _integer1_ _integer2_  
+`modulo :a :b`
 
 `operation`
 
-Outputs the remainder of dividing _integer1_ by _integer2_ using floor division, so the result takes the sign of _integer2_. This differs from [`remainder`](#remainder), whose result takes the sign of _integer1_. An error is returned if _integer2_ is zero.
-
-**Examples**:
-
-```logo
-?pr modulo -7 3
-2
-?pr remainder -7 3
--1
-```
+Compute a residue with the divisor's sign. For example, modulo -7 4 is 1.
 
 ## product
 
-product _number1_ _number2_  
-(product _number1_ _number2_ _number3_ ...)  
+`product :a :b`  
+`(product :a :b :c ...)`
 
 `operation`
 
-Outputs the product of its inputs. It is equivalent to the `*` infix-form operation. With one input, `product` outputs its input.
-
-**Example**:
-
-```logo
-; Approximate area of a curling sheet in square metres
-?pr product 5 45
-225
-```
+Multiply the numbers together.
 
 ## pwr
 
-pwr _base_ _exponent_
+`pwr :base :power`
 
 `operation`
 
-Outputs _base_ raised to the power of _exponent_.
-
-**Example**:
-
-```logo
-?pr pwr 2 10
-1024
-```
+Raise the first number to the exponent supplied by the second.
 
 ## quotient
 
-quotient _number1_ _number2_  
+`quotient :a :b`
 
 `operation`
 
-Outputs the result of dividing _number1_ by _number2_. It is equivalent to the `/` infix-form operation. _Number2_ must not be zero. If it is, an error occurs.
-
-**Example**:
-
-```logo
-; How many 250 ml cups are in a 1 litre carton of chocolate milk?
-?pr quotient 1000 250
-4
-```
+Divide a by b. Zero is invalid as the divisor.
 
 ## random
 
-random _integer_  
+`random :limit`
 
 `operation`
 
-Outputs a random non-negative integer less than _integer_. Results come from the device's hardware random source, so every run is different; see [`rerandom`](#rerandom) to make them reproducible instead.
-
-**Example**:
-
-```logo
-; Pick a random seat row at the community rink
-?pr random 20
-7
-```
+Choose an integer from zero up to, but excluding, the positive limit.
 
 ## rerandom
 
-rerandom  
-(rerandom _integer_)
+`rerandom`  
+`(rerandom :seed)`
 
 `command`
 
-Normally [`random`](#random), [`pick`](#pick), and [`shuffle`](#shuffle) draw from the device's hardware random source, so their results are unpredictable. `rerandom` switches them to a reproducible sequence: after running `rerandom`, the same sequence of results follows every time. Give an _integer_ input to select among different reproducible sequences. The effect lasts until the device is restarted.
-
-`rerandom` is useful for replaying a game or a bug exactly, and for producing the same results on every device in a classroom.
-
-**Example**:
-
-```logo
-?(rerandom 7)
-?pr random 100
-47
-?pr random 100
-92
-?(rerandom 7)
-?pr random 100
-47
-```
+Restart the random sequence. Reusing a seed reproduces the same sequence on
+the same implementation.
 
 ## remainder
 
-remainder _integer1_ _integer2_  
+`remainder :a :b`
 
 `operation`
 
-Outputs the remainder obtained when _integer1_ is divided by _integer2_. The remainder is always an integer. If _integer1_ and _integer2_ are integers, this is _integer1_ mod _integer2_. If _integer1_ and _integer2_ are not integers, they are truncated. _Integer2_ must not be zero. If it is, an error occurs.
-
-**Example**:
-
-```logo
-; What is the remainder when dividing 17 by 5?
-?pr remainder 17 5
-2
-```
+Compute the remainder after integer division towards zero. For example,
+remainder -7 4 is -3.
 
 ## round
 
-round _number_  
+`round :x`
 
 `operation`
 
-Outputs _number_ rounded off to the nearest integer. The maximum integer is 2,147,483,647.
-
-**Examples**:
-
-```logo
-; Round a temperature in Celsius
-?pr round -17.3
--17
-?pr round -17.6
--18
-```
+Choose the nearest integer. Exact halves round away from zero.
 
 ## sin
 
-sin _number_  
+`sin :degrees`
 
 `operation`
 
-Outputs the sine of _number_ in degrees.
-
-**Examples**:
-
-```logo
-?pr sin 30
-0.5
-?pr sin 90
-1
-```
+Compute the sine of an angle measured in degrees.
 
 ## sqrt
 
-sqrt _number_  
+`sqrt :x`
 
 `operation`
 
-Outputs the square root of _number_. The value _number_ must not be negative or an error will occur.
-
-**Example**:
-
-```logo
-; Square root of a 13 by 13 scarf pattern
-?pr sqrt 169
-13
-```
+Compute the nonnegative square root of a nonnegative number.
 
 ## sum
 
-sum _number1_ _number2_  
-(sum _number1_ _number2_ _number3_ ...)  
+`sum :a :b`  
+`(sum :a :b :c ...)`
 
 `operation`
 
-Outputs the sum of its inputs. `sum` is equivalent to the `+` infix-form operation. With one input, `sum` outputs its input.
-
-**Examples**:
-
-```logo
-; Coffee plus a maple dip
-?pr sum 2.15 1.45
-3.6
-?pr (sum 1 2 3 4 5 6 7 8 9 10)
-55
-```
+Add the supplied numbers.
 
 ## tan
 
-tan _number_  
+`tan :degrees`
 
 `operation`
 
-Outputs the tangent of _number_ in degrees.
-
-**Example**:
-
-```logo
-?pr tan 45
-1
-```
-
-===
+Compute the tangent of an angle measured in degrees.
 
 # Conditionals and Control of Flow
 
 ## true
 
-true  
+`true`
 
 `operation`
 
-Outputs `"true`. In Logo, boolean truth is represented by the word `true`. 
-
-**Example**:
-
-```logo
-?pr true
-true
-?pr equal? true true
-true
-```
+Produce the Boolean word true.
 
 ## false
 
-false  
+`false`
 
 `operation`
 
-Outputs `"false`. In Logo, boolean false is represented by the word `false`.
-
-**Example**:
-
-```logo
-?pr false
-false
-?pr equal? true false
-false
-```
+Produce the Boolean word false.
 
 ## ;
 
-; _comment_
+`; comment`
 
 `command`
 
-The semicolon (`;`) indicates that the rest of the line is a comment. Logo ignores everything on the line after the semicolon. You can use comments to explain what your procedures do.
-
-Example:
-
-```logo
-to square :number
-  ; [This procedure outputs the square of :number]
-  output :number * :number
-end
-```
+Ignore the following text through the end of this source line outside a quoted
+or escaped context.
 
 ## if
 
-if _predicate_ _list1_  
-(if _predicate_ _list1_ _list2_)  
+`if :flag :then`  
+`(if :flag :then :else)`
 
 `command` or `operation`
 
-If _predicate_ is `true`, Logo runs _list1_. If _predicate_ is `false`,Pico Logo runs _list2_ (if present). In either case, if the selected list outputs something, the `if` is an operation. If the list outputs nothing, the `if` is a command.
-
-`if` as a command:
-
-```logo
-to decide
-  if 0 = random 2 [op "yes]
-  op "no
-end
-
-to decide
-  (if 0 = random 2 [op "yes] [op "no])
-end
-```
-
-`if` as an operation:
-
-```logo
-to decide
-  output (if 0 = random 2 ["yes] ["no])
-end
-```
+Evaluate the first instruction list when the test succeeds. The optional
+second list handles a false test.
 
 ## ifelse
 
-ifelse _predicate_ _list1_ _list2_
+`ifelse :flag :then :else`
 
 `command` or `operation`
 
-`ifelse` is the same as `if` except that _list2_ must be present. If _predicate_ is `true`, Logo runs _list1_; if _predicate_ is `false`, Logo runs _list2_. In either case, if the selected list outputs something, the `ifelse` is an operation. If the list outputs nothing, the `ifelse` is a command.
-
-Example:
-
-```logo
-to decide
-  ifelse 0 = random 2 [op "yes] [op "no]
-end
-```
+Evaluate exactly one branch list according to the Boolean input. A selected
+branch may produce a value.
 
 ## iffalse (iff)
 
-iffalse _list_  
-iff _list_  
+`iffalse :instructions`
 
 `command`
 
-`iffalse` runs _list_ if the result of the most recent [`test`](#test) was `false`, otherwise it does nothing. Note that if [`test`](#test) has not been run in the same procedure or a superprocedure, or from top level, `iffalse` does nothing.
-
-**Example**:
-
-```logo
-?to check.rink :status
->test equal? :status "open
->iftrue [pr [Sharpen your skates]]
->iffalse [pr [Try again after the thaw]]
->end
-?check.rink "open
-Sharpen your skates
-?check.rink "soft
-Try again after the thaw
-```
+Execute this list when the previously saved TEST result is false.
 
 ## iftrue (ift)
 
-iftrue _list_  
-ift _list_  
+`iftrue :instructions`
 
 `command`
 
-`iftrue` runs _list_ if the result of the most recent [`test`](#test) was `true`, otherwise it does nothing. Note that if [`test`](#test) has not been run in the same procedure or a superprocedure, or from top level, `iftrue` does nothing.
-
-**Example**:
-
-```logo
-?test name? "team
-?ift [pr :team]
-```
+Execute this list when the previously saved TEST result is true.
 
 ## test
 
-test _predicate_  
+`test :flag`
 
 `command`
 
-`test` remembers whether _predicate_ is `true` or `false` for subsequent use by [`iftrue`](#iftrue-ift) or [`iffalse`](#iffalse-iff). Each `test` is local to the procedure in which it occurs.
-
-**Example**:
-
-```logo
-?make "score 7
-?test :score > 5
-?ift [pr [Good draw, skip!]]
-Good draw, skip!
-```
+Remember a Boolean result for subsequent IFTRUE and IFFALSE instructions.
 
 ## ignore
 
-ignore _object_
+`ignore :value`
 
 `command`
 
-The `ignore` command does nothing. It is useful when you want to call a procedure for its side effects only.
-
-**Example**:
-
-```logo
-; Call random for a side effect, ignore the result
-?ignore random 100
-```
+Evaluate the input and discard its value.
 
 ## co
 
-co  
+`co`
 
 `command`
 
-The `co` (for continue) command resumes running of a procedure after a [`pause`](#pause) or `ESC`, continuing from wherever the procedure paused.
-
-**Example**:
-
-```logo
-?to survey
->pr [Enter rink snack:]
->pause
->pr [Thank you!]
->end
-?survey
-Enter rink snack:
-survey? pr "fries
-fries
-survey? co
-Thank you!
-```
+Leave the interactive pause prompt and resume the suspended computation.
 
 ## output (op)
 
-output _object_  
-op _object_  
+`output :value`
 
 `command`
 
-The `output` command is meaningful only when it is within a procedure, not at top level. It makes _object_ the output of your procedure and returns control to the caller. Note that although `output` is itself a command, the procedure containing it is an operation because it has an output. Compare with [`stop`](#stop).
-
-**Example**:
-
-```logo
-?to topping :snack
->if equal? :snack "fries [output "gravy]
->if equal? :snack "pierogi [output "sour\ cream]
->if equal? :snack "toast [output "peameal]
->output "Unknown
->end
-?pr topping "fries
-gravy
-?pr topping "pierogi
-sour cream
-```
+Finish the current procedure and supply this value to its caller.
 
 ## pause
 
-pause  
+`pause`
 
 `command` or `operation`
 
-The `pause` command is meaningful only when it is within a procedure, not at top level. It suspends running of the procedure and tells you that you are pausing; you can then type instructions interactively. To indicate that you are in a pause and not a t top level, the prompt character changes to the name of the procedure you were in, followed by a question mark. During a pause, `BRK` does not work; the only way to return to top level during a pause is to run `throw toplevel`.
-
-The procedure may be resumed by typing [`co`](#co).
-
-**Example**:
-
-```logo
-?to inspect
->pr [Pausing for inspection...]
->pause
->pr [Resumed!]
->end
-?inspect
-Pausing for inspection...
-inspect? pr "debugging
-debugging
-inspect? co
-Resumed!
-```
+Suspend execution at an interactive prompt. Enter CO to continue where
+execution paused.
 
 ## stop
 
-stop  
+`stop`
 
 `command`
 
-The `stop` command stops the procedure that is running and returns control to the caller. This command is meaningful only when it is within a procedure-not at top level. Note that a procedure containing `stop` is a command. Compare `stop` with [`output`](#output-op).
-
-**Example**:
-
-```logo
-?to check.temp :celsius
->if :celsius > 0 [pr [Above freezing - no parka needed] stop]
->pr [Below freezing - wear your toque!]
->end
-?check.temp 5
-Above freezing - no parka needed
-?check.temp -20
-Below freezing - wear your toque!
-```
+Finish the current procedure immediately without producing a value.
 
 ## wait
 
-wait _integer_  
+`wait :milliseconds`
 
 `command`
 
-`wait` tells Logo to wait for _integer_ milliseconds.
-
-**Example**:
-
-```logo
-; Pause for 1 second between messages
-?pr [Kettle on...]
-?wait 1000
-?pr [Tea is steeped!]
-```
+Delay execution for this many milliseconds.
 
 ## catch
 
-catch _name_ _list_  
+`catch :tag :instructions`
 
 `command`
 
-`catch` runs _list_. If a [`throw`](#throw) _name_ command is called while _list_ is run, control returns to the first statement after the `catch`. The _name_ is used to match up a [`throw`](#throw) with a `catch`. For instance, `catch "chair [whatever]` catches a `throw "chair` but not a `throw "table`.
-
-There is one special case. `catch "error` catches an error that would otherwise print an error message and return to top level. If an error is caught, the message that Logo would normally print isn't printed. See the explanation of [`error`](#error) in this section to find out how to tell what the error was.
-
-**Example**:
-
-```logo
-?to safe.divide :a :b
->catch "error [output :a / :b]
->pr se [Error:] item 2 error
->output 0
->end
-?pr safe.divide 10 2
-5
-?pr safe.divide 10 0
-Error: Division by zero
-0
-```
+Evaluate a list with a handler for the named THROW tag. The error tag can also
+capture Logo errors.
 
 ## error
 
-error  
+`error`
 
 `operation`
 
-`error` outputs a four-element list containing information about the most recent error that has not had a message printed or output by `error`. If there was no such error, `error` outputs the empty list. The elements in the list are
-
-- a unique number identifying the error
-- a message explaining the error
-- the name of the primitive causing the error, if any
-- the name of the procedure within which the error occurred (the empty list, if top level).
-
-Logo runs `throw "error [whenever]` an error occurs during the execution of a procedure. Control passes to top level unless a `catch "error` has been run. When an error is caught in this way, no error message is printed, and you can design your own.
-
-Refer to [Error Messages](#appendix-d-error-messages) for a complete list of error messages and their meanings.
-
-**Example**:
-
-```logo
-?catch "error [make "x 1/0]
-?show error
-[6 [Division by zero] quotient []]
-```
+Read details of a caught error as its number, message, failing procedure and
+caller, or get an empty list if none is recorded.
 
 ## go
 
-go _word_  
+`go :tag`
 
 `command`
 
-The `go` command transfers control to the instruction following [`label`](#label) _word_ in the same procedure.
-
-**Example**:
-
-```logo
-?to count.loonies
->make "n 0
->label "loop
->make "n :n + 1
->pr :n
->if :n < 5 [go "loop]
->end
-?count.loonies
-1
-2
-3
-4
-5
-```
+Resume at the matching LABEL inside the current procedure.
 
 ## label
 
-label _word_  
+`label :tag`
 
 `command`
 
-The `label` command itself does nothing. However, a [`go`](#go) _word_ passes control to the instruction following it. Note that _word_ must always be a literal word (that is, it must be preceded by a quotation mark).
-
-**Example**:
-
-```logo
-?to countdown
->make "n 10
->label "start
->pr :n
->make "n :n - 1
->if :n > 0 [go "start]
->pr [Zamboni doors closed]
->end
-```
+Mark a location in the procedure for GO.
 
 ## for
 
-for _forcontrol_ _instructionlist_  
+`for :control :instructions`
 
 `command`
 
-Use `[name start limit]` or `[name start limit step]` to count through a range. Supply the numeric bounds directly, or enclose a calculation for a bound in its own list. Logo determines the bounds and step before it starts the body. Inside the body, read the counter with a colon before its name.
-
-With the step omitted, Logo counts by one toward the limit, including the starting value. A supplied step may be fractional and must be nonzero. A positive step visits values at or below the limit, and a negative step visits values at or above it. If the starting value already falls outside that range, the body never runs.
-
-**Example**:
-
-```logo
-?for [mark 11 4 -3] [print :mark]
-11
-8
-5
-```
+Count from start to limit while executing the list. Supply [name start limit]
+or include a fourth item for the increment.
 
 ## do.while
 
-do.while _list_ _predicatelist_
+`do.while :instructions :condition`
 
 `command`
 
-`do.while` runs _list_ repeatedly as long as _predicatelist_ is `true`. An error occurs if _predicatelist_ is not `true` or `false`. A `do.while` loop can be exited early by a [`throw`](#throw) or [`stop`](#stop) command. _list_ is always run at least once.
-
-**Example**:
-
-```logo
-; Count ferry boarding calls
-?make "call 1
-?do.while [pr se [Call:] :call  make "call :call + 1] [lessequal? :call 3]
-Call: 1
-Call: 2
-Call: 3
-```
+Run the body once, then repeat it while the condition list returns true.
 
 ## while
 
-while _predicatelist_ _list_
+`while :condition :instructions`
 
 `command`
 
-`while` tests _predicatelist_ and, if it is `true`, runs _list_. It then repeats this process until _predicatelist_ is `false`. An error occurs if _predicatelist_ is not `true` or `false`. A `while` loop can be exited early by a [`throw`](#throw) or [`stop`](#stop) command. _list_ may not be run at all if _predicatelist_ is initially `false`.
-
-**Example**:
-
-```logo
-; Count days below freezing
-?make "temp -17
-?make "days 0
-?while [:temp < 0] [make "days :days + 1  make "temp :temp + 3]
-?pr :days
-6
-```
+Test the condition list before each pass. A false result ends the loop.
 
 ## do.until
 
-do.until _list_ _predicatelist_
+`do.until :instructions :condition`
 
 `command`
 
-`do.until` runs _list_ repeatedly until _predicatelist_ is `true`. An error occurs if _predicatelist_ is not `true` or `false`. A `do.until` loop can be exited early by a [`throw`](#throw) or [`stop`](#stop) command. _list_ is always run at least once.
-
-**Example**:
-
-```logo
-; Print ticks until the kettle boils
-?make "ticks 0
-?do.until [make "ticks :ticks + 1  pr :ticks] [:ticks = 5]
-1
-2
-3
-4
-5
-```
+Run the body once, then repeat it until the condition list returns true.
 
 ## until
 
-until _predicatelist_ _list_
+`until :condition :instructions`
 
 `command`
 
-`until` tests _predicatelist_ and, if it is `false`, runs _list_. It then repeats this process until _predicatelist_ is `true`. An error occurs if _predicatelist_ is not `true` or `false`. An `until` loop can be exited early by a [`throw`](#throw) or [`stop`](#stop) command. _list_ may not be run at all if _predicatelist_ is initially `true`.
-
-**Example**:
-
-```logo
-; Count loonies to ten
-?make "score 0
-?until [:score = 10] [make "score :score + 1]
-?pr :score
-10
-```
+Test the condition list before each pass. A true result ends the loop.
 
 ## forever
 
-forever _list_
+`forever :instructions`
 
 `command`
 
-`forever` runs _list_ repeatedly until interrupted by `Brk`, `F4` or `F9`. A `forever` loop can also be exited by a [`throw`](#throw) or [`stop`](#stop) command.
-
-**Example**:
-
-```logo
-; Flash a warning until Brk is pressed
-?to blink.warning
->forever [pr [Check ice conditions!]  wait 1000]
->end
-```
+Repeat the list until control leaves the loop.
 
 ## repeat
 
-repeat _integer_ _list_  
+`repeat :times :instructions`
 
 `command`
 
-`repeat` runs _list_ _integer_ times. An error occurs if _integer_ is negative can can be interrupted by `Brk`, `F4` or `F9`. A `repeat` loop can be exited early by a [`throw`](#throw) or [`stop`](#stop) command.
-
-**Example**:
-
-```logo
-; Draw a square
-?repeat 4 [fd 50 rt 90]
-```
+Execute the list the requested number of times. Read REPCOUNT inside the body
+for the iteration number.
 
 ## repcount
 
-repcount
+`repcount`
 
 `operation`
 
-`recount` outputs the repetition count of the innermost current [`repeat`](#repeat) or [`forever`](#forever), starting from 1. If no [`repeat`](#repeat) or [`forever`](#forever) is active, outputs –1.
-
-**Example**:
-
-```logo
-; Number three butter tart batches
-?repeat 3 [pr se [Batch] repcount]
-Batch 1
-Batch 2
-Batch 3
-```
+Read the iteration of the innermost active REPEAT, counting from one.
 
 ## run
 
-run _list_  
+`run :instructions`
 
 `command` or `operation`
 
-The `run` command runs _list_ as if typed in directly. If _list_ is an operation, then `run` outputs whatever _list_ outputs.
-
-**Example**:
-
-```logo
-?run [pr [Mind the slush]]
-Mind the slush
-?make "action [pr "sorry]
-?run :action
-sorry
-```
+Interpret this list as Logo code in the current execution context.
 
 ## runresult
 
-runresult _list_  
+`runresult :instructions`
 
 `operation`
 
-`runresult` runs _list_ as if typed in directly, like [`run`](#run), but reports whether it produced a value rather than passing the value along. If _list_ outputs a value, `runresult` outputs a one-member list containing that value; if _list_ runs a command that outputs nothing, `runresult` outputs the empty list. It is most useful for running a list whose contents you do not control, where you cannot know in advance whether it will output.
-
-**Example**:
-
-```logo
-?show runresult [sum 2 3]
-[5]
-?show runresult [pr "done]
-done
-[]
-```
+Run the list and wrap a reported value in a one-item list. A command with no
+value produces an empty list.
 
 ## throw
 
-throw _name_  
+`throw :tag`
 
 `command`
 
-The `throw` command is meaningful only within the range of the [`catch`](#catch) command. An error occurs if no corresponding [`catch`](#catch) name is found. `throw toplevel` returns control to top level. Contrast with [`stop`](#stop).
-
-See [`catch`](#catch). 
-
-**Example**:
-
-```logo
-?to find.snack :list :target
->catch "found [
->  foreach :list [[p]
->    if equal? :p :target [pr se [Found:] :p  throw "found]
->  ]
->  pr [Snack not found]
->]
->end
-?find.snack [chips squares nanaimo] "nanaimo
-Found: nanaimo
-```
+Leave execution up to the enclosing CATCH that handles this word.
 
 ## toplevel
 
-toplevel
+`toplevel`
 
 `operation`
 
-Outputs `"toplevel`. [`throw`](#throw) `toplevel` to return control to the top level.
-
-**Example**:
-
-```logo
-?to emergency.exit
->pr [Returning to top level!]
->throw toplevel
->end
-```
+Produce the special word used by THROW to return to the top level.
 
 ## step
 
-step _name_  
-step _list_  
+`step :names`
 
 `command`
 
-The `step` command takes the procedure indicated by _name_ or _list_ as input and lets you run them line by line. `step` pauses at each line of execution and continues only when you press any key on the keyboard.
-
-**Example**:
-
-```logo
-?to greet
->pr [Hello]
->pr [from the rink]
->end
-?step "greet
-?greet
-; Execution pauses after each line, press any key to continue
-```
+Turn on interactive single stepping for the named procedures.
 
 ## trace
 
-trace _name_  
-trace _list_  
+`trace :names`
 
 `command`
 
-The `trace` command takes the procedures indicated by _name_ or _list_ as input and causes them to print tracing information when executed. It does not interrupt the execution of the procedure, but allows you to see the depth of the procedure stack during execution. `trace` is useful in understanding recursive procedures or complex programs with many subprocedures.
-
-**Example**:
-
-```logo
-?to greet :name
->pr se [Hello] :name
->end
-?trace "greet
-?greet "Riley
-==> greet [Riley]
-Hello Riley
-<== greet
-```
+Turn on tracing for the named procedures so their execution can be followed in
+the console.
 
 ## unstep
 
-unstep _name_  
-unstep _list_  
+`unstep :names`
 
 `command`
 
-`unstep` restores the procedure(s) indicated by _name_ or _list_ back to their original states. After you step through a procedure (with [`step`](#step)), you must use `unstep` so that it will execute normally again.
-
-**Example**:
-
-```logo
-?step "greet
-; ... step through greet ...
-?unstep "greet
-; greet now runs at normal speed again
-```
+Turn off single stepping for these procedures.
 
 ## untrace
 
-untrace _name_  
-untrace _list_  
+`untrace :names`
 
 `command`
 
-Turn off tracing for a user procedure. Give a single name as a word, or supply a list of names to disable tracing for several procedures together. See [trace](#trace) to enable it again.
-
-**Example**:
-
-```logo
-?to chime
->print [ding]
->end
-?untrace "chime
-?chime
-ding
-```
-
-
-===
+Turn off execution tracing for these procedures.
 
 # List Processing
 
 ## apply
 
-apply _procedure_ _inputlist_
+`apply :procedure :arguments`
 
 `command` or `operation`
 
-Call the named procedure or anonymous procedure once. Put its arguments in a list, in the order the procedure expects. A reporter's value comes back through `apply`. Calling a command has the command's usual effect.
-
-**Example**:
-
-```logo
-?print apply "difference [19 7]
-12
-```
+Call the selected procedure with the items of one list as its inputs.
 
 ## foreach
 
-foreach _data_ _procedure_  
-(foreach _data1_ _data2_ ... _procedure_)
+`foreach :data :procedure`  
+`(foreach :data1 :data2 ... :procedure)`
 
 `command`
 
-Visit the data in order and call the procedure supplied last. A list supplies its items, and a word supplies its characters. In the parenthesized form, supply one equally long sequence for each procedure parameter. Each call receives the values at the same position in those sequences.
-
-**Example**:
-
-```logo
-?(foreach [gate dock] [3 8] [[place n] print list :place :n])
-gate 3
-dock 8
-```
+Call the procedure for successive elements. With several inputs, take one
+member from each sequence per call.
 
 ## map
 
-map _procedure_ _data_  
-(map _procedure_ _data1_ _data2_ ...)
+`map :procedure :data`  
+`(map :procedure :data1 :data2 ...)`
 
 `operation`
 
-Call the procedure with successive items of the input. For several inputs, use parentheses and supply one sequence for each parameter. They must all have equal length, since each call takes the next item from every sequence.
-
-A list as the first sequence collects the returned values into a new list. A word is traversed character by character. When the first sequence is a word, the procedure must return words or numbers that Logo can join into the result word.
-
-**Example**:
-
-```logo
-?show (map "difference [12 21] [5 8])
-[7 13]
-?print map [[letter] word :letter :letter] "ink
-iinnkk
-```
+Apply the procedure to successive inputs and collect the reported results in
+order.
 
 ## map.se
 
-map.se _procedure_ _data_
-(map.se _procedure_ _data1_ _data2_ ...)
+`map.se :procedure :data`  
+`(map.se :procedure :data1 :data2 ...)`
 
 `operation`
 
-Use the same procedure and input sequences as [map](#map). The result is always a list. When a call produces a list, `map.se` takes its members individually. A word or number supplies one item, and an empty list supplies none. This lets a procedure expand or omit entries without leaving nested lists.
-
-**Example**:
-
-```logo
-?show map.se [[n] list :n :n] [4 9]
-[4 4 9 9]
-```
+Map over the data and join the reports as a sentence. List results contribute
+their elements to the output.
 
 ## filter
 
-filter _procedure_ _data_
+`filter :predicate :data`
 
 `operation`
 
-Keep each item for which the one-input predicate reports `true`. A `false` result drops the item. With a word, Logo tests the characters in order and joins the survivors into a word. With a list, it collects the surviving items in a list.
-
-**Example**:
-
-```logo
-?show filter [[size] :size < 6] [8 2 5 9]
-[2 5]
-```
+Keep the members for which the predicate succeeds.
 
 ## find
 
-find _procedure_ _data_
+`find :predicate :data`
 
 `operation`
 
-Search from the beginning of the list or word. Call the one-input predicate on each item or character until it reports `true`, then return that item or character immediately. The result is `[]` when every test returns `false`.
-
-**Example**:
-
-```logo
-?print find [[n] :n > 20] [9 24 32]
-24
-```
+Report the first matching member. An unsuccessful search produces an empty
+list.
 
 ## reduce
 
-reduce _procedure_ _data_
+`reduce :procedure :data`
 
 `operation`
 
-`reduce` evaluates _procedure_ repeatedly to combine the members of _data_ into a single output. _Procedure_ must have two inputs. 
-
-If _data_ has only one member, that member is output. If _data_ is empty, an error occurs. Otherwise, the last two members of _data_ are provided as inputs to _procedure_, and the output of _procedure_ is then combined with the previous member of _data_ by calling _procedure_ again. This process continues until all members of _data_ have been combined.
-
-Examples:
-
-```logo
-?show reduce [[a b] :a + :b] [1 2 3 4]
-10
-?
-```
-
-```
-?show reduce [[x y] word :x :y] [a b c d e]
-abcde
-?
-```
-
-```
-?show reduce [[x y] [(pr "; :x ", :y)] [op :x + :y]] [1 2 3]
-; 2 , 3
-; 1 , 5
-6
-?
-```
+Combine members from the right. With [a b c], the procedure first combines b
+and c, then combines a with that result.
 
 ## crossmap
 
-crossmap _procedure_ _listlist_  
-(crossmap _procedure_ _data1_ _data2_ ...)
+`crossmap :procedure :groups`  
+`(crossmap :procedure :data1 :data2 ...)`
 
 `operation`
 
-Choose one item from each sequence and call the procedure with that choice. Logo collects one result per combination in a list, advancing the last sequence fastest. Sequences may differ in length. A word supplies individual characters. An empty sequence makes the result empty.
-
-Write the sequences inside one outer list, or give them separately in the parenthesized form.
-
-**Example**:
-
-```logo
-?show crossmap "word [[row bay] [2 5]]
-[row2 row5 bay2 bay5]
-```
-
-
-===
+Call the procedure for each combination obtained by taking one item from every
+group.
 
 # Modifying Procedures Under Program Control
 
 ## copydef
 
-copydef _name_ _newname_  
+`copydef :old :new`
 
 `command`
 
-`copydef` copies the definition of _name_, making it the definition of _newname_ as well.
-
-**Example**:
-
-```logo
-?to kettle  pr [Tea is ready]  end
-?copydef "kettle "thermos
-?thermos
-Tea is ready
-```
+Give a copy of an existing procedure definition a new name. A primitive source
+creates an alias.
 
 ## define
 
-define _name_ _list_  
+`define :key :definition`
 
 `command`
 
-`define` makes list the definition of the procedure _name_. The first element of _list_ is a list of the inputs to _name_, with no colon (`:`) before the names.
-
-If _name_ has no inputs, this must be the empty list. Each subsequent element is a list consisting of one line of the procedure definition. (This list does not contain `end`, because `end` is not part of the procedure definition.)
-
-The second input to `define` has the same form as the output from [`text`](#text). `define` can redefine an existing procedure.
-
-**Example**:
-
-```logo
-?define "notice [[item] [pr se [Found by the rink door:] :item]]
-?notice "mitts
-Found by the rink door: mitts
-```
+Install a procedure from data. The first sublist holds its input names and the
+following sublists hold its instruction lines.
 
 ## defined? (definedp)
 
-defined? _word_  
-definedp _word_  
+`defined? :key`
 
 `operation`
 
-`defined?` outputs `true` if word is the name of a user-defined procedure, `false` otherwise.
-
-**Example**:
-
-```logo
-?to maple  pr [Leaf!]  end
-?pr defined? "maple
-true
-?pr defined? "oak
-false
-```
+Test whether a user procedure exists under this name.
 
 ## primitive? (primitivep)
 
-primitive? _name_  
-primitivep _name_  
+`primitive? :key`
 
 `operation`
 
-`primitive?` outputs `true` if name is the name of a primitive, `false` otherwise.
-
-**Example**:
-
-```logo
-?pr primitive? "print
-true
-?pr primitive? "greet
-false
-```
+Test whether the built-in procedure table recognises this name.
 
 ## text
 
-text _name_  
+`text :key`
 
 `operation`
 
-The `text` primitive outputs the definition of _name_ as a list of lists, suitable for input to [`define`](#define).
-
-**Example**:
-
-```logo
-?to notice :item
->pr se [Found by the rink door:] :item
->end
-?show text "notice
-[[item] [pr se [Found by the rink door:] :item]]
-```
+Read a user procedure as a list containing its formal inputs followed by its
+body lines.
 
 ## primitives
 
-primitives
+`primitives`
 
 `operation`
 
-`primitives` outputs a list of the names of all primitives, in alphabetical order. This list includes the names of all operations and commands described in this reference, as well as some additional primitives that are not described here but are available for use in your programs. The list does not include the names of user-defined procedures.
-
-**Example**:
-
-```logo
-?pr member? "print primitives
-true
-?pr member? "greet primitives
-false
-```
+Report the names registered in the primitive table.
 
 ## help
 
-help _name_  
-(help)
+`help :topic`  
+`(help)`
 
 `command`
 
-`help` outputs a brief description of the primitive _name_: the type of primitive (command or operation), the inputs it takes, and a quick reminder of its purpose and use.
-
-If _name_ is not the name of a primitive, `help` searches instead: it lists the primitives whose names contain _name_, or failing that, the primitives whose descriptions mention it. An error occurs only when nothing matches.
-
-With no inputs, `(help)` lists every primitive, grouped by the chapters of this manual.
-
-**Example**:
-
-```logo
-?help "rand
-No help for rand. Related:
-  random rerandom
-?
-```
-
-
-===
+Display a topic by name or alias. If no exact topic exists, search the
+vocabulary and its descriptions. The empty call lists topics by category.
 
 # Logical Operations
 
 ## and
 
-and _predicate1_ _predicate2_  
-(and _predicate1_ _predicate2_ _predicate3_ ...)  
+`and :a :b`  
+`(and :a :b :c ...)`
 
 `operation`
 
-Outputs `true` if all of its inputs are `true`. All inputs are evaluated.
-
-**Example**:
-
-```logo
-?pr and true true
-true
-?make "sidewalk "icy
-?make "salted true
-?pr and equal? :sidewalk "icy :salted
-true
-?pr and true false
-false
-```
+Report true when every supplied Boolean is true.
 
 ## not
 
-not _predicate_  
+`not :flag`
 
 `operation`
 
-Outputs `true` if _predicate_ is `false`.  
-Outputs `false` if _predicate_ is `true`.
-
-**Example**:
-
-```logo
-?pr not true
-false
-?pr not false
-true
-?make "snowing false
-?if not :snowing [pr [Patio season declared]]
-Patio season declared
-```
+Invert a Boolean word.
 
 ## or
 
-or _predicate1_ _predicate2_  
-(or _predicate1_ _predicate2_ _predicate3_ ...)  
+`or :a :b`  
+`(or :a :b :c ...)`
 
 `operation`
 
-Outputs `true` if any of its inputs are `true`. All inputs are evaluated.
-
-**Example**:
-
-```logo
-?pr or false false
-false
-?pr or false true
-true
-?make "snack "butter\ tart
-?if or equal? :snack "butter\ tart equal? :snack "nanaimo\ bar [pr [Dessert table approved]]
-Dessert table approved
-```
-
-
-
-===
+Report true when at least one supplied Boolean is true.
 
 # Bitwise Operations
 
 ## bitand
 
-bitand _num1_ _num2_  
-(bitand _num1_ _num2_ _num3_ ...)
+`bitand :a :b`  
+`(bitand :a :b :c ...)`
 
 `operation`
 
-Compare the integers bit by bit. A result bit stays set only when every input has that bit set.
-
-**Example**:
-
-```logo
-?print bitand 13 7
-5
-```
+Keep an integer bit only where all the inputs have it set.
 
 ## bitor
 
-bitor _num1_ _num2_  
-(bitor _num1_ _num2_ _num3_ ...)
+`bitor :a :b`  
+`(bitor :a :b :c ...)`
 
 `operation`
 
-Combine the set bits from all the integers. A position is one in the result if any input has a one there.
-
-**Example**:
-
-```logo
-?print bitor 9 6
-15
-```
+Set each integer bit present in any input.
 
 ## bitxor
 
-bitxor _num1_ _num2_  
-(bitxor _num1_ _num2_ _num3_ ...)
+`bitxor :a :b`  
+`(bitxor :a :b :c ...)`
 
 `operation`
 
-Combine the integers one bit position at a time. A result bit is one when an odd number of the inputs have a one at that position.
-
-**Example**:
-
-```logo
-?print bitxor 6 3
-5
-```
+Set each integer bit present in an odd number of the inputs.
 
 ## bitnot
 
-bitnot _num_  
+`bitnot :bits`
 
 `operation`
 
-Invert every bit of the integer. For a signed 32-bit value `n`, the result is `-1 - n`.
-
-**Example**:
-
-```logo
-?print bitnot 6
--7
-```
+Invert the bits of a 32-bit integer.
 
 ## ashift
 
-ashift _num1_ _num2_  
+`ashift :bits :places`
 
 `operation`
 
-Treat the first integer as a signed 32-bit pattern. A positive count moves the bits left. A negative count moves them right and copies the sign bit into the positions opened on the left.
-
-**Example**:
-
-```logo
-?print ashift -24 -2
--6
-```
+Move the bits left for a positive count. A negative count shifts right while
+extending the sign.
 
 ## lshift
 
-lshift _num1_ _num2_  
+`lshift :bits :places`
 
 `operation`
 
-Shift the first integer's 32-bit pattern by the given count. Positive counts move bits left and negative counts move them right. Newly opened positions receive zeros in either direction.
-
-**Example**:
-
-```logo
-?print lshift -16 -28
-15
-```
-
-
-===
+Move the bits left for a positive count. A negative count shifts right and
+fills the high positions with zeros.
 
 # The Outside World
 
