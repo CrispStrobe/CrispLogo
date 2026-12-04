@@ -48,6 +48,10 @@ class HostCliTests(unittest.TestCase):
         path.write_bytes(text.encode() if isinstance(text, str) else text)
         return path
 
+    def test_compiler_design_semantics_on_native_interpreter(self):
+        source = ROOT / "tests/fixtures/compiler/semantics.lgo"
+        self.success(self.run_logo(source), "5\n90\n0\n-1\n120\n9\n3\ndone\n")
+
     def test_curated_startup_loads_alongside_builtin_sort(self):
         self.write_source((ROOT / "logo/startup").read_bytes(), "startup")
         source = (
