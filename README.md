@@ -86,7 +86,8 @@ save/reopen and rendered checks.
 
 **Debugging (CL05).** Brickwright's Code tab now has a shared source-debug
 contract, first implemented for authored C on its 8051 emulator
-([contract](https://github.com/CrispStrobe/brickwright/blob/feat/code-ide-source-debug/docs/CODE-IDE.md#source-level-debugging)).
+([Brickwright #2230](https://github.com/CrispStrobe/brickwright/pull/2230),
+[contract](https://github.com/CrispStrobe/brickwright/blob/feat/code-ide-source-debug/docs/CODE-IDE.md#source-level-debugging)).
 Code shows gutter breakpoints, the current line, statement/line steps with
 step into/over/out, Run to cursor and a named reason for each stop. To join
 it, an interpreter must supply three things from the program it is actually
