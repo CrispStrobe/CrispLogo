@@ -1,867 +1,66 @@
+<!-- SPDX-License-Identifier: MIT -->
+
 # Pico Logo
+
+This reference describes the built-in vocabulary of the CrispStrobe fork.
+The command names and aliases are the names accepted by the interpreter.
+The explanations and worked examples were written for this fork and are
+available under the [MIT license](../LICENSE). The same Markdown source
+supplies HELP on the native interpreter and on the PicoCalc.
 
 ## Installation
 
-Build the fork's UF2 and curated device filesystem with `./dist.sh` as described in [Contributing](../CONTRIBUTING.md#distsh). Copy `dist/logo.img` to the root of the SD card and insert it into the PicoCalc.
+For a PicoCalc, build the board-specific UF2 and the curated filesystem with
+the [distribution instructions](../CONTRIBUTING.md#distsh). Put `logo.img`
+at the top of the SD card. With BOOTSEL held, connect the Pico over USB and
+copy the UF2 for that exact board to its bootloader drive. Once Logo starts,
+`.restore "/sd/logo.img` replaces the internal filesystem with the image.
+Back up files you want to keep before restoring. For a native text session,
+use the [host CLI instructions](../docs/HOST-CLI.md). Hardware commands
+depend on the services provided by the selected device.
 
-Flash the UF2 for your board and reboot your PicoCalc:
+## Read and run an instruction
 
-1. Make sure your PicoCalc is off.
-1. Push and hold the BOOTSEL button, accessible through the back of the PicoCalc, while connecting your PicoCalc with a USB cable to a computer. Use the USB port of the Pico, closest to the bottom of the device. 
-1. Release the BOOTSEL button once your Pico appears as a mass storage device called `RPI-RP2`.
-1. Drag and drop the Pico Logo UF2 file onto the `RPI-RP2` volume. Your Pico will reboot.
-1. Disconnect the USB cable and turn on the PicoCalc. You are now running Pico Logo.
+Logo reads a procedure name and collects its usual number of inputs. An
+input may itself be a call. For example, `print product sum 2 5 4` prints
+`28`. Parentheses can delimit a call when its primitive accepts another
+number of inputs, as in `print (sum 2 5 4)`. Spaces between infix operators
+and operands keep subtraction distinct from a signed number.
 
-You should see:
-
-```
-Copyright 2025-2026 Blair Leduc
-Welcome to Pico Logo.
-?_
-```
-
-The question mark, `?` is the _prompt_. When the prompt is on the screen, you can type something. The flashing underscore, `_` is the _cursor_. It appears when Logo wants you to type something and shows where the next character you type will appear.
-
-## Restore the default filesystem
-
-At the prompt, enter:
-
-```
-.restore "/sd/logo.img
-```
-
-This will format and restore the factory filesystem contents. You can now remove the `logo.img` file from the SD Card.
-
-## References
-
-This reference manual contains content that is collected from:
-
-- [Apple Logo Reference Manual](https://archive.org/details/apple-logo-reference-manual)
-- [Apple Logo II Reference Manual](https://archive.org/details/Apple_Logo_II_Reference_Manual_HiRes)
-- [Atari Logo Reference Manual](https://archive.org/details/AtariLOGOReferenceManual)
-- [Berkeley Logo](https://people.eecs.berkeley.edu/~bh/downloads/ucblogo.pdf)
-
-===
-
-# Contents
-
-{{TOC}}
-
-===
-
-# Introduction
-
-## Logo Programs
-
-A Logo program is a collection of procedures. 
-
-For example, a program to draw a house consists of these procedures: `house`, `box`, `tri`, `right`, `forward`, and `repeat`. Of these, the last three are _primitives_. The first three are user-defined procedures, built out of Logo primitives.
+A leading double quote supplies a literal word. A colon reads a binding.
+Square brackets collect data or instructions without executing them.
+A semicolon starts a comment through the end of the line.
 
 ```logo
-to house
-  box 
-  forward 50
-  right 30
-  tri 50 
-end 
+make "samples [9 14 18]
+print item 2 :samples
+repeat 3 [print product repcount 7]
+```
 
-to box 
-  repeat 4 [forward 50 right 90] 
+The first line stores a three-item list. The following lines print `14`,
+then `7`, `14`, and `21`, each on its own line. List positions start at one.
+
+## Define a procedure
+
+Give each input a colon-prefixed name on the title line. The body can look
+up bindings from its caller. Declare private working names with LOCAL or
+LOCALMAKE. OUTPUT sends a value to the caller, while reaching END returns
+control to the caller without a value.
+
+```logo
+to labelbin :label :quantity
+  output (sentence :label :quantity)
 end
-
-to tri :size
-  repeat 3 [forward :size right 120] 
-end 
+show labelbin "washers 17
 ```
 
-We are assuming that you have had some experience with Logo and have built up an intuitive model of what Logo is about. Here we give a more formal model. This model is just another way to think about Logo. It is not meant to replace your current way of thinking, but rather to enhance it. 
+The last instruction displays `[washers 17]`. Use `help "sentence` to
+inspect that primitive at the prompt. An exact name or alias opens its
+entry. A partial word searches names, then descriptions. Enter `(help)`
+to see the categories. Device-specific entries can describe services
+unavailable on the current host.
 
-## Formal Logo
-
-The actual Logo system is very complicated. It will help if we consider a formal description of Logo, and then Logo as it really is. We begin our formal description by restricting ourselves to a part of Logo, which we'll call _formal Logo_; we then relax the restrictions in order to describe the language you actually use, which we'll call _relaxed Logo_.
-
-Every instruction in formal Logo works without change in relaxed Logo. Conversely, anything that can be done in Logo can be done in formal Logo, but you will immediately recognize situations where formal Logo forces idioms that no one would actually use. For example, if you are experienced in Logo you will notice that numbers look peculiar in formal Logo: they are quoted. Since numbers are words, you can quote them in relaxed Logo as well. But we do so very rarely; in relaxed Logo, numbers are self-quoting.
-
-**Procedures and inputs:** We assume that you know what procedures are, at least on an intuitive level. Here we develop some more precise ways to talk about them. 
-
-In formal Logo, every procedure requires a definite number of inputs. These inputs are always one of two kinds: they may be _words_ or they may be _lists_. They may be given directly, as in `forward "100`, or indirectly through the mediation of another procedure, as in `forward sum "60 “40`. Both of these examples have the same effect. If an input is given directly as a word, it must be preceded by a quote mark, as in `print "forward`. If it is given directly as a list, it is surrounded by square brackets, as in `print [How are you?]`. 
-
-**Words and lists:** A word is made up of characters. A list is made up of elements enclosed in square brackets, with spaces between elements; an element is either a word (without quotes) or a list. 
-
-**Naming things:** The name of a procedure, input, or variable is a word. Logo does not care if a name is in lower or upper case. For example, the following are regarded as being the same:
-
-```logo
-forward "100
-FORWARD "100
-```
-
-The name is remembered using the case that is used in the definition.
-
-**Property Lists:** Any Logo word can have a _property list_ associated with it. A property list consists of an even number of elements. Each pair of elements consists of a property, and its value, a word or a list.
-
-**Expressions:** A procedure name followed by the required number of inputs is an _expression_. More generally, an _expression_ is 
-
-- a quoted word, 
-- list, or 
-- an (unquoted) procedure name followed by as many expressions as the procedure requires. 
-
-If this seems complicated, look at an example. `repeat` is a procedure that requires two inputs. 
-
-This is an expression:
-
-```logo
-repeat "3 [fd "10] 
-```
-
-The following is also an expression:
-
-```logo
-repeat sum "2 "1 [fd "10]
-```
-
-In this case the first input is not a quoted word, but an expression involving another procedure, `sum`. 
-
-The following is also an expression:
-
-```logo
-repeat sum "3 "1 sentence "fd "10 
-```
-
-**Commands and operations:** There are two kinds of procedures in Logo. Those (like `sum`) that produce a Logo object are called _operations_. The others (like `print`) are called _commands_. 
-
-With these definitions we can define a Logo instruction.
-
-A Logo _instruction_ is a particular kind of expression. It starts with a procedure name, and that procedure must be a command. All other procedures in the expression must be operations. 
-
-Why does it matter whether an expression is an instruction or not? Consider
-
-```logo
-sum "3 "4 
-```
-
-This is an expression, but it is not a Logo instruction.
-
-`sum` will produce a number; but simply writing `sum "3 "4` does not state what is to be done with the number. In fact, Logo will give an error message saying `I don't know what to do with 7`. Some programming languages would allow this and simply print the `7`. In designing Logo we preferred to make every important act explicit; if you want something to be printed you should say so. 
-
-## Relaxed Logo
-
-Everything that can be done in Logo can be done using formal Logo. But we have allowed some other idioms, either to make the language feel more natural or to eliminate large amounts of typing.
-
-Here we list some important relaxations of Logo. Others are mentioned in the body of the manual. See also [Parsing](#appendix-b-parsing). 
-
-**Numbers:** In formal Logo, all words used as direct inputs, including numbers, must be quoted. In relaxed Logo, numbers are self-quoting: the quote marks are unnecessary. For example, 
-
-```logo
-sum 3 4 
-```
-
-A _number_ is a word made up of digits; it may also contain a minus sign, a period, and an `E` or `N`. See (Arithmetic Operations)[#arithmetic-operations].
-
-```logo
-?print 1e4
-10000
-?print 1n4
-0.0001
-```
-
-**Infix procedures:** Formal Logo uses only prefix procedures. Thus addition is expressed by `sum "3 “4`. In relaxed Logo you can also use the infix form `3 + 4`. Similarly with multiplication, subtraction, and division. See [Arithmetic Operations](#arithmetic-operations). 
-
-**Variable number of inputs:** In formal Logo, every procedure has a fixed number of inputs. In relaxed Logo, several procedures can have variable numbers of inputs. When you use other than the 
-expected number of inputs you must enclose the expression in parentheses: 
-
-```logo
-(sum 3 4 5 6 7 8) 
-```
-
-**Dots:** A familiar feature of relaxed Logo is the use of dots (`:`). In formal Logo, `:x` is written as `thing "x`. 
-
-**Parentheses for grouping:** Logo has parentheses so that you can explicitly tell Logo how to Group 
-things. For example, consider 
-
-```logo
-25 + 20 / 5
-```
-
-Should the addition be done first, producing `9`, or should the division be done first, producing `29`? Relaxed Logo follows the traditional mathematical hierarchy, in which multiplication and division are done before addition and subtraction; thus this operation first divides `20` by `5`, and produces `29`. To group the numbers so that addition is done first, parentheses must be used: 
-
-```logo
-(25 + 20) / 5 
-```
-
-**Commands and operations:** In formal Logo, a given procedure is either a command or an operation, not both. In relaxed Logo, a procedure can be sometimes a command and sometimes an operation. [`run`](#run) and [`if`](#if) are examples of this. See [Conditionals and Control of Flow](#conditionals-and-control-of-flow). 
-
-**The command `to`:** In formal Logo, you define a procedure with the command `define`; it takes two inputs, a word (the procedure name) and a list (the definition). All the usual rules about quotes and brackets apply without exception:
-
-```logo
-define "square [ [ ] [ repeat 4 [ fd 100 rt 90 ] ] ] 
-```
-
-In relaxed Logo, you can define a procedure with `edit` and `to`. The command `to` is unusual in two ways. It automatically quotes its inputs, and it allows you to type in the lines of the procedure interactively: 
-
-```logo
-?to square :size
->repeat 4 [fd :size rt 90] 
->end
-``` 
-
-As shown, when interactively defining a procedure using the command `to`, the prompt changes to `>` until a line ending with `end` is encountered ending the definition of the procedure. This provides feedback that you are in the middle of defining a procedure and is the only time when this prompt is used.
-
-## A Further Note on Operations 
-
-In talking about formal Logo we have been using the word _produce_: a procedure _produces_ an object (called the _output_ of the procedure). In traditional Logo terminology we say that the procedure _outputs_ an object. 
-
-
-## Logo Objects 
-
-There are two types of Logo _things_ (or _objects_): _words_ and _lists_. 
-
-A word, such as `television` or `617`, is made up of characters (letters, digits, punctuation). A number is a kind of word.
-
-A list, such as `[rabbits television 7 [ears feet]]`, is made up of Logo objects, each of which can be either a word or a list. See [Words and Lists](#words-and-lists). 
-
-## Variables: Some General Information
-
-A _variable_ is a container that holds a Logo object. The container has a name and a value. The object held in the container is called the variable's _value_. You create a variable in one of two ways: either by using the `make` or `name` command, or by using procedure inputs.
-
-Logo has two kinds of variables: local variables and global variables. Variables used as procedure inputs are local to that procedure. They exist only as long as the procedure is running, and will disappear from your workspace after the procedure stops running.
-
-Normally a variable created by `make` is a global variable. The `local` command lets you change those variables into local variables. This can be very useful if you want to avoid cluttering up your workspace with unwanted variables.
-
-```logo
-to yesno: question
-  local "answer
-  pr :question
-  make "answer first readlist
-  if equal? :answer "yes [ output true ]
-  output false
-end
-```
-
-## How You Might Think about Quotes 
-
-The role of quotes is best understood through the following example:
-
-```logo
-?print "heading
-heading
-?print heading 
-180
-``` 
-
-In the first case the quotation mark (`"`) indicates that the word `heading` itself is the input to `print`.
-
-In the second case the input is not quoted. It is therefore interpreted as a procedure, which provides the input to `print`. 
-
-## How You Might Think about MAKE
-
-The effect of the command
-
-```logo
-make "bird "pigeon
-```
-
-can be thought of as follows. A container is given a name: `bird`. The word `pigeon` is put into the container.
-
-Once this is done the operation `thing` has the following effect:
-
-```logo
-thing "bird
-```
-
-produces `pigeon`.
-
-Dots are similar to `thing`; for example, 
-
-```logo
-:bird
-```
-produces `pigeon`. 
-
-We can talk about the same situation in several ways: 
-
-`bird` is a _variable_; `pigeon` is its _value_. 
-
-`bird` is a _name_ of `pigeon`. 
-
-`bird` is _bound_ to `pigeon`. 
-
-`pigeon` is the _thing_ of `bird`. 
-
-You can change what it is in the container; if you type
-
-```logo
-make "bird "sparrow 
-```
-
-then the container `bird` contains the word `sparrow` instead of the word `pigeon`. 
-
-## How to Think about Procedures You Define and their Inputs
-
-Procedures you define can have inputs. When you define a procedure, its title line specifies how many inputs it has and a name for each one. The inputs are put into the containers designated on the title line of the procedure definition in the order in which they occur. For example, the following procedure makes the turtle draw various polygons, depending upon what inputs are used. 
-
-```logo
-to poly :step :angle
-  forward :step 
-  right :angle 
-  poly :step :angle 
-end 
-```
-
-Whatever inputs you choose-for example, `50` and `90`-are put into the specified containers. The first input is always put in the container `step`; the second input is always put in the container `angle`. The first input variable, `step`, controls the size of the figure. The second input variable, `angle`, controls the shape of the figure. `poly 50 90` makes the turtle draw a square; `poly 50 144` makes the turtle draw a pentagram; `poly 50 120` makes the turtle draw a triangle. 
-
-If the input containers already have objects in them when the procedure is run, the objects are removed but are saved. They are restored when the procedure is done. In other words, the procedure _borrows_ the container and leaves it in its original condition when done with it. This is what is meant by saying that a variable is _local_ to the procedure within which it occurs. 
-
-For example: 
-
-```logo
-?make "sound "crash 
-?print :sound 
-crash 
-```
-
-Now we run a procedure called `animal`; its input variable is `sound`. 
-
-```logo
-to animal :sound 
-  if :sound = "meow [ pr "Cat stop ] 
-  if :sound = "woof [ pr "Dog stop ] 
-  pr [ I don't know ] 
-end
-```
-
-If we type `animal "woof`, then `woof` is put into the `sound` container for the duration of the `animal` procedure. Afterwards, `crash` is restored:
-
-```logo
-?make "sound "crash 
-?print :sound 
-crash
-?animal "woof 
-Dog 
-?print :sound 
-crash 
-```
-
-## Another Way to Talk about Procedures 
-
-When you use a procedure, we also say that you _call_ that procedure. Procedures you define call other procedures. For example, the `poly` procedure above calls other procedures (`forward` and `right`). 
-
-`poly` also calls itself. This is called a _recursive_ call. 
-
-## Review of Special Characters 
-
-_Quotation marks_, or _quotes_, `”`, used immediately before a word, indicate that it is being used _as a word_, not as the name of a procedure or the value of a variable. 
-
-A _colon_, known as _dots_, `:`, used immediately before a word, indicates that the word is to be taken as the name of a variable and produces the value of that variable. 
-
-_Brackets_, `[` `]`, are used to surround a list.
-
-_Parentheses_, `(` `)`, are necessary to group things in ways that Logo ordinarily would not, and to vary the number of inputs for certain procedures. Both of these uses are described above in this introduction. 
-
-A _backslash_, `\`, tells Logo to interpret the character that follows it literally _as a character_, rather than keeping some special meaning it might have. For instance, suppose you wanted to use `3[a]b` as a single _word_. You need to type `3\[a\]b` in order to avoid Logo’s usual interpretation of the brackets as the envelope around a list. You have to backslash `[`,`(`,`]`,`)`,`+`,`-`,`*`,`/` and `\` itself. 
-
-===
-
-# Difference from other Logo interpreters
-
-Line continuation characters are not supported.
-
-Words with internal spaces are created using the "`\`" character, not using the veritcal bar notation.
-
-Pico Logo does not support the `if predicate list1 list2` form. Use `(if predicate list1 list2)` or `ifelse predicate list1 list2` instead.
-
-Anonymous procedures are written as named lambda expressions - a list whose first element is a list of input names, followed by the body - rather than the `?`-slot template notation (`[? + 1]`) used by UCB/Berkeley Logo. Where Berkeley Logo would write `map [? + 1] [1 2 3]`, Pico Logo writes `map [[x] :x + 1] [1 2 3]`. See [List Processing](#list-processing) for details.
-
-Word and name comparisons are case-insensitive throughout, including [`equal?`](#equal-equalp): `equal? "Hello "hello` outputs `true`, and a list containing `"Hello` is `member?` of a list containing `"hello`. Variable and procedure names are likewise case-insensitive - `make "Total 1` and `:total` refer to the same variable. Use [`before?`](#before-beforep), which compares ASCII values, when exact-case comparison is needed.
-
-There are no `<=` and `>=` operators. Use [`lessequal?`](#lessequal-lessequalp) and [`greaterequal?`](#greaterequal-greaterequalp) instead; [`less?`](#less-lessp), [`greater?`](#greater-greaterp) and [`notequal?`](#notequal-notequalp) are likewise available as named spellings of `<`, `>` and "not `=`".
-
-All numbers are single-precision (32-bit) IEEE floating point, matching the RP2350's hardware FPU; there is no bignum or double-precision arithmetic, so results very slightly differ in their last digit from Logos that compute in double precision. Numbers printed in exponential form use `n` rather than a signed exponent for negative powers of ten - `1n5` means 1 &times; 10<sup>-5</sup>, while `1e7` means 1 &times; 10<sup>7</sup> - following Apple Logo's convention rather than the `1e-5` form other Logos use (a bare minus sign inside a word is easily confused with the subtraction operator).
-
-Pico Logo has no array data type and no `array`/`setitem` primitives for O(1) indexed access; lists are the only ordered collection. [`.setfirst`](#setfirst), [`.setbf`](#setbf) and [`.setitem`](#setitem) do mutate a list in place, as in UCB Logo, but there is no fixed-size random-access structure to mutate into.
-
-Tail-recursive procedures run in constant space - see [Tail Call Optimization](#tail-call-optimization), below.
-
-## Tail Call Optimization
-
-When the last thing a procedure does is call itself - directly, as the whole
-of the last instruction line, or as the argument to [`output`](#output-op),
-or inside the taken branch of [`if`](#if)/[`ifelse`](#ifelse) in tail
-position - Pico Logo reuses the procedure's current frame instead of pushing
-a new one. This is a genuine loop under the hood, not a stack of pending
-calls, so a tail-recursive procedure runs in *constant* space no matter how
-many times it calls itself:
-
-```logo
-?to countdown :n
->if :n = 0 [stop]
->countdown :n - 1
->end
-?countdown 1000000
-```
-
-`countdown` above never runs out of recursion, because each recursive call
-reuses the same frame rather than adding one. This is a differentiator from
-classic Logo implementations, most of which count every recursive call
-(tail or not) against a fixed recursion depth and would overflow on a
-million-deep call like this one.
-
-The optimization only reuses the frame for a procedure calling **itself**.
-Mutual recursion (`a` tail-calls `b`, which tail-calls `a`) and any
-non-tail call still consume a level of the recursion limits given under
-[Supported Pico Boards](#supported-pico-boards) (128 or 192, depending on
-the board).
-
-
-
-===
-# Supported Pico Boards
-
-Pico Logo runs on three RP2350-based boards. The language is the same on every
-one of them; what differs is networking - which needs a wireless radio - storage
-capacity, which depends on the flash and PSRAM fitted, and how the fixed 520 KB
-of RAM is divided between the workspace and the editor.
-
-**Shared by every board** (the RP2350 processor):
-
-- A 32 KB word table, holding the characters of every distinct word - see
-  [`atoms`](#atoms). This is a fixed ceiling on every board, PSRAM included
-- 4096 characters in any one procedure definition, whether you type it at the
-  prompt or write it in the Editor. This bounds a *single* `to`...`end`, not the
-  file it sits in - a board with PSRAM raises it to the size of its editor
-  buffer, and a longer definition is refused with `Procedure too long`
-- 1 KB of undo journal for [vi mode](#vi-mode) (64 KB on a board with PSRAM)
-- 8192 characters in the copy buffer
-- Hardware floating-point operations
-
-The node count and the editor buffer are listed per board below. They come out
-of the same RAM, so a board without PSRAM spends less on one to afford the
-other: nodes are what your procedures, variables and running programs are built
-from, and the editor buffer is the largest file [`edit`](#edit-ed) and
-[`editfile`](#editfile-edf) can open. A board with PSRAM has to make no such choice.
-
-**Raspberry Pi Pico 2** - 4 MB flash, no radio.
-
-- 24576 nodes for procedure and variable storage
-- 32768 characters of editor buffer
-- 192 levels of recursion (self tail-recursive calls don't count - see [Tail Call Optimization](#tail-call-optimization))
-- 2 MB internal filesystem
-- No networking
-
-**Raspberry Pi Pico 2 W** - 4 MB flash, WiFi, no PSRAM.
-
-- 28672 nodes for procedure and variable storage
-- 32768 characters of editor buffer
-- 128 levels of recursion (self tail-recursive calls don't count - see [Tail Call Optimization](#tail-call-optimization))
-- 2 MB internal filesystem
-- WiFi (`wifi.connect`, `wifi.scan`, …) with `network.resolve`, `network.ntp` and `network.ping`
-- `http.get` and `http.post` over `http://` only; `https://` is not available, so `tls?` outputs `false`
-- HTTP responses are limited to about 2 KB (there is no PSRAM to hold a larger body)
-
-**Pimoroni Pico Plus 2 W** - 16 MB flash, 8 MB PSRAM, WiFi.
-
-- 32768 nodes for procedure and variable storage - the most of the three, since
-  PSRAM takes the editor buffer and it need not be paid for out of the workspace
-- 128 levels of recursion (self tail-recursive calls don't count - see [Tail Call Optimization](#tail-call-optimization))
-- 8 MB internal filesystem
-- WiFi (`wifi.connect`, `wifi.scan`, …) with `network.resolve`, `network.ntp` and `network.ping`
-- `http.get` and `http.post` over both `http://` and `https://`, so `tls?` outputs `true`
-- HTTP responses up to about 512 KB, held in PSRAM
-- Words may exceed 255 characters (for example the result of [`word`](#word) or an HTTP response body), held in PSRAM
-- 262144 characters of editor buffer, held in PSRAM, so [`editfile`](#editfile-edf) opens much larger files. A board whose PSRAM does not come up at boot falls back to 16384, which is smaller than the boards that have no PSRAM to lose - it keeps its full workspace instead, since that is not the copy of the file it is editing
-- 64 KB of undo journal for [vi mode](#vi-mode), also in PSRAM, so `u` reaches hundreds of changes back rather than the handful 1 KB holds
-
-
-
-===
-# Startup
-
-This section describes the feature of Logo that lets you automatically load a file into your workspace when you start up Logo. You must call the file `startup`. There can be only one file with the name `startup`, although it can include commands to load other files.
-
-The default prefix is `/`, the root of the device's internal storage, so the `startup` file is located at `/startup`. You can change the `startup` file, with [`editfile`](#editfile-edf).
-
-```logo
->editfile "startup
-```
-
-You can [`bury`](#bury) procedures and [`buryname`](#buryname) variables created in your `startup` file (using the `startup` variable!) so they are not a distraction. [`buryall`](#buryall) is a good approach.
-
-For example:
-
-```logo
-?erall
-?to welcome
->pr [Hello there!]
->end
-?make "startup [welcome buryall]
-?save "startup
-```
-
-You also erase procedures and variables that are only needed for startup processing (see [`erase`](#erase-er) and [`ern`](#ern)).
-
-
-
-===
 # Using the Logo Editor
-
-The Logo Editor is an interactive screen-oriented text editor, which provides a flexible way to define and change Logo instructions. The main command for starting up the Logo Editor is [`edit`](#edit-ed).
-
-## How the editor works
-
-When you call the Editor, Logo changes the screen. The editor uses the entire screen with the header:
-
-`PICO LOGO EDITOR`
-
-centred on the top row (the top row is reverse video). The bottom line has centred in reverse video
-
-`ESC - ACCEPT    BRK - CANCEL`
-
-The content you edit is on the 30 lines between the top and bottom rows. There is no prompt character, but the cursor shows where you are typing.
-
-The text that you edit is in an area of memory called a **buffer**. When you enter the Editor, Logo displays the text from the edit buffer, up to 30 lines per screen.
-
-You can move the cursor anywhere in the text using the cursor control keys described later in this section. You can also delete and insert characters using the appropriate keys.
-
-Each key that you type makes the Editor take some action. Most typewriter characters (letters, numbers, punctuation, and `Enter`) are simply inserted into the buffer at the place marked on the screen by the cursor.
-
-When you press `Enter`, the cursor (and any text that comes after it) moves to the next line, ready for you to continue typing.
-
-You can have more characters on a line of text than fit across the screen. When you get to the end of the line on the screen, just continue typing without pressing `Enter`. The screen will scroll horizontally to show the rest of the line.
-
-A file may hold as many procedures as fit in the edit buffer, but any *one* of
-them is separately limited to a
-[`fixed number of characters`](#supported-pico-boards) - the same limit that
-applies to a definition typed at the top-level prompt. A procedure longer than
-that is reported as `Procedure too long` and is not defined; the rest of the
-file is processed as usual. Splitting the work across several procedures is both
-the remedy and, on a machine this size, the better shape.
-
-The Editor has an auxiliary line buffer called the copy buffer. You can use it to move text in a procedure or to repeat them in different places. The copy buffer can hold a [`limited number of characters`](#supported-pico-boards). While this is true for the copy buffer, the length of a line is limited only by the [`length of the edit buffer`](#supported-pico-boards).
-
-## Editing actions
-
-When you are in the editor, you can use the following editing keys. They are the keys of the Editor's default mode; [`setvimode`](#setvimode) replaces them with the modal, vi-style layer described in [Vi Mode](#vi-mode).
-
-### Cursor motion
-
-- `←` - moves the cursor one character to the left
-- `→` - moves the cursor one character to the right
-- `↑` - moves the cursor up to the previous line at the same column
-- `↓` - moves the cursor down to the next line at the same column
-- `Home` - toggles the cursor between the first non-whitespace character and the beginning of the line
-- `End` - moves the cursor to the end of the line
-- `Shift` `↑` - moves the cursor to the previous page
-- `Shift` `↓` - moves the cursor to the next page
-
-The cursor will not move if that position is not valid.
-
-### Inserting and deleting
-
-- `Enter` - creates a new line at the current cursor position and moves the cursor (and any text that comes after it) to the new line
-- `←Back` - erases the character to the left of the cursor
-- `Del` - erases the character at the cursor position
-- `Tab` - inserts spaces until the next tab stop (tab stops are every 2 columns)
-- `Ctrl` `F` - starts incremental search (finds text)
-- `Ctrl` `X` or `Ctrl` `T` - erases (or takes) the current line and stores the text in the copy buffer, including the new line
-- `Ctrl` `C` or `Ctrl` `Y` - copies (or yanks) the current line and stores the text in the copy buffer, including the new line
-- `Ctrl` `V` or `Ctrl` `P` - inserts (or pastes) the text in the copy buffer at the cursor position
-
-### Block editing
-
-Selected text is between the start anchor and the cursor and is shown in reverse video. The character at the cursor is not included in the selection. `Ctrl` `B` sets the start anchor at the cursor position. Pressing `Ctrl` `B` when the start anchor is set removes the start anchor and cancels the selection. The cursor motion keys are used to select text when the start anchor is set.
-
-- `Del` or `←Back` - erases the selected text without storing the text in the copy buffer
-- `Ctrl` `X` or `Ctrl` `T` - erases (or takes) the selected text and stores the text in the copy buffer
-- `Ctrl` `C` or `Ctrl` `Y` - copies (or yanks) the selected text and stores the text in the copy buffer
-- `Ctrl` `V` or `Ctrl` `P` - replaces (or pastes over) the selected text with the text in the copy buffer.
-- `Ctrl` `,` - decreases the indent of the block by one tab stop
-- `Ctrl` `.` - increases the indent of the block by one tab stop
-
-
-Typing any other key (except `Esc` or `Brk`) is ignored while the selection of text is active.
-
-### Incremental Search
-
-Incremental search finds and highlights text matches in real time as you type each letter. `Ctrl` `F` starts incremental search. In this mode, typing characters will cause the editor to jump to the first match of the accumulated match text starting at the current cursor position. The match (if found) is selected (block editing). Pressing `↓` will jump to the next match of your typed phrase, and `↑` will jump to the previous match of your typed phrase, both cycling through all occurrences. Pressing `←Back` removes the last letter to widen the search back out.
-
-Matching ignores the difference between upper and lower case, so `fd` finds `FD`. When the typed phrase matches nowhere in the buffer, nothing is selected and the cursor stays at the last match found.
-
-During incremental search, the bottom line now displays (left justified in reverse video) `Search:` followed by the characters in the search text. A maximum of 32 characters may be used to match text.
-
-Pressing `Esc` leaves incremental search and any selected text remains selected. Pressing `Brk` leaves the Editor, cancelling your changes as usual.
-
-### Replacing text
-
-`Ctrl` `R`, during an incremental search, replaces every match of the search text. The bottom line changes to `Replace:` and the text you type after it is what each match is replaced with, up to 32 characters. The replacement is used exactly as typed, whatever the case of the text it matched, so searching for `fd` and replacing with `forward` changes `FD` to `forward` as well.
-
-While typing the replacement, `←` and `→` move the cursor through it, `←Back` erases the character to the left of the cursor and `Del` erases the character at the cursor. `Tab` and the other non-printable keys are ignored.
-
-Pressing `Enter` replaces every match in the buffer and leaves incremental search. An empty replacement is allowed and erases every match. Nothing is replaced if the result would not fit in the Editor's buffer.
-
-Pressing `Esc` cancels the replacement and returns to the incremental search, where the match found so far is still selected. Pressing `Brk` leaves the Editor, cancelling your changes as usual.
-
-
-### Vi Mode
-
-[`setvimode`](#setvimode) `true` replaces the Editor's control-key layer with a modal, vi-style one, where commands are unmodified letters rather than chords. Nothing else about the Editor changes: the same buffer, the same scrolling, the same syntax colouring and the same copy buffer. `setvimode false`, which is how Logo starts, restores the keys described above.
-
-The bottom line shows which mode you are in.
-
-| Mode | Entered by | Cursor | Bottom line |
-|---|---|---|---|
-| Normal | opening the Editor, `Esc` | block | `-- NORMAL --` |
-| Insert | `i` `I` `a` `A` `o` `O` `s` `S` `c` `C` | underline | `-- INSERT --` |
-| Visual | `v` (characters), `V` (lines) | block, selection in reverse video | `-- VISUAL --`, `-- VISUAL LINE --` |
-| Command line | `:` `/` `?` | underline | what you have typed |
-
-In normal mode the bottom line also carries a ruler: the line the cursor is on, right-justified at the end of the line.
-
-#### Leaving the editor
-
-`Esc` is now used in vi-mode to return to normal mode, and it no longer is used to accept the edits made to the buffer. Leave the Editor with one of:
-
-- `:wq`, `:x`, `ZZ` — accept, exactly as `Esc` does outside vi mode, so Logo reads each line of the buffer as if you had typed it
-- `:q!`, `ZQ` — cancel, leaving your procedures as they were
-- `:q` — cancel, but only when you have changed nothing; otherwise the bottom line says `E37: no write since last change`. `:q` never writes: nothing in the buffer is read back
-- `Brk` — cancel, from any mode. It is the one key whose meaning does not depend on which mode you are in, which is what makes the mode safe to be wrong about
-
-Under [`editfile`](#editfile-edf) it writes the file and leaves you in the Editor, so you can save as you go, and the bottom line says `written`; a `Brk` after it cancels only what you have typed since. Everywhere else — [`edit`](#edit-ed), [`edall`](#edall), [`edn`](#edn), [`edns`](#edns) — the buffer has no file to be written to, so `:w` accepts it and leaves, as `:wq` does.
-
-#### Moving
-
-Every motion takes a count typed before it, so `5w` moves five words.
-
-- `h` `j` `k` `l` — left, down, up, right. The cursor keys do the same
-- `w` `b` `e` — forward a word, back a word, to the end of a word. A word is a run of letters, digits and `_`, or a run of punctuation, so `w` stops at the `[` and the `:` that a Logo program is full of
-- `W` `B` `E` — the same three, counting anything between blanks as one word
-- `0` `^` `$` — the start of the line, its first non-blank character, its end
-- `gg` `G` — the first line, the last line; `10G` goes to line 10
-- `{` `}` — to the previous or next blank line, which in Logo is the gap between two procedures
-- `]]` `[[` — to the next or previous procedure definition: the next `to` line down, or the `to` line of the procedure you are in. Unlike `{` and `}` these do not need blank lines between the definitions, which is what an [`edall`](#edall) buffer looks like. `]]` past the last definition goes to the end of the buffer and `[[` before the first to the start, so `d]]` in the last procedure deletes the rest of the file
-- `f`_c_ `F`_c_ — forward or back to the next _c_ on this line; `t`_c_ and `T`_c_ stop just short of it; `;` and `,` repeat the last one forwards and backwards
-- `%` — from a bracket to its match: the first `(` `)` `[` `]` `{` `}` at or after the cursor on this line, forwards from an opening one and backwards from a closing one, counting nesting of that kind only
-- `Ctrl` `F` `Ctrl` `B` — a page forward or back; `Ctrl` `D` and `Ctrl` `U` half a page
-- `/`_pattern_ `?`_pattern_ — search forwards or backwards, wrapping around the buffer and ignoring case; `n` and `N` repeat it in the same and in the opposite direction, and a search with nothing typed repeats the last one. _pattern_ is a [pattern](#patterns), not plain text — a `.`, `[`, `*`, `^` or `$` you mean literally is written with a backslash before it
-- `*` `#` — search forwards or backwards for the word the cursor is on, matching it whole. `*` on the `box` of `to box` stops on every call of `box` in the buffer and on none of `boxes` or `bigbox`. There is nothing to type: the word becomes the search, so `n` and `N` carry on through it afterwards. When the cursor is not on a word, the next word along the line is used
-- `` ` `` `'` — back to where the last jump started. `` ` `` returns to the exact character and `'` to the first non-blank of that line. Jumping to the mark is itself a jump, so pressing `` ` `` again returns to where you came from and the two keys toggle between two places
-- `gd` — go to the definition of the procedure the cursor is on: the `to` line that names it, wherever it is in the buffer. With [`edall`](#edall) the whole workspace is one buffer, so this reaches every procedure you have
-
-A *jump* is `G`, `gg`, `{`, `}`, `]]`, `[[`, `%`, `/`, `?`, `n`, `N`, `*`, `#`, `gd` and `:`_n_ — the movements that can leave the view of the buffer you were looking at. Each of them sets the mark, so `` ` `` always comes back to the previous spot. Ordinary movement (`h` `j` `k` `l`, the words, the pages) does not. The mark is a place in the text, not a line number, and the Editor does not move it when you change the text in front of it, so after an edit `` ` `` may return somewhere near where you were rather than exactly.
-
-
-`Ctrl` `G` says where the cursor is: `line 12 of 40 --30%--`, the number of the line the cursor is on, how many lines the buffer holds, and how far through it you are. `[Modified]` in front of it means you have changed the buffer since the Editor opened, so it is also how you check whether `:q` will let you leave. There is no file name in the report — which procedures or which file the Editor is over was fixed by the command that opened it. `:.=` and `:=` print the same two numbers on their own: the line the cursor is on, and the number of the last line.
-
-`zz`, `zt` and `zb` move the screen without moving the cursor: `zz` puts the line the cursor is on in the middle of the screen, `zt` at the top and `zb` at the bottom. The buffer is not changed and neither is the cursor — only how much of what is around it you can see, which on a thirty-line screen is what a `/` or a `G` most often costs you. Near the end of the buffer the screen moves as far as it can without running off the last line.
-
-`%` matches a bracket. It does not select the brackets you are standing between, which is worth knowing before you use `d%`: in `when [wifi?] [pr "yes]` with the cursor on the `f`, the first bracket at or after the cursor is the `]`, so `%` goes *back* to the `[` in front of the cursor and `d%` deletes `[wif`. To take a whole group from inside it, use a [text object](#text-objects) — `di[` — or get to its bracket first with `F[` and then `d%`.
-
-#### Changing
-
-An operator takes a motion, and the two together take a count, so `d2w` and `2dw` both delete two words. Doubling the operator applies it to whole lines: `dd` deletes one line and `3dd` three.
-
-- `d` — delete into the copy buffer; `dd` a line, `D` to the end of the line
-- `c` — change, which deletes and starts inserting; `cc` and `S` a line, `C` to the end of the line, `s` characters
-- `y` — yank into the copy buffer; `yy` and `Y` a line
-- `<` `>` — outdent or indent by one tab stop; `<<` and `>>` a line
-- `x` `X` — delete the character at or before the cursor
-- `r`_c_ — replace the character under the cursor with _c_. A count replaces that many, and `r` `Enter` puts a line break where they were, splitting the line
-- `~` — swap the case of the character under the cursor and move on
-- `J` — join the next line onto this one, with a single space where the break was
-- `Ctrl` `A` `Ctrl` `X` — add one to the number the cursor is on, or take one away. If the cursor is not on a number, the first one to its right on the same line is used, and if there is none the Editor says `No number under the cursor`. A count is how much, so `10` `Ctrl` `X` on `fd 100` leaves `fd 90`, and `.` repeats it on the next number you move to. A `-` written against the digits is part of the number, so `fd -100` counts down to `fd -101`; a `.` is not, so `10.5` is two numbers and which one changes depends on which side of the point the cursor is
-- `p` `P` — put the copy buffer after or before the cursor. Text taken a line at a time goes back a line at a time, below or above the current line
-- `.` — repeat the last change. What it replays is the keys you typed, not the text they touched, so the motion or [text object](#text-objects) is worked out again from where the cursor now is: after `dw`, `.` deletes whichever word you have since moved to, and after `di[` it empties whichever group you are now inside. A count typed before `.` is used in place of the one the change was made with, so `3.` after `dw` deletes three words
-
-`.` repeats the changes that finish on their own — `x`, `r`, `~`, `J`, `p`, `dd`, `>>`, `di[` and the like — and the ones that end in typing, `c`, `s`, `C`, `S`, `i`, `a`, `o` and `O`, text and all. `i` `;` `Space` `Esc` comments a line; `j` `0` `.` comments the next one. The repeat types what you typed and leaves you in normal mode, where the original `Esc` left you.
-
-What is repeated is the text the insert put in, so a backspace while you were typing simply leaves less of it. But an insert that went somewhere else — an arrow key part way through, a backspace back past where the insert began — is **not** recorded, and neither is a very long one: `.` then says `Nothing to repeat` rather than putting back a piece of what you did. With nothing recorded at all it says the same.
-
-A count before `.` belongs to the command, not to the text: `3.` after `cw` `f` `d` `Esc` changes three words and types `fd` once. A change made from visual mode is not recorded at all — after one, `.` still repeats the last change made outside it.
-
-#### Text objects
-
-An operator can take a *text object* instead of a motion: not "from here to there", but "the thing the cursor is in". Type the operator, then `i` for the inside of the object or `a` for the whole of it, then the object.
-
-| Object | Is |
-|---|---|
-| `iw` `aw` | the word the cursor is on — `iw` the word alone, `aw` the word with the blanks after it, or the blanks before it when there are none after |
-| `iW` `aW` | the same, counting anything between blanks as one word |
-| `i[` `a[` | the text inside the `[ ]` the cursor is in — `i[` between the brackets, `a[` including them. `]` means the same thing |
-| `i(` `a(` | the same for `( )`, and `)` means the same as `(` |
-| `i{` `a{` | the same for `{ }`, and `}` means the same as `{` |
-| `ip` `ap` | the procedure the cursor is in — `ip` its body, `ap` the whole definition with its `to` and `end` lines. Both work a line at a time |
-
-`di[` is the command `%` cannot express: with the cursor anywhere inside `repeat 4 [fd 10 rt 90]` — on either bracket, or on any character between them — it deletes `fd 10 rt 90` and leaves `repeat 4 []`. `ci[` empties the group and starts inserting, `yi[` copies it, and `>i[` indents every line it covers. The group may run over several lines, as a `repeat` body often does.
-
-A count goes out a level of nesting at a time, so in `if [a [b c] d] e` with the cursor on the `b`, `di[` takes `b c` and `d2i[` takes `a [b c] d`. On words a count takes that many, so `d3aw` deletes three. A group with nothing in it is not an error: `ci[` on `[]` simply puts you between the brackets.
-
-`dap` deletes a whole procedure, `yap` copies one, `cip` empties its body and leaves you a clean line to type the new one into, and `vap` selects it. A procedure runs from a `to` line to the `end` line that closes it; a count means nothing to it, since procedures do not nest. When the cursor is not inside one — between two definitions, or in a definition still being typed that has no `end` yet, or one with a second `to` before its `end` — the Editor says `Not inside a procedure` and changes nothing.
-
-`i` and `a` mean this only when an operator is waiting for something to work on, or in visual mode, where `vi[` selects the group and `vaw` a word. Everywhere else they start inserting, as before.
-
-There is no `i"`: in Logo a `"` starts a word rather than closing one, so a quote object would take the text between two unrelated words.
-
-#### Undoing
-
-- `u` — undo the last change; a count undoes that many, so `3u` undoes three
-- `Ctrl` `R` — redo, putting back what `u` reversed, and also counted
-
-One command is one undo, however much text it moved: `3dd`, `>>` over a selection and a `:%s` over the whole buffer each come back in a single `u`. Everything typed between entering insert mode and the `Esc` that leaves it counts as part of the command that started the insertion, so `cw` and the word you replaced it with undo together.
-
-Making a change after undoing one throws away what `Ctrl` `R` would have put back, as it does in vi.
-
-The Editor remembers as much of your editing as its undo journal holds — 64 KB on a board with PSRAM, 1 KB without (see [Supported Pico Boards](#supported-pico-boards)) — and drops the oldest changes as it fills, so what you have just done can always be undone and what you did much earlier may no longer be. A single change larger than the whole journal clears it: nothing before that change can be undone either. `u` and `Ctrl` `R` say `Already at oldest change` and `Already at newest change` when there is nothing left in that direction, and `Undo is not available` if the journal could not be allocated at all.
-
-#### Inserting
-
-`i` and `a` start inserting before and after the cursor, `I` and `A` at the first non-blank character and at the end of the line, and `o` and `O` on a new line below and above, carrying the indentation of the line you were on. `Esc` returns to normal mode, stepping back off the character you last typed.
-
-While you are inserting, the Editor behaves exactly as it does outside vi mode: the cursor keys, `←Back`, `Del`, `Tab` and `Enter` all work, brackets close themselves, and the control keys of the default mode are still there.
-
-#### Selecting
-
-`v` starts selecting characters and `V` whole lines. The selection runs between the anchor and the cursor and is shown in reverse video, as [block editing](#block-editing) does; unlike block editing, it includes the character under the cursor. Move with any motion, then:
-
-- `d` or `x` — erase the selection into the copy buffer
-- `y` — copy it to the copy buffer
-- `c` or `s` — erase it and start inserting
-- `<` `>` — outdent or indent the lines it covers
-- `~` — swap the case of every character in it
-- `p` — replace it with the copy buffer
-- `J` — join the lines it covers
-- `o` — swap which end of it the cursor is on
-- `i` or `a` followed by an object — select a [text object](#text-objects), so `vi[` selects the group the cursor is in and `vap` the whole procedure, a line at a time
-
-`Esc` cancels the selection.
-
-#### The command line
-
-`:` puts what you type on the bottom line. `←Back` rubs it out again, and rubbing out the `:` leaves the command line, as `Esc` does; `Enter` runs it.
-
-| Command | Does |
-|---|---|
-| `:`_n_ | go to line _n_ |
-| `:.=` | print the number of the line the cursor is on |
-| `:=` | print the number of the last line |
-| `:w` | write the file and stay, under `editfile`; accept and leave, everywhere else |
-| `:wq` `:x` | accept the buffer and leave the Editor |
-| `:q` | leave without accepting the buffer, if nothing has changed |
-| `:q!` | cancel and leave the Editor |
-| `:m`_addr_ | move the lines to after line _addr_ |
-| `:t`_addr_, `:co`_addr_ | copy them there |
-| `:s/`_pat_`/`_new_`/` | replace the first _pat_ on this line |
-| `:s/`_pat_`/`_new_`/g` | replace every _pat_ on this line |
-| `:%s/`_pat_`/`_new_`/` | replace the first _pat_ on every line |
-| `:%s/`_pat_`/`_new_`/g` | replace every _pat_ in the buffer |
-| `:g/`_pat_`/d` | delete every line that matches _pat_ |
-| `:v/`_pat_`/d`, `:g!/`_pat_`/d` | delete every line that does not |
-| `:g/`_pat_`/s/`_pat_`/`_new_`/` | substitute on the lines that match |
-
-#### Ranges
-
-A `:s`, a `:=`, a `:m`, a `:t` or a `:g` can be given the lines to work on, written in front of it. A range is one line, or two separated by a comma, and each of them is written as:
-
-| Address | Means |
-|---|---|
-| _n_ | line _n_ |
-| `.` | the line the cursor is on |
-| `$` | the last line |
-| `'<` `'>` | the first and last line of the last selection |
-| `+`_n_ `-`_n_ | _n_ lines after or before — on its own, counted from the cursor's line, or written after any of the above |
-
-`%` is `1,$`, the whole buffer, which is what `:%s` has always been. A `+` or `-` with no number means one line. A line before the first or after the last is pulled back to the buffer, so `:1,999s/`_pat_`/`_new_`/` covers everything and `:-9` from line 3 goes to line 1.
-
-#### Moving and copying lines
-
-`:m` moves the lines of its range to after a line you name, and `:t` (or `:co`) copies them there — which is how a procedure is moved to the top of an `edall` buffer, or duplicated to be edited into a variant, without carrying it through the copy buffer. Written on their own they work on the line the cursor is on, so `:m0` takes this line to the top.
-
-The destination is a single address, written the same way as the addresses above, with one addition: `0` means "above the first line", and `$` the end of the buffer. So with a procedure selected in [visual mode](#selecting), `:` and then `'<,'>m0` puts it at the top of the buffer and `'<,'>m$` at the bottom. The cursor ends on the last line moved, which after a `:t` is the copy.
-
-Neither is limited by the size of the copy buffer, and neither disturbs what is in it, so a `p` after a move still pastes what you last copied. A `:m` that would put the lines inside — or immediately either side of — the range they came from changes nothing, and says `E134: cannot move into itself` rather than doing nothing quietly. A `:t` into its own range is allowed, and is how a block is doubled.
-
-| | |
-|---|---|
-| `:2,7s/fd/bk/` | over lines 2 to 7 |
-| `:.,+4s/fd/bk/g` | over this line and the four below it |
-| `:-1,$s/fd/bk/` | from the line above the cursor to the end |
-| `:'<,'>s/fd/bk/g` | over the lines the last selection covered |
-| `:2,7` | go to line 7 |
-| `:'>=` | print the number of the last line selected |
-
-A range with nothing after it goes to its last line, which is what `:`_n_ is. `:s` with no range still works on the line the cursor is on, and `:=` with none still prints the number of the last line.
-
-Typing `:` while text is selected fills in `'<,'>` for you, since a command given over a selection is nearly always about the lines it covers — `←Back` rubs it out if it is not. The selection is remembered after it is cancelled, so `:'<,'>` still names it later.
-
-A range on `:w`, `:q` or any other command is refused with `E481: no range allowed`, a range that runs backwards with `E493: backwards range`, and `'<` or `'>` before anything has been selected with `E20: no selection`.
-
-_pat_ is a [pattern](#patterns), matched ignoring the difference between upper and lower case. In _new_, `&` stands for the whole of what matched and `\1`..`\9` for what the pattern's groups matched; every other character is used exactly as typed. Each of _pat_ and _new_ may be up to 32 characters. Nothing is replaced when there is no match, or when the result would not fit in the edit buffer, and the bottom line says `No substitution made`. A _pat_ left empty reuses the pattern of the last `:s`, `/` or `?`, so `/`\<`n`\>`` and then `:%s//count/g` renames what the search just walked.
-
-Anything else on the command line is refused with `E492: not an editor command`, and a malformed substitute — a missing delimiter, or a bad pattern — with `E486: bad substitute`.
-
-#### The global commands
-
-`:g` runs a command on every line that matches a pattern and `:v` on every line that does not, which is the job a substitute structurally cannot do: `:s` conditions on the text it is replacing and never on the line that text is on. `:g!` is another way of writing `:v`.
-
-| | |
-|---|---|
-| `:g/^;/d` | throw away every comment line |
-| `:g/^ *$/d` | and every blank one |
-| `:v/^to /d` | keep only the title lines — an index of what is in the buffer |
-| `:g/^fd/s/10/20/` | change one thing on the lines that say another |
-| `:g/x/s//y/g` | ... where what found the lines is also what is replaced |
-
-The command after the pattern is `d`, which deletes the line, or `s`, which is the substitute written exactly as it is written on its own — including a _pat_ left empty, which here means the pattern that found the line, so `:g/x/s//y/g` says the common case without typing the pattern twice. Nothing else is accepted, and anything else is refused with `E492: not an editor command`: `d` and `s` are the two commands whose result does not depend on which end of the buffer the work starts from.
-
-Unlike every other command on the command line, a `:g` with no range in front of it works on the whole buffer rather than on the line the cursor is on — a `:g` over a single line would be a `:s` with extra steps. A range still bounds it, so `:1,20g/^;/d` and `:'<,'>g/^;/d` cover only those lines. The cursor is left on the topmost line the pass changed.
-
-However many lines it touches, the whole pass is one change and one `u` puts all of it back, so the bottom line says what happened — `12 fewer lines`, or `9 lines changed` — rather than leaving you to count. It may also be a change larger than the whole undo journal, which is 1 KB on a board without PSRAM (see [Supported Pico Boards](#supported-pico-boards)), and a single change larger than the journal clears it: on those boards a large `:g/^;/d` can be an edit that cannot be undone, and that leaves nothing done before it undoable either. Write the buffer out first if it matters.
-
-What a `:g` deletes does not go through the copy buffer and does not disturb what is in it, so a `p` afterwards still pastes what you last copied. A `:g` that picks out no lines says `No lines matched` and changes nothing. Its pattern is the search's, and so are its complaints: `E486: bad pattern` for a malformed one, `E35: no previous search` for an empty one with nothing to reuse, and `E486: pattern too complex` for one too dear to run.
-
-#### Patterns
-
-A `:s` pattern, and the text of a `/` or `?` search, is a small regular expression rather than a literal string. The characters below are special; any of them you mean literally is written with a backslash before it, so `:s/3\.14/pi/` matches the number and `/list\[1\]` searches for the text.
-
-| In the pattern | Matches |
-|---|---|
-| `^` `$` | the start or end of the line, when written first or last |
-| `.` | any single character |
-| `*` | zero or more of whatever comes before it |
-| `[abc]` `[^abc]` `[a-z]` | one character in the set, or not in it; a `]` first or a `-` last is that character |
-| `\<` `\>` | the start or end of a word |
-| `\(` … `\)` | a group, up to nine, for `\1`..`\9` |
-| `\1`..`\9` | the same text an earlier group matched |
-
-The set was chosen to keep matching fast on the board, so it leaves out alternation (`\|`), `\+` and `\?`, and `*` never applies to a group. Matching never crosses a line break, so `^`, `$` and `.` all work a line at a time.
-
-A pattern with several `*`s in a row can still be enormously expensive to match — `.*.*.*x` has to try every way of splitting the line before it can conclude there is no `x` — so matching gives up rather than making you wait, and answers `E486: pattern too complex`. That is a different answer from `E486: pattern not found`: it means the pattern was never decided, not that nothing matched. Writing what you mean more directly (`[^ ]*x` rather than `.*.*x`) is both faster and clearer.
-
-A *word*, for `\<` and `\>`, is a Logo name: it runs up to the first blank, `;`, or one of the delimiters `[ ] ( ) + - * / = < >`, and a leading `"` or `:` is not part of it. So `\<n\>` matches the `n` in `"n`, in `:n` and standing alone, but not the `n` inside `then`, `pen` or `total.count` — which is what lets `:%s/\<n\>/count/g` rename a variable without touching the words that merely contain its letters. No single pattern can tell a variable `n` from a procedure `n`, so the safe way to rename is to walk the matches first: `/\<n\>` then `n` to see each one, `:%s//count/g` to make the change, and `u` if it reached too far.
-
-Because matching folds case, a class such as `[A-Z]` means "a letter", not "a capital"; `:%s/\<Total\>/sum/g` finds `total` too.
-
-#### What vi mode leaves out
-
-Named registers — the copy buffer is the one unnamed register — named marks, since the only ones are the place the last jump started from and the `'<` `'>` of the last selection, macros, `Ctrl` `V` block selection, windows, and the `:e` and `:r` file commands: which file the Editor is working on is fixed by the command that opened it.
-
-### Viewing screens
-
-`F3` lets you see temporarily the graphics screen and its most recent contents. `F1` restores the screen back to the Editor so you can pick up where you left off.
-
-### Exiting the editor
-
-When you exit from the Editor using `Esc`, Logo reads each
-line in the edit buffer as if you had typed it directly from top level.
-
-If the instructions in the edit buffer define a procedure (that is, if there is a title line `to` ... that starts the definition), Logo behaves as though you had typed the definition of the procedure using `to`. If the buffer contains a procedure definition, but there is no `end` instruction at the end of the buffer, Logo helps out by ending the definition for you.
-
-If there are Logo instructions on lines in the edit buffer that are part of the definition of a procedure, Logo caries them out when you exit the editor. Logo will not carry out any graphics commands or editing commands.
-
-In the Editor, you may define more than one procedure at a
-time as long as each procedure is terminated by `end`.
-
-Exiting the editor using `Brk`, Logo does not read any lines in the edit buffer. If you were defining a procedure, the definition will be the same before you started editing.
-
-In [Vi Mode](#vi-mode) `Esc` belongs to vi, and the buffer is accepted with `:w`, `:wq`, `:x` or `ZZ` and cancelled with `:q!` or `ZQ` — or with `:q`, when you have changed nothing. `Brk` still cancels, from any mode.
-
 
 ## edit (ed)
 
@@ -886,7 +85,6 @@ If `edit` does not have an input the current contents of the buffer are used.
 ; Opens the editor with the rink procedure
 ```
 
-
 ## edall
 
 edall
@@ -903,7 +101,6 @@ Starts the Pico Logo Editor with all procedures and variables. Procedures are fo
 ?edall
 ; Opens the editor with all procedures and variables
 ```
-
 
 ## edn
 
@@ -923,7 +120,6 @@ Stands for `ed`it `n`ame (name must be quoted). Starts the Logo Editor with the 
 ; Opens the editor with: make "snack "ketchup\ chips
 ```
 
-
 ## edns
 
 edns
@@ -940,7 +136,6 @@ Stands for `ed`it `n`ame`s`. Starts the Logo Editor with all the names and their
 ?edns
 ; Opens the editor with all variables
 ```
-
 
 ## setvimode
 
@@ -960,7 +155,6 @@ The setting applies to every command that opens the Editor — [`edit`](#edit-ed
 ; Opens the editor in vi mode, in normal mode, showing -- NORMAL --
 ```
 
-
 ## vimode?
 
 vimode?
@@ -976,7 +170,6 @@ Outputs `true` if the Logo Editor is set to use vi mode, `false` otherwise.
 ?show vimode?
 true
 ```
-
 
 ## to
 
@@ -1024,12 +217,8 @@ Freshly zambonied ice
 
 
 ===
+
 # Turtle Graphics
-
-PicoCalc keeps the drawing canvas separate from the text buffer. Select the view with [textscreen](#textscreen-ts), [splitscreen](#splitscreen-ss) or [fullscreen](#fullscreen-fs). A drawing command updates the canvas even when you are looking at text.
-
-The PicoCalc canvas is 320 by 320 pixels. Logo places the origin in the centre, with north at the top. Use [setpos](#setpos) to move to a point by its coordinates.
-
 
 ## back (bk)
 
@@ -1046,7 +235,6 @@ Travel the given distance opposite the turtle's heading. Its orientation stays f
 ?bk 18
 ```
 
-
 ## clearscreen (cs)
 
 clearscreen  
@@ -1062,7 +250,6 @@ Start a fresh drawing. Logo clears the canvas, stops turtle motion and addresses
 ?cs
 ```
 
-
 ## forward (fd)
 
 forward _distance_  
@@ -1077,7 +264,6 @@ Travel the given distance along the current heading. Use a negative distance to 
 ```logo
 ?fd 26
 ```
-
 
 ## getsh
 
@@ -1105,7 +291,6 @@ A shape is one thing however it was made, so `getsh` reads back a picture captur
 [fffffffefeffffff fffffefefefeffff fffefefefefefeff fefefefefefefefe fefefefefefefefe fffefefefefefeff fffffefefefeffff fffffffefeffffff]
 ```
 
-
 ## hideturtle (ht)
 
 hideturtle  
@@ -1123,7 +308,6 @@ Hide the turtle marker while keeping its drawing and movement active. Restore th
 ?st
 ```
 
-
 ## home
 
 home  
@@ -1140,7 +324,6 @@ Return to `[0 0]` and face north. Lift the pen first to travel home without a vi
 ?pd
 ```
 
-
 ## left (lt)
 
 left _degrees_  
@@ -1155,7 +338,6 @@ Rotate in place by the given angle in degrees. A positive angle turns counterclo
 ```logo
 ?lt 35
 ```
-
 
 ## putsh
 
@@ -1184,7 +366,6 @@ A shape slot holds one shape, so `putsh` replaces whatever the slot held, includ
 >setsh 1 setpc 4
 ```
 
-
 ## right (rt)
 
 right _degrees_  
@@ -1199,7 +380,6 @@ Rotate in place by the given angle in degrees. A positive angle turns clockwise 
 ```logo
 ?rt 35
 ```
-
 
 ## setheading (seth)
 
@@ -1216,7 +396,6 @@ Point the turtle along an absolute compass bearing in degrees. Zero faces north 
 ?seth 225
 ```
 
-
 ## setpos 
 
 setpos [_xcor_ _ycor_]
@@ -1231,7 +410,6 @@ Move directly to an absolute point. Give its coordinates as `[x y]`, or supply t
 ```logo
 ?(setpos 16 28)
 ```
-
 
 ## setsh
 
@@ -1249,7 +427,6 @@ Whatever the slot holds, the shape is centred on the turtle's position, and [`se
 ?setsh 1
 ```
 
-
 ## setx
 
 setx _xcor_  
@@ -1263,7 +440,6 @@ Move horizontally to the supplied x coordinate. The y coordinate and heading sta
 ```logo
 ?setx 33
 ```
-
 
 ## sety
 
@@ -1279,7 +455,6 @@ Move vertically to the supplied y coordinate. The x coordinate and heading stay 
 ?sety -27
 ```
 
-
 ## shape
 
 shape
@@ -1294,7 +469,6 @@ Output the shape number of the current turtle. The normal turtle shape is 0.
 ?pr shape
 0
 ```
-
 
 ## showturtle (st)
 
@@ -1313,7 +487,6 @@ st
 ?st
 ```
 
-
 ## heading
 
 heading  
@@ -1330,7 +503,6 @@ Read the turtle's compass bearing in degrees. The reported angle runs from zero 
 90
 ```
 
-
 ## pos
 
 pos
@@ -1346,7 +518,6 @@ Read both coordinates as `[x y]`. The origin is in the centre of the drawing are
 ?show pos
 [-8 15]
 ```
-
 
 ## shown? (shownp)
 
@@ -1365,7 +536,6 @@ Check whether the turtle marker is visible. Drawing with a hidden marker still c
 false
 ```
 
-
 ## towards
 
 towards [_xcor_ _ycor_]  
@@ -1381,7 +551,6 @@ Calculate the compass bearing from the turtle to a target `[x y]`. The calculati
 ?print towards [12 12]
 45
 ```
-
 
 ## xcor
 
@@ -1399,7 +568,6 @@ Read the turtle's horizontal coordinate. Positions to the left of the origin hav
 -17
 ```
 
-
 ## ycor
 
 ycor  
@@ -1415,7 +583,6 @@ Read the turtle's vertical coordinate. Positions above the origin have positive 
 ?print ycor
 17
 ```
-
 
 ## arc
 
@@ -1437,7 +604,6 @@ The arc is drawn with the current pen state and colour: with the pen up nothing 
 ?pu setpos [0 10] pd seth 90 arc 180 40
 ```
 
-
 ## clean
 
 clean  
@@ -1453,7 +619,6 @@ Erase the drawing while leaving the turtle's position and bearing alone. Use [cl
 ?clean
 ```
 
-
 ## dot
 
 dot [_xcor_ _ycor_]  
@@ -1467,7 +632,6 @@ Mark one point on the canvas using the pen colour. Supply the location as `[x y]
 ```logo
 ?dot [-6 13]
 ```
-
 
 ## fence
 
@@ -1483,7 +647,6 @@ Use the screen boundary as a movement limit. A move that would cross it reports 
 ?fence
 ?fd 9
 ```
-
 
 ## fill
 
@@ -1501,7 +664,6 @@ Flood the canvas starting at the turtle. On PicoCalc, pen-down mode fills with t
 ?arc 360 18
 ?fill
 ```
-
 
 ## pendown (pd)
 
@@ -1521,7 +683,6 @@ Select drawing mode for subsequent turtle movement. Strokes use the colour selec
 ?fd 12
 ```
 
-
 ## penerase (pe)
 
 penerase  
@@ -1539,7 +700,6 @@ Switch to erase mode. Subsequent strokes use the background colour. Select [pend
 ?bk 6
 ?pd
 ```
-
 
 ## penreverse (px)
 
@@ -1559,7 +719,6 @@ Select reversible strokes. On the PicoCalc canvas this combines the pen colour w
 ?pd
 ```
 
-
 ## penup (pu)
 
 penup  
@@ -1577,7 +736,6 @@ Disable strokes during movement. The turtle can now travel to a new starting poi
 ?pd
 ```
 
-
 ## setbg (setbackground)
 
 setbg _colournumber_  
@@ -1593,7 +751,6 @@ Choose a palette index from 0 through 254 for the graphics background. To change
 ?setbg 22
 ```
 
-
 ## setpc (setpencolor)
 
 setpc _colournumber_  
@@ -1608,7 +765,6 @@ Choose the pen's palette index for subsequent marks. See [Colours](#appendix-e-c
 ?setpc 42
 ?fd 14
 ```
-
 
 ## setpensize
 
@@ -1627,7 +783,6 @@ A pen wider than one pixel draws by stamping a filled disc at each point along t
 ?setpensize 5
 ?repeat 4 [fd 60 rt 90]
 ```
-
 
 ## setpendash
 
@@ -1650,7 +805,6 @@ The dash applies to lines the turtle draws as it moves and to [`arc`](#arc). It 
 ?setpendash 1              ; solid again
 ```
 
-
 ## settextcolor (settc)
 
 settextcolor [_foreground_ _background_]  
@@ -1670,7 +824,6 @@ See [Colours](#appendix-e-colour-palette-for-pico-logo) for the default palette.
 ?pr [Depot open at dawn]
 ```
 
-
 ## setpalette
 
 setpalette _colournumber_ _list_
@@ -1686,7 +839,6 @@ Assign an RGB colour to a palette slot numbered 0 through 255. Give red, green a
 ?show palette 132
 [32 160 184]
 ```
-
 
 ## palette
 
@@ -1704,7 +856,6 @@ Read the RGB triplet for a palette slot. The three numbers give its red, green a
 [96 40 112]
 ```
 
-
 ## restorepalette
 
 restorepalette
@@ -1719,7 +870,6 @@ Restores the palette's default colours. This command only restores colour number
 ?setpalette 4 [255 0 0]
 ?restorepalette
 ```
-
 
 ## window
 
@@ -1737,7 +887,6 @@ Allow turtle coordinates to pass beyond the visible canvas. Drawing outside its 
 ?setx 12
 ```
 
-
 ## wrap
 
 wrap  
@@ -1753,7 +902,6 @@ Join opposite edges of the graphics canvas for movement. A turtle that crosses t
 ?seth 90
 ?fd 330
 ```
-
 
 ## background (bg)
 
@@ -1774,7 +922,6 @@ See [Colours](#appendix-e-colour-palette-for-pico-logo) for the default palette.
 4
 ```
 
-
 ## dot? (dotp)
 
 dot? [_xcor_ _ycor_]  
@@ -1793,7 +940,6 @@ Test the canvas at `[x y]`. PicoCalc reports `true` when the stored pixel differ
 true
 ```
 
-
 ## pen
 
 pen  
@@ -1809,7 +955,6 @@ Read the current pen mode. The returned word is `pendown`, `penup`, `penerase` o
 ?print pen
 penerase
 ```
-
 
 ## pencolor (pc)
 
@@ -1828,7 +973,6 @@ Read the palette index selected for the turtle's pen. To change it, use [setpc](
 21
 ```
 
-
 ## pensize
 
 pensize  
@@ -1845,7 +989,6 @@ pensize
 5
 ```
 
-
 ## pendash
 
 pendash  
@@ -1861,7 +1004,6 @@ pendash
 ?pr pendash
 4
 ```
-
 
 ## textcolor (tc)
 
@@ -1882,7 +1024,6 @@ See [Colours](#appendix-e-colour-palette-for-pico-logo) for the default palette.
 [15 4]
 ```
 
-
 ## setmag
 
 setmag _magnification_
@@ -1896,7 +1037,6 @@ Stands for `set mag`nification. `setmag 2` draws the turtle you are talking to a
 ```logo
 ?tell 1 st setmag 2   ; turtle 1 appears double size
 ```
-
 
 ## setrot
 
@@ -1920,7 +1060,6 @@ The rotation style applies to the shapes in slots 1 to 25; shape 0, the line-dra
 ?seth 270 fd 40     ; facing west: shape mirrored
 ```
 
-
 ## snapsh
 
 snapsh _shapenumber_ _width_ _height_
@@ -1940,7 +1079,6 @@ What `snapsh` captures is an ordinary shape: [`getsh`](#getsh) reads it back as 
 ?cs setsh 1                 ; wear it
 ```
 
-
 ## stamp
 
 stamp
@@ -1955,7 +1093,6 @@ stamp
 ?setsh 1
 ?repeat 6 [stamp fd 30]     ; a trail of shape 1
 ```
-
 
 ## write
 
@@ -1982,7 +1119,6 @@ _colour_ and _background_ are colour numbers between 0 and 255, the same numbers
 ?(write [ PAUSED ] 0 254)  ; black on white: an inverse bar
 ```
 
-
 ## tell
 
 tell _turtlenumber_  
@@ -2007,7 +1143,6 @@ Because `tell` accepts a list, you can name a group with a variable: `make "floc
 ?rt 90          ; only turtle 1 turns
 ```
 
-
 ## ask
 
 ask _turtlenumber_ _commandlist_  
@@ -2027,7 +1162,6 @@ ask _turtlenumberlist_ _commandlist_
 20
 ```
 
-
 ## each
 
 each _commandlist_
@@ -2042,7 +1176,6 @@ each _commandlist_
 ?tell [0 1 2 3]
 ?each [seth who * 90 fd 50]   ; four turtles walk in four directions
 ```
-
 
 ## who
 
@@ -2063,7 +1196,6 @@ who
 5
 ```
 
-
 ## touching? (touchingp)
 
 touching? _turtlenumber_ _turtlenumber_
@@ -2081,7 +1213,6 @@ touching? _turtlenumber_ _turtlenumber_
 ?if touching? 0 1 [pr [crash!]]
 ```
 
-
 ## over? (overp)
 
 over? _colour_
@@ -2096,7 +1227,6 @@ over? _colour_
 ?setpc 12  fd 50  bk 50     ; draw a line in colour 12
 ?if over? 12 [pr [on the wall]]
 ```
-
 
 ## colourunder (colorunder)
 
@@ -2113,7 +1243,6 @@ colourunder
 ?pr colourunder
 9
 ```
-
 
 ## distance
 
@@ -2132,7 +1261,6 @@ distance _turtlenumber_
 50
 ```
 
-
 ## setspeed
 
 setspeed _speed_
@@ -2147,7 +1275,6 @@ setspeed _speed_
 ?setspeed 30      ; glide forward 30 steps every second
 ?seth 90          ; head east; it keeps moving as you type
 ```
-
 
 ## speed
 
@@ -2165,7 +1292,6 @@ speed
 45
 ```
 
-
 ## setanim
 
 setanim _first_ _last_ _interval_
@@ -2180,7 +1306,6 @@ setanim _first_ _last_ _interval_
 ?setanim 1 4 100    ; walk cycle: shapes 1..4, 100 ms per frame
 ?setspeed 20        ; stroll across the screen, legs moving
 ```
-
 
 ## when
 
@@ -2198,7 +1323,6 @@ when _condition_ _action_
 ?when [key?] []                ; disarm the key demon
 ```
 
-
 ## cleardemons
 
 cleardemons
@@ -2212,7 +1336,6 @@ cleardemons
 ```logo
 ?cleardemons     ; nothing is watching now
 ```
-
 
 ## freeze
 
@@ -2228,7 +1351,6 @@ freeze
 ?freeze     ; the action holds still
 ?thaw       ; and carries on
 ```
-
 
 ## thaw
 
@@ -2247,10 +1369,8 @@ thaw
 
 
 ===
+
 # Text and Screen Commands
-
-PicoCalc starts in text view with 40 columns and 32 rows. F1 selects text, F2 selects split view and F3 selects graphics. In a program use [textscreen](#textscreen-ts), [splitscreen](#splitscreen-ss) or [fullscreen](#fullscreen-fs). Split view displays 240 rows of graphics above eight lines of text. Changing the view preserves both buffers.
-
 
 ## cleartext (ct)
 
@@ -2268,7 +1388,6 @@ Clear text output and reset its insertion position. In PicoCalc split view the i
 ?ct
 ```
 
-
 ## cursor
 
 cursor
@@ -2284,7 +1403,6 @@ Read the text insertion position as `[column row]`. Coordinates are zero-based. 
 ?show cursor
 [7 26]
 ```
-
 
 ## fullscreen (fs)
 
@@ -2302,7 +1420,6 @@ Show the graphics canvas across the PicoCalc display. Logo can still execute com
 ?fd 23
 ?ss
 ```
-
 
 ## refresh
 
@@ -2322,7 +1439,6 @@ refresh
 ?setrefresh "auto
 ```
 
-
 ## refreshmode
 
 refreshmode  
@@ -2338,7 +1454,6 @@ refreshmode
 auto
 ```
 
-
 ## setcursor
 
 setcursor [_columnnumber_ _linenumber_]  
@@ -2353,7 +1468,6 @@ Position the next text output by column and row. PicoCalc accepts columns 0–39
 ?setcursor [4 25]
 ?type [Ready]
 ```
-
 
 ## setrefresh
 
@@ -2387,7 +1501,6 @@ So that a program cannot leave the screen out of date (or the prompt paced) afte
 ?setrefresh "auto
 ```
 
-
 ## sync
 
 sync  
@@ -2411,7 +1524,6 @@ Outside `sync` mode (or on a device with no clock) `sync` just presents the fram
 ?setrefresh "auto
 ```
 
-
 ## splitscreen (ss)
 
 splitscreen  
@@ -2427,7 +1539,6 @@ ss
 ?ss
 ?repeat 4 [fd 80 rt 90]
 ```
-
 
 ## textscreen (ts)
 
@@ -2448,14 +1559,8 @@ Show the whole PicoCalc text buffer. Turtle instructions still update the graphi
 
 
 ===
+
 # Words and Lists
-
-This section describes the primitives that work on two types of objects in Logo: words and lists. With the primitives described in this section, you can
-
-- break words and lists into pieces
-- put words and lists together
-- examine words and lists
-- change the case of words and lists.
 
 ## butfirst (bf)
 
@@ -2475,7 +1580,6 @@ ello
 [b c d]
 ```
 
-
 ## butlast (bl)
 
 butlast _object_  
@@ -2494,7 +1598,6 @@ windmill
 [a b c]
 ```
 
-
 ## first
 
 first _object_
@@ -2511,7 +1614,6 @@ h
 ?show first [a b c d]
 a
 ```
-
 
 ## replace
 
@@ -2532,7 +1634,6 @@ dug
 ?pr replace 1 :greet uppercase item 1 :greet
 Hello
 ```
-
 
 ## .setfirst
 
@@ -2557,7 +1658,6 @@ The leading dot marks `.setfirst` as dangerous: overwriting a cell that other st
 [1 1 0 1]
 ```
 
-
 ## .setbf
 
 .setbf _list_ _value_
@@ -2580,7 +1680,6 @@ The leading dot marks `.setbf` as dangerous: pointing the tail back into the sam
 [a]
 ```
 
-
 ## .setitem
 
 .setitem _integer_ _list_ _value_
@@ -2600,7 +1699,6 @@ The leading dot marks `.setitem` as dangerous for the same reason as the other i
 [a b x d]
 ```
 
-
 ## item
 
 item _integer_ _object_
@@ -2618,7 +1716,6 @@ d
 b
 ```
 
-
 ## last
 
 last _object_
@@ -2635,7 +1732,6 @@ e
 ?show last [a b c d]
 d
 ```
-
 
 ## member
 
@@ -2658,7 +1754,6 @@ xample
 .14159
 ```
 
-
 ## pick
 
 pick _object_
@@ -2675,7 +1770,6 @@ nanaimo bar
 ?pr pick "abcdef
 d
 ```
-
 
 ## remdup
 
@@ -2694,7 +1788,6 @@ remdup _object_
 mspi
 ```
 
-
 ## remove
 
 remove _thing_ _object_
@@ -2711,7 +1804,6 @@ remove _thing_ _object_
 ?pr remove "l "hello\ world
 heo word
 ```
-
 
 ## reverse
 
@@ -2732,7 +1824,6 @@ desserts
 [d [b c] a]
 ```
 
-
 ## shuffle
 
 shuffle _object_
@@ -2747,7 +1838,6 @@ shuffle _object_
 ?show shuffle [1 2 3 4 5]
 [3 1 5 2 4]
 ```
-
 
 ## sort
 
@@ -2768,7 +1858,6 @@ sort _object_
 deerssst
 ```
 
-
 ## fput
 
 fput _object_ _list_
@@ -2783,7 +1872,6 @@ The `fput` (for first put) operation outputs a new list formed by putting _objec
 ?show fput "a [b c d]
 [a b c d]
 ```
-
 
 ## list
 
@@ -2803,7 +1891,6 @@ The `list` operation outputs a list whose elements are _object1_, _object2_, and
 [Hello there]
 ```
 
-
 ## lput
 
 lput _object_ _list_
@@ -2818,7 +1905,6 @@ The `lput` (for last put) operation outputs a new list formed by putting _object
 ?show lput "d [a b c]
 [a b c d]
 ```
-
 
 ## parse
 
@@ -2841,7 +1927,6 @@ characters between them are tokenized as though they were letters. So a word
 read by [`readword`](#readword-rw) that contains `|a b|` parses into the
 single word `a b`.
 
-
 ## sentence (se)
 
 sentence _object1_ _object2_  
@@ -2861,7 +1946,6 @@ se _object1_ _object2_
 ?show se "hello "world
 [hello world]
 ```
-
 
 ## word
 
@@ -2888,7 +1972,6 @@ Hello, world!
 101
 ```
 
-
 ## ascii
 
 ascii _character_  
@@ -2906,7 +1989,6 @@ ascii _character_
 ?pr ascii "z
 122
 ```
-
 
 ## before? (beforep)
 
@@ -2929,7 +2011,6 @@ false
 true
 ```
 
-
 ## char
 
 char _integer_  
@@ -2947,7 +2028,6 @@ A
 z
 ```
 
-
 ## count
 
 count _object_  
@@ -2964,7 +2044,6 @@ count _object_
 ?pr count [a b c d]
 4
 ```
-
 
 ## empty? (emptyp)
 
@@ -2987,7 +2066,6 @@ false
 ?pr empty? [a b c]
 false
 ```
-
 
 ## equal? (equalp)
 
@@ -3019,7 +2097,6 @@ false
 false
 ```
 
-
 ## list? (listp)
 
 list? _object_  
@@ -3039,7 +2116,6 @@ false
 ?pr list? 123
 false
 ```
-
 
 ## member? (memberp)
 
@@ -3085,7 +2161,6 @@ false
 Not the right chips
 ```
 
-
 ## number? (numberp)
 
 number? _object_  
@@ -3105,7 +2180,6 @@ false
 ?pr number? [a b c]
 false
 ```
-
 
 ## word? (wordp)
 
@@ -3127,7 +2201,6 @@ true
 false
 ```
 
-
 ## lowercase
 
 lowercase _word_  
@@ -3144,7 +2217,6 @@ helloworld
 ?pr lowercase "AB123
 ab123
 ```
-
 
 ## uppercase
 
@@ -3165,9 +2237,8 @@ AB123
 
 
 ===
-# Variables
 
-This section gives you some general information about how Logo uses variables and then provides descriptions of the primitives that you use with variables. 
+# Variables
 
 ## local
 
@@ -3192,7 +2263,6 @@ Saved for later: butter tart
 false
 ```
 
-
 ## localmake
 
 localmake _name_ _object_  
@@ -3214,7 +2284,6 @@ Saved for later: butter tart
 false
 ```
 
-
 ## make
 
 make _name_ _object_  
@@ -3230,7 +2299,6 @@ The `make` command puts _object_ in _name_'s container, that is, it gives the va
 ?pr :team
 house league
 ```
-
 
 ## name
 
@@ -3250,7 +2318,6 @@ The `name` command puts _object_ in _name_'s container, that is, it gives the va
 double double
 ```
 
-
 ## name? (namep)
 
 name? _word_  
@@ -3269,7 +2336,6 @@ true
 ?pr name? "ticket
 false
 ```
-
 
 ## thing
 
@@ -3292,16 +2358,8 @@ flurries
 
 
 ===
+
 # Arithmetic Operations
-
-This section presents all the Logo operations that manipulate numbers. Logo has two kinds of notation for expressing arithmetic operations: prefix notation and infix notation. Prefix notation means that the name of the procedure comes before its inputs. With infix notation, the name of the procedure goes between its inputs, not before them.
-
-This chapter contains
-
-- a general introduction to Logo's arithmetic operations
-- descriptions of the prefix-form operations
-- descriptions of the infix-form operations.
-
 
 ## abs
 
@@ -3318,7 +2376,6 @@ Outputs the absolute _number_. If _number_ less than zero the negative of _numbe
 ?pr abs -40
 40
 ```
-
 
 ## arctan
 
@@ -3340,7 +2397,6 @@ With two inputs, `(arctan x y)` outputs the arctangent of _y_/_x_ in degrees, us
 135
 ```
 
-
 ## cos
 
 cos _number_  
@@ -3358,7 +2414,6 @@ Outputs the cosine of _number_ in degrees.
 0.5
 ```
 
-
 ## difference
 
 difference _number1_ _number2_  
@@ -3375,7 +2430,6 @@ Outputs _number2_ subtracted from _number1_.
 289
 ```
 
-
 ## exp
 
 exp _exponent_
@@ -3390,7 +2444,6 @@ Outputs _e_ raised to the power of _exponent_.
 ?pr exp 1
 2.71828
 ```
-
 
 ## form
 
@@ -3414,7 +2467,6 @@ $   1234.56
 -17.8
 ```
 
-
 ## greater? (greaterp)
 
 greater? _number1_ _number2_  
@@ -3436,7 +2488,6 @@ false
 ?pr greater? "Apple 4
 greater? doesn't like Apple as input
 ```
-
 
 ## greaterequal? (greaterequalp)
 
@@ -3462,7 +2513,6 @@ greaterequal? doesn't like Apple as input
 The rink is melting
 ```
 
-
 ## int
 
 int _number_  
@@ -3481,7 +2531,6 @@ Returns the integer part of _number_; any decimal part is stripped off. No round
 3
 ```
 
-
 ## intquotient
 
 intquotient _integer1_ _integer2_  
@@ -3497,7 +2546,6 @@ intquotient _integer1_ _integer2_
 ?pr intquotient 18 4
 4
 ```
-
 
 ## less? (lessp)
 
@@ -3520,7 +2568,6 @@ false
 ?pr less? "Apple 4
 less? doesn't like Apple as input
 ```
-
 
 ## lessequal? (lessequalp)
 
@@ -3549,7 +2596,6 @@ lessequal? doesn't like Apple as input
 3
 ```
 
-
 ## ln
 
 ln _number_
@@ -3566,7 +2612,6 @@ Outputs natural logarithm of _number_. An error is returned if _number_ is less 
 ?pr ln exp 1
 1
 ```
-
 
 ## log
 
@@ -3585,7 +2630,6 @@ Outputs the base-10 logarithm of _number_. An error is returned if _number_ is l
 3
 ```
 
-
 ## modulo
 
 modulo _integer1_ _integer2_  
@@ -3602,7 +2646,6 @@ Outputs the remainder of dividing _integer1_ by _integer2_ using floor division,
 ?pr remainder -7 3
 -1
 ```
-
 
 ## product
 
@@ -3621,7 +2664,6 @@ Outputs the product of its inputs. It is equivalent to the `*` infix-form operat
 225
 ```
 
-
 ## pwr
 
 pwr _base_ _exponent_
@@ -3636,7 +2678,6 @@ Outputs _base_ raised to the power of _exponent_.
 ?pr pwr 2 10
 1024
 ```
-
 
 ## quotient
 
@@ -3654,7 +2695,6 @@ Outputs the result of dividing _number1_ by _number2_. It is equivalent to the `
 4
 ```
 
-
 ## random
 
 random _integer_  
@@ -3670,7 +2710,6 @@ Outputs a random non-negative integer less than _integer_. Results come from the
 ?pr random 20
 7
 ```
-
 
 ## rerandom
 
@@ -3695,7 +2734,6 @@ Normally [`random`](#random), [`pick`](#pick), and [`shuffle`](#shuffle) draw fr
 ?pr random 100
 47
 ```
-
 
 ## remainder
 
@@ -3731,7 +2769,6 @@ Outputs _number_ rounded off to the nearest integer. The maximum integer is 2,14
 -18
 ```
 
-
 ## sin
 
 sin _number_  
@@ -3749,7 +2786,6 @@ Outputs the sine of _number_ in degrees.
 1
 ```
 
-
 ## sqrt
 
 sqrt _number_  
@@ -3765,7 +2801,6 @@ Outputs the square root of _number_. The value _number_ must not be negative or 
 ?pr sqrt 169
 13
 ```
-
 
 ## sum
 
@@ -3786,7 +2821,6 @@ Outputs the sum of its inputs. `sum` is equivalent to the `+` infix-form operati
 55
 ```
 
-
 ## tan
 
 tan _number_  
@@ -3803,10 +2837,8 @@ Outputs the tangent of _number_ in degrees.
 ```
 
 ===
+
 # Conditionals and Control of Flow
-
-In Logo, the boolean value of true is represented by `"true` and false is represented by `"false`.
-
 
 ## true
 
@@ -3825,7 +2857,6 @@ true
 true
 ```
 
-
 ## false
 
 false  
@@ -3843,7 +2874,6 @@ false
 false
 ```
 
-
 ## ;
 
 ; _comment_
@@ -3860,7 +2890,6 @@ to square :number
   output :number * :number
 end
 ```
-
 
 ## if
 
@@ -3892,7 +2921,6 @@ to decide
 end
 ```
 
-
 ## ifelse
 
 ifelse _predicate_ _list1_ _list2_
@@ -3908,7 +2936,6 @@ to decide
   ifelse 0 = random 2 [op "yes] [op "no]
 end
 ```
-
 
 ## iffalse (iff)
 
@@ -3933,7 +2960,6 @@ Sharpen your skates
 Try again after the thaw
 ```
 
-
 ## iftrue (ift)
 
 iftrue _list_  
@@ -3949,7 +2975,6 @@ ift _list_
 ?test name? "team
 ?ift [pr :team]
 ```
-
 
 ## test
 
@@ -3968,7 +2993,6 @@ test _predicate_
 Good draw, skip!
 ```
 
-
 ## ignore
 
 ignore _object_
@@ -3983,7 +3007,6 @@ The `ignore` command does nothing. It is useful when you want to call a procedur
 ; Call random for a side effect, ignore the result
 ?ignore random 100
 ```
-
 
 ## co
 
@@ -4009,7 +3032,6 @@ survey? co
 Thank you!
 ```
 
-
 ## output (op)
 
 output _object_  
@@ -4033,7 +3055,6 @@ gravy
 ?pr topping "pierogi
 sour cream
 ```
-
 
 ## pause
 
@@ -4061,7 +3082,6 @@ inspect? co
 Resumed!
 ```
 
-
 ## stop
 
 stop  
@@ -4083,7 +3103,6 @@ Above freezing - no parka needed
 Below freezing - wear your toque!
 ```
 
-
 ## wait
 
 wait _integer_  
@@ -4100,7 +3119,6 @@ wait _integer_
 ?wait 1000
 ?pr [Tea is steeped!]
 ```
-
 
 ## catch
 
@@ -4127,7 +3145,6 @@ Error: Division by zero
 0
 ```
 
-
 ## error
 
 error  
@@ -4152,7 +3169,6 @@ Refer to [Error Messages](#appendix-d-error-messages) for a complete list of err
 ?show error
 [6 [Division by zero] quotient []]
 ```
-
 
 ## go
 
@@ -4180,7 +3196,6 @@ The `go` command transfers control to the instruction following [`label`](#label
 5
 ```
 
-
 ## label
 
 label _word_  
@@ -4202,7 +3217,6 @@ The `label` command itself does nothing. However, a [`go`](#go) _word_ passes co
 >end
 ```
 
-
 ## for
 
 for _forcontrol_ _instructionlist_  
@@ -4221,7 +3235,6 @@ With the step omitted, Logo counts by one toward the limit, including the starti
 8
 5
 ```
-
 
 ## do.while
 
@@ -4242,7 +3255,6 @@ Call: 2
 Call: 3
 ```
 
-
 ## while
 
 while _predicatelist_ _list_
@@ -4261,7 +3273,6 @@ while _predicatelist_ _list_
 ?pr :days
 6
 ```
-
 
 ## do.until
 
@@ -4284,7 +3295,6 @@ do.until _list_ _predicatelist_
 5
 ```
 
-
 ## until
 
 until _predicatelist_ _list_
@@ -4303,7 +3313,6 @@ until _predicatelist_ _list_
 10
 ```
 
-
 ## forever
 
 forever _list_
@@ -4321,7 +3330,6 @@ forever _list_
 >end
 ```
 
-
 ## repeat
 
 repeat _integer_ _list_  
@@ -4336,7 +3344,6 @@ repeat _integer_ _list_
 ; Draw a square
 ?repeat 4 [fd 50 rt 90]
 ```
-
 
 ## repcount
 
@@ -4356,7 +3363,6 @@ Batch 2
 Batch 3
 ```
 
-
 ## run
 
 run _list_  
@@ -4375,7 +3381,6 @@ Mind the slush
 sorry
 ```
 
-
 ## runresult
 
 runresult _list_  
@@ -4393,7 +3398,6 @@ runresult _list_
 done
 []
 ```
-
 
 ## throw
 
@@ -4420,7 +3424,6 @@ See [`catch`](#catch).
 Found: nanaimo
 ```
 
-
 ## toplevel
 
 toplevel
@@ -4437,7 +3440,6 @@ Outputs `"toplevel`. [`throw`](#throw) `toplevel` to return control to the top l
 >throw toplevel
 >end
 ```
-
 
 ## step
 
@@ -4459,7 +3461,6 @@ The `step` command takes the procedure indicated by _name_ or _list_ as input an
 ?greet
 ; Execution pauses after each line, press any key to continue
 ```
-
 
 ## trace
 
@@ -4483,7 +3484,6 @@ Hello Riley
 <== greet
 ```
 
-
 ## unstep
 
 unstep _name_  
@@ -4501,7 +3501,6 @@ unstep _list_
 ?unstep "greet
 ; greet now runs at normal speed again
 ```
-
 
 ## untrace
 
@@ -4525,55 +3524,8 @@ ding
 
 
 ===
+
 # List Processing
-
-The primitives in this section let you process lists. Each primitive takes either name of the procedure, a lambda expression or procedure text to apply to each element of the list.
-
-To label rows of seats, give `map` two lists and use `word` to join each row name to its number.
-
-```logo
-?show (map "word [west east] [2 7])
-[west2 east7]
-```
-
-A lambda expression is an anonymous procedure. It is written as a list whose first element is a list of input names (with no colons) and whose remaining elements are the expression for the output. For example, the lambda expression that adds 1 to its input would be written as follows:
-
-```logo
-[[x] :x + 1]
-```
-
-We could use this lambda expression with `map` to add 1 to each element of a list:
-
-```logo
-?show map [[x] :x + 1] [1 2 3]
-[2 3 4]
-```
-
-An anonymous procedure is a list whose first element is a list of input names (with no colons) and whose remaining elements are the body of the procedure. This is the list text that is used with [`define`](#define) and output by[`text`](#text). For example, the anonymous procedure that adds two numbers would be written as follows:
-
-```logo
-[[x y] [output :x + :y ]]
-```
-
-To add the corresponding elements of two lists, we could use this anonymous procedure with `map`:
-
-```logo
-?show map [[x y] [ output :x + :y ]] [1 2 3] [4 5 6]
-[5 7 9]
-```
-
-The anonymous procedure, while not recommended for complex procedures, can be used, when multiple lines are needed:
-
-```logo
-[[x y] [(print [x+y=] :x + :y)] [output :x + :y]]
-```
-
-For a more complex example, to calculate the distance between two points _in any number of dimensions_, we can use `map` and `apply` together with lambda expressions:
-
-```logo
-? show sqrt apply "sum map [[x] pwr :x 2] (map [[a b] :a - :b] [1 2 3] [4 5 6])
-5.19615
-```
 
 ## apply
 
@@ -4589,7 +3541,6 @@ Call the named procedure or anonymous procedure once. Put its arguments in a lis
 ?print apply "difference [19 7]
 12
 ```
-
 
 ## foreach
 
@@ -4607,7 +3558,6 @@ Visit the data in order and call the procedure supplied last. A list supplies it
 gate 3
 dock 8
 ```
-
 
 ## map
 
@@ -4629,7 +3579,6 @@ A list as the first sequence collects the returned values into a new list. A wor
 iinnkk
 ```
 
-
 ## map.se
 
 map.se _procedure_ _data_
@@ -4646,7 +3595,6 @@ Use the same procedure and input sequences as [map](#map). The result is always 
 [4 4 9 9]
 ```
 
-
 ## filter
 
 filter _procedure_ _data_
@@ -4662,7 +3610,6 @@ Keep each item for which the one-input predicate reports `true`. A `false` resul
 [2 5]
 ```
 
-
 ## find
 
 find _procedure_ _data_
@@ -4677,7 +3624,6 @@ Search from the beginning of the list or word. Call the one-input predicate on e
 ?print find [[n] :n > 20] [9 24 32]
 24
 ```
-
 
 ## reduce
 
@@ -4711,7 +3657,6 @@ abcde
 ?
 ```
 
-
 ## crossmap
 
 crossmap _procedure_ _listlist_  
@@ -4732,29 +3677,7 @@ Write the sequences inside one outer list, or give them separately in the parent
 
 
 ===
-# Special Control Characters
 
-## Break
-
-`Brk`
-
-Pressing `Brk` immediately stops whatever is running, returning Logo to top level, unless in a pause mode.
-
-
-## F4
-
-`F4`
-
-Pressing `F4` interrupts whatever is running. Typing any character resumes normal execution. This special character is particularly useful in giving yourself time to read when Logo is displaying more than one screenful of information.
-
-## F9
-
-`F9`
-
-Pressing `F9` interrupts whatever is running, causing a pause. `F9` is equivalent in effect to [`pause`](#pause), but different in its use: you press `F9` at the keyboard during the running of a procedure, while [`pause`](#pause) is part of the definition of a procedure.
-
-
-===
 # Modifying Procedures Under Program Control
 
 ## copydef
@@ -4773,7 +3696,6 @@ copydef _name_ _newname_
 ?thermos
 Tea is ready
 ```
-
 
 ## define
 
@@ -4795,7 +3717,6 @@ The second input to `define` has the same form as the output from [`text`](#text
 Found by the rink door: mitts
 ```
 
-
 ## defined? (definedp)
 
 defined? _word_  
@@ -4815,7 +3736,6 @@ true
 false
 ```
 
-
 ## primitive? (primitivep)
 
 primitive? _name_  
@@ -4833,7 +3753,6 @@ true
 ?pr primitive? "greet
 false
 ```
-
 
 ## text
 
@@ -4853,7 +3772,6 @@ The `text` primitive outputs the definition of _name_ as a list of lists, suitab
 [[item] [pr se [Found by the rink door:] :item]]
 ```
 
-
 ## primitives
 
 primitives
@@ -4870,7 +3788,6 @@ true
 ?pr member? "greet primitives
 false
 ```
-
 
 ## help
 
@@ -4896,6 +3813,7 @@ No help for rand. Related:
 
 
 ===
+
 # Logical Operations
 
 ## and
@@ -4920,7 +3838,6 @@ true
 false
 ```
 
-
 ## not
 
 not _predicate_  
@@ -4941,7 +3858,6 @@ true
 ?if not :snowing [pr [Patio season declared]]
 Patio season declared
 ```
-
 
 ## or
 
@@ -4967,6 +3883,7 @@ Dessert table approved
 
 
 ===
+
 # Bitwise Operations
 
 ## bitand
@@ -4985,7 +3902,6 @@ Compare the integers bit by bit. A result bit stays set only when every input ha
 5
 ```
 
-
 ## bitor
 
 bitor _num1_ _num2_  
@@ -5001,7 +3917,6 @@ Combine the set bits from all the integers. A position is one in the result if a
 ?print bitor 9 6
 15
 ```
-
 
 ## bitxor
 
@@ -5019,7 +3934,6 @@ Combine the integers one bit position at a time. A result bit is one when an odd
 5
 ```
 
-
 ## bitnot
 
 bitnot _num_  
@@ -5035,7 +3949,6 @@ Invert every bit of the integer. For a signed 32-bit value `n`, the result is `-
 -7
 ```
 
-
 ## ashift
 
 ashift _num1_ _num2_  
@@ -5050,7 +3963,6 @@ Treat the first integer as a signed 32-bit pattern. A positive count moves the b
 ?print ashift -24 -2
 -6
 ```
-
 
 ## lshift
 
@@ -5069,6 +3981,7 @@ Shift the first integer's 32-bit pattern by the given count. Positive counts mov
 
 
 ===
+
 # The Outside World
 
 ## key? (keyp)
@@ -5089,7 +4002,6 @@ keyp
 >ignore rc
 >end
 ```
-
 
 ## pollkeys
 
@@ -5114,7 +4026,6 @@ Because a game that polls key state never reads the characters those same keypre
 >end
 ```
 
-
 ## keydown? (keydownp)
 
 keydown? _code_  
@@ -5135,7 +4046,6 @@ The codes are the ones [`ascii`](#ascii) outputs for ordinary characters — 32 
 >if keydown? 181 [thrust]
 >end
 ```
-
 
 ## keyhit? (keyhitp)
 
@@ -5162,7 +4072,6 @@ Where [`keydown?`](#keydown-keydownp) reports that a key is down, `keyhit?` repo
 >end
 ```
 
-
 ## readchar (rc)
 
 readchar  
@@ -5188,7 +4097,6 @@ If you are reading from the keyboard, you can set the high bit of the character 
 >pr [Non!]
 >end
 ```
-
 
 ## readchars (rcs)
 
@@ -5219,7 +4127,6 @@ If you are reading from the keyboard, you can set the high bit of the character 
 >end
 ```
 
-
 ## readlist (rl)
 
 readlist  
@@ -5246,7 +4153,6 @@ Enter rink snack order:
 fries gravy
 You entered: fries gravy
 ```
-
 
 ## readword (rw)
 
@@ -5282,7 +4188,6 @@ red
 Toque: red
 ```
 
-
 ## print (pr)
 
 print _object_  
@@ -5307,7 +4212,6 @@ sorry
 loonie toonie hydro
 ```
 
-
 ## show
 
 show _object_  
@@ -5326,7 +4230,6 @@ Compare with [`type`](#type) and [`print`](#print-pr).
 ?show "sorry
 sorry
 ```
-
 
 ## type
 
@@ -5348,7 +4251,6 @@ Compare with [`print`](#print-pr) and [`show`](#show).
 Rink: closed
 ```
 
-
 ## standout
 
 standout _object_
@@ -5365,7 +4267,6 @@ Caution
 ?pr standout [Slush at door]
 Slush at door
 ```
-
 
 ## toot
 
@@ -5396,7 +4297,6 @@ If one frequency is provided the same tone is produced on both left and right ch
 ?(toot 1000 440 523)
 ```
 
-
 ## sound
 
 sound _voice_ _frequency_ _duration_  
@@ -5421,7 +4321,6 @@ The note is shaped by the voice's envelope ([`setenv`](#setenv)) and waveform ([
 ?(sound [3 7] 6000 80 15)
 ```
 
-
 ## setenv
 
 setenv _voice_ [_attack_ _decay_ _sustain_ _release_]
@@ -5440,7 +4339,6 @@ _voice_ may be a single number or a list of voice numbers. The default envelope 
 ?sound 1 1800 90
 ```
 
-
 ## env
 
 env _voice_
@@ -5455,7 +4353,6 @@ outputs the ADSR envelope of _voice_ as the list [_attack_ _decay_ _sustain_ _re
 ?show env 0
 [5 0 15 30]
 ```
-
 
 ## setwave
 
@@ -5476,7 +4373,6 @@ With `pulse` you may give a _duty_ cycle from 1 to 99 (percent); it defaults to 
 ?setwave 3 "periodic
 ```
 
-
 ## wave
 
 wave _voice_
@@ -5491,7 +4387,6 @@ outputs the waveform word of _voice_, as set by [`setwave`](#setwave). _voice_ m
 ?show wave 0
 square
 ```
-
 
 ## play
 
@@ -5521,7 +4416,6 @@ to f2  play [e f 2g]  end
 ?(play 3 [l8 c c 4c])
 ```
 
-
 ## playing? (playingp)
 
 playing?  
@@ -5541,7 +4435,6 @@ outputs `true` if any voice is currently sounding or still has notes queued, and
 true
 ```
 
-
 ## stopsound
 
 stopsound
@@ -5556,7 +4449,6 @@ Silences every voice (through its release), stops speaking, and clears all queue
 ?play [c d e f g a b c6]
 ?stopsound
 ```
-
 
 ## say
 
@@ -5589,7 +4481,6 @@ to taunt :words
 end
 ```
 
-
 ## sayphonemes
 
 sayphonemes [_phonemes_]
@@ -5621,7 +4512,6 @@ Spelling a word out in phonemes is how you say something the machine has no busi
 ?sayphonemes gprop "ph "leaf
 ```
 
-
 ## phonemes
 
 phonemes _text_
@@ -5647,7 +4537,6 @@ so `phonemes` is how you find out why a word came out wrong, and [`sayphonemes`]
 ?sayphonemes [r ow b ax t]
 ```
 
-
 ## speaking? (speakingp)
 
 speaking?  
@@ -5664,7 +4553,6 @@ outputs `true` if something is currently being said or still queued to be said, 
 ?show speaking?
 true
 ```
-
 
 ## setvoice
 
@@ -5690,7 +4578,6 @@ A robot is one line, and worth typing in to hear:
 ?setvoice [50 128 128 128]     ; back to the ordinary voice
 ```
 
-
 ## voice
 
 voice  
@@ -5713,7 +4600,6 @@ to robot :sentence
 end
 ```
 
-
 ## setsayvolume
 
 setsayvolume _level_
@@ -5734,7 +4620,6 @@ Speech is quieter than a note at the same number, and that is not a fault in the
 ?setsayvolume 15
 ?say [i am right here]
 ```
-
 
 ## sayvolume
 
@@ -5760,6 +4645,7 @@ end
 
 
 ===
+
 # Managing your Workspace
 
 ## nodes
@@ -5779,7 +4665,6 @@ Words and lists share the interpreter's memory. `recycle` reclaims storage for w
 ?pr nodes
 14253
 ```
-
 
 ## atoms
 
@@ -5806,7 +4691,6 @@ Every distinct word costs its characters once, however many places refer to it �
 19528
 ```
 
-
 ## recycle
 
 recycle  
@@ -5823,7 +4707,6 @@ The `recycle` command frees up as much unreachable list, word, and blob storage 
 ?pr nodes
 14253
 ```
-
 
 ## po
 
@@ -5846,7 +4729,6 @@ pr se [Found in lost and found:] :item
 end
 ```
 
-
 ## poall
 
 poall  
@@ -5867,7 +4749,6 @@ pr [Hi]
 end
 ```
 
-
 ## pon
 
 pon _name_  
@@ -5884,7 +4765,6 @@ pon _list_
 ?pon "snowbank
 make "snowbank "tall
 ```
-
 
 ## pons
 
@@ -5903,7 +4783,6 @@ pons
 make "snack "ketchup\ chips
 make "temp -17
 ```
-
 
 ## pops
 
@@ -5925,7 +4804,6 @@ pr [Chance of flurries]
 end
 ```
 
-
 ## pot
 
 pot _name_  
@@ -5944,7 +4822,6 @@ The `pot` (for print out title) command prints the title line of the named proce
 ?pot "label
 to label :item :shelf
 ```
-
 
 ## pots
 
@@ -5966,7 +4843,6 @@ to maple
 to leaf
 ```
 
-
 ## erall
 
 erall  
@@ -5986,7 +4862,6 @@ See [`bury`](#bury) for exceptions.
 ?pr name? "route
 false
 ```
-
 
 ## erase (er)
 
@@ -6010,7 +4885,6 @@ true
 false
 ```
 
-
 ## ern
 
 ern _name_  
@@ -6030,7 +4904,6 @@ true
 ?pr name? "toque
 false
 ```
-
 
 ## erns
 
@@ -6052,7 +4925,6 @@ See [`bury`](#bury) for exceptions.
 false
 ```
 
-
 ## erps
 
 erps  
@@ -6072,7 +4944,6 @@ See [`bury`](#bury) for exceptions.
 false
 ```
 
-
 ## bury 
 
 bury _name_  
@@ -6090,7 +4961,6 @@ The `bury` command buries the procedure(s) in its input. Certain commands ([`era
 ?pots
 ; startup is not listed
 ```
-
 
 ## buryall 
 
@@ -6112,7 +4982,6 @@ Once `buryall` is run, there are no procedure titles or names visible.
 ; nothing listed
 ```
 
-
 ## buryname
 
 buryname _name_  
@@ -6130,7 +4999,6 @@ buryname _list_
 ?pons
 ; population is not listed
 ```
-
 
 ## unbury 
 
@@ -6150,7 +5018,6 @@ The `unbury` command unburies the named procedure(s).
 to startup
 ```
 
-
 ## unburyall 
 
 unburyall  
@@ -6169,7 +5036,6 @@ Once `unburyall` is run, the procedures and variable names are visible.
 ?pots
 ; all procedures visible again
 ```
-
 
 ## unburyname 
 
@@ -6192,16 +5058,8 @@ make "ticket "snow\ route
 
 
 ===
+
 # File Management
-
-Pico Logo presents a single directory tree with two filesystems mounted in it:
-
-- **`/`** - the root is the device's internal flash storage. It is always present and is where files are saved by default (the default prefix is `/`). Your `startup` file lives here as `/startup`.
-- **`/sd`** - the FAT32 SD card, mounted under `/sd`. It appears in a listing of `/` only while a card is inserted, and is re-read automatically when a card is removed and another inserted. Asking about `/sd` with no card present reports `There is no SD card`.
-
-Paths may be absolute (beginning with `/`) or relative to the current prefix (see [`setprefix`](#setprefix-sp)). [`rename`](#rename) moves a **file** between the two filesystems by copying it and deleting the original, while [`copyfile`](#copyfile) leaves the original in place. Both work on **files** only; moving or copying a **directory** across filesystems is not supported and reports `File is the wrong type`. Both are binary-safe, so images and other binary files are copied without corruption.
-
-Use [`free`](#free) to see how much space remains on a filesystem. The whole internal filesystem can be saved to and reloaded from an SD-card file with [`backup`](#backup) and [`.restore`](#restore).
 
 ## files
 
@@ -6221,7 +5079,6 @@ Outputs a list of file names in the currect directory. If _ext_ is present, the 
 [readme.txt]
 ```
 
-
 ## directories
 
 directories  
@@ -6236,7 +5093,6 @@ Outputs a list of directory names in the current directory.
 ?pr directories
 [Logo sketches snacks]
 ```
-
 
 ## createdir
 
@@ -6253,7 +5109,6 @@ createdir _pathname_
 ?pr directories
 [sketches]
 ```
-
 
 ## setprefix (sp)
 
@@ -6272,7 +5127,6 @@ Choose the directory for subsequent relative file operations such as [open](#ope
 /
 ```
 
-
 ## prefix
 
 prefix  
@@ -6288,7 +5142,6 @@ Report the current directory prefix as a word. A nonempty directory prefix ends 
 ?show prefix
 /
 ```
-
 
 ## editfile (edf)
 
@@ -6317,7 +5170,6 @@ When exiting the editor, the contents of the buffer are not run.
 ; After saving and exiting, the file is updated
 ```
 
-
 ## erasefile (erf)
 
 erasefile _pathname_  
@@ -6337,7 +5189,6 @@ true
 false
 ```
 
-
 ## erasedir
 
 erasedir _pathname_  
@@ -6354,7 +5205,6 @@ Stands for erase directory. Erases a directory. The directory must be empty or t
 ?pr dir? "temp
 false
 ```
-
 
 ## cat
 
@@ -6376,7 +5226,6 @@ For a detailed one-per-line listing that includes file sizes, use [`catalog`](#c
 kite       rink       startup
 maze       sketches/
 ```
-
 
 ## catalog
 
@@ -6400,7 +5249,6 @@ For a compact multi-column listing, use [`cat`](#cat).
          sketches/
 ```
 
-
 ## free
 
 free  
@@ -6423,7 +5271,6 @@ Reports `There is no SD card` if asked about `/sd` when no card is present, and 
 4169728
 ```
 
-
 ## file? (filep)
 
 file? _pathname_  
@@ -6441,7 +5288,6 @@ true
 ?pr file? "missing
 false
 ```
-
 
 ## dir? (dirp)
 
@@ -6461,7 +5307,6 @@ true
 false
 ```
 
-
 ## rename
 
 rename _pathname1_ _pathname2_
@@ -6478,7 +5323,6 @@ Renames the file or directory from _pathname1_ to _pathname2_. A file or directo
 true
 ```
 
-
 ## copyfile
 
 copyfile _pathname1_ _pathname2_
@@ -6494,7 +5338,6 @@ Copies the **file** _pathname1_ to _pathname2_, leaving the original in place. I
 ?pr file? "/logo.bmp
 true
 ```
-
 
 ## backup
 
@@ -6514,7 +5357,6 @@ The backup file must live on the SD card, not on the internal filesystem it is i
 true
 ```
 
-
 ## .restore
 
 .restore _pathname_
@@ -6530,7 +5372,6 @@ The image may come from a device with a smaller internal filesystem than this on
 ```logo
 ?.restore "/sd/2026-06-30.bak
 ```
-
 
 ## fscheck (fsck)
 
@@ -6570,7 +5411,6 @@ Whenever the walk fails, `fscheck` goes on to read every file end to end and nam
 
 `fsck` is an abbreviation for `fscheck`. Neither carries a leading period, because neither changes anything - unlike [`.restore`](#restore), which does. `fscheck` always examines the internal filesystem, whatever the current prefix; the SD card has no equivalent check and is not affected. Any input other than `scan` reports `fscheck doesn't like ... as input`.
 
-
 ## pofile
 
 pofile _pathname_  
@@ -6593,6 +5433,7 @@ end
 
 
 ===
+
 # Managing Various Files
 
 ## load
@@ -6614,7 +5455,6 @@ Demons armed with [`when`](#when) while a file loads do not run until the whole 
 ; Loads all procedures and variables from winter
 ```
 
-
 ## save
 
 save _pathname_  
@@ -6630,7 +5470,6 @@ The `save` command creates a file and saves in it all unburied procedures and va
 ?save "winter
 ; Saves all procedures and variables to winter
 ```
-
 
 ## savel
 
@@ -6650,7 +5489,6 @@ The `savel` command saves the procedures named in _name_ or _namelist_, and all 
 ; Saves only greet and farewell procedures
 ```
 
-
 ## loadpic
 
 loadpic _pathname_  
@@ -6665,7 +5503,6 @@ The `loadpic` command loads the picture named by _pathname_ onto the graphics sc
 ; Load a grey jay image onto the graphics screen
 ?loadpic "greyjay.bmp
 ```
-
 
 ## savepic
 
@@ -6682,7 +5519,6 @@ savepic _pathname_
 ?repeat 4 [fd 50 rt 90]
 ?savepic "rink.bmp
 ```
-
 
 ## dribble
 
@@ -6701,7 +5537,6 @@ Hello from the rink!
 ?nodribble
 ; session.txt now contains the interaction
 ```
-
 
 ## nodribble
 
@@ -6722,14 +5557,8 @@ nodribble
 
 
 ===
+
 # Input and Output to Files, Network Connections and Devices
-
-These commands and operations allow you to open files and network connections, read from and write to them, and close them when you are finished.
-
-A network connection is specified as a word in this format: _host:port_. For example, to open a connection to the host `myserver.com` on port `8080`, you would use the word `"myserver.com:8080`. The _host_ can be a domain name or an IP address in dotted decimal format (for example, `"192.168.1.100:8080`). The _port_ must be a number between 1 and 65535. If this pattern is not matched, Logo assumes you are referring to a file.
-
-The screen and keyboard are devices and are special. You cannot [`open`](#open) or [`close`](#close) them. To select the keyboard as the current reader, use the [`setread`](#setread) command with the empty list as input. To select the screen as the current writer, use the [`setwrite`](#setwrite) command with the empty list as input.
-
 
 ## allopen
 
@@ -6747,7 +5576,6 @@ allopen
 ?show allopen
 [notes log.txt]
 ```
-
 
 ## close
 
@@ -6767,7 +5595,6 @@ The `close` command closes the named file or network connection that is currentl
 ?setwrite []
 ?close "log.txt
 ```
-
 
 ## closeall
 
@@ -6789,7 +5616,6 @@ See [`nodribble`](#nodribble) for closing dribble files.
 []
 ```
 
-
 ## filelen
 
 filelen _file_  
@@ -6808,7 +5634,6 @@ This procedure returns an error if the file is a network connection.
 1024
 ?close "notes
 ```
-
 
 ## open
 
@@ -6836,7 +5661,6 @@ When you finish using Logo, you must close all files and network connections tha
 ?close "log.txt
 ```
 
-
 ## reader
 
 reader
@@ -6855,7 +5679,6 @@ reader
 ?pr reader
 recipes.txt
 ```
-
 
 ## readpos
 
@@ -6876,7 +5699,6 @@ readpos
 ?pr readpos
 12
 ```
-
 
 ## setread
 
@@ -6902,7 +5724,6 @@ buttertarts
 ; back to reading from keyboard
 ```
 
-
 ## setreadpos
 
 setreadpos _integer_ 
@@ -6922,7 +5743,6 @@ See [`readpos`](#readpos) for more information about the `setreadpos` command.
 ?pr readpos
 0
 ```
-
 
 ## setwrite
 
@@ -6948,7 +5768,6 @@ To restore the screen as the current writer, use the `setwrite` command with the
 ?close "log.txt
 ```
 
-
 ## setwritepos
 
 setwritepos _integer_  
@@ -6972,7 +5791,6 @@ To check the current position, use the [`writepos`](#writepos) command.
 0
 ```
 
-
 ## writepos
 
 writepos  
@@ -6990,7 +5808,6 @@ writepos
 ?pr writepos
 6
 ```
-
 
 ## writer
 
@@ -7012,7 +5829,6 @@ log.txt
 ?setwrite []
 ```
 
-
 ## .timeout
 
 .timeout
@@ -7030,7 +5846,6 @@ log.txt
 ?pr .timeout
 5000
 ```
-
 
 ## .settimeout
 
@@ -7052,6 +5867,7 @@ The `settimeout` command sets the timeout value for network operations to _integ
 
 
 ===
+
 # Time Management
 
 ## ticks
@@ -7075,7 +5891,6 @@ ticks
 ; that repeat took 842 milliseconds
 ```
 
-
 ## date
 
 date
@@ -7094,7 +5909,6 @@ date
 ?pr se [Year:] item 1 :d
 Year: 2026
 ```
-
 
 ## time
 
@@ -7115,7 +5929,6 @@ time
 Hour: 14
 ```
 
-
 ## setdate
 
 setdate [_year_ _month_ _day_]
@@ -7132,7 +5945,6 @@ The `setdate` command sets the current date to the specified _year_, _month_, an
 ?show date
 [2026 7 1]
 ```
-
 
 ## settime
 
@@ -7154,9 +5966,8 @@ The `settime` command sets the current time to the specified _hour_, _minute_, a
 
 
 ===
-# WiFi Management
 
-These procedures allow you to manage the WiFi connection of the device.
+# WiFi Management
 
 ## wifi? (wifip)
 
@@ -7176,7 +5987,6 @@ false
 true
 ```
 
-
 ## tls? (tlsp)
 
 tls?
@@ -7193,7 +6003,6 @@ true
 ?if tls? [pr http.get "https://example.com/] [pr [no https on this board]]
 ```
 
-
 ## wifi.mac
 
 wifi.mac
@@ -7208,7 +6017,6 @@ wifi.mac
 ?wifi.mac
 00:00:5E:12:34:56
 ```
-
 
 ## wifi.connect
 
@@ -7230,7 +6038,6 @@ true
 TimHortonsWiFi
 ```
 
-
 ## wifi.start
 
 wifi.start _ssid_ _password_
@@ -7249,7 +6056,6 @@ Use `wifi?` or `wifi.status` to find out how the connection is getting on. A `wh
 The demon fires once, as soon as the device has an address on the network. Until then `wifi?` outputs `false`, and the rest of your program runs normally.
 
 `wifi.start` keeps trying until it succeeds, so it copes with a network that needs several attempts or is not yet switched on. It stops only for a refused password, or when you call `wifi.disconnect`. `wifi.status` says how it is getting on; an error is displayed only when the attempt cannot be started at all, such as on a board with no radio.
-
 
 ## wifi.status
 
@@ -7316,7 +6122,6 @@ connecting
 connected
 ```
 
-
 ## wifi.ip
 
 wifi.ip
@@ -7333,7 +6138,6 @@ wifi.ip
 192.168.1.42
 ```
 
-
 ## wifi.ssid
 
 wifi.ssid
@@ -7348,7 +6152,6 @@ wifi.ssid
 ?pr wifi.ssid
 TimHortonsWiFi
 ```
-
 
 ## wifi.disconnect
 
@@ -7368,7 +6171,6 @@ true
 false
 ```
 
-
 ## wifi.scan
 
 wifi.scan
@@ -7383,7 +6185,6 @@ wifi.scan
 ?show wifi.scan
 [[TimHortonsWiFi -65] [HarveysWiFi -72] [HomeNetwork -48]]
 ```
-
 
 ## wifi.sethostname
 
@@ -7405,7 +6206,6 @@ picocalc
 ```
 
 Now `http://picocalc.local` reaches the device from a phone or laptop on the same network.
-
 
 ## wifi.hostname
 
@@ -7429,6 +6229,7 @@ myturtle
 
 
 ===
+
 # Network Operations
 
 ## network.ping
@@ -7448,7 +6249,6 @@ The `network.ping` operation sends a ping request to the specified _ipaddress_. 
 2
 ```
 
-
 ## network.resolve
 
 network.resolve _hostname_
@@ -7463,7 +6263,6 @@ The `network.resolve` operation takes a _hostname_ (e.g., "www.example.com") and
 ?pr network.resolve "canada.ca
 192.197.168.105
 ```
-
 
 ## network.ntp
 
@@ -7492,24 +6291,8 @@ true
 
 
 ===
+
 # HTTP Operations
-
-These operations fetch and send data over the web. They require that the device is connected to a WiFi network (see [`wifi.connect`](#wifi.connect)); an error occurs if WiFi is not available or not connected.
-
-A _url_ is a word beginning with `http://` or `https://`, for example `"http://example.com/index.html`, `"https://example.com/index.html`, or `"http://example.com:8080/api`. If no port is given, port 80 is used for `http://` and port 443 for `https://`.
-
-For an `https://` _url_ the connection is encrypted with TLS, and the server's certificate is verified: its chain must lead to one of the certificate authorities built into Pico Logo, and the certificate must match the host name in the _url_. If verification fails, the request **fails to complete** (an error you can trap with [`catch`](#catch)), exactly like a refused connection. Only a trimmed set of common certificate authorities is built in, so a host using an uncommon authority may not be trusted even though it is otherwise valid. Certificate expiry is not checked, because the device has no reliable clock at the time of the request.
-
-Request headers are supplied as extra inputs in name/value pairs, using the parenthesised form of the operation, for example `(http.get "http://example.com/ "Accept "text/plain)`. Each name and value is a word. Recall that a quoted word may contain `-` and `/` without a backslash (so `"Content-Type` and `"text/plain` are each a single word); a value that contains spaces cannot be written as a quoted word.
-
-Each operation performs one complete request: it opens a connection, sends the request, reads the whole response, and closes the connection. The connection is not left open and does not appear in [`allopen`](#allopen). The read timeout is governed by [`.settimeout`](#settimeout); if the server does not respond in time, the operation produces an error.
-
-A request can **fail to complete** (the host cannot be resolved, the connection is refused, the request times out, or the response is larger than the device can hold). In these cases the operation produces an error, which you can trap with [`catch`](#catch). A request that **completes** produces a result even when the server reports a problem: a "404 Not Found" response is not an error; the operation outputs the server's response body, and [`http.status`](#http.status) outputs `404`.
-
-The response body is held as a single word. There is a fixed maximum size; a response whose body exceeds it produces an error rather than a truncated result.
-
-After any successful request, [`http.status`](#http.status) and [`http.header`](#http.header) describe the **most recent** request. Making another request replaces this information.
-
 
 ## http.get
 
@@ -7533,7 +6316,6 @@ Today's special is poutine.
 200
 ```
 
-
 ## http.post
 
 http.post _url_ _data_  
@@ -7555,7 +6337,6 @@ Order received.
 ?pr http.status
 201
 ```
-
 
 ## http.put
 
@@ -7579,7 +6360,6 @@ Order updated.
 200
 ```
 
-
 ## http.patch
 
 http.patch _url_ _data_  
@@ -7601,7 +6381,6 @@ Order updated.
 ?pr http.status
 200
 ```
-
 
 ## http.delete
 
@@ -7625,7 +6404,6 @@ Order deleted.
 204
 ```
 
-
 ## http.status
 
 http.status  
@@ -7642,7 +6420,6 @@ Not Found
 ?pr http.status
 404
 ```
-
 
 ## http.header
 
@@ -7666,27 +6443,8 @@ text/plain
 
 
 ===
+
 # HTTP Server
-
-These primitives let a Logo program *answer* HTTP requests — controlling the turtle from a phone browser, or transferring files without a cable — on the WiFi boards (the Pico 2 W and the Pico Plus 2 W).
-
-The server handles one request at a time. `http.listen` starts it; each request that arrives makes `http.request?` output `true`, and a handler answers it with `http.respond` (see the request accessors and `http.respond` that follow). The usual shape is a `when` demon, which keeps serving while the program runs *and* while you type at the prompt:
-
-```logo
-wifi.connect "TimHortonsWiFi "double-double
-http.listen 80
-when [http.request?] [
-  if equal? http.path "/forward [fd 20]
-  if equal? http.path "/right   [rt 90]
-  http.respond 200 sentence [heading is] heading
-]
-pr sentence [serving at] wifi.ip
-```
-
-With mDNS naming (see `wifi.sethostname`), the browser can reach the device at `http://picologo.local` instead of its IP address.
-
-The server closes automatically when a running program stops with an error — so a serving program that errors stops serving; rerun it to restart. `clearscreen` does not close it: a program that redraws the screen keeps serving. Requests that are malformed, that stall halfway, whose body is too large, or that no handler answers within ten seconds are given an automatic error response and closed, so a connection is never left hanging.
-
 
 ## http.listen
 
@@ -7705,7 +6463,6 @@ The `http.listen` command starts the HTTP server listening on _port_ (a whole nu
 serving at 192.168.1.42
 ```
 
-
 ## http.unlisten
 
 http.unlisten
@@ -7719,7 +6476,6 @@ The `http.unlisten` command stops the HTTP server and drops any connection in pr
 ```logo
 ?http.unlisten
 ```
-
 
 ## http.request? (http.requestp)
 
@@ -7741,7 +6497,6 @@ forever [if http.request? [http.respond 200 "hello]]
 false
 ```
 
-
 ## http.method
 
 http.method
@@ -7757,7 +6512,6 @@ when [http.request?] [
   if equal? http.method "GET [http.respond 200 "hello]
 ]
 ```
-
 
 ## http.path
 
@@ -7776,7 +6530,6 @@ when [http.request?] [
 ]
 ```
 
-
 ## http.query
 
 http.query
@@ -7791,7 +6544,6 @@ http.query
 ?pr http.query
 steps=20&turn=left
 ```
-
 
 ## http.body
 
@@ -7809,7 +6561,6 @@ when [http.request?] [
   http.respond 200 "saved
 ]
 ```
-
 
 ## http.reqheader
 
@@ -7829,7 +6580,6 @@ when [http.request?] [
 ]
 ```
 
-
 ## http.remote
 
 http.remote
@@ -7844,7 +6594,6 @@ http.remote
 ?pr http.remote
 192.168.1.87
 ```
-
 
 ## http.respond
 
@@ -7873,7 +6622,6 @@ when [http.request?] [
 ]
 ```
 
-
 ## http.respondfile
 
 http.respondfile _status_ _path_  
@@ -7894,7 +6642,6 @@ when [http.request?] [
     [http.respond 404 [not found]]
 ]
 ```
-
 
 ## http.savebody
 
@@ -7920,7 +6667,6 @@ curl -T notes.txt http://picologo.local/notes.txt
 curl -o copy.txt http://picologo.local/notes.txt
 ```
 
-
 ## http.element
 
 http.element _tag_ _content_  
@@ -7945,6 +6691,7 @@ The inner element needs its own parentheses so its attribute pair belongs to it 
 
 
 ===
+
 # Property Lists
 
 ## erprops
@@ -7963,7 +6710,6 @@ erprops
 ?pr gprop "loonie "value
 []
 ```
-
 
 ## gprop
 
@@ -7984,7 +6730,6 @@ winter
 []
 ```
 
-
 ## plist
 
 plist _name_  
@@ -8001,7 +6746,6 @@ plist _name_
 ?show plist "ferry
 [status delayed dock three]
 ```
-
 
 ## pprop
 
@@ -8022,7 +6766,6 @@ raisins
 [filling raisins debate lively]
 ```
 
-
 ## pps
 
 pps  
@@ -8040,7 +6783,6 @@ The `pps` (for print properties) command prints the property lists of everything
 plist "loonie [value one]
 plist "toonie [value two]
 ```
-
 
 ## remprop
 
@@ -8066,9 +6808,8 @@ See [`pprop`](#pprop) and [`gprop`](#gprop).
 
 
 ===
-# JSON
 
-A JSON document is held as text - typically the word returned by [`http.get`](#http.get). `json.get` reads values straight out of that text, so even a large response (which is kept in PSRAM) can be queried without copying the whole document into the workspace.
+# JSON
 
 ## json.get
 
@@ -8094,7 +6835,6 @@ Ottawa
 []
 ```
 
-
 ## json.count
 
 json.count _value_  
@@ -8115,7 +6855,6 @@ c
 rp2350
 ```
 
-
 ## json.object
 
 (json.object _key1_ _value1_ _key2_ _value2_ ...)  
@@ -8133,7 +6872,6 @@ See [`json.array`](#json.array) and [`json.make`](#json.make).
 {"name":"Blair","age":42}
 ```
 
-
 ## json.array
 
 (json.array _value1_ _value2_ ...)  
@@ -8150,7 +6888,6 @@ See [`json.object`](#json.object) and [`json.make`](#json.make).
 ?show json.make (json.array "logo "c "rp2350)
 ["logo","c","rp2350"]
 ```
-
 
 ## json.make
 
@@ -8170,6 +6907,7 @@ json.make _value_
 
 
 ===
+
 # Device Specific
 
 ## hw.battery
@@ -8189,7 +6927,6 @@ The `hw.battery` operation returns a list where the first value is the percent r
 Battery: 78
 ```
 
-
 ## hw.temperature
 
 hw.temperature
@@ -8208,7 +6945,6 @@ Chip: 26.9
 ?if hw.temperature > 60 [pr [The processor is running hot]]
 ```
 
-
 ## hw.cpu
 
 hw.cpu
@@ -8226,7 +6962,6 @@ hw.cpu
 normal
 ?if "fast = hw.cpu [pr [running hot]]
 ```
-
 
 ## hw.setcpu
 
@@ -8260,7 +6995,6 @@ Two things are briefly disturbed by the change, and both settle by the time it r
 ?hw.setcpu "normal
 ```
 
-
 ## hw.light?
 
 hw.light? _boolean_
@@ -8278,7 +7012,6 @@ true
 ?if hw.light? [pr [The light is on]]
 The light is on
 ```
-
 
 ## hw.setlight
 
@@ -8300,7 +7033,6 @@ hw.setlight _boolean_
 ?when [ticks > :next] [heartbeat make "next ticks + 500]
 ```
 
-
 ## goodbye
 
 goodbye
@@ -8317,7 +7049,6 @@ goodbye
 ?save "session
 ?goodbye
 ```
-
 
 ## .bootsel
 
@@ -8337,476 +7068,12 @@ goodbye
 
 
 ===
-# Appendix A: Useful Tools
 
-The device example collection includes an optional `startup` file with the helpers below. Load it to add the procedures to your workspace. The native file CLI and the browser harness start with a fresh workspace unless you explicitly supply a startup file or source.
-
-## Graphics Tools
-
-The arc and circle procedures move the turtle along a polygonal approximation to a circle.
-
-### arcr and arcl
-
-arcr _radius_ _degrees_  
-arcl _radius_ _degrees_  
-
-`command`
-
-`arcr` bends the path to the right and `arcl` to the left. Give a radius in turtle steps and a sweep in degrees. The turtle finishes at the end of the arc, facing the tangent there.
-
-
-### circler and circlel
-
-circler _radius_  
-circlel _radius_  
-
-`command`
-
-Use `circler` for a full right-hand turn or `circlel` for a full left-hand turn. Both use the current turtle position as the starting point on the circumference.
-
-
-## Math Tools
-
-
-
-
-### divisor?
-
-divisor? _number1_ _number2_
-
-`operation`
-
-`divisor?` indicates (`true` or `false`) whether _number1_ divides evenly into _number2_.
-
-
-## Program Logic or Debugging Tools
-
-
-
-
-### sort
-
-sort.into _words_ _ordered_  
-insert _word_ _ordered_
-
-`operation`
-
-`insert` places one word into an already alphabetized list using the ordering of [before?](#before-beforep). `sort.into` adds all the words in its first list to the second. For example, `show sort.into [red blue] [green]` displays `[blue green red]`. The built-in [sort](#sort) continues to take one input.
-
-
-
-===
-# Appendix B: Parsing 
-
-When you type a line at Logo, it recognizes the characters as words and lists, and builds a list with is Logo’s internal representation of the line. This process is called _parsing_. The list is similar to the list that would be output by `readlist`. This section will help you understand how lines are parsed. 
-
-## Words
-
-A word is made up of characters. Here are some examples of words:
-
-- Hello
-- x
-- 314
-- 3.14
-- 1e4
-- R2D2
-- Piglatin
-- Pig.latin
-- Pig-latin (typed as `Pig\-Latin`)
-- Hi there (typed as `Hi\ there`)
-- Who?
-- !NOW!
-- St*rs (typed as `St\*rs`)
-
-Each character is an element of the word. The word `Hen3ry` contains six elements:
-
-```
-H   e   n   3   r   y
-```
-
-Words can contain any character and this includes alphanumeric characters, spaces, delimiters, tabs, and punctuation. Delimiters must be escaped by a backslash "`\`" character.
-
-## Delimiters and Spacing
-
-A word is usually _delimited_ only by spaces or tabs: That is, there is a space or tab before the word and a space or tab after the word; they set the word off from the rest of line. There are a few other delimiting characters:
-
-```
-[ ] ( ) + - * / = < > 
-```
-
-You need not type a space between a word and any of these characters. For example, to find out how this line is parsed: 
-
-```logo
-if 1<2[print(3+4)/5][print :x+6] 
-```
-type
-
-```logo
-?to testit 
->if 1<2[print(3+4)/5][print :x+6]
->end 
-?po "testit
-to testit
-if 1 < 2 [print (3 + 4) / 5] [print :x + 6]
-end
-```
-
-And if you define a procedure to contain a line in the first form, you will see that Logo has converted it into the second. 
-
-To treat any of the characters mentioned above as a normal alphabetic character, put a backslash "`\`" before it. For example: 
-
-```logo
-?print "fish\+chips
-fish+chips
-?print "butter\ tart
-butter tart
-```
-
-Note that the quotation mark character (") and the colon (:not word delimiters.
-
-You can also have an empty word, which is a word with elements. You type in the empty word by typing `"`.
-
-Two delimiters are exceptions inside a quoted word: '/' and '-'. You can use them without a backslash and Logo treats them as normal characters. The '/' is convenient for file names and URLs, and '-' for hyphenated names such as HTTP header fields. For example:
-
-```logo
-?print "my/file/name
-my/file/name
-?print "Content-Type
-Content-Type
-```
-
-## Vertical Bars
-
-Backslashing every delimiter one at a time is tedious when a word contains
-several of them. As an alternative, enclose a run of characters in vertical
-bars (`|`). Every character between the bars — including spaces, brackets,
-parentheses, and the infix operators — is treated as though it were an
-ordinary letter. The bars themselves are not part of the word.
-
-```logo
-?print "|New York|
-New York
-?print "|(a+b)|
-(a+b)
-?make "|my count| 10
-?print :|my count|
-10
-?show count [|San Francisco| |New York|]
-2
-```
-
-The bars are consumed when the word is read, so `[|San Francisco| |New York|]`
-is a two-element list. (Printing does not restore the bars, so such a list
-displays as `[San Francisco New York]`.)
-
-Bars may appear anywhere a word is read: bare words, quoted words (`"`),
-variable references (`:`), and inside lists. Within bars, backslash still
-works, and the only two characters that must be backslashed are the vertical
-bar and the backslash themselves:
-
-```logo
-?print "|a\|b|
-a|b
-```
-
-The two notations may be mixed freely; `"3\[a\]b` and `"|3[a]b|` produce the
-same word.
-
-## Infix Procedures 
-
-The following characters are the names of infix procedures. You write the name between the two inputs, but Logo considers the procedures to have two inputs. 
-
-```
-+ - * / = < > 
-```
-
-## Brackets and Parentheses
-
-Left bracket ”`[`” and right bracket ”`]`” indicate the start and end of a list or sublist.
-
-```logo
-[Hello there, old chap]
-[x y z]
-[Hello]
-[[House Maison] [Window Fenetre] [Dog Chien]]
-[HAL [QRZ] [Belinda Moore]]
-[1 [1 2] [17 2]]
-```
-
-The list `[Hello there, old chap]` contains four elements:
-
-1. Hello
-2. there
-3. old
-4. chap
-
-Note that the list `[1 [1 2] [17 2]]` contains only three elements, not six. The second and third elements also are lists:
-
-1. 1
-2. [1 2]
-3. [17 2]
-
-The list `[]`, a list with no elements, is an _empty list_. There also exists an _empty word_, which is a word with no elements. You type in the empty word by typing a quotation mark followed by a space or a right bracket "`]`". See the `equal?` operation in for examples of both the empty list and the empty word.
-
-Parentheses group things in ways Logo ordinarily would not, and vary the number of inputs for certain primitives. 
-
-If the end of a Logo line is reached (that is, the `Enter` key is pressed) and brackets are still open, Logo will ask for additional lines of input (prompted with "`~`") until the brackets are closed: 
-
-```logo
-?repeat 4 [print [This [is [a [test
-~]]]
-This [is [a [test]]] 
-This [is [a [test]]] 
-This [is [a [test]]] 
-This [is [a [test]]] 
-```
-
-If Logo finds a right bracket or parenthesis for which there was no corresponding left bracket or parenthesis, Logo returns an error: 
-
-```logo
-?]print "ABC
-Unexpected ']'
-?print 2 + 3)
-Unexpected ')'
-```
-
-A left bracket that is never closed is an error too. Because a semicolon
-comments out the rest of the line, a closing bracket written after one is not
-seen and the list is left open:
-
-```logo
-?show [a b
-[ without ]
-?show [a ; b]
-[ without ]
-```
-
-## Quotation Marks and Delimiters 
-
-Normally, you have to put a backslash (\) before the characters `[`,`]`,`(`,`)`, and `\` itself. But the first character after a quotation mark (") does not need to have a backslash preceding it. For example: 
-
-```logo
-?print "*
-*
-```
-
-If a delimiter occupies any position but the first one after the quotation mark, it must have a backslash preceding it. For example: 
-
-```logo
-?print "****
-Not enough inputs to *
-```
-
-The exceptions are '/' and '-', which are always treated as normal characters in a quoted word (see [Delimiters and Spacing](#delimiters-and-spacing)), so `"my/file/name` and `"Content-Type` are each a single word.
-
-The only exception to the above general rule is brackets (`[` `]`). If you want to put a quotation mark before a bracket, you must always include a backslash between the quotation mark and the bracket. For example: 
-
-```logo
-?print "[ 
-You don't say what to do with [] 
-?print "\[
-[ 
-```
-
-```logo
-?repeat 4 [print "]
-
-
-
-
-```
-
-Four empty lines are produced since the `"]` is recognised as an emoty word followed by the closing bracket.
-
-
-## The Minus Sign 
-
-The way in which the minus sign "`-`” is parsed is also a little strange. The problem here is that one character is used to represent two different things:
-
-1. as part of a number to indicate that it is negative, as in `-3` 
-2. as a procedure of one input, called _unary minus_, which outputs the additive inverse of its input, as in `-XCOR` or `-:DISTANCE` 
-3. as a procedure of two inputs, which outputs the difference between its first input and its second, as in `7-3` and `XCOR-YCOR` 
-
-The parser tries to be clever about this potential ambiguity and figure out which one was meant by the following rules:
-
-1. If the ”`-`” immediately precedes a number, and follows any delimiter except right parenthesis ”`)`”, the number is parsed as a negative number. This allows the following behaviour:
-  - `print sum 20-20` (parses as 20 minus 20)
-  - `print 3*-4` (parses as 3 times negative 4) 
-  - `print (3+4)-5` (parses as 3 plus 4 minus 5) 
-  - `first [-3 4]` (outputs -3) 
-2. If the ”`-`” immediately precedes a word or left parenthesis ”`(`”, and follows any delimiter except right parenthesis, it is parsed as the unary minus procedure:
-  - `setpos list :x -:y`
-  - `setpos list ycor -xcor`
-3. In all other cases, ”`-`” is parsed like the other infix characters-as a procedure with two inputs: 
-  - `print 3-4` (parses as 3 minus 4)
-  - `print 3 - 4` (parses exactly like the previous example) 
-  - `print - 3 4` (procedurally the same as the previous example) 
-
-The right-parenthesis exception in rules 1 and 2 applies only when the ”`)`” is directly adjacent to the ”`-`” with no space between them. Once whitespace separates them, the space itself counts as the delimiter, so what follows the ”`-`” decides:
-
-  - `print (5+3)-2` (parses as 8 minus 2 - the ”`-`” touches the ”`)`”)
-  - `print (5+3) -2` (parses as the two values 8 and -2 - the space before ”`-`” and the digit touching it make -2 a negative number)
-
-This whitespace-sensitive reading matches established Logo convention: `-` glued to what follows it (but not to what precedes it) is negative or unary, while `-` surrounded by values on both sides is subtraction.
-
-
-===
-# Appendix C: Useful Procedures
-
-This Appendix contains procedures that are not primitives but are useful for various purposes. You can use these procedures as they are or modify them to suit your needs.
-
-You can add these procedures to your `startup` file so they are always available when you start Logo. To do this, copy and paste the code into a file named `startup` and save it (`save "startup`) in the root directory of the device's internal storage.
-
-
-## Displaying Formatted Time
-
-These procedures are for displaying the date and time in a more human-friendly format. The `zeropad` procedure adds a leading zero to numbers less than 10. The `fdate` and `ftime` procedures format the date and time, respectively, using `zeropad` to ensure that single-digit numbers are displayed with a leading zero.
-
-```logo
-to zeropad :n
-  if 2 > count :n [op word "0 :n]
-  op :n
-end
-
-to fdate
-  op reduce [[a b] (word :a "- :b)] map "zeropad date
-end
-
-to ftime
-  op reduce [[a b] (word :a ": :b)] map "zeropad time
-end
-```
-
-## WiFi Connection
-
-This procedure connects to a WiFi network and then synchronizes the time with an NTP server. You can change the SSID, password, timezone (-5), and NTP server ("ca.pool.ntp.org) as needed.
-
-```logo
-to connect
-  if not wifi? [
-    wifi.connect "SSID "Password
-  ]
-  if (network.ntp -5 "ca.pool.ntp.org) [
-    (pr [The time is] fdate ftime)
-  ]
-end
-```
-
-===
-# Appendix D: Error Messages
-
-When error 35 ("I don't know how to ...") is reported at the prompt, Logo also suggests the closest primitive or procedure name if one is similar, for example `Did you mean forward?`.
-
-|Number|Message|
-|---|---|
-|1|(procedure) is already defined
-|2|Number is too big
-|3|(symbol) isn't a procedure
-|4|(symbol) isn't a word
-|5|(procedure) can't be used at toplevel
-|6|(symbol) is a primitive
-|7|Can't find label (symbol)
-|8|Can't (symbol) from the editor
-|9|(symbol) is undefined
-|10|(procedure) didn't output to (symbol)
-|11|I'm having trouble with the disk
-|12|Disk full
-|13|Can't divide by zero
-|14|End of data
-|15|File already exists
-|17|File not found
-|18|File is the wrong type
-|19|Too few items in (list)
-|20|No more file buffers
-|21|Can't find a catch for (symbol)
-|22|(symbol) not found
-|23|Out of space
-|24|(procedure) can't be used in a procedure
-|25|(symbol) is not true or false
-|26|Pausing...
-|27|You're at toplevel
-|28|Stopped!
-|29|Not enough inputs to (procedure)
-|30|Too many inputs to (procedure)
-|31|Too much inside parenthesis
-|32|Too few items in (list)
-|33|Can only do that inside a procedure
-|34|Turtle out of bounds
-|35|I don't know how to (symbol)
-|36|(symbol) has no value
-|37|) without (
-|38|I don't know what to do with (symbol)
-|39|] without [
-|40|Disk is write-protected
-|41|(procedure) doesn't like (symbol) as input
-|42|(procedure) didn't output
-|43|I can't run (procedure) on this device
-|44|No file selected
-|45|File (file) not open
-|46|File (file) already open
-|47|File position out of range
-|48|Device unavailable
-|50|Already dribbling
-|52|Device (device) in use
-|53|File (file) too big
-|55|Subdirectory not found for (directory)
-|56|Subdirectory (directory) not empty
-|57|Can't open ip address and port (ip address and port)
-|58|I lost the network connection
-|59|Network connection not open
-|60|Network error occurred
-|61|Can't use (symbol) as a file or network connection
-|62|Invalid IP address or port (ip address and port)
-|63|Network connection already open
-|64|Can't (symbol) on a network connection
-|65|Network timeout occurred
-|66|Invalid network operation
-|67|Too many nested operations
-|68|I don't know about (procedure)
-|69|There is no SD card
-|70|Backup file must be on the SD card
-|71|Backup file is not valid for this device
-|72|[ without ]
-||!!! LOGO SYSTEM BUG !!! _Should not occur. Please let me know._
-
-
-===
 # Appendix E: Colour Palette for Pico Logo
 
-This is the colour palette for Pico Logo. The palette contains 256 colour numbers. The standard palette includes a range of colours across hues and includes greyscale colours.
-
-The first 16 colour numbers are the used by the text screen. Each character on the text screen has a foreground colour and a background colour, each of which is a colour number. The colour used for the foreground and background can be changed using [`settextcolor`](#textcolor-tc). The default foreground colour number is 3 (white) and the default background colour number is 4 (dark background).
-
-These colour numbers are assigned to the following purposes. You can change the colour stored in these colour numbers to customise the the text screen and editor's appearance:
-
-| Colour Number | Purpose |
-|---|---|
-| 0 | Text foreground (0%) |
-| 1 | Text foreground (33%) |
-| 2 | Text foreground (66%) |
-| 3 | Text foreground (100%) |
-| 4 | Text background |
-| 5 | Error messages|
-| 6 | Strings (`"word`) |
-| 7 | Commands |
-| 8 | Procedure name (word after `to`) |
-| 9 | Numbers |
-| 10 | Comments |
-| 11 | Variables (`:name`) |
-| 12 | Keywords (`to`, `end`) |
-| 13 | Bracket depth 1 |
-| 14 | Bracket depth 2 |
-| 15 | Bracket depth 3 |
-
-The following 160 colour numbers are the default palette for Pico Logo, and changing these colour numbers should be avoided.
-
-Colour numbers 176 through 247 are unallocated and can be used for your own purposes. You can change the colour stored in these colour numbers to create your own palette.
-
-Colour numbers 248 through 253 hold the primary and secondary colours. Changing this range of colour numbers should be avoided.
-
-Colour number 254 is used as the default pen colour. Colour number 255 contains the current background colour used on the graphics screen and is set using [`setbg`](#setbg-setbackground).
-
-These last two colour numbers mean something extra inside a turtle shape, where 255 is a transparent pixel and 254 is one drawn in the wearing turtle's own pen colour. See [`getsh`](#getsh). 
-
-
-![Colour Palette for Pico Logo](./Colours.svg)
+The PicoCalc graphics layer stores palette indices. Index 255 follows the
+current graphics background. SETPALETTE assigns an RGB triple to a writable
+index and PALETTE reads it back. In a turtle costume, byte FE takes the
+wearer's pen colour and FF leaves the underlying pixel visible. A costume
+byte and a canvas index can therefore display differently. See the
+[palette operation](#palette) and [costume definition](#putsh).
