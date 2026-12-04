@@ -1,0 +1,82 @@
+{
+  "source": "fc1b14e2fb071a579297d3394be7ef423e17180c",
+  "archive": "pico-logo-example-sources.zip",
+  "sha256": "613e94f4365338f5bfa51b74ecda1c7ae78150a4729f20666805a50f72446324",
+  "bytes": 44077,
+  "license": "MIT; see LICENSE and source-file notices",
+  "format": "ZIP_STORED; LF source bytes and device-relative paths",
+  "files": [
+    {
+      "name": "LICENSE",
+      "path": "LICENSE",
+      "sha256": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
+      "size": 1072
+    },
+    {
+      "name": "demos/graphics",
+      "path": "logo/demos/graphics",
+      "sha256": "70e0b9681a642895fcc12fd6fac495e065c1ab34d3a43dff361bed911875635b",
+      "size": 16032
+    },
+    {
+      "name": "demos/sound",
+      "path": "logo/demos/sound",
+      "sha256": "860a47b1389e195815139a3fed63e0e8ef6727b5699d07308ee50ccfddd38703",
+      "size": 6986
+    },
+    {
+      "name": "games/parcel",
+      "path": "logo/games/parcel",
+      "sha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "size": 873
+    },
+    {
+      "name": "network/ping",
+      "path": "logo/network/ping",
+      "sha256": "b79a8ec615b73895335dc59140e79c622d3fa72ad4b1a3232f37ed518b2099ac",
+      "size": 1855
+    },
+    {
+      "name": "pfs",
+      "path": "logo/pfs",
+      "sha256": "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b",
+      "size": 11467
+    },
+    {
+      "name": "samples/hello",
+      "path": "examples/portable/hello.lgo",
+      "sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+      "size": 113
+    },
+    {
+      "name": "samples/square",
+      "path": "web/examples/square.lgo",
+      "sha256": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79",
+      "size": 149
+    },
+    {
+      "name": "samples/stars",
+      "path": "logo/samples/stars",
+      "sha256": "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e",
+      "size": 227
+    },
+    {
+      "name": "samples/webturtle",
+      "path": "logo/samples/webturtle",
+      "sha256": "7216f22eab05a89e4bffc4c8d73c8cbde36c2835cd9c4ee43a08158fef1ca5c5",
+      "size": 1932
+    },
+    {
+      "name": "startup",
+      "path": "logo/startup",
+      "sha256": "97019a7bcac0f2d469ce3223b5c9de85443573639693ce3bf695a7bb54f344ff",
+      "size": 1242
+    },
+    {
+      "name": "tools/migrate",
+      "path": "logo/tools/migrate",
+      "sha256": "68529da0a9f06d10e8552514d70e0b5dface5d00b2057e9844a80fdbd4d84ea4",
+      "size": 923
+    }
+  ]
+}
