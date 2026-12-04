@@ -401,3 +401,9 @@ set_tests_properties(test_host_session PROPERTIES TIMEOUT 20)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 add_test(NAME test_device_image_admission
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_device_image.py)
+
+add_logo_test(test_optional_turtle_trails)
+target_compile_definitions(test_optional_turtle_trails PRIVATE
+    MOCK_FILE_SIZE=65536
+    TRAILS_SOURCE="${CMAKE_SOURCE_DIR}/examples/optional/turtle-trails/trails")
+set_tests_properties(test_optional_turtle_trails PROPERTIES TIMEOUT 60)

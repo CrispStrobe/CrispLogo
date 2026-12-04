@@ -20,7 +20,9 @@
 //==========================================================================
 
 #define MOCK_MAX_FILES 10
+#ifndef MOCK_FILE_SIZE
 #define MOCK_FILE_SIZE 8192
+#endif
 
 typedef struct MockFile
 {
