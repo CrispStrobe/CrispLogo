@@ -23,9 +23,10 @@ def embed_certificates(text):
         certificate = match.group()
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
         context.load_verify_locations(cadata=certificate)
-        if context.cert_store_stats()["x509_ca"] != 1:
+        der = ssl.PEM_cert_to_DER_cert(certificate)
+        if der not in context.get_ca_certs(binary_form=True):
             raise ValueError("certificate is not a certificate authority")
-        certs.append(ssl.DER_cert_to_PEM_cert(ssl.PEM_cert_to_DER_cert(certificate)))
+        certs.append(ssl.DER_cert_to_PEM_cert(der))
         remaining = remaining[match.end():].lstrip()
     if not certs:
         raise ValueError("the supplied bundle is empty")
