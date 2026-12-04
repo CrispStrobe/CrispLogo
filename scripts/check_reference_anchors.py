@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Check that every internal link in the reference resolves to a heading.
 
-Pandoc derives an identifier (slug) for every heading when building the PDF;
-a link to a non-existent anchor becomes a LaTeX "undefined hyperref" warning
-and a dead link in the PDF. This script recomputes pandoc's auto identifiers
-for every heading in reference/Pico_Logo_Reference.md and verifies each
-[text](#anchor) link against them, so the break is caught at review time
-instead of during the dist.sh PDF build.
+The maintained Markdown serves both as the reader's guide and as the source
+of native and firmware HELP. Compute the heading identifiers using the
+reference's existing Pandoc convention, then report each unresolved
+[text](#anchor) link with its line number.
 
 Usage: scripts/check_reference_anchors.py [path-to-markdown]
 Exit status: 0 = all links resolve, 1 = broken links found.

@@ -106,10 +106,7 @@ static Result prim_iftrue(Evaluator *eval, int argc, Value *args)
     UNUSED(argc);
     REQUIRE_LIST(args[0]);
 
-    // Per reference: "if test has not been run in the same procedure or a
-    // superprocedure, or from top level, iftrue does nothing." `var_get_test`
-    // returns false when no test is in scope, which makes the && short-circuit
-    // to the no-op path below.
+    // With no visible TEST binding, IFTRUE skips the body.
     bool test_value;
     if (var_get_test(&test_value) && test_value)
     {

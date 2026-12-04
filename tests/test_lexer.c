@@ -688,8 +688,7 @@ void test_unary_minus_word(void)
 
 void test_binary_minus_spacing(void)
 {
-    // print 3-4 (parses as 3 minus 4)
-    // print 3 - 4 (parses exactly like the previous)
+    // Spacing both sides of the operator preserves the subtraction token.
     Lexer lexer;
     
     lexer_init(&lexer, "3-4");
