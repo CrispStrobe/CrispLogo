@@ -125,7 +125,9 @@ jobs:
       - name: Build and exercise the native arm64 compiler
         run: |
           options=(-DCMAKE_C_COMPILER="$CC")
-          if [[ "$RUNNER_OS" == macOS ]]; then options+=(-DCMAKE_OSX_ARCHITECTURES=arm64); fi
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            options+=(-DCMAKE_OSX_ARCHITECTURES=arm64 "-DCMAKE_OSX_SYSROOT=$(xcrun --sdk macosx --show-sdk-path)")
+          fi
           cmake --preset host "${options[@]}"
           cmake --build --preset host --target logoc
           python3 scripts/qualify_desktop_driver.py --compiler build-host/logoc --output "$RECEIPTS/driver"
