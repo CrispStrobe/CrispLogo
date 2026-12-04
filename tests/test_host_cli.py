@@ -47,6 +47,19 @@ class HostCliTests(unittest.TestCase):
         path.write_bytes(text.encode() if isinstance(text, str) else text)
         return path
 
+    def test_curated_startup_loads_alongside_builtin_sort(self):
+        self.write_source((ROOT / "logo/startup").read_bytes(), "startup")
+        source = (
+            'setprefix ".\nload "startup\n'
+            'print divisor? 4 20\n'
+            'print divisor? 4 22\n'
+            'show insert "b [a c]\n'
+            'show sort.into [red blue] [green]\n'
+            'show sort [9 1 2]\n'
+        )
+        self.success(self.run_logo("--eval", source),
+                     "true\nfalse\n[a b c]\n[blue green red]\n[1 2 9]\n")
+
     def test_parcel_example(self):
         game = ROOT / "logo/games/parcel"
         for choices, ending in [
