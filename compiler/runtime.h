@@ -366,7 +366,7 @@ LG_INLINE bool lg_empty_p(LgRun *run, const char *op, LgValue value)
     return false;
 }
 
-LG_INLINE size_t lg_length(LgRun *run, LgValue value)
+LG_INLINE size_t lg_length(LgRun *run, const char *op, LgValue value)
 {
     if (value.kind == LG_LIST) {
         size_t count = 0;
@@ -377,7 +377,7 @@ LG_INLINE size_t lg_length(LgRun *run, LgValue value)
         char buf[LG_TEXT_CAPACITY];
         return strlen(lg_text(value, buf));
     }
-    lg_fail(run, "count doesn't like  as input");
+    lg_fail(run, "%s doesn't like  as input", op);
     return 0;
 }
 

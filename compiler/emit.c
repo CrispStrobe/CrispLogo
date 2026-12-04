@@ -183,8 +183,8 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     case LC_EQ: case LC_NE:
         fprintf(e->out, "lg_bool(%slg_equal(value%d, value%d))", n->op == LC_NE ? "!" : "", a, b);
         break;
-    case LC_EMPTY_P:
-        fputs("lg_bool(lg_empty_p(run, ", e->out);
+    case LC_EMPTY_P: case LC_COUNT:
+        fputs(n->op == LC_EMPTY_P ? "lg_bool(lg_empty_p(run, " : "lg_num((float)lg_length(run, ", e->out);
         string_literal(e->out, n->text);
         fprintf(e->out, ", value%d))", a);
         break;
@@ -193,7 +193,6 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         fprintf(e->out, "lg_bool(value%d.kind == LG_WORD || value%d.kind == LG_NUMBER)", a, a);
         break;
     case LC_NUMBER_P: fprintf(e->out, "lg_bool(lg_number_p(value%d))", a); break;
-    case LC_COUNT: fprintf(e->out, "lg_num((float)lg_length(run, value%d))", a); break;
     default: break;  // only expression operations reach this emitter
     }
     fputs(";\n", e->out);

@@ -157,6 +157,15 @@ class CompilerTests(unittest.TestCase):
             "3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n"
             "3\n4\ntrue\nfalse\ntrue\nfalse\n")
 
+    def test_empty_local_diagnostics_keep_the_authored_reporter_spelling(self):
+        for name in ("EmPtY?", "EMPTYp", "CoUnT"):
+            with self.subTest(name=name):
+                source = f'to probe?\nlocal "blank\nprint {name} :blank\nend\nprobe?\n'
+                result, oracle = self.differential(source, "", status=1)
+                cause = f"{name} doesn't like  as input in probe?\n"
+                self.assertEqual(oracle.stderr, f"{self.source}:5: {cause}".encode())
+                self.assertEqual(result.stderr, f"{self.source}:3:7: {cause}".encode())
+
     def test_predicate_names_still_obey_binding_and_reserved_name_rules(self):
         self.refusal('to bad?name\nend\n', 1, 4)
         self.refusal('to empty? :x\noutput :x\nend\n', 1, 4)

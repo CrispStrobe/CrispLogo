@@ -202,7 +202,9 @@ static int call(Parser *p, bool command, unsigned depth, bool tail)
     int index = add_node(p, token, op);
     LcNode *node = &p->program->nodes[index];
     node->proc = callee;
-    copy_text(p, token, 0, true, node->text);
+    // COUNT and EMPTY? name the authored reporter in their type diagnostics.
+    bool diagnostic_spelling = op == LC_COUNT || op == LC_EMPTY_P;
+    copy_text(p, token, 0, !diagnostic_spelling, node->text);
     advance(p);
     if ((op == LC_STOP || op == LC_OUTPUT) && p->proc < 0)
         fail_at(p, token, "this instruction requires a procedure in the compiler pilot");
