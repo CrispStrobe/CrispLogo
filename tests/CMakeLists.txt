@@ -72,6 +72,8 @@ add_logo_test(test_demons)
 add_logo_test(test_primitives_hardware)
 add_logo_test(test_notation)
 add_logo_test(test_sound)
+target_compile_definitions(test_sound PRIVATE
+    SOUND_DEMO_SOURCE="${CMAKE_SOURCE_DIR}/logo/demos/sound")
 add_logo_test(test_phonemes)
 add_logo_test(test_speech_synth)
 add_logo_test(test_primitives_speech)
