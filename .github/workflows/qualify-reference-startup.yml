@@ -54,7 +54,7 @@ jobs:
             ]) {
               const r = h.run(definitions+'\n'+cmd+'\nprint xcor\nprint ycor\nprint heading\n');
               assert.equal(r.result.status,0,r.stderr);
-              const vals = r.stdout.trim().split(/\s+/).map(Number);
+              const vals = r.stdout.trim().split(/\s+/).map(x => Number(x.replace(/n(\d+)$/i,'e-$1')));
               assert.equal(vals.length,3,r.stdout);
               assert.ok(Math.abs(vals[0]-x)<0.01 && Math.abs(vals[1]-y)<0.01,cmd+': '+r.stdout);
               assert.ok(Math.abs(((vals[2]-angle+540)%360)-180)<0.01,cmd+': '+r.stdout);
