@@ -17,6 +17,9 @@ if (!values.modules || !['chromium', 'firefox', 'webkit'].includes(values.engine
 const consoleCases = {
   'archived-hello': [0, 'Hello from Pico Logo\n', ''],
   'literal-lists': [0, 'Words [007 :ref] "099 []\n\ntrue\nfalse\n', ''],
+  'computed-lists': [0, await readFile(new URL('./fixtures/compiler/computed-lists.stdout', import.meta.url), 'utf8'), ''],
+  'archived-parcel-prompts': [0, 'Four parcels weigh 2 3 4 5. Balance the two shelves.\n' +
+    [2, 3, 4, 5].map(n => `Parcel weight ${n} Choose blue or gold.\n`).join(''), ''],
   'semantics': [0, '5\n90\n0\n-1\n120\n9\n3\ndone\n', ''],
   'predicates': [0, '3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n', ''],
   'parcel-block': [0, '1\n2\n3\n4\n7\nDelivery ended.\n', ''],
@@ -109,7 +112,9 @@ try {
   for (const [name, expected] of Object.entries(consoleCases)) {
     assert.deepEqual(await run(name), {value: expected}, name);
   }
-  assert.deepEqual(await run('predicates', 'repeat'), {value: [consoleCases.predicates, consoleCases.predicates]});
+  for (const name of ['predicates', 'computed-lists']) {
+    assert.deepEqual(await run(name, 'repeat'), {value: [consoleCases[name], consoleCases[name]]}, name);
+  }
   for (const [name, expected] of Object.entries(drawings)) {
     const response = await run(name);
     assert.ok(!response.error, response.error);
