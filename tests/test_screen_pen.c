@@ -6,20 +6,8 @@
 //  on the host against tests/fake_lcd.c, the same way test_screen_refresh.c
 //  does, and reads the canvas back with screen_gfx_get_point.
 //
-//  WHY THIS FILE EXISTS.  The reference already says what a wide pen is -- "a
-//  pen wider than one pixel draws by stamping a filled disc at each point
-//  along the line ... and round ends" -- and Berzerk's design section 7.1
-//  describes the same thing loosely, as "round caps that spill outside the
-//  stroke".  Read as a warning about overspill that reads as though the cap
-//  SQUARES the end off, and it does the opposite: `screen_gfx_line` stamps
-//  every offset satisfying `ox*ox + oy*oy <= r*r`, so a stroke is a stadium
-//  whose ends pinch to a single pixel.  Prose was never going to settle it;
-//  pixels do.
-//
-//  That cost a board session (B67).  Berzerk erased its man with one pen-8
-//  stroke inset by what the design called the cap radius, and the four corners
-//  of his 8 x 16 were never erased at all -- 17 of 128 pixels, every frame, so
-//  he dragged a trail in every direction.
+//  B67 exposed a gap between a wide stroke's rounded caps and the area
+//  needed to cover a rectangle. Check the painted pixels directly.
 //
 //  So both halves of the fact are pinned here: a wide pen is a disc, and
 //  **pen 3 is the one wide pen that is an exact square**, because its radius
@@ -116,7 +104,7 @@ void test_pen_3_is_an_exact_square_brush(void)
     }
 
     // And not one pixel more, so a rectangle built from it cannot spill onto
-    // whatever is next to it -- which is what Berzerk's walls need.
+    // whatever is next to it.
     for (int y = top - 3; y <= bottom + 3; y++)
     {
         TEST_ASSERT_FALSE_MESSAGE(inked(cx - 2, y), "pen 3 is wider than three");
@@ -126,11 +114,7 @@ void test_pen_3_is_an_exact_square_brush(void)
     TEST_ASSERT_FALSE_MESSAGE(inked(cx, bottom + 2), "pen 3's cap is longer than one");
 }
 
-// Three pen-3 strokes cover an 8 x 16 exactly, which is the geometry Berzerk's
-// eraser is built on: columns at +1, +4 and +6 of the box's left edge, run
-// from one row inside the top to one row inside the bottom.  Asserted here
-// rather than only in the game's own tests, because the game can only see the
-// strokes it asked for and this can see the pixels they made.
+// Three parallel pen-3 strokes must cover an 8 x 16 rectangle exactly.
 void test_three_pen_3_strokes_cover_an_8_by_16_exactly(void)
 {
     const int x0 = 100, y0 = 100;   // top-left of the box, screen pixels
@@ -167,11 +151,7 @@ void test_three_pen_3_strokes_cover_an_8_by_16_exactly(void)
 // P18 M2: the dashed pen.
 //
 // `setpendash n` puts the pen down on one point in every n along a stroke.
-// This is Dungeons of Daggorath's `VECTOR.ASM:VECT30` -- `DEC FADCNT / BNE
-// VECT40`, with FADCNT loaded from VCTFAD at the head of each vector -- so
-// the counter starts FULL and the first point plotted is index n - 1, not
-// index 0.  That off-by-one is the whole of the compatibility claim: get it
-// backwards and the fade is a pixel out of phase with the ROM's everywhere.
+// The counter starts at the period, so the first painted point has index n - 1.
 //
 // The spans below are hand-computed from that rule rather than read off the
 // implementation.
@@ -206,9 +186,8 @@ void test_a_dash_of_one_is_a_solid_stroke(void)
 // THE HAND-COMPUTED SPAN, on the Y-driving branch.  y = 100 to 120 is 21
 // points, indices 0..20.  With a period of 4 the counter reaches zero at
 // indices 3, 7, 11, 15 and 19 -- so y = 103, 107, 111, 115, 119, and nothing
-// else.  Note that neither end of the stroke is plotted: the ROM does not
-// special-case them and nor does this.
-void test_a_dashed_vertical_stroke_plots_the_roms_span(void)
+// else. Neither endpoint coincides with a painted point.
+void test_a_dashed_vertical_stroke_plots_every_fourth_point(void)
 {
     const int cx = 100, top = 100, bottom = 120;
     screen_gfx_line((float)cx, (float)top, (float)cx, (float)bottom, INK, false, 1, 4);
@@ -230,7 +209,7 @@ void test_a_dashed_vertical_stroke_plots_the_roms_span(void)
 // THE SAME RULE ON THE X-DRIVING BRANCH, which is a separate loop in
 // screen_gfx_line and could easily have been given the counter and not the
 // reset, or neither.
-void test_a_dashed_horizontal_stroke_plots_the_roms_span(void)
+void test_a_dashed_horizontal_stroke_plots_every_fourth_point(void)
 {
     const int cy = 100, left = 200, right = 220;
     screen_gfx_line((float)left, (float)cy, (float)right, (float)cy, INK, false, 1, 4);
@@ -251,8 +230,7 @@ void test_a_dashed_horizontal_stroke_plots_the_roms_span(void)
 
 // THE COUNTER STARTS AGAIN AT EACH STROKE, so a dashed figure is drawn the
 // same way whichever order its sides go down -- and, less obviously, so a
-// stroke of fewer than `dash` points draws nothing at all.  That is the ROM's
-// behaviour and it is what makes VCTFAD == $FF mean "invisible".
+// stroke of fewer than `dash` points draws nothing at all.
 void test_a_stroke_shorter_than_the_dash_period_draws_nothing(void)
 {
     const int cx = 100, top = 100, bottom = 102;   // three points
@@ -312,8 +290,8 @@ int main(void)
 
     // P18 M2: the dashed pen
     RUN_TEST(test_a_dash_of_one_is_a_solid_stroke);
-    RUN_TEST(test_a_dashed_vertical_stroke_plots_the_roms_span);
-    RUN_TEST(test_a_dashed_horizontal_stroke_plots_the_roms_span);
+    RUN_TEST(test_a_dashed_vertical_stroke_plots_every_fourth_point);
+    RUN_TEST(test_a_dashed_horizontal_stroke_plots_every_fourth_point);
     RUN_TEST(test_a_stroke_shorter_than_the_dash_period_draws_nothing);
     RUN_TEST(test_a_dashed_stroke_stores_fewer_pixels_than_a_solid_one);
     RUN_TEST(test_a_wide_dashed_pen_stamps_whole_discs);

@@ -10,8 +10,7 @@
 //
 //  M1 -- the full 41-phoneme inventory and the §8.3 transitions: every row
 //  sounds, the sibilants stay apart, stops close before they burst,
-//  diphthongs move, and the ten Berzerk words are rendered to .wav for the
-//  M1 listening gate (say-design.md §12).
+//  diphthongs move, and ten test words are rendered to .wav for listening.
 //
 //  M3 -- SpeechEngine, which is the same synthesizer made resumable so a
 //  refill IRQ can drive it. The load-bearing assertion is that the samples
@@ -243,8 +242,8 @@ void test_all_five_gate_vowels_render_to_wav(void)
 // M1: the inventory
 //==========================================================================
 
-// Turn a hand-typed phoneme string ("ih n t r uw d er") into frames, the way
-// `sayphonemes [ih n t r uw d er]` will. Everything is left at its table
+// Turn a hand-typed phoneme string ("k ae l ax n d er") into frames, the way
+// `sayphonemes [k ae l ax n d er]` will. Everything is left at its table
 // default: duration 0, voice pitch, unmarked stress.
 static int frames_from_string(const char *text, SpeechFrame *out, int max)
 {
@@ -423,58 +422,51 @@ void test_a_diphthong_moves(void)
 }
 
 //==========================================================================
-// The M1 deliverable: the ten Berzerk words, hand-typed as phonemes.
-//
-// The gate is a person listening and understanding them
-// (say-design.md §12); this test only proves each renders, is not silent
-// and does not clip. The transcriptions are the ones §11 gives, extended
-// to ten from berzerk-design.md §14.2's thirty-word ROM vocabulary.
+// Hand-transcribed test words for checking peak levels and intelligibility.
 //==========================================================================
 
 static const struct
 {
     const char *word;
     const char *phonemes;
-} berzerk_words[] = {
-    {"intruder", "ih n t r uw d er"},
-    {"alert", "ax l er t"},
-    {"humanoid", "hh y uw m ax n oy d"},
-    {"chicken", "ch ih k ax n"},
-    {"robot", "r ow b aa t"},
-    {"fight", "f ay t"},
-    {"escape", "ih s k ey p"},
-    {"destroy", "d ih s t r oy"},
-    {"shoot", "sh uw t"},
-    {"kill", "k ih l"},
+} test_words[] = {
+    {"river", "r ih v er"},
+    {"boat", "b ow t"},
+    {"cloud", "k l aw d"},
+    {"leaf", "l iy f"},
+    {"sand", "s ae n d"},
+    {"wave", "w ey v"},
+    {"sun", "s ah n"},
+    {"tree", "t r iy"},
+    {"rain", "r ey n"},
+    {"stone", "s t ow n"},
 };
 
-void test_ten_berzerk_words_render_to_wav(void)
+void test_words_render_to_wav(void)
 {
-    for (int i = 0; i < (int)(sizeof(berzerk_words) / sizeof(berzerk_words[0])); i++)
+    for (int i = 0; i < (int)(sizeof(test_words) / sizeof(test_words[0])); i++)
     {
-        int n = render_words(berzerk_words[i].phonemes);
-        TEST_ASSERT_GREATER_THAN_INT_MESSAGE(0, n, berzerk_words[i].word);
+        int n = render_words(test_words[i].phonemes);
+        TEST_ASSERT_GREATER_THAN_INT_MESSAGE(0, n, test_words[i].word);
 
         int16_t peak = peak_of(word_buf, 0, n);
-        TEST_ASSERT_GREATER_THAN_INT16_MESSAGE(3000, peak, berzerk_words[i].word);
-        TEST_ASSERT_LESS_THAN_INT16_MESSAGE(32767, peak, berzerk_words[i].word);
+        TEST_ASSERT_GREATER_THAN_INT16_MESSAGE(3000, peak, test_words[i].word);
+        TEST_ASSERT_LESS_THAN_INT16_MESSAGE(32767, peak, test_words[i].word);
 
         char path[64];
-        snprintf(path, sizeof(path), "speech_word_%s.wav", berzerk_words[i].word);
+        snprintf(path, sizeof(path), "speech_word_%s.wav", test_words[i].word);
         write_wav_mono16(path, word_buf, n, SPEECH_SAMPLE_RATE_HZ);
     }
 }
 
-// And the sentence the words are for, since a word list is not the thing
-// Berzerk says: "INTRUDER ALERT! INTRUDER ALERT!" ($2C4A). The pauses are
-// the sentence punctuation §5.1 will insert for `.` and `!`.
-void test_intruder_alert_renders_to_wav(void)
+// Render two phrases separated by a longer pause.
+void test_two_phrases_renders_to_wav(void)
 {
-    int n = render_words("ih n t r uw d er _ ax l er t _ _ ih n t r uw d er _ ax l er t");
+    int n = render_words("r ih v er _ s t ow n z _ _ p ey p er _ b ow t s");
     TEST_ASSERT_GREATER_THAN_INT(0, n);
     TEST_ASSERT_LESS_THAN_INT(WORD_SAMPLES, n); // the buffer was not the limit
     TEST_ASSERT_LESS_THAN_INT16(32767, peak_of(word_buf, 0, n));
-    write_wav_mono16("speech_intruder_alert.wav", word_buf, n, SPEECH_SAMPLE_RATE_HZ);
+    write_wav_mono16("speech_two_phrases.wav", word_buf, n, SPEECH_SAMPLE_RATE_HZ);
 }
 
 //==========================================================================
@@ -503,11 +495,11 @@ static int engine_queue_words(SpeechEngine *e, const char *phonemes)
 void test_the_refill_block_size_does_not_change_the_sound(void)
 {
     speech_engine_init(&g_engine, SPEECH_SAMPLE_RATE_HZ);
-    engine_queue_words(&g_engine, "ih n t r uw d er _ ax l er t");
+    engine_queue_words(&g_engine, "r ih v er _ s t ow n z");
     speech_engine_render(&g_engine, engine_a, ENGINE_SAMPLES);
 
     speech_engine_init(&g_engine, SPEECH_SAMPLE_RATE_HZ);
-    engine_queue_words(&g_engine, "ih n t r uw d er _ ax l er t");
+    engine_queue_words(&g_engine, "r ih v er _ s t ow n z");
     for (int i = 0; i < ENGINE_SAMPLES; i += SPEECH_BLOCK_FRAMES)
     {
         speech_engine_render(&g_engine, engine_b + i, SPEECH_BLOCK_FRAMES);
@@ -653,13 +645,13 @@ void test_the_pitch_knob_moves_the_fundamental(void)
 void test_the_speed_knob_scales_the_duration(void)
 {
     SpeechVoice v = {50, SPEECH_VOICE_NOMINAL, SPEECH_VOICE_NOMINAL, SPEECH_VOICE_NOMINAL};
-    int nominal = engine_length("ih n t r uw d er", &v);
+    int nominal = engine_length("k ae l ax n d er", &v);
 
     v.speed = 255; // as fast as the knob goes, just under twice
-    int fast = engine_length("ih n t r uw d er", &v);
+    int fast = engine_length("k ae l ax n d er", &v);
 
     v.speed = SPEECH_VOICE_NOMINAL / 2; // half as fast
-    int slow = engine_length("ih n t r uw d er", &v);
+    int slow = engine_length("k ae l ax n d er", &v);
 
     TEST_ASSERT_GREATER_THAN_INT(0, fast);
     // Within a block or two of the arithmetic: the closures a stop needs are
@@ -762,7 +754,7 @@ void test_the_refill_block_cost(void)
         {
             // Keep it talking: an idle engine costs nothing and would
             // measure nothing.
-            engine_queue_words(&g_engine, "ih n t r uw d er _ ax l er t");
+            engine_queue_words(&g_engine, "r ih v er _ s t ow n z");
         }
         speech_engine_render(&g_engine, engine_a, SPEECH_BLOCK_FRAMES);
         spoken++;
@@ -805,7 +797,7 @@ void test_the_refill_block_cost(void)
 void test_the_mixer_level_has_numbers_behind_it(void)
 {
     // The sentence the board test speaks.
-    int n = render_words("dh ax _ hh y uw m ax n oy d _ m ah s t _ n aa t _ ih s k ey p");
+    int n = render_words("dh ax _ m ao r n ih ng _ m ih s t _ hh ay d z _ dh ax _ r iy d z");
     TEST_ASSERT_GREATER_THAN_INT(0, n);
     int16_t sentence_peak = peak_of(word_buf, 0, n);
     double sentence_rms = rms_of(word_buf, n);
@@ -832,7 +824,7 @@ void test_the_mixer_level_has_numbers_behind_it(void)
     fprintf(f, "  gain   clipped   vs a note at volume 15\n");
 
     // Re-render the sentence, since `worst_peak` above reused the buffer.
-    n = render_words("dh ax _ hh y uw m ax n oy d _ m ah s t _ n aa t _ ih s k ey p");
+    n = render_words("dh ax _ m ao r n ih ng _ m ih s t _ hh ay d z _ dh ax _ r iy d z");
     for (int g4 = 4; g4 <= 32; g4 += (g4 < 12 ? 2 : 4))
     {
         double gain = g4 / 4.0;
@@ -932,8 +924,8 @@ int main(void)
     RUN_TEST(test_r_has_its_low_f3);
     RUN_TEST(test_a_stop_closes_before_it_bursts);
     RUN_TEST(test_a_diphthong_moves);
-    RUN_TEST(test_ten_berzerk_words_render_to_wav);
-    RUN_TEST(test_intruder_alert_renders_to_wav);
+    RUN_TEST(test_words_render_to_wav);
+    RUN_TEST(test_two_phrases_renders_to_wav);
     RUN_TEST(test_the_refill_block_size_does_not_change_the_sound);
     RUN_TEST(test_an_odd_request_size_does_not_change_the_sound_either);
     RUN_TEST(test_an_idle_engine_renders_digital_silence);

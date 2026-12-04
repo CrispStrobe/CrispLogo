@@ -133,6 +133,9 @@ extern "C"
     // Restore procedure execution state to a previously saved snapshot
     void proc_restore_execution_state(ProcExecSnapshot snapshot);
 
+    // Check the name on the opening TO line before collecting the body.
+    Result proc_validate_title(const char *line);
+
     // Parse and define a procedure from text: "to name :param ... body ... end"
     // Returns a Result - RESULT_NONE on success, RESULT_ERROR on failure
     Result proc_define_from_text(const char *text);

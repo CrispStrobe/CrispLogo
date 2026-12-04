@@ -9,8 +9,7 @@ and running the tests.
 - `core/` — the interpreter: lexer, evaluator, memory, and the primitives
 - `devices/` — device-specific code (`host/` for the desktop build,
   `picocalc/` for the real thing)
-- `logo/` — the Logo programs that ship on the device (games, demos, samples,
-  tools, themes, the `startup` file)
+- `logo/` — source for the device programs. The [image builder](scripts/package_device_image.py) selects the files that ship.
 - `reference/` — the language reference, error messages and documentation
 - `tests/` — unit tests (Unity), end-to-end scripts, and Logo test programs
 - `tools/` — host-side utilities, such as `mklfsimg`, the LittleFS image builder
@@ -19,27 +18,7 @@ and running the tests.
 
 ## Dependencies
 
-Install the following with [Homebrew](https://brew.sh/):
-
-```sh
-brew install cmake pandoc librsvg
-brew install --cask font-iosevka
-brew install --cask basictex
-```
-
-After installing BasicTeX, add the required LaTeX packages:
-
-```sh
-sudo tlmgr update --self
-sudo tlmgr install latexmk framed
-```
-
-> [!NOTE]
-> You may need to restart your terminal after installing BasicTeX for the TeX
-> commands to be available, or run `eval "$(/usr/libexec/path_helper)"`.
-
-Pandoc, librsvg and BasicTeX are only needed to produce the PDF reference
-manual in `dist.sh`; you can build and test the interpreter without them.
+The native presets use CMake, Ninja, Python 3 and a C compiler. On macOS you can install the build tools with `brew install cmake ninja python`. Firmware builds also use the Pico SDK and ARM toolchain described below.
 
 ## Visual Studio Code
 
@@ -103,7 +82,7 @@ Choose the preset for the board in your PicoCalc:
 
 - `pico2` — Raspberry Pi Pico 2 (offline)
 - `pico2w` — Raspberry Pi Pico 2 W (WiFi, `http://` only)
-- `pico+2w` — Pimoroni Pico Plus 2 W (WiFi + PSRAM, `https://`)
+- `pico+2w` — Pimoroni Pico Plus 2 W (WiFi + PSRAM, optional HTTPS)
 
 ```sh
 cmake --preset=pico2w
@@ -113,10 +92,25 @@ cmake --build --preset=pico2w
 This produces `build-pico2w/pico-logo.uf2`, which you can flash with
 `picotool` or by copying it onto the Pico's USB mass-storage device.
 
-Each preset also sets the two capability flags the networking code is tiered
-on: `LOGO_HAS_WIFI` (a radio — WiFi, DNS, NTP, ping, plain `http://`) and
-`LOGO_HAS_TLS` (PSRAM — `https://`, because mbedTLS's handshake heap lives
-there).
+Both wireless presets support plain HTTP. The default firmware carries no
+CA certificates. An HTTPS request on a wireless board without configured
+trust roots reports `I can't run https on this device` before connecting.
+
+To enable HTTPS on the Pimoroni Pico Plus 2 W, supply a PEM file containing
+the public CA certificates you intend to trust and can distribute with
+your firmware. The TLS handshake uses the board's PSRAM.
+
+```sh
+cmake --preset=pico+2w -DLOGO_TLS_CA_BUNDLE=/absolute/path/to/roots.pem
+cmake --build --preset=pico+2w
+```
+
+Keep private keys and annotations out of that file. The generator validates
+each certificate and embeds only the selected public roots. Rebuild after
+changing the PEM. To return an existing build directory to the default,
+configure it with `-DLOGO_TLS_CA_BUNDLE=` and rebuild. With HTTPS enabled
+the client requires a trusted chain and verifies the hostname. This board
+configuration does not check certificate validity dates against wall time.
 
 ## Scripts
 
@@ -130,12 +124,9 @@ Flashes the Pico firmware over SWD, using `openocd` under the hood.
 
 ### dist.sh
 
-Builds the release files — a UF2 per board, the `logo.img` filesystem image,
-and the PDF reference manual — into a `dist` directory.
+Run `./dist.sh` to create `dist/pico-logo-example-sources.zip`. It contains the reviewed Logo programs and their MIT license. Only Python 3 is required. Changes to a program's bytes must pass the [device source inventory](scripts/package_device_image.py) before packaging.
 
-```sh
-./dist.sh
-```
+Run `./dist.sh --device` to also create the three board-specific UF2 files and `dist/logo.img` for local installation. This command clears any cached CA bundle for each preset. Use the individual preset commands above to build with your own trust roots. Firmware has additional runtime and wireless terms. The [image-only command](docs/EXAMPLE-PROVENANCE.md#building-the-curated-device-filesystem) works without the Pico SDK. Each invocation replaces the previous contents of `dist/`.
 
 ## House rules
 
@@ -166,5 +157,21 @@ same list for agent sessions.
   [`reference/Pico_Logo_Reference.md`](reference/Pico_Logo_Reference.md); a
   change to behaviour is a change to that manual too.
 
-CI runs the unit tests, the end-to-end scripts, all three firmware builds, and
-a reference link check on every pull request.
+## Continuous integration
+
+For changes to code and build inputs, CI runs the host tests and package checks
+on pull requests and pushes to `main`. The reference manual is compiled into
+HELP, and third-party notices are included in packages. Changes under
+`reference/` or `third_party/` therefore count as build inputs. The host job
+also checks changes to the pinned example-source ZIP used for byte comparison.
+Ordinary Markdown and other files under `docs/` skip these builds. A separate
+workflow checks reference anchors when the manual, checker or its workflow changes.
+
+Firmware and browser qualification run automatically on matching pushes to
+`main`. On a pull request with matching files, use `ci:firmware` for all three
+boards, `ci:browser` for the standalone browser, or `ci:full` for both. Adding a
+label starts its selected jobs without interrupting an existing code run. To
+qualify a documentation-only branch or repeat qualification on a chosen ref,
+use **Run workflow** in **CI** (host and firmware) or **Standalone browser
+qualification**. Push in batches and fold small related PRs into one so the
+shared runner pool stays available.

@@ -130,124 +130,44 @@ static Result prim_until(Evaluator *eval, int argc, Value *args)
     return eval_push_until(eval, args[0].as.node, args[1].as.node);
 }
 
-// Helper to evaluate a word or list to get a number
-// If the value is a word that looks like a number, use it directly
-// If the value is a list, run it and expect a number output
-static Result eval_to_number(Evaluator *eval, Value v, float *out)
+// Evaluate one start, limit or step in the caller's scope.
+static Result eval_for_bound(Evaluator *eval, Node member, float *out)
 {
-    // First, try to interpret directly as a number
-    if (value_to_number(v, out))
-    {
+    if (mem_is_word(member) && value_to_number(value_word(member), out))
         return result_none();
-    }
-    
-    // If it's a list, run it to get a number
-    if (value_is_list(v))
+
+    // The loop still needs the value. A reporter here is never a tail call.
+    Result r = eval_run_value_expr(eval, member, false);
+    if (r.status == RESULT_NONE)
     {
-        Result r = eval_run_list_expr(eval, v.as.node);
-        if (r.status == RESULT_ERROR)
-        {
-            return r;
-        }
-        if (r.status != RESULT_OK)
-        {
-            return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(v));
-        }
-        if (!value_to_number(r.value, out))
-        {
-            return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(r.value));
-        }
-        return result_none();
+        Value input = mem_is_word(member) ? value_word(member) : value_list(member);
+        return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(input));
     }
-    
-    // Not a number and not a list
-    return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(v));
+    if (r.status != RESULT_OK)
+        return r;
+    if (!value_to_number(r.value, out))
+        return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(r.value));
+    return result_none();
 }
 
-// for forcontrol instructionlist
-// forcontrol is [varname start limit] or [varname start limit step]
-// Runs instructionlist repeatedly with varname set to start, start+step, ...
-// Loop ends when (current - limit) has same sign as step
-static Result prim_for(Evaluator *eval, int argc, Value *args)
+static Result start_for_loop(Evaluator *eval, const Node *members, size_t count,
+                             Value control, Node body)
 {
-    UNUSED(argc);
-    REQUIRE_LIST(args[0]);
-    REQUIRE_LIST(args[1]);
-
-    Node forcontrol = mem_first_cell(args[0].as.node);
-    Node body = args[1].as.node;
-
-    // Parse forcontrol: [varname start limit] or [varname start limit step]
-    // Count elements
-    int count = 0;
-    Node temp = forcontrol;
-    while (!mem_is_nil(temp))
+    float bounds[3];
+    for (size_t i = 1; i < count; i++)
     {
-        count++;
-        temp = mem_next_cell(temp);
-    }
-    
-    if (count < 3 || count > 4)
-    {
-        return result_error_arg(ERR_TOO_FEW_ITEMS_LIST, NULL, value_to_string(args[0]));
-    }
-    
-    // Extract elements
-    Node elem1 = mem_car(forcontrol);
-    Node rest1 = mem_next_cell(forcontrol);
-    Node elem2 = mem_car(rest1);
-    Node rest2 = mem_next_cell(rest1);
-    Node elem3 = mem_car(rest2);
-    Node rest3 = mem_next_cell(rest2);
-    
-    // First element must be a word (variable name)
-    if (!mem_is_word(elem1))
-    {
-        return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(args[0]));
-    }
-    const char *varname = mem_word_ptr(elem1);
-    
-    // Evaluate start value
-    Value start_val = mem_is_word(elem2) ? value_word(elem2) : value_list(elem2);
-    float start;
-    Result r = eval_to_number(eval, start_val, &start);
-    if (r.status == RESULT_ERROR)
-    {
-        return r;
-    }
-    
-    // Evaluate limit value
-    Value limit_val = mem_is_word(elem3) ? value_word(elem3) : value_list(elem3);
-    float limit;
-    r = eval_to_number(eval, limit_val, &limit);
-    if (r.status == RESULT_ERROR)
-    {
-        return r;
-    }
-    
-    // Evaluate step (optional)
-    float step;
-    bool has_explicit_step = !mem_is_nil(rest3);
-    if (has_explicit_step)
-    {
-        Node elem4 = mem_car(rest3);
-        Value step_val = mem_is_word(elem4) ? value_word(elem4) : value_list(elem4);
-        r = eval_to_number(eval, step_val, &step);
-        if (r.status == RESULT_ERROR)
-        {
+        Result r = eval_for_bound(eval, members[i], &bounds[i - 1]);
+        if (r.status != RESULT_NONE)
             return r;
-        }
-        if (step == 0.0f)
-        {
-            return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(args[0]));
-        }
     }
-    else
-    {
-        // Default step: 1 or -1 depending on direction
-        step = (limit >= start) ? 1.0f : -1.0f;
-    }
-    
+
+    float start = bounds[0];
+    float limit = bounds[1];
+    float step = count == 4 ? bounds[2] : (limit >= start ? 1.0f : -1.0f);
+    if (step == 0.0f)
+        return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(control));
+
+    const char *varname = mem_word_ptr(members[0]);
     // Save original variable state for restoration after the loop
     // This implements the "local to the for loop" semantics
     Value saved_value;
@@ -266,6 +186,36 @@ static Result prim_for(Evaluator *eval, int argc, Value *args)
     
     return eval_push_for(eval, varname, start, limit, step, body,
                          saved_value, had_value, in_procedure);
+}
+
+
+// for [varname start limit (step)] instructionlist
+static Result prim_for(Evaluator *eval, int argc, Value *args)
+{
+    UNUSED(argc);
+    REQUIRE_LIST(args[0]);
+    REQUIRE_LIST(args[1]);
+
+    // A bound can call user code and change the original control list.
+    // Capture the operands before evaluating any of them.
+    Node members[4];
+    size_t count = 0;
+    Node cell = mem_first_cell(args[0].as.node);
+    while (!mem_is_nil(cell) && count < 4)
+    {
+        members[count++] = mem_car(cell);
+        cell = mem_next_cell(cell);
+    }
+    if (count < 3 || !mem_is_nil(cell))
+        return result_error_arg(ERR_TOO_FEW_ITEMS_LIST, NULL, value_to_string(args[0]));
+    if (!mem_is_word(members[0]))
+        return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(args[0]));
+
+    MemGcRootScope scope;
+    mem_gc_roots_push(&scope, members, count);
+    Result r = start_for_loop(eval, members, count, args[0], args[1].as.node);
+    mem_gc_roots_pop(&scope);
+    return r;
 }
 
 

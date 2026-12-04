@@ -846,6 +846,23 @@ void test_proc_define_from_text_error_no_name(void)
     TEST_ASSERT_EQUAL(ERR_NOT_ENOUGH_INPUTS, result_get_error_code(r));
 }
 
+void test_proc_define_from_text_requires_name_on_title_line(void)
+{
+    const char *sources[] = {
+        "to\nend",
+        "  To \t\r\nborrowed\nend",
+        "TO ; no name\nborrowed\nend",
+    };
+    for (size_t i = 0; i < sizeof(sources) / sizeof(sources[0]); i++)
+    {
+        Result r = proc_define_from_text(sources[i]);
+        TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+        TEST_ASSERT_EQUAL(ERR_NOT_ENOUGH_INPUTS, result_get_error_code(r));
+        TEST_ASSERT_FALSE(proc_exists("end"));
+        TEST_ASSERT_FALSE(proc_exists("borrowed"));
+    }
+}
+
 void test_proc_define_from_text_error_redefine_primitive(void)
 {
     // Cannot redefine primitives
@@ -2560,6 +2577,7 @@ int main(void)
     RUN_TEST(test_proc_define_from_text_with_comparison);
     RUN_TEST(test_proc_define_from_text_error_not_to);
     RUN_TEST(test_proc_define_from_text_error_no_name);
+    RUN_TEST(test_proc_define_from_text_requires_name_on_title_line);
     RUN_TEST(test_proc_define_from_text_error_redefine_primitive);
     RUN_TEST(test_proc_define_from_text_quoted_word);
     RUN_TEST(test_proc_define_from_text_preserves_comments);

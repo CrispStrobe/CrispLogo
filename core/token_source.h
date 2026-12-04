@@ -61,6 +61,9 @@ extern "C"
     // Initialize a token source from a Node list
     void token_source_init_list(TokenSource *ts, Node list);
 
+    // Evaluate a list normally, or expose a single word followed by EOF.
+    void token_source_init_expression(TokenSource *ts, Node input);
+
     // Get the next token (advances position)
     Token token_source_next(TokenSource *ts);
 

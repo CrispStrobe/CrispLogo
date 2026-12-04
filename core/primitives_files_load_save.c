@@ -111,6 +111,9 @@ static Result prim_load(Evaluator *eval, int argc, Value *args)
         // Handle procedure definitions
         if (!in_procedure_def && repl_line_starts_with_to(line))
         {
+            result = proc_validate_title(line);
+            if (result.status == RESULT_ERROR)
+                break;
             in_procedure_def = true;
             proc_len = 0;
         }

@@ -343,9 +343,7 @@ static Result prim_show(Evaluator *eval, int argc, Value *args)
     return result_none();
 }
 
-// type object - prints object without newline
-// Outermost brackets of lists are not printed.
-// Spaces are not printed between the inputs.
+// Concatenate the PRINT representation of each input on the same line.
 static Result prim_type(Evaluator *eval, int argc, Value *args)
 {
     UNUSED(eval);

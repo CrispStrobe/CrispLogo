@@ -1320,11 +1320,8 @@ static Result prim_restorepalette(Evaluator *eval, int argc, Value *args)
 // Shape primitives
 //==========================================================================
 
-// A shape is one thing however it was made -- a rectangle of palette
-// indices 8 to 32 pixels a side, written here or captured by `snapsh`.
-// Logo sees it as one word a row, two hex digits a pixel: `ff` is
-// transparent, `fe` is the wearing turtle's pen colour, and every other
-// value is the colour number it looks like.
+// PUTSH and SNAPSH share the same indexed costume store. GETSH converts a
+// row back to hex. FE selects pen ink and FF skips the destination pixel.
 static const char shape_hex[] = "0123456789abcdef";
 
 // Value of one hex digit, or -1

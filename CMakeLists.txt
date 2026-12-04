@@ -198,6 +198,14 @@ endif()
 # KB, transiently) is routed to PSRAM (see tls_heap.c); boards with a radio but
 # no PSRAM (e.g. Pico 2 W) can do WiFi + plain HTTP but not HTTPS. Implies WiFi.
 option(LOGO_HAS_TLS "Enable TLS/HTTPS support (requires WiFi and PSRAM)" OFF)
+set(LOGO_TLS_CA_BUNDLE "" CACHE FILEPATH "Builder-supplied PEM file of public CA certificates")
+if(LOGO_HAS_TLS AND NOT LOGO_TLS_CA_BUNDLE)
+    message(STATUS "HTTPS disabled: set LOGO_TLS_CA_BUNDLE to supply trusted CA certificates")
+    set(LOGO_HAS_TLS OFF)
+endif()
+if(LOGO_TLS_CA_BUNDLE AND NOT LOGO_HAS_TLS)
+    message(FATAL_ERROR "LOGO_TLS_CA_BUNDLE needs a TLS-capable preset with LOGO_HAS_TLS enabled")
+endif()
 if(LOGO_HAS_TLS)
     if(NOT LOGO_HAS_WIFI)
         message(FATAL_ERROR "LOGO_HAS_TLS requires LOGO_HAS_WIFI")
@@ -335,11 +343,22 @@ endif()
 
 # Link TLS libraries only when HTTPS is enabled (PSRAM boards).
 if(LOGO_HAS_TLS)
-    # HTTPS: TLS transport (mbedTLS via lwIP altcp) plus the bundled CA roots.
+    # Generate in the build tree. Rebuild if either the selected PEM or
+    # the generator changes. No host trust store is read implicitly.
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    set(ca_source "${CMAKE_CURRENT_BINARY_DIR}/ca_certs.c")
+    set(ca_generator "${CMAKE_CURRENT_SOURCE_DIR}/devices/picocalc/tools/gen_ca_certs.py")
+    add_custom_command(
+        OUTPUT "${ca_source}"
+        COMMAND "${Python3_EXECUTABLE}" "${ca_generator}" "${LOGO_TLS_CA_BUNDLE}" "${ca_source}"
+        DEPENDS "${ca_generator}" "${LOGO_TLS_CA_BUNDLE}"
+        VERBATIM
+    )
+
     # pico_mbedtls sets MBEDTLS_CONFIG_FILE=pico_mbedtls_config.h, which in turn
     # #includes our devices/picocalc/mbedtls_config.h from the include path above.
     target_sources(pico-logo PRIVATE
-        devices/picocalc/ca_certs.c
+        "${ca_source}"
         devices/picocalc/tls_heap.c
     )
     target_link_libraries(pico-logo
@@ -520,18 +539,6 @@ if(BUILD_FOR_HOST)
     if(DEFINED LOGO_EDITOR_BUFFER_SIZE)
         target_compile_definitions(logo_core PUBLIC LOGO_EDITOR_BUFFER_SIZE=${LOGO_EDITOR_BUFFER_SIZE})
     endif()
-
-    # mklfsimg: build a LittleFS backup image from a host directory tree. Only
-    # needs the shared backup code + littlefs, all bundled in logo_devices.
-    add_executable(mklfsimg
-        tools/mklfsimg.c
-        tools/mklfsimg_lib.c
-    )
-    target_link_libraries(mklfsimg logo_devices)
-    target_include_directories(mklfsimg PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}
-        ${CMAKE_CURRENT_SOURCE_DIR}/tools
-    )
 endif()
 
 # ============================================================================
@@ -701,6 +708,18 @@ endif()
 # Reusable serial sessions are hosted code only. Firmware keeps its existing
 # entry point and memory layout. Consumers explicitly link this target.
 if(BUILD_FOR_HOST OR BUILD_TESTING)
+    # mklfsimg: build a LittleFS backup image from a host directory tree. Only
+    # needs the shared backup code + littlefs, all bundled in logo_devices.
+    add_executable(mklfsimg
+        tools/mklfsimg.c
+        tools/mklfsimg_lib.c
+    )
+    target_link_libraries(mklfsimg logo_devices)
+    target_include_directories(mklfsimg PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/tools
+    )
+
     add_library(logo_session
         devices/host/host_session.c
         devices/host/host_batch.c

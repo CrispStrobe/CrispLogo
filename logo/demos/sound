@@ -143,19 +143,13 @@ end
 ; (Each play starts fresh at t120 o4 l4 v12, so every list restates
 ; its tempo and volume.)
 ;--------------------------------------------------------------------------
-to odemelody
-  (play [0 4] [t140 v15 o4 e e f g g f e d c c d e e. 8d 2d])
-  (play [0 4] [t140 v15 o4 e e f g g f e d c c d e d. 8c 2c])
-end
-
-to odebass
-  (play [1 5] [t140 v13 o2 l2 c g c g c g c g])
-  (play [1 5] [t140 v13 o2 l2 c g c g c g g c])
-end
-
-to odedrums
-  ; One bar: thump (low noise) on 1 and 3, tick-tick (high noise) on 2 and 4.
-  repeat 8 [(play [3 7] [t140 v10 o3 4g o8 8c 8c o3 4g o8 8c 8c])]
+; Original four-bar piece for this fork. Copyright 2026 CrispStrobe contributors.
+; SPDX-License-Identifier: MIT
+to signalround
+  (play [0 4] [t128 o4 l8 d a r f 4e 4a  g e 4d 4r 4f])
+  (play [0 4] [t128 o4 l8 b g 4e 8r d 4a  f e 4d 2r])
+  (play [1 5] [t128 o2 l4 d r a c3  g r d r  e b r g  d r 2d])
+  repeat 4 [(play [3 7] [t128 o3 l4 g r o7 8c 8c 4r])]
 end
 
 to finale
@@ -164,8 +158,8 @@ to finale
   (setwave [0 4] "pulse 25)  setenv [0 4] [3 30 12 90]    ; lead
   setwave [1 5] "triangle    setenv [1 5] [5 0 15 60]     ; bass
   setwave [3 7] "white       setenv [3 7] [0 60 5 60]     ; drums
-  odemelody odebass odedrums
-  pr [] pr [Ode to Joy is playing... and this printed immediately!]
+  signalround
+  pr [] pr [The signal round is playing while Logo prints this line.]
   quietdown
 end
 

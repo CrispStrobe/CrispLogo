@@ -1,0 +1,88 @@
+{
+  "sourceRevision": "25cf9091d9f6521bb9f1c1460424b331116ec87b",
+  "sourceTree": "67c68da7ee5fc640e0ba1359ec43959ff6171890",
+  "picoSdkVersion": "2.3.0",
+  "picoSdkCommit": "98a542c1a62fb549ffb5d66a3e5892b06276b670",
+  "picoSdkSubmodules": {
+    "lib/btstack": "075a0780f0fad7ff67d58ac19f46e8953656a752",
+    "lib/cyw43-driver": "055d64274b014dd7b1c2fc94d26e8a18face7124",
+    "lib/lwip": "77dcd25a72509eb83f72b033d219b1d40cd8eb95",
+    "lib/mbedtls": "0bebf8b8c7f07abe3571ded48a11aa907a1ffb20",
+    "lib/mbedtls/framework": "dff9da04438d712f7647fd995bc90fadd0c0e2ce",
+    "lib/tinyusb": "86ad6e56c1700e85f1c5678607a762cfe3aa2f47"
+  },
+  "armGcc": "14.2.1 20241119 (Debian 15:14.2.rel1-1)",
+  "picotoolVersion": "2.3.0",
+  "hardwareExecuted": false,
+  "presets": {
+    "pico2": {
+      "family": "rp2350-arm-s",
+      "picoBoard": "pico2",
+      "sdkVersionFromImage": "2.3.0",
+      "images": {
+        "elf": {
+          "size": 4076836,
+          "sha256": "a5290460ac594094977a75ea396276a1f212e7782c262773f236ab1a2f5c94a4"
+        },
+        "uf2": {
+          "size": 1060352,
+          "sha256": "74ca5c83c35b3e68afd229989de4bcac4f7d77a46ba20d9eca847ef5979e6456"
+        },
+        "bin": {
+          "size": 529680,
+          "sha256": "50648d7bed153dd4f64bbbdeb93e23d8e4c27cd8edfbf81853094832b5e0bdf5"
+        },
+        "hex": {
+          "size": 1489956,
+          "sha256": "319b8cf148885b2cab51ecaa14b1de08b645784755de35054a4fee78018ee3ed"
+        }
+      }
+    },
+    "pico2w": {
+      "family": "rp2350-arm-s",
+      "picoBoard": "pico2_w",
+      "sdkVersionFromImage": "2.3.0",
+      "images": {
+        "elf": {
+          "size": 5405960,
+          "sha256": "1290fcc219fbed37cc09284af40337bf03348529756f71c9a20b6764adea89dc"
+        },
+        "uf2": {
+          "size": 1711104,
+          "sha256": "b82d691c71cde143f1e9cda3434f98b43397d02f8f64ff7b530ee1a235c1d71e"
+        },
+        "bin": {
+          "size": 855256,
+          "sha256": "cfcd728f97d9e379a84814de3fe82a39cdc0f0f4b27344133a41f4761b6ee86c"
+        },
+        "hex": {
+          "size": 2405717,
+          "sha256": "c15461a6d07ebbe66a571b1e8aeb1b2c7a2571cf38d947cef4a08a8b95a6cd2a"
+        }
+      }
+    },
+    "pico+2w": {
+      "family": "rp2350-arm-s",
+      "picoBoard": "pimoroni_pico_plus2_w_rp2350",
+      "sdkVersionFromImage": "2.3.0",
+      "images": {
+        "elf": {
+          "size": 6761432,
+          "sha256": "6d9fba229b50b4ca51de9a200506e55626f6bc99742b67493f9fc3246588b0d9"
+        },
+        "uf2": {
+          "size": 1966080,
+          "sha256": "ea8a072107db032f829f1c09b3863f98eee1500ad3326371f9f55e241b0ffa76"
+        },
+        "bin": {
+          "size": 982744,
+          "sha256": "5352ae6cdc50cd31d2c547a5f5bcddfcec19f3d2493ba3cb7ef35c64c374a3fa"
+        },
+        "hex": {
+          "size": 2764302,
+          "sha256": "2ce10d036e5fa710ad8a49cb9943a3488a5971d46eca701b976316fcc8a9a73d"
+        }
+      }
+    }
+  }
+}
