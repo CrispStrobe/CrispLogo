@@ -40,6 +40,9 @@ jobs:
       - name: Verify explicit host execution
         run: python3 tests/test_host_cli.py build-host/logo
 
+      - name: Run pinned PLE programs through the native file CLI
+        run: node --test tests/test_ple_native.mjs
+
       - name: Verify minimal Linux host packaging
         run: python3 tests/test_package_host.py --binary build-host/logo -v
 

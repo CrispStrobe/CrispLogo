@@ -3,6 +3,7 @@
 // Build first, then: node --test tests/test_wasm_adapter.mjs
 // PICO_LOGO_RUNTIME may point to a relocated runtime directory.
 import test from 'node:test';
+import {checkPleFixtures} from './ple_fixtures.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -229,4 +230,12 @@ test('bounded heap allocation fails without growing or corrupting later executio
   assert.equal(h.run('print 42').stdout, '42\n');
   h.destroy();
   assert.equal(h.module._logo_wasm_eval(0, 0, 0, 0), 6);
+});
+
+test('pinned PLE fixtures through the compiled WASM session', async t => {
+  const h = await host(t);
+  await checkPleFixtures(t, (_path, bytes) => {
+    const result = h.run(bytes.toString('utf8'));
+    return {status: result.result.status, stdout: result.stdout, stderr: result.stderr, sourceLabel: '<browser>'};
+  });
 });
