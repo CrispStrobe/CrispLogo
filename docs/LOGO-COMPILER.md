@@ -47,6 +47,7 @@ programs. A turtle command requires a drawing callback.
 | Procedures | Definitions precede top-level executable statements. Required parameters, forward calls between those definitions, and bounded recursion. Names and variable bindings are ASCII case-insensitive. |
 | Variables | `:name`, literal-name `MAKE` and `LOCAL`. A procedure can read or update the nearest binding in a caller. Globals and locals preserve their different initial binding behavior. |
 | Values | Finite decimal literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
+| Literal lists | Empty and nested single-line lists are immutable values. They can be passed, returned, stored in variables, printed and compared structurally. Within a list, `007`, `:name` and `"word` retain their exact spelling. |
 | Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus within the limits below, grouped expressions and `REPCOUNT`. |
 | Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, `IF` and `REPEAT` with literal instruction blocks. Nested loops and calls preserve the current repeat counter. |
 | Turtle | `FORWARD/FD`, `BACK/BK`, `RIGHT/RT`, `LEFT/LT`, `PENUP/PU`, `PENDOWN/PD`. Coordinates start at the origin, heading north, pen down. |
@@ -54,7 +55,7 @@ programs. A turtle command requires a drawing callback.
 Write each instruction, including its block or grouped expression, on one
 physical line. A procedure occupies a `TO` title line, body lines and a separate
 `END` line. Multiple commands can share a body line. The frontend rejects
-computed instruction lists, general list data, `RUN`, workspace mutation,
+computed instruction lists, list construction and mutation primitives, `RUN`, workspace mutation,
 file loading, optional inputs, general explicit-arity calls, escaped words and
 bare N-exponent literals. The interpreter can execute the broader dialect.
 `logoc` reports the authored filename, one-based line and byte column for
@@ -77,14 +78,26 @@ Resource exhaustion produces a diagnostic.
 
 ## Shipped example coverage
 
-The curated archive has eleven Logo programs and the MIT license. The first
-C99 pilot at `fda4e14` rejected all eleven. In particular, the complete
-[portable hello program](../examples/portable/hello.lgo) consists of
-`print [Hello from Pico Logo]` and requires a literal list. The next
-frontend slice admits immutable literal list data, preserving the spelling
-of each atom and the distinction between nested data and instruction
-blocks. The acceptance test uses the reviewed ZIP bytes. Reproduce the
-complete admission inventory with `python3 scripts/audit_compiler_examples.py`.
+The curated archive has eleven Logo programs and the MIT license. All eleven
+were refused by the first C99 pilot at `fda4e14`. The [literal list
+implementation](https://github.com/CrispStrobe/pico-logo/pull/21) compiles
+the shipped hello program from unchanged archive bytes. Its native executable
+and standalone application Wasm both print `Hello from Pico Logo`. The
+[example audit](qualification/2026-12-04-compiler-lists.md) records a first
+diagnostic for each of the other ten programs. Reproduce the inventory with
+`python3 scripts/audit_compiler_examples.py` after building the host tools.
+
+```logo
+make "message [Hello from Pico Logo]
+print :message
+print [007 [a b] :message]
+```
+
+This prints `Hello from Pico Logo` and then `007 [a b] :message`. The nested
+brackets survive, the leading zeroes survive, and the colon inside the data
+list is literal. In `REPEAT 2 [print :message]` the bracketed instruction
+body is compiled as code. List storage lives for the lifetime of the generated
+program, so returning a literal list from a procedure leaves its elements valid.
 
 ## Embedding generated code
 
