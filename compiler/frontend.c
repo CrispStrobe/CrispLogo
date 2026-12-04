@@ -1,0 +1,397 @@
+// Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
+#include "compiler.h"
+#include "core/lexer.h"
+#include "core/primitives.h"
+#include "core/repl.h"
+
+#include <math.h>
+#include <setjmp.h>
+#include <stdlib.h>
+#include <string.h>
+
+// A parse error abandons the entire tree. The parser owns no allocations.
+// Keeping each physical line separate also prevents a missing input at EOL
+// from consuming the next batch instruction.
+typedef struct {
+    LcProgram *program;
+    const char *filename;
+    FILE *errors;
+    jmp_buf failed;
+    Lexer lexer;
+    Token token;
+    unsigned line;
+    int proc;
+    char buffer[REPL_MAX_LINE_LENGTH];
+} Parser;
+
+static unsigned column(const Parser *p, Token token)
+{
+    return (unsigned)(token.start - p->buffer) + 1;
+}
+
+static void fail_at(Parser *p, Token token, const char *reason)
+{
+    fprintf(p->errors, "%s:%u:%u: %s", p->filename, p->line, column(p, token), reason);
+    if (token.length)
+        fprintf(p->errors, " (%.*s)", (int)token.length, token.start);
+    fputc('\n', p->errors);
+    longjmp(p->failed, 1);
+}
+
+static void advance(Parser *p)
+{
+    p->token = lexer_next_token(&p->lexer);
+}
+
+static bool ascii_letter(char c)
+{
+    return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+}
+
+static char lower(char c)
+{
+    return c >= 'A' && c <= 'Z' ? (char)(c - 'A' + 'a') : c;
+}
+
+static bool keyword(Token token, const char *name)
+{
+    if (token.type != TOKEN_WORD || token.length != strlen(name))
+        return false;
+    for (size_t i = 0; i < token.length; ++i)
+        if (lower(token.start[i]) != name[i])
+            return false;
+    return true;
+}
+
+static void copy_text(Parser *p, Token token, size_t skip, bool binding, char *dest)
+{
+    size_t len = token.length - skip;
+    if (len >= LC_MAX_TEXT)
+        fail_at(p, token, "word exceeds compiler capacity");
+    if (binding && (!len || !ascii_letter(token.start[skip])))
+        fail_at(p, token, "expected a name starting with an ASCII letter");
+    for (size_t i = 0; i < len; ++i) {
+        char c = token.start[skip + i];
+        if (binding && !(ascii_letter(c) || (c >= '0' && c <= '9') || c == '_' || c == '.'))
+            fail_at(p, token, "unsupported character in binding name");
+        if ((unsigned char)c < ' ' || (unsigned char)c > '~' || c == '\\' || c == '|')
+            fail_at(p, token, "escaped or non-ASCII words are outside the compiler pilot");
+        dest[i] = binding ? lower(c) : c;
+    }
+    dest[len] = '\0';
+}
+
+static int find_proc(const LcProgram *program, const char *name)
+{
+    for (int i = 0; i < program->proc_count; ++i)
+        if (strcmp(program->procs[i].name, name) == 0)
+            return i;
+    return -1;
+}
+
+static int add_node(Parser *p, Token token, LcOp op)
+{
+    if (p->program->node_count >= LC_MAX_NODES)
+        fail_at(p, token, "compiler operation limit exceeded");
+    int index = ++p->program->node_count;
+    LcNode *node = &p->program->nodes[index];
+    node->op = op;
+    node->line = p->line;
+    node->column = column(p, token);
+    return index;
+}
+
+static void check_depth(Parser *p, unsigned depth)
+{
+    if (depth > LC_MAX_DEPTH)
+        fail_at(p, p->token, "compiler nesting limit exceeded");
+}
+
+typedef struct {
+    const char *name;
+    LcOp op;
+    int arity;  // expression inputs, excluding literal name and block operands
+    bool command;
+} Builtin;
+
+static const Builtin builtins[] = {
+    {"sum", LC_ADD, 2, false}, {"difference", LC_SUB, 2, false},
+    {"product", LC_MUL, 2, false}, {"quotient", LC_DIV, 2, false},
+    {"repcount", LC_REPCOUNT, 0, false},
+    {"print", LC_PRINT, 1, true}, {"pr", LC_PRINT, 1, true},
+    {"make", LC_MAKE, 1, true}, {"local", LC_LOCAL, 0, true},
+    {"output", LC_OUTPUT, 1, true}, {"op", LC_OUTPUT, 1, true},
+    {"stop", LC_STOP, 0, true}, {"if", LC_IF, 1, true},
+    {"repeat", LC_REPEAT, 1, true}
+};
+
+static const Builtin *lookup(Token token)
+{
+    for (size_t i = 0; i < sizeof builtins / sizeof *builtins; ++i)
+        if (keyword(token, builtins[i].name))
+            return &builtins[i];
+    return NULL;
+}
+
+static int expression(Parser *p, int min_precedence, unsigned depth, bool tail);
+static int statements(Parser *p, bool in_block, unsigned depth);
+
+// 'tail' is propagated only to the first primary of an OUTPUT input. The
+// evaluator can reuse a self-call's frame there before it sees a following
+// infix operator. Inputs to ordinary calls, grouped expressions, and the
+// right-hand operand of an infix operator are evaluated outside that context.
+static int call(Parser *p, bool command, unsigned depth, bool tail)
+{
+    Token token = p->token;
+    int arity, callee = -1;
+    LcOp op;
+    const Builtin *builtin = lookup(token);
+    if (builtin) {
+        if (command != builtin->command)
+            fail_at(p, token, command ? "expected a command" : "expected a reporter");
+        op = builtin->op;
+        arity = builtin->arity;
+    } else {
+        char name[LC_MAX_TEXT];
+        copy_text(p, token, 0, true, name);
+        callee = find_proc(p->program, name);
+        if (callee < 0)
+            fail_at(p, token, "unsupported or unknown procedure");
+        if (callee == p->proc && (command || tail))
+            fail_at(p, token, "direct self-call in command or OUTPUT tail position is outside the compiler pilot");
+        op = LC_CALL;
+        arity = p->program->procs[callee].arity;
+    }
+    int index = add_node(p, token, op);
+    LcNode *node = &p->program->nodes[index];
+    node->proc = callee;
+    copy_text(p, token, 0, true, node->text);
+    advance(p);
+    if ((op == LC_STOP || op == LC_OUTPUT || op == LC_LOCAL) && p->proc < 0)
+        fail_at(p, token, "this instruction requires a procedure in the compiler pilot");
+    if (op == LC_LOCAL || op == LC_MAKE) {
+        if (p->token.type != TOKEN_QUOTED)
+            fail_at(p, p->token, "expected a quoted literal variable name");
+        copy_text(p, p->token, 1, true, node->text);
+        advance(p);
+    }
+    int *next = &node->first;
+    for (int i = 0; i < arity; ++i) {
+        int input = expression(p, 1, depth + 1, op == LC_OUTPUT);
+        *next = input;
+        next = &p->program->nodes[input].next;
+    }
+    if (op == LC_IF || op == LC_REPEAT) {
+        if (p->token.type != TOKEN_LEFT_BRACKET)
+            fail_at(p, p->token, "expected a literal instruction block");
+        advance(p);
+        node->body = statements(p, true, depth + 1);
+    }
+    return index;
+}
+
+static int primary(Parser *p, unsigned depth, bool tail)
+{
+    check_depth(p, depth);
+    Token token = p->token;
+    if (token.type == TOKEN_WORD)
+        return call(p, false, depth, tail);
+    advance(p);
+    if (token.type == TOKEN_LEFT_PAREN) {
+        // A primitive immediately after '(' is an explicit-arity call. Even
+        // in its default arity it has distinct rules; leave that form out.
+        if (p->token.type == TOKEN_WORD && primitive_find_n(p->token.start, p->token.length))
+            fail_at(p, p->token, "parenthesized primitive calls are outside the compiler pilot");
+        int inner = expression(p, 1, depth + 1, false);
+        if (p->token.type != TOKEN_RIGHT_PAREN)
+            fail_at(p, p->token, "expected closing parenthesis on this line");
+        advance(p);
+        return inner;
+    }
+    if (token.type == TOKEN_UNARY_MINUS || token.type == TOKEN_MINUS) {
+        int index = add_node(p, token, LC_NEG);
+        p->program->nodes[index].first = primary(p, depth + 1, tail);
+        return index;
+    }
+    if (token.type == TOKEN_COLON || token.type == TOKEN_QUOTED) {
+        bool binding = token.type == TOKEN_COLON;
+        int index = add_node(p, token, binding ? LC_VAR : LC_WORD);
+        copy_text(p, token, 1, binding, p->program->nodes[index].text);
+        return index;
+    }
+    if (token.type == TOKEN_NUMBER) {
+        // Pico reads a decimal literal through a 64-byte buffer. Longer
+        // spellings and its separate negative-exponent N notation are deferred.
+        if (token.length >= 64 || memchr(token.start, 'n', token.length) ||
+                                  memchr(token.start, 'N', token.length))
+            fail_at(p, token, "unsupported numeric literal");
+        char text[64];
+        memcpy(text, token.start, token.length);
+        text[token.length] = '\0';
+        char *end;
+        float value = strtof(text, &end);
+        if (*end || !isfinite(value))
+            fail_at(p, token, "expected a finite decimal literal");
+        int index = add_node(p, token, LC_NUMBER);
+        p->program->nodes[index].number = value;
+        return index;
+    }
+    fail_at(p, token, "expected an expression in the compiler subset");
+    return 0;
+}
+
+static int infix(TokenType type, LcOp *op)
+{
+    switch (type) {
+    case TOKEN_LESS_THAN:    *op = LC_LT; return 1;
+    case TOKEN_GREATER_THAN: *op = LC_GT; return 1;
+    case TOKEN_EQUALS:       *op = LC_EQ; return 1;
+    case TOKEN_PLUS:         *op = LC_ADD; return 2;
+    case TOKEN_MINUS:        *op = LC_SUB; return 2;
+    case TOKEN_MULTIPLY:     *op = LC_MUL; return 3;
+    case TOKEN_DIVIDE:       *op = LC_DIV; return 3;
+    default: return 0;
+    }
+}
+
+static int expression(Parser *p, int min_precedence, unsigned depth, bool tail)
+{
+    int left = primary(p, depth, tail);
+    LcOp op;
+    int precedence;
+    while ((precedence = infix(p->token.type, &op)) >= min_precedence) {
+        Token token = p->token;
+        int index = add_node(p, token, op);
+        copy_text(p, token, 0, false, p->program->nodes[index].text);
+        advance(p);
+        int right = expression(p, precedence + 1, depth + 1, false);
+        p->program->nodes[index].first = left;
+        p->program->nodes[left].next = right;
+        left = index;
+    }
+    return left;
+}
+
+static int statements(Parser *p, bool in_block, unsigned depth)
+{
+    check_depth(p, depth);
+    int head = 0, *next = &head;
+    while (p->token.type != TOKEN_EOF && p->token.type != TOKEN_RIGHT_BRACKET) {
+        if (p->token.type != TOKEN_WORD)
+            fail_at(p, p->token, "expected a command in the compiler subset");
+        *next = call(p, true, depth, false);
+        next = &p->program->nodes[*next].next;
+    }
+    if (in_block) {
+        if (p->token.type != TOKEN_RIGHT_BRACKET)
+            fail_at(p, p->token, "expected closing bracket on this line");
+        advance(p);
+    } else if (p->token.type != TOKEN_EOF) {
+        fail_at(p, p->token, "unexpected closing bracket");
+    }
+    return head;
+}
+
+static void declare_proc(Parser *p)
+{
+    advance(p);  // TO
+    Token name = p->token;
+    if (name.type != TOKEN_WORD)
+        fail_at(p, name, "expected a procedure name after TO");
+    if (p->program->proc_count >= LC_MAX_PROCS)
+        fail_at(p, name, "compiler procedure limit exceeded");
+    LcProc *proc = &p->program->procs[p->program->proc_count];
+    copy_text(p, name, 0, true, proc->name);
+    if (primitive_find(proc->name) || keyword(name, "to") || keyword(name, "end"))
+        fail_at(p, name, "reserved procedure name");
+    if (find_proc(p->program, proc->name) >= 0)
+        fail_at(p, name, "duplicate procedure definition");
+    p->program->proc_count++;
+    proc->line = p->line;
+    proc->column = column(p, name);
+    advance(p);
+    while (p->token.type != TOKEN_EOF) {
+        if (p->token.type != TOKEN_COLON)
+            fail_at(p, p->token, "TO line accepts only required :inputs");
+        if (proc->arity == LC_MAX_PARAMS)
+            fail_at(p, p->token, "compiler procedure input limit exceeded");
+        copy_text(p, p->token, 1, true, proc->params[proc->arity]);
+        for (int i = 0; i < proc->arity; ++i)
+            if (strcmp(proc->params[i], proc->params[proc->arity]) == 0)
+                fail_at(p, p->token, "duplicate procedure input");
+        proc->arity++;
+        advance(p);
+    }
+}
+
+static void scan(Parser *p, const char *source, bool declarations)
+{
+    p->proc = -1;
+    int next_proc = 0;
+    int *next = &p->program->main_body;
+    bool main_started = false;
+    size_t procedure_bytes = 0;
+    p->line = 1;
+    while (*source) {
+        const char *end = strchr(source, '\n');
+        size_t length = end ? (size_t)(end - source) : strlen(source);
+        if (length && source[length - 1] == '\r')
+            --length;
+        if (length >= sizeof p->buffer) {
+            fprintf(p->errors, "%s:%u:%zu: source line exceeds native file limit\n",
+                    p->filename, p->line, sizeof p->buffer);
+            longjmp(p->failed, 1);
+        }
+        memcpy(p->buffer, source, length);
+        p->buffer[length] = '\0';
+        lexer_init(&p->lexer, p->buffer);
+        advance(p);
+        if (keyword(p->token, "to")) {
+            if (p->proc >= 0 || main_started)
+                fail_at(p, p->token, "expected TO before executable code and outside a procedure");
+            if (declarations)
+                declare_proc(p);
+            p->proc = next_proc++;
+            next = &p->program->procs[p->proc].body;
+            procedure_bytes = 0;
+        } else if (keyword(p->token, "end")) {
+            if (p->proc < 0)
+                fail_at(p, p->token, "END outside a procedure");
+            advance(p);
+            if (p->token.type != TOKEN_EOF)
+                fail_at(p, p->token, "expected END on a separate line");
+            p->proc = -1;
+            next = &p->program->main_body;
+        } else if (p->token.type != TOKEN_EOF) {
+            if (p->proc < 0)
+                main_started = true;
+            if (!declarations) {
+                *next = statements(p, false, 0);
+                while (*next)
+                    next = &p->program->nodes[*next].next;
+            }
+        }
+        if (p->proc >= 0) {
+            procedure_bytes += length + 1;
+            if (procedure_bytes + 4 > REPL_MAX_PROC_BUFFER)
+                fail_at(p, p->token, "procedure exceeds native file limit");
+        }
+        if (!end)
+            break;
+        source = end + 1;
+        p->line++;
+    }
+    if (p->proc >= 0)
+        fail_at(p, p->token, "missing END");
+}
+
+bool lc_parse(LcProgram *program, const char *source, const char *filename, FILE *errors)
+{
+    Parser p = {.program = program, .filename = filename, .errors = errors};
+    if (setjmp(p.failed))
+        return false;
+    primitives_init();
+    scan(&p, source, true);
+    scan(&p, source, false);
+    return true;
+}
