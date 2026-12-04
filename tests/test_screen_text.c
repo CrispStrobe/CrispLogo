@@ -195,6 +195,72 @@ void test_an_opaque_cell_reaches_the_panel_whole(void)
     }
 }
 
+// The board uses seven-bit glyph IDs. The high bit selects reverse video on
+// the text LCD; the canvas masks it off. Use that alias to exercise slot zero
+// through the real canvas writer without putting a NUL in the middle of text.
+void test_board_font_renders_every_slot_in_its_cell(void)
+{
+    for (unsigned code = 0; code < 128; code++)
+    {
+        const char text[] = {(char)(code | 0x80), 0};
+        const uint8_t *rows = &logo_font.glyphs[code * GLYPH_HEIGHT];
+        screen_gfx_text(AT_X, AT_Y, text, FG, BG);
+        for (int y = 0; y < GLYPH_HEIGHT; y++)
+            for (int x = 0; x < GLYPH_WIDTH; x++)
+                TEST_ASSERT_EQUAL_UINT8((rows[y] & (0x80u >> x)) ? FG : BG,
+                                        at(AT_X + x, AT_Y + y));
+    }
+}
+
+void test_printable_font_slots_are_distinct_and_clear_the_cursor_row(void)
+{
+    const uint8_t blank[GLYPH_HEIGHT] = {0};
+    TEST_ASSERT_EQUAL_MEMORY(blank, &logo_font.glyphs[' ' * GLYPH_HEIGHT], sizeof(blank));
+    for (unsigned code = '!'; code <= '~'; code++)
+    {
+        const uint8_t *rows = &logo_font.glyphs[code * GLYPH_HEIGHT];
+        TEST_ASSERT_EQUAL_UINT8(0, rows[GLYPH_HEIGHT - 1]);
+        for (unsigned previous = ' '; previous < code; previous++)
+            TEST_ASSERT_TRUE(memcmp(rows, &logo_font.glyphs[previous * GLYPH_HEIGHT],
+                                    GLYPH_HEIGHT) != 0);
+    }
+}
+
+void test_editor_arrows_and_frame_lines_remain_usable(void)
+{
+    // The editor emits these left/right scroll indicators by numeric code.
+    screen_gfx_text(AT_X, AT_Y, "\036\037", FG, BG);
+    int lit = 0;
+    int asymmetric = 0;
+    for (int y = 0; y < GLYPH_HEIGHT; y++)
+        for (int x = 0; x < GLYPH_WIDTH; x++)
+        {
+            uint8_t left = at(AT_X + x, AT_Y + y);
+            TEST_ASSERT_EQUAL_UINT8(left, at(AT_X + 2 * GLYPH_WIDTH - 1 - x, AT_Y + y));
+            lit += left == FG;
+            asymmetric += left != at(AT_X + GLYPH_WIDTH + x, AT_Y + y);
+        }
+    TEST_ASSERT_TRUE(lit > 0);
+    TEST_ASSERT_TRUE(asymmetric > 0);
+
+    // A top-left corner, a horizontal rule and a top-right corner make the
+    // same unbroken line. Their downward strokes must reach the next row.
+    screen_gfx_text(AT_X, AT_Y, "\021\022\005", FG, BG);
+    int y = AT_Y;
+    while (y < AT_Y + GLYPH_HEIGHT && at(AT_X + GLYPH_WIDTH, y) != FG)
+        y++;
+    TEST_ASSERT_TRUE(y < AT_Y + GLYPH_HEIGHT);
+    for (int x = AT_X + GLYPH_WIDTH - 1; x <= AT_X + 2 * GLYPH_WIDTH; x++)
+        TEST_ASSERT_EQUAL_UINT8(FG, at(x, y));
+    for (int cell = 0; cell <= 2; cell += 2)
+    {
+        int stroke = 0;
+        for (int x = 0; x < GLYPH_WIDTH; x++)
+            stroke += at(AT_X + cell * GLYPH_WIDTH + x, AT_Y + GLYPH_HEIGHT - 1) == FG;
+        TEST_ASSERT_TRUE(stroke > 0);
+    }
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -205,6 +271,10 @@ int main(void)
     RUN_TEST(test_an_opaque_write_with_matching_colours_is_a_solid_block);
     RUN_TEST(test_a_run_of_opaque_cells_is_a_solid_bar);
     RUN_TEST(test_an_opaque_cell_reaches_the_panel_whole);
+
+    RUN_TEST(test_board_font_renders_every_slot_in_its_cell);
+    RUN_TEST(test_printable_font_slots_are_distinct_and_clear_the_cursor_row);
+    RUN_TEST(test_editor_arrows_and_frame_lines_remain_usable);
 
     return UNITY_END();
 }

@@ -61,6 +61,21 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Verify default example-source distribution
+        run: |
+          ./dist.sh
+          test "$(find dist -mindepth 1 -printf '%P\n')" = 'pico-logo-example-sources.zip'
+          unzip -t dist/pico-logo-example-sources.zip
+          cmp dist/pico-logo-example-sources.zip docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip
+
+      - name: Upload the verified example sources
+        uses: actions/upload-artifact@v7
+        with:
+          name: pico-logo-example-sources-${{ github.sha }}
+          path: dist/pico-logo-example-sources.zip
+          if-no-files-found: error
+          retention-days: 14
+
   firmware:
     if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:firmware')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:firmware')) }}
     name: Firmware (${{ matrix.preset }})
@@ -93,6 +108,19 @@ jobs:
           # ninja path; override it with the system ninja on CI.
           cmake --preset='${{ matrix.preset }}' -DCMAKE_MAKE_PROGRAM="$(command -v ninja)"
           cmake --build --preset='${{ matrix.preset }}'
+
+      - name: Verify board assets in linked firmware
+        run: |
+          python3 scripts/verify_firmware_assets.py '${{ matrix.preset }}' 'build-${{ matrix.preset }}' > firmware-receipt.json
+          cat firmware-receipt.json
+
+      - name: Upload the firmware verification receipt
+        uses: actions/upload-artifact@v7
+        with:
+          name: firmware-receipt-${{ matrix.preset }}-${{ github.sha }}
+          path: firmware-receipt.json
+          if-no-files-found: error
+          retention-days: 14
 
   reference:
     if: ${{ github.event.action != 'labeled' }}
