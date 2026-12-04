@@ -12,13 +12,15 @@ notice and the same number formatter as the interpreter.
 
 For a bounded integer console application, see the [compact C89 build and example](COMPACT-C89.md#compile-the-example).
 
-From the repository root on Linux with CMake, Ninja and a C compiler:
+The [desktop qualification](qualification/2026-12-04-desktop-arm64.md) covers native
+Linux x86-64 and ARM64, including the compiler and generated applications.
+Build the console fixture from the repository root with CMake, Ninja and Clang.
 
 ```sh
-cmake --preset=host
-cmake --build --preset=host
+cmake --preset=host -DCMAKE_C_COMPILER=clang
+cmake --build --preset=host --target logoc
 build-host/logoc tests/fixtures/compiler/semantics.lgo -o program.c
-cc -std=c99 -O2 program.c -lm -o program
+clang -std=c99 -O2 program.c -lm -o program
 ./program
 ```
 
@@ -31,7 +33,7 @@ with ordinary floating-point semantics and the C numeric locale.
 
 ```sh
 build-host/logoc examples/compiler/squares.lgo -o squares.c
-cc -std=c99 -O2 -DLOGO_NO_MAIN -include squares.c examples/compiler/svg_host.c -lm -o squares
+clang -std=c99 -O2 -DLOGO_NO_MAIN -include squares.c examples/compiler/svg_host.c -lm -o squares
 ./squares > squares.svg
 ```
 

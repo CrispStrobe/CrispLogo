@@ -57,8 +57,13 @@ Doing this per target lets another maintainer reproduce exactly one cell.
   spaces, preservation of a previous output on compile failure and the four
   parcel replays once its source is integrated or pinned. Report application
   execution, compiler execution and package admission separately.
-- [ ] **CL11.2 — Extend the desktop matrix one ABI at a time.** Repeat CL11.1
-  for Linux ARM64, macOS x86-64, Windows x64 and Windows ARM64. Keep Linux
+**CL11.2 Linux ARM64 is qualified.** On a native Ubuntu AArch64 runner,
+the compiler regenerated all four C99 files byte for byte and passed seven
+driver cases. Both the transferred and regenerated files passed the seven
+application cases. [Execution and ABI records](qualification/2026-12-04-desktop-arm64.md).
+
+- [ ] **CL11.2 — Extend the desktop matrix one ABI at a time.** The remaining
+  cells are macOS x86-64, Windows x64 and Windows ARM64. Keep Linux
   x86-64 as the comparison. LLVM-MinGW is the initial Windows application
   candidate. Port the compiler driver's file identity, temporary output and
   atomic replacement for Windows. **Done per cell when** the generated
