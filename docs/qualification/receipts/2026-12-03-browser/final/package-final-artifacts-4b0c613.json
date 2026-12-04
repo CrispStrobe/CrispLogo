@@ -1,0 +1,71 @@
+{
+  "files": [
+    {
+      "bytes": 176419,
+      "path": "/tmp/cl03-evidence/pico-logo-browser-4b0c613.tar.gz",
+      "sha256": "93e562be9b63caed639b4ba5dffc9d7213f8ac7f00957813de4785118c2589a2"
+    },
+    {
+      "bytes": 12149,
+      "path": "/tmp/cl03-evidence/runtime-admission-4b0c613.json",
+      "sha256": "7cd23822c1b6c8effae9ce2ba44b50a8506f69f7431000aa6f09fc4cfa33f5a5"
+    },
+    {
+      "bytes": 2903,
+      "path": "/tmp/cl03-evidence/package-browser-tests-4b0c613.txt",
+      "sha256": "4aa2ab4261c1ad58a96c0ad6a3f32328fded7b1b76d003de07a14ce1e58917e4"
+    },
+    {
+      "bytes": 778,
+      "path": "/tmp/cl03-evidence/package-browser-build-4b0c613.json",
+      "sha256": "19eb77c843879db40654798cada9d8fb794b5a9b0e121b7e5249aea4631c27e7"
+    },
+    {
+      "bytes": 3934,
+      "path": "/tmp/cl03-evidence/package-browser-manifest-4b0c613.json",
+      "sha256": "bf8756ddbbd2caca9618ea5fda767e7fe240c1dc4decf6ee35a4215ef14e39ba"
+    },
+    {
+      "bytes": 3934,
+      "path": "/tmp/cl03-evidence/package-browser-relocated-manifest-4b0c613.json",
+      "sha256": "bf8756ddbbd2caca9618ea5fda767e7fe240c1dc4decf6ee35a4215ef14e39ba"
+    },
+    {
+      "bytes": 3934,
+      "path": "/tmp/cl03-evidence/relocated \u03bb final browser package 4b0c613/manifest.json",
+      "sha256": "bf8756ddbbd2caca9618ea5fda767e7fe240c1dc4decf6ee35a4215ef14e39ba"
+    },
+    {
+      "bytes": 17842,
+      "path": "/tmp/cl03-evidence/relocated \u03bb final browser package 4b0c613/runtime/build.json",
+      "sha256": "33ee83f05b21559cdba8a2ea3bcd982d2ee6384f36dc511d2b04049cafe336c7"
+    },
+    {
+      "bytes": 28829,
+      "path": "/tmp/cl03-evidence/relocated \u03bb final browser package 4b0c613/runtime/pico-logo.mjs",
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e"
+    },
+    {
+      "bytes": 285894,
+      "path": "/tmp/cl03-evidence/relocated \u03bb final browser package 4b0c613/runtime/pico-logo.wasm",
+      "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728"
+    },
+    {
+      "bytes": 215648,
+      "path": "/tmp/cl03-remote-runtime-build/pico-logo.link.map",
+      "sha256": "e3dc9b8aefd2d5663225d398021ddfe5d1731dd54a367fbe70763331564c6e5c"
+    }
+  ],
+  "packagingSource": {
+    "dirty": false,
+    "repository": "https://github.com/CrispStrobe/pico-logo",
+    "revision": "4b0c613d3caec35dd5153965e531536d915f5811",
+    "tree": "75f9bc0ed0b624456e5075af4b14187b8af3b048"
+  },
+  "relocatedPath": "/tmp/cl03-evidence/relocated \u03bb final browser package 4b0c613",
+  "source": {
+    "dirty": false,
+    "revision": "4b0c613d3caec35dd5153965e531536d915f5811",
+    "tree": "75f9bc0ed0b624456e5075af4b14187b8af3b048"
+  }
+}

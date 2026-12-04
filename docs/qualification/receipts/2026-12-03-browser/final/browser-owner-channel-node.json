@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "runtime": "v24.22.3",
+  "implementation_head": "12bdd049ecff2b90bbceab5aac3c96719f526c2f",
+  "scope": "Actual Node owner/channel tests with fake workers; no WASM or browser execution claimed",
+  "pass_log": "browser-owner-channel-node.tap",
+  "passed": 35,
+  "failed": 0,
+  "inputs": {
+    "web/protocol.mjs": {
+      "sha256": "0a1c4a78ce975e59dc7000e1b91cca23d023353053e97f3c88b3753aab8861b5",
+      "git_blob": "e6724a0e9ceb8583edef0f0226edf14105ca6ca2"
+    },
+    "web/session.mjs": {
+      "sha256": "1e4986e963d72b82b625cec49cf09a2db7c3d9548f0e8e0cd629cd3c554b406b",
+      "git_blob": "4bcddd1642010b48b5269afa9012f49a51da62be"
+    },
+    "tests/test_browser_session.mjs": {
+      "sha256": "cc19f43fa43fe64bd5918ce614b195bbc32d688f9f1e1d1891c5aa3570cbeb81",
+      "git_blob": "0e0f9aae5e81d7aed7587f0ff03cceb0071edf5e"
+    },
+    "tests/test_browser_channel.mjs": {
+      "sha256": "50825c0779fde54f3f29f7c0dbb4e292ebc40f0cd3f296b662589ec15c5c15ff",
+      "git_blob": "90d3476a0b2c179216e2e870c2c21abde28aec5e"
+    }
+  },
+  "negative_controls": [
+    {
+      "control": "termination-removed",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=Stop before ready terminates",
+        "tests/test_browser_session.mjs"
+      ],
+      "expected_failure": true,
+      "exit_code": 1,
+      "log": "negative-termination-removed.tap",
+      "changed_source": "web/session.mjs",
+      "source_sha256": "d5efbf56535da53495fa380c752056f24f0779844f85dc8cd75a0f0542028ded"
+    },
+    {
+      "control": "retired-owner-guard-removed",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=forged current envelope",
+        "tests/test_browser_session.mjs"
+      ],
+      "expected_failure": true,
+      "exit_code": 1,
+      "log": "negative-retired-owner-guard-removed.tap",
+      "changed_source": "web/session.mjs",
+      "source_sha256": "5bbc9f7723b5446c3f4ae3752bb2041d351aa552b87eeb4bedb080bd7a3b3fd1"
+    },
+    {
+      "control": "native-id-guard-removed",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=normal completion reuses",
+        "tests/test_browser_session.mjs"
+      ],
+      "expected_failure": true,
+      "exit_code": 1,
+      "log": "negative-native-id-guard-removed.tap",
+      "changed_source": "web/session.mjs",
+      "source_sha256": "9dd05afbfcf18431246b84f2a499e6cab9ec384ec6183860933a6a9479a8ed2a"
+    },
+    {
+      "control": "turtle-cap-removed",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=turtle budget applies",
+        "tests/test_browser_session.mjs"
+      ],
+      "expected_failure": true,
+      "exit_code": 1,
+      "log": "negative-turtle-cap-removed.tap",
+      "changed_source": "web/session.mjs",
+      "source_sha256": "12b3fd938a26d77e46c37a68bc644e3a1244974dafb64d7ea6247ab28c8362ec"
+    },
+    {
+      "control": "terminal-count-reserve-removed",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=message-count saturation",
+        "tests/test_browser_channel.mjs"
+      ],
+      "expected_failure": true,
+      "exit_code": 1,
+      "log": "negative-terminal-count-reserve-removed.tap",
+      "changed_source": "web/protocol.mjs",
+      "source_sha256": "92e69687fa82084ae4bb4942ebcd4b997ab28f6948c55a57f47580498f24b220"
+    },
+    {
+      "control": "terminal-byte-reserve-removed",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=serialized-byte saturation",
+        "tests/test_browser_channel.mjs"
+      ],
+      "expected_failure": true,
+      "exit_code": 1,
+      "log": "negative-terminal-byte-reserve-removed.tap",
+      "changed_source": "web/protocol.mjs",
+      "source_sha256": "d6de8df4818fa62c2d4c9af6e5f8ab19e8c0ce9d328a889de690d6195e5ea8ac"
+    },
+    {
+      "control": "missing-failed-worker-retirement",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=failed native worker result",
+        "tests/test_browser_session.mjs"
+      ],
+      "expected_failure": true,
+      "exit_code": 1,
+      "log": "negative-missing-failed-worker-retirement.tap",
+      "changed_source": "web/session.mjs",
+      "source_sha256": "8f96ad1da0381c184678da22efce211edac42ffe027c4dd5511cbe055cd0b698"
+    },
+    {
+      "control": "stale-callback-exception",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=exception from a retired event callback",
+        "tests/test_browser_session.mjs"
+      ],
+      "expected_failure": true,
+      "exit_code": 1,
+      "log": "negative-stale-callback-exception.tap",
+      "changed_source": "web/session.mjs",
+      "source_sha256": "4d2c3112b9e940268266f1287be40c1d13455aa0d33ab232a73cff7e937fcfca"
+    }
+  ]
+}

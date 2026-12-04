@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: Stop before ready terminates synchronously and permits immediate replacement
+not ok 1 - Stop before ready terminates synchronously and permits immediate replacement
+  ---
+  duration_ms: 4.033051
+  type: 'test'
+  location: '/tmp/cl03-evidence/negative-controls/termination-removed/tests/test_browser_session.mjs:139:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    termination occurs before stop returns
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/cl03-evidence/negative-controls/termination-removed/tests/test_browser_session.mjs:146:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 221.998243

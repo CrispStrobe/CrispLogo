@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: an exception from a retired event callback cannot terminate its replacement run
+not ok 1 - an exception from a retired event callback cannot terminate its replacement run
+  ---
+  duration_ms: 4.899991
+  type: 'test'
+  location: '/tmp/cl03-evidence/negative-controls/stale-callback-exception/tests/test_browser_session.mjs:441:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    old callback exception belongs to the retired run
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/cl03-evidence/negative-controls/stale-callback-exception/tests/test_browser_session.mjs:458:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150.911873

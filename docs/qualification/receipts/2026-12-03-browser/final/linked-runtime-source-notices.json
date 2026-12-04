@@ -1,0 +1,248 @@
+[
+  {
+    "archive": "libc-debug.a",
+    "member": "__cosdf.o",
+    "path": "system/lib/libc/musl/src/math/__cosdf.c",
+    "notice": "/* origin: FreeBSD /usr/src/lib/msun/src/k_cosf.c */\n/*\n * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.\n * Debugged and optimized by Bruce D. Evans.\n */\n/*\n * ====================================================\n * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.\n *\n * Developed at SunPro, a Sun Microsystems, Inc. business.\n * Permission to use, copy, modify, and distribute this\n * software is freely granted, provided that this notice\n * is preserved.\n * ====================================================\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "__rem_pio2_large.o",
+    "path": "system/lib/libc/musl/src/math/__rem_pio2_large.c",
+    "notice": "/* origin: FreeBSD /usr/src/lib/msun/src/k_rem_pio2.c */\n/*\n * ====================================================\n * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.\n *\n * Developed at SunSoft, a Sun Microsystems, Inc. business.\n * Permission to use, copy, modify, and distribute this\n * software is freely granted, provided that this notice\n * is preserved.\n * ====================================================\n */\n/*\n * __rem_pio2_large(x,y,e0,nx,prec)\n * double x[],y[]; int e0,nx,prec;\n *\n * __rem_pio2_large return the last three digits of N with\n *              y = x - N*pi/2\n * so that |y| < pi/2.\n *\n * The method is to compute the integer (mod 8) and fraction parts of\n * (2/pi)*x without doing the full multiplication. In general we\n * skip the part of the product that are known to be a huge integer (\n * more accurately, = 0 mod 8 ). Thus the number of operations are\n * independent of the exponent of the input.\n *\n * (2/pi) is represented by an array of 24-bit integers in ipio2[].\n *\n * Input parameters:\n *      x[]     The input value (must be positive) is broken into nx\n *              pieces of 24-bit integers in double precision format.\n *              x[i] will be the i-th 24 bit of x. The scaled exponent\n *              of x[0] is given in input parameter e0 (i.e., x[0]*2^e0\n *              match x's up to 24 bits.\n *\n *              Example of breaking a double positive z into x[0]+x[1]+x[2]:\n *                      e0 = ilogb(z)-23\n *                      z  = scalbn(z,-e0)\n *              for i = 0,1,2\n *                      x[i] = floor(z)\n *                      z    = (z-x[i])*2**24\n *\n *\n *      y[]     ouput result in an array of double precision numbers.\n *              The dimension of y[] is:\n *                      24-bit  precision       1\n *                      53-bit  precision       2\n *                      64-bit  precision       2\n *                      113-bit precision       3\n *              The actual value is the sum of them. Thus for 113-bit\n *              precison, one may have to do something like:\n *\n *              long double t,w,r_head, r_tail;\n *              t = (long double)y[2] + (long double)y[1];\n *              w = (long double)y[0];\n *              r_head = t+w;\n *              r_tail = w - (r_head - t);\n *\n *      e0      The exponent of x[0]. Must be <= 16360 or you need to\n *              expand the ipio2 table.\n *\n *      nx      dimension of x[]\n *\n *      prec    an integer indicating the precision:\n *                      0       24  bits (single)\n *                      1       53  bits (double)\n *                      2       64  bits (extended)\n *                      3       113 bits (quad)\n *\n * External function:\n *      double scalbn(), floor();\n *\n *\n * Here is the description of some local variables:\n *\n *      jk      jk+1 is the initial number of terms of ipio2[] needed\n *              in the computation. The minimum and recommended value\n *              for jk is 3,4,4,6 for single, double, extended, and quad.\n *              jk+1 must be 2 larger than you might expect so that our\n *              recomputation test works. (Up to 24 bits in the integer\n *              part (the 24 bits of it that we compute) and 23 bits in\n *              the fraction part may be lost to cancelation before we\n *              recompute.)\n *\n *      jz      local integer variable indicating the number of\n *              terms of ipio2[] used.\n *\n *      jx      nx - 1\n *\n *      jv      index for pointing to the suitable ipio2[] for the\n *              computation. In general, we want\n *                      ( 2^e0*x[0] * ipio2[jv-1]*2^(-24jv) )/8\n *              is an integer. Thus\n *                      e0-3-24*jv >= 0 or (e0-3)/24 >= jv\n *              Hence jv = max(0,(e0-3)/24).\n *\n *      jp      jp+1 is the number of terms in PIo2[] needed, jp = jk.\n *\n *      q[]     double array with integral value, representing the\n *              24-bits chunk of the product of x and 2/pi.\n *\n *      q0      the corresponding exponent of q[0]. Note that the\n *              exponent for q[i] would be q0-24*i.\n *\n *      PIo2[]  double precision array, obtained by cutting pi/2\n *              into 24 bits chunks.\n *\n *      f[]     ipio2[] in floating point\n *\n *      iq[]    integer array by breaking up q[] in 24-bits chunk.\n *\n *      fq[]    final product of x*(2/pi) in fq[0],..,fq[jk]\n *\n *      ih      integer. If >0 it indicates q[] is >= 0.5, hence\n *              it also indicates the *sign* of the result.\n *\n */\n/*\n * Constants:\n * The hexadecimal values are the intended ones for the following\n * constants. The decimal values may be used, provided that the\n * compiler will convert from decimal to binary accurately enough\n * to produce the hexadecimal values shown.\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "__rem_pio2f.o",
+    "path": "system/lib/libc/musl/src/math/__rem_pio2f.c",
+    "notice": "/* origin: FreeBSD /usr/src/lib/msun/src/e_rem_pio2f.c */\n/*\n * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.\n * Debugged and optimized by Bruce D. Evans.\n */\n/*\n * ====================================================\n * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.\n *\n * Developed at SunPro, a Sun Microsystems, Inc. business.\n * Permission to use, copy, modify, and distribute this\n * software is freely granted, provided that this notice\n * is preserved.\n * ====================================================\n */\n/* __rem_pio2f(x,y)\n *\n * return the remainder of x rem pi/2 in *y\n * use double precision for everything except passing x\n * use __rem_pio2_large() for large x\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "__sindf.o",
+    "path": "system/lib/libc/musl/src/math/__sindf.c",
+    "notice": "/* origin: FreeBSD /usr/src/lib/msun/src/k_sinf.c */\n/*\n * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.\n * Optimized by Bruce D. Evans.\n */\n/*\n * ====================================================\n * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.\n *\n * Developed at SunPro, a Sun Microsystems, Inc. business.\n * Permission to use, copy, modify, and distribute this\n * software is freely granted, provided that this notice\n * is preserved.\n * ====================================================\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "__tandf.o",
+    "path": "system/lib/libc/musl/src/math/__tandf.c",
+    "notice": "/* origin: FreeBSD /usr/src/lib/msun/src/k_tanf.c */\n/*\n * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.\n * Optimized by Bruce D. Evans.\n */\n/*\n * ====================================================\n * Copyright 2004 Sun Microsystems, Inc.  All Rights Reserved.\n *\n * Permission to use, copy, modify, and distribute this\n * software is freely granted, provided that this notice\n * is preserved.\n * ====================================================\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "atan2f.o",
+    "path": "system/lib/libc/musl/src/math/atan2f.c",
+    "notice": "/* origin: FreeBSD /usr/src/lib/msun/src/e_atan2f.c */\n/*\n * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.\n */\n/*\n * ====================================================\n * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.\n *\n * Developed at SunPro, a Sun Microsystems, Inc. business.\n * Permission to use, copy, modify, and distribute this\n * software is freely granted, provided that this notice\n * is preserved.\n * ====================================================\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "atanf.o",
+    "path": "system/lib/libc/musl/src/math/atanf.c",
+    "notice": "/* origin: FreeBSD /usr/src/lib/msun/src/s_atanf.c */\n/*\n * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.\n */\n/*\n * ====================================================\n * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.\n *\n * Developed at SunPro, a Sun Microsystems, Inc. business.\n * Permission to use, copy, modify, and distribute this\n * software is freely granted, provided that this notice\n * is preserved.\n * ====================================================\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "cosf.o",
+    "path": "system/lib/libc/musl/src/math/cosf.c",
+    "notice": "/* origin: FreeBSD /usr/src/lib/msun/src/s_cosf.c */\n/*\n * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.\n * Optimized by Bruce D. Evans.\n */\n/*\n * ====================================================\n * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.\n *\n * Developed at SunPro, a Sun Microsystems, Inc. business.\n * Permission to use, copy, modify, and distribute this\n * software is freely granted, provided that this notice\n * is preserved.\n * ====================================================\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "emscripten_get_heap_size.o",
+    "path": "system/lib/libc/emscripten_get_heap_size.c",
+    "notice": "/*\n * Copyright 2021 The Emscripten Authors.  All rights reserved.\n * Emscripten is available under two separate licenses, the MIT license and the\n * University of Illinois/NCSA Open Source License.  Both these licenses can be\n * found in the LICENSE file.\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "exp2f.o",
+    "path": "system/lib/libc/musl/src/math/exp2f.c",
+    "notice": "/*\n * Single-precision 2^x function.\n *\n * Copyright (c) 2017-2018, Arm Limited.\n * SPDX-License-Identifier: MIT\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "exp2f_data.o",
+    "path": "system/lib/libc/musl/src/math/exp2f_data.c",
+    "notice": "/*\n * Shared data between expf, exp2f and powf.\n *\n * Copyright (c) 2017-2018, Arm Limited.\n * SPDX-License-Identifier: MIT\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "expf.o",
+    "path": "system/lib/libc/musl/src/math/expf.c",
+    "notice": "/*\n * Single-precision e^x function.\n *\n * Copyright (c) 2017-2018, Arm Limited.\n * SPDX-License-Identifier: MIT\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "library_pthread_stub.o",
+    "path": "system/lib/pthread/library_pthread_stub.c",
+    "notice": "/*\n * Copyright 2019 The Emscripten Authors.  All rights reserved.\n * Emscripten is available under two separate licenses, the MIT license and the\n * University of Illinois/NCSA Open Source License.  Both these licenses can be\n * found in the LICENSE file.\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "log10f.o",
+    "path": "system/lib/libc/musl/src/math/log10f.c",
+    "notice": "/* origin: FreeBSD /usr/src/lib/msun/src/e_log10f.c */\n/*\n * ====================================================\n * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.\n *\n * Developed at SunPro, a Sun Microsystems, Inc. business.\n * Permission to use, copy, modify, and distribute this\n * software is freely granted, provided that this notice\n * is preserved.\n * ====================================================\n */\n/*\n * See comments in log10.c.\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "logf.o",
+    "path": "system/lib/libc/musl/src/math/logf.c",
+    "notice": "/*\n * Single-precision log function.\n *\n * Copyright (c) 2017-2018, Arm Limited.\n * SPDX-License-Identifier: MIT\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "logf_data.o",
+    "path": "system/lib/libc/musl/src/math/logf_data.c",
+    "notice": "/*\n * Data definition for logf.\n *\n * Copyright (c) 2017-2018, Arm Limited.\n * SPDX-License-Identifier: MIT\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "powf.o",
+    "path": "system/lib/libc/musl/src/math/powf.c",
+    "notice": "/*\n * Copyright (c) 2017-2018, Arm Limited.\n * SPDX-License-Identifier: MIT\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "powf_data.o",
+    "path": "system/lib/libc/musl/src/math/powf_data.c",
+    "notice": "/*\n * Data definition for powf.\n *\n * Copyright (c) 2017-2018, Arm Limited.\n * SPDX-License-Identifier: MIT\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "pthread_self_stub.o",
+    "path": "system/lib/pthread/pthread_self_stub.c",
+    "notice": "/*\n * Copyright 2021 The Emscripten Authors.  All rights reserved.\n * Emscripten is available under two separate licenses, the MIT license and the\n * University of Illinois/NCSA Open Source License.  Both these licenses can be\n * found in the LICENSE file.\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "qsort.o",
+    "path": "system/lib/libc/musl/src/stdlib/qsort.c",
+    "notice": "/* Copyright (C) 2011 by Valentin Ochs\n *\n * Permission is hereby granted, free of charge, to any person obtaining a copy\n * of this software and associated documentation files (the \"Software\"), to\n * deal in the Software without restriction, including without limitation the\n * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or\n * sell copies of the Software, and to permit persons to whom the Software is\n * furnished to do so, subject to the following conditions:\n *\n * The above copyright notice and this permission notice shall be included in\n * all copies or substantial portions of the Software.\n *\n * THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\n * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS\n * IN THE SOFTWARE.\n */\n\n/* Minor changes by Rich Felker for integration in musl, 2011-04-27. */\n\n/* Smoothsort, an adaptive variant of Heapsort.  Memory usage: O(1).\n   Run time: Worst case O(n log n), close to O(n) in the mostly-sorted case. */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "sinf.o",
+    "path": "system/lib/libc/musl/src/math/sinf.c",
+    "notice": "/* origin: FreeBSD /usr/src/lib/msun/src/s_sinf.c */\n/*\n * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.\n * Optimized by Bruce D. Evans.\n */\n/*\n * ====================================================\n * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.\n *\n * Developed at SunPro, a Sun Microsystems, Inc. business.\n * Permission to use, copy, modify, and distribute this\n * software is freely granted, provided that this notice\n * is preserved.\n * ====================================================\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "tanf.o",
+    "path": "system/lib/libc/musl/src/math/tanf.c",
+    "notice": "/* origin: FreeBSD /usr/src/lib/msun/src/s_tanf.c */\n/*\n * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.\n * Optimized by Bruce D. Evans.\n */\n/*\n * ====================================================\n * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.\n *\n * Developed at SunPro, a Sun Microsystems, Inc. business.\n * Permission to use, copy, modify, and distribute this\n * software is freely granted, provided that this notice\n * is preserved.\n * ====================================================\n */"
+  },
+  {
+    "archive": "libc-debug.a",
+    "member": "wasi-helpers.o",
+    "path": "system/lib/libc/wasi-helpers.c",
+    "notice": "/*\n * Copyright 2019 The Emscripten Authors.  All rights reserved.\n * Emscripten is available under two separate licenses, the MIT license and the\n * University of Illinois/NCSA Open Source License.  Both these licenses can be\n * found in the LICENSE file.\n */"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "addtf3.o",
+    "path": "system/lib/compiler-rt/lib/builtins/addtf3.c",
+    "notice": "//===-- lib/addtf3.c - Quad-precision addition --------------------*- C -*-===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//\n//\n// This file implements quad-precision soft-float addition.\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "ashlti3.o",
+    "path": "system/lib/compiler-rt/lib/builtins/ashlti3.c",
+    "notice": "//===-- ashlti3.c - Implement __ashlti3 -----------------------------------===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//\n//\n// This file implements __ashlti3 for the compiler_rt library.\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "comparetf2.o",
+    "path": "system/lib/compiler-rt/lib/builtins/comparetf2.c",
+    "notice": "//===-- lib/comparetf2.c - Quad-precision comparisons -------------*- C -*-===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//\n//\n// // This file implements the following soft-float comparison routines:\n//\n//   __eqtf2   __getf2   __unordtf2\n//   __letf2   __gttf2\n//   __lttf2\n//   __netf2\n//\n// The semantics of the routines grouped in each column are identical, so there\n// is a single implementation for each, and wrappers to provide the other names.\n//\n// The main routines behave as follows:\n//\n//   __letf2(a,b) returns -1 if a < b\n//                         0 if a == b\n//                         1 if a > b\n//                         1 if either a or b is NaN\n//\n//   __getf2(a,b) returns -1 if a < b\n//                         0 if a == b\n//                         1 if a > b\n//                        -1 if either a or b is NaN\n//\n//   __unordtf2(a,b) returns 0 if both a and b are numbers\n//                           1 if either a or b is NaN\n//\n// Note that __letf2( ) and __getf2( ) are identical except in their handling of\n// NaN values.\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "divtf3.o",
+    "path": "system/lib/compiler-rt/lib/builtins/divtf3.c",
+    "notice": "//===-- lib/divtf3.c - Quad-precision division --------------------*- C -*-===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//\n//\n// This file implements quad-precision soft-float division\n// with the IEEE-754 default rounding (to nearest, ties to even).\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "extenddftf2.o",
+    "path": "system/lib/compiler-rt/lib/builtins/extenddftf2.c",
+    "notice": "//===-- lib/extenddftf2.c - double -> quad conversion -------------*- C -*-===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "extendsftf2.o",
+    "path": "system/lib/compiler-rt/lib/builtins/extendsftf2.c",
+    "notice": "//===-- lib/extendsftf2.c - single -> quad conversion -------------*- C -*-===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "floatsitf.o",
+    "path": "system/lib/compiler-rt/lib/builtins/floatsitf.c",
+    "notice": "//===-- lib/floatsitf.c - integer -> quad-precision conversion ----*- C -*-===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//\n//\n// This file implements integer to quad-precision conversion for the\n// compiler-rt library in the IEEE-754 default round-to-nearest, ties-to-even\n// mode.\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "floatunsitf.o",
+    "path": "system/lib/compiler-rt/lib/builtins/floatunsitf.c",
+    "notice": "//===-- lib/floatunsitf.c - uint -> quad-precision conversion -----*- C -*-===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//\n//\n// This file implements unsigned integer to quad-precision conversion for the\n// compiler-rt library in the IEEE-754 default round-to-nearest, ties-to-even\n// mode.\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "fp_mode.o",
+    "path": "system/lib/compiler-rt/lib/builtins/fp_mode.c",
+    "notice": "//===----- lib/fp_mode.c - Floaing-point environment mode utilities --C -*-===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//\n//\n// This file provides a default implementation of fp_mode.h for architectures\n// that does not support or does not have an implementation of floating point\n// environment mode.\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "lshrti3.o",
+    "path": "system/lib/compiler-rt/lib/builtins/lshrti3.c",
+    "notice": "//===-- lshrti3.c - Implement __lshrti3 -----------------------------------===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//\n//\n// This file implements __lshrti3 for the compiler_rt library.\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "multf3.o",
+    "path": "system/lib/compiler-rt/lib/builtins/multf3.c",
+    "notice": "//===-- lib/multf3.c - Quad-precision multiplication --------------*- C -*-===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//\n//\n// This file implements quad-precision soft-float multiplication\n// with the IEEE-754 default rounding (to nearest, ties to even).\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "multi3.o",
+    "path": "system/lib/compiler-rt/lib/builtins/multi3.c",
+    "notice": "//===-- multi3.c - Implement __multi3 -------------------------------------===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//\n//\n// This file implements __multi3 for the compiler_rt library.\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "subtf3.o",
+    "path": "system/lib/compiler-rt/lib/builtins/subtf3.c",
+    "notice": "//===-- lib/subtf3.c - Quad-precision subtraction -----------------*- C -*-===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//\n//\n// This file implements quad-precision soft-float subtraction.\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "trunctfdf2.o",
+    "path": "system/lib/compiler-rt/lib/builtins/trunctfdf2.c",
+    "notice": "//===-- lib/truncdfsf2.c - quad -> double conversion --------------*- C -*-===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libcompiler_rt.a",
+    "member": "trunctfsf2.o",
+    "path": "system/lib/compiler-rt/lib/builtins/trunctfsf2.c",
+    "notice": "//===-- lib/trunctfsf2.c - quad -> single conversion --------------*- C -*-===//\n//\n// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.\n// See https://llvm.org/LICENSE.txt for license information.\n// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n//\n//===----------------------------------------------------------------------===//"
+  },
+  {
+    "archive": "libemmalloc-debug.a",
+    "member": "emmalloc.o",
+    "path": "system/lib/emmalloc.c",
+    "notice": "/*\n * Copyright 2018 The Emscripten Authors.  All rights reserved.\n * Emscripten is available under two separate licenses, the MIT license and the\n * University of Illinois/NCSA Open Source License.  Both these licenses can be\n * found in the LICENSE file.\n *\n * Simple minimalistic but efficient sbrk()-based malloc/free that works in\n * singlethreaded and multithreaded builds.\n *\n * Assumptions:\n *\n *  - sbrk() is used to claim new memory (sbrk handles geometric/linear\n *  - overallocation growth)\n *  - sbrk() can also be called by other code, not reserved to emmalloc only.\n *  - sbrk() is very fast in most cases (internal wasm call).\n *  - sbrk() returns pointers with an alignment of alignof(max_align_t)\n *\n * Invariants:\n *\n *  - Per-allocation header overhead is 8 bytes, smallest allocated payload\n *    amount is 8 bytes, and a multiple of 4 bytes.\n *  - Acquired memory blocks are subdivided into disjoint regions that lie\n *    next to each other.\n *  - A region is either in use or free.\n *    Used regions may be adjacent, and a used and unused region\n *    may be adjacent, but not two unused ones - they would be\n *    merged.\n *  - Memory allocation takes constant time, unless the alloc needs to sbrk()\n *    or memory is very close to being exhausted.\n *  - Free and used regions are managed inside \"root regions\", which are slabs\n *    of memory acquired via calls to sbrk().\n *\n * Debugging:\n *\n *  - If not NDEBUG, runtime assert()s are in use.\n *  - If EMMALLOC_MEMVALIDATE is defined, a large amount of extra checks are done.\n *  - If EMMALLOC_VERBOSE is defined, a lot of operations are logged using\n *    `out`, in addition to EMMALLOC_MEMVALIDATE.\n *  - Debugging and logging directly uses `out` and `err` via EM_ASM, not\n *    printf etc., to minimize any risk of debugging or logging depending on\n *    malloc.\n *\n * Exporting:\n *\n *  - By default we declare not only emmalloc_malloc, emmalloc_free, etc. but\n *    also the standard library methods like malloc, free, and some aliases.\n *    You can override this by defining EMMALLOC_NO_STD_EXPORTS, in which case\n *    we only declare the emalloc_* ones but not the standard ones.\n */"
+  },
+  {
+    "archive": "libemmalloc-debug.a",
+    "member": "sbrk.o",
+    "path": "system/lib/libc/sbrk.c",
+    "notice": "/*\n * Copyright 2019 The Emscripten Authors.  All rights reserved.\n * Emscripten is available under two separate licenses, the MIT license and the\n * University of Illinois/NCSA Open Source License.  Both these licenses can be\n * found in the LICENSE file.\n *\n*/\n\n// libc files are compiled as -std=c99 which doesn't normally declare\n// max_align_t."
+  },
+  {
+    "archive": "libstubs-debug.a",
+    "member": "emscripten_syscall_stubs.o",
+    "path": "system/lib/libc/emscripten_syscall_stubs.c",
+    "notice": "/*\n * Copyright 2021 The Emscripten Authors.  All rights reserved.\n * Emscripten is available under two separate licenses, the MIT license and the\n * University of Illinois/NCSA Open Source License.  Both these licenses can be\n * found in the LICENSE file.\n *\n * Unimplemented/dummy syscall implementations. These fall into 3 categories.\n *\n * 1. Fake it, use dummy/placeholder values and return success.\n * 2. Fake it, as above but warn at runtime if called.\n * 3. Return ENOSYS and warn at runtime if called.\n */"
+  }
+]

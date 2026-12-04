@@ -1,0 +1,133 @@
+{
+  "schema": "pico-logo-final-node-qualification-v1",
+  "recordedAt": "2026-12-03T22:05:13.682111+00:00",
+  "source": {
+    "revision": "4b0c613d3caec35dd5153965e531536d915f5811",
+    "tree": "75f9bc0ed0b624456e5075af4b14187b8af3b048",
+    "dirty": false
+  },
+  "executionRuntime": "v24.22.3",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/test_browser_session.mjs",
+    "tests/test_browser_channel.mjs",
+    "tests/test_wasm_adapter.mjs",
+    "tests/test_worker_execution.mjs"
+  ],
+  "environment": {
+    "PICO_LOGO_RUNTIME": "/tmp/cl03-remote-runtime"
+  },
+  "runtimeStaging": "Identical selected runtime also copied into ignored web/runtime for the unchanged worker bridge; repository remains clean.",
+  "tests": 58,
+  "passed": 58,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "todo": 0,
+  "groups": {
+    "ownerAndChannelUnitTests": 35,
+    "actualWasmModuleTests": 12,
+    "actualNodeWorkerThreadIntegrationTests": 11
+  },
+  "log": {
+    "path": "final-node-tests.tap",
+    "size": 12023,
+    "sha256": "7656174dea6c913297fa6ea1b831429c7967cacd17c568fdcb552047b689c99f",
+    "git_blob": "1f490cd22bea6c7767230c0544d72a55dcc8fa39"
+  },
+  "inputs": {
+    "web/session.mjs": {
+      "size": 9736,
+      "sha256": "1e4986e963d72b82b625cec49cf09a2db7c3d9548f0e8e0cd629cd3c554b406b",
+      "git_blob": "4bcddd1642010b48b5269afa9012f49a51da62be",
+      "tracked": true
+    },
+    "web/protocol.mjs": {
+      "size": 4977,
+      "sha256": "0a1c4a78ce975e59dc7000e1b91cca23d023353053e97f3c88b3753aab8861b5",
+      "git_blob": "e6724a0e9ceb8583edef0f0226edf14105ca6ca2",
+      "tracked": true
+    },
+    "web/worker.mjs": {
+      "size": 7967,
+      "sha256": "9db5a35a9ffa74495b4b30f86630b1988efb026d04d32bb7a597d17a43f4df26",
+      "git_blob": "8ee280fb444e36d60cdf1bc9e3233e4da69d8cb4",
+      "tracked": true
+    },
+    "tests/test_browser_session.mjs": {
+      "size": 20765,
+      "sha256": "cc19f43fa43fe64bd5918ce614b195bbc32d688f9f1e1d1891c5aa3570cbeb81",
+      "git_blob": "0e0f9aae5e81d7aed7587f0ff03cceb0071edf5e",
+      "tracked": true
+    },
+    "tests/test_browser_channel.mjs": {
+      "size": 7670,
+      "sha256": "50825c0779fde54f3f29f7c0dbb4e292ebc40f0cd3f296b662589ec15c5c15ff",
+      "git_blob": "90d3476a0b2c179216e2e870c2c21abde28aec5e",
+      "tracked": true
+    },
+    "tests/test_wasm_adapter.mjs": {
+      "size": 9557,
+      "sha256": "fc69f52b64c01a19dbbf7335bb4fbdbf13ff62b42e9502666988f1a8688cdc59",
+      "git_blob": "e3bb1d3530b4d5703d460ef017fb6e0c09931406",
+      "tracked": true
+    },
+    "tests/test_worker_execution.mjs": {
+      "size": 8736,
+      "sha256": "c44af6507797cdd616969a9f72f0b379699ae604398881028277ab7830f0d0bf",
+      "git_blob": "d930922813a6530555de87c2745d9f15d3d29ff3",
+      "tracked": true
+    },
+    "tests/browser_worker_bridge.mjs": {
+      "size": 1798,
+      "sha256": "de15cdf3c490c26a8c77025519e976c4c1ea9731e33317920f09a299b58f64db",
+      "git_blob": "35668ca74f9518cb1c7593bc8e8129877073f282",
+      "tracked": true
+    },
+    "web/runtime/build.json": {
+      "size": 17842,
+      "sha256": "33ee83f05b21559cdba8a2ea3bcd982d2ee6384f36dc511d2b04049cafe336c7",
+      "git_blob": "fa6499c73d028115bfbcf823336cd70e894c23d9",
+      "tracked": false
+    },
+    "web/runtime/pico-logo.mjs": {
+      "size": 28829,
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e",
+      "git_blob": "06a42cf5ee6bd9f804e66a7161a211dc2f00e29c",
+      "tracked": false
+    },
+    "web/runtime/pico-logo.wasm": {
+      "size": 285894,
+      "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728",
+      "git_blob": "b4c1fc824000a276d14782ca1d9c2fa918b113da",
+      "tracked": false
+    }
+  },
+  "compiledOutputs": [
+    {
+      "path": "pico-logo.mjs",
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e",
+      "size": 28829
+    },
+    {
+      "path": "pico-logo.wasm",
+      "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728",
+      "size": 285894
+    }
+  ],
+  "buildSource": {
+    "dirty": false,
+    "revision": "4b0c613d3caec35dd5153965e531536d915f5811",
+    "tree": "75f9bc0ed0b624456e5075af4b14187b8af3b048"
+  },
+  "compiledInputCount": 108,
+  "browserQualificationClaimed": false,
+  "scope": "Node ownership/channel checks, actual compiled WASM module checks and actual Node worker_threads executing unchanged production worker glue. Browser WorkerGlobalScope, HTTP networking, CSP, DOM and rendered pixels are separate gates.",
+  "stagingDiagnostic": {
+    "path": "final-node-tests-runtime-missing.tap",
+    "result": "47 passed/11 failed because the detached worktree initially lacked worker-relative runtime files; preserved, runtime staged, unchanged tests rerun.",
+    "sourceChanged": false
+  }
+}

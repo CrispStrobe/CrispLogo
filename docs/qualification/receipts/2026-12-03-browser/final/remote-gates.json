@@ -1,0 +1,431 @@
+{
+  "schema": 1,
+  "observed_from_utc": "2026-12-03 22:02:42 UTC",
+  "observed_through_utc": "2026-12-03 22:03:17 UTC",
+  "observation_scope": "Read-only GitHub connector snapshot; no remote writes, merges or workflow dispatches",
+  "brickwright": {
+    "pr": {
+      "number": 2198,
+      "url": "https://github.com/CrispStrobe/brickwright/pull/2198",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+      "base": "484b0080fb80cc294927434353d2388133a841a7",
+      "head_branch": "docs/logo-session-receipt-20261203"
+    },
+    "workflow_runs": [
+      {
+        "id": 47197188159,
+        "name": "386 GUI HDD and forward-debug acceptance",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47197187854,
+        "name": "Build (permissive base)",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "checks": {
+      "total": 26,
+      "checks": [
+        {
+          "id": 144623085825,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197187854/job/144623085825"
+        },
+        {
+          "id": 144623085267,
+          "name": "verify-gui",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197187854/job/144623085267"
+        },
+        {
+          "id": 144623083550,
+          "name": "browser (${{ matrix.shard }})",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197187854/job/144623083550"
+        },
+        {
+          "id": 144623083476,
+          "name": "fpga surface (flag-on)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197187854/job/144623083476"
+        },
+        {
+          "id": 144619440622,
+          "name": "corpus",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197187854/job/144619440622"
+        },
+        {
+          "id": 144619439863,
+          "name": "source checks",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197187854/job/144619439863"
+        },
+        {
+          "id": 144619439852,
+          "name": "unit (${{ matrix.shard }}/8)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197187854/job/144619439852"
+        },
+        {
+          "id": 144619439575,
+          "name": "build",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197187854/job/144619439575"
+        },
+        {
+          "id": 144619439335,
+          "name": "Arcade numeric authoring (official build)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197187854/job/144619439335"
+        },
+        {
+          "id": 144619437646,
+          "name": "full CI requested",
+          "status": "queued",
+          "conclusion": null,
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197187854/job/144619437646"
+        },
+        {
+          "id": 144597358380,
+          "name": "superseded check",
+          "status": "completed",
+          "conclusion": "success",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197187854/job/144597358380"
+        },
+        {
+          "id": 144597357645,
+          "name": "change scope",
+          "status": "completed",
+          "conclusion": "success",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197187854/job/144597357645"
+        },
+        {
+          "id": 144578570418,
+          "name": "finite-inventory-nine",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197188159/job/144578570418"
+        },
+        {
+          "id": 144578568537,
+          "name": "finite-inventory-six",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197188159/job/144578568537"
+        },
+        {
+          "id": 144578560063,
+          "name": "actual",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197188159/job/144578560063"
+        },
+        {
+          "id": 144578541074,
+          "name": "finite-inventory-five",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197188159/job/144578541074"
+        },
+        {
+          "id": 144578538694,
+          "name": "actual-v8",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197188159/job/144578538694"
+        },
+        {
+          "id": 144578535849,
+          "name": "finite-inventory-v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197188159/job/144578535849"
+        },
+        {
+          "id": 144578524094,
+          "name": "finite-inventory-seven",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197188159/job/144578524094"
+        },
+        {
+          "id": 144578468995,
+          "name": "inventory",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197188159/job/144578468995"
+        },
+        {
+          "id": 144578468706,
+          "name": "actual-v9",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197188159/job/144578468706"
+        },
+        {
+          "id": 144578468653,
+          "name": "font-bridge",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197188159/job/144578468653"
+        },
+        {
+          "id": 144578468621,
+          "name": "actual-v7",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197188159/job/144578468621"
+        },
+        {
+          "id": 144578468053,
+          "name": "font-discovery",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197188159/job/144578468053"
+        },
+        {
+          "id": 144578467733,
+          "name": "finite-inventory-eight",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197188159/job/144578467733"
+        },
+        {
+          "id": 144578465709,
+          "name": "controls",
+          "status": "completed",
+          "conclusion": "success",
+          "head": "fad548f0587472094aa0cf99f26dc7d124e70773",
+          "url": "https://github.com/CrispStrobe/brickwright/actions/runs/47197188159/job/144578465709"
+        }
+      ],
+      "counts": {
+        "success": 3,
+        "queued": 1,
+        "skipped": 22
+      }
+    },
+    "legacy_statuses": [],
+    "build_run": {
+      "id": 47197187854,
+      "status": "queued",
+      "jobs": [
+        {
+          "id": 144597357645,
+          "name": "change scope",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144597358380,
+          "name": "superseded check",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144619437646,
+          "name": "full CI requested",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 144619439335,
+          "name": "Arcade numeric authoring (official build)",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 144619439575,
+          "name": "build",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 144619439852,
+          "name": "unit (${{ matrix.shard }}/8)",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 144619439863,
+          "name": "source checks",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 144619440622,
+          "name": "corpus",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 144623083476,
+          "name": "fpga surface (flag-on)",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 144623083550,
+          "name": "browser (${{ matrix.shard }})",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 144623085267,
+          "name": "verify-gui",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 144623085825,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    "unresolved": "Build remains queued on full CI requested; change scope, superseded check and controls succeeded; no merge performed."
+  },
+  "pico_logo": {
+    "pr": {
+      "number": 5,
+      "url": "https://github.com/CrispStrobe/pico-logo/pull/5",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "head": "4b0c613d3caec35dd5153965e531536d915f5811",
+      "base": "7d003e4c94a6b28f3afb0c526c623d51e3ba6b91",
+      "head_branch": "feat/wasm-browser-cl03-20261203"
+    },
+    "main": "7d003e4c94a6b28f3afb0c526c623d51e3ba6b91",
+    "expected_head_matches": true,
+    "expected_main_matches": true,
+    "pull_request_runs": [
+      {
+        "id": 47212448163,
+        "name": "CI",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47212448467,
+        "name": "Standalone browser qualification",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "push_runs": [],
+    "checks": {
+      "total": 6,
+      "checks": [
+        {
+          "id": 144633132740,
+          "name": "Host tests + e2e",
+          "status": "queued",
+          "conclusion": null,
+          "head": "4b0c613d3caec35dd5153965e531536d915f5811",
+          "url": "https://github.com/CrispStrobe/pico-logo/actions/runs/47212448163/job/144633132740"
+        },
+        {
+          "id": 144633132707,
+          "name": "Firmware (pico+2w)",
+          "status": "queued",
+          "conclusion": null,
+          "head": "4b0c613d3caec35dd5153965e531536d915f5811",
+          "url": "https://github.com/CrispStrobe/pico-logo/actions/runs/47212448163/job/144633132707"
+        },
+        {
+          "id": 144633132660,
+          "name": "Firmware (pico2w)",
+          "status": "queued",
+          "conclusion": null,
+          "head": "4b0c613d3caec35dd5153965e531536d915f5811",
+          "url": "https://github.com/CrispStrobe/pico-logo/actions/runs/47212448163/job/144633132660"
+        },
+        {
+          "id": 144633132533,
+          "name": "Firmware (pico2)",
+          "status": "queued",
+          "conclusion": null,
+          "head": "4b0c613d3caec35dd5153965e531536d915f5811",
+          "url": "https://github.com/CrispStrobe/pico-logo/actions/runs/47212448163/job/144633132533"
+        },
+        {
+          "id": 144633132509,
+          "name": "Pinned WASM and real browser",
+          "status": "queued",
+          "conclusion": null,
+          "head": "4b0c613d3caec35dd5153965e531536d915f5811",
+          "url": "https://github.com/CrispStrobe/pico-logo/actions/runs/47212448467/job/144633132509"
+        },
+        {
+          "id": 144633131931,
+          "name": "Reference link check",
+          "status": "queued",
+          "conclusion": null,
+          "head": "4b0c613d3caec35dd5153965e531536d915f5811",
+          "url": "https://github.com/CrispStrobe/pico-logo/actions/runs/47212448163/job/144633131931"
+        }
+      ],
+      "counts": {
+        "success": 0,
+        "queued": 6,
+        "skipped": 0
+      }
+    },
+    "legacy_statuses": [],
+    "open_prs": [
+      {
+        "number": 5,
+        "title": "Build CL03 standalone WASM browser harness with parent-owned Stop",
+        "head": "4b0c613d3caec35dd5153965e531536d915f5811",
+        "draft": true
+      }
+    ],
+    "competing_open_prs": [],
+    "unresolved": "PR remains draft; all six hosted jobs queued; no successful hosted qualification observed."
+  }
+}

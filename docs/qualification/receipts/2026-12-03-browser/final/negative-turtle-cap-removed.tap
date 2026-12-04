@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: turtle budget applies even when no console bytes are produced
+not ok 1 - turtle budget applies even when no console bytes are produced
+  ---
+  duration_ms: 1006.482247
+  type: 'test'
+  location: '/tmp/cl03-evidence/negative-controls/turtle-cap-removed/tests/test_browser_session.mjs:321:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'parent-timeout'
+    - 'parent-turtle-budget'
+               ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'parent-turtle-budget'
+  actual: 'parent-timeout'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/cl03-evidence/negative-controls/turtle-cap-removed/tests/test_browser_session.mjs:331:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1173.759844

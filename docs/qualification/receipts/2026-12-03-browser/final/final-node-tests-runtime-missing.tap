@@ -1,0 +1,524 @@
+TAP version 13
+# Subtest: limit validation refuses unknown, nonintegral and out-of-range values
+ok 1 - limit validation refuses unknown, nonintegral and out-of-range values
+  ---
+  duration_ms: 3.166429
+  type: 'test'
+  ...
+# Subtest: native identities use canonical uint64 halves and roll over without precision loss
+ok 2 - native identities use canonical uint64 halves and roll over without precision loss
+  ---
+  duration_ms: 1.272973
+  type: 'test'
+  ...
+# Subtest: ordinary batches retain source order and every envelope identity
+ok 3 - ordinary batches retain source order and every envelope identity
+  ---
+  duration_ms: 4.10938
+  type: 'test'
+  ...
+# Subtest: wire accounting includes UTF-8 bytes and JSON escapes
+ok 4 - wire accounting includes UTF-8 bytes and JSON escapes
+  ---
+  duration_ms: 0.398941
+  type: 'test'
+  ...
+# Subtest: batch byte limit flushes before a second individually legal event
+ok 5 - batch byte limit flushes before a second individually legal event
+  ---
+  duration_ms: 1.19561
+  type: 'test'
+  ...
+# Subtest: message-count saturation still reserves exactly one terminal result
+ok 6 - message-count saturation still reserves exactly one terminal result
+  ---
+  duration_ms: 1.356811
+  type: 'test'
+  ...
+# Subtest: serialized-byte saturation reserves a larger terminal result independently of count
+ok 7 - serialized-byte saturation reserves a larger terminal result independently of count
+  ---
+  duration_ms: 1.212411
+  type: 'test'
+  ...
+# Subtest: an oversized event is refused and cannot consume the terminal reservation
+ok 8 - an oversized event is refused and cannot consume the terminal reservation
+  ---
+  duration_ms: 0.68366
+  type: 'test'
+  ...
+# Subtest: oversized terminal metadata fails closed instead of posting past the reservation
+ok 9 - oversized terminal metadata fails closed instead of posting past the reservation
+  ---
+  duration_ms: 0.987794
+  type: 'test'
+  ...
+# Subtest: combined byte, count and batch boundaries stay bounded across capacity choices
+ok 10 - combined byte, count and batch boundaries stay bounded across capacity choices
+  ---
+  duration_ms: 35.339389
+  type: 'test'
+  ...
+# Subtest: source waits for ready; ordinary output and success belong to the run
+ok 11 - source waits for ready; ordinary output and success belong to the run
+  ---
+  duration_ms: 8.516833
+  type: 'test'
+  ...
+# Subtest: second run is refused while the owner awaits readiness
+ok 12 - second run is refused while the owner awaits readiness
+  ---
+  duration_ms: 2.194354
+  type: 'test'
+  ...
+# Subtest: Stop before ready terminates synchronously and permits immediate replacement
+ok 13 - Stop before ready terminates synchronously and permits immediate replacement
+  ---
+  duration_ms: 2.478281
+  type: 'test'
+  ...
+# Subtest: Stop during execution ignores even a forged current envelope from the retired owner
+ok 14 - Stop during execution ignores even a forged current envelope from the retired owner
+  ---
+  duration_ms: 3.144207
+  type: 'test'
+  ...
+# Subtest: normal completion reuses a worker and rejects previous request and native IDs
+ok 15 - normal completion reuses a worker and rejects previous request and native IDs
+  ---
+  duration_ms: 2.078799
+  type: 'test'
+  ...
+# Subtest: duplicate and out-of-order sequences cannot publish output
+ok 16 - duplicate and out-of-order sequences cannot publish output
+  ---
+  duration_ms: 2.369951
+  type: 'test'
+  ...
+# Subtest: dispose retires an active worker once, refuses late output and permanently rejects run
+ok 17 - dispose retires an active worker once, refuses late output and permanently rejects run
+  ---
+  duration_ms: 1.489234
+  type: 'test'
+  ...
+# Subtest: dispose before ready settles the pending run and prevents late startup
+ok 18 - dispose before ready settles the pending run and prevents late startup
+  ---
+  duration_ms: 1.198274
+  type: 'test'
+  ...
+# Subtest: invalid input is rejected before execution and limits count UTF-8 bytes
+ok 19 - invalid input is rejected before execution and limits count UTF-8 bytes
+  ---
+  duration_ms: 1.643262
+  type: 'test'
+  ...
+# Subtest: worker initialization errors settle the owner and retire its worker
+ok 20 - worker initialization errors settle the owner and retire its worker
+  ---
+  duration_ms: 1.438642
+  type: 'test'
+  ...
+# Subtest: initialization deadline settles and terminates an unresponsive worker
+ok 21 - initialization deadline settles and terminates an unresponsive worker
+  ---
+  duration_ms: 35.885837
+  type: 'test'
+  ...
+# Subtest: parent execution deadline terminates a worker that sends no completion
+ok 22 - parent execution deadline terminates a worker that sends no completion
+  ---
+  duration_ms: 23.416661
+  type: 'test'
+  ...
+# Subtest: console budget counts aggregate UTF-8 bytes separately from message capacity
+ok 23 - console budget counts aggregate UTF-8 bytes separately from message capacity
+  ---
+  duration_ms: 1.803127
+  type: 'test'
+  ...
+# Subtest: turtle budget applies even when no console bytes are produced
+ok 24 - turtle budget applies even when no console bytes are produced
+  ---
+  duration_ms: 1.117395
+  type: 'test'
+  ...
+# Subtest: message count limits many individually small valid envelopes
+ok 25 - message count limits many individually small valid envelopes
+  ---
+  duration_ms: 0.880866
+  type: 'test'
+  ...
+# Subtest: wire-byte budget aggregates valid batches independently of console limit
+ok 26 - wire-byte budget aggregates valid batches independently of console limit
+  ---
+  duration_ms: 0.599583
+  type: 'test'
+  ...
+# Subtest: misreported UTF-8 event bytes are malformed rather than free output
+ok 27 - misreported UTF-8 event bytes are malformed rather than free output
+  ---
+  duration_ms: 0.461277
+  type: 'test'
+  ...
+# Subtest: an oversized event-count batch is refused before any event delivery
+ok 28 - an oversized event-count batch is refused before any event delivery
+  ---
+  duration_ms: 0.577032
+  type: 'test'
+  ...
+# Subtest: an oversized wire batch is malformed even below the total queue budget
+ok 29 - an oversized wire batch is malformed even below the total queue budget
+  ---
+  duration_ms: 0.482315
+  type: 'test'
+  ...
+# Subtest: stop inside the loading observer prevents source dispatch
+ok 30 - stop inside the loading observer prevents source dispatch
+  ---
+  duration_ms: 0.498496
+  type: 'test'
+  ...
+# Subtest: dispose inside the loading observer prevents source dispatch
+ok 31 - dispose inside the loading observer prevents source dispatch
+  ---
+  duration_ms: 0.214448
+  type: 'test'
+  ...
+# Subtest: stop inside the running observer prevents source dispatch
+ok 32 - stop inside the running observer prevents source dispatch
+  ---
+  duration_ms: 0.32336
+  type: 'test'
+  ...
+# Subtest: dispose inside the running observer prevents source dispatch
+ok 33 - dispose inside the running observer prevents source dispatch
+  ---
+  duration_ms: 0.256125
+  type: 'test'
+  ...
+# Subtest: a failed native worker result retires the worker and the next run restarts immediately
+ok 34 - a failed native worker result retires the worker and the next run restarts immediately
+  ---
+  duration_ms: 0.626664
+  type: 'test'
+  ...
+# Subtest: an exception from a retired event callback cannot terminate its replacement run
+ok 35 - an exception from a retired event callback cannot terminate its replacement run
+  ---
+  duration_ms: 0.918295
+  type: 'test'
+  ...
+# Subtest: actual WASM arithmetic, serial IDs and fresh language state
+ok 36 - actual WASM arithmetic, serial IDs and fresh language state
+  ---
+  duration_ms: 38.892689
+  type: 'test'
+  ...
+# Subtest: native source errors fail fast, then a later run succeeds
+ok 37 - native source errors fail fast, then a later run succeeds
+  ---
+  duration_ms: 19.730092
+  type: 'test'
+  ...
+# Subtest: native square edges and pen-up gap have independent coordinates
+ok 38 - native square edges and pen-up gap have independent coordinates
+  ---
+  duration_ms: 10.44357
+  type: 'test'
+  ...
+# Subtest: graphics outside the browser profile fail even through RUN
+ok 39 - graphics outside the browser profile fail even through RUN
+  ---
+  duration_ms: 23.42993
+  type: 'test'
+  ...
+# Subtest: out-of-profile coordinate is a source error before delivery
+ok 40 - out-of-profile coordinate is a source error before delivery
+  ---
+  duration_ms: 10.445984
+  type: 'test'
+  ...
+# Subtest: bounded supplied input, overlong-line refusal, and reset
+ok 41 - bounded supplied input, overlong-line refusal, and reset
+  ---
+  duration_ms: 8.83854
+  type: 'test'
+  ...
+# Subtest: console-byte budget is independent of turtle delivery
+ok 42 - console-byte budget is independent of turtle delivery
+  ---
+  duration_ms: 8.407489
+  type: 'test'
+  ...
+# Subtest: turtle-event budget stops drawing independently of output bytes
+ok 43 - turtle-event budget stops drawing independently of output bytes
+  ---
+  duration_ms: 6.270863
+  type: 'test'
+  ...
+# Subtest: empty loops reach the cooperative poll budget
+ok 44 - empty loops reach the cooperative poll budget
+  ---
+  duration_ms: 9.515116
+  type: 'test'
+  ...
+# Subtest: WAIT observes native elapsed budget inside its synchronous host callback
+ok 45 - WAIT observes native elapsed budget inside its synchronous host callback
+  ---
+  duration_ms: 22.297819
+  type: 'test'
+  ...
+# Subtest: no storage capability leaks a previous run or filesystem
+ok 46 - no storage capability leaks a previous run or filesystem
+  ---
+  duration_ms: 11.360262
+  type: 'test'
+  ...
+# Subtest: bounded heap allocation fails without growing or corrupting later execution
+ok 47 - bounded heap allocation fails without growing or corrupting later execution
+  ---
+  duration_ms: 5.191238
+  type: 'test'
+  ...
+# Subtest: actual worker glue executes arithmetic, resets globals, reports errors and reuses native IDs
+not ok 48 - actual worker glue executes arithmetic, resets globals, reports errors and reuses native IDs
+  ---
+  duration_ms: 165.992539
+  type: 'test'
+  location: '/tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:59:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'error' !== 'ok'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'ok'
+  actual: 'error'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:62:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: actual worker captures supplied input before asynchronous initialization
+not ok 49 - actual worker captures supplied input before asynchronous initialization
+  ---
+  duration_ms: 95.327036
+  type: 'test'
+  location: '/tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'error' !== 'ok'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'ok'
+  actual: 'error'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:75:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: actual worker bounds console independently
+not ok 50 - actual worker bounds console independently
+  ---
+  duration_ms: 177.362544
+  type: 'test'
+  location: '/tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:84:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'error' !== 'limit'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'limit'
+  actual: 'error'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:86:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: actual worker bounds turtle independently
+not ok 51 - actual worker bounds turtle independently
+  ---
+  duration_ms: 86.146353
+  type: 'test'
+  location: '/tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:84:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'error' !== 'limit'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'limit'
+  actual: 'error'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:86:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: actual worker bounds message count independently
+not ok 52 - actual worker bounds message count independently
+  ---
+  duration_ms: 71.872538
+  type: 'test'
+  location: '/tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:84:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'error' !== 'limit'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'limit'
+  actual: 'error'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:86:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: actual worker bounds message bytes independently
+not ok 53 - actual worker bounds message bytes independently
+  ---
+  duration_ms: 77.099144
+  type: 'test'
+  location: '/tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:84:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'error' !== 'limit'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'limit'
+  actual: 'error'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:86:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: real empty infinite loops stop after native begin and restart before cancellation is awaited
+not ok 54 - real empty infinite loops stop after native begin and restart before cancellation is awaited
+  ---
+  duration_ms: 7007.049066
+  type: 'test'
+  location: '/tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:94:1'
+  failureType: 'testCodeFailure'
+  error: 'new native begin'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:101:14)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: disposing a running actual worker retires it exactly once
+not ok 55 - disposing a running actual worker retires it exactly once
+  ---
+  duration_ms: 7004.168002
+  type: 'test'
+  location: '/tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:110:1'
+  failureType: 'testCodeFailure'
+  error: 'actual native begin must arrive'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    begun (file:///tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:53:12)
+    async TestContext.<anonymous> (file:///tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:112:3)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: Stop during actual thread initialization permits immediate replacement
+not ok 56 - Stop during actual thread initialization permits immediate replacement
+  ---
+  duration_ms: 72.225339
+  type: 'test'
+  location: '/tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:117:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'error' !== 'ok'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'ok'
+  actual: 'error'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:121:59)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: captured callbacks from a retired actual worker cannot affect its replacement
+not ok 57 - captured callbacks from a retired actual worker cannot affect its replacement
+  ---
+  duration_ms: 7008.833159
+  type: 'test'
+  location: '/tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:125:1'
+  failureType: 'testCodeFailure'
+  error: 'actual native begin must arrive'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    begun (file:///tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:53:12)
+    async TestContext.<anonymous> (file:///tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:127:20)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: actual worker reports a missing runtime file as a package load error
+not ok 58 - actual worker reports a missing runtime file as a package load error
+  ---
+  duration_ms: 92.996312
+  type: 'test'
+  location: '/tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:137:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /pico-logo.wasm.*missing/. Input:
+    
+    'Local Logo package could not load: ./runtime/build.json is missing (HTTP 404)'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Local Logo package could not load: ./runtime/build.json is missing (HTTP 404)'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pico-logo-cl03-build-remote4b/tests/test_worker_execution.mjs:141:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..58
+# tests 58
+# suites 0
+# pass 47
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22083.247861

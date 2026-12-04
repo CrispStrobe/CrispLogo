@@ -1,0 +1,220 @@
+TAP version 13
+# Subtest: limit validation refuses unknown, nonintegral and out-of-range values
+ok 1 - limit validation refuses unknown, nonintegral and out-of-range values
+  ---
+  duration_ms: 3.059831
+  type: 'test'
+  ...
+# Subtest: native identities use canonical uint64 halves and roll over without precision loss
+ok 2 - native identities use canonical uint64 halves and roll over without precision loss
+  ---
+  duration_ms: 1.074064
+  type: 'test'
+  ...
+# Subtest: ordinary batches retain source order and every envelope identity
+ok 3 - ordinary batches retain source order and every envelope identity
+  ---
+  duration_ms: 3.289878
+  type: 'test'
+  ...
+# Subtest: wire accounting includes UTF-8 bytes and JSON escapes
+ok 4 - wire accounting includes UTF-8 bytes and JSON escapes
+  ---
+  duration_ms: 0.331495
+  type: 'test'
+  ...
+# Subtest: batch byte limit flushes before a second individually legal event
+ok 5 - batch byte limit flushes before a second individually legal event
+  ---
+  duration_ms: 0.911212
+  type: 'test'
+  ...
+# Subtest: message-count saturation still reserves exactly one terminal result
+ok 6 - message-count saturation still reserves exactly one terminal result
+  ---
+  duration_ms: 0.802049
+  type: 'test'
+  ...
+# Subtest: serialized-byte saturation reserves a larger terminal result independently of count
+ok 7 - serialized-byte saturation reserves a larger terminal result independently of count
+  ---
+  duration_ms: 0.667139
+  type: 'test'
+  ...
+# Subtest: an oversized event is refused and cannot consume the terminal reservation
+ok 8 - an oversized event is refused and cannot consume the terminal reservation
+  ---
+  duration_ms: 0.473279
+  type: 'test'
+  ...
+# Subtest: oversized terminal metadata fails closed instead of posting past the reservation
+ok 9 - oversized terminal metadata fails closed instead of posting past the reservation
+  ---
+  duration_ms: 0.763277
+  type: 'test'
+  ...
+# Subtest: combined byte, count and batch boundaries stay bounded across capacity choices
+ok 10 - combined byte, count and batch boundaries stay bounded across capacity choices
+  ---
+  duration_ms: 29.187144
+  type: 'test'
+  ...
+# Subtest: source waits for ready; ordinary output and success belong to the run
+ok 11 - source waits for ready; ordinary output and success belong to the run
+  ---
+  duration_ms: 5.562367
+  type: 'test'
+  ...
+# Subtest: second run is refused while the owner awaits readiness
+ok 12 - second run is refused while the owner awaits readiness
+  ---
+  duration_ms: 2.056007
+  type: 'test'
+  ...
+# Subtest: Stop before ready terminates synchronously and permits immediate replacement
+ok 13 - Stop before ready terminates synchronously and permits immediate replacement
+  ---
+  duration_ms: 2.126428
+  type: 'test'
+  ...
+# Subtest: Stop during execution ignores even a forged current envelope from the retired owner
+ok 14 - Stop during execution ignores even a forged current envelope from the retired owner
+  ---
+  duration_ms: 3.570208
+  type: 'test'
+  ...
+# Subtest: normal completion reuses a worker and rejects previous request and native IDs
+ok 15 - normal completion reuses a worker and rejects previous request and native IDs
+  ---
+  duration_ms: 1.667686
+  type: 'test'
+  ...
+# Subtest: duplicate and out-of-order sequences cannot publish output
+ok 16 - duplicate and out-of-order sequences cannot publish output
+  ---
+  duration_ms: 1.588689
+  type: 'test'
+  ...
+# Subtest: dispose retires an active worker once, refuses late output and permanently rejects run
+ok 17 - dispose retires an active worker once, refuses late output and permanently rejects run
+  ---
+  duration_ms: 0.978496
+  type: 'test'
+  ...
+# Subtest: dispose before ready settles the pending run and prevents late startup
+ok 18 - dispose before ready settles the pending run and prevents late startup
+  ---
+  duration_ms: 1.113948
+  type: 'test'
+  ...
+# Subtest: invalid input is rejected before execution and limits count UTF-8 bytes
+ok 19 - invalid input is rejected before execution and limits count UTF-8 bytes
+  ---
+  duration_ms: 1.078202
+  type: 'test'
+  ...
+# Subtest: worker initialization errors settle the owner and retire its worker
+ok 20 - worker initialization errors settle the owner and retire its worker
+  ---
+  duration_ms: 1.030703
+  type: 'test'
+  ...
+# Subtest: initialization deadline settles and terminates an unresponsive worker
+ok 21 - initialization deadline settles and terminates an unresponsive worker
+  ---
+  duration_ms: 20.773357
+  type: 'test'
+  ...
+# Subtest: parent execution deadline terminates a worker that sends no completion
+ok 22 - parent execution deadline terminates a worker that sends no completion
+  ---
+  duration_ms: 20.965729
+  type: 'test'
+  ...
+# Subtest: console budget counts aggregate UTF-8 bytes separately from message capacity
+ok 23 - console budget counts aggregate UTF-8 bytes separately from message capacity
+  ---
+  duration_ms: 1.565336
+  type: 'test'
+  ...
+# Subtest: turtle budget applies even when no console bytes are produced
+ok 24 - turtle budget applies even when no console bytes are produced
+  ---
+  duration_ms: 1.054458
+  type: 'test'
+  ...
+# Subtest: message count limits many individually small valid envelopes
+ok 25 - message count limits many individually small valid envelopes
+  ---
+  duration_ms: 0.648575
+  type: 'test'
+  ...
+# Subtest: wire-byte budget aggregates valid batches independently of console limit
+ok 26 - wire-byte budget aggregates valid batches independently of console limit
+  ---
+  duration_ms: 0.568636
+  type: 'test'
+  ...
+# Subtest: misreported UTF-8 event bytes are malformed rather than free output
+ok 27 - misreported UTF-8 event bytes are malformed rather than free output
+  ---
+  duration_ms: 0.563335
+  type: 'test'
+  ...
+# Subtest: an oversized event-count batch is refused before any event delivery
+ok 28 - an oversized event-count batch is refused before any event delivery
+  ---
+  duration_ms: 0.557355
+  type: 'test'
+  ...
+# Subtest: an oversized wire batch is malformed even below the total queue budget
+ok 29 - an oversized wire batch is malformed even below the total queue budget
+  ---
+  duration_ms: 0.616315
+  type: 'test'
+  ...
+# Subtest: stop inside the loading observer prevents source dispatch
+ok 30 - stop inside the loading observer prevents source dispatch
+  ---
+  duration_ms: 0.386307
+  type: 'test'
+  ...
+# Subtest: dispose inside the loading observer prevents source dispatch
+ok 31 - dispose inside the loading observer prevents source dispatch
+  ---
+  duration_ms: 0.164225
+  type: 'test'
+  ...
+# Subtest: stop inside the running observer prevents source dispatch
+ok 32 - stop inside the running observer prevents source dispatch
+  ---
+  duration_ms: 0.370116
+  type: 'test'
+  ...
+# Subtest: dispose inside the running observer prevents source dispatch
+ok 33 - dispose inside the running observer prevents source dispatch
+  ---
+  duration_ms: 0.252719
+  type: 'test'
+  ...
+# Subtest: a failed native worker result retires the worker and the next run restarts immediately
+ok 34 - a failed native worker result retires the worker and the next run restarts immediately
+  ---
+  duration_ms: 0.853434
+  type: 'test'
+  ...
+# Subtest: an exception from a retired event callback cannot terminate its replacement run
+ok 35 - an exception from a retired event callback cannot terminate its replacement run
+  ---
+  duration_ms: 0.805104
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 284.472073

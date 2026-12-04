@@ -143,8 +143,11 @@ static const float bw_noisy[3] = {180.0f, 250.0f, 350.0f};
 void speech_resonator_tune(SpeechResonator *r, float freq_hz, float bandwidth_hz, float sample_rate_hz)
 {
     float t = 1.0f / sample_rate_hz;
-    float c = -expf(-2.0f * (float)M_PI * bandwidth_hz * t);
-    float b = 2.0f * expf(-(float)M_PI * bandwidth_hz * t) * cosf(2.0f * (float)M_PI * freq_hz * t);
+    // M_PI is an extension, not a C11 constant. Keep the same float value on
+    // strict-C11 hosts, including the browser's musl toolchain.
+    const float pi = 3.14159265358979323846f;
+    float c = -expf(-2.0f * pi * bandwidth_hz * t);
+    float b = 2.0f * expf(-pi * bandwidth_hz * t) * cosf(2.0f * pi * freq_hz * t);
     r->a = 1.0f - b - c;
     r->b = b;
     r->c = c;

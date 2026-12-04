@@ -10,6 +10,7 @@
 #include "eval.h"
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 
 // Helper to extract boolean from a value (word "true" or "false").
 // Comparison is case-insensitive to match the rest of the interpreter

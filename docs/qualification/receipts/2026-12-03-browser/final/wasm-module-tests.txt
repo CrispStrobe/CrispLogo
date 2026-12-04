@@ -1,0 +1,20 @@
+✔ actual WASM arithmetic, serial IDs and fresh language state (25.847307ms)
+✔ native source errors fail fast, then a later run succeeds (11.55937ms)
+✔ native square edges and pen-up gap have independent coordinates (8.318213ms)
+✔ graphics outside the browser profile fail even through RUN (15.38343ms)
+✔ out-of-profile coordinate is a source error before delivery (4.814176ms)
+✔ bounded supplied input, overlong-line refusal, and reset (8.285342ms)
+✔ console-byte budget is independent of turtle delivery (7.655993ms)
+✔ turtle-event budget stops drawing independently of output bytes (8.70926ms)
+✔ empty loops reach the cooperative poll budget (7.659129ms)
+✔ WAIT observes native elapsed budget inside its synchronous host callback (26.482507ms)
+✔ no storage capability leaks a previous run or filesystem (9.439776ms)
+✔ bounded heap allocation fails without growing or corrupting later execution (3.566762ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 275.103866

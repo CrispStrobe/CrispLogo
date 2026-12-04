@@ -1,0 +1,27 @@
+TAP version 13
+# Subtest: serialized-byte saturation reserves a larger terminal result independently of count
+not ok 1 - serialized-byte saturation reserves a larger terminal result independently of count
+  ---
+  duration_ms: 2.286157
+  type: 'test'
+  location: '/tmp/cl03-evidence/negative-controls/terminal-byte-reserve-removed/tests/test_browser_channel.mjs:99:1'
+  failureType: 'testCodeFailure'
+  error: 'Control message exceeds reserved budget'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    RunChannel.finish (file:///tmp/cl03-evidence/negative-controls/terminal-byte-reserve-removed/web/protocol.mjs:112:76)
+    TestContext.<anonymous> (file:///tmp/cl03-evidence/negative-controls/terminal-byte-reserve-removed/tests/test_browser_channel.mjs:106:17)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 112.003783

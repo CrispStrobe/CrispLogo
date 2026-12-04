@@ -1,0 +1,28 @@
+{
+  "archive": "/tmp/cl03-evidence/pico-logo-browser-4b0c613.tar.gz",
+  "members": [
+    "README.md",
+    "examples/square.lgo",
+    "harness.mjs",
+    "index.html",
+    "licenses/compiler-rt-Apache-LLVM.txt",
+    "licenses/emscripten-AUTHORS.txt",
+    "licenses/emscripten-MIT-NCSA.txt",
+    "licenses/emscripten-runtime-notices.txt",
+    "licenses/musl-MIT.txt",
+    "licenses/musl-extra-notices.txt",
+    "licenses/musl-math-notices.txt",
+    "licenses/pico-logo-MIT.txt",
+    "manifest.json",
+    "protocol.mjs",
+    "runtime/build.json",
+    "runtime/pico-logo.mjs",
+    "runtime/pico-logo.wasm",
+    "session.mjs",
+    "styles.css",
+    "turtle.mjs",
+    "worker.mjs"
+  ],
+  "sha256": "93e562be9b63caed639b4ba5dffc9d7213f8ac7f00957813de4785118c2589a2",
+  "size": 176419
+}

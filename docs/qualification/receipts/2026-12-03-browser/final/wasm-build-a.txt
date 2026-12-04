@@ -1,0 +1,16 @@
+{
+  "runtime": "/tmp/cl03-final-a",
+  "workDir": "/tmp/cl03-final-a-build",
+  "outputs": [
+    {
+      "path": "pico-logo.mjs",
+      "size": 28829,
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e"
+    },
+    {
+      "path": "pico-logo.wasm",
+      "size": 285894,
+      "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728"
+    }
+  ]
+}

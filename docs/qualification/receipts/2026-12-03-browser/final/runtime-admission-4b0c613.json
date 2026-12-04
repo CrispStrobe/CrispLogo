@@ -1,0 +1,539 @@
+{
+  "buildReceipt": {
+    "bytes": 17842,
+    "path": "/tmp/cl03-evidence/relocated \u03bb final browser package 4b0c613/runtime/build.json",
+    "sha256": "33ee83f05b21559cdba8a2ea3bcd982d2ee6384f36dc511d2b04049cafe336c7"
+  },
+  "compilerInputCount": 108,
+  "linkMap": {
+    "bytes": 215648,
+    "path": "/tmp/cl03-remote-runtime-build/pico-logo.link.map",
+    "sha256": "e3dc9b8aefd2d5663225d398021ddfe5d1731dd54a367fbe70763331564c6e5c"
+  },
+  "linkedArchives": [
+    {
+      "name": "libc-debug.a",
+      "sha256": "7bb205b500325ed7db5992b216964471bbd17ed969d352f32874d52cac19202d"
+    },
+    {
+      "name": "libcompiler_rt.a",
+      "sha256": "5c90aa946cfe8d968c8c0c8bd332467f79feec9561abea6fc7980d91ff9b66bd"
+    },
+    {
+      "name": "libemmalloc-debug.a",
+      "sha256": "502cb5e13d6f9ca53e31adf04c87f210d891154594385e8fb5dd80d54a9817d8"
+    },
+    {
+      "name": "libstubs-debug.a",
+      "sha256": "6707c47e6a948a76e6a8135739a52b0dde07f2dc863d949f8275e840a448eee1"
+    }
+  ],
+  "linkedMembers": [
+    {
+      "archive": "libc-debug.a",
+      "member": "__cosdf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__errno_location.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__fpclassifyl.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__lockfile.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__math_divzerof.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__math_invalidf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__math_oflowf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__math_uflowf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__math_xflowf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__rem_pio2_large.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__rem_pio2f.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__sindf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__stdio_exit.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__stdio_write.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__tandf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__toread.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__towrite.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "__uflow.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "atan2f.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "atanf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "atoi.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "atol.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "copysignl.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "cosf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "default_attr.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "emscripten_get_heap_size.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "emscripten_memcpy.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "emscripten_memcpy_bulkmem.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "emscripten_memset.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "exp2f.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "exp2f_data.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "expf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "fabsf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "fabsl.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "ferror.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "fflush.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "fgetc.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "floatscan.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "floor.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "fmodf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "fmodl.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "frexp.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "fwrite.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "getpid.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "isalnum.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "libc.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "library_pthread_stub.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "log10f.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "logf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "logf_data.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "memchr.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "memcmp.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "memrchr.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "ofl.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "powf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "powf_data.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "pthread_self_stub.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "qsort.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "qsort_nr.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "roundf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "scalbn.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "scalbnl.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "shgetc.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "sinf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "snprintf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "stdout.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "stpcpy.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "stpncpy.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "strcasecmp.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "strchr.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "strchrnul.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "strcmp.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "strcpy.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "strlen.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "strncasecmp.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "strncmp.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "strncpy.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "strnlen.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "strrchr.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "strstr.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "strtod.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "strtol.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "tanf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "tolower.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "toupper.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "vfprintf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "vsnprintf.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "wasi-helpers.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "wcrtomb.o"
+    },
+    {
+      "archive": "libc-debug.a",
+      "member": "wctomb.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "addtf3.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "ashlti3.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "comparetf2.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "divtf3.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "extenddftf2.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "extendsftf2.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "floatsitf.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "floatunsitf.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "fp_mode.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "lshrti3.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "multf3.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "multi3.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "stack_limits.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "stack_ops.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "subtf3.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "trunctfdf2.o"
+    },
+    {
+      "archive": "libcompiler_rt.a",
+      "member": "trunctfsf2.o"
+    },
+    {
+      "archive": "libemmalloc-debug.a",
+      "member": "emmalloc.o"
+    },
+    {
+      "archive": "libemmalloc-debug.a",
+      "member": "sbrk.o"
+    },
+    {
+      "archive": "libstubs-debug.a",
+      "member": "emscripten_syscall_stubs.o"
+    }
+  ],
+  "manifest": {
+    "bytes": 3934,
+    "path": "/tmp/cl03-evidence/relocated \u03bb final browser package 4b0c613/manifest.json",
+    "sha256": "bf8756ddbbd2caca9618ea5fda767e7fe240c1dc4decf6ee35a4215ef14e39ba"
+  },
+  "memberCounts": {
+    "libc-debug.a": 90,
+    "libcompiler_rt.a": 17,
+    "libemmalloc-debug.a": 2,
+    "libstubs-debug.a": 1
+  },
+  "noticeHashes": {
+    "compiler-rt-Apache-LLVM.txt": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+    "emscripten-AUTHORS.txt": "8585fa1b981f576f52806833481323007ccac5c00f31a873215e31c0f42820f0",
+    "emscripten-MIT-NCSA.txt": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+    "emscripten-runtime-notices.txt": "baa6e9f64c97b6c82b7acb4f0ce5c7b5ef5acc604b74f4bde315ff6e3d757d59",
+    "musl-MIT.txt": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+    "musl-extra-notices.txt": "459535eaca798b770b7173fd7b521f88e087e9ac68f906dbcb78c9a17d98cc32",
+    "musl-math-notices.txt": "9beab8831a8c3e2dd7126b254ceb59c88d21f6b0d7e8784dceab4f57c42eb99e",
+    "pico-logo-MIT.txt": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e"
+  },
+  "package": {
+    "bytes": 176419,
+    "path": "/tmp/cl03-evidence/pico-logo-browser-4b0c613.tar.gz",
+    "sha256": "93e562be9b63caed639b4ba5dffc9d7213f8ac7f00957813de4785118c2589a2"
+  },
+  "packageTests": {
+    "failed": 0,
+    "log": {
+      "bytes": 2903,
+      "path": "/tmp/cl03-evidence/package-browser-tests-4b0c613.txt",
+      "sha256": "4aa2ab4261c1ad58a96c0ad6a3f32328fded7b1b76d003de07a14ce1e58917e4"
+    },
+    "passed": 18,
+    "skipped": 0
+  },
+  "packagingSource": {
+    "dirty": false,
+    "repository": "https://github.com/CrispStrobe/pico-logo",
+    "revision": "4b0c613d3caec35dd5153965e531536d915f5811",
+    "tree": "75f9bc0ed0b624456e5075af4b14187b8af3b048"
+  },
+  "relocatedPath": "/tmp/cl03-evidence/relocated \u03bb final browser package 4b0c613",
+  "runtimeOutputs": [
+    {
+      "path": "pico-logo.mjs",
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e",
+      "size": 28829
+    },
+    {
+      "path": "pico-logo.wasm",
+      "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728",
+      "size": 285894
+    }
+  ],
+  "schema": "pico-logo-runtime-admission-v1",
+  "scope": "Four actual linked C runtime archive families. No C++, GL, SDL, littlefs or Pico SDK archive members are linked. Compiler/cache build-only tools are excluded from the package.",
+  "source": {
+    "dirty": false,
+    "revision": "4b0c613d3caec35dd5153965e531536d915f5811",
+    "tree": "75f9bc0ed0b624456e5075af4b14187b8af3b048"
+  },
+  "toolchain": {
+    "revision": "7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed",
+    "version": "4.0.23"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "runtime": "v24.22.3",
+  "scope": "Actual Node worker_threads execute unchanged web/worker.mjs, LogoBrowserSession and compiled WASM; not browser proof",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/test_worker_execution.mjs"
+  ],
+  "passed": 11,
+  "failed": 0,
+  "skipped": 0,
+  "log": "worker-thread-wasm.tap",
+  "inputs": {
+    "web/session.mjs": {
+      "size": 9736,
+      "sha256": "1e4986e963d72b82b625cec49cf09a2db7c3d9548f0e8e0cd629cd3c554b406b",
+      "git_blob": "4bcddd1642010b48b5269afa9012f49a51da62be"
+    },
+    "web/worker.mjs": {
+      "size": 7967,
+      "sha256": "9db5a35a9ffa74495b4b30f86630b1988efb026d04d32bb7a597d17a43f4df26",
+      "git_blob": "8ee280fb444e36d60cdf1bc9e3233e4da69d8cb4"
+    },
+    "web/protocol.mjs": {
+      "size": 4977,
+      "sha256": "0a1c4a78ce975e59dc7000e1b91cca23d023353053e97f3c88b3753aab8861b5",
+      "git_blob": "e6724a0e9ceb8583edef0f0226edf14105ca6ca2"
+    },
+    "web/runtime/build.json": {
+      "size": 17842,
+      "sha256": "ce2e1dc2ae049ea07150d0b54b010a3cfe3ef37089beb38a299ba441af69cb2d",
+      "git_blob": "a278f003467596d7e153fad7f69503a603508181"
+    },
+    "web/runtime/pico-logo.mjs": {
+      "size": 28829,
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e",
+      "git_blob": "06a42cf5ee6bd9f804e66a7161a211dc2f00e29c"
+    },
+    "web/runtime/pico-logo.wasm": {
+      "size": 285894,
+      "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728",
+      "git_blob": "b4c1fc824000a276d14782ca1d9c2fa918b113da"
+    },
+    "tests/browser_worker_bridge.mjs": {
+      "size": 1798,
+      "sha256": "de15cdf3c490c26a8c77025519e976c4c1ea9731e33317920f09a299b58f64db",
+      "git_blob": "35668ca74f9518cb1c7593bc8e8129877073f282"
+    },
+    "tests/test_worker_execution.mjs": {
+      "size": 8736,
+      "sha256": "c44af6507797cdd616969a9f72f0b379699ae604398881028277ab7830f0d0bf",
+      "git_blob": "d930922813a6530555de87c2745d9f15d3d29ff3"
+    }
+  },
+  "bridge_differences": [
+    "Node parentPort adapts message event/postMessage transport",
+    "file-only Response objects replace same-origin HTTP fetch",
+    "Node ESM loading and Node WebCrypto are used",
+    "Node terminate signals synchronous ownership retirement but returns an exit Promise, awaited in cleanup",
+    "No browser/CSP/DOM/rendered-pixel qualification is inferred"
+  ],
+  "actual_cases": [
+    "arithmetic, fresh globals, native error and same-worker run IDs",
+    "captured supplied input",
+    "independent output/turtle/message-count/message-byte limits",
+    "empty and caught empty infinite-loop Stop after native begin and immediate restart",
+    "active disposal",
+    "initialization Stop",
+    "captured retired callback rejection, including forged current identities",
+    "missing-WASM package-load error"
+  ]
+}

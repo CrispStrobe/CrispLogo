@@ -92,9 +92,10 @@ cancellation, initialization/retirement callbacks and cooperative resource
 limits. Eighteen real same-process cases cover the lifecycle rather than
 resetting state through the existing test scaffold. See the
 [source-bound receipt](qualification/2026-12-03-host-sessions.md) for all
-results, recovered negative controls and platform limits. CL03 still needs
-an actual worker/browser implementation; blocking host calls, concurrency,
-input suspension and asynchronous message ownership are not implicitly solved.
+results, recovered negative controls and platform limits. Those CL02 results
+alone do not qualify a worker/browser implementation; blocking host calls,
+concurrency, input suspension and asynchronous message ownership require
+separate implementation and evidence.
 
 ### CL03 — WASM/browser runtime (P1; depends CL00/CL02)
 
@@ -105,6 +106,14 @@ diagnostic. Acceptance: real browser execution and turtle output, source
 errors, bounded output, Stop on an infinite loop, immediate restart, route
 changes, disposal, and no stale messages or filesystem leakage across runs.
 Node-only WASM execution is useful intermediate evidence, not browser proof.
+
+**2026-12-03 candidate:** [PR #5](https://github.com/CrispStrobe/pico-logo/pull/5)
+adds the pinned Emscripten build, parent-owned Stop/replacement, generation and
+native-run identity checks, independent turtle/message bounds, standalone canvas
+and a fixed admitted package. Native/Node/package evidence is recorded separately
+from the still-open real-browser gate. See the [harness guide](BROWSER-HARNESS.md)
+and [receipt](qualification/2026-12-03-browser.md). No CL04 availability follows
+from the candidate alone.
 
 ### CL04 — Brickwright Code and turtle integration (P0 consumer; depends CL03)
 
