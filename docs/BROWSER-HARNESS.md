@@ -1,12 +1,14 @@
 # Standalone browser harness (CL03)
 
-## Candidate contract
+## Qualified standalone contract
 
 CL03 builds the existing C interpreter and serial session API with the pinned
 Emscripten 4.0.23 toolchain. The standalone harness is the supplier acceptance
-surface before CL04 imports a reviewed package into Brickwright. Qualification
-results and exact package identities are separate; this candidate does
-not claim completed browser acceptance.
+surface before CL04 imports a reviewed package into Brickwright. The initial
+Linux Chromium scope passed all 13 real-browser scenarios and is merged in
+[PR #5](https://github.com/CrispStrobe/pico-logo/pull/5). The
+[hosted receipt](qualification/2026-12-04-browser.md) binds that result to the
+extracted package and source. Brickwright consumer integration remains separate.
 
 The parent owns a dedicated worker and terminates it on Stop, disposal, startup
 failure or a parent deadline. A synchronous C evaluation does not need to
@@ -56,9 +58,11 @@ self-contained manifests only detect changes relative to their own contents.
 
 ## Build, run and package
 
-The saved [2026-12-03 candidate and qualification record](qualification/2026-12-03-browser.md)
-contains the archive, exact source pin, runtime hashes and executed results.
-It remains a candidate until real-browser acceptance passes.
+The [2026-12-04 qualification record](qualification/2026-12-04-browser.md)
+contains the reviewed hosted archive, exact source pin, runtime hashes and
+executed browser results. Its 176,423-byte archive identifies source `7b9519e`;
+it is distinct from the 176,419-byte `4b0c613` candidate preserved in the
+[earlier blocked-browser record](qualification/2026-12-03-browser.md).
 
 Install and activate Emscripten **4.0.23**, compiler revision
 `7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed`. The build script refuses a different
@@ -192,17 +196,25 @@ records dirty state explicitly. Qualification requires a clean remote source pin
 Local Node module, actual worker-thread, package and native results are separate
 from browser execution. The Node worker bridge adapts the message API and local
 file fetching for tests; it does not exercise browser loading, CSP, rendering or
-navigation. Consult the [qualification receipt](qualification/2026-12-03-browser.md)
+navigation. Consult the [qualification receipt](qualification/2026-12-04-browser.md)
 for exact commits, hashes, completed checks and remaining gates.
+
+The observed browser is Linux Chromium 151.0.7922.34. The harness ran under
+its packaged CSP, including `script-src 'self' 'wasm-unsafe-eval'`,
+`worker-src 'self'` and `connect-src 'self'`. The test server served local
+HTTP with external requests refused; the report records none. Service workers
+were blocked. This qualifies local package serving and this harness policy,
+not an installed offline cache or another application's CSP. Firefox, Safari,
+mobile WebViews and PWA/Tauri packaging need their own acceptance results.
 
 ## Intake and interruption — 2026-12-03
 
 Supplier main was `7d003e4c94a6b28f3afb0c526c623d51e3ba6b91`, with CL02 in
 merged PR #4 and prerequisite #3 preserved. All six pre-existing remote branches
 were reviewed; there was no competing WASM/browser PR. Brickwright documentation
-PR #2198 remains subject to its automatic Controls and Build scope gate.
-CL03 is isolated in [draft PR #5](https://github.com/CrispStrobe/pico-logo/pull/5).
-CL04 imports no runtime in this candidate.
+PR #2198 was still subject to its automatic Controls and Build scope gate.
+CL03 was isolated in [draft PR #5](https://github.com/CrispStrobe/pico-logo/pull/5).
+CL04 imported no runtime at that checkpoint.
 
 The execution host ran out of workspace storage and disconnected. Prepared
 sources were recovered through remote GitHub checkpoints; after recovery, real
@@ -210,5 +222,8 @@ compilation and Node/native/package tests ran. Remote checkpoint preservation
 is not itself test evidence. A subsequent real-browser attempt was blocked by
 the host refusing Chromium's required socket before any page opened; the cloud
 browser could not reach the local server. No browser pass follows from those
-attempts, and CL03's browser gate remains open until the workflow or another
-permitted browser environment actually executes the acceptance scenarios.
+attempts. The later hosted execution closed that initial standalone gate;
+its actual report and package are preserved in the
+[2026-12-04 receipt](qualification/2026-12-04-browser.md). PR #5 and Brickwright
+documentation PR #2198 are now merged. CL04 package admission is next; Code
+integration must reconcile the live shared UI lanes and pass consumer checks.

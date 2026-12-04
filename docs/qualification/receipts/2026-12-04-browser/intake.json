@@ -1,0 +1,984 @@
+{
+  "supplier": {
+    "head": "7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4",
+    "main": "7d003e4c94a6b28f3afb0c526c623d51e3ba6b91",
+    "actualCiCheckout": "a56560a1db98e47e339d389beab37c5c9c37ff0c",
+    "ciRun": 47214493911,
+    "ciJobs": [
+      {
+        "id": 144640299042,
+        "name": "Firmware (pico+2w)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47214493911,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Check out Pico SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install ARM toolchain",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Build firmware",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Check out Pico SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ]
+      },
+      {
+        "id": 144640299400,
+        "name": "Firmware (pico2)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47214493911,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Check out Pico SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install ARM toolchain",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Build firmware",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Check out Pico SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ]
+      },
+      {
+        "id": 144640299512,
+        "name": "Host tests + e2e",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47214493911,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Install Ninja",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Configure and build unit tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run unit tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Build host REPL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run end-to-end golden tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Verify explicit host execution",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Verify minimal Linux host packaging",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Package the tested host interpreter",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Upload the tested native package",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
+          }
+        ]
+      },
+      {
+        "id": 144640299542,
+        "name": "Firmware (pico2w)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47214493911,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Check out Pico SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install ARM toolchain",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Build firmware",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Check out Pico SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ]
+      },
+      {
+        "id": 144640299816,
+        "name": "Reference link check",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47214493911,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Check internal anchors",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          }
+        ]
+      }
+    ],
+    "browserRun": 47214493965,
+    "browserJobs": [
+      {
+        "id": 144640296543,
+        "name": "Pinned WASM and real browser",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47214493965,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Check out the pinned build-only SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install the pinned toolchain",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Build twice and compare runtime bytes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Verify the native WASM API and worker ownership",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Verify and relocate the admitted package",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Install pinned browser test tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Execute the extracted standalone harness in Chromium",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Preserve package and actual browser receipt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Post Check out the pinned build-only SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          }
+        ]
+      }
+    ],
+    "rulesets": [],
+    "protectionAccess": "403 Resource not accessible by integration"
+  },
+  "brickwright": {
+    "main": "c349508ffbd4196109af3c6caa573dbdf815dfd7",
+    "pr2198": {
+      "url": "https://github.com/CrispStrobe/brickwright/pull/2198",
+      "number": 2198,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "## Purpose\n\nPico Logo now has a qualified native serial session API. Record that supplier slice and its limits so the consumer roadmap can move to CL03 browser qualification and CL04 adoption.\n\n## Changes\n\nUpdate only `PLAN.md`, `ROADMAP.md`, `docs/LOGO-LANGUAGE-PLAN.md` and the previously merged session-receipt claim. Document fresh interpreter state per run, borrowed device/lifecycle callbacks, run-tagged sinks, latched cooperative Stop and poll/time/output budgets. Preserve the historical CLI evidence and every unrelated plan section. Mark the documentation claim DONE in this candidate.\n\nSupplier [PR #4](https://github.com/CrispStrobe/pico-logo/pull/4) is verified merged at `7d003e4c94a6b28f3afb0c526c623d51e3ba6b91`. Qualified implementation: `85c19ea8342c0f9b31285ab151e50d611fc4b50a`, tree `e6bd5fdb71d090b4009d1fcabcaf14e1471d6350`. Immutable [session guide](https://github.com/CrispStrobe/pico-logo/blob/fc6e8dd4334b1566dfaefd77afb87ba67511590a/docs/HOST-SESSIONS.md) and [qualification receipt](https://github.com/CrispStrobe/pico-logo/blob/fc6e8dd4334b1566dfaefd77afb87ba67511590a/docs/qualification/2026-12-03-host-sessions.md) identify the separate evidence checkpoint without changing the tested implementation.\n\n## Qualification boundary\n\nThe supplier's local receipt records 89 native CTest targets (including 18 same-process session cases), 39 CLI cases, 11 package cases and four golden cases; four ASan/UBSan targets with 158 cases; and source-bound negative controls. The consumer docs preserve the limits on blocking callbacks, serial execution, process-lifetime arenas, unavailable leak checking and external system libraries. The unchanged six-file package inventory is recorded with its updated executable/archive sizes.\n\nThis PR adopts no runtime, dependency pin or UI route. It establishes no browser, rendered graphics, firmware, compiler or hardware qualification. Those remain separate CL03/CL04 and later gates.\n\n## Verification\n\nThe claim was merged first in #2194 at `484b0080fb80cc294927434353d2388133a841a7`. Complete-tree checks preserve all 39 root entries, all 337 docs entries and all 1,301 lane entries. The final compare changes exactly the four claimed files. PLAN/ROADMAP content after the Logo sections is byte-identical to the base; both CL00–CL13 tables retain each ID exactly once and in order. All 13 local Markdown targets/anchors and the new immutable supplier API/guide/receipt links resolve. Added-line whitespace checks pass. No consumer runtime tests were added or rerun for this prose-only handoff. The final automatic documentation qualification is the consumer landing gate.",
+      "title": "Record native Logo session lifecycle qualification",
+      "base": "main",
+      "base_sha": "484b0080fb80cc294927434353d2388133a841a7",
+      "head": "docs/logo-session-receipt-20261203",
+      "head_sha": "fad548f0587472094aa0cf99f26dc7d124e70773",
+      "head_repo_id": 1291854269,
+      "head_repo_full_name": "CrispStrobe/brickwright",
+      "merge_commit_sha": "2e863a4035ec970a5a3b1274e9d4cf87f2c98425",
+      "user": {
+        "login": "CrispStrobe",
+        "name": "CrispStrobe",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/154636388?v=4",
+        "id": 154636388
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-12-03T20:29:44Z",
+      "updated_at": "2026-12-04T03:18:09Z",
+      "closed_at": "2026-12-04T03:18:09Z",
+      "merged_at": "2026-12-04T03:18:09Z",
+      "commits": 3,
+      "changed_files": 4,
+      "additions": 120,
+      "deletions": 17,
+      "display_url": "https://github.com/CrispStrobe/brickwright/pull/2198",
+      "display_title": "Record native Logo session lifecycle qualification"
+    },
+    "pr2198Runs": [
+      {
+        "id": 47197188159,
+        "name": "386 GUI HDD and forward-debug acceptance",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 2644,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47197188159/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47197188159/logs",
+        "workflow_id": 388236064
+      },
+      {
+        "id": 47197187854,
+        "name": "Build (permissive base)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 9482,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47197187854/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47197187854/logs",
+        "workflow_id": 308485681
+      }
+    ],
+    "pr2198BuildJobs": [
+      {
+        "id": 144597357645,
+        "name": "change scope",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47197187854,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Classify the changed files (docs-only by the push paths filter)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Decide the fast and thorough tiers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ]
+      },
+      {
+        "id": 144597358380,
+        "name": "superseded check",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47197187854,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run set -euo pipefail",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          }
+        ]
+      },
+      {
+        "id": 144619437646,
+        "name": "full CI requested",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47197187854,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Admit selected CI tier",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          }
+        ]
+      },
+      {
+        "id": 144619439335,
+        "name": "Arcade numeric authoring (official build)",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 47197187854,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144619439575,
+        "name": "build",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 47197187854,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144619439852,
+        "name": "unit (${{ matrix.shard }}/8)",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 47197187854,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144619439863,
+        "name": "source checks",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 47197187854,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144619440622,
+        "name": "corpus",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 47197187854,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144623083476,
+        "name": "fpga surface (flag-on)",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 47197187854,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144623083550,
+        "name": "browser (${{ matrix.shard }})",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 47197187854,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144623085267,
+        "name": "verify-gui",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 47197187854,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144623085825,
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 47197187854,
+        "logs_url": null,
+        "steps": null
+      }
+    ],
+    "logoBranches": [
+      {
+        "branch": "docs/logo-session-receipt-20261203"
+      },
+      {
+        "branch": "docs/logo-supplier-cli-20261203"
+      },
+      {
+        "branch": "feat/media-lab-logo53-at"
+      },
+      {
+        "branch": "fix/code-logo-direct"
+      },
+      {
+        "branch": "plan/permissive-logo-20261203"
+      }
+    ],
+    "relatedOpenPRs": [
+      {
+        "number": 2179,
+        "title": "Run the verified CHIP-8 Pulse Panel in Controller",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/2179"
+      },
+      {
+        "number": 2176,
+        "title": "Offer the verified CHIP-8 offline player in Machines",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/2176"
+      },
+      {
+        "number": 2173,
+        "title": "Refresh the Media Lab candidate inventory",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/2173"
+      },
+      {
+        "number": 2164,
+        "title": "Scope Code examples to the selected machine and profile",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/2164"
+      },
+      {
+        "number": 2162,
+        "title": "Verify five DOS compiler and MINIX machine routes from the CLI",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/2162"
+      },
+      {
+        "number": 2131,
+        "title": "Fix Code Run on wired machines and qualify compiler examples",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/2131"
+      },
+      {
+        "number": 2126,
+        "title": "Reconcile the shared Code IDE with current machine ownership",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/2126"
+      },
+      {
+        "number": 2121,
+        "title": "Edit and run the KIM-1 Tiny BASIC Total worksheet in Code",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/2121"
+      },
+      {
+        "number": 2114,
+        "title": "Edit and run Tali Forth recovery in Code",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/2114"
+      },
+      {
+        "number": 2042,
+        "title": "Repair CrispBASIC qualification and record exact static restaging",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/2042"
+      },
+      {
+        "number": 1984,
+        "title": "Give Code a shared, capability-aware IDE workflow",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/1984"
+      },
+      {
+        "number": 1974,
+        "title": "Qualify the Musashi in-app ACK Linux 68K console",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/1974"
+      },
+      {
+        "number": 1940,
+        "title": "Adopt bw-board's ATA write fix in Brickwright",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/1940"
+      },
+      {
+        "number": 1890,
+        "title": "Integrate the retro Machines and Controller roadmap",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/1890"
+      },
+      {
+        "number": 1800,
+        "title": "WIP: disabled MakeCode structured completion and captured callback consumers",
+        "url": "https://github.com/CrispStrobe/brickwright/pull/1800"
+      }
+    ],
+    "sharedIdePR": {
+      "url": "https://github.com/CrispStrobe/brickwright/pull/2126",
+      "number": 2126,
+      "state": "open",
+      "merged": false,
+      "mergeable": false,
+      "draft": false,
+      "body": "Reconciles #1984 with current Brickwright main. The original shared IDE candidate remains in merge ancestry. Keeps the current Code cancellation and micro:bit frame ownership alongside the IDE debugger adapter, describes loaded Wasm artifacts explicitly in the route metadata, and updates the integration fixtures to cover the current paths.\n\nAll 174 focused tests passed, including Code IDE controls, route metadata, micro:bit flash replacement, CP1 example startup, 386 disk capture and the Media Lab worksheet routes. The tracked application mirror passed. Hosted browser verification is pending.\n",
+      "title": "Reconcile the shared Code IDE with current machine ownership",
+      "base": "main",
+      "base_sha": "3541720e05fc5c93a8311cd5f99095b5a40748ad",
+      "head": "integration/code-ide-dec2",
+      "head_sha": "450fa315a88ddcf64708852a77773af64c43da02",
+      "head_repo_id": 1291854269,
+      "head_repo_full_name": "CrispStrobe/brickwright",
+      "merge_commit_sha": null,
+      "user": {
+        "login": "CrispStrobe",
+        "name": "CrispStrobe",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/154636388?v=4",
+        "id": 154636388
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-12-02T22:40:54Z",
+      "updated_at": "2026-12-03T04:42:12Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 15,
+      "changed_files": 44,
+      "additions": 4809,
+      "deletions": 85,
+      "display_url": "https://github.com/CrispStrobe/brickwright/pull/2126",
+      "display_title": "Reconcile the shared Code IDE with current machine ownership"
+    },
+    "sharedIdeRuns": [
+      {
+        "id": 47037194668,
+        "name": "Build (permissive base)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 9300,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194668/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194668/logs",
+        "workflow_id": 308485681
+      },
+      {
+        "id": 47037194815,
+        "name": "debugger-focused",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 2005,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194815/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194815/logs",
+        "workflow_id": 350712710
+      },
+      {
+        "id": 47037194684,
+        "name": "CrispBASIC native and WASM runtimes",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 876,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194684/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194684/logs",
+        "workflow_id": 432997202
+      },
+      {
+        "id": 47037194741,
+        "name": "tauri",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 1464,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194741/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194741/logs",
+        "workflow_id": 309204012
+      },
+      {
+        "id": 47037194612,
+        "name": "vendor-freshness",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 7322,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194612/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194612/logs",
+        "workflow_id": 334631478
+      },
+      {
+        "id": 47037194614,
+        "name": "CP1 browser qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 558,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194614/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194614/logs",
+        "workflow_id": 429904639
+      },
+      {
+        "id": 47037194659,
+        "name": "386 GUI HDD and forward-debug acceptance",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 2504,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194659/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194659/logs",
+        "workflow_id": 388236064
+      },
+      {
+        "id": 47037194631,
+        "name": "CARDIAC browser qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 562,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194631/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/brickwright/actions/runs/47037194631/logs",
+        "workflow_id": 431462655
+      }
+    ],
+    "codeRunPR": {
+      "url": "https://github.com/CrispStrobe/brickwright/pull/2131",
+      "number": 2131,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "draft": false,
+      "body": "## Run controls\n\nCode Run and the green flag start the applied Pseudocode through the same route. On three STC models, the browser gate measures both frequencies of the two-tone siren in Circuit Designer and in the Debugger, then verifies Stop. Z80 ROM Pseudocode drives the wired bench. RISC-V Pseudocode writes to the Controller terminal. Arduboy Pseudocode offers Scratch Blocks conversion, CP1 uses its native editor and keypad, and RCX uses NQC.\n\n## Examples and compilers\n\n- The gallery audit found at least twelve titles for each of the 270 runnable machine, language, and profile combinations with hosted Cowgol enabled.\n- Both Spectrum models run standalone C and ASM ROMs and draw in the Controller. The ESP8266 and AVR GPIO examples open their wired circuits when loaded.\n- Cowgol is pinned to the qualified 939b90d update. All 37 bundled compiler files matched the preceding package byte for byte.\n- CrispBASIC remains on 327213a with both packaged asset sets verified. ACK #125 added DOS86 execution evidence for the existing compiler package.\n- The branch includes Brickwright main through 3541720e05, including the compiler cancellation and Robot Lab fixes.\n\n## Verification\n\nThe source suite passed 260 tests. The targeted compiler, registry, and matrix suite passed 134 tests, including exact guest output for all 24 new Z80 and RISC-V lessons. Chromium exercised both Run controls on both new profiles, CP1 displaying 42 in the Controller, Arduboy conversion, and the complete 828-cell matrix. New browser regression tests are included in the production workflow.\n\n\n## Interactive CP/M follow-up\n\nThe selected-Z80 Code route now uses the bw-board adapter that keeps a BDOS read pending while Controller input arrives. The browser test reproduces the problem on the prior build and checks that a real ACK C program returns the submitted text and length on the candidate. The existing Robot Lab lesson test now verifies focus restoration using the gallery's containment check.\n\nThe bw-board dependency is pinned to ad068211. Both installed copies were verified byte for byte against its committed package, and the unchanged ROMs were checked during provenance refresh. Hosted qualification for that exact board commit is running in CrispStrobe/bw-board#828. The updated Brickwright candidate includes main through 01fb5e2f21.\n\n\n## Compiler and guest follow-up\n\n- Adopt the exact CrispBASIC #67 merge and verify the 11 compiler and 40 interpreter assets. The compiled Wasm browser gate checks the corrected array-bound and numeric DATA diagnostics.\n- Record Cowgol main provenance from #55's merged tree. The staged artifact matches all 37 previously shipped payload files.\n- Enable the in-app and selected-machine FreeDOS 386 Occam profiles. Their twelve lessons passed exact output checks under Brickwright's FreeDOS/CWSDPMI loader.\n- Snapshot CP/M input before starting the emulator and show when Cowgol console output reaches the capture limit. Both regression cases reproduced before the fix.\n\nThe source suite passed 260 tests. The targeted CP/M, debugger and Robot Lab gate passed 284 tests. The gallery audit found twelve or more titles for all 272 runnable profiles.\n",
+      "title": "Fix Code Run on wired machines and qualify compiler examples",
+      "base": "main",
+      "base_sha": "1fb88cbaab8b580bec43b2f56b35d4fc999b8c94",
+      "head": "fix/dec3-examples-and-run-routing",
+      "head_sha": "f51e5b114e9f377026a613073c1f35a057972615",
+      "head_repo_id": 1291854269,
+      "head_repo_full_name": "CrispStrobe/brickwright",
+      "merge_commit_sha": "6b13f497f0f449a55d218e9a6da3674adde054ee",
+      "user": {
+        "login": "CrispStrobe",
+        "name": "CrispStrobe",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/154636388?v=4",
+        "id": 154636388
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-12-03T00:45:16Z",
+      "updated_at": "2026-12-04T03:18:52Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 135,
+      "changed_files": 194,
+      "additions": 10043,
+      "deletions": 1535,
+      "display_url": "https://github.com/CrispStrobe/brickwright/pull/2131",
+      "display_title": "Fix Code Run on wired machines and qualify compiler examples"
+    },
+    "examplesPR": {
+      "url": "https://github.com/CrispStrobe/brickwright/pull/2164",
+      "number": 2164,
+      "state": "open",
+      "merged": false,
+      "mergeable": false,
+      "draft": false,
+      "body": "The compact Code Examples menu now uses the active machine, language and execution profile. It omits unrelated machine lists, and the full library summarizes generic variants by machine count. Loading a stage example from the full library uses its declared target.\n\nBoth Spectrum boot configurations retain their machine identity rather than inheriting the generic Z80 Code profile. The in-app BASIC route and generic Z80 ASM starters are no longer advertised as Spectrum examples. The editor keeps existing drafts. Native Spectrum source handoff is recorded in the Media Lab roadmap.\n\nThe 20 profile tests passed, including 12 shipped ACK example executions. All 69 picker, loading, toolbar and launch checks passed after updating a stale Calliope fixture. Code JSX parsed and mirrors agree. The hosted Code picker probe now covers both Spectrum boot selections. No browser was started locally.\n",
+      "title": "Scope Code examples to the selected machine and profile",
+      "base": "main",
+      "base_sha": "7feffdd2c0a8273fd47286817d5b3753bbaf5977",
+      "head": "fix/spectrum-examples-scope",
+      "head_sha": "37938ce3393fb4bfd5b81a61b3388e461aa5e2bf",
+      "head_repo_id": 1291854269,
+      "head_repo_full_name": "CrispStrobe/brickwright",
+      "merge_commit_sha": null,
+      "user": {
+        "login": "CrispStrobe",
+        "name": "CrispStrobe",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/154636388?v=4",
+        "id": 154636388
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-12-03T12:27:58Z",
+      "updated_at": "2026-12-03T21:36:21Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 14,
+      "changed_files": 15,
+      "additions": 331,
+      "deletions": 80,
+      "display_url": "https://github.com/CrispStrobe/brickwright/pull/2164",
+      "display_title": "Scope Code examples to the selected machine and profile"
+    },
+    "lanesTree": {
+      "sha": "e6a24783752b0a379c1e89c9e0d6cb56f263546b",
+      "count": 1303,
+      "truncated": false
+    }
+  }
+}

@@ -1,0 +1,169 @@
+﻿2026-12-03T22:36:39.4473226Z Current runner version: '2.338.2'
+2026-12-03T22:36:39.4488399Z ##[group]Runner Image Provisioner
+2026-12-03T22:36:39.4488937Z Hosted Compute Agent
+2026-12-03T22:36:39.4489390Z Version: 20261111.635
+2026-12-03T22:36:39.4489752Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T22:36:39.4490150Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T22:36:39.4490583Z Worker ID: {6be4cc62-1340-43fd-a2a8-6b021b51dee0}
+2026-12-03T22:36:39.4490982Z Region: northcentralus
+2026-12-03T22:36:39.4491362Z Cloud: Azure
+2026-12-03T22:36:39.4491683Z ##[endgroup]
+2026-12-03T22:36:39.4492380Z ##[group]Operating System
+2026-12-03T22:36:39.4492769Z Ubuntu
+2026-12-03T22:36:39.4493070Z 26.04.1
+2026-12-03T22:36:39.4493613Z LTS
+2026-12-03T22:36:39.4493916Z ##[endgroup]
+2026-12-03T22:36:39.4494228Z ##[group]Runner Image
+2026-12-03T22:36:39.4494598Z Image: ubuntu-26.04
+2026-12-03T22:36:39.4494929Z Version: 20261129.15.1
+2026-12-03T22:36:39.4495684Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T22:36:39.4496495Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-03T22:36:39.4497051Z ##[endgroup]
+2026-12-03T22:36:39.4497752Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T22:36:39.4499037Z Contents: read
+2026-12-03T22:36:39.4499366Z Metadata: read
+2026-12-03T22:36:39.4499680Z Packages: read
+2026-12-03T22:36:39.4500037Z ##[endgroup]
+2026-12-03T22:36:39.4501446Z Secret source: Actions
+2026-12-03T22:36:39.4502021Z Cache mode: write
+2026-12-03T22:36:39.4502492Z Prepare workflow directory
+2026-12-03T22:36:39.4695763Z Prepare all required actions
+2026-12-03T22:36:39.4738431Z Getting action download info
+2026-12-03T22:36:39.7750341Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-03T22:36:39.8905988Z Complete job name: Reference link check
+2026-12-03T22:36:39.9394325Z ##[group]Run actions/checkout@v7
+2026-12-03T22:36:39.9394740Z with:
+2026-12-03T22:36:39.9395007Z   repository: CrispStrobe/pico-logo
+2026-12-03T22:36:39.9396864Z   token: ***
+2026-12-03T22:36:39.9397171Z   ssh-strict: true
+2026-12-03T22:36:39.9397411Z   ssh-user: git
+2026-12-03T22:36:39.9397658Z   persist-credentials: true
+2026-12-03T22:36:39.9397925Z   clean: true
+2026-12-03T22:36:39.9398173Z   sparse-checkout-cone-mode: true
+2026-12-03T22:36:39.9398464Z   fetch-depth: 1
+2026-12-03T22:36:39.9398703Z   fetch-tags: false
+2026-12-03T22:36:39.9398963Z   show-progress: true
+2026-12-03T22:36:39.9399209Z   lfs: false
+2026-12-03T22:36:39.9399439Z   submodules: false
+2026-12-03T22:36:39.9399687Z   set-safe-directory: true
+2026-12-03T22:36:39.9399966Z   allow-unsafe-pr-checkout: false
+2026-12-03T22:36:39.9400327Z ##[endgroup]
+2026-12-03T22:36:40.1132112Z Syncing repository: CrispStrobe/pico-logo
+2026-12-03T22:36:40.1133718Z ##[group]Getting Git version info
+2026-12-03T22:36:40.1134197Z Working directory is '/home/runner/work/pico-logo/pico-logo'
+2026-12-03T22:36:40.1134752Z [command]/usr/bin/git version
+2026-12-03T22:36:40.1135056Z git version 2.56.1
+2026-12-03T22:36:40.1145706Z ##[endgroup]
+2026-12-03T22:36:40.1153859Z Temporarily overriding HOME='/home/runner/work/_temp/266a0c5f-0613-43da-bbb7-922d942a8ece' before making global git config changes
+2026-12-03T22:36:40.1155303Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:36:40.1159045Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pico-logo/pico-logo
+2026-12-03T22:36:40.1208439Z Deleting the contents of '/home/runner/work/pico-logo/pico-logo'
+2026-12-03T22:36:40.1210249Z ##[group]Determining repository object format
+2026-12-03T22:36:40.1211247Z ##[endgroup]
+2026-12-03T22:36:40.1211628Z ##[group]Initializing the repository
+2026-12-03T22:36:40.1214105Z [command]/usr/bin/git init /home/runner/work/pico-logo/pico-logo
+2026-12-03T22:36:40.1290222Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T22:36:40.1290941Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T22:36:40.1291886Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T22:36:40.1292279Z hint: call:
+2026-12-03T22:36:40.1292497Z hint:
+2026-12-03T22:36:40.1292782Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T22:36:40.1293111Z hint:
+2026-12-03T22:36:40.1293672Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T22:36:40.1294163Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T22:36:40.1294549Z hint:
+2026-12-03T22:36:40.1294776Z hint: 	git branch -m <name>
+2026-12-03T22:36:40.1295031Z hint:
+2026-12-03T22:36:40.1295510Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T22:36:40.1299053Z Initialized empty Git repository in /home/runner/work/pico-logo/pico-logo/.git/
+2026-12-03T22:36:40.1307676Z [command]/usr/bin/git remote add origin https://github.com/CrispStrobe/pico-logo
+2026-12-03T22:36:40.1352470Z ##[endgroup]
+2026-12-03T22:36:40.1353154Z ##[group]Disabling automatic garbage collection
+2026-12-03T22:36:40.1354680Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T22:36:40.1389952Z ##[endgroup]
+2026-12-03T22:36:40.1390621Z ##[group]Setting up auth
+2026-12-03T22:36:40.1391308Z Removing SSH command configuration
+2026-12-03T22:36:40.1393864Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:36:40.1424168Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:36:40.1741007Z Removing HTTP extra header
+2026-12-03T22:36:40.1745355Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:36:40.1772098Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:36:40.1971563Z Removing includeIf entries pointing to credentials config files
+2026-12-03T22:36:40.1975273Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:36:40.1999748Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:36:40.2199491Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8dc64f8c-94de-46db-afa5-a07dbad015d5.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T22:36:40.2227326Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path /home/runner/work/_temp/git-credentials-8dc64f8c-94de-46db-afa5-a07dbad015d5.config
+2026-12-03T22:36:40.2251064Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8dc64f8c-94de-46db-afa5-a07dbad015d5.config
+2026-12-03T22:36:40.2277340Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8dc64f8c-94de-46db-afa5-a07dbad015d5.config
+2026-12-03T22:36:40.2301631Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8dc64f8c-94de-46db-afa5-a07dbad015d5.config
+2026-12-03T22:36:40.2324741Z ##[endgroup]
+2026-12-03T22:36:40.2325162Z ##[group]Fetching the repository
+2026-12-03T22:36:40.2328811Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a56560a1db98e47e339d389beab37c5c9c37ff0c:refs/remotes/pull/5/merge
+2026-12-03T22:36:41.1488512Z From https://github.com/CrispStrobe/pico-logo
+2026-12-03T22:36:41.1489685Z  * [new ref]         a56560a1db98e47e339d389beab37c5c9c37ff0c -> pull/5/merge
+2026-12-03T22:36:41.1492570Z ##[endgroup]
+2026-12-03T22:36:41.1494005Z ##[group]Determining the checkout info
+2026-12-03T22:36:41.1495172Z ##[endgroup]
+2026-12-03T22:36:41.1496793Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T22:36:41.1536642Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T22:36:41.1561549Z ##[group]Checking out the ref
+2026-12-03T22:36:41.1563971Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/5/merge
+2026-12-03T22:36:41.2084072Z Note: switching to 'refs/remotes/pull/5/merge'.
+2026-12-03T22:36:41.2084644Z 
+2026-12-03T22:36:41.2085112Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T22:36:41.2086260Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T22:36:41.2087401Z state without impacting any branches by switching back to a branch.
+2026-12-03T22:36:41.2088075Z 
+2026-12-03T22:36:41.2088562Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T22:36:41.2089630Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T22:36:41.2090317Z 
+2026-12-03T22:36:41.2090793Z   git switch -c <new-branch-name>
+2026-12-03T22:36:41.2091528Z 
+2026-12-03T22:36:41.2091995Z Or undo this operation with:
+2026-12-03T22:36:41.2092635Z 
+2026-12-03T22:36:41.2093305Z   git switch -
+2026-12-03T22:36:41.2094020Z 
+2026-12-03T22:36:41.2095069Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T22:36:41.2096359Z 
+2026-12-03T22:36:41.2098018Z HEAD is now at a56560a Merge 7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4 into 7d003e4c94a6b28f3afb0c526c623d51e3ba6b91
+2026-12-03T22:36:41.2102211Z ##[endgroup]
+2026-12-03T22:36:41.2132992Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T22:36:41.2154391Z a56560a1db98e47e339d389beab37c5c9c37ff0c
+2026-12-03T22:36:41.2347157Z ##[group]Run python3 scripts/check_reference_anchors.py
+2026-12-03T22:36:41.2348207Z [36;1mpython3 scripts/check_reference_anchors.py[0m
+2026-12-03T22:36:41.2378759Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:36:41.2379459Z ##[endgroup]
+2026-12-03T22:36:41.2601087Z OK: all internal links resolve (455 headings)
+2026-12-03T22:36:41.2769881Z Post job cleanup.
+2026-12-03T22:36:41.3401204Z [command]/usr/bin/git version
+2026-12-03T22:36:41.3434453Z git version 2.56.1
+2026-12-03T22:36:41.3456626Z Temporarily overriding HOME='/home/runner/work/_temp/020cef3b-b076-470a-8c97-c8c05b403167' before making global git config changes
+2026-12-03T22:36:41.3459264Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:36:41.3461429Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pico-logo/pico-logo
+2026-12-03T22:36:41.3488447Z Removing SSH command configuration
+2026-12-03T22:36:41.3492219Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:36:41.3525173Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:36:41.3762487Z Removing HTTP extra header
+2026-12-03T22:36:41.3767532Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:36:41.3799750Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:36:41.4043910Z Removing includeIf entries pointing to credentials config files
+2026-12-03T22:36:41.4047712Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:36:41.4069031Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path
+2026-12-03T22:36:41.4070152Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path
+2026-12-03T22:36:41.4071372Z includeif.gitdir:/github/workspace/.git.path
+2026-12-03T22:36:41.4072507Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T22:36:41.4076032Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path
+2026-12-03T22:36:41.4096450Z /home/runner/work/_temp/git-credentials-8dc64f8c-94de-46db-afa5-a07dbad015d5.config
+2026-12-03T22:36:41.4103645Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-8dc64f8c\-94de\-46db\-afa5\-a07dbad015d5\.config
+2026-12-03T22:36:41.4157350Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path
+2026-12-03T22:36:41.4175757Z /home/runner/work/_temp/git-credentials-8dc64f8c-94de-46db-afa5-a07dbad015d5.config
+2026-12-03T22:36:41.4181863Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-8dc64f8c\-94de\-46db\-afa5\-a07dbad015d5\.config
+2026-12-03T22:36:41.4206139Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-03T22:36:41.4224019Z /github/runner_temp/git-credentials-8dc64f8c-94de-46db-afa5-a07dbad015d5.config
+2026-12-03T22:36:41.4228832Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-8dc64f8c\-94de\-46db\-afa5\-a07dbad015d5\.config
+2026-12-03T22:36:41.4253850Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T22:36:41.4271846Z /github/runner_temp/git-credentials-8dc64f8c-94de-46db-afa5-a07dbad015d5.config
+2026-12-03T22:36:41.4276902Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-8dc64f8c\-94de\-46db\-afa5\-a07dbad015d5\.config
+2026-12-03T22:36:41.4302750Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:36:41.4504106Z Removing credentials config '/home/runner/work/_temp/git-credentials-8dc64f8c-94de-46db-afa5-a07dbad015d5.config'
+2026-12-03T22:36:41.4626969Z Cleaning up orphan processes

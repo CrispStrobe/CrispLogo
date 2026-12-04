@@ -1,0 +1,674 @@
+{
+  "inspectedAt": "2026-12-04",
+  "supplierHead": "7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4",
+  "supplierBase": "7d003e4c94a6b28f3afb0c526c623d51e3ba6b91",
+  "browserRun": {
+    "id": 47214493965,
+    "name": "Standalone browser qualification",
+    "node_id": "WFR_kwLOWF2Pgc8AAAAK_jQBDQ",
+    "head_branch": "feat/wasm-browser-cl03-20261203",
+    "head_sha": "7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4",
+    "path": ".github/workflows/browser.yml",
+    "display_title": "Build CL03 standalone WASM browser harness with parent-owned Stop",
+    "run_number": 2,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 440179959,
+    "check_suite_id": 127690764847,
+    "check_suite_node_id": "CS_kwDOWF2Pgc8AAAAduvZyLw",
+    "url": "https://api.github.com/repos/CrispStrobe/pico-logo/actions/runs/47214493965",
+    "html_url": "https://github.com/CrispStrobe/pico-logo/actions/runs/47214493965",
+    "pull_requests": [
+      {
+        "url": "https://api.github.com/repos/CrispStrobe/pico-logo/pulls/5",
+        "id": 5635445234,
+        "number": 5,
+        "head": {
+          "ref": "feat/wasm-browser-cl03-20261203",
+          "sha": "7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4",
+          "repo": {
+            "id": 1482526593,
+            "url": "https://api.github.com/repos/CrispStrobe/pico-logo",
+            "name": "pico-logo"
+          }
+        },
+        "base": {
+          "ref": "main",
+          "sha": "7d003e4c94a6b28f3afb0c526c623d51e3ba6b91",
+          "repo": {
+            "id": 1482526593,
+            "url": "https://api.github.com/repos/CrispStrobe/pico-logo",
+            "name": "pico-logo"
+          }
+        }
+      }
+    ],
+    "created_at": "2026-12-03T22:10:11Z",
+    "updated_at": "2026-12-03T22:34:37Z",
+    "actor": {
+      "login": "CrispStrobe",
+      "id": 154636388,
+      "node_id": "U_kgDOCTeQZA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/154636388?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/CrispStrobe",
+      "html_url": "https://github.com/CrispStrobe",
+      "followers_url": "https://api.github.com/users/CrispStrobe/followers",
+      "following_url": "https://api.github.com/users/CrispStrobe/following{/other_user}",
+      "gists_url": "https://api.github.com/users/CrispStrobe/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/CrispStrobe/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/CrispStrobe/subscriptions",
+      "organizations_url": "https://api.github.com/users/CrispStrobe/orgs",
+      "repos_url": "https://api.github.com/users/CrispStrobe/repos",
+      "events_url": "https://api.github.com/users/CrispStrobe/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/CrispStrobe/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-03T22:10:11Z",
+    "triggering_actor": {
+      "login": "CrispStrobe",
+      "id": 154636388,
+      "node_id": "U_kgDOCTeQZA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/154636388?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/CrispStrobe",
+      "html_url": "https://github.com/CrispStrobe",
+      "followers_url": "https://api.github.com/users/CrispStrobe/followers",
+      "following_url": "https://api.github.com/users/CrispStrobe/following{/other_user}",
+      "gists_url": "https://api.github.com/users/CrispStrobe/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/CrispStrobe/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/CrispStrobe/subscriptions",
+      "organizations_url": "https://api.github.com/users/CrispStrobe/orgs",
+      "repos_url": "https://api.github.com/users/CrispStrobe/repos",
+      "events_url": "https://api.github.com/users/CrispStrobe/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/CrispStrobe/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/CrispStrobe/pico-logo/actions/runs/47214493965/jobs",
+    "logs_url": "https://api.github.com/repos/CrispStrobe/pico-logo/actions/runs/47214493965/logs",
+    "check_suite_url": "https://api.github.com/repos/CrispStrobe/pico-logo/check-suites/127690764847",
+    "artifacts_url": "https://api.github.com/repos/CrispStrobe/pico-logo/actions/runs/47214493965/artifacts",
+    "cancel_url": "https://api.github.com/repos/CrispStrobe/pico-logo/actions/runs/47214493965/cancel",
+    "rerun_url": "https://api.github.com/repos/CrispStrobe/pico-logo/actions/runs/47214493965/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/CrispStrobe/pico-logo/actions/workflows/440179959",
+    "head_commit": {
+      "id": "7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4",
+      "tree_id": "40ee93db21af91a1acc292d357a1e559cd2986a6",
+      "message": "Preserve CL03 pinned browser candidate and source-bound qualification evidence\n\nSave the clean 4b0c613 browser archive, exact runtime hashes, native/Node/package receipts and explicit blocked-browser/gate observations. Preserve raw failures and controls without treating them as browser acceptance.",
+      "timestamp": "2026-12-03T22:10:02Z",
+      "author": {
+        "name": "CrispStrobe",
+        "email": "154636388+CrispStrobe@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "CrispStrobe",
+        "email": "154636388+CrispStrobe@users.noreply.github.com"
+      }
+    },
+    "repository": {
+      "id": 1482526593,
+      "node_id": "R_kgDOWF2PgQ",
+      "name": "pico-logo",
+      "full_name": "CrispStrobe/pico-logo",
+      "private": false,
+      "owner": {
+        "login": "CrispStrobe",
+        "id": 154636388,
+        "node_id": "U_kgDOCTeQZA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/154636388?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/CrispStrobe",
+        "html_url": "https://github.com/CrispStrobe",
+        "followers_url": "https://api.github.com/users/CrispStrobe/followers",
+        "following_url": "https://api.github.com/users/CrispStrobe/following{/other_user}",
+        "gists_url": "https://api.github.com/users/CrispStrobe/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/CrispStrobe/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/CrispStrobe/subscriptions",
+        "organizations_url": "https://api.github.com/users/CrispStrobe/orgs",
+        "repos_url": "https://api.github.com/users/CrispStrobe/repos",
+        "events_url": "https://api.github.com/users/CrispStrobe/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/CrispStrobe/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/CrispStrobe/pico-logo",
+      "description": "(Fork of) a implementation of classic Logo for the Raspberry Pi Pico.",
+      "fork": true,
+      "url": "https://api.github.com/repos/CrispStrobe/pico-logo",
+      "forks_url": "https://api.github.com/repos/CrispStrobe/pico-logo/forks",
+      "keys_url": "https://api.github.com/repos/CrispStrobe/pico-logo/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/CrispStrobe/pico-logo/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/CrispStrobe/pico-logo/teams",
+      "hooks_url": "https://api.github.com/repos/CrispStrobe/pico-logo/hooks",
+      "issue_events_url": "https://api.github.com/repos/CrispStrobe/pico-logo/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/CrispStrobe/pico-logo/events",
+      "assignees_url": "https://api.github.com/repos/CrispStrobe/pico-logo/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/CrispStrobe/pico-logo/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/CrispStrobe/pico-logo/tags",
+      "blobs_url": "https://api.github.com/repos/CrispStrobe/pico-logo/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/CrispStrobe/pico-logo/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/CrispStrobe/pico-logo/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/CrispStrobe/pico-logo/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/CrispStrobe/pico-logo/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/CrispStrobe/pico-logo/languages",
+      "stargazers_url": "https://api.github.com/repos/CrispStrobe/pico-logo/stargazers",
+      "contributors_url": "https://api.github.com/repos/CrispStrobe/pico-logo/contributors",
+      "subscribers_url": "https://api.github.com/repos/CrispStrobe/pico-logo/subscribers",
+      "subscription_url": "https://api.github.com/repos/CrispStrobe/pico-logo/subscription",
+      "commits_url": "https://api.github.com/repos/CrispStrobe/pico-logo/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/CrispStrobe/pico-logo/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/CrispStrobe/pico-logo/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/CrispStrobe/pico-logo/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/CrispStrobe/pico-logo/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/CrispStrobe/pico-logo/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/CrispStrobe/pico-logo/merges",
+      "archive_url": "https://api.github.com/repos/CrispStrobe/pico-logo/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/CrispStrobe/pico-logo/downloads",
+      "issues_url": "https://api.github.com/repos/CrispStrobe/pico-logo/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/CrispStrobe/pico-logo/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/CrispStrobe/pico-logo/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/CrispStrobe/pico-logo/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/CrispStrobe/pico-logo/labels{/name}",
+      "releases_url": "https://api.github.com/repos/CrispStrobe/pico-logo/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/CrispStrobe/pico-logo/deployments"
+    },
+    "head_repository": {
+      "id": 1482526593,
+      "node_id": "R_kgDOWF2PgQ",
+      "name": "pico-logo",
+      "full_name": "CrispStrobe/pico-logo",
+      "private": false,
+      "owner": {
+        "login": "CrispStrobe",
+        "id": 154636388,
+        "node_id": "U_kgDOCTeQZA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/154636388?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/CrispStrobe",
+        "html_url": "https://github.com/CrispStrobe",
+        "followers_url": "https://api.github.com/users/CrispStrobe/followers",
+        "following_url": "https://api.github.com/users/CrispStrobe/following{/other_user}",
+        "gists_url": "https://api.github.com/users/CrispStrobe/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/CrispStrobe/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/CrispStrobe/subscriptions",
+        "organizations_url": "https://api.github.com/users/CrispStrobe/orgs",
+        "repos_url": "https://api.github.com/users/CrispStrobe/repos",
+        "events_url": "https://api.github.com/users/CrispStrobe/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/CrispStrobe/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/CrispStrobe/pico-logo",
+      "description": "(Fork of) a implementation of classic Logo for the Raspberry Pi Pico.",
+      "fork": true,
+      "url": "https://api.github.com/repos/CrispStrobe/pico-logo",
+      "forks_url": "https://api.github.com/repos/CrispStrobe/pico-logo/forks",
+      "keys_url": "https://api.github.com/repos/CrispStrobe/pico-logo/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/CrispStrobe/pico-logo/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/CrispStrobe/pico-logo/teams",
+      "hooks_url": "https://api.github.com/repos/CrispStrobe/pico-logo/hooks",
+      "issue_events_url": "https://api.github.com/repos/CrispStrobe/pico-logo/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/CrispStrobe/pico-logo/events",
+      "assignees_url": "https://api.github.com/repos/CrispStrobe/pico-logo/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/CrispStrobe/pico-logo/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/CrispStrobe/pico-logo/tags",
+      "blobs_url": "https://api.github.com/repos/CrispStrobe/pico-logo/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/CrispStrobe/pico-logo/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/CrispStrobe/pico-logo/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/CrispStrobe/pico-logo/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/CrispStrobe/pico-logo/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/CrispStrobe/pico-logo/languages",
+      "stargazers_url": "https://api.github.com/repos/CrispStrobe/pico-logo/stargazers",
+      "contributors_url": "https://api.github.com/repos/CrispStrobe/pico-logo/contributors",
+      "subscribers_url": "https://api.github.com/repos/CrispStrobe/pico-logo/subscribers",
+      "subscription_url": "https://api.github.com/repos/CrispStrobe/pico-logo/subscription",
+      "commits_url": "https://api.github.com/repos/CrispStrobe/pico-logo/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/CrispStrobe/pico-logo/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/CrispStrobe/pico-logo/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/CrispStrobe/pico-logo/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/CrispStrobe/pico-logo/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/CrispStrobe/pico-logo/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/CrispStrobe/pico-logo/merges",
+      "archive_url": "https://api.github.com/repos/CrispStrobe/pico-logo/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/CrispStrobe/pico-logo/downloads",
+      "issues_url": "https://api.github.com/repos/CrispStrobe/pico-logo/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/CrispStrobe/pico-logo/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/CrispStrobe/pico-logo/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/CrispStrobe/pico-logo/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/CrispStrobe/pico-logo/labels{/name}",
+      "releases_url": "https://api.github.com/repos/CrispStrobe/pico-logo/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/CrispStrobe/pico-logo/deployments"
+    }
+  },
+  "browserJobs": {
+    "jobs": [
+      {
+        "id": 144640296543,
+        "name": "Pinned WASM and real browser",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47214493965,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Check out the pinned build-only SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install the pinned toolchain",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Build twice and compare runtime bytes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Verify the native WASM API and worker ownership",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Verify and relocate the admitted package",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Install pinned browser test tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Execute the extracted standalone harness in Chromium",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Preserve package and actual browser receipt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Post Check out the pinned build-only SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          }
+        ]
+      }
+    ]
+  },
+  "ciJobs": {
+    "jobs": [
+      {
+        "id": 144640299042,
+        "name": "Firmware (pico+2w)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47214493911,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Check out Pico SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install ARM toolchain",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Build firmware",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Check out Pico SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ]
+      },
+      {
+        "id": 144640299400,
+        "name": "Firmware (pico2)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47214493911,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Check out Pico SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install ARM toolchain",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Build firmware",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Check out Pico SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ]
+      },
+      {
+        "id": 144640299512,
+        "name": "Host tests + e2e",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47214493911,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Install Ninja",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Configure and build unit tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run unit tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Build host REPL",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run end-to-end golden tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Verify explicit host execution",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Verify minimal Linux host packaging",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Package the tested host interpreter",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Upload the tested native package",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
+          }
+        ]
+      },
+      {
+        "id": 144640299542,
+        "name": "Firmware (pico2w)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47214493911,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Check out Pico SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install ARM toolchain",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Build firmware",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Check out Pico SDK",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ]
+      },
+      {
+        "id": 144640299816,
+        "name": "Reference link check",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47214493911,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Check internal anchors",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          }
+        ]
+      }
+    ]
+  },
+  "browserArtifacts": {
+    "artifacts": [
+      {
+        "id": 15780705652,
+        "name": "pico-logo-browser-7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4",
+        "size_in_bytes": 240453,
+        "url": "https://api.github.com/repos/CrispStrobe/pico-logo/actions/artifacts/15780705652",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/pico-logo/actions/artifacts/15780705652/zip",
+        "expired": false,
+        "created_at": "2026-12-03T22:34:33Z",
+        "expires_at": "2026-12-17T22:34:33Z",
+        "updated_at": "2026-12-03T22:34:33Z",
+        "digest": "sha256:d00870fc321ecc496e5d38c442ef2ae655b62848dd910a349e8fea4cfe5cbff7",
+        "workflow_run": {
+          "id": 47214493965,
+          "repository_id": 1482526593,
+          "head_repository_id": 1482526593,
+          "head_branch": "feat/wasm-browser-cl03-20261203",
+          "head_sha": "7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4"
+        }
+      }
+    ]
+  }
+}

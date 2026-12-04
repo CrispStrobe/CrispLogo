@@ -3,10 +3,11 @@
 > This is the `CrispStrobe/pico-logo` fork. The portable Logo work discussed as
 > **CrispLogo** is scoped in [PLAN.md](PLAN.md) and the
 > [portable runtime and compiler roadmap](docs/CRISPLOGO-PLAN.md). The existing
-> PicoCalc implementation and upstream documentation follow below. Desktop
-> graphics, browser integration and compiler targets remain planned until
-> their individual acceptance checks pass. Portable distributions use an
-> explicit license-reviewed file set; the inherited games/assets are not
+> PicoCalc implementation and upstream documentation follow below. The native
+> CLI, serial sessions and initial standalone browser runtime are qualified
+> within their documented platform scopes. Consumer integration, desktop
+> graphics and compiler targets retain separate acceptance gates. Portable
+> distributions use an explicit license-reviewed file set; the inherited games/assets are not
 > automatically included by the root MIT license.
 
 ## Portable host CLI
@@ -24,7 +25,7 @@ File, `--eval` and `--batch` modes stop on uncaught errors, send diagnostics to
 stderr and return a nonzero status. No arguments retain the existing REPL.
 The [host guide](docs/HOST-CLI.md) explains program input, limits, native
 tests and the minimal Linux x86-64 package with MIT/BSD notices. This first
-host route is text-only; browser and graphical integration remain planned.
+host route is text-only. The separately qualified browser route is described below.
 
 ## Embedding in a hosted application
 
@@ -36,10 +37,10 @@ interfaces. The explicit CLI modes use this same execution lifecycle.
 
 See the [session API guide](docs/HOST-SESSIONS.md) for a C example and the
 [qualification receipt](docs/qualification/2026-12-03-host-sessions.md) for
-executed Linux evidence. Sessions are synchronous and serial; browser/worker
-and graphical UI integration remain separate stages.
+executed Linux evidence. Sessions are synchronous and serial. The browser
+adapter below supplies its own worker lifecycle and drawing interface.
 
-## Standalone browser candidate
+## Standalone browser runtime
 
 The [CL03 harness](docs/BROWSER-HARNESS.md) builds the admitted C runtime with
 pinned Emscripten 4.0.23 and provides a standalone worker/canvas interface. Stop
@@ -47,10 +48,20 @@ is owned by the parent, with worker replacement, native run IDs and separate
 console, turtle and message budgets. The package uses only selected runtime
 files, reviewed notices and an original square example.
 
-The native/Node/package results and exact pins are in the
-[qualification record](docs/qualification/2026-12-03-browser.md). Real-browser
-acceptance remains open: the current execution host refuses Chromium startup.
-This candidate has not been imported into Brickwright.
+The initial standalone CL03 scope is merged in
+[PR #5](https://github.com/CrispStrobe/pico-logo/pull/5). All **13 real-browser
+scenarios passed** in Linux Chromium 151.0.7922.34 against an extracted,
+relocated package, including rendered turtle pixels, infinite-loop Stop,
+immediate restart and stale-message refusal. The
+[qualification record](docs/qualification/2026-12-04-browser.md) identifies
+the tested source, [176,423-byte package](docs/qualification/receipts/2026-12-04-browser/pico-logo-browser-7b9519e.tar.gz),
+hashes, screenshot and successful native/Node/package checks.
+
+Serve the extracted package over local HTTP as described in the
+[harness guide](docs/BROWSER-HARNESS.md). It makes no external package requests;
+installed PWA caching and other browser engines still need qualification.
+Brickwright package admission and its Code/Controller journey are the next
+consumer stage; an available Brickwright Logo profile is not yet claimed.
 
 ## Upstream PicoCalc overview
 

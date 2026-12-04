@@ -1,0 +1,1092 @@
+﻿2026-12-03T22:32:39.1476389Z Current runner version: '2.338.2'
+2026-12-03T22:32:39.1504377Z ##[group]Runner Image Provisioner
+2026-12-03T22:32:39.1505593Z Hosted Compute Agent
+2026-12-03T22:32:39.1506229Z Version: 20261111.635
+2026-12-03T22:32:39.1506916Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T22:32:39.1507748Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T22:32:39.1508527Z Worker ID: {33e6eebb-84fb-4f0c-96bb-08de314e9175}
+2026-12-03T22:32:39.1509304Z Region: eastus
+2026-12-03T22:32:39.1510068Z Cloud: Azure
+2026-12-03T22:32:39.1510651Z ##[endgroup]
+2026-12-03T22:32:39.1512312Z ##[group]Operating System
+2026-12-03T22:32:39.1513033Z Ubuntu
+2026-12-03T22:32:39.1513605Z 26.04.1
+2026-12-03T22:32:39.1514208Z LTS
+2026-12-03T22:32:39.1514749Z ##[endgroup]
+2026-12-03T22:32:39.1515377Z ##[group]Runner Image
+2026-12-03T22:32:39.1516074Z Image: ubuntu-26.04
+2026-12-03T22:32:39.1516704Z Version: 20261129.15.1
+2026-12-03T22:32:39.1517989Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T22:32:39.1519615Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-03T22:32:39.1521031Z ##[endgroup]
+2026-12-03T22:32:39.1522286Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T22:32:39.1524527Z Contents: read
+2026-12-03T22:32:39.1525352Z Metadata: read
+2026-12-03T22:32:39.1525985Z ##[endgroup]
+2026-12-03T22:32:39.1528541Z Secret source: Actions
+2026-12-03T22:32:39.1529646Z Cache mode: write
+2026-12-03T22:32:39.1530980Z Prepare workflow directory
+2026-12-03T22:32:39.1879425Z Prepare all required actions
+2026-12-03T22:32:39.1952470Z Getting action download info
+2026-12-03T22:32:39.4650753Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-03T22:32:39.5568792Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-03T22:32:39.7678465Z Complete job name: Pinned WASM and real browser
+2026-12-03T22:32:39.8623500Z ##[group]Run actions/checkout@v7
+2026-12-03T22:32:39.8624620Z with:
+2026-12-03T22:32:39.8625125Z   ref: 7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4
+2026-12-03T22:32:39.8625767Z   repository: CrispStrobe/pico-logo
+2026-12-03T22:32:39.8629774Z   token: ***
+2026-12-03T22:32:39.8630450Z   ssh-strict: true
+2026-12-03T22:32:39.8630915Z   ssh-user: git
+2026-12-03T22:32:39.8631388Z   persist-credentials: true
+2026-12-03T22:32:39.8631887Z   clean: true
+2026-12-03T22:32:39.8632342Z   sparse-checkout-cone-mode: true
+2026-12-03T22:32:39.8632881Z   fetch-depth: 1
+2026-12-03T22:32:39.8633337Z   fetch-tags: false
+2026-12-03T22:32:39.8633802Z   show-progress: true
+2026-12-03T22:32:39.8634269Z   lfs: false
+2026-12-03T22:32:39.8634704Z   submodules: false
+2026-12-03T22:32:39.8635178Z   set-safe-directory: true
+2026-12-03T22:32:39.8635704Z   allow-unsafe-pr-checkout: false
+2026-12-03T22:32:39.8636578Z ##[endgroup]
+2026-12-03T22:32:40.2023202Z Syncing repository: CrispStrobe/pico-logo
+2026-12-03T22:32:40.2026846Z ##[group]Getting Git version info
+2026-12-03T22:32:40.2028334Z Working directory is '/home/runner/work/pico-logo/pico-logo'
+2026-12-03T22:32:40.2030960Z [command]/usr/bin/git version
+2026-12-03T22:32:40.2061297Z git version 2.56.1
+2026-12-03T22:32:40.2098976Z ##[endgroup]
+2026-12-03T22:32:40.2108876Z Temporarily overriding HOME='/home/runner/work/_temp/3d78c601-07b2-4515-acdf-c3d656b45543' before making global git config changes
+2026-12-03T22:32:40.2112559Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:32:40.2115189Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pico-logo/pico-logo
+2026-12-03T22:32:40.2234471Z Deleting the contents of '/home/runner/work/pico-logo/pico-logo'
+2026-12-03T22:32:40.2237601Z ##[group]Determining repository object format
+2026-12-03T22:32:40.2239753Z ##[endgroup]
+2026-12-03T22:32:40.2242067Z ##[group]Initializing the repository
+2026-12-03T22:32:40.2243702Z [command]/usr/bin/git init /home/runner/work/pico-logo/pico-logo
+2026-12-03T22:32:40.2361318Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T22:32:40.2364139Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T22:32:40.2366809Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T22:32:40.2368864Z hint: call:
+2026-12-03T22:32:40.2370178Z hint:
+2026-12-03T22:32:40.2371622Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T22:32:40.2373578Z hint:
+2026-12-03T22:32:40.2375248Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T22:32:40.2379870Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T22:32:40.2382635Z hint:
+2026-12-03T22:32:40.2383835Z hint: 	git branch -m <name>
+2026-12-03T22:32:40.2385259Z hint:
+2026-12-03T22:32:40.2386968Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T22:32:40.2390051Z Initialized empty Git repository in /home/runner/work/pico-logo/pico-logo/.git/
+2026-12-03T22:32:40.2402681Z [command]/usr/bin/git remote add origin https://github.com/CrispStrobe/pico-logo
+2026-12-03T22:32:40.2475708Z ##[endgroup]
+2026-12-03T22:32:40.2477152Z ##[group]Disabling automatic garbage collection
+2026-12-03T22:32:40.2478967Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T22:32:40.2546072Z ##[endgroup]
+2026-12-03T22:32:40.2547679Z ##[group]Setting up auth
+2026-12-03T22:32:40.2548675Z Removing SSH command configuration
+2026-12-03T22:32:40.2550365Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:32:40.2620085Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:32:40.3167495Z Removing HTTP extra header
+2026-12-03T22:32:40.3174483Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:32:40.3217334Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:32:40.3493572Z Removing includeIf entries pointing to credentials config files
+2026-12-03T22:32:40.3498930Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:32:40.3533970Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:32:40.3819454Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ffe07e47-7c5c-42a4-aec2-3ad16628aebe.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T22:32:40.3862742Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path /home/runner/work/_temp/git-credentials-ffe07e47-7c5c-42a4-aec2-3ad16628aebe.config
+2026-12-03T22:32:40.3895626Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ffe07e47-7c5c-42a4-aec2-3ad16628aebe.config
+2026-12-03T22:32:40.3933592Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ffe07e47-7c5c-42a4-aec2-3ad16628aebe.config
+2026-12-03T22:32:40.3967022Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ffe07e47-7c5c-42a4-aec2-3ad16628aebe.config
+2026-12-03T22:32:40.3998151Z ##[endgroup]
+2026-12-03T22:32:40.3999542Z ##[group]Fetching the repository
+2026-12-03T22:32:40.4004927Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4
+2026-12-03T22:32:41.3695420Z From https://github.com/CrispStrobe/pico-logo
+2026-12-03T22:32:41.3697277Z  * branch            7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4 -> FETCH_HEAD
+2026-12-03T22:32:41.3706028Z [command]/usr/bin/git rev-parse --verify --quiet 7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4^{object}
+2026-12-03T22:32:41.3734519Z 7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4
+2026-12-03T22:32:41.3741469Z ##[endgroup]
+2026-12-03T22:32:41.3743391Z ##[group]Determining the checkout info
+2026-12-03T22:32:41.3745337Z ##[endgroup]
+2026-12-03T22:32:41.3746181Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T22:32:41.3802728Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T22:32:41.3835620Z ##[group]Checking out the ref
+2026-12-03T22:32:41.3841950Z [command]/usr/bin/git checkout --progress --force 7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4
+2026-12-03T22:32:41.4592927Z Note: switching to '7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4'.
+2026-12-03T22:32:41.4594621Z 
+2026-12-03T22:32:41.4595800Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T22:32:41.4598569Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T22:32:41.4601519Z state without impacting any branches by switching back to a branch.
+2026-12-03T22:32:41.4602653Z 
+2026-12-03T22:32:41.4603441Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T22:32:41.4605884Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T22:32:41.4607300Z 
+2026-12-03T22:32:41.4607925Z   git switch -c <new-branch-name>
+2026-12-03T22:32:41.4608983Z 
+2026-12-03T22:32:41.4609593Z Or undo this operation with:
+2026-12-03T22:32:41.4610903Z 
+2026-12-03T22:32:41.4611604Z   git switch -
+2026-12-03T22:32:41.4612331Z 
+2026-12-03T22:32:41.4613447Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T22:32:41.4614848Z 
+2026-12-03T22:32:41.4616196Z HEAD is now at 7b9519e Preserve CL03 pinned browser candidate and source-bound qualification evidence
+2026-12-03T22:32:41.4621822Z ##[endgroup]
+2026-12-03T22:32:41.4748571Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T22:32:41.4751295Z 7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4
+2026-12-03T22:32:41.5136449Z ##[group]Run actions/checkout@v7
+2026-12-03T22:32:41.5137640Z with:
+2026-12-03T22:32:41.5138646Z   repository: emscripten-core/emsdk
+2026-12-03T22:32:41.5140080Z   ref: 7e1b0f258bba6269d03a505fb448f9eb91aa31ab
+2026-12-03T22:32:41.5141431Z   path: build-tools/emsdk
+2026-12-03T22:32:41.5151282Z   token: ***
+2026-12-03T22:32:41.5152201Z   ssh-strict: true
+2026-12-03T22:32:41.5153136Z   ssh-user: git
+2026-12-03T22:32:41.5154102Z   persist-credentials: true
+2026-12-03T22:32:41.5155169Z   clean: true
+2026-12-03T22:32:41.5156131Z   sparse-checkout-cone-mode: true
+2026-12-03T22:32:41.5157302Z   fetch-depth: 1
+2026-12-03T22:32:41.5158234Z   fetch-tags: false
+2026-12-03T22:32:41.5159202Z   show-progress: true
+2026-12-03T22:32:41.5160273Z   lfs: false
+2026-12-03T22:32:41.5161173Z   submodules: false
+2026-12-03T22:32:41.5162163Z   set-safe-directory: true
+2026-12-03T22:32:41.5163323Z   allow-unsafe-pr-checkout: false
+2026-12-03T22:32:41.5164484Z ##[endgroup]
+2026-12-03T22:32:41.6124762Z Syncing repository: emscripten-core/emsdk
+2026-12-03T22:32:41.6132597Z ##[group]Getting Git version info
+2026-12-03T22:32:41.6136808Z Working directory is '/home/runner/work/pico-logo/pico-logo/build-tools/emsdk'
+2026-12-03T22:32:41.6175559Z [command]/usr/bin/git version
+2026-12-03T22:32:41.6225972Z git version 2.56.1
+2026-12-03T22:32:41.6253998Z ##[endgroup]
+2026-12-03T22:32:41.6261468Z Temporarily overriding HOME='/home/runner/work/_temp/df6336af-47c7-4c46-a158-97ef09f52dc6' before making global git config changes
+2026-12-03T22:32:41.6266987Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:32:41.6272062Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pico-logo/pico-logo/build-tools/emsdk
+2026-12-03T22:32:41.6310811Z ##[group]Determining repository object format
+2026-12-03T22:32:41.6314705Z ##[endgroup]
+2026-12-03T22:32:41.6318090Z ##[group]Initializing the repository
+2026-12-03T22:32:41.6320990Z [command]/usr/bin/git init /home/runner/work/pico-logo/pico-logo/build-tools/emsdk
+2026-12-03T22:32:41.6434402Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T22:32:41.6438702Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T22:32:41.6442819Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T22:32:41.6448017Z hint: call:
+2026-12-03T22:32:41.6449631Z hint:
+2026-12-03T22:32:41.6451901Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T22:32:41.6454321Z hint:
+2026-12-03T22:32:41.6456697Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T22:32:41.6460841Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T22:32:41.6464021Z hint:
+2026-12-03T22:32:41.6466079Z hint: 	git branch -m <name>
+2026-12-03T22:32:41.6468065Z hint:
+2026-12-03T22:32:41.6470990Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T22:32:41.6474107Z Initialized empty Git repository in /home/runner/work/pico-logo/pico-logo/build-tools/emsdk/.git/
+2026-12-03T22:32:41.6481032Z [command]/usr/bin/git remote add origin https://github.com/emscripten-core/emsdk
+2026-12-03T22:32:41.6530574Z ##[endgroup]
+2026-12-03T22:32:41.6532851Z ##[group]Disabling automatic garbage collection
+2026-12-03T22:32:41.6535383Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T22:32:41.6581638Z ##[endgroup]
+2026-12-03T22:32:41.6583282Z ##[group]Setting up auth
+2026-12-03T22:32:41.6585207Z Removing SSH command configuration
+2026-12-03T22:32:41.6598280Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:32:41.6640862Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:32:41.6969619Z Removing HTTP extra header
+2026-12-03T22:32:41.6974066Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:32:41.7035372Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:32:41.7335067Z Removing includeIf entries pointing to credentials config files
+2026-12-03T22:32:41.7341732Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:32:41.7380523Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:32:41.7668129Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-41383524-0148-4e91-9034-f42ee1087862.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T22:32:41.7710412Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/.git.path /home/runner/work/_temp/git-credentials-41383524-0148-4e91-9034-f42ee1087862.config
+2026-12-03T22:32:41.7746584Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-41383524-0148-4e91-9034-f42ee1087862.config
+2026-12-03T22:32:41.7782692Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/build-tools/emsdk/.git.path /github/runner_temp/git-credentials-41383524-0148-4e91-9034-f42ee1087862.config
+2026-12-03T22:32:41.7818297Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/build-tools/emsdk/.git/worktrees/*.path /github/runner_temp/git-credentials-41383524-0148-4e91-9034-f42ee1087862.config
+2026-12-03T22:32:41.7848574Z ##[endgroup]
+2026-12-03T22:32:41.7850665Z ##[group]Fetching the repository
+2026-12-03T22:32:41.7855638Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 7e1b0f258bba6269d03a505fb448f9eb91aa31ab
+2026-12-03T22:32:41.9799792Z From https://github.com/emscripten-core/emsdk
+2026-12-03T22:32:41.9800954Z  * branch            7e1b0f258bba6269d03a505fb448f9eb91aa31ab -> FETCH_HEAD
+2026-12-03T22:32:41.9812492Z [command]/usr/bin/git rev-parse --verify --quiet 7e1b0f258bba6269d03a505fb448f9eb91aa31ab^{object}
+2026-12-03T22:32:41.9839285Z 7e1b0f258bba6269d03a505fb448f9eb91aa31ab
+2026-12-03T22:32:41.9844210Z ##[endgroup]
+2026-12-03T22:32:41.9844724Z ##[group]Determining the checkout info
+2026-12-03T22:32:41.9845430Z ##[endgroup]
+2026-12-03T22:32:41.9849105Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T22:32:41.9890896Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T22:32:41.9921948Z ##[group]Checking out the ref
+2026-12-03T22:32:41.9926000Z [command]/usr/bin/git checkout --progress --force 7e1b0f258bba6269d03a505fb448f9eb91aa31ab
+2026-12-03T22:32:42.0033208Z Note: switching to '7e1b0f258bba6269d03a505fb448f9eb91aa31ab'.
+2026-12-03T22:32:42.0033929Z 
+2026-12-03T22:32:42.0034330Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T22:32:42.0035323Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T22:32:42.0036191Z state without impacting any branches by switching back to a branch.
+2026-12-03T22:32:42.0036785Z 
+2026-12-03T22:32:42.0037358Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T22:32:42.0038125Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T22:32:42.0038605Z 
+2026-12-03T22:32:42.0038759Z   git switch -c <new-branch-name>
+2026-12-03T22:32:42.0039153Z 
+2026-12-03T22:32:42.0039373Z Or undo this operation with:
+2026-12-03T22:32:42.0039554Z 
+2026-12-03T22:32:42.0039648Z   git switch -
+2026-12-03T22:32:42.0039768Z 
+2026-12-03T22:32:42.0040222Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T22:32:42.0040814Z 
+2026-12-03T22:32:42.0041418Z HEAD is now at 7e1b0f2 [bazel] Fix remote execution usage (#1824)
+2026-12-03T22:32:42.0042789Z ##[endgroup]
+2026-12-03T22:32:42.0083343Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T22:32:42.0110527Z 7e1b0f258bba6269d03a505fb448f9eb91aa31ab
+2026-12-03T22:32:42.0263149Z ##[group]Run build-tools/emsdk/emsdk install 4.0.23
+2026-12-03T22:32:42.0263620Z [36;1mbuild-tools/emsdk/emsdk install 4.0.23[0m
+2026-12-03T22:32:42.0263965Z [36;1mbuild-tools/emsdk/emsdk activate 4.0.23[0m
+2026-12-03T22:32:42.0301407Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:32:42.0301678Z ##[endgroup]
+2026-12-03T22:32:42.2980927Z Resolving SDK version '4.0.23' to 'sdk-releases-aaa43392544d695232b70eda706d751f18980c2a-64bit'
+2026-12-03T22:32:42.2982250Z Installing SDK 'sdk-releases-aaa43392544d695232b70eda706d751f18980c2a-64bit'..
+2026-12-03T22:32:42.2983132Z Installing tool 'node-24.19.0-64bit'..
+2026-12-03T22:32:42.2985051Z Downloading: /home/runner/work/pico-logo/pico-logo/build-tools/emsdk/downloads/node-v24.19.0-linux-x64.tar.xz from https://storage.googleapis.com/webassembly/emscripten-releases-builds/deps/node-v24.19.0-linux-x64.tar.xz, 31633904 Bytes
+2026-12-03T22:32:52.8666790Z  [----------------------------------------------------------------------------]
+2026-12-03T22:32:54.5970360Z Unpacking '/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/downloads/node-v24.19.0-linux-x64.tar.xz' to '/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/node/24.19.0_64bit'
+2026-12-03T22:32:54.5971487Z Done installing tool 'node-24.19.0-64bit'.
+2026-12-03T22:32:54.5972040Z Installing tool 'releases-aaa43392544d695232b70eda706d751f18980c2a-64bit'..
+2026-12-03T22:32:54.5974047Z Downloading: /home/runner/work/pico-logo/pico-logo/build-tools/emsdk/downloads/aaa43392544d695232b70eda706d751f18980c2a-wasm-binaries.tar.xz from https://storage.googleapis.com/webassembly/emscripten-releases-builds/linux/aaa43392544d695232b70eda706d751f18980c2a/wasm-binaries.tar.xz, 356114228 Bytes
+2026-12-03T22:33:06.8965904Z  [----------------------------------------------------------------------------]
+2026-12-03T22:33:12.2573875Z Unpacking '/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/downloads/aaa43392544d695232b70eda706d751f18980c2a-wasm-binaries.tar.xz' to '/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/upstream'
+2026-12-03T22:33:12.2575230Z Done installing tool 'releases-aaa43392544d695232b70eda706d751f18980c2a-64bit'.
+2026-12-03T22:33:12.2575948Z Done installing SDK 'sdk-releases-aaa43392544d695232b70eda706d751f18980c2a-64bit'.
+2026-12-03T22:33:12.3766242Z Resolving SDK version '4.0.23' to 'sdk-releases-aaa43392544d695232b70eda706d751f18980c2a-64bit'
+2026-12-03T22:33:12.3767329Z Setting the following tools as active:
+2026-12-03T22:33:12.3767987Z    node-24.19.0-64bit
+2026-12-03T22:33:12.3769044Z    releases-aaa43392544d695232b70eda706d751f18980c2a-64bit
+2026-12-03T22:33:12.3769643Z 
+2026-12-03T22:33:12.3769844Z Next steps:
+2026-12-03T22:33:12.3770756Z - To conveniently access emsdk tools from the command line,
+2026-12-03T22:33:12.3771764Z   consider adding the following directories to your PATH:
+2026-12-03T22:33:12.3772483Z     /home/runner/work/pico-logo/pico-logo/build-tools/emsdk
+2026-12-03T22:33:12.3773337Z     /home/runner/work/pico-logo/pico-logo/build-tools/emsdk/upstream/emscripten
+2026-12-03T22:33:12.3774153Z - This can be done for the current shell by running:
+2026-12-03T22:33:12.3774955Z     source "/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/emsdk_env.sh"
+2026-12-03T22:33:12.3775688Z - Configure emsdk in your shell startup scripts by running:
+2026-12-03T22:33:12.3776379Z     echo 'source "/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/emsdk_env.sh"' >> $HOME/.bash_profile
+2026-12-03T22:33:12.3940547Z ##[group]Run source build-tools/emsdk/emsdk_env.sh
+2026-12-03T22:33:12.3941016Z [36;1msource build-tools/emsdk/emsdk_env.sh[0m
+2026-12-03T22:33:12.3941324Z [36;1mgit rev-parse HEAD[0m
+2026-12-03T22:33:12.3941740Z [36;1mpython3 scripts/build_wasm.py --work-dir "$RUNNER_TEMP/logo-wasm-a"[0m
+2026-12-03T22:33:12.3942365Z [36;1mpython3 scripts/build_wasm.py --work-dir "$RUNNER_TEMP/logo-wasm-b" --output dist/rebuild[0m
+2026-12-03T22:33:12.3942919Z [36;1mcmp web/runtime/pico-logo.mjs dist/rebuild/pico-logo.mjs[0m
+2026-12-03T22:33:12.3943355Z [36;1mcmp web/runtime/pico-logo.wasm dist/rebuild/pico-logo.wasm[0m
+2026-12-03T22:33:12.3943758Z [36;1mcmp web/runtime/build.json dist/rebuild/build.json[0m
+2026-12-03T22:33:12.3977540Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:33:12.3977796Z ##[endgroup]
+2026-12-03T22:33:12.5136302Z Setting up EMSDK environment (suppress these messages with EMSDK_QUIET=1)
+2026-12-03T22:33:12.5137120Z Adding directories to PATH:
+2026-12-03T22:33:12.5137778Z PATH += /home/runner/work/pico-logo/pico-logo/build-tools/emsdk
+2026-12-03T22:33:12.5138611Z PATH += /home/runner/work/pico-logo/pico-logo/build-tools/emsdk/upstream/emscripten
+2026-12-03T22:33:12.5139199Z 
+2026-12-03T22:33:12.5139369Z Setting environment variables:
+2026-12-03T22:33:12.5142086Z PATH = /home/runner/work/pico-logo/pico-logo/build-tools/emsdk:/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+2026-12-03T22:33:12.5144622Z EMSDK = /home/runner/work/pico-logo/pico-logo/build-tools/emsdk
+2026-12-03T22:33:12.5145434Z EMSDK_NODE = /home/runner/work/pico-logo/pico-logo/build-tools/emsdk/node/24.19.0_64bit/bin/node
+2026-12-03T22:33:12.5290440Z 7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4
+2026-12-03T22:33:20.1728121Z {
+2026-12-03T22:33:20.1728615Z   "runtime": "/home/runner/work/pico-logo/pico-logo/web/runtime",
+2026-12-03T22:33:20.1729139Z   "workDir": "/home/runner/work/_temp/logo-wasm-a",
+2026-12-03T22:33:20.1729530Z   "outputs": [
+2026-12-03T22:33:20.1729772Z     {
+2026-12-03T22:33:20.1730678Z       "path": "pico-logo.mjs",
+2026-12-03T22:33:20.1731000Z       "size": 28829,
+2026-12-03T22:33:20.1731451Z       "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e"
+2026-12-03T22:33:20.1731972Z     },
+2026-12-03T22:33:20.1732197Z     {
+2026-12-03T22:33:20.1732446Z       "path": "pico-logo.wasm",
+2026-12-03T22:33:20.1732756Z       "size": 285894,
+2026-12-03T22:33:20.1733199Z       "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728"
+2026-12-03T22:33:20.1733719Z     }
+2026-12-03T22:33:20.1733941Z   ]
+2026-12-03T22:33:27.4666255Z }
+2026-12-03T22:33:27.4666690Z {
+2026-12-03T22:33:27.4667251Z   "runtime": "/home/runner/work/pico-logo/pico-logo/dist/rebuild",
+2026-12-03T22:33:27.4667816Z   "workDir": "/home/runner/work/_temp/logo-wasm-b",
+2026-12-03T22:33:27.4668215Z   "outputs": [
+2026-12-03T22:33:27.4668459Z     {
+2026-12-03T22:33:27.4668707Z       "path": "pico-logo.mjs",
+2026-12-03T22:33:27.4669011Z       "size": 28829,
+2026-12-03T22:33:27.4669463Z       "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e"
+2026-12-03T22:33:27.4670238Z     },
+2026-12-03T22:33:27.4670556Z     {
+2026-12-03T22:33:27.4670894Z       "path": "pico-logo.wasm",
+2026-12-03T22:33:27.4671201Z       "size": 285894,
+2026-12-03T22:33:27.4671641Z       "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728"
+2026-12-03T22:33:27.4672147Z     }
+2026-12-03T22:33:27.4672364Z   ]
+2026-12-03T22:33:27.4672578Z }
+2026-12-03T22:33:27.4830977Z ##[group]Run source build-tools/emsdk/emsdk_env.sh
+2026-12-03T22:33:27.4831400Z [36;1msource build-tools/emsdk/emsdk_env.sh[0m
+2026-12-03T22:33:27.4832043Z [36;1mnode --test tests/test_browser_session.mjs tests/test_browser_channel.mjs tests/test_wasm_adapter.mjs tests/test_worker_execution.mjs[0m
+2026-12-03T22:33:27.4865424Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:33:27.4865689Z ##[endgroup]
+2026-12-03T22:33:27.6048034Z Setting up EMSDK environment (suppress these messages with EMSDK_QUIET=1)
+2026-12-03T22:33:27.6049051Z Adding directories to PATH:
+2026-12-03T22:33:27.6049727Z PATH += /home/runner/work/pico-logo/pico-logo/build-tools/emsdk
+2026-12-03T22:33:27.6051030Z PATH += /home/runner/work/pico-logo/pico-logo/build-tools/emsdk/upstream/emscripten
+2026-12-03T22:33:27.6051740Z 
+2026-12-03T22:33:27.6051964Z Setting environment variables:
+2026-12-03T22:33:27.6055093Z PATH = /home/runner/work/pico-logo/pico-logo/build-tools/emsdk:/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+2026-12-03T22:33:27.6057190Z EMSDK = /home/runner/work/pico-logo/pico-logo/build-tools/emsdk
+2026-12-03T22:33:27.6057922Z EMSDK_NODE = /home/runner/work/pico-logo/pico-logo/build-tools/emsdk/node/24.19.0_64bit/bin/node
+2026-12-03T22:33:28.1171463Z ✔ limit validation refuses unknown, nonintegral and out-of-range values (7.687856ms)
+2026-12-03T22:33:28.1188778Z ✔ native identities use canonical uint64 halves and roll over without precision loss (0.863143ms)
+2026-12-03T22:33:28.1231450Z ✔ ordinary batches retain source order and every envelope identity (2.484753ms)
+2026-12-03T22:33:28.1232823Z ✔ wire accounting includes UTF-8 bytes and JSON escapes (0.262872ms)
+2026-12-03T22:33:28.1237741Z ✔ batch byte limit flushes before a second individually legal event (0.716919ms)
+2026-12-03T22:33:28.1263103Z ✔ message-count saturation still reserves exactly one terminal result (0.659712ms)
+2026-12-03T22:33:28.1281438Z ✔ serialized-byte saturation reserves a larger terminal result independently of count (0.656336ms)
+2026-12-03T22:33:28.1282914Z ✔ an oversized event is refused and cannot consume the terminal reservation (0.500996ms)
+2026-12-03T22:33:28.1316771Z ✔ oversized terminal metadata fails closed instead of posting past the reservation (0.509091ms)
+2026-12-03T22:33:28.1319089Z ✔ combined byte, count and batch boundaries stay bounded across capacity choices (24.633263ms)
+2026-12-03T22:33:28.1464519Z ✔ source waits for ready; ordinary output and success belong to the run (6.84422ms)
+2026-12-03T22:33:28.1492216Z ✔ second run is refused while the owner awaits readiness (1.558212ms)
+2026-12-03T22:33:28.1494162Z ✔ Stop before ready terminates synchronously and permits immediate replacement (1.750041ms)
+2026-12-03T22:33:28.1495988Z ✔ Stop during execution ignores even a forged current envelope from the retired owner (3.776668ms)
+2026-12-03T22:33:28.1497673Z ✔ normal completion reuses a worker and rejects previous request and native IDs (1.430803ms)
+2026-12-03T22:33:28.1499101Z ✔ duplicate and out-of-order sequences cannot publish output (1.227153ms)
+2026-12-03T22:33:28.1500742Z ✔ dispose retires an active worker once, refuses late output and permanently rejects run (0.796729ms)
+2026-12-03T22:33:28.1502269Z ✔ dispose before ready settles the pending run and prevents late startup (0.652269ms)
+2026-12-03T22:33:28.1503809Z ✔ invalid input is rejected before execution and limits count UTF-8 bytes (0.841433ms)
+2026-12-03T22:33:28.1505287Z ✔ worker initialization errors settle the owner and retire its worker (0.745332ms)
+2026-12-03T22:33:28.1508756Z ✔ initialization deadline settles and terminates an unresponsive worker (20.820849ms)
+2026-12-03T22:33:28.1510551Z ✔ parent execution deadline terminates a worker that sends no completion (21.643596ms)
+2026-12-03T22:33:28.1519792Z ✔ console budget counts aggregate UTF-8 bytes separately from message capacity (0.952289ms)
+2026-12-03T22:33:28.1521403Z ✔ turtle budget applies even when no console bytes are produced (0.846141ms)
+2026-12-03T22:33:28.1524343Z ✔ message count limits many individually small valid envelopes (0.736165ms)
+2026-12-03T22:33:28.1525923Z ✔ wire-byte budget aggregates valid batches independently of console limit (0.677727ms)
+2026-12-03T22:33:28.1529187Z ✔ misreported UTF-8 event bytes are malformed rather than free output (0.49724ms)
+2026-12-03T22:33:28.1530875Z ✔ an oversized event-count batch is refused before any event delivery (0.516385ms)
+2026-12-03T22:33:28.1532329Z ✔ an oversized wire batch is malformed even below the total queue budget (0.387204ms)
+2026-12-03T22:33:28.1533701Z ✔ stop inside the loading observer prevents source dispatch (0.333463ms)
+2026-12-03T22:33:28.1535053Z ✔ dispose inside the loading observer prevents source dispatch (0.194553ms)
+2026-12-03T22:33:28.1536738Z ✔ stop inside the running observer prevents source dispatch (0.290783ms)
+2026-12-03T22:33:28.1538267Z ✔ dispose inside the running observer prevents source dispatch (0.212998ms)
+2026-12-03T22:33:28.1539885Z ✔ a failed native worker result retires the worker and the next run restarts immediately (0.626881ms)
+2026-12-03T22:33:28.1542196Z ✔ an exception from a retired event callback cannot terminate its replacement run (2.314335ms)
+2026-12-03T22:33:28.1793241Z ✔ actual WASM arithmetic, serial IDs and fresh language state (92.196641ms)
+2026-12-03T22:33:28.2051628Z ✔ native source errors fail fast, then a later run succeeds (24.518288ms)
+2026-12-03T22:33:28.2178960Z ✔ native square edges and pen-up gap have independent coordinates (11.988473ms)
+2026-12-03T22:33:28.2470387Z ✔ graphics outside the browser profile fail even through RUN (32.710017ms)
+2026-12-03T22:33:28.3577113Z ✔ out-of-profile coordinate is a source error before delivery (106.447053ms)
+2026-12-03T22:33:28.3652448Z ✔ bounded supplied input, overlong-line refusal, and reset (8.11718ms)
+2026-12-03T22:33:28.3681121Z ✔ console-byte budget is independent of turtle delivery (6.697125ms)
+2026-12-03T22:33:28.3753248Z ✔ turtle-event budget stops drawing independently of output bytes (3.584629ms)
+2026-12-03T22:33:28.3797637Z ✔ empty loops reach the cooperative poll budget (8.195884ms)
+2026-12-03T22:33:28.4204045Z ✔ WAIT observes native elapsed budget inside its synchronous host callback (38.819814ms)
+2026-12-03T22:33:28.4443100Z ✔ no storage capability leaks a previous run or filesystem (25.014795ms)
+2026-12-03T22:33:28.4489119Z ✔ bounded heap allocation fails without growing or corrupting later execution (5.18971ms)
+2026-12-03T22:33:28.6318110Z ✔ actual worker glue executes arithmetic, resets globals, reports errors and reuses native IDs (246.044107ms)
+2026-12-03T22:33:28.6319503Z ✔ actual worker captures supplied input before asynchronous initialization (98.839233ms)
+2026-12-03T22:33:28.6320851Z ✔ actual worker bounds console independently (82.16797ms)
+2026-12-03T22:33:28.7194370Z ✔ actual worker bounds turtle independently (87.101912ms)
+2026-12-03T22:33:28.7957781Z ✔ actual worker bounds message count independently (76.776505ms)
+2026-12-03T22:33:28.8782480Z ✔ actual worker bounds message bytes independently (81.056555ms)
+2026-12-03T22:33:29.1173989Z ✔ real empty infinite loops stop after native begin and restart before cancellation is awaited (240.023356ms)
+2026-12-03T22:33:29.1992064Z ✔ disposing a running actual worker retires it exactly once (80.606161ms)
+2026-12-03T22:33:29.2807325Z ✔ Stop during actual thread initialization permits immediate replacement (82.474392ms)
+2026-12-03T22:33:29.5124289Z ✔ captured callbacks from a retired actual worker cannot affect its replacement (231.408129ms)
+2026-12-03T22:33:29.5723904Z ✔ actual worker reports a missing runtime file as a package load error (60.905856ms)
+2026-12-03T22:33:29.5860448Z ℹ tests 58
+2026-12-03T22:33:29.5865728Z ℹ suites 0
+2026-12-03T22:33:29.5866023Z ℹ pass 58
+2026-12-03T22:33:29.5866257Z ℹ fail 0
+2026-12-03T22:33:29.5866902Z ℹ cancelled 0
+2026-12-03T22:33:29.5867185Z ℹ skipped 0
+2026-12-03T22:33:29.5867423Z ℹ todo 0
+2026-12-03T22:33:29.5867677Z ℹ duration_ms 1659.094202
+2026-12-03T22:33:29.5979731Z ##[group]Run python3 tests/test_package_browser.py --runtime web/runtime -v
+2026-12-03T22:33:29.5980716Z [36;1mpython3 tests/test_package_browser.py --runtime web/runtime -v[0m
+2026-12-03T22:33:29.5981286Z [36;1mpython3 scripts/package_browser.py build --output dist/pico-logo-browser.tar.gz[0m
+2026-12-03T22:33:29.5981862Z [36;1mpython3 scripts/package_browser.py verify dist/pico-logo-browser.tar.gz[0m
+2026-12-03T22:33:29.5982333Z [36;1mmkdir -p 'dist/relocated package λ'[0m
+2026-12-03T22:33:29.5982760Z [36;1mtar -xzf dist/pico-logo-browser.tar.gz -C 'dist/relocated package λ'[0m
+2026-12-03T22:33:29.5983278Z [36;1mpython3 scripts/package_browser.py verify 'dist/relocated package λ'[0m
+2026-12-03T22:33:29.6017158Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:33:29.6017419Z ##[endgroup]
+2026-12-03T22:33:29.9001100Z test_archive_payload_tampering_is_refused (__main__.BrowserPackageTests.test_archive_payload_tampering_is_refused) ... ok
+2026-12-03T22:33:30.4483796Z test_archive_refuses_symlinks_hardlinks_fifos_and_mode_changes (__main__.BrowserPackageTests.test_archive_refuses_symlinks_hardlinks_fifos_and_mode_changes) ... ok
+2026-12-03T22:33:30.9023725Z test_bad_and_duplicate_json_are_refused (__main__.BrowserPackageTests.test_bad_and_duplicate_json_are_refused) ... ok
+2026-12-03T22:33:31.4398572Z test_build_policy_rejects_rehashed_revision_flags_and_profile_changes (__main__.BrowserPackageTests.test_build_policy_rejects_rehashed_revision_flags_and_profile_changes) ... ok
+2026-12-03T22:33:31.9003807Z test_build_policy_rejects_unadmitted_or_malformed_linked_archives (__main__.BrowserPackageTests.test_build_policy_rejects_unadmitted_or_malformed_linked_archives) ... ok
+2026-12-03T22:33:32.3128251Z test_compressed_expansion_and_truncated_stream_are_refused (__main__.BrowserPackageTests.test_compressed_expansion_and_truncated_stream_are_refused) ... ok
+2026-12-03T22:33:32.5349256Z test_concatenated_archive_cannot_hide_extra_members (__main__.BrowserPackageTests.test_concatenated_archive_cannot_hide_extra_members) ... ok
+2026-12-03T22:33:32.7762803Z test_deterministic_archive_and_external_digest (__main__.BrowserPackageTests.test_deterministic_archive_and_external_digest) ... ok
+2026-12-03T22:33:33.1608440Z test_directory_refuses_extra_files_directories_and_symlinks (__main__.BrowserPackageTests.test_directory_refuses_extra_files_directories_and_symlinks) ... ok
+2026-12-03T22:33:33.3560678Z test_exact_inventory_hashes_modes_notices_and_build_binding (__main__.BrowserPackageTests.test_exact_inventory_hashes_modes_notices_and_build_binding) ... ok
+2026-12-03T22:33:33.6555700Z test_existing_output_and_failed_build_leave_no_partial_package (__main__.BrowserPackageTests.test_existing_output_and_failed_build_leave_no_partial_package) ... ok
+2026-12-03T22:33:34.1952119Z test_extra_missing_duplicate_and_traversal_archive_members_are_refused (__main__.BrowserPackageTests.test_extra_missing_duplicate_and_traversal_archive_members_are_refused) ... ok
+2026-12-03T22:33:34.4499249Z test_extracted_package_survives_spaces_unicode_and_relocation (__main__.BrowserPackageTests.test_extracted_package_survives_spaces_unicode_and_relocation) ... ok
+2026-12-03T22:33:34.9007149Z test_manifest_cannot_add_inventory_or_claim_authentication (__main__.BrowserPackageTests.test_manifest_cannot_add_inventory_or_claim_authentication) ... ok
+2026-12-03T22:33:35.2075873Z test_missing_package_and_nonregular_archive_report_errors (__main__.BrowserPackageTests.test_missing_package_and_nonregular_archive_report_errors) ... ok
+2026-12-03T22:33:35.4665529Z test_notice_rewrite_cannot_be_authorized_by_manifest (__main__.BrowserPackageTests.test_notice_rewrite_cannot_be_authorized_by_manifest) ... ok
+2026-12-03T22:33:36.0511314Z test_rehashed_build_receipt_cannot_change_toolchain_or_output_identity (__main__.BrowserPackageTests.test_rehashed_build_receipt_cannot_change_toolchain_or_output_identity) ... ok
+2026-12-03T22:33:36.2373619Z test_stale_compilation_input_is_refused_before_archive_creation (__main__.BrowserPackageTests.test_stale_compilation_input_is_refused_before_archive_creation) ... ok
+2026-12-03T22:33:36.2374838Z 
+2026-12-03T22:33:36.2375101Z ----------------------------------------------------------------------
+2026-12-03T22:33:36.2375713Z Ran 18 tests in 6.569s
+2026-12-03T22:33:36.2375956Z 
+2026-12-03T22:33:36.2376095Z OK
+2026-12-03T22:33:36.3586466Z {
+2026-12-03T22:33:36.3587008Z   "archive": "dist/pico-logo-browser.tar.gz",
+2026-12-03T22:33:36.3587657Z   "members": [
+2026-12-03T22:33:36.3587929Z     "README.md",
+2026-12-03T22:33:36.3588196Z     "examples/square.lgo",
+2026-12-03T22:33:36.3588490Z     "harness.mjs",
+2026-12-03T22:33:36.3588746Z     "index.html",
+2026-12-03T22:33:36.3589040Z     "licenses/compiler-rt-Apache-LLVM.txt",
+2026-12-03T22:33:36.3589442Z     "licenses/emscripten-AUTHORS.txt",
+2026-12-03T22:33:36.3589814Z     "licenses/emscripten-MIT-NCSA.txt",
+2026-12-03T22:33:36.3590561Z     "licenses/emscripten-runtime-notices.txt",
+2026-12-03T22:33:36.3591050Z     "licenses/musl-MIT.txt",
+2026-12-03T22:33:36.3591483Z     "licenses/musl-extra-notices.txt",
+2026-12-03T22:33:36.3591943Z     "licenses/musl-math-notices.txt",
+2026-12-03T22:33:36.3592420Z     "licenses/pico-logo-MIT.txt",
+2026-12-03T22:33:36.3592765Z     "manifest.json",
+2026-12-03T22:33:36.3593029Z     "protocol.mjs",
+2026-12-03T22:33:36.3593274Z     "runtime/build.json",
+2026-12-03T22:33:36.3593546Z     "runtime/pico-logo.mjs",
+2026-12-03T22:33:36.3593851Z     "runtime/pico-logo.wasm",
+2026-12-03T22:33:36.3594133Z     "session.mjs",
+2026-12-03T22:33:36.3594365Z     "styles.css",
+2026-12-03T22:33:36.3594595Z     "turtle.mjs",
+2026-12-03T22:33:36.3594824Z     "worker.mjs"
+2026-12-03T22:33:36.3595054Z   ],
+2026-12-03T22:33:36.3595446Z   "sha256": "68c1ae9ddc0e45c6e785875cccff58ca0fa07e36eae874a218b4b04e3c1bde37",
+2026-12-03T22:33:36.3595937Z   "size": 176423
+2026-12-03T22:33:36.3596169Z }
+2026-12-03T22:33:36.4280525Z {
+2026-12-03T22:33:36.4281005Z   "authenticity": "external-sha256-required",
+2026-12-03T22:33:36.4281487Z   "files": {
+2026-12-03T22:33:36.4281753Z     "README.md": {
+2026-12-03T22:33:36.4281995Z       "mode": "0644",
+2026-12-03T22:33:36.4282418Z       "sha256": "b2dad5fbc55926d5fe863c114672380487cf840a7848776dea5b5e578a6df56f",
+2026-12-03T22:33:36.4282913Z       "size": 2407
+2026-12-03T22:33:36.4283144Z     },
+2026-12-03T22:33:36.4283387Z     "examples/square.lgo": {
+2026-12-03T22:33:36.4283692Z       "mode": "0644",
+2026-12-03T22:33:36.4284896Z       "sha256": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79",
+2026-12-03T22:33:36.4285573Z       "size": 149
+2026-12-03T22:33:36.4285815Z     },
+2026-12-03T22:33:36.4286050Z     "harness.mjs": {
+2026-12-03T22:33:36.4286311Z       "mode": "0644",
+2026-12-03T22:33:36.4286782Z       "sha256": "40033895e7e5e0732d5c633af092c5bcd7e7b982e3eb5facc23c847e784b9fce",
+2026-12-03T22:33:36.4287308Z       "size": 3272
+2026-12-03T22:33:36.4287551Z     },
+2026-12-03T22:33:36.4287776Z     "index.html": {
+2026-12-03T22:33:36.4288033Z       "mode": "0644",
+2026-12-03T22:33:36.4288477Z       "sha256": "7c2489a628986722ba3c5a5ff94948220ae652039160b05e9a695e857a775287",
+2026-12-03T22:33:36.4288990Z       "size": 3385
+2026-12-03T22:33:36.4289235Z     },
+2026-12-03T22:33:36.4289512Z     "licenses/compiler-rt-Apache-LLVM.txt": {
+2026-12-03T22:33:36.4289881Z       "mode": "0644",
+2026-12-03T22:33:36.4290611Z       "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+2026-12-03T22:33:36.4291125Z       "size": 16708
+2026-12-03T22:33:36.4291368Z     },
+2026-12-03T22:33:36.4291630Z     "licenses/emscripten-AUTHORS.txt": {
+2026-12-03T22:33:36.4291977Z       "mode": "0644",
+2026-12-03T22:33:36.4292402Z       "sha256": "8585fa1b981f576f52806833481323007ccac5c00f31a873215e31c0f42820f0",
+2026-12-03T22:33:36.4292906Z       "size": 29004
+2026-12-03T22:33:36.4293146Z     },
+2026-12-03T22:33:36.4293431Z     "licenses/emscripten-MIT-NCSA.txt": {
+2026-12-03T22:33:36.4293952Z       "mode": "0644",
+2026-12-03T22:33:36.4294511Z       "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+2026-12-03T22:33:36.4294912Z       "size": 5093
+2026-12-03T22:33:36.4295098Z     },
+2026-12-03T22:33:36.4295316Z     "licenses/emscripten-runtime-notices.txt": {
+2026-12-03T22:33:36.4295608Z       "mode": "0644",
+2026-12-03T22:33:36.4295952Z       "sha256": "baa6e9f64c97b6c82b7acb4f0ce5c7b5ef5acc604b74f4bde315ff6e3d757d59",
+2026-12-03T22:33:36.4296345Z       "size": 3053
+2026-12-03T22:33:36.4296534Z     },
+2026-12-03T22:33:36.4296720Z     "licenses/musl-MIT.txt": {
+2026-12-03T22:33:36.4296946Z       "mode": "0644",
+2026-12-03T22:33:36.4297265Z       "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+2026-12-03T22:33:36.4297632Z       "size": 6204
+2026-12-03T22:33:36.4297808Z     },
+2026-12-03T22:33:36.4298137Z     "licenses/musl-extra-notices.txt": {
+2026-12-03T22:33:36.4298400Z       "mode": "0644",
+2026-12-03T22:33:36.4298719Z       "sha256": "459535eaca798b770b7173fd7b521f88e087e9ac68f906dbcb78c9a17d98cc32",
+2026-12-03T22:33:36.4299086Z       "size": 1552
+2026-12-03T22:33:36.4299267Z     },
+2026-12-03T22:33:36.4299455Z     "licenses/musl-math-notices.txt": {
+2026-12-03T22:33:36.4299704Z       "mode": "0644",
+2026-12-03T22:33:36.4300278Z       "sha256": "9beab8831a8c3e2dd7126b254ceb59c88d21f6b0d7e8784dceab4f57c42eb99e",
+2026-12-03T22:33:36.4300660Z       "size": 89973
+2026-12-03T22:33:36.4300838Z     },
+2026-12-03T22:33:36.4301027Z     "licenses/pico-logo-MIT.txt": {
+2026-12-03T22:33:36.4301276Z       "mode": "0644",
+2026-12-03T22:33:36.4301597Z       "sha256": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
+2026-12-03T22:33:36.4301972Z       "size": 1072
+2026-12-03T22:33:36.4302150Z     },
+2026-12-03T22:33:36.4302323Z     "protocol.mjs": {
+2026-12-03T22:33:36.4302523Z       "mode": "0644",
+2026-12-03T22:33:36.4302839Z       "sha256": "0a1c4a78ce975e59dc7000e1b91cca23d023353053e97f3c88b3753aab8861b5",
+2026-12-03T22:33:36.4303209Z       "size": 4977
+2026-12-03T22:33:36.4303390Z     },
+2026-12-03T22:33:36.4303570Z     "runtime/build.json": {
+2026-12-03T22:33:36.4303791Z       "mode": "0644",
+2026-12-03T22:33:36.4304109Z       "sha256": "1d3b5b0e6f8ba6d0f6c24ef689e44908a5b6661cf3c43f8500c55f0829ed246f",
+2026-12-03T22:33:36.4304484Z       "size": 17842
+2026-12-03T22:33:36.4304667Z     },
+2026-12-03T22:33:36.4304850Z     "runtime/pico-logo.mjs": {
+2026-12-03T22:33:36.4305074Z       "mode": "0644",
+2026-12-03T22:33:36.4305392Z       "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e",
+2026-12-03T22:33:36.4305931Z       "size": 28829
+2026-12-03T22:33:36.4306117Z     },
+2026-12-03T22:33:36.4306325Z     "runtime/pico-logo.wasm": {
+2026-12-03T22:33:36.4306557Z       "mode": "0644",
+2026-12-03T22:33:36.4306879Z       "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728",
+2026-12-03T22:33:36.4307252Z       "size": 285894
+2026-12-03T22:33:36.4307441Z     },
+2026-12-03T22:33:36.4307617Z     "session.mjs": {
+2026-12-03T22:33:36.4307814Z       "mode": "0644",
+2026-12-03T22:33:36.4308148Z       "sha256": "1e4986e963d72b82b625cec49cf09a2db7c3d9548f0e8e0cd629cd3c554b406b",
+2026-12-03T22:33:36.4308520Z       "size": 9736
+2026-12-03T22:33:36.4308700Z     },
+2026-12-03T22:33:36.4308867Z     "styles.css": {
+2026-12-03T22:33:36.4309053Z       "mode": "0644",
+2026-12-03T22:33:36.4309372Z       "sha256": "fbdc1034c21c0e47e760939e4dc6b71d3099fe8946917b3edb7c4ff7e523d455",
+2026-12-03T22:33:36.4309740Z       "size": 3271
+2026-12-03T22:33:36.4310131Z     },
+2026-12-03T22:33:36.4310439Z     "turtle.mjs": {
+2026-12-03T22:33:36.4310634Z       "mode": "0644",
+2026-12-03T22:33:36.4310995Z       "sha256": "961237a4892fcf7d52a3fb4391ab117e2531b36dbf8c7a47c72d1adc66b4eaab",
+2026-12-03T22:33:36.4311363Z       "size": 1987
+2026-12-03T22:33:36.4311538Z     },
+2026-12-03T22:33:36.4311703Z     "worker.mjs": {
+2026-12-03T22:33:36.4311887Z       "mode": "0644",
+2026-12-03T22:33:36.4312201Z       "sha256": "9db5a35a9ffa74495b4b30f86630b1988efb026d04d32bb7a597d17a43f4df26",
+2026-12-03T22:33:36.4312566Z       "size": 7967
+2026-12-03T22:33:36.4312743Z     }
+2026-12-03T22:33:36.4313062Z   },
+2026-12-03T22:33:36.4313258Z   "product": "pico-logo-browser",
+2026-12-03T22:33:36.4313498Z   "runtimeBuild": {
+2026-12-03T22:33:36.4313711Z     "receipt": "runtime/build.json",
+2026-12-03T22:33:36.4314094Z     "sha256": "1d3b5b0e6f8ba6d0f6c24ef689e44908a5b6661cf3c43f8500c55f0829ed246f",
+2026-12-03T22:33:36.4314471Z     "source": {
+2026-12-03T22:33:36.4314667Z       "dirty": false,
+2026-12-03T22:33:36.4314926Z       "revision": "7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4",
+2026-12-03T22:33:36.4315281Z       "tree": "40ee93db21af91a1acc292d357a1e559cd2986a6"
+2026-12-03T22:33:36.4315561Z     },
+2026-12-03T22:33:36.4315746Z     "toolchainVersion": "4.0.23"
+2026-12-03T22:33:36.4315966Z   },
+2026-12-03T22:33:36.4316140Z   "schemaVersion": 1,
+2026-12-03T22:33:36.4316342Z   "source": {
+2026-12-03T22:33:36.4316525Z     "dirty": false,
+2026-12-03T22:33:36.4316826Z     "repository": "https://github.com/CrispStrobe/pico-logo",
+2026-12-03T22:33:36.4317223Z     "revision": "7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4",
+2026-12-03T22:33:36.4317582Z     "tree": "40ee93db21af91a1acc292d357a1e559cd2986a6"
+2026-12-03T22:33:36.4317864Z   }
+2026-12-03T22:33:36.4318028Z }
+2026-12-03T22:33:36.5081554Z {
+2026-12-03T22:33:36.5082177Z   "authenticity": "external-sha256-required",
+2026-12-03T22:33:36.5082750Z   "files": {
+2026-12-03T22:33:36.5083044Z     "README.md": {
+2026-12-03T22:33:36.5083379Z       "mode": "0644",
+2026-12-03T22:33:36.5083900Z       "sha256": "b2dad5fbc55926d5fe863c114672380487cf840a7848776dea5b5e578a6df56f",
+2026-12-03T22:33:36.5084514Z       "size": 2407
+2026-12-03T22:33:36.5084802Z     },
+2026-12-03T22:33:36.5085067Z     "examples/square.lgo": {
+2026-12-03T22:33:36.5085348Z       "mode": "0644",
+2026-12-03T22:33:36.5085772Z       "sha256": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79",
+2026-12-03T22:33:36.5086256Z       "size": 149
+2026-12-03T22:33:36.5086482Z     },
+2026-12-03T22:33:36.5086698Z     "harness.mjs": {
+2026-12-03T22:33:36.5086939Z       "mode": "0644",
+2026-12-03T22:33:36.5087354Z       "sha256": "40033895e7e5e0732d5c633af092c5bcd7e7b982e3eb5facc23c847e784b9fce",
+2026-12-03T22:33:36.5087828Z       "size": 3272
+2026-12-03T22:33:36.5088050Z     },
+2026-12-03T22:33:36.5088258Z     "index.html": {
+2026-12-03T22:33:36.5088489Z       "mode": "0644",
+2026-12-03T22:33:36.5088882Z       "sha256": "7c2489a628986722ba3c5a5ff94948220ae652039160b05e9a695e857a775287",
+2026-12-03T22:33:36.5089684Z       "size": 3385
+2026-12-03T22:33:36.5090160Z     },
+2026-12-03T22:33:36.5090550Z     "licenses/compiler-rt-Apache-LLVM.txt": {
+2026-12-03T22:33:36.5090895Z       "mode": "0644",
+2026-12-03T22:33:36.5091297Z       "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+2026-12-03T22:33:36.5091770Z       "size": 16708
+2026-12-03T22:33:36.5091988Z     },
+2026-12-03T22:33:36.5092226Z     "licenses/emscripten-AUTHORS.txt": {
+2026-12-03T22:33:36.5092545Z       "mode": "0644",
+2026-12-03T22:33:36.5092947Z       "sha256": "8585fa1b981f576f52806833481323007ccac5c00f31a873215e31c0f42820f0",
+2026-12-03T22:33:36.5093415Z       "size": 29004
+2026-12-03T22:33:36.5093640Z     },
+2026-12-03T22:33:36.5093877Z     "licenses/emscripten-MIT-NCSA.txt": {
+2026-12-03T22:33:36.5094228Z       "mode": "0644",
+2026-12-03T22:33:36.5094631Z       "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+2026-12-03T22:33:36.5095107Z       "size": 5093
+2026-12-03T22:33:36.5095337Z     },
+2026-12-03T22:33:36.5095591Z     "licenses/emscripten-runtime-notices.txt": {
+2026-12-03T22:33:36.5095875Z       "mode": "0644",
+2026-12-03T22:33:36.5096207Z       "sha256": "baa6e9f64c97b6c82b7acb4f0ce5c7b5ef5acc604b74f4bde315ff6e3d757d59",
+2026-12-03T22:33:36.5096590Z       "size": 3053
+2026-12-03T22:33:36.5096768Z     },
+2026-12-03T22:33:36.5096950Z     "licenses/musl-MIT.txt": {
+2026-12-03T22:33:36.5097177Z       "mode": "0644",
+2026-12-03T22:33:36.5097494Z       "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+2026-12-03T22:33:36.5097862Z       "size": 6204
+2026-12-03T22:33:36.5098244Z     },
+2026-12-03T22:33:36.5098447Z     "licenses/musl-extra-notices.txt": {
+2026-12-03T22:33:36.5098698Z       "mode": "0644",
+2026-12-03T22:33:36.5099016Z       "sha256": "459535eaca798b770b7173fd7b521f88e087e9ac68f906dbcb78c9a17d98cc32",
+2026-12-03T22:33:36.5099389Z       "size": 1552
+2026-12-03T22:33:36.5099565Z     },
+2026-12-03T22:33:36.5099753Z     "licenses/musl-math-notices.txt": {
+2026-12-03T22:33:36.5100253Z       "mode": "0644",
+2026-12-03T22:33:36.5100601Z       "sha256": "9beab8831a8c3e2dd7126b254ceb59c88d21f6b0d7e8784dceab4f57c42eb99e",
+2026-12-03T22:33:36.5100992Z       "size": 89973
+2026-12-03T22:33:36.5101174Z     },
+2026-12-03T22:33:36.5101366Z     "licenses/pico-logo-MIT.txt": {
+2026-12-03T22:33:36.5101615Z       "mode": "0644",
+2026-12-03T22:33:36.5101944Z       "sha256": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
+2026-12-03T22:33:36.5102314Z       "size": 1072
+2026-12-03T22:33:36.5102487Z     },
+2026-12-03T22:33:36.5102663Z     "protocol.mjs": {
+2026-12-03T22:33:36.5102861Z       "mode": "0644",
+2026-12-03T22:33:36.5103179Z       "sha256": "0a1c4a78ce975e59dc7000e1b91cca23d023353053e97f3c88b3753aab8861b5",
+2026-12-03T22:33:36.5103545Z       "size": 4977
+2026-12-03T22:33:36.5103719Z     },
+2026-12-03T22:33:36.5103893Z     "runtime/build.json": {
+2026-12-03T22:33:36.5104107Z       "mode": "0644",
+2026-12-03T22:33:36.5104424Z       "sha256": "1d3b5b0e6f8ba6d0f6c24ef689e44908a5b6661cf3c43f8500c55f0829ed246f",
+2026-12-03T22:33:36.5104804Z       "size": 17842
+2026-12-03T22:33:36.5104981Z     },
+2026-12-03T22:33:36.5105167Z     "runtime/pico-logo.mjs": {
+2026-12-03T22:33:36.5105392Z       "mode": "0644",
+2026-12-03T22:33:36.5105707Z       "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e",
+2026-12-03T22:33:36.5106076Z       "size": 28829
+2026-12-03T22:33:36.5106252Z     },
+2026-12-03T22:33:36.5106434Z     "runtime/pico-logo.wasm": {
+2026-12-03T22:33:36.5106661Z       "mode": "0644",
+2026-12-03T22:33:36.5106980Z       "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728",
+2026-12-03T22:33:36.5107352Z       "size": 285894
+2026-12-03T22:33:36.5107541Z     },
+2026-12-03T22:33:36.5107708Z     "session.mjs": {
+2026-12-03T22:33:36.5107900Z       "mode": "0644",
+2026-12-03T22:33:36.5108216Z       "sha256": "1e4986e963d72b82b625cec49cf09a2db7c3d9548f0e8e0cd629cd3c554b406b",
+2026-12-03T22:33:36.5108847Z       "size": 9736
+2026-12-03T22:33:36.5109027Z     },
+2026-12-03T22:33:36.5109192Z     "styles.css": {
+2026-12-03T22:33:36.5109375Z       "mode": "0644",
+2026-12-03T22:33:36.5109690Z       "sha256": "fbdc1034c21c0e47e760939e4dc6b71d3099fe8946917b3edb7c4ff7e523d455",
+2026-12-03T22:33:36.5110181Z       "size": 3271
+2026-12-03T22:33:36.5110362Z     },
+2026-12-03T22:33:36.5110562Z     "turtle.mjs": {
+2026-12-03T22:33:36.5110749Z       "mode": "0644",
+2026-12-03T22:33:36.5111066Z       "sha256": "961237a4892fcf7d52a3fb4391ab117e2531b36dbf8c7a47c72d1adc66b4eaab",
+2026-12-03T22:33:36.5111435Z       "size": 1987
+2026-12-03T22:33:36.5111620Z     },
+2026-12-03T22:33:36.5111793Z     "worker.mjs": {
+2026-12-03T22:33:36.5111983Z       "mode": "0644",
+2026-12-03T22:33:36.5112315Z       "sha256": "9db5a35a9ffa74495b4b30f86630b1988efb026d04d32bb7a597d17a43f4df26",
+2026-12-03T22:33:36.5112697Z       "size": 7967
+2026-12-03T22:33:36.5112878Z     }
+2026-12-03T22:33:36.5113042Z   },
+2026-12-03T22:33:36.5113241Z   "product": "pico-logo-browser",
+2026-12-03T22:33:36.5113495Z   "runtimeBuild": {
+2026-12-03T22:33:36.5113704Z     "receipt": "runtime/build.json",
+2026-12-03T22:33:36.5114083Z     "sha256": "1d3b5b0e6f8ba6d0f6c24ef689e44908a5b6661cf3c43f8500c55f0829ed246f",
+2026-12-03T22:33:36.5114468Z     "source": {
+2026-12-03T22:33:36.5114664Z       "dirty": false,
+2026-12-03T22:33:36.5114935Z       "revision": "7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4",
+2026-12-03T22:33:36.5115297Z       "tree": "40ee93db21af91a1acc292d357a1e559cd2986a6"
+2026-12-03T22:33:36.5115578Z     },
+2026-12-03T22:33:36.5115769Z     "toolchainVersion": "4.0.23"
+2026-12-03T22:33:36.5116127Z   },
+2026-12-03T22:33:36.5116331Z   "schemaVersion": 1,
+2026-12-03T22:33:36.5116533Z   "source": {
+2026-12-03T22:33:36.5116718Z     "dirty": false,
+2026-12-03T22:33:36.5117011Z     "repository": "https://github.com/CrispStrobe/pico-logo",
+2026-12-03T22:33:36.5117399Z     "revision": "7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4",
+2026-12-03T22:33:36.5117743Z     "tree": "40ee93db21af91a1acc292d357a1e559cd2986a6"
+2026-12-03T22:33:36.5118023Z   }
+2026-12-03T22:33:36.5118186Z }
+2026-12-03T22:33:36.5208610Z ##[group]Run source build-tools/emsdk/emsdk_env.sh
+2026-12-03T22:33:36.5209016Z [36;1msource build-tools/emsdk/emsdk_env.sh[0m
+2026-12-03T22:33:36.5209593Z [36;1mnpm install --prefix "$RUNNER_TEMP/logo-browser-tests" --package-lock=false --ignore-scripts playwright@1.62.1[0m
+2026-12-03T22:33:36.5210623Z [36;1mnode "$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/cli.js" install --with-deps chromium[0m
+2026-12-03T22:33:36.5242659Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:33:36.5242912Z ##[endgroup]
+2026-12-03T22:33:36.6423933Z Setting up EMSDK environment (suppress these messages with EMSDK_QUIET=1)
+2026-12-03T22:33:36.6424734Z Adding directories to PATH:
+2026-12-03T22:33:36.6425238Z PATH += /home/runner/work/pico-logo/pico-logo/build-tools/emsdk
+2026-12-03T22:33:36.6426043Z PATH += /home/runner/work/pico-logo/pico-logo/build-tools/emsdk/upstream/emscripten
+2026-12-03T22:33:36.6426643Z 
+2026-12-03T22:33:36.6426792Z Setting environment variables:
+2026-12-03T22:33:36.6429230Z PATH = /home/runner/work/pico-logo/pico-logo/build-tools/emsdk:/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+2026-12-03T22:33:36.6432029Z EMSDK = /home/runner/work/pico-logo/pico-logo/build-tools/emsdk
+2026-12-03T22:33:36.6432861Z EMSDK_NODE = /home/runner/work/pico-logo/pico-logo/build-tools/emsdk/node/24.19.0_64bit/bin/node
+2026-12-03T22:33:39.6658227Z 
+2026-12-03T22:33:39.6658774Z added 2 packages in 3s
+2026-12-03T22:33:40.2483934Z Installing dependencies...
+2026-12-03T22:33:40.2577303Z Switching to root user to install dependencies...
+2026-12-03T22:33:40.3841205Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T22:33:40.4037163Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-03T22:33:40.4275813Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-03T22:33:40.4314985Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-03T22:33:40.4419827Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-03T22:33:40.4503487Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-03T22:33:40.4637378Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [180 kB]
+2026-12-03T22:33:40.5082256Z Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [195 kB]
+2026-12-03T22:33:40.5102283Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [939 kB]
+2026-12-03T22:33:40.5161094Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [209 kB]
+2026-12-03T22:33:40.5254359Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [435 kB]
+2026-12-03T22:33:40.5255634Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [140 kB]
+2026-12-03T22:33:40.5256792Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [662 kB]
+2026-12-03T22:33:40.5257969Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [136 kB]
+2026-12-03T22:33:40.5311905Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [29.7 kB]
+2026-12-03T22:33:40.5331559Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+2026-12-03T22:33:40.5435712Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [779 kB]
+2026-12-03T22:33:40.5477025Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [169 kB]
+2026-12-03T22:33:40.5933760Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [247 kB]
+2026-12-03T22:33:40.5951863Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [82.8 kB]
+2026-12-03T22:33:40.5967852Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [647 kB]
+2026-12-03T22:33:40.6002866Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+2026-12-03T22:33:40.6017481Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-03T22:33:40.6026453Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-03T22:33:47.6790910Z Fetched 5437 kB in 1s (10.8 MB/s)
+2026-12-03T22:33:48.4791965Z Reading package lists...
+2026-12-03T22:33:48.5084455Z Reading package lists...
+2026-12-03T22:33:48.7342403Z Building dependency tree...
+2026-12-03T22:33:48.7351584Z Reading state information...
+2026-12-03T22:33:48.7852075Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-03T22:33:48.7852781Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-03T22:33:48.7853325Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-03T22:33:48.7853849Z libatk1.0-0t64 set to manually installed.
+2026-12-03T22:33:48.7854366Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-03T22:33:48.7854950Z libatspi2.0-0t64 set to manually installed.
+2026-12-03T22:33:48.7855406Z libcairo2 is already the newest version (1.18.4-3).
+2026-12-03T22:33:48.7855852Z libcairo2 set to manually installed.
+2026-12-03T22:33:48.7856338Z libcups2t64 is already the newest version (2.4.16-1ubuntu1.3).
+2026-12-03T22:33:48.7856866Z libcups2t64 set to manually installed.
+2026-12-03T22:33:48.7857333Z libdbus-1-3 is already the newest version (1.16.2-2ubuntu4).
+2026-12-03T22:33:48.7857806Z libdbus-1-3 set to manually installed.
+2026-12-03T22:33:48.7858791Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2026-12-03T22:33:48.7859333Z libglib2.0-0t64 set to manually installed.
+2026-12-03T22:33:48.7859826Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2026-12-03T22:33:48.7860559Z libnspr4 set to manually installed.
+2026-12-03T22:33:48.7861021Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2026-12-03T22:33:48.7861515Z libnss3 set to manually installed.
+2026-12-03T22:33:48.7861985Z libpango-1.0-0 is already the newest version (1.57.0-1).
+2026-12-03T22:33:48.7862485Z libpango-1.0-0 set to manually installed.
+2026-12-03T22:33:48.7863111Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2026-12-03T22:33:48.7863715Z libx11-6 set to manually installed.
+2026-12-03T22:33:48.7864477Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2026-12-03T22:33:48.7865066Z libxcb1 set to manually installed.
+2026-12-03T22:33:48.7865689Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2026-12-03T22:33:48.7866450Z libxcomposite1 set to manually installed.
+2026-12-03T22:33:48.7867049Z libxdamage1 is already the newest version (1:1.1.7-1).
+2026-12-03T22:33:48.7867687Z libxdamage1 set to manually installed.
+2026-12-03T22:33:48.7868284Z libxext6 is already the newest version (2:1.3.4-1build3).
+2026-12-03T22:33:48.7868898Z libxext6 set to manually installed.
+2026-12-03T22:33:48.7881064Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2026-12-03T22:33:48.7881582Z libxfixes3 set to manually installed.
+2026-12-03T22:33:48.7882052Z libxkbcommon0 is already the newest version (1.13.1-1).
+2026-12-03T22:33:48.7882522Z libxkbcommon0 set to manually installed.
+2026-12-03T22:33:48.7882991Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2026-12-03T22:33:48.7883465Z libxrandr2 set to manually installed.
+2026-12-03T22:33:48.7883924Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-03T22:33:48.7884513Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2026-12-03T22:33:48.7885159Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2026-12-03T22:33:48.7886045Z libfontconfig1 set to manually installed.
+2026-12-03T22:33:48.7886595Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2026-12-03T22:33:48.7887135Z libfreetype6 set to manually installed.
+2026-12-03T22:33:48.7887640Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2026-12-03T22:33:48.7888173Z fonts-liberation set to manually installed.
+2026-12-03T22:33:48.8590662Z Solving dependencies...
+2026-12-03T22:33:48.9840972Z The following additional packages will be installed:
+2026-12-03T22:33:48.9841632Z   libasound2-data libdrm-amdgpu1 libdrm-common libdrm-intel1 libgl1-mesa-dri
+2026-12-03T22:33:48.9849801Z   libglx-mesa0 mesa-libgallium xfonts-encodings xfonts-utils
+2026-12-03T22:33:48.9858221Z Recommended packages:
+2026-12-03T22:33:48.9858549Z   fonts-ipafont-mincho fonts-tlwg-loma
+2026-12-03T22:33:49.0251965Z The following NEW packages will be installed:
+2026-12-03T22:33:49.0252651Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-03T22:33:49.0262750Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-03T22:33:49.0263244Z   xfonts-utils
+2026-12-03T22:33:49.0268682Z The following packages will be upgraded:
+2026-12-03T22:33:49.0269278Z   libasound2-data libasound2t64 libdrm-amdgpu1 libdrm-common libdrm-intel1
+2026-12-03T22:33:49.0277350Z   libdrm2 libgbm1 libgl1-mesa-dri libglx-mesa0 mesa-libgallium
+2026-12-03T22:33:49.0573341Z 10 upgraded, 9 newly installed, 0 to remove and 48 not upgraded.
+2026-12-03T22:33:49.0573936Z Need to get 35.1 MB of archives.
+2026-12-03T22:33:49.0574400Z After this operation, 84.5 MB of additional disk space will be used.
+2026-12-03T22:33:49.0574972Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T22:33:49.0780109Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2026-12-03T22:33:49.0999470Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+2026-12-03T22:33:49.1010674Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+2026-12-03T22:33:49.1025993Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2026-12-03T22:33:49.1412813Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2026-12-03T22:33:49.1432955Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2026-12-03T22:33:49.1654376Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2026-12-03T22:33:49.2132623Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.3 [418 kB]
+2026-12-03T22:33:49.2165652Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.3 [19.9 kB]
+2026-12-03T22:33:49.2175920Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+2026-12-03T22:33:49.2186571Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+2026-12-03T22:33:49.2199007Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+2026-12-03T22:33:49.2209798Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+2026-12-03T22:33:49.2226541Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+2026-12-03T22:33:49.2238694Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+2026-12-03T22:33:49.4738960Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-12-03T22:33:49.4810798Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-12-03T22:33:49.4831074Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2026-12-03T22:33:49.5294696Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2026-12-03T22:33:50.1204311Z Fetched 35.1 MB in 0s (71.9 MB/s)
+2026-12-03T22:33:50.1546074Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-03T22:33:50.1978262Z (Reading database ... 
+2026-12-03T22:33:50.1978765Z (Reading database ... 5%
+2026-12-03T22:33:50.1979179Z (Reading database ... 10%
+2026-12-03T22:33:50.1979565Z (Reading database ... 15%
+2026-12-03T22:33:50.1980192Z (Reading database ... 20%
+2026-12-03T22:33:50.1980602Z (Reading database ... 25%
+2026-12-03T22:33:50.1980980Z (Reading database ... 30%
+2026-12-03T22:33:50.1981352Z (Reading database ... 35%
+2026-12-03T22:33:50.1981695Z (Reading database ... 40%
+2026-12-03T22:33:50.1981916Z (Reading database ... 45%
+2026-12-03T22:33:50.1982141Z (Reading database ... 50%
+2026-12-03T22:33:50.3482613Z (Reading database ... 55%
+2026-12-03T22:33:50.5758519Z (Reading database ... 60%
+2026-12-03T22:33:50.7069176Z (Reading database ... 65%
+2026-12-03T22:33:50.8481805Z (Reading database ... 70%
+2026-12-03T22:33:51.1150534Z (Reading database ... 75%
+2026-12-03T22:33:51.5617862Z (Reading database ... 80%
+2026-12-03T22:33:52.0881763Z (Reading database ... 85%
+2026-12-03T22:33:52.5164098Z (Reading database ... 90%
+2026-12-03T22:33:53.0033693Z (Reading database ... 95%
+2026-12-03T22:33:53.0034129Z (Reading database ... 100%
+2026-12-03T22:33:53.0034639Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-03T22:33:53.0079539Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2026-12-03T22:33:53.0189119Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-03T22:33:53.1148265Z Preparing to unpack .../01-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
+2026-12-03T22:33:53.1177920Z Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-03T22:33:53.1768337Z Preparing to unpack .../02-libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-03T22:33:53.1873407Z Unpacking libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-03T22:33:53.2138722Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-03T22:33:53.2284097Z Preparing to unpack .../03-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2026-12-03T22:33:53.2293352Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-03T22:33:53.3221348Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-03T22:33:53.3364760Z Preparing to unpack .../04-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2026-12-03T22:33:53.3374004Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-03T22:33:53.3633272Z Selecting previously unselected package fonts-unifont.
+2026-12-03T22:33:53.3775247Z Preparing to unpack .../05-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2026-12-03T22:33:53.3784799Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2026-12-03T22:33:53.4964636Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-03T22:33:53.5111351Z Preparing to unpack .../06-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2026-12-03T22:33:53.5338353Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-03T22:33:53.6577336Z Preparing to unpack .../07-libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb ...
+2026-12-03T22:33:53.6639892Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-03T22:33:53.7266979Z Preparing to unpack .../08-libasound2-data_1.2.15.3-1ubuntu1.3_all.deb ...
+2026-12-03T22:33:53.7294110Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-03T22:33:53.7924049Z Preparing to unpack .../09-libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-03T22:33:53.7989184Z Unpacking libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-03T22:33:53.8448033Z Preparing to unpack .../10-libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-03T22:33:53.8581869Z Unpacking libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-03T22:33:53.9057200Z Preparing to unpack .../11-libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-03T22:33:53.9272395Z Unpacking libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-03T22:33:54.0016072Z Preparing to unpack .../12-libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-03T22:33:54.0054823Z Unpacking libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-03T22:33:54.0535764Z Preparing to unpack .../13-libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-03T22:33:54.0563952Z Unpacking libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-03T22:33:54.1072062Z Preparing to unpack .../14-mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-03T22:33:54.1100779Z Unpacking mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-03T22:33:54.3434440Z Selecting previously unselected package xfonts-encodings.
+2026-12-03T22:33:54.3580548Z Preparing to unpack .../15-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-12-03T22:33:54.3591619Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-03T22:33:54.3924652Z Selecting previously unselected package xfonts-utils.
+2026-12-03T22:33:54.4071803Z Preparing to unpack .../16-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-12-03T22:33:54.4080598Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-12-03T22:33:54.4768548Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-03T22:33:54.4915884Z Preparing to unpack .../17-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2026-12-03T22:33:54.4925764Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-03T22:33:54.5301144Z Selecting previously unselected package xfonts-scalable.
+2026-12-03T22:33:54.5447087Z Preparing to unpack .../18-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2026-12-03T22:33:54.5456488Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-03T22:33:54.6091403Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-03T22:33:54.6272514Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-03T22:33:54.6297091Z Setting up libasound2-data (1.2.15.3-1ubuntu1.3) ...
+2026-12-03T22:33:54.6319872Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) ...
+2026-12-03T22:33:54.6350183Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-03T22:33:54.6372961Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-03T22:33:54.6399115Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-03T22:33:54.6476933Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-03T22:33:54.6504369Z Setting up libdrm-common (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-03T22:33:54.6529549Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2026-12-03T22:33:54.6553935Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-12-03T22:33:54.6620950Z Setting up libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-03T22:33:54.6737285Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-03T22:33:54.7498880Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-03T22:33:54.7973038Z Setting up libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-03T22:33:54.7995630Z Setting up libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-03T22:33:54.8019061Z Setting up mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-03T22:33:54.8045658Z Setting up libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-03T22:33:54.8071153Z Setting up libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-03T22:33:54.8181830Z Setting up libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-03T22:33:54.8213330Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-03T22:33:54.8277407Z Not building database; man-db/auto-update is not 'true'.
+2026-12-03T22:33:54.8295178Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-12-03T22:33:55.0185700Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-03T22:33:56.2492025Z 
+2026-12-03T22:33:56.2492616Z Running kernel seems to be up-to-date.
+2026-12-03T22:33:56.2493137Z 
+2026-12-03T22:33:56.2493358Z Restarting services...
+2026-12-03T22:33:56.2592450Z 
+2026-12-03T22:33:56.2593064Z Service restarts being deferred:
+2026-12-03T22:33:56.2596617Z  systemctl restart hosted-compute-agent.service
+2026-12-03T22:33:56.2596988Z 
+2026-12-03T22:33:56.2598129Z No containers need to be restarted.
+2026-12-03T22:33:56.2598501Z 
+2026-12-03T22:33:56.2598860Z No user sessions are running outdated binaries.
+2026-12-03T22:33:56.2599319Z 
+2026-12-03T22:33:56.2599785Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-03T22:33:57.4614935Z Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-linux64.zip
+2026-12-03T22:33:58.4843294Z |                                                                                |   0% of 184.3 MiB
+2026-12-03T22:34:09.4862413Z |■■■■■■■■                                                                        |  10% of 184.3 MiB
+2026-12-03T22:34:09.6406614Z |■■■■■■■■■■■■■■■■                                                                |  20% of 184.3 MiB
+2026-12-03T22:34:09.7239079Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 184.3 MiB
+2026-12-03T22:34:09.7887172Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 184.3 MiB
+2026-12-03T22:34:09.8523383Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 184.3 MiB
+2026-12-03T22:34:09.9149088Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 184.3 MiB
+2026-12-03T22:34:09.9777496Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 184.3 MiB
+2026-12-03T22:34:10.0683468Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 184.3 MiB
+2026-12-03T22:34:10.1520376Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 184.3 MiB
+2026-12-03T22:34:10.2284857Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 184.3 MiB
+2026-12-03T22:34:12.6352293Z Chrome for Testing 151.0.7922.34 (playwright chromium v1234) downloaded to /home/runner/.cache/ms-playwright/chromium-1234
+2026-12-03T22:34:12.6357554Z Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+2026-12-03T22:34:13.6230320Z |                                                                                |   0% of 2.3 MiB
+2026-12-03T22:34:13.6271418Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+2026-12-03T22:34:13.6296938Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+2026-12-03T22:34:13.6322205Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+2026-12-03T22:34:13.6342746Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+2026-12-03T22:34:13.6358940Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+2026-12-03T22:34:13.6373163Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+2026-12-03T22:34:13.6386310Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+2026-12-03T22:34:13.6406167Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+2026-12-03T22:34:13.6418190Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+2026-12-03T22:34:13.6430060Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+2026-12-03T22:34:13.7076371Z FFmpeg (playwright ffmpeg v1011) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+2026-12-03T22:34:13.7079419Z Downloading Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip
+2026-12-03T22:34:14.7279694Z |                                                                                |   0% of 114.7 MiB
+2026-12-03T22:34:20.6203510Z |■■■■■■■■                                                                        |  10% of 114.7 MiB
+2026-12-03T22:34:25.3449076Z |■■■■■■■■■■■■■■■■                                                                |  20% of 114.7 MiB
+2026-12-03T22:34:25.5243547Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 114.7 MiB
+2026-12-03T22:34:25.6341893Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 114.7 MiB
+2026-12-03T22:34:25.6952201Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 114.7 MiB
+2026-12-03T22:34:25.7821564Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 114.7 MiB
+2026-12-03T22:34:25.8171988Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 114.7 MiB
+2026-12-03T22:34:25.8766002Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 114.7 MiB
+2026-12-03T22:34:25.9321309Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 114.7 MiB
+2026-12-03T22:34:25.9851943Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 114.7 MiB
+2026-12-03T22:34:28.1520905Z Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1234
+2026-12-03T22:34:28.1793799Z ##[group]Run source build-tools/emsdk/emsdk_env.sh
+2026-12-03T22:34:28.1794214Z [36;1msource build-tools/emsdk/emsdk_env.sh[0m
+2026-12-03T22:34:28.1794525Z [36;1mmkdir -p dist/browser-evidence[0m
+2026-12-03T22:34:28.1794995Z [36;1mPLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs" \[0m
+2026-12-03T22:34:28.1795574Z [36;1m  node tests/test_browser.mjs --root 'dist/relocated package λ' \[0m
+2026-12-03T22:34:28.1796010Z [36;1m  --report dist/browser-evidence/browser.json \[0m
+2026-12-03T22:34:28.1796378Z [36;1m  --screenshot dist/browser-evidence/browser.png[0m
+2026-12-03T22:34:28.1829001Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:34:28.1829263Z ##[endgroup]
+2026-12-03T22:34:28.3029637Z Setting up EMSDK environment (suppress these messages with EMSDK_QUIET=1)
+2026-12-03T22:34:28.3030850Z Adding directories to PATH:
+2026-12-03T22:34:28.3031571Z PATH += /home/runner/work/pico-logo/pico-logo/build-tools/emsdk
+2026-12-03T22:34:28.3032738Z PATH += /home/runner/work/pico-logo/pico-logo/build-tools/emsdk/upstream/emscripten
+2026-12-03T22:34:28.3033245Z 
+2026-12-03T22:34:28.3033389Z Setting environment variables:
+2026-12-03T22:34:28.3035852Z PATH = /home/runner/work/pico-logo/pico-logo/build-tools/emsdk:/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+2026-12-03T22:34:28.3038430Z EMSDK = /home/runner/work/pico-logo/pico-logo/build-tools/emsdk
+2026-12-03T22:34:28.3039057Z EMSDK_NODE = /home/runner/work/pico-logo/pico-logo/build-tools/emsdk/node/24.19.0_64bit/bin/node
+2026-12-03T22:34:33.0992798Z {"passed":13,"failed":0,"report":"dist/browser-evidence/browser.json"}
+2026-12-03T22:34:33.1288051Z ##[group]Run actions/upload-artifact@v7
+2026-12-03T22:34:33.1288345Z with:
+2026-12-03T22:34:33.1288640Z   name: pico-logo-browser-7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4
+2026-12-03T22:34:33.1289157Z   path: dist/pico-logo-browser.tar.gz
+dist/browser-evidence/
+web/runtime/build.json
+
+2026-12-03T22:34:33.1289589Z   if-no-files-found: warn
+2026-12-03T22:34:33.1289814Z   retention-days: 14
+2026-12-03T22:34:33.1290209Z   compression-level: 6
+2026-12-03T22:34:33.1290420Z   overwrite: false
+2026-12-03T22:34:33.1290628Z   include-hidden-files: false
+2026-12-03T22:34:33.1290864Z   archive: true
+2026-12-03T22:34:33.1291055Z ##[endgroup]
+2026-12-03T22:34:33.2825550Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T22:34:33.2828654Z The least common ancestor is /home/runner/work/pico-logo/pico-logo. This will be the root directory of the artifact
+2026-12-03T22:34:33.2830124Z With the provided path, there will be 4 files uploaded
+2026-12-03T22:34:33.2835373Z Artifact name is valid!
+2026-12-03T22:34:33.2836239Z Root directory input is valid!
+2026-12-03T22:34:33.5188673Z Uploading artifact: pico-logo-browser-7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4.zip
+2026-12-03T22:34:33.5248607Z Beginning upload of artifact content to blob storage
+2026-12-03T22:34:33.6570525Z Uploaded bytes 240453
+2026-12-03T22:34:33.6726915Z Finished uploading artifact content to blob storage!
+2026-12-03T22:34:33.6728051Z SHA256 digest of uploaded artifact is d00870fc321ecc496e5d38c442ef2ae655b62848dd910a349e8fea4cfe5cbff7
+2026-12-03T22:34:33.6729025Z Finalizing artifact upload
+2026-12-03T22:34:34.0397069Z Artifact pico-logo-browser-7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4 successfully finalized. Artifact ID 15780705652
+2026-12-03T22:34:34.0398650Z Artifact pico-logo-browser-7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4 has been successfully uploaded! Final size is 240453 bytes. Artifact ID is 15780705652
+2026-12-03T22:34:34.0402314Z Artifact download URL: https://github.com/CrispStrobe/pico-logo/actions/runs/47214493965/artifacts/15780705652
+2026-12-03T22:34:34.0606258Z Post job cleanup.
+2026-12-03T22:34:34.1580112Z [command]/usr/bin/git version
+2026-12-03T22:34:34.1636267Z git version 2.56.1
+2026-12-03T22:34:34.1681947Z Temporarily overriding HOME='/home/runner/work/_temp/b0a2f42a-34cd-4de8-befd-8cc101e26ebb' before making global git config changes
+2026-12-03T22:34:34.1683408Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:34:34.1688566Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pico-logo/pico-logo/build-tools/emsdk
+2026-12-03T22:34:34.1733309Z Removing SSH command configuration
+2026-12-03T22:34:34.1741991Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:34:34.1788562Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:34:34.2162419Z Removing HTTP extra header
+2026-12-03T22:34:34.2169199Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:34:34.2217384Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:34:34.2578543Z Removing includeIf entries pointing to credentials config files
+2026-12-03T22:34:34.2586833Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:34:34.2626208Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/.git.path
+2026-12-03T22:34:34.2642458Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/.git/worktrees/*.path
+2026-12-03T22:34:34.2643577Z includeif.gitdir:/github/workspace/build-tools/emsdk/.git.path
+2026-12-03T22:34:34.2644588Z includeif.gitdir:/github/workspace/build-tools/emsdk/.git/worktrees/*.path
+2026-12-03T22:34:34.2646848Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/.git.path
+2026-12-03T22:34:34.2676254Z /home/runner/work/_temp/git-credentials-41383524-0148-4e91-9034-f42ee1087862.config
+2026-12-03T22:34:34.2686234Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-41383524\-0148\-4e91\-9034\-f42ee1087862\.config
+2026-12-03T22:34:34.2734025Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/.git/worktrees/*.path
+2026-12-03T22:34:34.2769703Z /home/runner/work/_temp/git-credentials-41383524-0148-4e91-9034-f42ee1087862.config
+2026-12-03T22:34:34.2780553Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/build-tools/emsdk/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-41383524\-0148\-4e91\-9034\-f42ee1087862\.config
+2026-12-03T22:34:34.2822525Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/build-tools/emsdk/.git.path
+2026-12-03T22:34:34.2852131Z /github/runner_temp/git-credentials-41383524-0148-4e91-9034-f42ee1087862.config
+2026-12-03T22:34:34.2864752Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/build-tools/emsdk/.git.path \/github\/runner_temp\/git\-credentials\-41383524\-0148\-4e91\-9034\-f42ee1087862\.config
+2026-12-03T22:34:34.2909455Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/build-tools/emsdk/.git/worktrees/*.path
+2026-12-03T22:34:34.2942935Z /github/runner_temp/git-credentials-41383524-0148-4e91-9034-f42ee1087862.config
+2026-12-03T22:34:34.2950430Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/build-tools/emsdk/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-41383524\-0148\-4e91\-9034\-f42ee1087862\.config
+2026-12-03T22:34:34.2995434Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:34:34.3290932Z Removing credentials config '/home/runner/work/_temp/git-credentials-41383524-0148-4e91-9034-f42ee1087862.config'
+2026-12-03T22:34:34.3520585Z Post job cleanup.
+2026-12-03T22:34:34.4528270Z [command]/usr/bin/git version
+2026-12-03T22:34:34.4579827Z git version 2.56.1
+2026-12-03T22:34:34.4623951Z Temporarily overriding HOME='/home/runner/work/_temp/e327bb0b-fcae-41a3-8e30-9ab4b1af766b' before making global git config changes
+2026-12-03T22:34:34.4625336Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:34:34.4630641Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pico-logo/pico-logo
+2026-12-03T22:34:34.4678351Z Removing SSH command configuration
+2026-12-03T22:34:34.4687028Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:34:34.4735423Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:34:34.5118072Z Removing HTTP extra header
+2026-12-03T22:34:34.5119041Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:34:34.5166349Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:34:34.5536905Z Removing includeIf entries pointing to credentials config files
+2026-12-03T22:34:34.5544942Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:34:34.5580965Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path
+2026-12-03T22:34:34.5582042Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path
+2026-12-03T22:34:34.5582821Z includeif.gitdir:/github/workspace/.git.path
+2026-12-03T22:34:34.5583453Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T22:34:34.5592352Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path
+2026-12-03T22:34:34.5621740Z /home/runner/work/_temp/git-credentials-ffe07e47-7c5c-42a4-aec2-3ad16628aebe.config
+2026-12-03T22:34:34.5633065Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-ffe07e47\-7c5c\-42a4\-aec2\-3ad16628aebe\.config
+2026-12-03T22:34:34.5672168Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path
+2026-12-03T22:34:34.5707356Z /home/runner/work/_temp/git-credentials-ffe07e47-7c5c-42a4-aec2-3ad16628aebe.config
+2026-12-03T22:34:34.5717408Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-ffe07e47\-7c5c\-42a4\-aec2\-3ad16628aebe\.config
+2026-12-03T22:34:34.5755565Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-03T22:34:34.5781614Z /github/runner_temp/git-credentials-ffe07e47-7c5c-42a4-aec2-3ad16628aebe.config
+2026-12-03T22:34:34.5792180Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-ffe07e47\-7c5c\-42a4\-aec2\-3ad16628aebe\.config
+2026-12-03T22:34:34.5832346Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T22:34:34.5863535Z /github/runner_temp/git-credentials-ffe07e47-7c5c-42a4-aec2-3ad16628aebe.config
+2026-12-03T22:34:34.5871115Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ffe07e47\-7c5c\-42a4\-aec2\-3ad16628aebe\.config
+2026-12-03T22:34:34.5910932Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:34:34.6202324Z Removing credentials config '/home/runner/work/_temp/git-credentials-ffe07e47-7c5c-42a4-aec2-3ad16628aebe.config'
+2026-12-03T22:34:34.6361806Z Cleaning up orphan processes
+

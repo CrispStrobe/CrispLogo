@@ -1,0 +1,1049 @@
+﻿2026-12-03T22:33:54.1315324Z Current runner version: '2.338.2'
+2026-12-03T22:33:54.1340963Z ##[group]Runner Image Provisioner
+2026-12-03T22:33:54.1341788Z Hosted Compute Agent
+2026-12-03T22:33:54.1342336Z Version: 20261111.635
+2026-12-03T22:33:54.1343008Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T22:33:54.1343685Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T22:33:54.1344358Z Worker ID: {e08aaece-ca5f-450f-8d20-a54b0db46a8c}
+2026-12-03T22:33:54.1345221Z Region: westus2
+2026-12-03T22:33:54.1345748Z Cloud: Azure
+2026-12-03T22:33:54.1346286Z ##[endgroup]
+2026-12-03T22:33:54.1348004Z ##[group]Operating System
+2026-12-03T22:33:54.1348608Z Ubuntu
+2026-12-03T22:33:54.1349161Z 26.04.1
+2026-12-03T22:33:54.1349634Z LTS
+2026-12-03T22:33:54.1350121Z ##[endgroup]
+2026-12-03T22:33:54.1350682Z ##[group]Runner Image
+2026-12-03T22:33:54.1351247Z Image: ubuntu-26.04
+2026-12-03T22:33:54.1351806Z Version: 20261129.15.1
+2026-12-03T22:33:54.1352932Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T22:33:54.1354414Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-03T22:33:54.1355438Z ##[endgroup]
+2026-12-03T22:33:54.1356572Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T22:33:54.1358550Z Contents: read
+2026-12-03T22:33:54.1359204Z Metadata: read
+2026-12-03T22:33:54.1359754Z Packages: read
+2026-12-03T22:33:54.1360302Z ##[endgroup]
+2026-12-03T22:33:54.1362349Z Secret source: Actions
+2026-12-03T22:33:54.1363278Z Cache mode: write
+2026-12-03T22:33:54.1363967Z Prepare workflow directory
+2026-12-03T22:33:54.1687799Z Prepare all required actions
+2026-12-03T22:33:54.1759088Z Getting action download info
+2026-12-03T22:33:54.6688166Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-03T22:33:54.7497644Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-03T22:33:54.8943263Z Complete job name: Host tests + e2e
+2026-12-03T22:33:54.9972460Z ##[group]Run actions/checkout@v7
+2026-12-03T22:33:54.9973374Z with:
+2026-12-03T22:33:54.9973918Z   repository: CrispStrobe/pico-logo
+2026-12-03T22:33:54.9978691Z   token: ***
+2026-12-03T22:33:54.9979195Z   ssh-strict: true
+2026-12-03T22:33:54.9979686Z   ssh-user: git
+2026-12-03T22:33:54.9980248Z   persist-credentials: true
+2026-12-03T22:33:54.9980823Z   clean: true
+2026-12-03T22:33:54.9981369Z   sparse-checkout-cone-mode: true
+2026-12-03T22:33:54.9981993Z   fetch-depth: 1
+2026-12-03T22:33:54.9982516Z   fetch-tags: false
+2026-12-03T22:33:54.9983045Z   show-progress: true
+2026-12-03T22:33:54.9983603Z   lfs: false
+2026-12-03T22:33:54.9984109Z   submodules: false
+2026-12-03T22:33:54.9984647Z   set-safe-directory: true
+2026-12-03T22:33:54.9985437Z   allow-unsafe-pr-checkout: false
+2026-12-03T22:33:54.9986413Z ##[endgroup]
+2026-12-03T22:33:55.2937206Z Syncing repository: CrispStrobe/pico-logo
+2026-12-03T22:33:55.2940913Z ##[group]Getting Git version info
+2026-12-03T22:33:55.2942684Z Working directory is '/home/runner/work/pico-logo/pico-logo'
+2026-12-03T22:33:55.2945488Z [command]/usr/bin/git version
+2026-12-03T22:33:55.2946724Z git version 2.56.1
+2026-12-03T22:33:55.2950339Z ##[endgroup]
+2026-12-03T22:33:55.2958256Z Temporarily overriding HOME='/home/runner/work/_temp/c4bd09ce-9f2e-4a07-9f21-76f3e146b5ed' before making global git config changes
+2026-12-03T22:33:55.2960940Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:33:55.2963201Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pico-logo/pico-logo
+2026-12-03T22:33:55.3026246Z Deleting the contents of '/home/runner/work/pico-logo/pico-logo'
+2026-12-03T22:33:55.3035965Z ##[group]Determining repository object format
+2026-12-03T22:33:55.3037131Z ##[endgroup]
+2026-12-03T22:33:55.3038007Z ##[group]Initializing the repository
+2026-12-03T22:33:55.3038850Z [command]/usr/bin/git init /home/runner/work/pico-logo/pico-logo
+2026-12-03T22:33:55.3153481Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T22:33:55.3156343Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T22:33:55.3158530Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T22:33:55.3160261Z hint: call:
+2026-12-03T22:33:55.3161246Z hint:
+2026-12-03T22:33:55.3162424Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T22:33:55.3163740Z hint:
+2026-12-03T22:33:55.3165289Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T22:33:55.3167378Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T22:33:55.3169041Z hint:
+2026-12-03T22:33:55.3170028Z hint: 	git branch -m <name>
+2026-12-03T22:33:55.3171164Z hint:
+2026-12-03T22:33:55.3172602Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T22:33:55.3175385Z Initialized empty Git repository in /home/runner/work/pico-logo/pico-logo/.git/
+2026-12-03T22:33:55.3184523Z [command]/usr/bin/git remote add origin https://github.com/CrispStrobe/pico-logo
+2026-12-03T22:33:55.3243451Z ##[endgroup]
+2026-12-03T22:33:55.3244403Z ##[group]Disabling automatic garbage collection
+2026-12-03T22:33:55.3250998Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T22:33:55.3321540Z ##[endgroup]
+2026-12-03T22:33:55.3324254Z ##[group]Setting up auth
+2026-12-03T22:33:55.3325895Z Removing SSH command configuration
+2026-12-03T22:33:55.3327946Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:33:55.3368953Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:33:55.3815421Z Removing HTTP extra header
+2026-12-03T22:33:55.3823386Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:33:55.3857708Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:33:55.4078429Z Removing includeIf entries pointing to credentials config files
+2026-12-03T22:33:55.4085213Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:33:55.4114350Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:33:55.4331706Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-f5119098-b003-4bfa-b6fa-ba3c57ecb802.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T22:33:55.4364233Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path /home/runner/work/_temp/git-credentials-f5119098-b003-4bfa-b6fa-ba3c57ecb802.config
+2026-12-03T22:33:55.4389022Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f5119098-b003-4bfa-b6fa-ba3c57ecb802.config
+2026-12-03T22:33:55.4416695Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f5119098-b003-4bfa-b6fa-ba3c57ecb802.config
+2026-12-03T22:33:55.4446536Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f5119098-b003-4bfa-b6fa-ba3c57ecb802.config
+2026-12-03T22:33:55.4473070Z ##[endgroup]
+2026-12-03T22:33:55.4474729Z ##[group]Fetching the repository
+2026-12-03T22:33:55.4481191Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a56560a1db98e47e339d389beab37c5c9c37ff0c:refs/remotes/pull/5/merge
+2026-12-03T22:33:56.2547528Z From https://github.com/CrispStrobe/pico-logo
+2026-12-03T22:33:56.2550240Z  * [new ref]         a56560a1db98e47e339d389beab37c5c9c37ff0c -> pull/5/merge
+2026-12-03T22:33:56.2555729Z ##[endgroup]
+2026-12-03T22:33:56.2557850Z ##[group]Determining the checkout info
+2026-12-03T22:33:56.2559466Z ##[endgroup]
+2026-12-03T22:33:56.2560442Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T22:33:56.2614125Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T22:33:56.2643974Z ##[group]Checking out the ref
+2026-12-03T22:33:56.2648061Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/5/merge
+2026-12-03T22:33:56.3309870Z Note: switching to 'refs/remotes/pull/5/merge'.
+2026-12-03T22:33:56.3312041Z 
+2026-12-03T22:33:56.3314728Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T22:33:56.3318502Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T22:33:56.3322202Z state without impacting any branches by switching back to a branch.
+2026-12-03T22:33:56.3324466Z 
+2026-12-03T22:33:56.3326271Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T22:33:56.3329855Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T22:33:56.3331760Z 
+2026-12-03T22:33:56.3332564Z   git switch -c <new-branch-name>
+2026-12-03T22:33:56.3333842Z 
+2026-12-03T22:33:56.3334732Z Or undo this operation with:
+2026-12-03T22:33:56.3336340Z 
+2026-12-03T22:33:56.3337192Z   git switch -
+2026-12-03T22:33:56.3338306Z 
+2026-12-03T22:33:56.3340164Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T22:33:56.3342142Z 
+2026-12-03T22:33:56.3344151Z HEAD is now at a56560a Merge 7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4 into 7d003e4c94a6b28f3afb0c526c623d51e3ba6b91
+2026-12-03T22:33:56.3351983Z ##[endgroup]
+2026-12-03T22:33:56.3385463Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T22:33:56.3410910Z a56560a1db98e47e339d389beab37c5c9c37ff0c
+2026-12-03T22:33:56.3691042Z ##[group]Run sudo apt-get update
+2026-12-03T22:33:56.3692527Z [36;1msudo apt-get update[0m
+2026-12-03T22:33:56.3693899Z [36;1msudo apt-get install -y ninja-build[0m
+2026-12-03T22:33:56.3726481Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:33:56.3727704Z ##[endgroup]
+2026-12-03T22:33:56.4579220Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T22:33:56.4868311Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-03T22:33:56.4896000Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-03T22:33:56.4956763Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-03T22:33:56.4969734Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-03T22:33:56.5159085Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-03T22:33:56.5273781Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [939 kB]
+2026-12-03T22:33:56.5469702Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [209 kB]
+2026-12-03T22:33:56.5488868Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [435 kB]
+2026-12-03T22:33:56.5515821Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [140 kB]
+2026-12-03T22:33:56.5535443Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [662 kB]
+2026-12-03T22:33:56.5578078Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [136 kB]
+2026-12-03T22:33:56.5597279Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [29.7 kB]
+2026-12-03T22:33:56.5646279Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+2026-12-03T22:33:56.5688456Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [779 kB]
+2026-12-03T22:33:56.5730218Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [169 kB]
+2026-12-03T22:33:56.5948020Z Get:23 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [180 kB]
+2026-12-03T22:33:56.6147758Z Get:24 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [195 kB]
+2026-12-03T22:33:56.6172010Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [247 kB]
+2026-12-03T22:33:56.6190447Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [82.8 kB]
+2026-12-03T22:33:56.6200680Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [647 kB]
+2026-12-03T22:33:56.6236383Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+2026-12-03T22:33:56.6255858Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-03T22:33:56.6265721Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-03T22:33:59.9469615Z Fetched 5437 kB in 0s (11.8 MB/s)
+2026-12-03T22:34:00.7198391Z Reading package lists...
+2026-12-03T22:34:00.7574936Z Reading package lists...
+2026-12-03T22:34:00.9413231Z Building dependency tree...
+2026-12-03T22:34:00.9421145Z Reading state information...
+2026-12-03T22:34:01.0324282Z Solving dependencies...
+2026-12-03T22:34:01.1453550Z The following NEW packages will be installed:
+2026-12-03T22:34:01.1454897Z   ninja-build
+2026-12-03T22:34:01.1636888Z 0 upgraded, 1 newly installed, 0 to remove and 58 not upgraded.
+2026-12-03T22:34:01.1637818Z Need to get 173 kB of archives.
+2026-12-03T22:34:01.1638441Z After this operation, 466 kB of additional disk space will be used.
+2026-12-03T22:34:01.1638898Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T22:34:01.3138845Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 ninja-build amd64 1.13.2-1 [173 kB]
+2026-12-03T22:34:01.6464527Z Fetched 173 kB in 0s (1071 kB/s)
+2026-12-03T22:34:01.6674646Z Selecting previously unselected package ninja-build.
+2026-12-03T22:34:01.6924346Z (Reading database ... 
+2026-12-03T22:34:01.6924713Z (Reading database ... 5%
+2026-12-03T22:34:01.6925146Z (Reading database ... 10%
+2026-12-03T22:34:01.6925526Z (Reading database ... 15%
+2026-12-03T22:34:01.6925881Z (Reading database ... 20%
+2026-12-03T22:34:01.6926241Z (Reading database ... 25%
+2026-12-03T22:34:01.6926615Z (Reading database ... 30%
+2026-12-03T22:34:01.6926984Z (Reading database ... 35%
+2026-12-03T22:34:01.6927342Z (Reading database ... 40%
+2026-12-03T22:34:01.6927734Z (Reading database ... 45%
+2026-12-03T22:34:01.6928079Z (Reading database ... 50%
+2026-12-03T22:34:01.7261486Z (Reading database ... 55%
+2026-12-03T22:34:01.7696700Z (Reading database ... 60%
+2026-12-03T22:34:01.8073886Z (Reading database ... 65%
+2026-12-03T22:34:01.8457628Z (Reading database ... 70%
+2026-12-03T22:34:01.8974834Z (Reading database ... 75%
+2026-12-03T22:34:02.0429809Z (Reading database ... 80%
+2026-12-03T22:34:02.2508268Z (Reading database ... 85%
+2026-12-03T22:34:02.3951054Z (Reading database ... 90%
+2026-12-03T22:34:02.6097765Z (Reading database ... 95%
+2026-12-03T22:34:02.6098310Z (Reading database ... 100%
+2026-12-03T22:34:02.6098887Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-03T22:34:02.6153285Z Preparing to unpack .../ninja-build_1.13.2-1_amd64v3.deb ...
+2026-12-03T22:34:02.6176658Z Unpacking ninja-build (1.13.2-1) ...
+2026-12-03T22:34:02.6607129Z Setting up ninja-build (1.13.2-1) ...
+2026-12-03T22:34:02.6632204Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-03T22:34:02.6654560Z Not building database; man-db/auto-update is not 'true'.
+2026-12-03T22:34:03.2609241Z 
+2026-12-03T22:34:03.2610041Z Running kernel seems to be up-to-date.
+2026-12-03T22:34:03.2610467Z 
+2026-12-03T22:34:03.2610654Z Restarting services...
+2026-12-03T22:34:03.2692028Z 
+2026-12-03T22:34:03.2693428Z Service restarts being deferred:
+2026-12-03T22:34:03.2716021Z  systemctl restart hosted-compute-agent.service
+2026-12-03T22:34:03.2716686Z 
+2026-12-03T22:34:03.2716801Z No containers need to be restarted.
+2026-12-03T22:34:03.2716997Z 
+2026-12-03T22:34:03.2717127Z No user sessions are running outdated binaries.
+2026-12-03T22:34:03.2717343Z 
+2026-12-03T22:34:03.2717535Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-03T22:34:04.3008328Z ##[group]Run cmake --preset=tests
+2026-12-03T22:34:04.3008692Z [36;1mcmake --preset=tests[0m
+2026-12-03T22:34:04.3008976Z [36;1mcmake --build --preset=tests[0m
+2026-12-03T22:34:04.3032272Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:34:04.3032574Z ##[endgroup]
+2026-12-03T22:34:04.7359401Z -- The C compiler identification is GNU 15.2.0
+2026-12-03T22:34:04.7517082Z -- Detecting C compiler ABI info
+2026-12-03T22:34:04.8167328Z -- Detecting C compiler ABI info - done
+2026-12-03T22:34:04.8321573Z -- Check for working C compiler: /usr/bin/cc - skipped
+2026-12-03T22:34:04.8328721Z -- Detecting C compile features
+2026-12-03T22:34:04.8336484Z -- Detecting C compile features - done
+2026-12-03T22:34:04.8540869Z -- Configuring done (0.4s)
+2026-12-03T22:34:04.9138171Z -- Generating done (0.1s)
+2026-12-03T22:34:04.9141034Z -- Build files have been written to: /home/runner/work/pico-logo/pico-logo/build-tests
+2026-12-03T22:34:05.0142774Z [1/310] Building C object tests/CMakeFiles/test_fat32.dir/mock_sdcard.c.o
+2026-12-03T22:34:05.0196394Z [2/310] Generating help data from reference document
+2026-12-03T22:34:05.0296268Z [3/310] Building C object tests/CMakeFiles/test_fat32.dir/fat32_image.c.o
+2026-12-03T22:34:05.0836385Z [4/310] Building C object tests/CMakeFiles/test_fat32.dir/test_fat32.c.o
+2026-12-03T22:34:05.0866224Z [5/310] Building C object tests/CMakeFiles/test_dirty_tiles.dir/test_dirty_tiles.c.o
+2026-12-03T22:34:05.1056270Z [6/310] Building C object CMakeFiles/logo_core.dir/core/error.c.o
+2026-12-03T22:34:05.1168427Z [7/310] Building C object CMakeFiles/logo_core.dir/core/demons.c.o
+2026-12-03T22:34:05.1446484Z [8/310] Building C object tests/CMakeFiles/test_fat32.dir/unity.c.o
+2026-12-03T22:34:05.1740391Z [9/310] Building C object CMakeFiles/logo_core.dir/core/eval.c.o
+2026-12-03T22:34:05.1945174Z [10/310] Building C object CMakeFiles/logo_core.dir/core/eval_ops.c.o
+2026-12-03T22:34:05.2217012Z [11/310] Building C object CMakeFiles/logo_core.dir/core/eval_expr.c.o
+2026-12-03T22:34:05.2533635Z [12/310] Building C object CMakeFiles/logo_core.dir/core/format.c.o
+2026-12-03T22:34:05.2589418Z [13/310] Building C object tests/CMakeFiles/test_fat32.dir/__/devices/picocalc/fat32.c.o
+2026-12-03T22:34:05.2606422Z [14/310] Building C object CMakeFiles/logo_core.dir/core/frame_arena.c.o
+2026-12-03T22:34:05.2627018Z [15/310] Building C object CMakeFiles/logo_core.dir/core/frame_sync.c.o
+2026-12-03T22:34:05.2710448Z [16/310] Building C object CMakeFiles/logo_core.dir/core/frame.c.o
+2026-12-03T22:34:05.3036348Z [17/310] Building C object CMakeFiles/logo_core.dir/core/eval_steps.c.o
+2026-12-03T22:34:05.3231165Z [18/310] Building C object CMakeFiles/logo_core.dir/core/lexer.c.o
+2026-12-03T22:34:05.3319152Z [19/310] Building C object CMakeFiles/logo_core.dir/core/primitives_control_reset.c.o
+2026-12-03T22:34:05.3379905Z [20/310] Building C object CMakeFiles/logo_core.dir/core/primitives_conditionals.c.o
+2026-12-03T22:34:05.3548958Z [21/310] Building C object CMakeFiles/logo_core.dir/core/primitives_control_flow.c.o
+2026-12-03T22:34:05.3959715Z [22/310] Building C object CMakeFiles/logo_core.dir/core/primitives_arithmetic.c.o
+2026-12-03T22:34:05.4076035Z [23/310] Building C object CMakeFiles/logo_core.dir/core/primitives_debug.c.o
+2026-12-03T22:34:05.4166045Z [24/310] Building C object CMakeFiles/logo_core.dir/core/primitives_debug_control.c.o
+2026-12-03T22:34:05.4195874Z [25/310] Building C object CMakeFiles/logo_core.dir/core/primitives_events.c.o
+2026-12-03T22:34:05.4255839Z [26/310] Building C object CMakeFiles/logo_core.dir/core/memory.c.o
+2026-12-03T22:34:05.4431212Z [27/310] Building C object CMakeFiles/logo_core.dir/core/primitives_exceptions.c.o
+2026-12-03T22:34:05.5307014Z [28/310] Building C object CMakeFiles/logo_core.dir/core/primitives_editor.c.o
+2026-12-03T22:34:05.5327107Z [29/310] Building C object CMakeFiles/logo_core.dir/core/primitives_files.c.o
+2026-12-03T22:34:05.5590835Z [30/310] Building C object CMakeFiles/logo_core.dir/core/primitives_files_load_save.c.o
+2026-12-03T22:34:05.5766516Z [31/310] Building C object CMakeFiles/logo_core.dir/core/primitives_hardware.c.o
+2026-12-03T22:34:05.6106330Z [32/310] Building C object CMakeFiles/logo_core.dir/core/notation.c.o
+2026-12-03T22:34:05.6149729Z [33/310] Building C object CMakeFiles/logo_core.dir/core/primitives_files_directory.c.o
+2026-12-03T22:34:05.6176911Z /home/runner/work/pico-logo/pico-logo/core/primitives_files_directory.c: In function ‘prim_catalog’:
+2026-12-03T22:34:05.6179051Z /home/runner/work/pico-logo/pico-logo/core/primitives_files_directory.c:386:53: warning: ‘%s’ directive output may be truncated writing up to 63 bytes into a region of size between 59 and 71 [-Wformat-truncation=]
+2026-12-03T22:34:05.6180909Z   386 |                 snprintf(line, sizeof(line), "%7ld  %s\n", size, entry->name);
+2026-12-03T22:34:05.6181662Z       |                                                     ^~
+2026-12-03T22:34:05.6183250Z /home/runner/work/pico-logo/pico-logo/core/primitives_files_directory.c:386:17: note: ‘snprintf’ output between 11 and 86 bytes into a destination of size 80
+2026-12-03T22:34:05.6184748Z   386 |                 snprintf(line, sizeof(line), "%7ld  %s\n", size, entry->name);
+2026-12-03T22:34:05.6185720Z       |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-03T22:34:05.6219672Z [34/310] Building C object CMakeFiles/logo_core.dir/core/primitives_sound.c.o
+2026-12-03T22:34:05.6538639Z [35/310] Building C object CMakeFiles/logo_core.dir/core/phonemes.c.o
+2026-12-03T22:34:05.6628710Z [36/310] Building C object CMakeFiles/logo_core.dir/core/primitives_logical.c.o
+2026-12-03T22:34:05.7056512Z [37/310] Building C object CMakeFiles/logo_core.dir/core/primitives_speech.c.o
+2026-12-03T22:34:05.7116398Z [38/310] Building C object CMakeFiles/logo_core.dir/core/speech_synth.c.o
+2026-12-03T22:34:05.7188165Z [39/310] Building C object CMakeFiles/logo_core.dir/core/primitives_procedures.c.o
+2026-12-03T22:34:05.7349355Z [40/310] Building C object CMakeFiles/logo_core.dir/core/primitives_bitwise.c.o
+2026-12-03T22:34:05.7371222Z [41/310] Building C object CMakeFiles/logo_core.dir/core/primitives_properties.c.o
+2026-12-03T22:34:05.7749825Z [42/310] Building C object CMakeFiles/logo_core.dir/core/primitives_outside_world.c.o
+2026-12-03T22:34:05.8256800Z [43/310] Building C object CMakeFiles/logo_core.dir/core/primitives_variables.c.o
+2026-12-03T22:34:05.8259562Z [44/310] Building C object CMakeFiles/logo_core.dir/core/primitives_time.c.o
+2026-12-03T22:34:05.8504921Z [45/310] Building C object CMakeFiles/logo_core.dir/core/primitives_text.c.o
+2026-12-03T22:34:05.8548118Z [46/310] Building C object CMakeFiles/logo_core.dir/core/primitives_json.c.o
+2026-12-03T22:34:05.9662456Z [47/310] Building C object CMakeFiles/logo_core.dir/core/primitives_network.c.o
+2026-12-03T22:34:05.9686437Z [48/310] Building C object CMakeFiles/logo_core.dir/core/primitives_workspace.c.o
+2026-12-03T22:34:05.9727016Z [49/310] Building C object CMakeFiles/logo_core.dir/core/primitives_turtle.c.o
+2026-12-03T22:34:06.0086434Z [50/310] Building C object CMakeFiles/logo_core.dir/core/primitives_wifi.c.o
+2026-12-03T22:34:06.0266686Z [51/310] Building C object CMakeFiles/logo_core.dir/core/primitives_words_lists.c.o
+2026-12-03T22:34:06.0451792Z [52/310] Building C object CMakeFiles/logo_core.dir/core/primitives_list_processing.c.o
+2026-12-03T22:34:06.0763043Z [53/310] Building C object CMakeFiles/logo_core.dir/core/httpd.c.o
+2026-12-03T22:34:06.0766374Z [54/310] Building C object CMakeFiles/logo_core.dir/core/parse_list.c.o
+2026-12-03T22:34:06.0925792Z [55/310] Building C object CMakeFiles/logo_core.dir/core/primitives_httpd.c.o
+2026-12-03T22:34:06.0951111Z [56/310] Building C object CMakeFiles/logo_core.dir/core/primitives.c.o
+2026-12-03T22:34:06.1401947Z [57/310] Building C object CMakeFiles/logo_core.dir/core/primitives_http.c.o
+2026-12-03T22:34:06.1416667Z [58/310] Building C object CMakeFiles/logo_core.dir/core/procedures.c.o
+2026-12-03T22:34:06.1476248Z [59/310] Building C object CMakeFiles/logo_core.dir/core/random.c.o
+2026-12-03T22:34:06.1592713Z [60/310] Building C object CMakeFiles/logo_core.dir/core/properties.c.o
+2026-12-03T22:34:06.1736858Z [61/310] Building C object CMakeFiles/logo_core.dir/core/syntax_highlight.c.o
+2026-12-03T22:34:06.1876446Z [62/310] Building C object CMakeFiles/logo_core.dir/core/help.c.o
+2026-12-03T22:34:06.2036269Z [63/310] Building C object CMakeFiles/logo_core.dir/help_data.c.o
+2026-12-03T22:34:06.2246489Z [64/310] Building C object CMakeFiles/logo_devices.dir/devices/console.c.o
+2026-12-03T22:34:06.2396575Z [65/310] Building C object CMakeFiles/logo_core.dir/core/token_source.c.o
+2026-12-03T22:34:06.2426615Z [66/310] Building C object CMakeFiles/logo_devices.dir/devices/hardware.c.o
+2026-12-03T22:34:06.2626436Z [67/310] Building C object CMakeFiles/logo_core.dir/core/value.c.o
+2026-12-03T22:34:06.2705227Z [68/310] Building C object CMakeFiles/logo_core.dir/core/repl.c.o
+2026-12-03T22:34:06.2837060Z [69/310] Building C object CMakeFiles/logo_core.dir/core/variables.c.o
+2026-12-03T22:34:06.3046520Z [70/310] Building C object CMakeFiles/logo_devices.dir/devices/storage.c.o
+2026-12-03T22:34:06.3316591Z [71/310] Building C object CMakeFiles/logo_devices.dir/devices/storage_router.c.o
+2026-12-03T22:34:06.3643229Z [72/310] Building C object CMakeFiles/logo_devices.dir/devices/lfs_storage.c.o
+2026-12-03T22:34:06.3706798Z [73/310] Building C object CMakeFiles/logo_devices.dir/devices/lfs_backup.c.o
+2026-12-03T22:34:06.3707672Z [74/310] Building C object CMakeFiles/logo_devices.dir/devices/stream.c.o
+2026-12-03T22:34:06.3795666Z [75/310] Building C object CMakeFiles/logo_devices.dir/devices/io.c.o
+2026-12-03T22:34:06.3836366Z [76/310] Building C object CMakeFiles/logo_devices.dir/third_party/littlefs/lfs_util.c.o
+2026-12-03T22:34:06.4541122Z [77/310] Building C object CMakeFiles/logo_session.dir/devices/host/host_session.c.o
+2026-12-03T22:34:06.5116627Z [78/310] Building C object CMakeFiles/logo_session.dir/devices/host/host_batch.c.o
+2026-12-03T22:34:06.5189555Z [79/310] Building C object tests/CMakeFiles/test_utils.dir/test_scaffold.c.o
+2026-12-03T22:34:06.5763705Z [80/310] Building C object tests/CMakeFiles/test_utils.dir/__/devices/picocalc/costumes.c.o
+2026-12-03T22:34:06.6003085Z [81/310] Building C object tests/CMakeFiles/test_eval_ops.dir/test_eval_ops.c.o
+2026-12-03T22:34:06.6212259Z [82/310] Building C object tests/CMakeFiles/test_utils.dir/unity.c.o
+2026-12-03T22:34:06.6254202Z [83/310] Building C object tests/CMakeFiles/test_utils.dir/mock_device.c.o
+2026-12-03T22:34:06.6726480Z [84/310] Building C object tests/CMakeFiles/test_frame_sync.dir/test_frame_sync.c.o
+2026-12-03T22:34:06.7377231Z [85/310] Building C object tests/CMakeFiles/test_frame_arena.dir/test_frame_arena.c.o
+2026-12-03T22:34:06.7856795Z [86/310] Building C object CMakeFiles/logo_devices.dir/third_party/littlefs/lfs.c.o
+2026-12-03T22:34:06.7917164Z [87/310] Building C object tests/CMakeFiles/test_frame.dir/test_frame.c.o
+2026-12-03T22:34:06.8827282Z [88/310] Building C object tests/CMakeFiles/test_token_source.dir/test_token_source.c.o
+2026-12-03T22:34:06.9334708Z [89/310] Building C object tests/CMakeFiles/test_memory.dir/test_memory.c.o
+2026-12-03T22:34:06.9658297Z [90/310] Building C object tests/CMakeFiles/test_lexer.dir/test_lexer.c.o
+2026-12-03T22:34:06.9876595Z [91/310] Building C object tests/CMakeFiles/test_variables.dir/test_variables.c.o
+2026-12-03T22:34:07.0270651Z [92/310] Building C object tests/CMakeFiles/test_error.dir/test_error.c.o
+2026-12-03T22:34:07.0436807Z [93/310] Building C object tests/CMakeFiles/test_value.dir/test_value.c.o
+2026-12-03T22:34:07.0776431Z [94/310] Building C object tests/CMakeFiles/test_mock_device.dir/test_mock_device.c.o
+2026-12-03T22:34:07.0824581Z [95/310] Building C object tests/CMakeFiles/test_help.dir/test_help.c.o
+2026-12-03T22:34:07.1156334Z [96/310] Building C object tests/CMakeFiles/test_eval.dir/test_eval.c.o
+2026-12-03T22:34:07.1434826Z [97/310] Building C object tests/CMakeFiles/test_primitive_help_coverage.dir/test_primitive_help_coverage.c.o
+2026-12-03T22:34:07.1499406Z [98/310] Building C object tests/CMakeFiles/test_format.dir/test_format.c.o
+2026-12-03T22:34:07.2358864Z [99/310] Building C object tests/CMakeFiles/test_primitives_conditionals.dir/test_primitives_conditionals.c.o
+2026-12-03T22:34:07.2679715Z [100/310] Building C object tests/CMakeFiles/test_primitives_debug_control.dir/test_primitives_debug_control.c.o
+2026-12-03T22:34:07.2896849Z [101/310] Building C object tests/CMakeFiles/test_primitives_bitwise.dir/test_primitives_bitwise.c.o
+2026-12-03T22:34:07.2993959Z [102/310] Building C object tests/CMakeFiles/test_primitives_control_flow.dir/test_primitives_control_flow.c.o
+2026-12-03T22:34:07.3197551Z [103/310] Building C object tests/CMakeFiles/test_primitives_exceptions.dir/test_primitives_exceptions.c.o
+2026-12-03T22:34:07.4026726Z [104/310] Building C object tests/CMakeFiles/test_primitives_arithmetic.dir/test_primitives_arithmetic.c.o
+2026-12-03T22:34:07.4406459Z [105/310] Building C object tests/CMakeFiles/test_primitives_logical.dir/test_primitives_logical.c.o
+2026-12-03T22:34:07.4526624Z [106/310] Building C object tests/CMakeFiles/test_primitives_variables.dir/test_primitives_variables.c.o
+2026-12-03T22:34:07.4927335Z [107/310] Building C object tests/CMakeFiles/test_primitives_editor.dir/test_primitives_editor.c.o
+2026-12-03T22:34:07.5049524Z [108/310] Linking C static library liblogo_core.a
+2026-12-03T22:34:07.6306900Z [109/310] Linking C static library liblogo_devices.a
+2026-12-03T22:34:07.6810952Z [110/310] Building C object tests/CMakeFiles/test_primitives_workspace.dir/test_primitives_workspace.c.o
+2026-12-03T22:34:07.6896644Z [111/310] Building C object tests/CMakeFiles/test_primitives_outside_world.dir/test_primitives_outside_world.c.o
+2026-12-03T22:34:07.6956659Z [112/310] Building C object tests/CMakeFiles/test_primitives_properties.dir/test_primitives_properties.c.o
+2026-12-03T22:34:07.7256946Z [113/310] Building C object tests/CMakeFiles/test_primitives_words_lists.dir/test_primitives_words_lists.c.o
+2026-12-03T22:34:07.8116980Z [114/310] Linking C static library liblogo_session.a
+2026-12-03T22:34:07.8190604Z [115/310] Linking C static library tests/libtest_utils.a
+2026-12-03T22:34:07.8296437Z [116/310] Building C object tests/CMakeFiles/test_primitives_json.dir/test_primitives_json.c.o
+2026-12-03T22:34:07.8896633Z [117/310] Building C object tests/CMakeFiles/test_primitives_debug.dir/test_primitives_debug.c.o
+2026-12-03T22:34:07.9136714Z [118/310] Building C object tests/CMakeFiles/test_primitives_procedures.dir/test_primitives_procedures.c.o
+2026-12-03T22:34:07.9726943Z [119/310] Building C object tests/CMakeFiles/test_primitives_files.dir/test_primitives_files.c.o
+2026-12-03T22:34:07.9816677Z [120/310] Building C object tests/CMakeFiles/test_primitives_text.dir/test_primitives_text.c.o
+2026-12-03T22:34:08.0631269Z [121/310] Building C object tests/CMakeFiles/test_primitives_files_directory.dir/test_primitives_files_directory.c.o
+2026-12-03T22:34:08.0677037Z [122/310] Building C object tests/CMakeFiles/test_demons.dir/test_demons.c.o
+2026-12-03T22:34:08.0737168Z [123/310] Building C object tests/CMakeFiles/test_primitives_files_load_save.dir/test_primitives_files_load_save.c.o
+2026-12-03T22:34:08.1216339Z [124/310] Building C object tests/CMakeFiles/test_notation.dir/test_notation.c.o
+2026-12-03T22:34:08.1710766Z [125/310] Building C object tests/CMakeFiles/test_sound.dir/test_sound.c.o
+2026-12-03T22:34:08.1741690Z [126/310] Building C object tests/CMakeFiles/test_primitives_hardware.dir/test_primitives_hardware.c.o
+2026-12-03T22:34:08.1976310Z [127/310] Building C object tests/CMakeFiles/test_phonemes.dir/test_phonemes.c.o
+2026-12-03T22:34:08.2402070Z [128/310] Building C object tests/CMakeFiles/test_primitives_speech.dir/test_primitives_speech.c.o
+2026-12-03T22:34:08.2926609Z [129/310] Building C object tests/CMakeFiles/test_primitives_network.dir/test_primitives_network.c.o
+2026-12-03T22:34:08.3179829Z [130/310] Building C object tests/CMakeFiles/test_speech_synth.dir/test_speech_synth.c.o
+2026-12-03T22:34:08.3266916Z [131/310] Building C object tests/CMakeFiles/test_httpd_device.dir/test_httpd_device.c.o
+2026-12-03T22:34:08.3968031Z [132/310] Building C object tests/CMakeFiles/test_primitives_list_processing.dir/test_primitives_list_processing.c.o
+2026-12-03T22:34:08.4099235Z [133/310] Building C object tests/CMakeFiles/test_primitives_wifi.dir/test_primitives_wifi.c.o
+2026-12-03T22:34:08.4146652Z /home/runner/work/pico-logo/pico-logo/tests/test_primitives_wifi.c: In function ‘test_wifi_start_returns_without_connecting’:
+2026-12-03T22:34:08.4149287Z /home/runner/work/pico-logo/pico-logo/tests/test_primitives_wifi.c:518:30: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+2026-12-03T22:34:08.4205900Z   518 |     MockDeviceState *state = mock_device_get_state();
+2026-12-03T22:34:08.4235768Z       |                              ^~~~~~~~~~~~~~~~~~~~~
+2026-12-03T22:34:08.4942209Z [134/310] Building C object tests/CMakeFiles/test_primitives_http.dir/test_primitives_http.c.o
+2026-12-03T22:34:08.5249715Z [135/310] Building C object tests/CMakeFiles/test_httpd.dir/test_httpd.c.o
+2026-12-03T22:34:08.5336349Z [136/310] Building C object tests/CMakeFiles/test_stream.dir/test_stream.c.o
+2026-12-03T22:34:08.5366031Z [137/310] Building C object tests/CMakeFiles/test_primitives_turtle.dir/test_primitives_turtle.c.o
+2026-12-03T22:34:08.5407997Z [138/310] Building C object tests/CMakeFiles/test_time.dir/test_time.c.o
+2026-12-03T22:34:08.5847066Z [139/310] Building C object tests/CMakeFiles/test_storage_router.dir/test_storage_router.c.o
+2026-12-03T22:34:08.6355555Z [140/310] Building C object tests/CMakeFiles/test_lfs_backup.dir/test_lfs_backup.c.o
+2026-12-03T22:34:08.6436402Z [141/310] Building C object tests/CMakeFiles/test_io.dir/test_io.c.o
+2026-12-03T22:34:08.6583960Z [142/310] Building C object tests/CMakeFiles/test_lfs_storage.dir/test_lfs_storage.c.o
+2026-12-03T22:34:08.6751000Z [143/310] Building C object tests/CMakeFiles/test_cross_fs_move.dir/test_cross_fs_move.c.o
+2026-12-03T22:34:08.7326735Z [144/310] Building C object tests/CMakeFiles/test_xkcd2601.dir/test_xkcd2601.c.o
+2026-12-03T22:34:08.7587287Z [145/310] Building C object tests/CMakeFiles/test_graphics_demo.dir/test_graphics_demo.c.o
+2026-12-03T22:34:08.7764036Z [146/310] Building C object tests/CMakeFiles/test_repl.dir/test_repl.c.o
+2026-12-03T22:34:08.7901265Z [147/310] Building C object tests/CMakeFiles/test_syntax_highlight.dir/test_syntax_highlight.c.o
+2026-12-03T22:34:08.9326277Z [148/310] Building C object tests/CMakeFiles/test_p17m0.dir/test_p17m0.c.o
+2026-12-03T22:34:08.9421150Z [149/310] Building C object tests/CMakeFiles/test_p11rocks.dir/test_p11rocks.c.o
+2026-12-03T22:34:09.0136718Z [150/310] Building C object tests/CMakeFiles/test_p13m0.dir/test_p13m0.c.o
+2026-12-03T22:34:09.0797986Z [151/310] Building C object tests/CMakeFiles/test_p15m0.dir/test_p15m0.c.o
+2026-12-03T22:34:09.1037192Z [152/310] Building C object tests/CMakeFiles/test_bench_throughput.dir/test_bench_throughput.c.o
+2026-12-03T22:34:09.2756579Z [153/310] Building C object tests/CMakeFiles/test_asteroids.dir/test_asteroids.c.o
+2026-12-03T22:34:09.2861655Z [154/310] Building C object tests/CMakeFiles/test_pfs.dir/test_pfs.c.o
+2026-12-03T22:34:09.3476755Z [155/310] Building C object tests/CMakeFiles/test_dirty_tiles.dir/__/devices/picocalc/dirty_tiles.c.o
+2026-12-03T22:34:09.4097111Z [156/310] Building C object tests/CMakeFiles/test_temple.dir/test_temple.c.o
+2026-12-03T22:34:09.5316568Z [157/310] Building C object tests/CMakeFiles/test_dirty_tiles.dir/unity.c.o
+2026-12-03T22:34:09.5446908Z [158/310] Building C object tests/CMakeFiles/test_sound_engine.dir/test_sound_engine.c.o
+2026-12-03T22:34:09.5506399Z [159/310] Building C object tests/CMakeFiles/test_daggorath.dir/test_daggorath.c.o
+2026-12-03T22:34:09.5696482Z [160/310] Building C object tests/CMakeFiles/test_battlezone.dir/test_battlezone.c.o
+2026-12-03T22:34:09.5727665Z /home/runner/work/pico-logo/pico-logo/tests/test_battlezone.c: In function ‘test_a_point_blank_tank_cannot_hold_the_player_in_a_permanent_death’:
+2026-12-03T22:34:09.5740310Z /home/runner/work/pico-logo/pico-logo/tests/test_battlezone.c:6198:14: warning: ‘snprintf’ output may be truncated before the last format character [-Wformat-truncation=]
+2026-12-03T22:34:09.5756010Z  6198 |              "200 frames at point-blank range and the game never ended -- lives %g, "
+2026-12-03T22:34:09.5785791Z       |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-03T22:34:09.5798278Z /home/runner/work/pico-logo/pico-logo/tests/test_battlezone.c:6199:85: note: format string is defined here
+2026-12-03T22:34:09.5825949Z  6199 |              "tk.boom %g: the death pause is being re-armed faster than it runs down",
+2026-12-03T22:34:09.5826776Z       |                                                                                     ^
+2026-12-03T22:34:09.5828583Z /home/runner/work/pico-logo/pico-logo/tests/test_battlezone.c:6197:5: note: ‘snprintf’ output between 139 and 163 bytes into a destination of size 160
+2026-12-03T22:34:09.5829842Z  6197 |     snprintf(msg, sizeof(msg),
+2026-12-03T22:34:09.5830330Z       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-03T22:34:09.5831000Z  6198 |              "200 frames at point-blank range and the game never ended -- lives %g, "
+2026-12-03T22:34:09.5831832Z       |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-03T22:34:09.5832655Z  6199 |              "tk.boom %g: the death pause is being re-armed faster than it runs down",
+2026-12-03T22:34:09.5833514Z       |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-03T22:34:09.5834205Z  6200 |              (double)num(":lives"), (double)num(":tk.boom"));
+2026-12-03T22:34:09.5834846Z       |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-03T22:34:09.6106180Z [161/310] Building C object tests/CMakeFiles/test_screen_refresh.dir/fake_lcd.c.o
+2026-12-03T22:34:09.6256382Z [162/310] Building C object tests/CMakeFiles/test_screen_refresh.dir/__/devices/picocalc/dirty_tiles.c.o
+2026-12-03T22:34:09.6390362Z [163/310] Building C object tests/CMakeFiles/test_sound_engine.dir/unity.c.o
+2026-12-03T22:34:09.6426323Z [164/310] Building C object tests/CMakeFiles/test_screen_refresh.dir/test_screen_refresh.c.o
+2026-12-03T22:34:09.6956530Z [165/310] Building C object tests/CMakeFiles/test_screen_pen.dir/fake_lcd.c.o
+2026-12-03T22:34:09.7256617Z [166/310] Building C object tests/CMakeFiles/test_screen_refresh.dir/__/devices/stream.c.o
+2026-12-03T22:34:09.7296388Z [167/310] Building C object tests/CMakeFiles/test_berzerk.dir/test_berzerk.c.o
+2026-12-03T22:34:09.7567910Z [168/310] Building C object tests/CMakeFiles/test_screen_refresh.dir/__/devices/picocalc/screen.c.o
+2026-12-03T22:34:09.7696459Z [169/310] Building C object tests/CMakeFiles/test_screen_pen.dir/__/devices/picocalc/dirty_tiles.c.o
+2026-12-03T22:34:09.7846191Z [170/310] Building C object tests/CMakeFiles/test_screen_refresh.dir/unity.c.o
+2026-12-03T22:34:09.8029863Z [171/310] Building C object tests/CMakeFiles/test_screen_pen.dir/test_screen_pen.c.o
+2026-12-03T22:34:09.8055548Z [172/310] Building C object tests/CMakeFiles/test_screen_pen.dir/__/devices/stream.c.o
+2026-12-03T22:34:09.8656355Z [173/310] Building C object tests/CMakeFiles/test_screen_text.dir/fake_lcd.c.o
+2026-12-03T22:34:09.8696669Z [174/310] Building C object tests/CMakeFiles/test_screen_text.dir/test_screen_text.c.o
+2026-12-03T22:34:09.8726543Z [175/310] Building C object tests/CMakeFiles/test_screen_text.dir/__/devices/picocalc/dirty_tiles.c.o
+2026-12-03T22:34:09.8911870Z [176/310] Building C object tests/CMakeFiles/test_screen_pen.dir/unity.c.o
+2026-12-03T22:34:09.9145601Z [177/310] Building C object tests/CMakeFiles/test_screen_pen.dir/__/devices/picocalc/screen.c.o
+2026-12-03T22:34:09.9311782Z [178/310] Building C object tests/CMakeFiles/test_screen_text.dir/__/devices/stream.c.o
+2026-12-03T22:34:09.9656626Z [179/310] Building C object tests/CMakeFiles/test_screen_split_text.dir/fake_lcd.c.o
+2026-12-03T22:34:09.9897299Z [180/310] Building C object tests/CMakeFiles/test_screen_split_text.dir/__/devices/picocalc/dirty_tiles.c.o
+2026-12-03T22:34:10.0039348Z [181/310] Building C object tests/CMakeFiles/test_screen_text.dir/unity.c.o
+2026-12-03T22:34:10.0177163Z [182/310] Building C object tests/CMakeFiles/test_screen_split_text.dir/test_screen_split_text.c.o
+2026-12-03T22:34:10.0256584Z [183/310] Building C object tests/CMakeFiles/test_screen_split_text.dir/__/devices/stream.c.o
+2026-12-03T22:34:10.0567090Z [184/310] Building C object tests/CMakeFiles/test_screen_text.dir/__/devices/picocalc/screen.c.o
+2026-12-03T22:34:10.0796579Z [185/310] Building C object tests/CMakeFiles/test_lcd_scroll.dir/test_lcd_scroll.c.o
+2026-12-03T22:34:10.1006757Z [186/310] Building C object tests/CMakeFiles/test_editor_lines.dir/__/devices/picocalc/editor_lines.c.o
+2026-12-03T22:34:10.1416751Z [187/310] Building C object tests/CMakeFiles/test_screen_split_text.dir/unity.c.o
+2026-12-03T22:34:10.1446495Z [188/310] Building C object tests/CMakeFiles/test_screen_split_text.dir/__/devices/picocalc/screen.c.o
+2026-12-03T22:34:10.1706585Z [189/310] Building C object tests/CMakeFiles/test_editor_lines.dir/test_editor_lines.c.o
+2026-12-03T22:34:10.1837698Z [190/310] Building C object tests/CMakeFiles/test_editor_search.dir/__/devices/picocalc/editor_search.c.o
+2026-12-03T22:34:10.2166232Z [191/310] Building C object tests/CMakeFiles/test_editor_lines.dir/unity.c.o
+2026-12-03T22:34:10.2186076Z [192/310] Building C object tests/CMakeFiles/test_lcd_scroll.dir/unity.c.o
+2026-12-03T22:34:10.2296239Z [193/310] Building C object tests/CMakeFiles/test_editor_search.dir/test_editor_search.c.o
+2026-12-03T22:34:10.2486475Z [194/310] Building C object tests/CMakeFiles/test_editor_undo.dir/__/devices/picocalc/editor_undo.c.o
+2026-12-03T22:34:10.2996950Z [195/310] Building C object tests/CMakeFiles/test_editor_search.dir/unity.c.o
+2026-12-03T22:34:10.3066594Z [196/310] Building C object tests/CMakeFiles/test_editor_pattern.dir/__/devices/picocalc/editor_pattern.c.o
+2026-12-03T22:34:10.3266605Z [197/310] Building C object tests/CMakeFiles/test_editor_undo.dir/test_editor_undo.c.o
+2026-12-03T22:34:10.3866886Z [198/310] Building C object tests/CMakeFiles/test_editor_pattern.dir/test_editor_pattern.c.o
+2026-12-03T22:34:10.4076843Z [199/310] Building C object tests/CMakeFiles/test_editor_vi.dir/__/devices/picocalc/editor_pattern.c.o
+2026-12-03T22:34:10.4321324Z [200/310] Building C object tests/CMakeFiles/test_editor_pattern.dir/unity.c.o
+2026-12-03T22:34:10.4496590Z [201/310] Building C object tests/CMakeFiles/test_editor_vi.dir/__/devices/picocalc/editor_search.c.o
+2026-12-03T22:34:10.4547234Z [202/310] Building C object tests/CMakeFiles/test_editor_undo.dir/unity.c.o
+2026-12-03T22:34:10.4631461Z [203/310] Building C object tests/CMakeFiles/test_editor_vi.dir/__/devices/picocalc/editor_lines.c.o
+2026-12-03T22:34:10.4976561Z [204/310] Building C object tests/CMakeFiles/test_editor_vi.dir/__/devices/picocalc/editor_undo.c.o
+2026-12-03T22:34:10.5321341Z [205/310] Building C object tests/CMakeFiles/test_costumes.dir/test_costumes.c.o
+2026-12-03T22:34:10.5388553Z [206/310] Building C object tests/CMakeFiles/test_costumes.dir/__/devices/picocalc/costumes.c.o
+2026-12-03T22:34:10.6176580Z [207/310] Building C object tests/CMakeFiles/test_costumes.dir/unity.c.o
+2026-12-03T22:34:10.6296422Z [208/310] Building C object tests/CMakeFiles/test_keyboard.dir/__/devices/picocalc/keyboard.c.o
+2026-12-03T22:34:10.6476295Z [209/310] Building C object tests/CMakeFiles/test_keyboard.dir/test_keyboard.c.o
+2026-12-03T22:34:10.6806693Z [210/310] Building C object tests/CMakeFiles/test_editor_vi.dir/__/devices/picocalc/editor_vi.c.o
+2026-12-03T22:34:10.6969887Z [211/310] Building C object tests/CMakeFiles/test_editor_vi.dir/unity.c.o
+2026-12-03T22:34:10.7078921Z [212/310] Building C object tests/CMakeFiles/test_tls_heap.dir/__/devices/picocalc/tls_heap.c.o
+2026-12-03T22:34:10.7396738Z [213/310] Building C object tests/CMakeFiles/test_tls_heap.dir/test_tls_heap.c.o
+2026-12-03T22:34:10.7656649Z [214/310] Building C object tests/CMakeFiles/test_editor_vi.dir/test_editor_vi.c.o
+2026-12-03T22:34:10.7901290Z [215/310] Building C object tests/CMakeFiles/test_keyboard.dir/unity.c.o
+2026-12-03T22:34:10.8122329Z [216/310] Building C object tests/CMakeFiles/test_mklfsimg.dir/__/tools/mklfsimg_lib.c.o
+2026-12-03T22:34:10.8221540Z [217/310] Building C object tests/CMakeFiles/test_mklfsimg.dir/test_mklfsimg.c.o
+2026-12-03T22:34:10.8620189Z [218/310] Linking C executable tests/test_eval_ops
+2026-12-03T22:34:10.8766575Z [219/310] Linking C executable tests/test_frame
+2026-12-03T22:34:10.8826364Z [220/310] Building C object tests/CMakeFiles/test_tls_heap.dir/unity.c.o
+2026-12-03T22:34:10.9076663Z [221/310] Linking C executable tests/test_frame_sync
+2026-12-03T22:34:10.9116466Z [222/310] Linking C executable tests/test_lexer
+2026-12-03T22:34:10.9117432Z [223/310] Building C object tests/CMakeFiles/test_mklfsimg.dir/unity.c.o
+2026-12-03T22:34:10.9123647Z [224/310] Linking C executable tests/test_frame_arena
+2026-12-03T22:34:10.9346142Z [225/310] Building C object tests/CMakeFiles/test_host_session.dir/test_host_session.c.o
+2026-12-03T22:34:10.9556666Z [226/310] Building C object tests/CMakeFiles/test_host_session.dir/unity.c.o
+2026-12-03T22:34:10.9610148Z [227/310] Linking C executable tests/test_token_source
+2026-12-03T22:34:10.9643305Z [228/310] Linking C executable tests/test_value
+2026-12-03T22:34:10.9696201Z [229/310] Linking C executable tests/test_memory
+2026-12-03T22:34:10.9976572Z [230/310] Linking C executable tests/test_eval
+2026-12-03T22:34:11.0039154Z [231/310] Linking C executable tests/test_mock_device
+2026-12-03T22:34:11.0060347Z [232/310] Linking C executable tests/test_error
+2026-12-03T22:34:11.0166358Z [233/310] Linking C executable tests/test_help
+2026-12-03T22:34:11.0202817Z [234/310] Linking C executable tests/test_variables
+2026-12-03T22:34:11.0776455Z [235/310] Linking C executable tests/test_primitives_arithmetic
+2026-12-03T22:34:11.0816581Z [236/310] Linking C executable tests/test_primitives_conditionals
+2026-12-03T22:34:11.0891752Z [237/310] Linking C executable tests/test_format
+2026-12-03T22:34:11.0906805Z [238/310] Linking C executable tests/test_primitive_help_coverage
+2026-12-03T22:34:11.1116339Z [239/310] Linking C executable tests/test_primitives_control_flow
+2026-12-03T22:34:11.1167680Z [240/310] Linking C executable tests/test_primitives_bitwise
+2026-12-03T22:34:11.1484696Z [241/310] Linking C executable tests/test_primitives_exceptions
+2026-12-03T22:34:11.1687886Z [242/310] Linking C executable tests/test_primitives_logical
+2026-12-03T22:34:11.1909457Z [243/310] Linking C executable tests/test_primitives_debug_control
+2026-12-03T22:34:11.2080472Z [244/310] Linking C executable tests/test_primitives_variables
+2026-12-03T22:34:11.2146307Z [245/310] Linking C executable tests/test_primitives_procedures
+2026-12-03T22:34:11.2155864Z [246/310] Linking C executable tests/test_primitives_editor
+2026-12-03T22:34:11.2451997Z [247/310] Linking C executable tests/test_primitives_words_lists
+2026-12-03T22:34:11.2543651Z [248/310] Linking C executable tests/test_primitives_workspace
+2026-12-03T22:34:11.2766501Z [249/310] Linking C executable tests/test_primitives_properties
+2026-12-03T22:34:11.3026425Z [250/310] Linking C executable tests/test_primitives_json
+2026-12-03T22:34:11.3114875Z [251/310] Linking C executable tests/test_primitives_outside_world
+2026-12-03T22:34:11.3227194Z [252/310] Linking C executable tests/test_primitives_files
+2026-12-03T22:34:11.3297249Z [253/310] Linking C executable tests/test_primitives_debug
+2026-12-03T22:34:11.3596634Z [254/310] Linking C executable tests/test_primitives_files_directory
+2026-12-03T22:34:11.3616272Z [255/310] Linking C executable tests/test_primitives_files_load_save
+2026-12-03T22:34:11.3896813Z [256/310] Linking C executable tests/test_primitives_hardware
+2026-12-03T22:34:11.3926300Z [257/310] Linking C executable tests/test_primitives_text
+2026-12-03T22:34:11.3956480Z [258/310] Linking C executable tests/test_notation
+2026-12-03T22:34:11.4235625Z [259/310] Linking C executable tests/test_primitives_turtle
+2026-12-03T22:34:11.4257692Z [260/310] Linking C executable tests/test_phonemes
+2026-12-03T22:34:11.4286044Z [261/310] Linking C executable tests/test_speech_synth
+2026-12-03T22:34:11.4666629Z [262/310] Linking C executable tests/test_sound
+2026-12-03T22:34:11.4846447Z [263/310] Linking C executable tests/test_demons
+2026-12-03T22:34:11.4966407Z [264/310] Linking C executable tests/test_primitives_network
+2026-12-03T22:34:11.5118842Z [265/310] Linking C executable tests/test_primitives_speech
+2026-12-03T22:34:11.5261602Z [266/310] Linking C executable tests/test_httpd_device
+2026-12-03T22:34:11.5351145Z [267/310] Linking C executable tests/test_primitives_list_processing
+2026-12-03T22:34:11.5456406Z [268/310] Linking C executable tests/test_primitives_wifi
+2026-12-03T22:34:11.5641532Z [269/310] Linking C executable tests/test_io
+2026-12-03T22:34:11.5739364Z [270/310] Linking C executable tests/test_storage_router
+2026-12-03T22:34:11.5875208Z [271/310] Linking C executable tests/test_stream
+2026-12-03T22:34:11.5988594Z [272/310] Linking C executable tests/test_lfs_storage
+2026-12-03T22:34:11.6104436Z [273/310] Linking C executable tests/test_time
+2026-12-03T22:34:11.6140835Z [274/310] Linking C executable tests/test_cross_fs_move
+2026-12-03T22:34:11.6155437Z [275/310] Linking C executable tests/test_httpd
+2026-12-03T22:34:11.6220363Z [276/310] Linking C executable tests/test_primitives_http
+2026-12-03T22:34:11.6246169Z [277/310] Linking C executable tests/test_lfs_backup
+2026-12-03T22:34:11.6479534Z [278/310] Linking C executable tests/test_syntax_highlight
+2026-12-03T22:34:11.6765315Z [279/310] Linking C executable tests/test_repl
+2026-12-03T22:34:11.6826303Z [280/310] Linking C executable tests/test_graphics_demo
+2026-12-03T22:34:11.7207402Z [281/310] Linking C executable tests/test_asteroids
+2026-12-03T22:34:11.7386712Z [282/310] Linking C executable tests/test_p17m0
+2026-12-03T22:34:11.7429920Z [283/310] Linking C executable tests/test_p11rocks
+2026-12-03T22:34:11.7447452Z [284/310] Linking C executable tests/test_p13m0
+2026-12-03T22:34:11.7499238Z [285/310] Linking C executable tests/test_xkcd2601
+2026-12-03T22:34:11.8004461Z [286/310] Linking C executable tests/test_p15m0
+2026-12-03T22:34:11.8116446Z [287/310] Linking C executable tests/test_berzerk
+2026-12-03T22:34:11.8138753Z [288/310] Linking C executable tests/test_bench_throughput
+2026-12-03T22:34:11.8396449Z [289/310] Linking C executable tests/test_daggorath
+2026-12-03T22:34:11.8463748Z [290/310] Linking C executable tests/test_temple
+2026-12-03T22:34:11.8522572Z [291/310] Linking C executable tests/test_battlezone
+2026-12-03T22:34:11.8590390Z [292/310] Linking C executable tests/test_fat32
+2026-12-03T22:34:11.8638268Z [293/310] Linking C executable tests/test_dirty_tiles
+2026-12-03T22:34:11.8796433Z [294/310] Linking C executable tests/test_screen_refresh
+2026-12-03T22:34:11.8856015Z [295/310] Linking C executable tests/test_sound_engine
+2026-12-03T22:34:11.8935661Z [296/310] Linking C executable tests/test_pfs
+2026-12-03T22:34:11.8996050Z [297/310] Linking C executable tests/test_screen_pen
+2026-12-03T22:34:11.9051039Z [298/310] Linking C executable tests/test_screen_split_text
+2026-12-03T22:34:11.9119007Z [299/310] Linking C executable tests/test_screen_text
+2026-12-03T22:34:11.9196081Z [300/310] Linking C executable tests/test_editor_search
+2026-12-03T22:34:11.9246243Z [301/310] Linking C executable tests/test_lcd_scroll
+2026-12-03T22:34:11.9255895Z [302/310] Linking C executable tests/test_editor_lines
+2026-12-03T22:34:11.9326146Z [303/310] Linking C executable tests/test_editor_pattern
+2026-12-03T22:34:11.9389226Z [304/310] Linking C executable tests/test_editor_undo
+2026-12-03T22:34:11.9504147Z [305/310] Linking C executable tests/test_costumes
+2026-12-03T22:34:11.9527336Z [306/310] Linking C executable tests/test_editor_vi
+2026-12-03T22:34:11.9563389Z [307/310] Linking C executable tests/test_keyboard
+2026-12-03T22:34:11.9595949Z [308/310] Linking C executable tests/test_tls_heap
+2026-12-03T22:34:11.9688898Z [309/310] Linking C executable tests/test_mklfsimg
+2026-12-03T22:34:11.9899409Z [310/310] Linking C executable tests/test_host_session
+2026-12-03T22:34:11.9948844Z ##[group]Run ctest --preset=tests
+2026-12-03T22:34:11.9949203Z [36;1mctest --preset=tests[0m
+2026-12-03T22:34:11.9972412Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:34:11.9972706Z ##[endgroup]
+2026-12-03T22:34:13.0731220Z Test project /home/runner/work/pico-logo/pico-logo/build-tests
+2026-12-03T22:34:13.2212231Z       Start  1: test_eval_ops
+2026-12-03T22:34:13.2229630Z  1/89 Test  #1: test_eval_ops .....................   Passed    0.00 sec
+2026-12-03T22:34:13.2295560Z       Start  2: test_frame
+2026-12-03T22:34:13.2311378Z  2/89 Test  #2: test_frame ........................   Passed    0.00 sec
+2026-12-03T22:34:13.2313222Z       Start  3: test_frame_arena
+2026-12-03T22:34:13.2324690Z  3/89 Test  #3: test_frame_arena ..................   Passed    0.00 sec
+2026-12-03T22:34:13.2326532Z       Start  4: test_frame_sync
+2026-12-03T22:34:13.2336434Z  4/89 Test  #4: test_frame_sync ...................   Passed    0.00 sec
+2026-12-03T22:34:13.2338132Z       Start  5: test_lexer
+2026-12-03T22:34:13.2355268Z  5/89 Test  #5: test_lexer ........................   Passed    0.00 sec
+2026-12-03T22:34:13.2356699Z       Start  6: test_token_source
+2026-12-03T22:34:13.2369272Z  6/89 Test  #6: test_token_source .................   Passed    0.00 sec
+2026-12-03T22:34:13.2370621Z       Start  7: test_memory
+2026-12-03T22:34:13.2479500Z  7/89 Test  #7: test_memory .......................   Passed    0.01 sec
+2026-12-03T22:34:13.2480210Z       Start  8: test_value
+2026-12-03T22:34:13.2496768Z  8/89 Test  #8: test_value ........................   Passed    0.00 sec
+2026-12-03T22:34:13.2498453Z       Start  9: test_variables
+2026-12-03T22:34:13.2521513Z  9/89 Test  #9: test_variables ....................   Passed    0.00 sec
+2026-12-03T22:34:13.2523001Z       Start 10: test_eval
+2026-12-03T22:34:13.2640756Z 10/89 Test #10: test_eval .........................   Passed    0.01 sec
+2026-12-03T22:34:13.2641426Z       Start 11: test_error
+2026-12-03T22:34:13.2649844Z 11/89 Test #11: test_error ........................   Passed    0.00 sec
+2026-12-03T22:34:13.2651460Z       Start 12: test_mock_device
+2026-12-03T22:34:13.2664609Z 12/89 Test #12: test_mock_device ..................   Passed    0.00 sec
+2026-12-03T22:34:13.2666246Z       Start 13: test_format
+2026-12-03T22:34:13.2691979Z 13/89 Test #13: test_format .......................   Passed    0.00 sec
+2026-12-03T22:34:13.2693340Z       Start 14: test_help
+2026-12-03T22:34:13.2702138Z 14/89 Test #14: test_help .........................   Passed    0.00 sec
+2026-12-03T22:34:13.2703575Z       Start 15: test_primitive_help_coverage
+2026-12-03T22:34:13.2718087Z 15/89 Test #15: test_primitive_help_coverage ......   Passed    0.00 sec
+2026-12-03T22:34:13.2719373Z       Start 16: test_primitives_arithmetic
+2026-12-03T22:34:13.2791120Z 16/89 Test #16: test_primitives_arithmetic ........   Passed    0.01 sec
+2026-12-03T22:34:13.2792535Z       Start 17: test_primitives_bitwise
+2026-12-03T22:34:13.2826869Z 17/89 Test #17: test_primitives_bitwise ...........   Passed    0.00 sec
+2026-12-03T22:34:13.2828263Z       Start 18: test_primitives_conditionals
+2026-12-03T22:34:13.2876157Z 18/89 Test #18: test_primitives_conditionals ......   Passed    0.00 sec
+2026-12-03T22:34:13.2877552Z       Start 19: test_primitives_control_flow
+2026-12-03T22:34:13.2944459Z 19/89 Test #19: test_primitives_control_flow ......   Passed    0.01 sec
+2026-12-03T22:34:13.2946098Z       Start 20: test_primitives_debug_control
+2026-12-03T22:34:13.2978664Z 20/89 Test #20: test_primitives_debug_control .....   Passed    0.00 sec
+2026-12-03T22:34:13.2980014Z       Start 21: test_primitives_exceptions
+2026-12-03T22:34:13.3001003Z 21/89 Test #21: test_primitives_exceptions ........   Passed    0.00 sec
+2026-12-03T22:34:13.3002372Z       Start 22: test_primitives_editor
+2026-12-03T22:34:13.3146619Z 22/89 Test #22: test_primitives_editor ............   Passed    0.01 sec
+2026-12-03T22:34:13.3149417Z       Start 23: test_primitives_logical
+2026-12-03T22:34:13.3177432Z 23/89 Test #23: test_primitives_logical ...........   Passed    0.00 sec
+2026-12-03T22:34:13.3179103Z       Start 24: test_primitives_variables
+2026-12-03T22:34:13.3202911Z 24/89 Test #24: test_primitives_variables .........   Passed    0.00 sec
+2026-12-03T22:34:13.3204765Z       Start 25: test_primitives_words_lists
+2026-12-03T22:34:13.3367837Z 25/89 Test #25: test_primitives_words_lists .......   Passed    0.02 sec
+2026-12-03T22:34:13.3369641Z       Start 26: test_primitives_procedures
+2026-12-03T22:34:13.5663142Z 26/89 Test #26: test_primitives_procedures ........   Passed    0.23 sec
+2026-12-03T22:34:13.5666246Z       Start 27: test_primitives_workspace
+2026-12-03T22:34:13.5789511Z 27/89 Test #27: test_primitives_workspace .........   Passed    0.01 sec
+2026-12-03T22:34:13.5791532Z       Start 28: test_primitives_outside_world
+2026-12-03T22:34:13.5837984Z 28/89 Test #28: test_primitives_outside_world .....   Passed    0.00 sec
+2026-12-03T22:34:13.5840183Z       Start 29: test_primitives_properties
+2026-12-03T22:34:13.5879097Z 29/89 Test #29: test_primitives_properties ........   Passed    0.00 sec
+2026-12-03T22:34:13.5881003Z       Start 30: test_primitives_json
+2026-12-03T22:34:13.5929830Z 30/89 Test #30: test_primitives_json ..............   Passed    0.00 sec
+2026-12-03T22:34:13.5931514Z       Start 31: test_primitives_debug
+2026-12-03T22:34:13.5957066Z 31/89 Test #31: test_primitives_debug .............   Passed    0.00 sec
+2026-12-03T22:34:13.5958628Z       Start 32: test_primitives_files
+2026-12-03T22:34:13.6003972Z 32/89 Test #32: test_primitives_files .............   Passed    0.00 sec
+2026-12-03T22:34:13.6005653Z       Start 33: test_primitives_files_directory
+2026-12-03T22:34:13.6044074Z 33/89 Test #33: test_primitives_files_directory ...   Passed    0.00 sec
+2026-12-03T22:34:13.6045843Z       Start 34: test_primitives_files_load_save
+2026-12-03T22:34:13.6088484Z 34/89 Test #34: test_primitives_files_load_save ...   Passed    0.00 sec
+2026-12-03T22:34:13.6090171Z       Start 35: test_primitives_text
+2026-12-03T22:34:13.6131839Z 35/89 Test #35: test_primitives_text ..............   Passed    0.00 sec
+2026-12-03T22:34:13.6133447Z       Start 36: test_primitives_turtle
+2026-12-03T22:34:13.6289812Z 36/89 Test #36: test_primitives_turtle ............   Passed    0.02 sec
+2026-12-03T22:34:13.6291620Z       Start 37: test_demons
+2026-12-03T22:34:13.6317774Z 37/89 Test #37: test_demons .......................   Passed    0.00 sec
+2026-12-03T22:34:13.6319612Z       Start 38: test_primitives_hardware
+2026-12-03T22:34:13.6377021Z 38/89 Test #38: test_primitives_hardware ..........   Passed    0.01 sec
+2026-12-03T22:34:13.6378252Z       Start 39: test_notation
+2026-12-03T22:34:13.6388711Z 39/89 Test #39: test_notation .....................   Passed    0.00 sec
+2026-12-03T22:34:13.6389928Z       Start 40: test_sound
+2026-12-03T22:34:13.6420895Z 40/89 Test #40: test_sound ........................   Passed    0.00 sec
+2026-12-03T22:34:13.6422487Z       Start 41: test_phonemes
+2026-12-03T22:34:13.9018042Z 41/89 Test #41: test_phonemes .....................   Passed    0.26 sec
+2026-12-03T22:34:13.9023468Z       Start 42: test_speech_synth
+2026-12-03T22:34:13.9708897Z 42/89 Test #42: test_speech_synth .................   Passed    0.07 sec
+2026-12-03T22:34:13.9711265Z       Start 43: test_primitives_speech
+2026-12-03T22:34:13.9756743Z 43/89 Test #43: test_primitives_speech ............   Passed    0.00 sec
+2026-12-03T22:34:13.9758920Z       Start 44: test_primitives_list_processing
+2026-12-03T22:34:13.9810764Z 44/89 Test #44: test_primitives_list_processing ...   Passed    0.00 sec
+2026-12-03T22:34:13.9812583Z       Start 45: test_primitives_wifi
+2026-12-03T22:34:13.9857025Z 45/89 Test #45: test_primitives_wifi ..............   Passed    0.00 sec
+2026-12-03T22:34:13.9859752Z       Start 46: test_primitives_network
+2026-12-03T22:34:13.9888943Z 46/89 Test #46: test_primitives_network ...........   Passed    0.00 sec
+2026-12-03T22:34:13.9890675Z       Start 47: test_httpd_device
+2026-12-03T22:34:13.9905704Z 47/89 Test #47: test_httpd_device .................   Passed    0.00 sec
+2026-12-03T22:34:13.9907156Z       Start 48: test_httpd
+2026-12-03T22:34:13.9952302Z 48/89 Test #48: test_httpd ........................   Passed    0.00 sec
+2026-12-03T22:34:13.9953963Z       Start 49: test_primitives_http
+2026-12-03T22:34:14.0003913Z 49/89 Test #49: test_primitives_http ..............   Passed    0.00 sec
+2026-12-03T22:34:14.0006102Z       Start 50: test_time
+2026-12-03T22:34:14.0046264Z 50/89 Test #50: test_time .........................   Passed    0.00 sec
+2026-12-03T22:34:14.0047838Z       Start 51: test_io
+2026-12-03T22:34:14.0062705Z 51/89 Test #51: test_io ...........................   Passed    0.00 sec
+2026-12-03T22:34:14.0064612Z       Start 52: test_stream
+2026-12-03T22:34:14.0074049Z 52/89 Test #52: test_stream .......................   Passed    0.00 sec
+2026-12-03T22:34:14.0076035Z       Start 53: test_storage_router
+2026-12-03T22:34:14.0084992Z 53/89 Test #53: test_storage_router ...............   Passed    0.00 sec
+2026-12-03T22:34:14.0086918Z       Start 54: test_lfs_storage
+2026-12-03T22:34:14.0107150Z 54/89 Test #54: test_lfs_storage ..................   Passed    0.00 sec
+2026-12-03T22:34:14.0108917Z       Start 55: test_cross_fs_move
+2026-12-03T22:34:14.0128159Z 55/89 Test #55: test_cross_fs_move ................   Passed    0.00 sec
+2026-12-03T22:34:14.0130022Z       Start 56: test_lfs_backup
+2026-12-03T22:34:14.0149855Z 56/89 Test #56: test_lfs_backup ...................   Passed    0.00 sec
+2026-12-03T22:34:14.0151397Z       Start 57: test_repl
+2026-12-03T22:34:14.0187456Z 57/89 Test #57: test_repl .........................   Passed    0.00 sec
+2026-12-03T22:34:14.0189175Z       Start 58: test_syntax_highlight
+2026-12-03T22:34:14.0199564Z 58/89 Test #58: test_syntax_highlight .............   Passed    0.00 sec
+2026-12-03T22:34:14.0201417Z       Start 59: test_graphics_demo
+2026-12-03T22:34:14.0253011Z 59/89 Test #59: test_graphics_demo ................   Passed    0.00 sec
+2026-12-03T22:34:14.0254719Z       Start 60: test_xkcd2601
+2026-12-03T22:34:14.8069209Z 60/89 Test #60: test_xkcd2601 .....................   Passed    0.78 sec
+2026-12-03T22:34:14.8071756Z       Start 61: test_asteroids
+2026-12-03T22:34:24.4577301Z 61/89 Test #61: test_asteroids ....................   Passed    9.65 sec
+2026-12-03T22:34:24.4580036Z       Start 62: test_p11rocks
+2026-12-03T22:34:24.4782102Z 62/89 Test #62: test_p11rocks .....................   Passed    0.02 sec
+2026-12-03T22:34:24.4784863Z       Start 63: test_p13m0
+2026-12-03T22:34:26.0030408Z 63/89 Test #63: test_p13m0 ........................   Passed    1.52 sec
+2026-12-03T22:34:26.0032901Z       Start 64: test_p17m0
+2026-12-03T22:34:44.2649466Z 64/89 Test #64: test_p17m0 ........................   Passed   18.26 sec
+2026-12-03T22:34:44.2652263Z       Start 65: test_p15m0
+2026-12-03T22:34:58.9038849Z 65/89 Test #65: test_p15m0 ........................   Passed   14.64 sec
+2026-12-03T22:34:58.9041412Z       Start 66: test_battlezone
+2026-12-03T22:35:01.5166579Z 66/89 Test #66: test_battlezone ...................   Passed    2.61 sec
+2026-12-03T22:35:01.5169125Z       Start 67: test_berzerk
+2026-12-03T22:35:07.4922262Z 67/89 Test #67: test_berzerk ......................   Passed    5.97 sec
+2026-12-03T22:35:07.4924047Z       Start 68: test_daggorath
+2026-12-03T22:37:12.7120061Z 68/89 Test #68: test_daggorath ....................   Passed  125.22 sec
+2026-12-03T22:37:12.7122651Z       Start 69: test_bench_throughput
+2026-12-03T22:37:16.8492880Z 69/89 Test #69: test_bench_throughput .............   Passed    4.14 sec
+2026-12-03T22:37:16.8495395Z       Start 70: test_temple
+2026-12-03T22:37:18.6264530Z 70/89 Test #70: test_temple .......................   Passed    1.78 sec
+2026-12-03T22:37:18.6267650Z       Start 71: test_pfs
+2026-12-03T22:37:18.6583506Z 71/89 Test #71: test_pfs ..........................   Passed    0.03 sec
+2026-12-03T22:37:18.6585966Z       Start 72: test_fat32
+2026-12-03T22:37:18.6602278Z 72/89 Test #72: test_fat32 ........................   Passed    0.00 sec
+2026-12-03T22:37:18.6604570Z       Start 73: test_dirty_tiles
+2026-12-03T22:37:18.6614660Z 73/89 Test #73: test_dirty_tiles ..................   Passed    0.00 sec
+2026-12-03T22:37:18.6616670Z       Start 74: test_sound_engine
+2026-12-03T22:37:18.6629149Z 74/89 Test #74: test_sound_engine .................   Passed    0.00 sec
+2026-12-03T22:37:18.6631274Z       Start 75: test_screen_refresh
+2026-12-03T22:37:18.6683890Z 75/89 Test #75: test_screen_refresh ...............   Passed    0.01 sec
+2026-12-03T22:37:18.6685957Z       Start 76: test_screen_pen
+2026-12-03T22:37:18.6719564Z 76/89 Test #76: test_screen_pen ...................   Passed    0.00 sec
+2026-12-03T22:37:18.6721506Z       Start 77: test_screen_text
+2026-12-03T22:37:18.6747626Z 77/89 Test #77: test_screen_text ..................   Passed    0.00 sec
+2026-12-03T22:37:18.6749456Z       Start 78: test_screen_split_text
+2026-12-03T22:37:18.6804201Z 78/89 Test #78: test_screen_split_text ............   Passed    0.01 sec
+2026-12-03T22:37:18.6806151Z       Start 79: test_lcd_scroll
+2026-12-03T22:37:18.6814659Z 79/89 Test #79: test_lcd_scroll ...................   Passed    0.00 sec
+2026-12-03T22:37:18.6816173Z       Start 80: test_editor_lines
+2026-12-03T22:37:18.6861405Z 80/89 Test #80: test_editor_lines .................   Passed    0.00 sec
+2026-12-03T22:37:18.6862996Z       Start 81: test_editor_search
+2026-12-03T22:37:18.6872041Z 81/89 Test #81: test_editor_search ................   Passed    0.00 sec
+2026-12-03T22:37:18.6873304Z       Start 82: test_editor_undo
+2026-12-03T22:37:18.6891438Z 82/89 Test #82: test_editor_undo ..................   Passed    0.00 sec
+2026-12-03T22:37:18.6892643Z       Start 83: test_editor_pattern
+2026-12-03T22:37:18.7536883Z 83/89 Test #83: test_editor_pattern ...............   Passed    0.06 sec
+2026-12-03T22:37:18.7538972Z       Start 84: test_editor_vi
+2026-12-03T22:37:18.7793356Z 84/89 Test #84: test_editor_vi ....................   Passed    0.03 sec
+2026-12-03T22:37:18.7795918Z       Start 85: test_costumes
+2026-12-03T22:37:18.7807480Z 85/89 Test #85: test_costumes .....................   Passed    0.00 sec
+2026-12-03T22:37:18.7810115Z       Start 86: test_keyboard
+2026-12-03T22:37:18.7819968Z 86/89 Test #86: test_keyboard .....................   Passed    0.00 sec
+2026-12-03T22:37:18.7821931Z       Start 87: test_tls_heap
+2026-12-03T22:37:18.7831438Z 87/89 Test #87: test_tls_heap .....................   Passed    0.00 sec
+2026-12-03T22:37:18.7833262Z       Start 88: test_mklfsimg
+2026-12-03T22:37:18.7882537Z 88/89 Test #88: test_mklfsimg .....................   Passed    0.00 sec
+2026-12-03T22:37:18.7884096Z       Start 89: test_host_session
+2026-12-03T22:37:18.7920474Z 89/89 Test #89: test_host_session .................   Passed    0.00 sec
+2026-12-03T22:37:18.7928180Z 
+2026-12-03T22:37:18.7928500Z 100% tests passed out of 89
+2026-12-03T22:37:18.7928716Z 
+2026-12-03T22:37:18.7928848Z Total Test time (real) = 185.72 sec
+2026-12-03T22:37:18.8784468Z ##[group]Run cmake --preset=host
+2026-12-03T22:37:18.8784899Z [36;1mcmake --preset=host[0m
+2026-12-03T22:37:18.8785485Z [36;1mcmake --build --preset=host[0m
+2026-12-03T22:37:18.8809728Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:37:18.8810018Z ##[endgroup]
+2026-12-03T22:37:18.9390677Z -- The C compiler identification is GNU 15.2.0
+2026-12-03T22:37:18.9461703Z -- Detecting C compiler ABI info
+2026-12-03T22:37:18.9898450Z -- Detecting C compiler ABI info - done
+2026-12-03T22:37:19.0041993Z -- Check for working C compiler: /usr/bin/cc - skipped
+2026-12-03T22:37:19.0045298Z -- Detecting C compile features
+2026-12-03T22:37:19.0049517Z -- Detecting C compile features - done
+2026-12-03T22:37:19.0144750Z -- Configuring done (0.1s)
+2026-12-03T22:37:19.0243735Z -- Generating done (0.0s)
+2026-12-03T22:37:19.0246418Z -- Build files have been written to: /home/runner/work/pico-logo/pico-logo/build-host
+2026-12-03T22:37:19.0762249Z [1/84] Generating help data from reference document
+2026-12-03T22:37:19.2466885Z [2/84] Building C object CMakeFiles/logo_core.dir/core/error.c.o
+2026-12-03T22:37:19.2526265Z [3/84] Building C object CMakeFiles/logo_core.dir/core/eval_ops.c.o
+2026-12-03T22:37:19.2946013Z [4/84] Building C object CMakeFiles/logo_core.dir/core/demons.c.o
+2026-12-03T22:37:19.3165991Z [5/84] Building C object CMakeFiles/logo_core.dir/core/eval.c.o
+2026-12-03T22:37:19.3736209Z [6/84] Building C object CMakeFiles/logo_core.dir/core/frame_arena.c.o
+2026-12-03T22:37:19.3796174Z [7/84] Building C object CMakeFiles/logo_core.dir/core/frame_sync.c.o
+2026-12-03T22:37:19.5616541Z [8/84] Building C object CMakeFiles/logo_core.dir/core/frame.c.o
+2026-12-03T22:37:19.6046205Z [9/84] Building C object CMakeFiles/logo_core.dir/core/eval_expr.c.o
+2026-12-03T22:37:19.6896371Z [10/84] Building C object CMakeFiles/logo_core.dir/core/primitives_conditionals.c.o
+2026-12-03T22:37:19.6956021Z [11/84] Building C object CMakeFiles/logo_core.dir/core/eval_steps.c.o
+2026-12-03T22:37:19.7506780Z [12/84] Building C object CMakeFiles/logo_core.dir/core/primitives_control_reset.c.o
+2026-12-03T22:37:19.8184855Z [13/84] Building C object CMakeFiles/logo_core.dir/core/primitives_control_flow.c.o
+2026-12-03T22:37:19.8677859Z [14/84] Building C object CMakeFiles/logo_core.dir/core/primitives_debug_control.c.o
+2026-12-03T22:37:19.8847359Z [15/84] Building C object CMakeFiles/logo_core.dir/core/lexer.c.o
+2026-12-03T22:37:19.9376465Z [16/84] Building C object CMakeFiles/logo_core.dir/core/primitives_arithmetic.c.o
+2026-12-03T22:37:19.9708402Z [17/84] Building C object CMakeFiles/logo_core.dir/core/primitives_debug.c.o
+2026-12-03T22:37:19.9796481Z [18/84] Building C object CMakeFiles/logo_core.dir/core/primitives_events.c.o
+2026-12-03T22:37:20.0040928Z [19/84] Building C object CMakeFiles/logo_core.dir/core/primitives_exceptions.c.o
+2026-12-03T22:37:20.1016596Z [20/84] Building C object CMakeFiles/logo_core.dir/core/format.c.o
+2026-12-03T22:37:20.2446750Z [21/84] Building C object CMakeFiles/logo_core.dir/core/primitives_hardware.c.o
+2026-12-03T22:37:20.2517280Z [22/84] Building C object CMakeFiles/logo_core.dir/core/primitives_files_load_save.c.o
+2026-12-03T22:37:20.3156499Z [23/84] Building C object CMakeFiles/logo_core.dir/core/primitives_files.c.o
+2026-12-03T22:37:20.3596633Z [24/84] Building C object CMakeFiles/logo_core.dir/core/memory.c.o
+2026-12-03T22:37:20.4086879Z [25/84] Building C object CMakeFiles/logo_core.dir/core/primitives_editor.c.o
+2026-12-03T22:37:20.4936842Z [26/84] Building C object CMakeFiles/logo_core.dir/core/primitives_files_directory.c.o
+2026-12-03T22:37:20.4984659Z [27/84] Building C object CMakeFiles/logo_core.dir/core/primitives_speech.c.o
+2026-12-03T22:37:20.5296630Z [28/84] Building C object CMakeFiles/logo_core.dir/core/notation.c.o
+2026-12-03T22:37:20.6426714Z [29/84] Building C object CMakeFiles/logo_core.dir/core/primitives_logical.c.o
+2026-12-03T22:37:20.7254718Z [30/84] Building C object CMakeFiles/logo_core.dir/core/primitives_bitwise.c.o
+2026-12-03T22:37:20.7647210Z [31/84] Building C object CMakeFiles/logo_core.dir/core/primitives_outside_world.c.o
+2026-12-03T22:37:20.8016504Z [32/84] Building C object CMakeFiles/logo_core.dir/core/speech_synth.c.o
+2026-12-03T22:37:20.8166375Z [33/84] Building C object CMakeFiles/logo_core.dir/core/primitives_sound.c.o
+2026-12-03T22:37:20.8916596Z [34/84] Building C object CMakeFiles/logo_core.dir/core/primitives_procedures.c.o
+2026-12-03T22:37:20.9032594Z [35/84] Building C object CMakeFiles/logo_core.dir/core/primitives_properties.c.o
+2026-12-03T22:37:20.9084374Z [36/84] Building C object CMakeFiles/logo_core.dir/core/phonemes.c.o
+2026-12-03T22:37:20.9926794Z [37/84] Building C object CMakeFiles/logo_core.dir/core/primitives_text.c.o
+2026-12-03T22:37:21.0458360Z [38/84] Building C object CMakeFiles/logo_core.dir/core/primitives_variables.c.o
+2026-12-03T22:37:21.0626519Z [39/84] Building C object CMakeFiles/logo_core.dir/core/primitives_time.c.o
+2026-12-03T22:37:21.3256692Z [40/84] Building C object CMakeFiles/logo_core.dir/core/primitives_wifi.c.o
+2026-12-03T22:37:21.4203420Z [41/84] Building C object CMakeFiles/logo_core.dir/core/primitives_network.c.o
+2026-12-03T22:37:21.5246755Z [42/84] Building C object CMakeFiles/logo_core.dir/core/primitives_json.c.o
+2026-12-03T22:37:21.5816609Z [43/84] Building C object CMakeFiles/logo_core.dir/core/primitives_workspace.c.o
+2026-12-03T22:37:21.8276591Z [44/84] Building C object CMakeFiles/logo_core.dir/core/primitives_words_lists.c.o
+2026-12-03T22:37:21.9326633Z [45/84] Building C object CMakeFiles/logo_core.dir/core/primitives_httpd.c.o
+2026-12-03T22:37:22.0199558Z [46/84] Building C object CMakeFiles/logo_core.dir/core/primitives_http.c.o
+2026-12-03T22:37:22.0238875Z [47/84] Building C object CMakeFiles/logo_core.dir/core/parse_list.c.o
+2026-12-03T22:37:22.0283272Z [48/84] Building C object CMakeFiles/logo_core.dir/core/primitives.c.o
+2026-12-03T22:37:22.0766679Z [49/84] Building C object CMakeFiles/logo_core.dir/core/primitives_list_processing.c.o
+2026-12-03T22:37:22.1266578Z [50/84] Building C object CMakeFiles/logo_core.dir/core/random.c.o
+2026-12-03T22:37:22.1756575Z [51/84] Building C object CMakeFiles/logo_core.dir/core/properties.c.o
+2026-12-03T22:37:22.1936415Z [52/84] Building C object CMakeFiles/logo_core.dir/core/primitives_turtle.c.o
+2026-12-03T22:37:22.2326369Z [53/84] Building C object CMakeFiles/logo_core.dir/core/httpd.c.o
+2026-12-03T22:37:22.3916655Z [54/84] Building C object CMakeFiles/logo_core.dir/core/repl.c.o
+2026-12-03T22:37:22.4443602Z [55/84] Building C object CMakeFiles/logo_core.dir/core/token_source.c.o
+2026-12-03T22:37:22.4822541Z [56/84] Building C object CMakeFiles/logo_core.dir/core/procedures.c.o
+2026-12-03T22:37:22.4856947Z [57/84] Building C object CMakeFiles/logo_core.dir/core/help.c.o
+2026-12-03T22:37:22.5003000Z [58/84] Building C object CMakeFiles/logo_core.dir/help_data.c.o
+2026-12-03T22:37:22.5256408Z [59/84] Building C object CMakeFiles/logo_devices.dir/devices/hardware.c.o
+2026-12-03T22:37:22.5586599Z [60/84] Building C object CMakeFiles/logo_devices.dir/devices/storage.c.o
+2026-12-03T22:37:22.5657917Z [61/84] Building C object CMakeFiles/logo_devices.dir/devices/console.c.o
+2026-12-03T22:37:22.5693262Z [62/84] Building C object CMakeFiles/logo_core.dir/core/value.c.o
+2026-12-03T22:37:22.5926454Z [63/84] Building C object CMakeFiles/logo_core.dir/core/variables.c.o
+2026-12-03T22:37:22.7006510Z [64/84] Building C object CMakeFiles/logo_devices.dir/devices/stream.c.o
+2026-12-03T22:37:22.7686551Z [65/84] Building C object CMakeFiles/logo_devices.dir/devices/lfs_backup.c.o
+2026-12-03T22:37:22.8136493Z [66/84] Building C object CMakeFiles/logo_devices.dir/third_party/littlefs/lfs_util.c.o
+2026-12-03T22:37:22.8176375Z [67/84] Building C object CMakeFiles/logo_devices.dir/devices/storage_router.c.o
+2026-12-03T22:37:22.9576778Z [68/84] Building C object CMakeFiles/logo_core.dir/core/syntax_highlight.c.o
+2026-12-03T22:37:22.9876811Z [69/84] Building C object CMakeFiles/logo_devices.dir/devices/lfs_storage.c.o
+2026-12-03T22:37:22.9936849Z [70/84] Building C object CMakeFiles/logo_session.dir/devices/host/host_batch.c.o
+2026-12-03T22:37:23.1390011Z [71/84] Building C object CMakeFiles/logo_session.dir/devices/host/host_session.c.o
+2026-12-03T22:37:23.1946400Z [72/84] Linking C static library liblogo_core.a
+2026-12-03T22:37:23.2186622Z [73/84] Building C object CMakeFiles/logo.dir/devices/host/host_hardware.c.o
+2026-12-03T22:37:23.2276204Z [74/84] Building C object CMakeFiles/logo.dir/devices/host/host_console.c.o
+2026-12-03T22:37:23.2746768Z [75/84] Building C object CMakeFiles/logo.dir/devices/host/host_main.c.o
+2026-12-03T22:37:23.2896318Z [76/84] Building C object CMakeFiles/mklfsimg.dir/tools/mklfsimg.c.o
+2026-12-03T22:37:23.3746630Z [77/84] Building C object CMakeFiles/logo_devices.dir/devices/io.c.o
+2026-12-03T22:37:23.3747581Z [78/84] Building C object CMakeFiles/logo.dir/devices/host/host_storage.c.o
+2026-12-03T22:37:23.3813627Z [79/84] Building C object CMakeFiles/mklfsimg.dir/tools/mklfsimg_lib.c.o
+2026-12-03T22:37:24.5047187Z [80/84] Building C object CMakeFiles/logo_devices.dir/third_party/littlefs/lfs.c.o
+2026-12-03T22:37:24.5940503Z [81/84] Linking C static library liblogo_devices.a
+2026-12-03T22:37:24.6115569Z [82/84] Linking C executable mklfsimg
+2026-12-03T22:37:24.6787452Z [83/84] Linking C static library liblogo_session.a
+2026-12-03T22:37:24.7124213Z [84/84] Linking C executable logo
+2026-12-03T22:37:24.7183850Z ##[group]Run tests/e2e/run_e2e.sh
+2026-12-03T22:37:24.7184382Z [36;1mtests/e2e/run_e2e.sh[0m
+2026-12-03T22:37:24.7208914Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:37:24.7209208Z ##[endgroup]
+2026-12-03T22:37:24.7355388Z PASS basics
+2026-12-03T22:37:24.7389284Z PASS errors
+2026-12-03T22:37:24.7432482Z PASS help
+2026-12-03T22:37:24.8633612Z PASS procedures
+2026-12-03T22:37:24.8681116Z ##[group]Run python3 tests/test_host_cli.py build-host/logo
+2026-12-03T22:37:24.8681628Z [36;1mpython3 tests/test_host_cli.py build-host/logo[0m
+2026-12-03T22:37:24.8704889Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:37:24.8705335Z ##[endgroup]
+2026-12-03T22:37:25.0622937Z test_batch_does_not_load_ambient_startup (__main__.HostCliTests.test_batch_does_not_load_ambient_startup) ... ok
+2026-12-03T22:37:25.0634768Z test_caught_error_remains_a_successful_language_operation (__main__.HostCliTests.test_caught_error_remains_a_successful_language_operation) ... ok
+2026-12-03T22:37:25.0646977Z test_crlf_source (__main__.HostCliTests.test_crlf_source) ... ok
+2026-12-03T22:37:25.0658873Z test_dash_leading_file_name (__main__.HostCliTests.test_dash_leading_file_name) ... ok
+2026-12-03T22:37:25.0669233Z test_divide_by_zero_preserves_prior_program_output (__main__.HostCliTests.test_divide_by_zero_preserves_prior_program_output) ... ok
+2026-12-03T22:37:25.0680576Z test_dynamic_scope_and_global_restoration (__main__.HostCliTests.test_dynamic_scope_and_global_restoration) ... ok
+2026-12-03T22:37:25.0697346Z test_embedded_nul_never_executes_a_truncated_line (__main__.HostCliTests.test_embedded_nul_never_executes_a_truncated_line) ... ok
+2026-12-03T22:37:25.0720595Z test_empty_expression_and_source (__main__.HostCliTests.test_empty_expression_and_source) ... ok
+2026-12-03T22:37:25.0729970Z test_expression (__main__.HostCliTests.test_expression) ... ok
+2026-12-03T22:37:25.0739755Z test_expression_source_preserves_program_stdin (__main__.HostCliTests.test_expression_source_preserves_program_stdin) ... ok
+2026-12-03T22:37:25.0751276Z test_file_error_identifies_source (__main__.HostCliTests.test_file_error_identifies_source) ... ok
+2026-12-03T22:37:25.0764290Z test_file_name_with_spaces (__main__.HostCliTests.test_file_name_with_spaces) ... ok
+2026-12-03T22:37:25.0778167Z test_file_operations_use_working_directory (__main__.HostCliTests.test_file_operations_use_working_directory) ... ok
+2026-12-03T22:37:25.0790397Z test_file_source_preserves_program_stdin (__main__.HostCliTests.test_file_source_preserves_program_stdin) ... ok
+2026-12-03T22:37:25.0800984Z test_first_error_stops_same_line (__main__.HostCliTests.test_first_error_stops_same_line) ... ok
+2026-12-03T22:37:25.0808828Z test_help (__main__.HostCliTests.test_help) ... ok
+2026-12-03T22:37:25.0838974Z test_incomplete_input_is_a_failure (__main__.HostCliTests.test_incomplete_input_is_a_failure) ... ok
+2026-12-03T22:37:25.0871268Z test_line_length_boundary (__main__.HostCliTests.test_line_length_boundary) ... ok
+2026-12-03T22:37:25.0881160Z test_list_processing_and_runtime_evaluation (__main__.HostCliTests.test_list_processing_and_runtime_evaluation) ... ok
+2026-12-03T22:37:25.0889188Z test_missing_source_file (__main__.HostCliTests.test_missing_source_file) ... ok
+2026-12-03T22:37:25.0898963Z test_multiline_comments_keep_line_boundaries (__main__.HostCliTests.test_multiline_comments_keep_line_boundaries) ... ok
+2026-12-03T22:37:25.0908374Z test_multiline_parenthesized_expression (__main__.HostCliTests.test_multiline_parenthesized_expression) ... ok
+2026-12-03T22:37:25.0917976Z test_no_argument_repl_still_recovers_after_errors (__main__.HostCliTests.test_no_argument_repl_still_recovers_after_errors) ... ok
+2026-12-03T22:37:25.0926868Z test_no_final_newline (__main__.HostCliTests.test_no_final_newline) ... ok
+2026-12-03T22:37:25.0937453Z test_output_failure_is_not_reported_as_success (__main__.HostCliTests.test_output_failure_is_not_reported_as_success) ... ok
+2026-12-03T22:37:25.0956082Z test_oversized_procedure_and_expression_fail (__main__.HostCliTests.test_oversized_procedure_and_expression_fail) ... ok
+2026-12-03T22:37:25.0965255Z test_parentheses_inside_lists_are_data (__main__.HostCliTests.test_parentheses_inside_lists_are_data) ... ok
+2026-12-03T22:37:25.0974486Z test_pause_fails_before_interactive_input (__main__.HostCliTests.test_pause_fails_before_interactive_input) ... ok
+2026-12-03T22:37:25.0983855Z test_recursive_procedure (__main__.HostCliTests.test_recursive_procedure) ... ok
+2026-12-03T22:37:25.0992157Z test_source_read_error (__main__.HostCliTests.test_source_read_error) ... ok
+2026-12-03T22:37:25.1001800Z test_stdin_batch_never_uses_source_as_program_input (__main__.HostCliTests.test_stdin_batch_never_uses_source_as_program_input) ... ok
+2026-12-03T22:37:25.1010441Z test_stdin_source (__main__.HostCliTests.test_stdin_source) ... ok
+2026-12-03T22:37:25.1019960Z test_step_fails_before_interactive_input (__main__.HostCliTests.test_step_fails_before_interactive_input) ... ok
+2026-12-03T22:37:25.1036056Z test_stop_and_output_keep_top_level_errors (__main__.HostCliTests.test_stop_and_output_keep_top_level_errors) ... ok
+2026-12-03T22:37:25.1045316Z test_top_level_reporter_is_not_silently_discarded (__main__.HostCliTests.test_top_level_reporter_is_not_silently_discarded) ... ok
+2026-12-03T22:37:25.1061512Z test_uncaught_throw_is_a_batch_failure (__main__.HostCliTests.test_uncaught_throw_is_a_batch_failure) ... ok
+2026-12-03T22:37:25.1070678Z test_unknown_procedure_stops_following_lines (__main__.HostCliTests.test_unknown_procedure_stops_following_lines) ... ok
+2026-12-03T22:37:25.1091982Z test_unmatched_delimiters_fail (__main__.HostCliTests.test_unmatched_delimiters_fail) ... ok
+2026-12-03T22:37:25.1125444Z test_usage_errors_do_not_execute (__main__.HostCliTests.test_usage_errors_do_not_execute) ... ok
+2026-12-03T22:37:25.1127456Z 
+2026-12-03T22:37:25.1128137Z ----------------------------------------------------------------------
+2026-12-03T22:37:25.1128821Z Ran 39 tests in 0.055s
+2026-12-03T22:37:25.1129108Z 
+2026-12-03T22:37:25.1129316Z OK
+2026-12-03T22:37:25.1262890Z ##[group]Run python3 tests/test_package_host.py --binary build-host/logo -v
+2026-12-03T22:37:25.1263449Z [36;1mpython3 tests/test_package_host.py --binary build-host/logo -v[0m
+2026-12-03T22:37:25.1285830Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:37:25.1286115Z ##[endgroup]
+2026-12-03T22:37:25.9783077Z test_archive_rejects_missing_duplicate_and_symlink_members (__main__.PackageTests.test_archive_rejects_missing_duplicate_and_symlink_members) ... ok
+2026-12-03T22:37:26.3250156Z test_archive_rejects_modified_payload (__main__.PackageTests.test_archive_rejects_modified_payload) ... ok
+2026-12-03T22:37:26.8298602Z test_archive_rejects_path_traversal_and_executable_mode_change (__main__.PackageTests.test_archive_rejects_path_traversal_and_executable_mode_change) ... ok
+2026-12-03T22:37:27.1717292Z test_archive_rejects_unapproved_member (__main__.PackageTests.test_archive_rejects_unapproved_member) ... ok
+2026-12-03T22:37:27.5196318Z test_bad_manifest_and_nonregular_archive_return_useful_errors (__main__.PackageTests.test_bad_manifest_and_nonregular_archive_return_useful_errors) ... ok
+2026-12-03T22:37:27.8709142Z test_directory_rejects_changed_file_and_symlink (__main__.PackageTests.test_directory_rejects_changed_file_and_symlink) ... ok
+2026-12-03T22:37:28.2172571Z test_directory_rejects_extra_file_and_empty_directory (__main__.PackageTests.test_directory_rejects_extra_file_and_empty_directory) ... ok
+2026-12-03T22:37:28.6300005Z test_exact_members_notices_hashes_and_deterministic_archive (__main__.PackageTests.test_exact_members_notices_hashes_and_deterministic_archive) ... ok
+2026-12-03T22:37:29.0344706Z test_existing_output_is_preserved_and_failed_build_leaves_no_archive (__main__.PackageTests.test_existing_output_is_preserved_and_failed_build_leaves_no_archive) ... ok
+2026-12-03T22:37:29.3348961Z test_extracted_relocated_package_runs_from_an_unrelated_directory (__main__.PackageTests.test_extracted_relocated_package_runs_from_an_unrelated_directory) ... ok
+2026-12-03T22:37:29.6930620Z test_manifest_cannot_authorize_extra_members_or_rewrite_notices (__main__.PackageTests.test_manifest_cannot_authorize_extra_members_or_rewrite_notices) ... ok
+2026-12-03T22:37:29.6931253Z 
+2026-12-03T22:37:29.6931423Z ----------------------------------------------------------------------
+2026-12-03T22:37:29.6931788Z Ran 11 tests in 4.508s
+2026-12-03T22:37:29.6931946Z 
+2026-12-03T22:37:29.6932041Z OK
+2026-12-03T22:37:29.7088747Z ##[group]Run python3 scripts/package_host.py build --binary build-host/logo --output dist/pico-logo-linux-x86_64.tar.gz
+2026-12-03T22:37:29.7089613Z [36;1mpython3 scripts/package_host.py build --binary build-host/logo --output dist/pico-logo-linux-x86_64.tar.gz[0m
+2026-12-03T22:37:29.7090252Z [36;1mpython3 scripts/package_host.py verify dist/pico-logo-linux-x86_64.tar.gz[0m
+2026-12-03T22:37:29.7113346Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:37:29.7113636Z ##[endgroup]
+2026-12-03T22:37:29.8781657Z {
+2026-12-03T22:37:29.8782093Z   "archive": "dist/pico-logo-linux-x86_64.tar.gz",
+2026-12-03T22:37:29.8782428Z   "members": [
+2026-12-03T22:37:29.8782645Z     "README.md",
+2026-12-03T22:37:29.8782855Z     "bin/logo",
+2026-12-03T22:37:29.8783087Z     "examples/hello.lgo",
+2026-12-03T22:37:29.8783372Z     "licenses/littlefs-BSD-3-Clause.txt",
+2026-12-03T22:37:29.8783689Z     "licenses/pico-logo-MIT.txt",
+2026-12-03T22:37:29.8783954Z     "manifest.json"
+2026-12-03T22:37:29.8784230Z   ],
+2026-12-03T22:37:29.8784573Z   "sha256": "f865f5049b783b9be113b99f9d48fc7c72f1d722650443fb65871adfec2d74e5",
+2026-12-03T22:37:29.8784979Z   "size": 281403
+2026-12-03T22:37:29.8785459Z }
+2026-12-03T22:37:29.9412956Z {
+2026-12-03T22:37:29.9413444Z   "files": {
+2026-12-03T22:37:29.9413884Z     "README.md": {
+2026-12-03T22:37:29.9414320Z       "mode": "0644",
+2026-12-03T22:37:29.9415677Z       "sha256": "12db5aa194b7d4495d98160b7d72a6ce0e69cbba0567d14cb7923cd636f273ee",
+2026-12-03T22:37:29.9417396Z       "size": 1647
+2026-12-03T22:37:29.9418032Z     },
+2026-12-03T22:37:29.9418566Z     "bin/logo": {
+2026-12-03T22:37:29.9419176Z       "mode": "0755",
+2026-12-03T22:37:29.9420181Z       "sha256": "2ef502faeed59784037221ec2b073ee8389ee3b68b142071e0747dae95d2cf32",
+2026-12-03T22:37:29.9421197Z       "size": 686480
+2026-12-03T22:37:29.9421546Z     },
+2026-12-03T22:37:29.9421880Z     "examples/hello.lgo": {
+2026-12-03T22:37:29.9422287Z       "mode": "0644",
+2026-12-03T22:37:29.9422906Z       "sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+2026-12-03T22:37:29.9423522Z       "size": 113
+2026-12-03T22:37:29.9423871Z     },
+2026-12-03T22:37:29.9424213Z     "licenses/littlefs-BSD-3-Clause.txt": {
+2026-12-03T22:37:29.9424659Z       "mode": "0644",
+2026-12-03T22:37:29.9425452Z       "sha256": "0cb4ff1daf5fdc1359c6a6ee3116092f08fc100c9d58b1b77ab17bfd801f856d",
+2026-12-03T22:37:29.9426156Z       "size": 1523
+2026-12-03T22:37:29.9426454Z     },
+2026-12-03T22:37:29.9426775Z     "licenses/pico-logo-MIT.txt": {
+2026-12-03T22:37:29.9427155Z       "mode": "0644",
+2026-12-03T22:37:29.9427676Z       "sha256": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
+2026-12-03T22:37:29.9428280Z       "size": 1072
+2026-12-03T22:37:29.9428604Z     }
+2026-12-03T22:37:29.9428926Z   },
+2026-12-03T22:37:29.9429260Z   "product": "pico-logo-host",
+2026-12-03T22:37:29.9429657Z   "schemaVersion": 1,
+2026-12-03T22:37:29.9430008Z   "source": {
+2026-12-03T22:37:29.9430494Z     "repository": "https://github.com/CrispStrobe/pico-logo",
+2026-12-03T22:37:29.9431155Z     "revision": "a56560a1db98e47e339d389beab37c5c9c37ff0c",
+2026-12-03T22:37:29.9432293Z     "suppliedBinaryBuildAttested": false,
+2026-12-03T22:37:29.9432793Z     "worktreeDirty": false
+2026-12-03T22:37:29.9433168Z   },
+2026-12-03T22:37:29.9433490Z   "target": {
+2026-12-03T22:37:29.9433878Z     "interpreter": "/lib64/ld-linux-x86-64.so.2",
+2026-12-03T22:37:29.9434406Z     "neededSharedLibraries": [
+2026-12-03T22:37:29.9434800Z       "libm.so.6",
+2026-12-03T22:37:29.9436857Z       "libc.so.6"
+2026-12-03T22:37:29.9437258Z     ],
+2026-12-03T22:37:29.9437581Z     "platform": "linux-x86_64",
+2026-12-03T22:37:29.9438016Z     "systemLibrariesBundled": false,
+2026-12-03T22:37:29.9438484Z     "transitiveDependenciesAudited": false
+2026-12-03T22:37:29.9438929Z   }
+2026-12-03T22:37:29.9439202Z }
+2026-12-03T22:37:29.9644142Z ##[group]Run actions/upload-artifact@v7
+2026-12-03T22:37:29.9644450Z with:
+2026-12-03T22:37:29.9644755Z   name: pico-logo-linux-x86_64-a56560a1db98e47e339d389beab37c5c9c37ff0c
+2026-12-03T22:37:29.9645393Z   path: dist/pico-logo-linux-x86_64.tar.gz
+2026-12-03T22:37:29.9645715Z   if-no-files-found: error
+2026-12-03T22:37:29.9646058Z   retention-days: 14
+2026-12-03T22:37:29.9646333Z   compression-level: 6
+2026-12-03T22:37:29.9646566Z   overwrite: false
+2026-12-03T22:37:29.9646816Z   include-hidden-files: false
+2026-12-03T22:37:29.9647071Z   archive: true
+2026-12-03T22:37:29.9647299Z ##[endgroup]
+2026-12-03T22:37:30.1137983Z With the provided path, there will be 1 file uploaded
+2026-12-03T22:37:30.1162144Z Artifact name is valid!
+2026-12-03T22:37:30.1165868Z Root directory input is valid!
+2026-12-03T22:37:30.4954143Z Uploading artifact: pico-logo-linux-x86_64-a56560a1db98e47e339d389beab37c5c9c37ff0c.zip
+2026-12-03T22:37:30.4993579Z Beginning upload of artifact content to blob storage
+2026-12-03T22:37:31.1145805Z Uploaded bytes 281136
+2026-12-03T22:37:31.1925939Z Finished uploading artifact content to blob storage!
+2026-12-03T22:37:31.1927588Z SHA256 digest of uploaded artifact is b2c8c6066a44b16f911008b32070d1bbdb5e5359d48065c945e46aa33cdd36bc
+2026-12-03T22:37:31.1928688Z Finalizing artifact upload
+2026-12-03T22:37:31.7133574Z Artifact pico-logo-linux-x86_64-a56560a1db98e47e339d389beab37c5c9c37ff0c successfully finalized. Artifact ID 15779269821
+2026-12-03T22:37:31.7134961Z Artifact pico-logo-linux-x86_64-a56560a1db98e47e339d389beab37c5c9c37ff0c has been successfully uploaded! Final size is 281136 bytes. Artifact ID is 15779269821
+2026-12-03T22:37:31.7138877Z Artifact download URL: https://github.com/CrispStrobe/pico-logo/actions/runs/47214493911/artifacts/15779269821
+2026-12-03T22:37:31.7381436Z Post job cleanup.
+2026-12-03T22:37:31.8303634Z [command]/usr/bin/git version
+2026-12-03T22:37:31.8351470Z git version 2.56.1
+2026-12-03T22:37:31.8387605Z Temporarily overriding HOME='/home/runner/work/_temp/e2ba08ef-e814-439d-b5ea-abcbe4082d67' before making global git config changes
+2026-12-03T22:37:31.8389082Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:37:31.8393184Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pico-logo/pico-logo
+2026-12-03T22:37:31.8430784Z Removing SSH command configuration
+2026-12-03T22:37:31.8437657Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:37:31.8474172Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:37:31.8745418Z Removing HTTP extra header
+2026-12-03T22:37:31.8752456Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:37:31.8791494Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:37:31.9063494Z Removing includeIf entries pointing to credentials config files
+2026-12-03T22:37:31.9070633Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:37:31.9106755Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path
+2026-12-03T22:37:31.9107853Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path
+2026-12-03T22:37:31.9108762Z includeif.gitdir:/github/workspace/.git.path
+2026-12-03T22:37:31.9109472Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T22:37:31.9113961Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path
+2026-12-03T22:37:31.9136905Z /home/runner/work/_temp/git-credentials-f5119098-b003-4bfa-b6fa-ba3c57ecb802.config
+2026-12-03T22:37:31.9149073Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-f5119098\-b003\-4bfa\-b6fa\-ba3c57ecb802\.config
+2026-12-03T22:37:31.9206986Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path
+2026-12-03T22:37:31.9229913Z /home/runner/work/_temp/git-credentials-f5119098-b003-4bfa-b6fa-ba3c57ecb802.config
+2026-12-03T22:37:31.9239646Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-f5119098\-b003\-4bfa\-b6fa\-ba3c57ecb802\.config
+2026-12-03T22:37:31.9270187Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-03T22:37:31.9289058Z /github/runner_temp/git-credentials-f5119098-b003-4bfa-b6fa-ba3c57ecb802.config
+2026-12-03T22:37:31.9297361Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-f5119098\-b003\-4bfa\-b6fa\-ba3c57ecb802\.config
+2026-12-03T22:37:31.9325766Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T22:37:31.9345600Z /github/runner_temp/git-credentials-f5119098-b003-4bfa-b6fa-ba3c57ecb802.config
+2026-12-03T22:37:31.9351701Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-f5119098\-b003\-4bfa\-b6fa\-ba3c57ecb802\.config
+2026-12-03T22:37:31.9383531Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:37:31.9603223Z Removing credentials config '/home/runner/work/_temp/git-credentials-f5119098-b003-4bfa-b6fa-ba3c57ecb802.config'
+2026-12-03T22:37:31.9764954Z Cleaning up orphan processes
