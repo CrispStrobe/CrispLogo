@@ -1,103 +1,52 @@
 #!/usr/bin/env python3
-#
-#  Pico Logo
-#  Copyright 2026 Blair Leduc. See LICENSE for details.
-#
-#  Generate devices/picocalc/ca_certs.c: a trimmed bundle of CA root
-#  certificates embedded as a C string, used by the HTTPS client to verify
-#  servers.
-#
-#  Usage:
-#    python3 gen_ca_certs.py /etc/ssl/cert.pem > ../ca_certs.c
-#
-#  The input is any PEM bundle of trusted roots (e.g. the system trust store or
-#  the Mozilla/curl cacert.pem). Only the roots whose subject CN is listed in
-#  WANTED below are kept, to bound the flash footprint and the RAM cost of
-#  parsing the trust store during the TLS handshake. Edit WANTED to add roots
-#  for hosts you need to reach.
-#
-import subprocess
-import sys
+# Copyright 2026 CrispStrobe contributors. SPDX-License-Identifier: MIT
+"""Embed the public CA certificates selected by the firmware builder."""
 
-# Subject CNs of the roots to bundle. A small, high-coverage set covering the
-# bulk of the public web (Let's Encrypt, DigiCert, Google, Amazon, Sectigo,
-# GlobalSign, Microsoft/Baltimore).
-WANTED = [
-    "ISRG Root X1",
-    "DigiCert Global Root CA",
-    "DigiCert Global Root G2",
-    "DigiCert High Assurance EV Root CA",
-    "Baltimore CyberTrust Root",
-    "Amazon Root CA 1",
-    "GlobalSign Root CA",
-    "GlobalSign",                 # GlobalSign Root CA - R3 (CN is just "GlobalSign")
-    "GTS Root R1",
-    "USERTrust RSA Certification Authority",
-    "AAA Certificate Services",
-]
+import argparse
+from pathlib import Path
+import re
+import ssl
 
 
-def split_pem_blocks(text):
-    blocks = []
-    cur = []
-    inside = False
-    for line in text.splitlines():
-        if line.startswith("-----BEGIN CERTIFICATE-----"):
-            inside = True
-            cur = [line]
-        elif line.startswith("-----END CERTIFICATE-----"):
-            cur.append(line)
-            blocks.append("\n".join(cur) + "\n")
-            inside = False
-        elif inside:
-            cur.append(line)
-    return blocks
-
-
-def subject_cn(pem):
-    out = subprocess.run(
-        ["openssl", "x509", "-noout", "-subject", "-nameopt", "RFC2253"],
-        input=pem, capture_output=True, text=True,
-    ).stdout
-    for part in out.replace("subject=", "").strip().split(","):
-        part = part.strip()
-        if part.startswith("CN="):
-            return part[3:]
-    return ""
+def embed_certificates(text):
+    block = re.compile(
+        r"-----BEGIN CERTIFICATE-----\n[A-Za-z0-9+/=\n]+\n-----END CERTIFICATE-----"
+    )
+    remaining = text.replace("\r\n", "\n").strip()
+    certs = []
+    while remaining:
+        match = block.match(remaining)
+        if not match:
+            raise ValueError("expected a PEM bundle containing only public CA certificates")
+        # Parse each entry on its own: an unrelated certificate cannot make a
+        # malformed entry or a leaf certificate pass this check.
+        certificate = match.group()
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        context.load_verify_locations(cadata=certificate)
+        if context.cert_store_stats()["x509_ca"] != 1:
+            raise ValueError("certificate is not a certificate authority")
+        certs.append(ssl.DER_cert_to_PEM_cert(ssl.PEM_cert_to_DER_cert(certificate)))
+        remaining = remaining[match.end():].lstrip()
+    if not certs:
+        raise ValueError("the supplied bundle is empty")
+    lines = "".join(certs).splitlines()
+    literals = "\n".join(f'    "{line}\\n"' for line in lines)
+    return ('// Generated from the builder-supplied public certificates.\n'
+            '#include "ca_certs.h"\n\n'
+            f'const char ca_certs_pem[] =\n{literals};\n\n'
+            'const size_t ca_certs_pem_len = sizeof(ca_certs_pem);\n')
 
 
 def main():
-    if len(sys.argv) < 2:
-        sys.exit("usage: gen_ca_certs.py <pem-bundle> > ../ca_certs.c")
-    with open(sys.argv[1]) as f:
-        text = f.read()
-
-    kept = []
-    seen = set()
-    for pem in split_pem_blocks(text):
-        cn = subject_cn(pem)
-        if cn in WANTED and cn not in seen:
-            seen.add(cn)
-            kept.append((cn, pem))
-
-    print("//")
-    print("//  Pico Logo")
-    print("//  Copyright 2026 Blair Leduc. See LICENSE for details.")
-    print("//")
-    print("//  Trimmed CA root bundle for the HTTPS client. GENERATED FILE -- do not")
-    print("//  edit by hand. Regenerate with devices/picocalc/tools/gen_ca_certs.py.")
-    print("//")
-    print("")
-    print('#include "ca_certs.h"')
-    print("")
-    print("const char ca_certs_pem[] =")
-    for cn, pem in kept:
-        print(f'    // {cn}')
-        for line in pem.splitlines():
-            print(f'    "{line}\\n"')
-    print("    ;")
-    print("")
-    print("const size_t ca_certs_pem_len = sizeof(ca_certs_pem);")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("bundle", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    try:
+        source = embed_certificates(args.bundle.read_text(encoding="ascii"))
+        args.output.write_text(source, encoding="ascii")
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"CA bundle: {error}\n")
 
 
 if __name__ == "__main__":

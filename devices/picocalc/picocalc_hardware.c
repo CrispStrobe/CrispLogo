@@ -1946,7 +1946,7 @@ void picocalc_tls_heap_setup(void *base, size_t size)
     tls_heap_init(base, size);
 }
 
-// Build (once) the TLS client config that verifies servers against the bundled
+// Build (once) the TLS client config that verifies servers against the builder's
 // CA roots. Returns NULL if the config cannot be created.
 static struct altcp_tls_config *tls_client_config(void)
 {
@@ -1996,8 +1996,15 @@ static void *picocalc_network_tls_connect(const char *hostname, uint16_t port, i
     state->pcb = altcp_tls_new(config, IPADDR_TYPE_V4);
     if (state->pcb)
     {
-        mbedtls_ssl_set_hostname((mbedtls_ssl_context *)altcp_tls_context(state->pcb),
-                                 hostname);
+        mbedtls_ssl_context *ssl = (mbedtls_ssl_context *)altcp_tls_context(state->pcb);
+        if (!ssl || mbedtls_ssl_set_hostname(ssl, hostname) != 0)
+        {
+            if (altcp_close(state->pcb) != ERR_OK)
+            {
+                altcp_abort(state->pcb);
+            }
+            state->pcb = NULL;
+        }
     }
     cyw43_arch_lwip_end();
 
