@@ -210,6 +210,17 @@ class CompilerTests(unittest.TestCase):
         self.differential(source.replace(b"\n", b"\r\n").rstrip(b"\r\n"),
                           "1\n2\n3\n4\n7\nDelivery ended.\n")
 
+    def test_packaged_parcel_weight_loop_excerpt(self):
+        archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+        with zipfile.ZipFile(archive) as reviewed:
+            lines = reviewed.read("games/parcel").splitlines(keepends=True)
+        # First nine lines of the shipped game initialize the shelves and
+        # select each parcel with ITEM. Replace its interactive body with
+        # one PRINT, then keep its closing bracket, END and actual call.
+        source = b"".join([*lines[:9], b"    print :weight\n", lines[23], *lines[25:]])
+        self.differential(source,
+                          "Four parcels weigh 2 3 4 5. Balance the two shelves.\n2\n3\n4\n5\n")
+
     def test_line_breaks_inside_instruction_list_are_whitespace(self):
         self.differential(
             'to unpack\n  repeat 1 [\n'
@@ -219,6 +230,22 @@ class CompilerTests(unittest.TestCase):
             '    if true\n      [print [parcel [blue gold]]]\n'
             '  ]\nend\nunpack\n',
             "2\n1\n4\nparcel [blue gold]\n")
+
+    def test_multiline_literal_list_in_procedure_keeps_structure_and_keywords(self):
+        self.differential(
+            'to labels\n  localmake "tags [alpha\n    [\n      END\n      to\n'
+            '    ]\n    [\n\n    ]\n    :tag "007\n  ]\n'
+            '  print count :tags\n  print :tags\n'
+            '  print count [\n  ]\nend\nlabels\n',
+            '5\nalpha [END to] [] :tag "007\n0\n')
+
+    def test_comments_in_procedure_data_lists_are_words(self):
+        body = ('localmake "labels [alpha ; lIne ] preserved\n'
+                '    [ ; nested [ x\n      tag\n    ]\n  ]\n'
+                '  print count :labels\n  print :labels\n')
+        source = 'to labels\n  ' + body + '  repeat 1 [ ; ignore this ]\n  ' + body
+        source += '  ]\nend\nlabels\n'
+        self.differential(source, "3\nalpha ; lIne ] preserved [; nested [ x tag]\n" * 2)
 
     def test_runtime_error_inside_a_multiline_procedure_block(self):
         source = ('to unpack\n  repeat 2 [\n    print repcount\n'

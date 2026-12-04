@@ -19,6 +19,9 @@ const consoleCases = {
   'literal-lists': [0, 'Words [007 :ref] "099 []\n\ntrue\nfalse\n', ''],
   'semantics': [0, '5\n90\n0\n-1\n120\n9\n3\ndone\n', ''],
   'predicates': [0, '3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n', ''],
+  'parcel-block': [0, '1\n2\n3\n4\n7\nDelivery ended.\n', ''],
+  'item': [0, '2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n', ''],
+  'block-runtime-error': [1, '1\n2\n', "program.lgo:5:15: Can't divide by zero in weigh\n"],
   'runtime-error': [1, 'before\n', "program.lgo:2:9: Can't divide by zero\n"],
   'cancel-restart': [0, 'start\nstart\ndone\n', '']
 };
@@ -160,4 +163,5 @@ if (values.report) {
   await mkdir(dirname(values.report), {recursive: true});
   await writeFile(values.report, JSON.stringify(report, null, 2) + '\n');
 }
-console.log(values.engine, report.version, 'passed all nine compiled Wasm applications, rendered SVGs, restart, output and import checks');
+console.log(values.engine, report.version, Object.keys(report.modules).length,
+  'compiled Wasm applications passed, including rendered SVG, restart, output and import checks');
