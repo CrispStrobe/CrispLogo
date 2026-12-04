@@ -1,18 +1,32 @@
 # Pico Logo
 
-> This is the `CrispStrobe/pico-logo` fork. The portable Logo work discussed as
-> **CrispLogo** is scoped in [PLAN.md](PLAN.md) and the
-> [portable runtime and compiler roadmap](docs/CRISPLOGO-PLAN.md). The existing
-> PicoCalc implementation and upstream documentation follow below. The native
-> CLI, serial sessions and initial standalone browser runtime are qualified
-> within their documented platform scopes. Consumer integration, desktop
-> graphics and compiler targets retain separate acceptance gates. Portable
-> distributions use an explicit license-reviewed file set; the inherited games/assets are not
-> automatically included by the root MIT license.
+> This is the `CrispStrobe/pico-logo` fork. It turns the PicoCalc interpreter
+> into a portable Logo runtime (discussed as **CrispLogo**) that runs natively,
+> inside host applications and in the browser, with Brickwright as its first
+> consumer. Scope and acceptance gates: [PLAN.md](PLAN.md) and the
+> [portable runtime and compiler roadmap](docs/CRISPLOGO-PLAN.md). The upstream
+> PicoCalc implementation and documentation follow unchanged below.
+> Portable distributions use an explicit license-reviewed file set; the
+> inherited games and assets are not automatically covered by the root MIT license.
+
+## Fork status — 2026-12-04
+
+| Milestone | State | Evidence |
+| --- | --- | --- |
+| CL00 runtime/package admission | Initial six-file host package done; further admission per package | [portable-host receipt](docs/qualification/2026-12-03-portable-host.md) |
+| CL01 native CLI | Done for Linux x86-64 (text only) | [host guide](docs/HOST-CLI.md) |
+| CL02 hosted sessions | Done for Linux x86-64, serial | [session guide](docs/HOST-SESSIONS.md), [receipt](docs/qualification/2026-12-03-host-sessions.md) |
+| CL03 browser/WASM runtime | Done: 13 real-browser scenarios on Linux Chromium (PR #5, #6) | [harness](docs/BROWSER-HARNESS.md), [record](docs/qualification/2026-12-04-browser.md) |
+| CL04 Brickwright integration | Package admitted with exact asset identity ([Brickwright #2208](https://github.com/CrispStrobe/brickwright/pull/2208)); the Code/Controller run journey is not yet done | — |
+| CL05 source stepping | Not started; the consumer-side contract now exists (see below) | — |
+| CL08 compatibility corpus | In review: nameless `TO` title fix ([#7](https://github.com/CrispStrobe/pico-logo/pull/7)), first three MIT PLE fixtures and a `FOR` bound repair ([#8](https://github.com/CrispStrobe/pico-logo/pull/8), stacked on #7) | linked from each PR |
+| CL06–CL07, CL09–CL13 | Planned | [roadmap](docs/CRISPLOGO-PLAN.md) |
+
+"Done" means qualified within the named platform scope only. Other operating
+systems, browser engines, boards and the Brickwright profile each need their
+own results; see the platform table in the roadmap.
 
 ## Portable host CLI
-
-The fork now adds explicit native source execution:
 
 ```sh
 cmake --preset=host
@@ -24,8 +38,8 @@ cmake --build --preset=host
 File, `--eval` and `--batch` modes stop on uncaught errors, send diagnostics to
 stderr and return a nonzero status. No arguments retain the existing REPL.
 The [host guide](docs/HOST-CLI.md) explains program input, limits, native
-tests and the minimal Linux x86-64 package with MIT/BSD notices. This first
-host route is text-only. The separately qualified browser route is described below.
+tests and the minimal Linux x86-64 package with MIT/BSD notices. This route is
+text-only; native turtle graphics are CL06.
 
 ## Embedding in a hosted application
 
@@ -48,20 +62,49 @@ is owned by the parent, with worker replacement, native run IDs and separate
 console, turtle and message budgets. The package uses only selected runtime
 files, reviewed notices and an original square example.
 
-The initial standalone CL03 scope is merged in
-[PR #5](https://github.com/CrispStrobe/pico-logo/pull/5). All **13 real-browser
-scenarios passed** in Linux Chromium 151.0.7922.34 against an extracted,
-relocated package, including rendered turtle pixels, infinite-loop Stop,
-immediate restart and stale-message refusal. The
+All **13 real-browser scenarios passed** in Linux Chromium 151.0.7922.34
+against an extracted, relocated package, including rendered turtle pixels,
+infinite-loop Stop, immediate restart and stale-message refusal. The
 [qualification record](docs/qualification/2026-12-04-browser.md) identifies
 the tested source, [176,423-byte package](docs/qualification/receipts/2026-12-04-browser/pico-logo-browser-7b9519e.tar.gz),
-hashes, screenshot and successful native/Node/package checks.
+hashes, screenshot and successful native/Node/package checks. The open CL08
+PRs additionally report the same scenarios in Firefox 153; that becomes a
+qualified claim once they merge.
 
 Serve the extracted package over local HTTP as described in the
-[harness guide](docs/BROWSER-HARNESS.md). It makes no external package requests;
-installed PWA caching and other browser engines still need qualification.
-Brickwright package admission and its Code/Controller journey are the next
-consumer stage; an available Brickwright Logo profile is not yet claimed.
+[harness guide](docs/BROWSER-HARNESS.md). It makes no external package
+requests. Installed PWA caching and other browser engines still need
+qualification.
+
+## Brickwright integration
+
+Brickwright pins this package by archive hash and preserves its notices
+([#2208](https://github.com/CrispStrobe/brickwright/pull/2208)). A Brickwright
+Logo profile is not yet marked available. That still needs CL04: authored Logo
+in the Code tab, turtle output in the Controller, Run/Stop ownership,
+save/reopen and rendered checks.
+
+**Debugging (CL05).** Brickwright's Code tab now has a shared source-debug
+contract, first implemented for authored C on its 8051 emulator
+([contract](https://github.com/CrispStrobe/brickwright/blob/feat/code-ide-source-debug/docs/CODE-IDE.md#source-level-debugging)).
+Code shows gutter breakpoints, the current line, statement/line steps with
+step into/over/out, Run to cursor and a named reason for each stop. To join
+it, an interpreter must supply three things from the program it is actually
+running:
+
+- **Source spans for executable units.** Each Logo instruction or procedure
+  call it can stop before is tied to the exact source text it was read from.
+  Lines with no executable unit must be reported as such, not guessed.
+- **A real suspension point at those units.** Execution must pause there and
+  resume the same activation later, under the parent's Stop. Posting "now at
+  line 12" from a worker that keeps running is not enough, because it will
+  already be past line 12.
+- **Procedure activations** (with dynamic-scope variable bindings), so step
+  over/out and frames have a meaning, and errors name their source.
+
+Brickwright supplies the editor, breakpoint bindings, stop identity and the
+step rules (statement vs line, into/over/out). Logo-specific evidence stays in
+this runtime.
 
 ## Upstream PicoCalc overview
 
