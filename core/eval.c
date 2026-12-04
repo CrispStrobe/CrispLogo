@@ -373,10 +373,15 @@ Result LOGO_HOT(eval_run_list)(Evaluator *eval, Node list)
 // Propagates tail position for TCO
 Result LOGO_HOT(eval_run_list_expr)(Evaluator *eval, Node list)
 {
+    return eval_run_value_expr(eval, list, true);
+}
+
+Result LOGO_HOT(eval_run_value_expr)(Evaluator *eval, Node input, bool allow_tail_call)
+{
     // If we're in tail position inside a procedure, the last instruction
     // in this list is also in tail position - enables TCO for:
     //   if :n > 0 [recurse :n - 1]
-    bool enable_tco = eval->in_tail_position && eval->proc_depth > 0;
+    bool enable_tco = allow_tail_call && eval->in_tail_position && eval->proc_depth > 0;
 
     OpStack *stack = eval->op_stack;
     int base_depth = op_stack_depth(stack);
@@ -393,7 +398,7 @@ Result LOGO_HOT(eval_run_list_expr)(Evaluator *eval, Node list)
     op->saved_source = eval->token_source;
 
     // Set up token source for this list
-    token_source_init_list(&eval->token_source, list);
+    token_source_init_expression(&eval->token_source, input);
 
     // Run the trampoline
     Result r = eval_trampoline(eval, base_depth);

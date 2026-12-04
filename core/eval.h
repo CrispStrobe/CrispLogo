@@ -60,6 +60,10 @@ extern "C"
     // Allows the list to output a value which is returned
     Result eval_run_list_expr(Evaluator *eval, Node list);
 
+    // Evaluate a word or list. Intermediate values such as loop bounds must
+    // return to the caller before the enclosing instruction can finish.
+    Result eval_run_value_expr(Evaluator *eval, Node input, bool allow_tail_call);
+
     // Check if there are more tokens to process
     bool eval_at_end(Evaluator *eval);
 

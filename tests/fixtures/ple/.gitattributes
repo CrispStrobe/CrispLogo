@@ -1,0 +1,3 @@
+# Preserve the upstream bytes authenticated in manifest.json on every checkout.
+/LICENSE text eol=lf
+/logo/*.lgo text eol=lf
