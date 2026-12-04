@@ -46,6 +46,7 @@ typedef struct {
 int logo_run(const LogoHost *host);
 
 typedef enum { LG_NO_OUTPUT, LG_EMPTY, LG_NUMBER, LG_WORD, LG_UNBOUND_GLOBAL, LG_LIST } LgKind;
+typedef struct LgHeapBlock LgHeapBlock;
 typedef struct LgValue LgValue;
 struct LgValue {
     LgKind kind;
@@ -54,12 +55,31 @@ struct LgValue {
         const char *word;
         const LgValue *list;
     } as;
+#ifdef LOGO_COMPUTED_LISTS
+    LgHeapBlock *owner;  // NULL for literals and immediate values
+#endif
 };
 
+#ifdef LOGO_COMPUTED_LISTS
+// Each run owns its heap. Word blocks hold formatted numeric atoms; list
+// blocks hold a terminated value array. Neither kind moves during collection.
+#ifndef LOGO_LIST_HEAP_BYTES
+#define LOGO_LIST_HEAP_BYTES (1024u * 1024u)
+#endif
+enum { LG_MAX_LIST_DEPTH = 64 };
+struct LgHeapBlock {
+    LgHeapBlock *next;
+    size_t bytes;
+    unsigned depth;  // zero for a word
+    bool marked;
+    LgValue items[];
+};
+#endif
+
 #ifdef LOGO_LITERAL_LISTS
-// A terminated array of words and sublists. All arrays have static storage.
+// Lists are terminated arrays of words and sublists. Literal arrays have static storage.
 enum { LG_TEXT_CAPACITY = 128 };
-LG_INLINE LgValue lg_list(const LgValue *items) { return (LgValue){ LG_LIST, { .list = items } }; }
+LG_INLINE LgValue lg_list(const LgValue *items) { return (LgValue){ .kind = LG_LIST, .as.list = items }; }
 #else
 enum { LG_TEXT_CAPACITY = 32 };
 #endif
@@ -80,13 +100,19 @@ typedef struct {
     unsigned line, column;
     float x, y, heading;
     bool pen_down, visible;
+#ifdef LOGO_COMPUTED_LISTS
+    LgHeapBlock *heap;
+    size_t heap_bytes;
+    unsigned traversal_steps;
+    unsigned list_call_depth;
+#endif
     jmp_buf escape;
 } LgRun;
 
 enum { LG_MAX_GLOBALS = 254, LG_MAX_LOCALS = 128, LG_MAX_FRAMES = 32 };
 
-LG_INLINE LgValue lg_num(float n) { return (LgValue){ LG_NUMBER, { .number = n } }; }
-LG_INLINE LgValue lg_word(const char *s) { return (LgValue){ LG_WORD, { .word = s } }; }
+LG_INLINE LgValue lg_num(float n) { return (LgValue){ .kind = LG_NUMBER, .as.number = n }; }
+LG_INLINE LgValue lg_word(const char *s) { return (LgValue){ .kind = LG_WORD, .as.word = s }; }
 LG_INLINE LgValue lg_none(void) { return (LgValue){ .kind = LG_NO_OUTPUT }; }
 LG_INLINE LgValue lg_empty(void) { return (LgValue){ .kind = LG_EMPTY }; }
 
@@ -96,6 +122,18 @@ LG_INLINE void lg_at(LgRun *run, const LgFrame *frame, unsigned line, unsigned c
     run->line = line;
     run->column = column;
 }
+
+#ifdef LOGO_COMPUTED_LISTS
+LG_INLINE void lg_heap_clear(LgRun *run)
+{
+    while (run->heap) {
+        LgHeapBlock *block = run->heap;
+        run->heap = block->next;
+        free(block);
+    }
+    run->heap_bytes = 0;
+}
+#endif
 
 LG_INLINE void lg_fail(LgRun *run, const char *format, ...)
 {
@@ -109,6 +147,9 @@ LG_INLINE void lg_fail(LgRun *run, const char *format, ...)
         snprintf(message + used, sizeof message - used, " in %s", run->procedure);
     if (run->host->diagnostic)
         run->host->diagnostic(run->host->context, run->file, run->line, run->column, message);
+#ifdef LOGO_COMPUTED_LISTS
+    lg_heap_clear(run);
+#endif
     longjmp(run->escape, 1);
 }
 
@@ -117,9 +158,136 @@ LG_INLINE void lg_poll(LgRun *run)
     if (run->host->cancelled && run->host->cancelled(run->host->context)) {
         if (run->host->diagnostic)
             run->host->diagnostic(run->host->context, run->file, run->line, run->column, "Stopped!");
+#ifdef LOGO_COMPUTED_LISTS
+        lg_heap_clear(run);
+#endif
         longjmp(run->escape, 2);
     }
 }
+
+#ifdef LOGO_COMPUTED_LISTS
+// Shared sublists can expand to many more visits than the size of their heap.
+LG_INLINE void lg_visit_item(LgRun *run)
+{
+    if (++run->traversal_steps % 256 == 0) lg_poll(run);
+}
+
+LG_INLINE void lg_mark_value(LgValue value)
+{
+    LgHeapBlock *block = value.owner;
+    if (!block || block->marked) return;
+    block->marked = true;
+    if (block->depth)
+        for (const LgValue *p = block->items; p->kind != LG_NO_OUTPUT; ++p)
+            lg_mark_value(*p);
+}
+
+// Statement boundaries have no live expression temporaries in this frame.
+// A called procedure must also preserve its caller's unfinished expression:
+// every object that existed on entry is at or below floor in this heap.
+LG_INLINE void lg_list_checkpoint(LgRun *run, const LgFrame *frame, LgHeapBlock *floor)
+{
+    if (run->heap == floor) return;
+    for (LgHeapBlock *block = run->heap; block; block = block->next) block->marked = false;
+    for (; frame; frame = frame->caller)
+        for (unsigned i = 0; i < frame->count; ++i)
+            lg_mark_value(frame->cells[i].value);
+    LgHeapBlock **link = &run->heap;
+    while (*link != floor) {
+        LgHeapBlock *block = *link;
+        if (block->marked) {
+            link = &block->next;
+        } else {
+            *link = block->next;
+            run->heap_bytes -= block->bytes;
+            free(block);
+        }
+    }
+}
+
+LG_INLINE LgHeapBlock *lg_heap_block(LgRun *run, size_t payload, unsigned depth)
+{
+    size_t remaining = LOGO_LIST_HEAP_BYTES - run->heap_bytes;
+    if (remaining < sizeof(LgHeapBlock) || payload > remaining - sizeof(LgHeapBlock))
+        lg_fail(run, "Out of space");
+    size_t bytes = sizeof(LgHeapBlock) + payload;
+    LgHeapBlock *block = malloc(bytes);
+    if (!block) lg_fail(run, "Out of space");
+    block->next = run->heap;
+    block->bytes = bytes;
+    block->depth = depth;
+    block->marked = false;
+    run->heap = block;
+    run->heap_bytes += bytes;
+    return block;
+}
+
+LG_INLINE unsigned lg_list_depth(LgValue list)
+{
+    if (list.owner) return list.owner->depth;
+    unsigned depth = 1;
+    for (const LgValue *p = list.as.list; p->kind != LG_NO_OUTPUT; ++p) {
+        if (p->kind == LG_LIST) {
+            unsigned nested = 1 + lg_list_depth(*p);
+            if (nested > depth) depth = nested;
+        }
+    }
+    return depth;
+}
+
+LG_INLINE LgValue lg_number_word(LgRun *run, float number)
+{
+    char buf[32];
+    size_t size = (size_t)logo_format_number(buf, sizeof buf, number) + 1;
+    LgHeapBlock *block = lg_heap_block(run, size, 0);
+    char *word = (char *)block->items;
+    memcpy(word, buf, size);
+    return (LgValue){ .kind = LG_WORD, .as.word = word, .owner = block };
+}
+
+LG_INLINE LgValue lg_build_list(LgRun *run, bool sentence, unsigned argc, const LgValue *args)
+{
+    size_t count = 0;
+    unsigned depth = 1;
+    const size_t max_cells = LOGO_LIST_HEAP_BYTES / sizeof(LgValue);
+    for (unsigned i = 0; i < argc; ++i) {
+        LgValue value = args[i];
+        size_t add = 1;
+        if (value.kind == LG_LIST) {
+            unsigned nested = lg_list_depth(value) + (sentence ? 0u : 1u);
+            if (nested > depth) depth = nested;
+            if (sentence) {
+                add = 0;
+                while (value.as.list[add].kind != LG_NO_OUTPUT) ++add;
+            }
+        } else if (value.kind != LG_NUMBER && value.kind != LG_WORD) {
+            continue; // LIST and SENTENCE skip an unassigned procedure local.
+        }
+        if (add > max_cells - count) lg_fail(run, "Out of space");
+        count += add;
+    }
+    if (depth > LG_MAX_LIST_DEPTH) lg_fail(run, "Compiled list nesting limit exceeded");
+    if (!count) {
+        static const LgValue empty[] = {{ .kind = LG_NO_OUTPUT }};
+        return lg_list(empty);
+    }
+    if (count == max_cells) lg_fail(run, "Out of space"); // reserve the terminator
+    LgHeapBlock *result = lg_heap_block(run, (count + 1) * sizeof(LgValue), depth);
+    LgValue *out = result->items;
+    for (unsigned i = 0; i < argc; ++i) {
+        LgValue value = args[i];
+        if (value.kind == LG_LIST && sentence) {
+            for (const LgValue *p = value.as.list; p->kind != LG_NO_OUTPUT; ++p) *out++ = *p;
+        } else if (value.kind == LG_NUMBER) {
+            *out++ = lg_number_word(run, value.as.number);
+        } else if (value.kind == LG_LIST || value.kind == LG_WORD) {
+            *out++ = value;
+        }
+    }
+    *out = lg_none();
+    return (LgValue){ .kind = LG_LIST, .as.list = result->items, .owner = result };
+}
+#endif
 
 LG_INLINE void lg_write(LgRun *run, const char *s)
 {
@@ -132,6 +300,9 @@ LG_INLINE void lg_write(LgRun *run, const char *s)
 LG_INLINE void lg_print_list(LgRun *run, const LgValue *items)
 {
     for (const LgValue *item = items; item->kind != LG_NO_OUTPUT; ++item) {
+#ifdef LOGO_COMPUTED_LISTS
+        lg_visit_item(run);
+#endif
         if (item != items) lg_write(run, " ");
         if (item->kind == LG_WORD) lg_write(run, item->as.word);
         else {
@@ -332,14 +503,17 @@ LG_INLINE bool lg_truth(LgRun *run, LgValue v)
 LG_INLINE LgValue lg_bool(bool value) { return lg_word(value ? "true" : "false"); }
 
 #ifdef LOGO_LITERAL_LISTS
-LG_INLINE bool lg_same_list(const LgValue *a, const LgValue *b)
+LG_INLINE bool lg_same_list(LgRun *run, const LgValue *a, const LgValue *b)
 {
     if (a == b) return true;
     for (; a->kind == b->kind; ++a, ++b) {
+#ifdef LOGO_COMPUTED_LISTS
+        lg_visit_item(run);
+#endif
         if (a->kind == LG_NO_OUTPUT) return true;
         if (a->kind == LG_WORD) {
             if (!lg_same_word(a->as.word, b->as.word)) return false;
-        } else if (!lg_same_list(a->as.list, b->as.list)) {
+        } else if (!lg_same_list(run, a->as.list, b->as.list)) {
             return false;
         }
     }
@@ -350,7 +524,7 @@ LG_INLINE bool lg_same_list(const LgValue *a, const LgValue *b)
 LG_INLINE bool lg_equal(LgRun *run, LgValue a, LgValue b)
 {
 #ifdef LOGO_LITERAL_LISTS
-    if (a.kind == LG_LIST && b.kind == LG_LIST) return lg_same_list(a.as.list, b.as.list);
+    if (a.kind == LG_LIST && b.kind == LG_LIST) return lg_same_list(run, a.as.list, b.as.list);
 #endif
     if (a.kind == LG_WORD && b.kind == LG_WORD) return lg_same_word(a.as.word, b.as.word);
     if (a.kind != LG_NUMBER && b.kind != LG_NUMBER) return false;
