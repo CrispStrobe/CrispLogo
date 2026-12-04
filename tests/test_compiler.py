@@ -136,6 +136,78 @@ class CompilerTests(unittest.TestCase):
         self.refusal('to draw\nrepeat 1 [\n  print (se [a] [b]\n]\nend\n', 4, 1)
         self.refusal('print list [one]\n', 1)
 
+    def test_explicit_list_calls_share_staging_only_in_procedures(self):
+        def nested(count):
+            return "(se " * count + '"end' + ")" * count
+
+        self.differential('to p\noutput ' + nested(8) + '\nend\nprint (list p)\n'
+                          + 'print ' + nested(10) + '\n', "[end]\nend\n")
+        source = 'to p\noutput ' + nested(9) + '\nend\nprint p\n'
+        result, oracle = self.differential(source, "", status=1)
+        self.assertIn(b"Too many nested operations in p", result.stderr)
+        self.assertIn(b"Too many nested operations in p", oracle.stderr)
+
+    def test_no_output_procedure_as_an_explicit_list_operand(self):
+        self.source.write_text('to silence\nstop\nend\nprint (list "left silence)\n')
+        oracle = execute([ORACLE, self.source], self.cwd)
+        self.assertEqual((oracle.returncode, oracle.stdout, oracle.stderr), (0, b"left\n", b""))
+        exe = self.moved / "app"
+        self.build(self.generate(), exe)
+        result = execute([exe], self.moved)
+        self.assertEqual((result.returncode, result.stdout), (1, b""))
+        self.assertEqual(result.stderr, f"{self.source}:4:19: silence didn't output\n".encode())
+
+    def test_compiled_list_bounds_and_cleanup(self):
+        # Byte and nesting limits produce distinct errors. Calling the same
+        # application again must begin with zero retained allocations.
+        for setup, body, cause in (
+            ('make "value [a]\n', 'repeat 20 [make "value se :value :value]\n', "Out of space"),
+            ('make "value []\n', 'repeat 64 [make "value (list :value)]\n',
+             "Compiled list nesting limit exceeded"),
+        ):
+            self.source.write_text(setup + body)
+            self.generate()
+            adapter = self.moved / "bounded.c"
+            adapter.write_text('''#include <stdlib.h>
+#include <string.h>
+static size_t live;
+static void *allocate(size_t bytes) {
+    void *p = malloc(bytes);
+    if (p) ++live;
+    return p;
+}
+static void release(void *p) {
+    if (p) --live;
+    free(p);
+}
+#define malloc allocate
+#define free release
+#define LOGO_LIST_HEAP_BYTES 8192
+#define LOGO_NO_MAIN
+#include "program.c"
+
+static bool stop(void *ctx) { return *(bool *)ctx; }
+static void diagnose(void *ctx, const char *file, unsigned line, unsigned col, const char *msg) {
+    (void)ctx; (void)file;
+    fprintf(stderr, "%u:%u %s\\n", line, col, msg);
+}
+int main(void) {
+    bool interrupted = false;
+    LogoHost host = { .context = &interrupted, .diagnostic = diagnose, .cancelled = stop };
+    for (int i = 0; i < 3; ++i) {
+        interrupted = (i == 1);
+        if (logo_run(&host) != (interrupted ? 2 : 1) || live != 0) return 1;
+    }
+    return 0;
+}
+''', encoding="ascii")
+            app = self.moved / "bounded"
+            self.build(adapter, app)
+            result = execute([app], self.moved)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stderr.decode().count(cause), 2)
+            self.assertEqual(result.stderr.decode().count("Stopped!"), 1)
+
     def test_lists_and_selected_words_survive_collection_in_nested_calls(self):
         # A later input runs enough statements to collect before the caller
         # has had a chance to bind its first input. Then keep only two ITEMs.
