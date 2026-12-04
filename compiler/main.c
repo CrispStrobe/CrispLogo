@@ -105,7 +105,7 @@ int main(int argc, char **argv)
         return 0;
     }
     bool compact = false;
-    if (argc >= 3 && strcmp(argv[1], "--target") == 0) {
+    if (argc == 6 && strcmp(argv[1], "--target") == 0) {
         compact = strcmp(argv[2], "c89") == 0;
         if (!compact && strcmp(argv[2], "c99") != 0) {
             fputs(usage, stderr);

@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import re
 import shutil
 import struct
@@ -14,7 +15,8 @@ import sys
 import tempfile
 
 
-FIXTURES = Path(__file__).resolve().parents[1] / "tests/fixtures/compiler"
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = ROOT / "tests/fixtures/compiler"
 SUCCESS = (0, b"5\n40\n007\n9\ndone\n", b"")
 RANGE_FAILURE = (1, b"before\n", b"compact-range-failure.lgo:4:7: "
                  b"numeric word outside compact range -32767..32767\n")
@@ -86,6 +88,18 @@ def qualify(args, work):
     report = {"sha256": {name: digest(path) for name, path in (
         ("logoc", args.logoc), ("ack", ack), ("em_int", interpreter),
         ("external-em.py", args.external_em))}, "cases": {}}
+    report["host"] = {"system": platform.system(), "machine": platform.machine()}
+    # SDK releases carry their supplier revision; a development staging tree
+    # may only have tool hashes. Keep the two forms distinguishable.
+    package_source = args.sdk / "SOURCE.json"
+    if package_source.is_file():
+        identity = json.loads(package_source.read_text(encoding="utf-8"))
+        report["sdk"] = {key: identity[key] for key in ("repository", "revision", "sourceTree", "host")}
+        report["sdk"]["source_manifest_sha256"] = digest(package_source)
+    report["compiler_source_sha256"] = {
+        "compiler/" + name: digest(ROOT / "compiler" / name) for name in
+        ("main.c", "frontend.c", "compiler.h", "compact.c", "compact_runtime.h", "emit.c",
+         "embed_runtime.cmake")}
     if args.qemu:
         report["sha256"]["qemu-i386"] = digest(args.qemu)
         report["i386_runner"] = checked([args.qemu, "--version"], work, {}).decode().splitlines()[0]
@@ -122,6 +136,9 @@ def qualify(args, work):
         text, rom, data, bss = map(int, asize.split(" = ")[0].split("+"))
         body_start = min(address for name, address in starts.items()
                          if name == "main" or re.fullmatch(r"procedure\d+", name))
+        helper_offsets = [address for name, address in starts.items() if name.startswith("c_")]
+        if not helper_offsets or min(helper_offsets) != 0 or max(helper_offsets) >= body_start:
+            raise ValueError("unexpected compact helper layout in ACK i386 object")
         report["cases"][stem] = {
             "sha256": {p.suffix[1:]: digest(p) for p in (source, c_file, module, image, elf)},
             "observed_on_both": {"status": code, "stdout": out.decode(), "stderr": err.decode()},

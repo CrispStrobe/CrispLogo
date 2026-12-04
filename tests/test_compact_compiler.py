@@ -152,6 +152,15 @@ class CompactCompilerTests(unittest.TestCase):
         self.assertEqual(explicit.returncode, 0, explicit.stderr)
         self.assertEqual(self.generated.read_bytes(), previous)
 
+    def test_legacy_source_named_target(self):
+        (self.cwd / "--target").write_bytes(b"print 7\n")
+        result = execute([COMPILER, "--target", "-o", self.generated], self.cwd)
+        self.assertEqual((result.returncode, result.stderr), (0, b""))
+        legacy = self.generated.read_bytes()
+        explicit = execute([COMPILER, "--target", "c99", "--target", "-o", self.generated], self.cwd)
+        self.assertEqual((explicit.returncode, explicit.stderr), (0, b""))
+        self.assertEqual(self.generated.read_bytes(), legacy)
+
     def test_invalid_and_missing_target_arguments(self):
         self.source.write_text('print 7\n', encoding="ascii")
         self.generated.write_bytes(b"saved\n")
