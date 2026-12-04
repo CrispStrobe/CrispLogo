@@ -33,8 +33,9 @@ and `samples/stars` is the next language fixture. The compact compiler shares
 this frontend and selects its admitted operations separately. Its first four
 target receipts landed in [#27](https://github.com/CrispStrobe/pico-logo/pull/27).
 
-For CL11.1, generate the console, fractional drawing, error and parcel C99
-fixtures on Linux and replay those exact files on native macOS ARM64.
+The [desktop replay](docs/qualification/2026-12-04-desktop-arm64.md) now
+qualifies the Linux ARM64 cell of CL11.2. For CL11.1, replay the same console,
+fractional drawing, error and parcel C99 files on native macOS ARM64.
 Rebuild `logoc` there, regenerate the sources and replay them again. Record
 the Apple SDK, architecture and linked libraries of the compiler and each
 application alongside the observed bytes, drawing and authored error location.
