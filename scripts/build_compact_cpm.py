@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 
@@ -94,13 +95,26 @@ def main():
         with tempfile.TemporaryDirectory(dir=args.output.parent) as directory:
             work = Path(directory).resolve()
             build(args, work)
-            if args.linked_output:
-                # Stage beside its destination, including when it is on another filesystem.
-                with tempfile.TemporaryDirectory(dir=args.linked_output.parent) as staging:
-                    staged = Path(staging) / "program.out"
-                    staged.write_bytes((work / "program.out").read_bytes())
-                    staged.replace(args.linked_output)
-            (work / "program.com").replace(args.output)
+            image = work / "program.com"
+            if args.linked_output is None:
+                image.replace(args.output)
+                return
+            # Keep the previous map if publishing the corresponding COM fails.
+            with tempfile.TemporaryDirectory(dir=args.linked_output.parent) as staging:
+                previous = Path(staging) / "previous.out"
+                if os.path.lexists(args.linked_output):
+                    shutil.copy2(args.linked_output, previous, follow_symlinks=False)
+                staged = Path(staging) / "program.out"
+                shutil.copyfile(work / "program.out", staged)
+                staged.replace(args.linked_output)
+                try:
+                    image.replace(args.output)
+                except OSError:
+                    if os.path.lexists(previous):
+                        previous.replace(args.linked_output)
+                    else:
+                        args.linked_output.unlink()
+                    raise
     except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"{parser.prog}: {exc}\n")
 
