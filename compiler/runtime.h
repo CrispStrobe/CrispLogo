@@ -48,6 +48,7 @@ typedef struct LgFrame {
     LgBinding *cells;
     unsigned count, capacity, depth;
     const char *procedure;
+    unsigned declarations;
 } LgFrame;
 
 typedef struct {
@@ -147,6 +148,18 @@ static inline LgBinding *lg_local(LgRun *run, LgFrame *frame, const char *name)
     cell->name = name;
     cell->value = frame->caller ? lg_empty() : (LgValue){ LG_UNBOUND_GLOBAL, 0, NULL };
     return cell;
+}
+
+// A procedure declaration consumes one interpreter frame entry even when
+// lookup of the same name still returns its earliest binding. Count executed
+// declarations separately from the storage needed for distinct names.
+static inline void lg_declare(LgRun *run, LgFrame *frame, const char *name)
+{
+    if (frame->caller) {
+        if (frame->declarations >= LG_MAX_LOCALS) lg_fail(run, "Local declaration limit exceeded");
+        frame->declarations++;
+    }
+    (void)lg_local(run, frame, name);
 }
 
 static inline LgValue lg_get(LgRun *run, LgFrame *frame, const char *name)

@@ -4,6 +4,7 @@
 #include "core/primitives.h"
 #include "core/repl.h"
 
+#include <limits.h>
 #include <math.h>
 #include <setjmp.h>
 #include <stdlib.h>
@@ -79,6 +80,23 @@ static void copy_text(Parser *p, Token token, size_t skip, bool binding, char *d
         dest[i] = binding ? lower(c) : c;
     }
     dest[len] = '\0';
+}
+
+// The interpreter accumulates a quoted N-notation exponent in a signed int
+// before limiting the number of decimal divisions. A larger exponent has no
+// portable interpreter value to compare, even if the C library accepts it.
+static void check_numeric_word(Parser *p, Token token, const char *word)
+{
+    const char *exponent = strpbrk(word, "nN");
+    if (!exponent || !is_number_string(word, strlen(word)))
+        return;
+    int value = 0;
+    for (const char *s = exponent + 1; *s; ++s) {
+        int digit = *s - '0';
+        if (value > (INT_MAX - digit) / 10)
+            fail_at(p, token, "quoted N exponent exceeds the native integer range");
+        value = value * 10 + digit;
+    }
 }
 
 static int find_proc(const LcProgram *program, const char *name)
@@ -231,7 +249,10 @@ static int primary(Parser *p, unsigned depth, bool tail)
     if (token.type == TOKEN_COLON || token.type == TOKEN_QUOTED) {
         bool binding = token.type == TOKEN_COLON;
         int index = add_node(p, token, binding ? LC_VAR : LC_WORD);
-        copy_text(p, token, 1, binding, p->program->nodes[index].text);
+        char *text = p->program->nodes[index].text;
+        copy_text(p, token, 1, binding, text);
+        if (!binding)
+            check_numeric_word(p, token, text);
         return index;
     }
     if (token.type == TOKEN_NUMBER) {

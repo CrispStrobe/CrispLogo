@@ -104,6 +104,18 @@ class CompilerTests(unittest.TestCase):
             'make "x 9\nouter.p 4\nprint :x\n',
             "\n5\n9\n")
 
+    def test_repeated_local_declaration_budget(self):
+        # Arguments already occupy slots. A repeated LOCAL preserves the
+        # first binding's value while each execution consumes its budget.
+        proc = ('to bounded :name\nrepeat :name [local "name]\nprint :name\nend\n')
+        self.differential(proc + 'bounded 127\n', "127\n")
+        self.source.write_text(proc + 'print "before\nbounded 128\n', encoding="ascii")
+        app = self.moved / "bounded"
+        self.build(self.generate(), app)
+        result = execute([app], self.moved)
+        self.assertEqual((result.returncode, result.stdout), (1, b"before\n"))
+        self.assertIn(b":2:15: Local declaration limit exceeded in bounded", result.stderr)
+
     def test_make_global_from_uninitialized_local(self):
         self.differential(
             'to copy.blank\nlocal "temporary\nmake "saved :temporary\nend\n'
@@ -122,8 +134,8 @@ class CompilerTests(unittest.TestCase):
     def test_word_spelling_coercion_and_number_format(self):
         self.differential(
             'print "MiXeD\nprint "007\nprint sum "007 2\nprint 1 = 2\n'
-            'print 1 / 8\nprint 1.234567\nprint -0\n',
-            "MiXeD\n007\n9\nfalse\n0.125\n1.23456\n0\n")
+            'print 1 / 8\nprint 1.234567\nprint -0\nprint sum "1n3 0\n',
+            "MiXeD\n007\n9\nfalse\n0.125\n1.23456\n0\n0.001\n")
 
     def test_comparison_distinguishes_numbers_from_numeric_words(self):
         self.differential(
@@ -192,6 +204,8 @@ class CompilerTests(unittest.TestCase):
             ('print "first\n  run :body\n', 2, 3),
             ('to p\n  if 1 [run :body]\nend\n', 2, 9),
             ('print sum 1\n', 1, None),
+            ('print sum "1n2147483648 0\n', 1, 11),
+            ('print 1n3\n', 1, 7),
             ('repeat 3 [print 1\n', 1, None),
             ('to forward\nend\n', 1, None),
             ('print 1\n' + ' ' * 256 + '\n', 2, None),
@@ -239,8 +253,6 @@ class CompilerTests(unittest.TestCase):
     def test_host_cancellation_and_same_process_restart(self):
         # Empty loop iterations must poll even when there are no turtle or
         # console callbacks in the body. A cancelled run may be restarted.
-        self.source.write_text('print "start\nrepeat 300 []\nprint "done\n', encoding="ascii")
-        self.generate()
         adapter = self.moved / "adapter.c"
         adapter.write_text(r'''#include <stdbool.h>
 #include <stddef.h>
@@ -252,13 +264,15 @@ class CompilerTests(unittest.TestCase):
 typedef struct {
     unsigned polls;
     bool interrupt;
+    bool fail_write;
+    char diagnostic[64];
     char output[32];
     size_t used;
 } Probe;
 
 static bool capture(void *ctx, const char *data, size_t length) {
     Probe *p = ctx;
-    if (length >= sizeof(p->output) - p->used) return false;
+    if (p->fail_write || length >= sizeof(p->output) - p->used) return false;
     memcpy(p->output + p->used, data, length);
     p->used += length;
     p->output[p->used] = '\0';
@@ -271,9 +285,16 @@ static bool poll_stop(void *ctx) {
     return p->interrupt && p->polls >= 8;
 }
 
+static void diagnose(void *ctx, const char *file, unsigned line, unsigned column,
+                     const char *message) {
+    Probe *p = ctx;
+    if (file && line && column) snprintf(p->diagnostic, sizeof p->diagnostic, "%s", message);
+}
+
 int main(void) {
     Probe p = { .interrupt = true };
-    LogoHost host = { .context = &p, .write = capture, .cancelled = poll_stop };
+    LogoHost host = { .context = &p, .write = capture, .cancelled = poll_stop,
+                      .diagnostic = diagnose };
     int stopped = logo_run(&host);
     if (stopped != 2 || strcmp(p.output, "start\n")) {
         fprintf(stderr, "Stop: status %d, polls %u, output %s", stopped, p.polls, p.output);
@@ -285,13 +306,30 @@ int main(void) {
         fprintf(stderr, "Restart: status %d, output %s", completed, p.output);
         return 1;
     }
+    memset(&p, 0, sizeof p);
+    p.fail_write = true;
+    int failed = logo_run(&host);
+    if (failed != 1 || strcmp(p.diagnostic, "Output failed")) {
+        fprintf(stderr, "Write failure: status %d, diagnostic %s", failed, p.diagnostic);
+        return 1;
+    }
     return 0;
 }
 ''', encoding="ascii")
-        exe = self.moved / "host"
-        self.build(adapter, exe)
-        result = execute([exe], self.moved)
-        self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+        recursion = ('to count.p :n\nif :n < 1 [output 0]\n'
+                     'output 1 + count.p (:n - 1)\nend\n')
+        programs = {
+            "loop": 'print "start\nrepeat 300 []\nprint "done\n',
+            "recursion": recursion + 'print "start\nmake "result count.p 12\nprint "done\n',
+        }
+        for name, program in programs.items():
+            with self.subTest(program=name):
+                self.source.write_text(program, encoding="ascii")
+                self.generate()
+                exe = self.moved / "host"
+                self.build(adapter, exe)
+                result = execute([exe], self.moved)
+                self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
 
 
 if __name__ == "__main__":
@@ -305,4 +343,5 @@ if __name__ == "__main__":
     CC = shutil.which(args.cc)
     if not CC:
         parser.error("C compiler unavailable: " + args.cc)
+    CC = Path(CC).resolve()
     unittest.main(argv=[__file__], verbosity=2)

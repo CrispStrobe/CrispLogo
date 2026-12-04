@@ -49,6 +49,13 @@ jobs:
           build-tools/emsdk/emsdk install 4.0.23
           build-tools/emsdk/emsdk activate 4.0.23
 
+      - name: Execute generated C99 applications as standalone Wasm in Node
+        run: |
+          cmake --preset=host
+          cmake --build --preset=host --target logoc logo
+          source build-tools/emsdk/emsdk_env.sh
+          python3 tests/test_compiled_wasm.py --compiler build-host/logoc --oracle build-host/logo
+
       - name: Build twice and compare runtime bytes
         run: |
           source build-tools/emsdk/emsdk_env.sh

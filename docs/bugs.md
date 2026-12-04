@@ -22,12 +22,35 @@ edge case)
 
 | ID | Bug | Area | Severity | Found | Status |
 |---|---|---|---|---|---|
+| [B119](#b119--unary-minus-can-be-lost-on-a-deferred-procedure-call) | Unary minus on a user reporter inside a stored procedure can return the positive operand | evaluator | medium | 2026-12-04 | open |
+| [B120](#b120--a-large-n-exponent-overflows-the-interpreters-integer-accumulator) | Very long N exponents can give incorrect numeric-word conversion | numeric input | medium | 2026-12-04 | open |
 | [B93](#b93--a-top-level-repeat-command-abandons-its-body-cells-which-reads-as-atom-loss-below-logo_atom_limit) | A top-level repeat-command abandons its body cells, which reads as atom loss below `LOGO_ATOM_LIMIT` | interpreter | low | 2026-09-04 | open |
 | [B92](#b92--several-nested-user-procedure-calls-in-one-expression-fail-while-primitives-nest-fine) | Several nested user-procedure calls in one expression fail, while primitives nest fine | interpreter | medium | 2026-09-04 | open |
 | [B65](#b65--the-internal-littlefs-walk-fails-on-a-board-so-free-writes-past-256-bytes-and-backup-all-fail) | The internal LittleFS walk fails on a board, so `free`, writes past 256 bytes and `backup` all fail | files | high | 2026-08-29 | open |
 | [B51](#b51--an-arithmetic-statement-got-23--slower-on-the-board-and-only-on-the-board) | An arithmetic statement got 23 % slower on the board, and only on the board | interpreter | medium | 2026-08-24 | open |
 | [B19](#b19--collision-tests-ignore-the-wrapped-playfield) | Collision tests ignore the wrapped playfield (Asteroids) | games | low | 2026-08-12 | open |
 | [B6](#b6--penreverse-ignores-pen-size-always-1-px) | `penreverse` ignores pen size (always 1 px) | graphics | low | 2026-07-18 | won't fix (documented) |
+
+### B119 — Unary minus can be lost on a deferred procedure call
+
+Discovered in CL11 compiler qualification against the file interpreter at
+`42ba07d`. Define `two.p` to `output 2`. At file scope `print -two.p`
+prints `-2`. Put the same instruction inside a second procedure and invoke
+that procedure, and it prints `2`. Grouping the user call also reproduces the
+difference. Numeric literals and direct variable reads retained the sign in
+both contexts. The compiler diagnoses negation of an expression containing
+a user-procedure call inside a procedure. The native process regression in
+[test_compiler.py](../tests/test_compiler.py) records both observations.
+
+### B120 — A large N exponent overflows the interpreter's integer accumulator
+
+The numeric-word path in `core/value.c` accumulates decimal digits into a
+signed `int` before applying its exponent cap. In a Linux x86-64 release
+build at `42ba07d`, `print sum "1n2147483648 0` printed `1`. That
+accumulation exceeds the signed integer range. The literal path in
+`core/eval_expr.c` also uses a signed exponent accumulator. Preserve ordinary
+N-notation results and establish a bounded conversion in both interpreter
+paths before extending compiler admission to these inputs.
 
 ### B93 — A top-level repeat-command abandons its body cells, which reads as atom loss below `LOGO_ATOM_LIMIT`
 

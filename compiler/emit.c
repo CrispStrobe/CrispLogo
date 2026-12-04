@@ -121,7 +121,14 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
             fprintf(e->out, ", value%d", arg);
         fputc(')', e->out);
         break;
-    case LC_ADD: fprintf(e->out, "lg_num(number%d + number%d)", a, b); break;
+    case LC_ADD:
+        // SUM folds from +0.0f. Its result for two negative zeros differs
+        // from the infix addition of those same two inputs.
+        if (strcmp(n->text, "sum") == 0)
+            fprintf(e->out, "lg_num((0.0f + number%d) + number%d)", a, b);
+        else
+            fprintf(e->out, "lg_num(number%d + number%d)", a, b);
+        break;
     case LC_SUB: fprintf(e->out, "lg_num(number%d - number%d)", a, b); break;
     case LC_MUL: fprintf(e->out, "lg_num(number%d * number%d)", a, b); break;
     case LC_DIV: fprintf(e->out, "lg_divide(run, number%d, number%d)", a, b); break;
@@ -162,7 +169,7 @@ static void statements(Emitter *e, int first, int loop)
             case LC_PRINT: line(e, "lg_print(run, value%d);", a); break;
             case LC_LOCAL: case LC_MAKE:
                 indent(e);
-                fputs(n->op == LC_LOCAL ? "(void)lg_local(run, frame, " : "lg_make(run, frame, ", e->out);
+                fputs(n->op == LC_LOCAL ? "lg_declare(run, frame, " : "lg_make(run, frame, ", e->out);
                 string_literal(e->out, n->text);
                 if (n->op == LC_MAKE) fprintf(e->out, ", value%d", a);
                 fputs(");\n", e->out);
@@ -245,7 +252,7 @@ static void procedure(Emitter *e, int index)
     }
     fputs("caller->depth + 1, ", e->out);
     string_literal(e->out, p->name);
-    fputs(" };\n", e->out);
+    fprintf(e->out, ", %d };\n", p->arity);
     line(e, "LgFrame *frame = &activation;");
     line(e, "(void)frame;");
     line(e, "(void)repcount;");
@@ -290,9 +297,9 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
     if (global_sites) {
         line(&e, "LgBinding globals[%d < LG_MAX_GLOBALS ? %d : LG_MAX_GLOBALS];",
              global_sites, global_sites);
-        line(&e, "LgFrame root = { NULL, globals, 0, sizeof globals / sizeof globals[0], 0, NULL };");
+        line(&e, "LgFrame root = { NULL, globals, 0, sizeof globals / sizeof globals[0], 0, NULL, 0 };");
     } else {
-        line(&e, "LgFrame root = { NULL, NULL, 0, 0, 0, NULL };");
+        line(&e, "LgFrame root = { NULL, NULL, 0, 0, 0, NULL, 0 };");
     }
     line(&e, "LgFrame *frame = &root;");
     line(&e, "const int repcount = -1;");
