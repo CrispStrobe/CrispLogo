@@ -5,7 +5,7 @@
 > inside host applications and in the browser, with Brickwright as its first
 > consumer. Scope and acceptance gates: [PLAN.md](PLAN.md) and the
 > [portable runtime and compiler roadmap](docs/CRISPLOGO-PLAN.md). The PicoCalc guide below describes the fork's curated device filesystem.
-> [Download the MIT example sources](docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip) or reproduce the ZIP with `./dist.sh`. The [provenance record](docs/EXAMPLE-PROVENANCE.md) identifies the included programs, the optional game and the upstream material removed.
+> [Download the MIT example sources](docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip) or reproduce the ZIP with `./dist.sh`. The [provenance record](docs/EXAMPLE-PROVENANCE.md) identifies the included programs, the optional game and the upstream material removed. [Download the verified restore image, Linux interpreter or browser interpreter](https://github.com/CrispStrobe/pico-logo/blob/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/README.md) with the checksums and notices for each package.
 
 ## Fork status — 2026-12-04
 
@@ -80,8 +80,7 @@ requests. Installed PWA caching and Safari still need qualification.
 
 ## Brickwright integration
 
-Brickwright pinned an earlier browser archive by hash. That archive predates the palette and random-generator notice review. The consumer can update its pin after the new package passes qualification
-([#2208](https://github.com/CrispStrobe/brickwright/pull/2208)). A Brickwright
+Brickwright pinned an earlier browser archive by hash. That archive predates the palette and random-generator notice review. The [replacement browser package](https://raw.githubusercontent.com/CrispStrobe/pico-logo/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/pico-logo-browser.tar.gz) passed all 13 scenarios in both Chromium and Firefox. Its SHA-256 is `7cd124859f71039d5f6695a5ad8d97f6550eb97d5330116021f739ea5397e540`. The consumer pin in [#2208](https://github.com/CrispStrobe/brickwright/pull/2208) still needs updating. A Brickwright
 Logo profile is not yet marked available. That still needs CL04: authored Logo
 in the Code tab, turtle output in the Controller, Run/Stop ownership,
 save/reopen and rendered checks.
