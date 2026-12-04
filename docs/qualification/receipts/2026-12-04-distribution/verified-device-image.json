@@ -1,0 +1,50 @@
+{
+  "source": "b0ebf8ade54665fcd9b4d14275eba2c3fdcff0c4",
+  "size": 110836,
+  "sha256": "a9f2ebc033372e0be3a4b99962c18bb17463ef034b62df8585205085bf3739a1",
+  "directories": {
+    "/": [
+      "ddemos",
+      "dgames",
+      "dnetwork",
+      "dsamples",
+      "dtools",
+      "fLICENSE",
+      "fpfs",
+      "fstartup"
+    ],
+    "/demos": [
+      "fgraphics",
+      "fsound"
+    ],
+    "/games": [
+      "fparcel"
+    ],
+    "/network": [
+      "fping"
+    ],
+    "/samples": [
+      "fhello",
+      "fsquare",
+      "fstars",
+      "fwebturtle"
+    ],
+    "/tools": [
+      "fmigrate"
+    ]
+  },
+  "files": {
+    "LICENSE": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e",
+    "demos/graphics": "70e0b9681a642895fcc12fd6fac495e065c1ab34d3a43dff361bed911875635b",
+    "demos/sound": "4aa8f6784b8cc71ac3589b8c13a3aafdb2d27f07cc79956faefe6adb4f0f9c4c",
+    "games/parcel": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+    "network/ping": "b79a8ec615b73895335dc59140e79c622d3fa72ad4b1a3232f37ed518b2099ac",
+    "pfs": "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b",
+    "samples/hello": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+    "samples/square": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79",
+    "samples/stars": "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e",
+    "samples/webturtle": "7216f22eab05a89e4bffc4c8d73c8cbde36c2835cd9c4ee43a08158fef1ca5c5",
+    "startup": "97019a7bcac0f2d469ce3223b5c9de85443573639693ce3bf695a7bb54f344ff",
+    "tools/migrate": "68529da0a9f06d10e8552514d70e0b5dface5d00b2057e9844a80fdbd4d84ea4"
+  }
+}

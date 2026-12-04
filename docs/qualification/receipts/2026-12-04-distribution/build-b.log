@@ -1,0 +1,16 @@
+{
+  "runtime": "/tmp/logo3720-browser/dist/rebuild",
+  "workDir": "/tmp/pico3720-wb-b",
+  "outputs": [
+    {
+      "path": "pico-logo.mjs",
+      "size": 28829,
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e"
+    },
+    {
+      "path": "pico-logo.wasm",
+      "size": 286768,
+      "sha256": "b36df445ee0949f1d36293a0ebaf02b48da13bf11d90ffcfb2a8b81bc8ead96c"
+    }
+  ]
+}

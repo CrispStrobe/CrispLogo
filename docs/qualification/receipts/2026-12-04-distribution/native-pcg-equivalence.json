@@ -1,0 +1,39 @@
+{
+  "old": "8e3953d8dd99d16bee66adb318ec99305beeec53",
+  "new": "b0ebf8ade54665fcd9b4d14275eba2c3fdcff0c4",
+  "compiler": "gcc -std=c11 -fPIC -shared -Wall -Werror",
+  "seeds": [
+    {
+      "seed": 0,
+      "draws": 16384,
+      "sha256_u32le": "94235cfba0dd21fdc3cffbe6b5d6925b96c029a2e585577e7c40f3fe9d712c3f"
+    },
+    {
+      "seed": 1,
+      "draws": 16384,
+      "sha256_u32le": "909e40b0dbf4f4736a7c37966c9d50d22acfd6109d298710a73c29f9b6761306"
+    },
+    {
+      "seed": 7,
+      "draws": 16384,
+      "sha256_u32le": "f698c296c15973b70682eb3678a73dbbc6b52865a42802e1880ce32798c68635"
+    },
+    {
+      "seed": 42,
+      "draws": 16384,
+      "sha256_u32le": "da921f66cc0b9a0659a7ecdb501b8971d46534c27556441a32d03a7cac15a614"
+    },
+    {
+      "seed": 2147483648,
+      "draws": 16384,
+      "sha256_u32le": "e732ee79d962326b67927b28cad42808b5429ece49ea2a198c30448607e02159"
+    },
+    {
+      "seed": 4294967295,
+      "draws": 16384,
+      "sha256_u32le": "6de5d9f4d460592fa81a5129656d5c580d47d51d5e2c413946c1acb621be251f"
+    }
+  ],
+  "total_compared_draws": 98304,
+  "default_device_sentinel_checked": true
+}
