@@ -34,9 +34,9 @@ class CompilerTests(unittest.TestCase):
     def compile_logo(self):
         return execute([COMPILER, self.source, "-o", self.generated], self.cwd)
 
-    def build(self, c_source, executable):
+    def build(self, c_source, executable, *flags):
         result = execute([CC, "-std=c99", "-pedantic-errors", "-Wall", "-Wextra", "-Werror",
-                          "-O2", c_source,
+                          "-O2", *flags, c_source,
                           "-lm", "-o", executable], self.moved)
         self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
 
@@ -49,14 +49,14 @@ class CompilerTests(unittest.TestCase):
         self.source.unlink()
         return moved_c
 
-    def differential(self, source, expected_stdout, status=0):
+    def differential(self, source, expected_stdout, status=0, *, flags=()):
         self.source.write_bytes(source.encode() if isinstance(source, str) else source)
         oracle = execute([ORACLE, self.source], self.cwd)
         self.assertEqual(oracle.returncode, status, (oracle.stdout, oracle.stderr))
         self.assertEqual(oracle.stdout, expected_stdout.encode())
         moved_c = self.generate()
         exe = self.moved / "program"
-        self.build(moved_c, exe)
+        self.build(moved_c, exe, *flags)
         moved_c.unlink()
         result = execute([exe], self.moved, env={**os.environ, "PATH": ""})
         self.assertEqual(result.stdout, oracle.stdout)
@@ -114,6 +114,38 @@ class CompilerTests(unittest.TestCase):
             'print [] = []\nprint [[]] = []\nprint [] = "x\nprint [a] = "a\n'
             'print [] = 0\nprint [] = "\n',
             "true\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\nfalse\n")
+
+    def test_computed_list_construction_and_splicing(self):
+        source = (FIXTURE.parent / "computed-lists.lgo").read_bytes()
+        expected = (FIXTURE.parent / "computed-lists.stdout").read_text()
+        self.differential(source, expected)
+
+    def test_computed_list_word_formatting_and_empty_locals(self):
+        self.differential(
+            'to values.p\nlocal "blank\nprint (LiSt "before :blank "after)\n'
+            'print (Se "before :blank "after)\nprint count (list " :blank)\nend\n'
+            'values.p\nprint item 1 list 1.234567 9\nprint equal? list 7 "008 [7 008]\n'
+            'print equal? item 1 list 7 "008 "007\n',
+            "before after\nbefore after\n1\n1.23456\ntrue\nfalse\n")
+
+    def test_list_reporter_arities_and_malformed_group_locations(self):
+        numbers = " ".join(str(i) for i in range(1, 17))
+        self.differential(f"print (sEntence {numbers})\n", numbers + "\n")
+        too_many = f"print (list {numbers} 17)\n"
+        self.refusal(too_many, 1, too_many.index("17") + 1)
+        self.refusal('to draw\nrepeat 1 [\n  print (se [a] [b]\n]\nend\n', 4, 1)
+        self.refusal('print list [one]\n', 1)
+
+    def test_lists_and_selected_words_survive_collection_in_nested_calls(self):
+        # A later input runs enough statements to collect before the caller
+        # has had a chance to bind its first input. Then keep only two ITEMs.
+        self.differential(
+            'to churn :n\nrepeat :n [make "trash (list repcount (se [r] repcount))]\n'
+            'output (list 5 6)\nend\nto collect.p\nlocal "trash\n'
+            'output (list (sentence 1 2) churn 400)\nend\nmake "held collect.p\n'
+            'make "firstword item 1 item 1 :held\nmake "sublist item 2 :held\n'
+            'make "held []\nmake "again churn 400\nprint :firstword\nprint :sublist\n',
+            "1\n5 6\n", flags=("-DLOGO_LIST_HEAP_BYTES=8192",))
 
     def test_list_mutation_and_computed_run_still_refused(self):
         # Each program is meaningful in the full interpreter. The immutable
