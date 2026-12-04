@@ -143,7 +143,7 @@ static const Builtin builtins[] = {
     {"listp", LC_LIST_P, 1, false}, {"list?", LC_LIST_P, 1, false},
     {"wordp", LC_WORD_P, 1, false}, {"word?", LC_WORD_P, 1, false},
     {"numberp", LC_NUMBER_P, 1, false}, {"number?", LC_NUMBER_P, 1, false},
-    {"count", LC_COUNT, 1, false},
+    {"count", LC_COUNT, 1, false}, {"item", LC_ITEM, 2, false},
     {"true", LC_WORD, 0, false}, {"false", LC_WORD, 0, false},
     {"print", LC_PRINT, 1, true}, {"pr", LC_PRINT, 1, true},
     {"localmake", LC_LOCALMAKE, 1, true},
@@ -202,8 +202,8 @@ static int call(Parser *p, bool command, unsigned depth, bool tail)
     int index = add_node(p, token, op);
     LcNode *node = &p->program->nodes[index];
     node->proc = callee;
-    // COUNT and EMPTY? name the authored reporter in their type diagnostics.
-    bool diagnostic_spelling = op == LC_COUNT || op == LC_EMPTY_P;
+    // These reporters include the authored spelling in their type diagnostics.
+    bool diagnostic_spelling = op == LC_COUNT || op == LC_EMPTY_P || op == LC_ITEM;
     copy_text(p, token, 0, !diagnostic_spelling, node->text);
     advance(p);
     if ((op == LC_STOP || op == LC_OUTPUT) && p->proc < 0)

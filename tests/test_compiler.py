@@ -457,6 +457,60 @@ int main(void) {
                 result = execute([exe], self.moved)
                 self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
 
+    def test_item_accepts_list_word_and_numeric_inputs(self):
+        self.differential((FIXTURE.parent / "item.lgo").read_bytes(),
+                          "2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n")
+
+    def test_item_input_and_boundary_errors(self):
+        cases = (
+            ('"zero "blue', "ItEm doesn't like zero as input"),
+            ('[] [a b]', "ItEm doesn't like [] as input"),
+            ('0.9 [a]', "ItEm doesn't like 0.9 as input"),
+            ('-1 "blue', "ItEm doesn't like -1 as input"),
+            ('1 []', "Too few items in []"),
+            ('3 [a b]', "Too few items in []"),
+            ('3 "AB', "Too few items in AB"),
+            ('3 12', "Too few items in 12"),
+            ('1 "', "Too few items in "),
+            ('1 :unset', "ItEm doesn't like  as input"),
+        )
+        for inputs, cause in cases:
+            with self.subTest(inputs=inputs):
+                source = f'to probe\nlocal "unset\n  print ItEm {inputs}\nend\nprobe\n'
+                result, oracle = self.differential(source, "", status=1)
+                self.assertEqual(oracle.stderr, f"{self.source}:5: {cause} in probe\n".encode())
+                self.assertEqual(result.stderr, f"{self.source}:3:9: {cause} in probe\n".encode())
+
+    def test_item_preserves_large_n_words_until_numeric_conversion(self):
+        # ITEM may return data that would overflow the interpreter's signed
+        # exponent accumulator only if a later reporter coerces it to a number.
+        setup = 'make "label item 1 [1n2147483648]\n'
+        self.differential(setup + 'print :label\nprint equal? :label [x]\n',
+                          "1n2147483648\nfalse\n")
+        for expression in ("number? :label", "equal? :label 0", "sum :label 0"):
+            with self.subTest(expression=expression):
+                self.source.write_text(setup + f'  print {expression}\n')
+                generated = self.generate()
+                executable = self.moved / "program"
+                self.build(generated, executable)
+                result = execute([executable], self.moved)
+                self.assertEqual((result.returncode, result.stdout), (1, b""))
+                self.assertEqual(result.stderr,
+                                 f"{self.source}:2:9: N exponent outside native integer range\n".encode())
+
+    def test_item_refuses_indices_outside_compiled_integer_range(self):
+        # The interpreter's direct float-to-int cast has no portable result here.
+        for index in ("2147483648", "product 1e35 1e35"):
+            with self.subTest(index=index):
+                self.source.write_text(f'print item {index} "blue\n')
+                generated = self.generate()
+                executable = self.moved / "program"
+                self.build(generated, executable)
+                result = execute([executable], self.moved)
+                self.assertEqual((result.returncode, result.stdout), (1, b""))
+                self.assertEqual(result.stderr,
+                                 f"{self.source}:1:7: ITEM index outside compiled integer range\n".encode())
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

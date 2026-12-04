@@ -264,7 +264,7 @@ LG_INLINE bool lg_digit(char c) { return c >= '0' && c <= '9'; }
 
 // Gate strtof on the interpreter's decimal grammar. Negative-exponent N words
 // use a sequence of binary32 divisions, as in core/value.c.
-LG_INLINE bool lg_as_number(LgValue v, float *out)
+LG_INLINE bool lg_as_number(LgRun *run, LgValue v, float *out)
 {
     if (v.kind == LG_NUMBER) { *out = v.as.number; return true; }
     if (v.kind != LG_WORD) return false;
@@ -283,15 +283,21 @@ LG_INLINE bool lg_as_number(LgValue v, float *out)
         p++;
         if (!negative_exp && (*p == '+' || *p == '-')) p++;
         if (!lg_digit(*p)) return false;
-        unsigned exp = 0;
-        while (lg_digit(*p)) {
-            if (exp < 45) exp = exp * 10 + (unsigned)(*p - '0');
-            p++;
-        }
+        const char *exponent = p;
+        while (lg_digit(*p)) p++;
         if (*p) return false;
         if (negative_exp) {
+            // A literal list can contain arbitrary words. After ITEM extracts
+            // one, the interpreter would accumulate its N exponent in an int.
+            int exp = 0;
+            for (; exponent != p; ++exponent) {
+                int digit = *exponent - '0';
+                if (exp > (INT_MAX - digit) / 10)
+                    lg_fail(run, "N exponent outside native integer range");
+                exp = exp * 10 + digit;
+            }
             float result = strtof(s, NULL);
-            for (unsigned i = 0; i < exp && i < 45; i++) result /= 10.0f;
+            for (int i = 0; i < exp && i < 45; i++) result /= 10.0f;
             *out = result;
             return true;
         }
@@ -305,7 +311,7 @@ LG_INLINE float lg_numeric(LgRun *run, const char *op, LgValue v)
 {
     char buf[LG_TEXT_CAPACITY];
     float n;
-    if (!lg_as_number(v, &n)) {
+    if (!lg_as_number(run, v, &n)) {
         const char *text = lg_text(v, buf);
         if (!op) lg_fail(run, "I don't know what to do with %s", text);
         lg_fail(run, "%s doesn't like %s as input", op, text);
@@ -341,20 +347,21 @@ LG_INLINE bool lg_same_list(const LgValue *a, const LgValue *b)
 }
 #endif
 
-LG_INLINE bool lg_equal(LgValue a, LgValue b)
+LG_INLINE bool lg_equal(LgRun *run, LgValue a, LgValue b)
 {
 #ifdef LOGO_LITERAL_LISTS
     if (a.kind == LG_LIST && b.kind == LG_LIST) return lg_same_list(a.as.list, b.as.list);
 #endif
     if (a.kind == LG_WORD && b.kind == LG_WORD) return lg_same_word(a.as.word, b.as.word);
+    if (a.kind != LG_NUMBER && b.kind != LG_NUMBER) return false;
     float left, right;
-    return lg_as_number(a, &left) && lg_as_number(b, &right) && left == right;
+    return lg_as_number(run, a, &left) && lg_as_number(run, b, &right) && left == right;
 }
 
-LG_INLINE bool lg_number_p(LgValue value)
+LG_INLINE bool lg_number_p(LgRun *run, LgValue value)
 {
     float number;
-    return lg_as_number(value, &number);
+    return lg_as_number(run, value, &number);
 }
 
 LG_INLINE bool lg_empty_p(LgRun *run, const char *op, LgValue value)
@@ -379,6 +386,38 @@ LG_INLINE size_t lg_length(LgRun *run, const char *op, LgValue value)
     }
     lg_fail(run, "%s doesn't like  as input", op);
     return 0;
+}
+
+LG_INLINE LgValue lg_item(LgRun *run, const char *op, LgValue position, LgValue object)
+{
+    char buf[LG_TEXT_CAPACITY];
+    float n = lg_numeric(run, op, position);
+    // Match the file interpreter's truncation wherever its cast is defined.
+    if (!isfinite(n) || (double)n > (double)INT_MAX || (double)n < (double)INT_MIN)
+        lg_fail(run, "ITEM index outside compiled integer range");
+    int index = (int)n;
+    if (index < 1) lg_fail(run, "%s doesn't like %s as input", op, lg_text(position, buf));
+    if (object.kind == LG_LIST) {
+        const LgValue *item = object.as.list;
+        while (index > 1 && item->kind != LG_NO_OUTPUT) { --index; ++item; }
+        if (item->kind == LG_NO_OUTPUT) lg_fail(run, "Too few items in []");
+        return *item;
+    }
+    if (object.kind != LG_WORD && object.kind != LG_NUMBER)
+        lg_fail(run, "%s doesn't like %s as input", op, lg_text(object, buf));
+    const char *word = lg_text(object, buf);
+    if ((size_t)index > strlen(word)) lg_fail(run, "Too few items in %s", word);
+    // All source words and formatted numbers in this profile are printable
+    // ASCII. Each selected character must outlive this call and its frame.
+    static const char letters[][2] = {
+        " ", "!", "\"", "#", "$", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/",
+        "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ":", ";", "<", "=", ">", "?",
+        "@", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O",
+        "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "[", "\\", "]", "^", "_",
+        "`", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o",
+        "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "{", "|", "}", "~",
+    };
+    return lg_word(letters[(unsigned char)word[index - 1] - ' ']);
 }
 
 LG_INLINE LgValue lg_divide(LgRun *run, float a, float b)
