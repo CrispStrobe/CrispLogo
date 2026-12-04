@@ -15,6 +15,8 @@ Reviewed against Blair Leduc's [upstream tree](https://github.com/BlairLeduc/pic
 
 These deletions apply to the checked-in tree. Git history, old references and third-party repositories retain their original objects. Performance measurements and historical test receipts record what upstream actually ran. A named game in a report does not place that game in an artifact.
 
+[Download the twelve-file source ZIP](https://github.com/CrispStrobe/pico-logo/raw/e9d284a3978a0e409a48021cea8bb288d7656127/docs/qualification/receipts/2026-12-04-example-sources/pico-logo-example-sources.zip) or inspect [the exact sources and hashes](https://github.com/CrispStrobe/pico-logo/blob/e9d284a3978a0e409a48021cea8bb288d7656127/docs/qualification/receipts/2026-12-04-example-sources/manifest.json). The ZIP contains the eleven admitted Logo files and their MIT license in device-relative directories. Its SHA-256 is `613e94f4365338f5bfa51b74ecda1c7ae78150a4729f20666805a50f72446324`.
+
 ## Which source programs may ship
 
 | Files | Origin and distribution |
@@ -41,7 +43,7 @@ Upstream authorship and MIT attribution support admitting the identified first-p
 
 ## Games removed before this fork
 
-**Turtle Trails** is the most promising upstream game for a permissive edition. Its [design](turtle-trails-design.md) records an original garden map, title, characters and audiovisual assets for a maze-painting game. The graphics live in the Logo code. The proposed `garden.bmp` was never shipped. [The early, pre-tile program](https://github.com/BlairLeduc/pico-logo/blob/7cca284a2ca9d4077c9bc099c685099558b45d3d/logo/games/trails) uses a sprite-row format that today's `putsh` rejects. [The final upstream program](https://github.com/BlairLeduc/pico-logo/blob/06e997e8f35ec297c77f748ed2239319a6ce7b99/logo/games/trails) depends on removed tile primitives. Retain Blair Leduc's MIT notice in any source adaptation and qualify the port before adding it to an image.
+**Turtle Trails** is the most promising upstream game for a permissive edition. Its [design](turtle-trails-design.md) records an original garden map, title, characters and audiovisual assets for a maze-painting game. The graphics live in the Logo code. The proposed `garden.bmp` was never shipped. [The early, pre-tile program](https://github.com/BlairLeduc/pico-logo/blob/7cca284a2ca9d4077c9bc099c685099558b45d3d/logo/games/trails) uses a sprite-row format that today's `putsh` rejects. [The final upstream program](https://github.com/BlairLeduc/pico-logo/blob/06e997e8f35ec297c77f748ed2239319a6ce7b99/logo/games/trails) depends on removed tile primitives. [PR #13](https://github.com/CrispStrobe/pico-logo/pull/13) adapts the pre-tile program and preserves its source attribution. Its asset and gameplay qualification is separate from the twelve-file image.
 
 **Checkpoint Run** also aimed for original maps, sounds and art, drawing on the play pattern of Rally-X. The [design and withdrawal record](checkpoint-run-design.md) and [early source](https://github.com/BlairLeduc/pico-logo/blob/7cca284a2ca9d4077c9bc099c685099558b45d3d/logo/games/checkrun) leave release and implementation questions open. Galaxian and Space Invaders were explicit arcade recreations. None of these three ships here.
 
