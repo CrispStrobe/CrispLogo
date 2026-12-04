@@ -1,0 +1,1200 @@
+﻿2026-12-03T22:36:52.1522058Z Current runner version: '2.338.2'
+2026-12-03T22:36:52.1545893Z ##[group]Runner Image Provisioner
+2026-12-03T22:36:52.1546681Z Hosted Compute Agent
+2026-12-03T22:36:52.1547333Z Version: 20261111.635
+2026-12-03T22:36:52.1547908Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T22:36:52.1548555Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T22:36:52.1549225Z Worker ID: {f42e9a44-6f74-4784-aecd-82cfbfac929c}
+2026-12-03T22:36:52.1549871Z Region: westus2
+2026-12-03T22:36:52.1550394Z Cloud: Azure
+2026-12-03T22:36:52.1550893Z ##[endgroup]
+2026-12-03T22:36:52.1552533Z ##[group]Operating System
+2026-12-03T22:36:52.1553148Z Ubuntu
+2026-12-03T22:36:52.1553619Z 26.04.1
+2026-12-03T22:36:52.1554148Z LTS
+2026-12-03T22:36:52.1554628Z ##[endgroup]
+2026-12-03T22:36:52.1555331Z ##[group]Runner Image
+2026-12-03T22:36:52.1555906Z Image: ubuntu-26.04
+2026-12-03T22:36:52.1556411Z Version: 20261129.15.1
+2026-12-03T22:36:52.1557613Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T22:36:52.1558974Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-03T22:36:52.1559849Z ##[endgroup]
+2026-12-03T22:36:52.1560984Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T22:36:52.1562911Z Contents: read
+2026-12-03T22:36:52.1563448Z Metadata: read
+2026-12-03T22:36:52.1563973Z Packages: read
+2026-12-03T22:36:52.1564508Z ##[endgroup]
+2026-12-03T22:36:52.1566755Z Secret source: Actions
+2026-12-03T22:36:52.1567673Z Cache mode: write
+2026-12-03T22:36:52.1568299Z Prepare workflow directory
+2026-12-03T22:36:52.1920079Z Prepare all required actions
+2026-12-03T22:36:52.2013073Z Getting action download info
+2026-12-03T22:36:52.6279758Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-03T22:36:52.8029536Z Complete job name: Firmware (pico2w)
+2026-12-03T22:36:52.8980274Z ##[group]Run actions/checkout@v7
+2026-12-03T22:36:52.8981325Z with:
+2026-12-03T22:36:52.8981877Z   repository: CrispStrobe/pico-logo
+2026-12-03T22:36:52.8986352Z   token: ***
+2026-12-03T22:36:52.8986845Z   ssh-strict: true
+2026-12-03T22:36:52.8987362Z   ssh-user: git
+2026-12-03T22:36:52.8987900Z   persist-credentials: true
+2026-12-03T22:36:52.8988467Z   clean: true
+2026-12-03T22:36:52.8989005Z   sparse-checkout-cone-mode: true
+2026-12-03T22:36:52.8989621Z   fetch-depth: 1
+2026-12-03T22:36:52.8990128Z   fetch-tags: false
+2026-12-03T22:36:52.8990654Z   show-progress: true
+2026-12-03T22:36:52.8991183Z   lfs: false
+2026-12-03T22:36:52.8991680Z   submodules: false
+2026-12-03T22:36:52.8992216Z   set-safe-directory: true
+2026-12-03T22:36:52.8992831Z   allow-unsafe-pr-checkout: false
+2026-12-03T22:36:52.8994106Z ##[endgroup]
+2026-12-03T22:36:53.1261397Z Syncing repository: CrispStrobe/pico-logo
+2026-12-03T22:36:53.1266256Z ##[group]Getting Git version info
+2026-12-03T22:36:53.1268235Z Working directory is '/home/runner/work/pico-logo/pico-logo'
+2026-12-03T22:36:53.1270743Z [command]/usr/bin/git version
+2026-12-03T22:36:53.1280939Z git version 2.56.1
+2026-12-03T22:36:53.1304427Z ##[endgroup]
+2026-12-03T22:36:53.1315774Z Temporarily overriding HOME='/home/runner/work/_temp/26a24191-7c48-41a8-9b58-2cc357da3c74' before making global git config changes
+2026-12-03T22:36:53.1318971Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:36:53.1322920Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pico-logo/pico-logo
+2026-12-03T22:36:53.1388594Z Deleting the contents of '/home/runner/work/pico-logo/pico-logo'
+2026-12-03T22:36:53.1391584Z ##[group]Determining repository object format
+2026-12-03T22:36:53.1394216Z ##[endgroup]
+2026-12-03T22:36:53.1396704Z ##[group]Initializing the repository
+2026-12-03T22:36:53.1398807Z [command]/usr/bin/git init /home/runner/work/pico-logo/pico-logo
+2026-12-03T22:36:53.1482755Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T22:36:53.1484894Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T22:36:53.1487811Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T22:36:53.1489127Z hint: call:
+2026-12-03T22:36:53.1490077Z hint:
+2026-12-03T22:36:53.1491359Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T22:36:53.1492433Z hint:
+2026-12-03T22:36:53.1493745Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T22:36:53.1495410Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T22:36:53.1496594Z hint:
+2026-12-03T22:36:53.1497643Z hint: 	git branch -m <name>
+2026-12-03T22:36:53.1499124Z hint:
+2026-12-03T22:36:53.1500200Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T22:36:53.1501264Z Initialized empty Git repository in /home/runner/work/pico-logo/pico-logo/.git/
+2026-12-03T22:36:53.1505633Z [command]/usr/bin/git remote add origin https://github.com/CrispStrobe/pico-logo
+2026-12-03T22:36:53.1549317Z ##[endgroup]
+2026-12-03T22:36:53.1550269Z ##[group]Disabling automatic garbage collection
+2026-12-03T22:36:53.1552234Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T22:36:53.1596752Z ##[endgroup]
+2026-12-03T22:36:53.1598850Z ##[group]Setting up auth
+2026-12-03T22:36:53.1600307Z Removing SSH command configuration
+2026-12-03T22:36:53.1602478Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:36:53.1625102Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:36:53.2011138Z Removing HTTP extra header
+2026-12-03T22:36:53.2016458Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:36:53.2057817Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:36:53.2319550Z Removing includeIf entries pointing to credentials config files
+2026-12-03T22:36:53.2326548Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:36:53.2368595Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:36:53.2595405Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ccdeb194-d904-4fec-8675-716bad867328.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T22:36:53.2633084Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path /home/runner/work/_temp/git-credentials-ccdeb194-d904-4fec-8675-716bad867328.config
+2026-12-03T22:36:53.2662797Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ccdeb194-d904-4fec-8675-716bad867328.config
+2026-12-03T22:36:53.2697514Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ccdeb194-d904-4fec-8675-716bad867328.config
+2026-12-03T22:36:53.2729068Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ccdeb194-d904-4fec-8675-716bad867328.config
+2026-12-03T22:36:53.2753174Z ##[endgroup]
+2026-12-03T22:36:53.2755173Z ##[group]Fetching the repository
+2026-12-03T22:36:53.2761231Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a56560a1db98e47e339d389beab37c5c9c37ff0c:refs/remotes/pull/5/merge
+2026-12-03T22:36:54.2490598Z From https://github.com/CrispStrobe/pico-logo
+2026-12-03T22:36:54.2493889Z  * [new ref]         a56560a1db98e47e339d389beab37c5c9c37ff0c -> pull/5/merge
+2026-12-03T22:36:54.2500547Z ##[endgroup]
+2026-12-03T22:36:54.2503058Z ##[group]Determining the checkout info
+2026-12-03T22:36:54.2506513Z ##[endgroup]
+2026-12-03T22:36:54.2507571Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T22:36:54.2546960Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T22:36:54.2574186Z ##[group]Checking out the ref
+2026-12-03T22:36:54.2576664Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/5/merge
+2026-12-03T22:36:54.3207616Z Note: switching to 'refs/remotes/pull/5/merge'.
+2026-12-03T22:36:54.3209300Z 
+2026-12-03T22:36:54.3210624Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T22:36:54.3213369Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T22:36:54.3215589Z state without impacting any branches by switching back to a branch.
+2026-12-03T22:36:54.3217195Z 
+2026-12-03T22:36:54.3218165Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T22:36:54.3220028Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T22:36:54.3221087Z 
+2026-12-03T22:36:54.3221553Z   git switch -c <new-branch-name>
+2026-12-03T22:36:54.3222246Z 
+2026-12-03T22:36:54.3222748Z Or undo this operation with:
+2026-12-03T22:36:54.3223629Z 
+2026-12-03T22:36:54.3224161Z   git switch -
+2026-12-03T22:36:54.3225048Z 
+2026-12-03T22:36:54.3226053Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T22:36:54.3227413Z 
+2026-12-03T22:36:54.3229147Z HEAD is now at a56560a Merge 7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4 into 7d003e4c94a6b28f3afb0c526c623d51e3ba6b91
+2026-12-03T22:36:54.3234266Z ##[endgroup]
+2026-12-03T22:36:54.3264647Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T22:36:54.3287161Z a56560a1db98e47e339d389beab37c5c9c37ff0c
+2026-12-03T22:36:54.3702167Z ##[group]Run actions/checkout@v7
+2026-12-03T22:36:54.3703271Z with:
+2026-12-03T22:36:54.3704158Z   repository: raspberrypi/pico-sdk
+2026-12-03T22:36:54.3705521Z   ref: 2.3.0
+2026-12-03T22:36:54.3706370Z   path: pico-sdk
+2026-12-03T22:36:54.3707318Z   submodules: recursive
+2026-12-03T22:36:54.3716067Z   token: ***
+2026-12-03T22:36:54.3716949Z   ssh-strict: true
+2026-12-03T22:36:54.3717850Z   ssh-user: git
+2026-12-03T22:36:54.3718766Z   persist-credentials: true
+2026-12-03T22:36:54.3719781Z   clean: true
+2026-12-03T22:36:54.3720704Z   sparse-checkout-cone-mode: true
+2026-12-03T22:36:54.3721797Z   fetch-depth: 1
+2026-12-03T22:36:54.3722681Z   fetch-tags: false
+2026-12-03T22:36:54.3723610Z   show-progress: true
+2026-12-03T22:36:54.3724530Z   lfs: false
+2026-12-03T22:36:54.3725468Z   set-safe-directory: true
+2026-12-03T22:36:54.3726526Z   allow-unsafe-pr-checkout: false
+2026-12-03T22:36:54.3727596Z ##[endgroup]
+2026-12-03T22:36:54.4646239Z Syncing repository: raspberrypi/pico-sdk
+2026-12-03T22:36:54.4657750Z ##[group]Getting Git version info
+2026-12-03T22:36:54.4659588Z Working directory is '/home/runner/work/pico-logo/pico-logo/pico-sdk'
+2026-12-03T22:36:54.4699706Z [command]/usr/bin/git version
+2026-12-03T22:36:54.4748263Z git version 2.56.1
+2026-12-03T22:36:54.4782495Z ##[endgroup]
+2026-12-03T22:36:54.4798068Z Temporarily overriding HOME='/home/runner/work/_temp/63e5b465-b799-487f-a595-961ce52d9e9d' before making global git config changes
+2026-12-03T22:36:54.4821580Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:36:54.4832118Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pico-logo/pico-logo/pico-sdk
+2026-12-03T22:36:54.4848784Z ##[group]Determining repository object format
+2026-12-03T22:36:54.7331651Z ##[endgroup]
+2026-12-03T22:36:54.7334592Z ##[group]Initializing the repository
+2026-12-03T22:36:54.7342691Z [command]/usr/bin/git init /home/runner/work/pico-logo/pico-logo/pico-sdk
+2026-12-03T22:36:54.7391428Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T22:36:54.7406680Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T22:36:54.7416796Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T22:36:54.7420814Z hint: call:
+2026-12-03T22:36:54.7422731Z hint:
+2026-12-03T22:36:54.7424953Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T22:36:54.7431402Z hint:
+2026-12-03T22:36:54.7433726Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T22:36:54.7437341Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T22:36:54.7440103Z hint:
+2026-12-03T22:36:54.7441640Z hint: 	git branch -m <name>
+2026-12-03T22:36:54.7443298Z hint:
+2026-12-03T22:36:54.7445999Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T22:36:54.7450063Z Initialized empty Git repository in /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/
+2026-12-03T22:36:54.7456465Z [command]/usr/bin/git remote add origin https://github.com/raspberrypi/pico-sdk
+2026-12-03T22:36:54.7478317Z ##[endgroup]
+2026-12-03T22:36:54.7481150Z ##[group]Disabling automatic garbage collection
+2026-12-03T22:36:54.7483793Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T22:36:54.7528428Z ##[endgroup]
+2026-12-03T22:36:54.7530879Z ##[group]Setting up auth
+2026-12-03T22:36:54.7533098Z Removing SSH command configuration
+2026-12-03T22:36:54.7537039Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:36:54.7572033Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:36:54.7817985Z Removing HTTP extra header
+2026-12-03T22:36:54.7825579Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:36:54.7862956Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:36:54.8083649Z Removing includeIf entries pointing to credentials config files
+2026-12-03T22:36:54.8088198Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:36:54.8121833Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:36:54.8336367Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T22:36:54.8370892Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git.path /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:36:54.8398435Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:36:54.8426602Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/pico-sdk/.git.path /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:36:54.8455609Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/pico-sdk/.git/worktrees/*.path /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:36:54.8479881Z ##[endgroup]
+2026-12-03T22:36:54.8482244Z ##[group]Fetching the repository
+2026-12-03T22:36:54.8488628Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/2.3.0*:refs/remotes/origin/2.3.0* +refs/tags/2.3.0*:refs/tags/2.3.0*
+2026-12-03T22:36:55.7281101Z From https://github.com/raspberrypi/pico-sdk
+2026-12-03T22:36:55.7281622Z  * [new tag]         2.3.0      -> 2.3.0
+2026-12-03T22:36:55.7284828Z ##[endgroup]
+2026-12-03T22:36:55.7285358Z ##[group]Determining the checkout info
+2026-12-03T22:36:55.7291224Z [command]/usr/bin/git branch --list --remote origin/2.3.0
+2026-12-03T22:36:55.7323876Z [command]/usr/bin/git tag --list 2.3.0
+2026-12-03T22:36:55.7346743Z 2.3.0
+2026-12-03T22:36:55.7350795Z ##[endgroup]
+2026-12-03T22:36:55.7354558Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T22:36:55.7390191Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T22:36:55.7414904Z ##[group]Checking out the ref
+2026-12-03T22:36:55.7418017Z [command]/usr/bin/git checkout --progress --force refs/tags/2.3.0
+2026-12-03T22:36:55.8241575Z Note: switching to 'refs/tags/2.3.0'.
+2026-12-03T22:36:55.8241987Z 
+2026-12-03T22:36:55.8242367Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T22:36:55.8243278Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T22:36:55.8244067Z state without impacting any branches by switching back to a branch.
+2026-12-03T22:36:55.8244535Z 
+2026-12-03T22:36:55.8245049Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T22:36:55.8245945Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T22:36:55.8252360Z 
+2026-12-03T22:36:55.8252632Z   git switch -c <new-branch-name>
+2026-12-03T22:36:55.8252987Z 
+2026-12-03T22:36:55.8253171Z Or undo this operation with:
+2026-12-03T22:36:55.8253358Z 
+2026-12-03T22:36:55.8253452Z   git switch -
+2026-12-03T22:36:55.8253574Z 
+2026-12-03T22:36:55.8253794Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T22:36:55.8254085Z 
+2026-12-03T22:36:55.8254199Z HEAD is now at 98a542c SDK 2.3.0 Release
+2026-12-03T22:36:55.8255253Z ##[endgroup]
+2026-12-03T22:36:55.8255644Z ##[group]Setting up auth for fetching submodules
+2026-12-03T22:36:55.8260390Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T22:36:55.8300510Z [command]/usr/bin/git config --global include.path /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:36:55.8334539Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2026-12-03T22:36:55.8363345Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2026-12-03T22:36:55.8391272Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-154636388@github.com:
+2026-12-03T22:36:55.8416341Z ##[endgroup]
+2026-12-03T22:36:55.8417225Z ##[group]Fetching submodules
+2026-12-03T22:36:55.8419259Z [command]/usr/bin/git submodule sync --recursive
+2026-12-03T22:36:55.8653172Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+2026-12-03T22:36:55.8883336Z Submodule 'lib/btstack' (https://github.com/bluekitchen/btstack.git) registered for path 'lib/btstack'
+2026-12-03T22:36:55.8886800Z Submodule 'lib/cyw43-driver' (https://github.com/georgerobotics/cyw43-driver.git) registered for path 'lib/cyw43-driver'
+2026-12-03T22:36:55.8891446Z Submodule 'lib/lwip' (https://github.com/lwip-tcpip/lwip.git) registered for path 'lib/lwip'
+2026-12-03T22:36:55.8896178Z Submodule 'lib/mbedtls' (https://github.com/Mbed-TLS/mbedtls.git) registered for path 'lib/mbedtls'
+2026-12-03T22:36:55.8900625Z Submodule 'tinyusb' (https://github.com/hathach/tinyusb.git) registered for path 'lib/tinyusb'
+2026-12-03T22:36:55.8928587Z Cloning into '/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/btstack'...
+2026-12-03T22:36:58.8467220Z Cloning into '/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/cyw43-driver'...
+2026-12-03T22:36:59.5180709Z Cloning into '/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/lwip'...
+2026-12-03T22:36:59.9165441Z Cloning into '/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls'...
+2026-12-03T22:37:00.3136969Z Cloning into '/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/tinyusb'...
+2026-12-03T22:37:02.5711419Z From https://github.com/bluekitchen/btstack
+2026-12-03T22:37:02.5712269Z  * branch            075a0780f0fad7ff67d58ac19f46e8953656a752 -> FETCH_HEAD
+2026-12-03T22:37:03.1787503Z Submodule path 'lib/btstack': checked out '075a0780f0fad7ff67d58ac19f46e8953656a752'
+2026-12-03T22:37:04.2658154Z From https://github.com/georgerobotics/cyw43-driver
+2026-12-03T22:37:04.2658717Z  * branch            055d64274b014dd7b1c2fc94d26e8a18face7124 -> FETCH_HEAD
+2026-12-03T22:37:04.3019841Z Submodule path 'lib/cyw43-driver': checked out '055d64274b014dd7b1c2fc94d26e8a18face7124'
+2026-12-03T22:37:05.3251498Z From https://github.com/lwip-tcpip/lwip
+2026-12-03T22:37:05.3252405Z  * branch            77dcd25a72509eb83f72b033d219b1d40cd8eb95 -> FETCH_HEAD
+2026-12-03T22:37:05.3749466Z Submodule path 'lib/lwip': checked out '77dcd25a72509eb83f72b033d219b1d40cd8eb95'
+2026-12-03T22:37:06.8367218Z From https://github.com/Mbed-TLS/mbedtls
+2026-12-03T22:37:06.8367982Z  * branch            0bebf8b8c7f07abe3571ded48a11aa907a1ffb20 -> FETCH_HEAD
+2026-12-03T22:37:06.9645623Z Submodule path 'lib/mbedtls': checked out '0bebf8b8c7f07abe3571ded48a11aa907a1ffb20'
+2026-12-03T22:37:06.9665162Z Submodule 'framework' (https://github.com/Mbed-TLS/mbedtls-framework) registered for path 'lib/mbedtls/framework'
+2026-12-03T22:37:06.9689958Z Cloning into '/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/framework'...
+2026-12-03T22:37:08.4767590Z From https://github.com/Mbed-TLS/mbedtls-framework
+2026-12-03T22:37:08.4768452Z  * branch            dff9da04438d712f7647fd995bc90fadd0c0e2ce -> FETCH_HEAD
+2026-12-03T22:37:08.5149915Z Submodule path 'lib/mbedtls/framework': checked out 'dff9da04438d712f7647fd995bc90fadd0c0e2ce'
+2026-12-03T22:37:09.7198454Z From https://github.com/hathach/tinyusb
+2026-12-03T22:37:09.7199346Z  * branch            86ad6e56c1700e85f1c5678607a762cfe3aa2f47 -> FETCH_HEAD
+2026-12-03T22:37:09.8587464Z Submodule path 'lib/tinyusb': checked out '86ad6e56c1700e85f1c5678607a762cfe3aa2f47'
+2026-12-03T22:37:09.8620154Z [command]/usr/bin/git submodule foreach --recursive git config --local gc.auto 0
+2026-12-03T22:37:09.8841918Z Entering 'lib/btstack'
+2026-12-03T22:37:09.8885141Z Entering 'lib/cyw43-driver'
+2026-12-03T22:37:09.8917025Z Entering 'lib/lwip'
+2026-12-03T22:37:09.8949677Z Entering 'lib/mbedtls'
+2026-12-03T22:37:09.8980787Z Entering 'lib/mbedtls/framework'
+2026-12-03T22:37:09.9014526Z Entering 'lib/tinyusb'
+2026-12-03T22:37:09.9055538Z ##[endgroup]
+2026-12-03T22:37:09.9056172Z ##[group]Persisting credentials for submodules
+2026-12-03T22:37:09.9062525Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :"
+2026-12-03T22:37:09.9283996Z Entering 'lib/btstack'
+2026-12-03T22:37:09.9330132Z Entering 'lib/cyw43-driver'
+2026-12-03T22:37:09.9370390Z Entering 'lib/lwip'
+2026-12-03T22:37:09.9408083Z Entering 'lib/mbedtls'
+2026-12-03T22:37:09.9443831Z Entering 'lib/mbedtls/framework'
+2026-12-03T22:37:09.9486066Z Entering 'lib/tinyusb'
+2026-12-03T22:37:09.9536765Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:37:09.9755356Z Entering 'lib/btstack'
+2026-12-03T22:37:09.9770937Z file:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/btstack/config	remote.origin.url
+2026-12-03T22:37:09.9792340Z Entering 'lib/cyw43-driver'
+2026-12-03T22:37:09.9809951Z file:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/cyw43-driver/config	remote.origin.url
+2026-12-03T22:37:09.9825264Z Entering 'lib/lwip'
+2026-12-03T22:37:09.9841681Z file:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/lwip/config	remote.origin.url
+2026-12-03T22:37:09.9856884Z Entering 'lib/mbedtls'
+2026-12-03T22:37:09.9873390Z file:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/config	remote.origin.url
+2026-12-03T22:37:09.9888253Z Entering 'lib/mbedtls/framework'
+2026-12-03T22:37:09.9905085Z file:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/modules/framework/config	remote.origin.url
+2026-12-03T22:37:09.9921814Z Entering 'lib/tinyusb'
+2026-12-03T22:37:09.9938709Z file:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/tinyusb/config	remote.origin.url
+2026-12-03T22:37:09.9971296Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/btstack/config includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/btstack.path /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:37:10.0010445Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/btstack/config includeIf.gitdir:/github/workspace/pico-sdk/.git/modules/lib/btstack.path /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:37:10.0043932Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/cyw43-driver/config includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/cyw43-driver.path /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:37:10.0139381Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/cyw43-driver/config includeIf.gitdir:/github/workspace/pico-sdk/.git/modules/lib/cyw43-driver.path /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:37:10.0172391Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/lwip/config includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/lwip.path /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:37:10.0202660Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/lwip/config includeIf.gitdir:/github/workspace/pico-sdk/.git/modules/lib/lwip.path /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:37:10.0230953Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/config includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls.path /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:37:10.0259774Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/config includeIf.gitdir:/github/workspace/pico-sdk/.git/modules/lib/mbedtls.path /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:37:10.0289006Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/modules/framework/config includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/modules/framework.path /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:37:10.0328444Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/modules/framework/config includeIf.gitdir:/github/workspace/pico-sdk/.git/modules/lib/mbedtls/modules/framework.path /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:37:10.0349336Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/tinyusb/config includeIf.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/tinyusb.path /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:37:10.0376504Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/tinyusb/config includeIf.gitdir:/github/workspace/pico-sdk/.git/modules/tinyusb.path /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:37:10.0403547Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'
+2026-12-03T22:37:10.0619578Z Entering 'lib/btstack'
+2026-12-03T22:37:10.0661491Z Entering 'lib/cyw43-driver'
+2026-12-03T22:37:10.0696447Z Entering 'lib/lwip'
+2026-12-03T22:37:10.0731062Z Entering 'lib/mbedtls'
+2026-12-03T22:37:10.0764007Z Entering 'lib/mbedtls/framework'
+2026-12-03T22:37:10.0799339Z Entering 'lib/tinyusb'
+2026-12-03T22:37:10.0845395Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'org-154636388@github.com:'
+2026-12-03T22:37:10.1060002Z Entering 'lib/btstack'
+2026-12-03T22:37:10.1100196Z Entering 'lib/cyw43-driver'
+2026-12-03T22:37:10.1133680Z Entering 'lib/lwip'
+2026-12-03T22:37:10.1167712Z Entering 'lib/mbedtls'
+2026-12-03T22:37:10.1200026Z Entering 'lib/mbedtls/framework'
+2026-12-03T22:37:10.1234534Z Entering 'lib/tinyusb'
+2026-12-03T22:37:10.1278042Z ##[endgroup]
+2026-12-03T22:37:10.1318633Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T22:37:10.1341396Z 98a542c1a62fb549ffb5d66a3e5892b06276b670
+2026-12-03T22:37:10.1469138Z ##[group]Run sudo apt-get update
+2026-12-03T22:37:10.1469558Z [36;1msudo apt-get update[0m
+2026-12-03T22:37:10.1470041Z [36;1msudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi ninja-build[0m
+2026-12-03T22:37:10.1496371Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:37:10.1496649Z ##[endgroup]
+2026-12-03T22:37:10.2171570Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T22:37:10.2466153Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-03T22:37:10.2496118Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-03T22:37:10.2502407Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-03T22:37:10.2535883Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-03T22:37:10.2559183Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-03T22:37:10.2789219Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [195 kB]
+2026-12-03T22:37:10.2996878Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [939 kB]
+2026-12-03T22:37:10.3028846Z Get:16 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [180 kB]
+2026-12-03T22:37:10.3161610Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [209 kB]
+2026-12-03T22:37:10.3176086Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [435 kB]
+2026-12-03T22:37:10.3186373Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [140 kB]
+2026-12-03T22:37:10.3225947Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [662 kB]
+2026-12-03T22:37:10.3245215Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [136 kB]
+2026-12-03T22:37:10.3262645Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [29.7 kB]
+2026-12-03T22:37:10.3273002Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+2026-12-03T22:37:10.3350429Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [779 kB]
+2026-12-03T22:37:10.3435595Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [169 kB]
+2026-12-03T22:37:10.3864262Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [247 kB]
+2026-12-03T22:37:10.3913544Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [82.8 kB]
+2026-12-03T22:37:10.3946510Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [647 kB]
+2026-12-03T22:37:10.3972265Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+2026-12-03T22:37:10.3984181Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-03T22:37:10.3986029Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-03T22:37:13.6553043Z Fetched 5437 kB in 0s (12.1 MB/s)
+2026-12-03T22:37:14.3799237Z Reading package lists...
+2026-12-03T22:37:14.4112539Z Reading package lists...
+2026-12-03T22:37:14.5742716Z Building dependency tree...
+2026-12-03T22:37:14.5749994Z Reading state information...
+2026-12-03T22:37:14.6597753Z Solving dependencies...
+2026-12-03T22:37:14.7489917Z The following additional packages will be installed:
+2026-12-03T22:37:14.7499203Z   binutils-arm-none-eabi libnewlib-dev libstdc++-arm-none-eabi-dev
+2026-12-03T22:37:14.7503945Z   libstdc++-arm-none-eabi-newlib
+2026-12-03T22:37:14.7512367Z Suggested packages:
+2026-12-03T22:37:14.7512844Z   libnewlib-doc
+2026-12-03T22:37:14.7676811Z The following NEW packages will be installed:
+2026-12-03T22:37:14.7679863Z   binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi
+2026-12-03T22:37:14.7685532Z   libnewlib-dev libstdc++-arm-none-eabi-dev libstdc++-arm-none-eabi-newlib
+2026-12-03T22:37:14.7687704Z   ninja-build
+2026-12-03T22:37:14.7866167Z 0 upgraded, 7 newly installed, 0 to remove and 58 not upgraded.
+2026-12-03T22:37:14.7866846Z Need to get 607 MB of archives.
+2026-12-03T22:37:14.7867456Z After this operation, 3236 MB of additional disk space will be used.
+2026-12-03T22:37:14.7868182Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T22:37:14.8088029Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 binutils-arm-none-eabi amd64 2.45.50.20251209-1ubuntu1+23build1 [3265 kB]
+2026-12-03T22:37:14.9037500Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 gcc-arm-none-eabi amd64 15:14.2.rel1-1 [67.3 MB]
+2026-12-03T22:37:16.2441561Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libstdc++-arm-none-eabi-dev all 15:14.2.rel1-1+29 [1384 kB]
+2026-12-03T22:37:16.2527309Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 ninja-build amd64 1.13.2-1 [173 kB]
+2026-12-03T22:37:16.2546222Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libnewlib-dev all 4.6.0.20260123-1 [142 kB]
+2026-12-03T22:37:16.2562775Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libnewlib-arm-none-eabi all 4.6.0.20260123-1 [48.5 MB]
+2026-12-03T22:37:16.8622668Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libstdc++-arm-none-eabi-newlib all 15:14.2.rel1-1+29 [487 MB]
+2026-12-03T22:37:29.2780549Z Fetched 607 MB in 14s (42.9 MB/s)
+2026-12-03T22:37:29.2988667Z Selecting previously unselected package binutils-arm-none-eabi.
+2026-12-03T22:37:29.3161377Z (Reading database ... 
+2026-12-03T22:37:29.3161710Z (Reading database ... 5%
+2026-12-03T22:37:29.3161988Z (Reading database ... 10%
+2026-12-03T22:37:29.3162264Z (Reading database ... 15%
+2026-12-03T22:37:29.3162515Z (Reading database ... 20%
+2026-12-03T22:37:29.3162774Z (Reading database ... 25%
+2026-12-03T22:37:29.3163140Z (Reading database ... 30%
+2026-12-03T22:37:29.3163510Z (Reading database ... 35%
+2026-12-03T22:37:29.3163870Z (Reading database ... 40%
+2026-12-03T22:37:29.3164192Z (Reading database ... 45%
+2026-12-03T22:37:29.3164416Z (Reading database ... 50%
+2026-12-03T22:37:29.3419399Z (Reading database ... 55%
+2026-12-03T22:37:29.3982425Z (Reading database ... 60%
+2026-12-03T22:37:29.4209341Z (Reading database ... 65%
+2026-12-03T22:37:29.4460101Z (Reading database ... 70%
+2026-12-03T22:37:29.4840488Z (Reading database ... 75%
+2026-12-03T22:37:29.6435425Z (Reading database ... 80%
+2026-12-03T22:37:29.8323213Z (Reading database ... 85%
+2026-12-03T22:37:29.9902871Z (Reading database ... 90%
+2026-12-03T22:37:30.2013647Z (Reading database ... 95%
+2026-12-03T22:37:30.2014219Z (Reading database ... 100%
+2026-12-03T22:37:30.2014988Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-03T22:37:30.2064512Z Preparing to unpack .../0-binutils-arm-none-eabi_2.45.50.20251209-1ubuntu1+23build1_amd64v3.deb ...
+2026-12-03T22:37:30.2086848Z Unpacking binutils-arm-none-eabi (2.45.50.20251209-1ubuntu1+23build1) ...
+2026-12-03T22:37:30.2888383Z Selecting previously unselected package gcc-arm-none-eabi.
+2026-12-03T22:37:30.3012314Z Preparing to unpack .../1-gcc-arm-none-eabi_15%3a14.2.rel1-1_amd64.deb ...
+2026-12-03T22:37:30.3030220Z Unpacking gcc-arm-none-eabi (15:14.2.rel1-1) ...
+2026-12-03T22:37:31.7742636Z Selecting previously unselected package libstdc++-arm-none-eabi-dev.
+2026-12-03T22:37:31.7867678Z Preparing to unpack .../2-libstdc++-arm-none-eabi-dev_15%3a14.2.rel1-1+29_all.deb ...
+2026-12-03T22:37:31.7884127Z Unpacking libstdc++-arm-none-eabi-dev (15:14.2.rel1-1+29) ...
+2026-12-03T22:37:31.9566693Z Selecting previously unselected package ninja-build.
+2026-12-03T22:37:31.9695476Z Preparing to unpack .../3-ninja-build_1.13.2-1_amd64v3.deb ...
+2026-12-03T22:37:31.9702729Z Unpacking ninja-build (1.13.2-1) ...
+2026-12-03T22:37:32.0023461Z Selecting previously unselected package libnewlib-dev.
+2026-12-03T22:37:32.0148048Z Preparing to unpack .../4-libnewlib-dev_4.6.0.20260123-1_all.deb ...
+2026-12-03T22:37:32.0155145Z Unpacking libnewlib-dev (4.6.0.20260123-1) ...
+2026-12-03T22:37:32.0428128Z Selecting previously unselected package libnewlib-arm-none-eabi.
+2026-12-03T22:37:32.0552336Z Preparing to unpack .../5-libnewlib-arm-none-eabi_4.6.0.20260123-1_all.deb ...
+2026-12-03T22:37:32.0562609Z Unpacking libnewlib-arm-none-eabi (4.6.0.20260123-1) ...
+2026-12-03T22:37:33.2253738Z Selecting previously unselected package libstdc++-arm-none-eabi-newlib.
+2026-12-03T22:37:33.2383127Z Preparing to unpack .../6-libstdc++-arm-none-eabi-newlib_15%3a14.2.rel1-1+29_all.deb ...
+2026-12-03T22:37:33.2391218Z Unpacking libstdc++-arm-none-eabi-newlib (15:14.2.rel1-1+29) ...
+2026-12-03T22:37:40.7625244Z Setting up binutils-arm-none-eabi (2.45.50.20251209-1ubuntu1+23build1) ...
+2026-12-03T22:37:40.7650962Z Setting up gcc-arm-none-eabi (15:14.2.rel1-1) ...
+2026-12-03T22:37:40.7669634Z Setting up ninja-build (1.13.2-1) ...
+2026-12-03T22:37:40.7689205Z Setting up libnewlib-dev (4.6.0.20260123-1) ...
+2026-12-03T22:37:40.7753914Z Setting up libnewlib-arm-none-eabi (4.6.0.20260123-1) ...
+2026-12-03T22:37:40.7817310Z Setting up libstdc++-arm-none-eabi-dev (15:14.2.rel1-1+29) ...
+2026-12-03T22:37:40.7879874Z Setting up libstdc++-arm-none-eabi-newlib (15:14.2.rel1-1+29) ...
+2026-12-03T22:37:40.7901937Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-03T22:37:40.7963412Z Not building database; man-db/auto-update is not 'true'.
+2026-12-03T22:37:40.7976992Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-03T22:37:41.3729437Z 
+2026-12-03T22:37:41.3730073Z Running kernel seems to be up-to-date.
+2026-12-03T22:37:41.3730306Z 
+2026-12-03T22:37:41.3730408Z Restarting services...
+2026-12-03T22:37:41.3805404Z 
+2026-12-03T22:37:41.3805837Z Service restarts being deferred:
+2026-12-03T22:37:41.3809317Z  systemctl restart hosted-compute-agent.service
+2026-12-03T22:37:41.3809724Z 
+2026-12-03T22:37:41.3835339Z No containers need to be restarted.
+2026-12-03T22:37:41.3835682Z 
+2026-12-03T22:37:41.3835813Z No user sessions are running outdated binaries.
+2026-12-03T22:37:41.3836009Z 
+2026-12-03T22:37:41.3836205Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-03T22:37:42.3771754Z ##[group]Run # The preset pins CMAKE_MAKE_PROGRAM to the VS Code Pico extension's
+2026-12-03T22:37:42.3772370Z [36;1m# The preset pins CMAKE_MAKE_PROGRAM to the VS Code Pico extension's[0m
+2026-12-03T22:37:42.3772815Z [36;1m# ninja path; override it with the system ninja on CI.[0m
+2026-12-03T22:37:42.3773258Z [36;1mcmake --preset='pico2w' -DCMAKE_MAKE_PROGRAM="$(command -v ninja)"[0m
+2026-12-03T22:37:42.3773651Z [36;1mcmake --build --preset='pico2w'[0m
+2026-12-03T22:37:42.3793320Z shell: /usr/bin/bash -e {0}
+2026-12-03T22:37:42.3793575Z env:
+2026-12-03T22:37:42.3793854Z   PICO_SDK_PATH: /home/runner/work/pico-logo/pico-logo/pico-sdk
+2026-12-03T22:37:42.3794335Z ##[endgroup]
+2026-12-03T22:37:43.3047533Z Using PICO_SDK_PATH from environment ('/home/runner/work/pico-logo/pico-logo/pico-sdk')
+2026-12-03T22:37:43.3315019Z PICO_SDK_PATH is /home/runner/work/pico-logo/pico-logo/pico-sdk
+2026-12-03T22:37:43.3316932Z Target board (PICO_BOARD) is 'pico2_w'.
+2026-12-03T22:37:43.3407741Z Using board configuration from /home/runner/work/pico-logo/pico-logo/pico-sdk/src/boards/include/boards/pico2_w.h
+2026-12-03T22:37:43.3457252Z Auto-converting non-specific PICO_PLATFORM='rp2350' to 'rp2350-arm-s'
+2026-12-03T22:37:43.3458223Z Defaulting platform (PICO_PLATFORM) to 'rp2350-arm-s' based on PICO_BOARD setting.
+2026-12-03T22:37:43.3459681Z Defaulting compiler (PICO_COMPILER) to 'pico_arm_cortex_m33_gcc' since not specified or detected.
+2026-12-03T22:37:43.3460700Z Configuring toolchain based on PICO_COMPILER 'pico_arm_cortex_m33_gcc'
+2026-12-03T22:37:43.3994573Z Defaulting PICO_GCC_TRIPLE to 'arm-none-eabi'
+2026-12-03T22:37:43.6064386Z -- The C compiler identification is GNU 14.2.1
+2026-12-03T22:37:43.7109986Z -- The CXX compiler identification is GNU 14.2.1
+2026-12-03T22:37:43.7288314Z -- The ASM compiler identification is GNU
+2026-12-03T22:37:43.7300270Z -- Found assembler: /usr/bin/arm-none-eabi-gcc
+2026-12-03T22:37:43.9050488Z -- Detecting C compiler ABI info
+2026-12-03T22:37:44.0340770Z -- Detecting C compiler ABI info - done
+2026-12-03T22:37:44.0460165Z -- Check for working C compiler: /usr/bin/arm-none-eabi-gcc - skipped
+2026-12-03T22:37:44.0468798Z -- Detecting C compile features
+2026-12-03T22:37:44.0515155Z -- Detecting C compile features - done
+2026-12-03T22:37:44.1022464Z -- Detecting CXX compiler ABI info
+2026-12-03T22:37:44.1383026Z -- Detecting CXX compiler ABI info - done
+2026-12-03T22:37:44.1508737Z -- Check for working CXX compiler: /usr/bin/arm-none-eabi-g++ - skipped
+2026-12-03T22:37:44.1512931Z -- Detecting CXX compile features
+2026-12-03T22:37:44.1540662Z -- Detecting CXX compile features - done
+2026-12-03T22:37:44.1631976Z Build type is Release
+2026-12-03T22:37:44.2427755Z CMake Warning at pico-sdk/tools/Findpicotool.cmake:30 (message):
+2026-12-03T22:37:44.2428802Z   No installed picotool with version 2.3.0 found - building from source
+2026-12-03T22:37:44.2429421Z 
+2026-12-03T22:37:44.2429825Z   It is recommended to build and install picotool separately, or to set
+2026-12-03T22:37:44.2430576Z   PICOTOOL_FETCH_FROM_GIT_PATH to a common directory for all your SDK
+2026-12-03T22:37:44.2431001Z   projects
+2026-12-03T22:37:44.2431263Z Call Stack (most recent call first):
+2026-12-03T22:37:44.2431631Z   pico-sdk/tools/CMakeLists.txt:180 (find_package)
+2026-12-03T22:37:44.2432070Z   pico-sdk/src/cmake/on_device.cmake:54 (pico_init_picotool)
+2026-12-03T22:37:44.2432583Z   pico-sdk/src/rp2350/boot_stage2/CMakeLists.txt:62 (pico_add_dis_output)
+2026-12-03T22:37:44.2433163Z   pico-sdk/src/rp2350/boot_stage2/CMakeLists.txt:103 (pico_define_boot_stage2)
+2026-12-03T22:37:44.2433519Z 
+2026-12-03T22:37:44.2433525Z 
+2026-12-03T22:37:44.2433644Z Downloading Picotool
+2026-12-03T22:37:44.9640060Z Using picotool from /home/runner/work/pico-logo/pico-logo/build-pico2w/_deps/picotool/picotool
+2026-12-03T22:37:45.0511700Z -- Found Python3: /usr/bin/python3.14 (found version "3.14.4") found components: Interpreter
+2026-12-03T22:37:54.1088223Z -- Detected native TLS (__aeabi_read_tp)
+2026-12-03T22:37:54.1123141Z TinyUSB available at /home/runner/work/pico-logo/pico-logo/pico-sdk/lib/tinyusb/hw/bsp/rp2040; enabling build support for USB.
+2026-12-03T22:37:54.1175145Z BTstack available at /home/runner/work/pico-logo/pico-logo/pico-sdk/lib/btstack
+2026-12-03T22:37:54.1191788Z cyw43-driver available at /home/runner/work/pico-logo/pico-logo/pico-sdk/lib/cyw43-driver
+2026-12-03T22:37:54.1366059Z Pico W Bluetooth build support available.
+2026-12-03T22:37:54.1375735Z mbedtls available at /home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls
+2026-12-03T22:37:54.1389590Z lwIP available at /home/runner/work/pico-logo/pico-logo/pico-sdk/lib/lwip
+2026-12-03T22:37:54.1416940Z Pico W Wi-Fi build support available.
+2026-12-03T22:37:54.2423492Z C library type is newlib
+2026-12-03T22:37:54.2815624Z -- WiFi support enabled
+2026-12-03T22:37:54.2854439Z -- Configuring done (11.0s)
+2026-12-03T22:37:54.4061598Z -- Generating done (0.1s)
+2026-12-03T22:37:54.4066301Z -- Build files have been written to: /home/runner/work/pico-logo/pico-logo/build-pico2w
+2026-12-03T22:37:54.4416970Z [1/298] cd /home/runner/work/pico-logo/pico-logo/build-pico2w/pico-sdk/src/rp2350/boot_stage2 && /usr/local/bin/cmake -E touch_nocreate /home/runner/work/pico-logo/pico-logo/CMakeLists.txt
+2026-12-03T22:37:54.4442235Z [2/298] Creating directories for 'pioasmBuild'
+2026-12-03T22:37:54.4464237Z [3/298] Creating directories for 'picotoolBuild'
+2026-12-03T22:37:54.4483562Z [4/298] No download step for 'pioasmBuild'
+2026-12-03T22:37:54.4510867Z [5/298] No download step for 'picotoolBuild'
+2026-12-03T22:37:54.4526165Z [6/298] No update step for 'pioasmBuild'
+2026-12-03T22:37:54.4556354Z [7/298] No update step for 'picotoolBuild'
+2026-12-03T22:37:54.4561618Z [8/298] No patch step for 'pioasmBuild'
+2026-12-03T22:37:54.4595909Z [9/298] No patch step for 'picotoolBuild'
+2026-12-03T22:37:54.4971093Z [10/298] Generating help data from reference document
+2026-12-03T22:37:54.6175844Z [11/298] Building C object CMakeFiles/logo_core.dir/core/error.c.o
+2026-12-03T22:37:54.7290889Z [12/298] Building C object CMakeFiles/logo_core.dir/core/eval.c.o
+2026-12-03T22:37:54.7456013Z [13/298] Building C object CMakeFiles/logo_core.dir/core/demons.c.o
+2026-12-03T22:37:54.8475973Z [14/298] Building C object CMakeFiles/logo_core.dir/core/eval_ops.c.o
+2026-12-03T22:37:54.9535998Z [15/298] Building C object CMakeFiles/logo_core.dir/core/eval_expr.c.o
+2026-12-03T22:37:55.0135945Z [16/298] Building C object CMakeFiles/logo_core.dir/core/frame_arena.c.o
+2026-12-03T22:37:55.0515897Z [17/298] Building C object CMakeFiles/logo_core.dir/core/frame_sync.c.o
+2026-12-03T22:37:55.2225984Z [18/298] Building C object CMakeFiles/logo_core.dir/core/frame.c.o
+2026-12-03T22:37:55.2475892Z [19/298] Building C object CMakeFiles/logo_core.dir/core/eval_steps.c.o
+2026-12-03T22:37:55.3258374Z [20/298] Building C object CMakeFiles/logo_core.dir/core/lexer.c.o
+2026-12-03T22:37:55.4206045Z [21/298] Building C object CMakeFiles/logo_core.dir/core/primitives_conditionals.c.o
+2026-12-03T22:37:55.5414135Z [22/298] Building C object CMakeFiles/logo_core.dir/core/primitives_arithmetic.c.o
+2026-12-03T22:37:55.5790237Z [23/298] Building C object CMakeFiles/logo_core.dir/core/primitives_control_flow.c.o
+2026-12-03T22:37:55.5816212Z [24/298] Building C object CMakeFiles/logo_core.dir/core/primitives_control_reset.c.o
+2026-12-03T22:37:55.6704541Z [25/298] Building C object CMakeFiles/logo_core.dir/core/primitives_debug_control.c.o
+2026-12-03T22:37:55.6776314Z [26/298] Building C object CMakeFiles/logo_core.dir/core/primitives_debug.c.o
+2026-12-03T22:37:55.7306150Z [27/298] Building C object CMakeFiles/logo_core.dir/core/primitives_events.c.o
+2026-12-03T22:37:55.7985966Z [28/298] Building C object CMakeFiles/logo_core.dir/core/format.c.o
+2026-12-03T22:37:55.8259978Z [29/298] Building C object CMakeFiles/logo_core.dir/core/primitives_exceptions.c.o
+2026-12-03T22:37:56.0586654Z [30/298] Building C object CMakeFiles/logo_core.dir/core/primitives_files.c.o
+2026-12-03T22:37:56.0646635Z [31/298] Building C object CMakeFiles/logo_core.dir/core/primitives_editor.c.o
+2026-12-03T22:37:56.1436227Z [32/298] Building C object CMakeFiles/logo_core.dir/core/memory.c.o
+2026-12-03T22:37:56.2285994Z [33/298] Building C object CMakeFiles/logo_core.dir/core/primitives_hardware.c.o
+2026-12-03T22:37:56.2605858Z [34/298] Building C object CMakeFiles/logo_core.dir/core/primitives_files_directory.c.o
+2026-12-03T22:37:56.3160937Z [35/298] Building C object CMakeFiles/logo_core.dir/core/primitives_files_load_save.c.o
+2026-12-03T22:37:56.3725768Z [36/298] Performing configure step for 'pioasmBuild'
+2026-12-03T22:37:56.3755979Z The --no-warn-unused-cli option is deprecated.  Use -Wno-unused-cli instead.
+2026-12-03T22:37:56.3806183Z loading initial cache file /home/runner/work/pico-logo/pico-logo/build-pico2w/pico-sdk/src/rp2_common/pico_cyw43_driver/pioasm/tmp/pioasmBuild-cache-Release.cmake
+2026-12-03T22:37:56.3835698Z -- The CXX compiler identification is GNU 15.2.0
+2026-12-03T22:37:56.3836394Z -- Detecting CXX compiler ABI info
+2026-12-03T22:37:56.3874122Z -- Detecting CXX compiler ABI info - done
+2026-12-03T22:37:56.3945965Z -- Check for working CXX compiler: /usr/bin/c++ - skipped
+2026-12-03T22:37:56.4005581Z -- Detecting CXX compile features
+2026-12-03T22:37:56.4095680Z -- Detecting CXX compile features - done
+2026-12-03T22:37:56.4155572Z -- Configuring done (1.9s)
+2026-12-03T22:37:56.4215588Z -- Generating done (0.0s)
+2026-12-03T22:37:56.4257638Z -- Build files have been written to: /home/runner/work/pico-logo/pico-logo/build-pico2w/pioasm
+2026-12-03T22:37:56.4386042Z [37/298] Building C object CMakeFiles/logo_core.dir/core/notation.c.o
+2026-12-03T22:37:56.7305885Z [38/298] Building C object CMakeFiles/logo_core.dir/core/primitives_speech.c.o
+2026-12-03T22:37:56.8126012Z [39/298] Building C object CMakeFiles/logo_core.dir/core/primitives_sound.c.o
+2026-12-03T22:37:56.8745914Z [40/298] Performing configure step for 'picotoolBuild'
+2026-12-03T22:37:56.8746873Z The --no-warn-unused-cli option is deprecated.  Use -Wno-unused-cli instead.
+2026-12-03T22:37:56.8747871Z -- The C compiler identification is GNU 15.2.0
+2026-12-03T22:37:56.8748545Z -- The CXX compiler identification is GNU 15.2.0
+2026-12-03T22:37:56.8749147Z -- Detecting C compiler ABI info
+2026-12-03T22:37:56.8788651Z -- Detecting C compiler ABI info - done
+2026-12-03T22:37:56.8816563Z -- Check for working C compiler: /usr/bin/cc - skipped
+2026-12-03T22:37:56.8855462Z -- Detecting C compile features
+2026-12-03T22:37:56.8864549Z -- Detecting C compile features - done
+2026-12-03T22:37:56.8898008Z -- Detecting CXX compiler ABI info
+2026-12-03T22:37:56.8926716Z -- Detecting CXX compiler ABI info - done
+2026-12-03T22:37:56.8987087Z -- Check for working CXX compiler: /usr/bin/c++ - skipped
+2026-12-03T22:37:56.9015421Z -- Detecting CXX compile features
+2026-12-03T22:37:56.9075454Z -- Detecting CXX compile features - done
+2026-12-03T22:37:56.9176413Z -- Using the single-header code from /home/runner/work/pico-logo/pico-logo/build-pico2w/_deps/picotool-src/lib/nlohmann_json/single_include/
+2026-12-03T22:37:56.9235927Z CMake Warning (author) at /usr/local/share/cmake-4.5/Modules/ExternalProject.cmake:2688 (message):
+2026-12-03T22:37:56.9266021Z   Policy CMP0225 is not set: ExternalProject sets CMAKE_INSTALL_PREFIX to
+2026-12-03T22:37:56.9325669Z   <INSTALL_DIR> in the default configure command.  Run "cmake --help-policy
+2026-12-03T22:37:56.9355647Z   CMP0225" for policy details.  Use the cmake_policy command to set the
+2026-12-03T22:37:56.9395512Z   policy and suppress this warning.
+2026-12-03T22:37:56.9427698Z 
+2026-12-03T22:37:56.9485873Z   ExternalProject_Add(enc_bootloader) uses the default configure command
+2026-12-03T22:37:56.9565667Z   without a CMAKE_INSTALL_PREFIX.  The OLD behavior leaves the external
+2026-12-03T22:37:56.9601531Z   project's install prefix at the CMake default; the NEW behavior sets it to
+2026-12-03T22:37:56.9660470Z   <INSTALL_DIR>.
+2026-12-03T22:37:56.9726872Z Call Stack (most recent call first):
+2026-12-03T22:37:56.9796252Z   /usr/local/share/cmake-4.5/Modules/ExternalProject.cmake:2833 (_ep_extract_configure_command)
+2026-12-03T22:37:56.9875969Z   /usr/local/share/cmake-4.5/Modules/ExternalProject.cmake:3316 (_ep_add_configure_command)
+2026-12-03T22:37:56.9965627Z   CMakeLists.txt:71 (ExternalProject_Add)
+2026-12-03T22:37:57.0005677Z   CMakeLists.txt:92 (add_embedded_data_project)
+2026-12-03T22:37:57.0065826Z This warning is for project developers.  Use -Wno-author to suppress it.
+2026-12-03T22:37:57.0125681Z 
+2026-12-03T22:37:57.0185949Z CMake Warning (author) at /usr/local/share/cmake-4.5/Modules/ExternalProject.cmake:2688 (message):
+2026-12-03T22:37:57.0246139Z   Policy CMP0225 is not set: ExternalProject sets CMAKE_INSTALL_PREFIX to
+2026-12-03T22:37:57.0317158Z   <INSTALL_DIR> in the default configure command.  Run "cmake --help-policy
+2026-12-03T22:37:57.0395870Z   CMP0225" for policy details.  Use the cmake_policy command to set the
+2026-12-03T22:37:57.0439762Z   policy and suppress this warning.
+2026-12-03T22:37:57.0515283Z 
+2026-12-03T22:37:57.0569757Z   ExternalProject_Add(enc_bootloader_mbedtls) uses the default configure
+2026-12-03T22:37:57.0605755Z   command without a CMAKE_INSTALL_PREFIX.  The OLD behavior leaves the
+2026-12-03T22:37:57.0655987Z   external project's install prefix at the CMake default; the NEW behavior
+2026-12-03T22:37:57.0735911Z   sets it to <INSTALL_DIR>.
+2026-12-03T22:37:57.0814341Z Call Stack (most recent call first):
+2026-12-03T22:37:57.0854398Z   /usr/local/share/cmake-4.5/Modules/ExternalProject.cmake:2833 (_ep_extract_configure_command)
+2026-12-03T22:37:57.0916163Z   /usr/local/share/cmake-4.5/Modules/ExternalProject.cmake:3316 (_ep_add_configure_command)
+2026-12-03T22:37:57.1005718Z   CMakeLists.txt:71 (ExternalProject_Add)
+2026-12-03T22:37:57.1055716Z   CMakeLists.txt:107 (add_embedded_data_project)
+2026-12-03T22:37:57.1115831Z This warning is for project developers.  Use -Wno-author to suppress it.
+2026-12-03T22:37:57.1145096Z 
+2026-12-03T22:37:57.1205724Z PICOTOOL_NO_LIBUSB is set - no USB support will be built
+2026-12-03T22:37:57.1235583Z -- Configuring done (2.3s)
+2026-12-03T22:37:57.1265601Z -- Generating done (0.1s)
+2026-12-03T22:37:57.1309252Z -- Build files have been written to: /home/runner/work/pico-logo/pico-logo/build-pico2w/_deps/picotool-build
+2026-12-03T22:37:57.1335771Z [41/298] Building C object CMakeFiles/logo_core.dir/core/primitives_logical.c.o
+2026-12-03T22:37:57.1448505Z [42/298] Building C object CMakeFiles/logo_core.dir/core/speech_synth.c.o
+2026-12-03T22:37:57.1506051Z [43/298] Building C object CMakeFiles/logo_core.dir/core/primitives_bitwise.c.o
+2026-12-03T22:37:57.5486004Z [44/298] Building C object CMakeFiles/logo_core.dir/core/primitives_outside_world.c.o
+2026-12-03T22:37:57.5736183Z [45/298] Building C object CMakeFiles/logo_core.dir/core/primitives_properties.c.o
+2026-12-03T22:37:57.6725926Z [46/298] Building C object CMakeFiles/logo_core.dir/core/phonemes.c.o
+2026-12-03T22:37:57.9786140Z [47/298] Building C object CMakeFiles/logo_core.dir/core/primitives_text.c.o
+2026-12-03T22:37:58.2276078Z [48/298] Building C object CMakeFiles/logo_core.dir/core/primitives_time.c.o
+2026-12-03T22:37:58.3566570Z [49/298] Building C object CMakeFiles/logo_core.dir/core/primitives_procedures.c.o
+2026-12-03T22:37:58.5415959Z [50/298] Building C object CMakeFiles/logo_core.dir/core/primitives_variables.c.o
+2026-12-03T22:37:59.9865577Z [51/298] Building C object CMakeFiles/logo_core.dir/core/primitives_json.c.o
+2026-12-03T22:38:00.6255975Z [52/298] Building C object CMakeFiles/logo_core.dir/core/primitives_workspace.c.o
+2026-12-03T22:38:01.3325938Z [53/298] Building C object CMakeFiles/logo_core.dir/core/primitives_wifi.c.o
+2026-12-03T22:38:01.8105913Z [54/298] Building C object CMakeFiles/logo_core.dir/core/primitives_network.c.o
+2026-12-03T22:38:02.1515777Z [55/298] Building C object CMakeFiles/logo_core.dir/core/primitives_turtle.c.o
+2026-12-03T22:38:02.6816135Z [56/298] Building C object CMakeFiles/logo_core.dir/core/primitives_words_lists.c.o
+2026-12-03T22:38:03.3875957Z [57/298] Building C object CMakeFiles/logo_core.dir/core/primitives_http.c.o
+2026-12-03T22:38:03.5995812Z [58/298] Building C object CMakeFiles/logo_core.dir/core/primitives_httpd.c.o
+2026-12-03T22:38:03.8536004Z [59/298] Building C object CMakeFiles/logo_core.dir/core/primitives.c.o
+2026-12-03T22:38:03.8705875Z [60/298] Building C object CMakeFiles/logo_core.dir/core/parse_list.c.o
+2026-12-03T22:38:04.1496085Z [61/298] Building C object CMakeFiles/logo_core.dir/core/primitives_list_processing.c.o
+2026-12-03T22:38:04.2356161Z [62/298] Building C object CMakeFiles/logo_core.dir/core/httpd.c.o
+2026-12-03T22:38:04.3965899Z [63/298] Building C object CMakeFiles/logo_core.dir/core/random.c.o
+2026-12-03T22:38:04.6075878Z [64/298] Building C object CMakeFiles/logo_core.dir/core/properties.c.o
+2026-12-03T22:38:05.1965898Z [65/298] Building C object CMakeFiles/logo_core.dir/core/procedures.c.o
+2026-12-03T22:38:05.5934359Z [66/298] Building C object CMakeFiles/logo_core.dir/core/token_source.c.o
+2026-12-03T22:38:05.8685815Z [67/298] Building C object CMakeFiles/logo_core.dir/core/repl.c.o
+2026-12-03T22:38:06.0696051Z [68/298] Building C object CMakeFiles/logo_core.dir/devices/console.c.o
+2026-12-03T22:38:06.2305774Z [69/298] Building C object CMakeFiles/logo_core.dir/devices/hardware.c.o
+2026-12-03T22:38:06.2526126Z [70/298] Building C object CMakeFiles/logo_core.dir/core/syntax_highlight.c.o
+2026-12-03T22:38:06.4525923Z [71/298] Building C object CMakeFiles/logo_core.dir/devices/storage.c.o
+2026-12-03T22:38:06.7688795Z [72/298] Building C object CMakeFiles/logo_core.dir/core/value.c.o
+2026-12-03T22:38:06.7807703Z [73/298] Building C object CMakeFiles/logo_core.dir/core/variables.c.o
+2026-12-03T22:38:07.1936495Z [74/298] Building C object CMakeFiles/logo_core.dir/devices/storage_router.c.o
+2026-12-03T22:38:07.5477428Z [75/298] Building C object CMakeFiles/logo_core.dir/devices/lfs_backup.c.o
+2026-12-03T22:38:07.5520023Z [76/298] Building C object CMakeFiles/logo_core.dir/devices/lfs_storage.c.o
+2026-12-03T22:38:07.6609582Z [77/298] Building C object CMakeFiles/logo_core.dir/core/help.c.o
+2026-12-03T22:38:07.7775947Z [78/298] Building C object CMakeFiles/logo_core.dir/help_data.c.o
+2026-12-03T22:38:07.8709592Z [79/298] Building C object CMakeFiles/logo_core.dir/devices/stream.c.o
+2026-12-03T22:38:08.6325806Z [80/298] Building C object CMakeFiles/logo_core.dir/devices/io.c.o
+2026-12-03T22:38:09.1746115Z [81/298] Linking C static library liblogo_core.a
+2026-12-03T22:38:12.3030732Z [82/298] Performing build step for 'pioasmBuild'
+2026-12-03T22:38:12.3031879Z [1/12] Building CXX object CMakeFiles/pioasm.dir/c_sdk_output.cpp.o
+2026-12-03T22:38:12.3033238Z [2/12] Building CXX object CMakeFiles/pioasm.dir/main.cpp.o
+2026-12-03T22:38:12.3034211Z [3/12] Building CXX object CMakeFiles/pioasm.dir/pio_disassembler.cpp.o
+2026-12-03T22:38:12.3035472Z [4/12] Building CXX object CMakeFiles/pioasm.dir/gen/lexer.cpp.o
+2026-12-03T22:38:12.3036351Z [5/12] Building CXX object CMakeFiles/pioasm.dir/hex_output.cpp.o
+2026-12-03T22:38:12.3037262Z [6/12] Building CXX object CMakeFiles/pioasm.dir/ada_output.cpp.o
+2026-12-03T22:38:12.3038179Z [7/12] Building CXX object CMakeFiles/pioasm.dir/go_output.cpp.o
+2026-12-03T22:38:12.3039065Z [8/12] Building CXX object CMakeFiles/pioasm.dir/json_output.cpp.o
+2026-12-03T22:38:12.3040054Z [9/12] Building CXX object CMakeFiles/pioasm.dir/python_output.cpp.o
+2026-12-03T22:38:12.3040973Z [10/12] Building CXX object CMakeFiles/pioasm.dir/gen/parser.cpp.o
+2026-12-03T22:38:12.3041805Z [11/12] Building CXX object CMakeFiles/pioasm.dir/pio_assembler.cpp.o
+2026-12-03T22:38:12.3042605Z [12/12] Linking CXX executable pioasm
+2026-12-03T22:38:12.3417927Z [83/298] Performing install step for 'pioasmBuild'
+2026-12-03T22:38:12.3418816Z [0/1] Install the project...
+2026-12-03T22:38:12.3419471Z -- Install configuration: "Release"
+2026-12-03T22:38:12.3488689Z [84/298] Completed 'pioasmBuild'
+2026-12-03T22:38:12.3517363Z [85/298] Generating cyw43_bus_pio_spi.pio.h
+2026-12-03T22:38:12.3519145Z [86/298] Generating ws2812.pio.h
+2026-12-03T22:38:32.4039167Z [87/298] Performing build step for 'picotoolBuild'
+2026-12-03T22:38:32.4040088Z [1/111] Configuring rp2350_a3_rom_end.h
+2026-12-03T22:38:32.4040577Z [2/111] Creating directories for 'enc_bootloader'
+2026-12-03T22:38:32.4041149Z [3/111] Creating directories for 'enc_bootloader_mbedtls'
+2026-12-03T22:38:32.4041680Z [4/111] Configuring rp2350_a4_rom_end.h
+2026-12-03T22:38:32.4042002Z [5/111] No download step for 'enc_bootloader'
+2026-12-03T22:38:32.4042291Z [6/111] Configuring rp2350_a2_rom_end.h
+2026-12-03T22:38:32.4042589Z [7/111] No download step for 'enc_bootloader_mbedtls'
+2026-12-03T22:38:32.4042909Z [8/111] No update step for 'enc_bootloader'
+2026-12-03T22:38:32.4043215Z [9/111] No update step for 'enc_bootloader_mbedtls'
+2026-12-03T22:38:32.4043525Z [10/111] No patch step for 'enc_bootloader'
+2026-12-03T22:38:32.4043981Z [11/111] No patch step for 'enc_bootloader_mbedtls'
+2026-12-03T22:38:32.4044581Z [12/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/aesni.c.o
+2026-12-03T22:38:32.4045665Z [13/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/aria.c.o
+2026-12-03T22:38:32.4046294Z [14/111] Building CXX object errors/CMakeFiles/errors.dir/errors.cpp.o
+2026-12-03T22:38:32.4046718Z [15/111] Performing configure step for 'enc_bootloader_mbedtls'
+2026-12-03T22:38:32.4047104Z -- The C compiler identification is GNU 15.2.0
+2026-12-03T22:38:32.4047432Z -- The CXX compiler identification is GNU 15.2.0
+2026-12-03T22:38:32.4047749Z -- The ASM compiler identification is GNU
+2026-12-03T22:38:32.4048042Z -- Found assembler: /usr/bin/cc
+2026-12-03T22:38:32.4048308Z -- Detecting C compiler ABI info
+2026-12-03T22:38:32.4048581Z -- Detecting C compiler ABI info - done
+2026-12-03T22:38:32.4048904Z -- Check for working C compiler: /usr/bin/cc - skipped
+2026-12-03T22:38:32.4049217Z -- Detecting C compile features
+2026-12-03T22:38:32.4049485Z -- Detecting C compile features - done
+2026-12-03T22:38:32.4049756Z -- Detecting CXX compiler ABI info
+2026-12-03T22:38:32.4050041Z -- Detecting CXX compiler ABI info - done
+2026-12-03T22:38:32.4050367Z -- Check for working CXX compiler: /usr/bin/c++ - skipped
+2026-12-03T22:38:32.4050688Z -- Detecting CXX compile features
+2026-12-03T22:38:32.4050959Z -- Detecting CXX compile features - done
+2026-12-03T22:38:32.4051250Z Using precompiled enc_bootloader.elf
+2026-12-03T22:38:32.4051520Z -- Configuring done (1.4s)
+2026-12-03T22:38:32.4051758Z -- Generating done (0.0s)
+2026-12-03T22:38:32.4052277Z -- Build files have been written to: /home/runner/work/pico-logo/pico-logo/build-pico2w/_deps/picotool-build/enc_bootloader_mbedtls
+2026-12-03T22:38:32.4052868Z [16/111] Performing configure step for 'enc_bootloader'
+2026-12-03T22:38:32.4053201Z -- The C compiler identification is GNU 15.2.0
+2026-12-03T22:38:32.4053523Z -- The CXX compiler identification is GNU 15.2.0
+2026-12-03T22:38:32.4053828Z -- The ASM compiler identification is GNU
+2026-12-03T22:38:32.4054105Z -- Found assembler: /usr/bin/cc
+2026-12-03T22:38:32.4054364Z -- Detecting C compiler ABI info
+2026-12-03T22:38:32.4054628Z -- Detecting C compiler ABI info - done
+2026-12-03T22:38:32.4055150Z -- Check for working C compiler: /usr/bin/cc - skipped
+2026-12-03T22:38:32.4055459Z -- Detecting C compile features
+2026-12-03T22:38:32.4055721Z -- Detecting C compile features - done
+2026-12-03T22:38:32.4055994Z -- Detecting CXX compiler ABI info
+2026-12-03T22:38:32.4056262Z -- Detecting CXX compiler ABI info - done
+2026-12-03T22:38:32.4056591Z -- Check for working CXX compiler: /usr/bin/c++ - skipped
+2026-12-03T22:38:32.4056909Z -- Detecting CXX compile features
+2026-12-03T22:38:32.4057183Z -- Detecting CXX compile features - done
+2026-12-03T22:38:32.4057463Z Using precompiled enc_bootloader.elf
+2026-12-03T22:38:32.4057742Z -- Configuring done (1.4s)
+2026-12-03T22:38:32.4057975Z -- Generating done (0.0s)
+2026-12-03T22:38:32.4058464Z -- Build files have been written to: /home/runner/work/pico-logo/pico-logo/build-pico2w/_deps/picotool-build/enc_bootloader
+2026-12-03T22:38:32.4059171Z [17/111] Performing build step for 'enc_bootloader'
+2026-12-03T22:38:32.4059479Z ninja: no work to do.
+2026-12-03T22:38:32.4059768Z [18/111] Performing build step for 'enc_bootloader_mbedtls'
+2026-12-03T22:38:32.4060098Z ninja: no work to do.
+2026-12-03T22:38:32.4060361Z [19/111] No install step for 'enc_bootloader_mbedtls'
+2026-12-03T22:38:32.4060691Z [20/111] No install step for 'enc_bootloader'
+2026-12-03T22:38:32.4060990Z [21/111] Completed 'enc_bootloader'
+2026-12-03T22:38:32.4061275Z [22/111] Completed 'enc_bootloader_mbedtls'
+2026-12-03T22:38:32.4061593Z [23/111] Linking CXX static library errors/liberrors.a
+2026-12-03T22:38:32.4062196Z [24/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/asn1parse.c.o
+2026-12-03T22:38:32.4063120Z [25/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/base64.c.o
+2026-12-03T22:38:32.4063938Z [26/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/ccm.c.o
+2026-12-03T22:38:32.4065003Z [27/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/chacha20.c.o
+2026-12-03T22:38:32.4065995Z [28/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/chachapoly.c.o
+2026-12-03T22:38:32.4066835Z [29/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/asn1write.c.o
+2026-12-03T22:38:32.4067459Z [30/111] Building CXX object model/CMakeFiles/model.dir/model.cpp.o
+2026-12-03T22:38:32.4068089Z [31/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/cipher_wrap.c.o
+2026-12-03T22:38:32.4068912Z [32/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/cmac.c.o
+2026-12-03T22:38:32.4069719Z [33/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/camellia.c.o
+2026-12-03T22:38:32.4070527Z [34/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/aes.c.o
+2026-12-03T22:38:32.4071337Z [35/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/dhm.c.o
+2026-12-03T22:38:32.4072129Z [36/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/des.c.o
+2026-12-03T22:38:32.4072931Z [37/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/ecdh.c.o
+2026-12-03T22:38:32.4073730Z [38/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/cipher.c.o
+2026-12-03T22:38:32.4074552Z [39/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/constant_time.c.o
+2026-12-03T22:38:32.4075527Z [40/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/ecjpake.c.o
+2026-12-03T22:38:32.4076339Z [41/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/ctr_drbg.c.o
+2026-12-03T22:38:32.4077182Z [42/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/entropy.c.o
+2026-12-03T22:38:32.4077995Z [43/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/ecdsa.c.o
+2026-12-03T22:38:32.4078814Z [44/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/entropy_poll.c.o
+2026-12-03T22:38:32.4079632Z [45/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/gcm.c.o
+2026-12-03T22:38:32.4080507Z [46/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/error.c.o
+2026-12-03T22:38:32.4081300Z [47/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/hkdf.c.o
+2026-12-03T22:38:32.4082114Z [48/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/hmac_drbg.c.o
+2026-12-03T22:38:32.4082988Z [49/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/memory_buffer_alloc.c.o
+2026-12-03T22:38:32.4083844Z [50/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/mps_reader.c.o
+2026-12-03T22:38:32.4084919Z [51/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/mps_trace.c.o
+2026-12-03T22:38:32.4085802Z [52/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/md5.c.o
+2026-12-03T22:38:32.4086593Z [53/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/nist_kw.c.o
+2026-12-03T22:38:32.4087408Z [54/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/padlock.c.o
+2026-12-03T22:38:32.4088218Z [55/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/md.c.o
+2026-12-03T22:38:32.4089013Z [56/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/ecp_curves.c.o
+2026-12-03T22:38:32.4089825Z [57/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/pk.c.o
+2026-12-03T22:38:32.4090626Z [58/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/pk_wrap.c.o
+2026-12-03T22:38:32.4091423Z [59/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/pem.c.o
+2026-12-03T22:38:32.4092207Z [60/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/oid.c.o
+2026-12-03T22:38:32.4093005Z [61/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/pkcs5.c.o
+2026-12-03T22:38:32.4093794Z [62/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/ecp.c.o
+2026-12-03T22:38:32.4094597Z [63/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/pkparse.c.o
+2026-12-03T22:38:32.4095678Z [64/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/platform.c.o
+2026-12-03T22:38:32.4096512Z [65/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/psa_crypto.c.o
+2026-12-03T22:38:32.4097329Z [66/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/pkcs12.c.o
+2026-12-03T22:38:32.4098161Z [67/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/platform_util.c.o
+2026-12-03T22:38:32.4099033Z [68/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/psa_crypto_cipher.c.o
+2026-12-03T22:38:32.4099899Z [69/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/psa_crypto_aead.c.o
+2026-12-03T22:38:32.4100755Z [70/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/psa_crypto_ecp.c.o
+2026-12-03T22:38:32.4101713Z [71/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/psa_crypto_hash.c.o
+2026-12-03T22:38:32.4102546Z [72/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/pkwrite.c.o
+2026-12-03T22:38:32.4103412Z [73/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/psa_crypto_client.c.o
+2026-12-03T22:38:32.4104279Z [74/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/psa_crypto_mac.c.o
+2026-12-03T22:38:32.4105222Z [75/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/psa_crypto_se.c.o
+2026-12-03T22:38:32.4106175Z [76/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/psa_crypto_rsa.c.o
+2026-12-03T22:38:32.4107073Z [77/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/psa_crypto_slot_management.c.o
+2026-12-03T22:38:32.4107992Z [78/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/psa_crypto_storage.c.o
+2026-12-03T22:38:32.4108842Z [79/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/rsa.c.o
+2026-12-03T22:38:32.4109659Z [80/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/psa_its_file.c.o
+2026-12-03T22:38:32.4110501Z [81/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/ripemd160.c.o
+2026-12-03T22:38:32.4111336Z [82/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/poly1305.c.o
+2026-12-03T22:38:32.4112162Z [83/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/threading.c.o
+2026-12-03T22:38:32.4112979Z [84/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/version.c.o
+2026-12-03T22:38:32.4113793Z [85/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/timing.c.o
+2026-12-03T22:38:32.4115244Z [86/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/version_features.c.o
+2026-12-03T22:38:32.4116686Z [87/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/rsa_alt_helpers.c.o
+2026-12-03T22:38:32.4118178Z [88/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/sha512.c.o
+2026-12-03T22:38:32.4119596Z [89/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/pk_ecc.c.o
+2026-12-03T22:38:32.4120590Z [90/111] Linking CXX static library model/libmodel.a
+2026-12-03T22:38:32.4121487Z [91/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/sha1.c.o
+2026-12-03T22:38:32.4122411Z [92/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/sha256.c.o
+2026-12-03T22:38:32.4123085Z [93/111] Configuring enc_bootloader_elf.h
+2026-12-03T22:38:32.4123386Z [94/111] Configuring enc_bootloader_mbedtls_elf.h
+2026-12-03T22:38:32.4123783Z [95/111] Building C object bintool/CMakeFiles/bintool.dir/mbedtls_wrapper.c.o
+2026-12-03T22:38:32.4124489Z [96/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/bignum_core.c.o
+2026-12-03T22:38:32.4125362Z [97/111] Building CXX object CMakeFiles/picotool.dir/data_locs.cpp.o
+2026-12-03T22:38:32.4126177Z [98/111] Building C object lib/CMakeFiles/mbedtls.dir/home/runner/work/pico-logo/pico-logo/pico-sdk/lib/mbedtls/library/bignum.c.o
+2026-12-03T22:38:32.4126752Z [99/111] Linking C static library lib/libmbedtls.a
+2026-12-03T22:38:32.4127168Z [100/111] Building CXX object CMakeFiles/picotool.dir/get_enc_bootloader.cpp.o
+2026-12-03T22:38:32.4127669Z [101/111] Building C object CMakeFiles/picotool.dir/lib/whereami/whereami.c.o
+2026-12-03T22:38:32.4128121Z [102/111] Building CXX object elf/CMakeFiles/elf.dir/elf_file.cpp.o
+2026-12-03T22:38:32.4128488Z [103/111] Linking CXX static library elf/libelf.a
+2026-12-03T22:38:32.4128906Z [104/111] Building CXX object CMakeFiles/picotool.dir/lib/whereami/whereami++.cpp.o
+2026-12-03T22:38:32.4129408Z [105/111] Building CXX object elf2uf2/CMakeFiles/elf2uf2.dir/elf2uf2.cpp.o
+2026-12-03T22:38:32.4129927Z [106/111] Building CXX object CMakeFiles/picotool.dir/no_otp.cpp.o
+2026-12-03T22:38:32.4130320Z [107/111] Linking CXX static library elf2uf2/libelf2uf2.a
+2026-12-03T22:38:32.4130725Z [108/111] Building CXX object bintool/CMakeFiles/bintool.dir/bintool.cpp.o
+2026-12-03T22:38:32.4131128Z [109/111] Linking CXX static library bintool/libbintool.a
+2026-12-03T22:38:32.4131507Z [110/111] Building CXX object CMakeFiles/picotool.dir/main.cpp.o
+2026-12-03T22:38:32.4131852Z [111/111] Linking CXX executable picotool
+2026-12-03T22:38:32.4294957Z [88/298] Performing install step for 'picotoolBuild'
+2026-12-03T22:38:32.4295406Z [1/7] Performing build step for 'enc_bootloader'
+2026-12-03T22:38:32.4295714Z ninja: no work to do.
+2026-12-03T22:38:32.4296174Z [2/7] Performing build step for 'enc_bootloader_mbedtls'
+2026-12-03T22:38:32.4296485Z ninja: no work to do.
+2026-12-03T22:38:32.4296722Z [3/7] No install step for 'enc_bootloader'
+2026-12-03T22:38:32.4297048Z [4/7] No install step for 'enc_bootloader_mbedtls'
+2026-12-03T22:38:32.4297348Z [5/7] Completed 'enc_bootloader'
+2026-12-03T22:38:32.4297611Z [6/7] Completed 'enc_bootloader_mbedtls'
+2026-12-03T22:38:32.4297890Z [6/7] Install the project...
+2026-12-03T22:38:32.4298154Z -- Install configuration: "Release"
+2026-12-03T22:38:32.4327742Z [89/298] Performing test step for 'picotoolBuild'
+2026-12-03T22:38:32.4328380Z picotool v2.3.0 (Linux, GNU-15.2.0, Release)
+2026-12-03T22:38:32.4328704Z 
+2026-12-03T22:38:32.4329135Z This version of picotool was compiled without USB support. Some commands are not available.
+2026-12-03T22:38:32.4372490Z [90/298] Completed 'picotoolBuild'
+2026-12-03T22:38:32.4490404Z [91/298] Building ASM object pico-sdk/src/rp2350/boot_stage2/CMakeFiles/bs2_default.dir/compile_time_choice.S.o
+2026-12-03T22:38:32.4567676Z [92/298] Linking ASM executable pico-sdk/src/rp2350/boot_stage2/bs2_default.elf
+2026-12-03T22:38:32.4582482Z [93/298] Generating bs2_default.bin
+2026-12-03T22:38:32.4987795Z [94/298] Generating bs2_default_padded.S
+2026-12-03T22:38:32.5936098Z [95/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/costumes.c.o
+2026-12-03T22:38:32.6576425Z [96/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/speech.c.o
+2026-12-03T22:38:32.6845939Z [97/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/editor_lines.c.o
+2026-12-03T22:38:32.7326035Z [98/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/dirty_tiles.c.o
+2026-12-03T22:38:32.8186094Z [99/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/editor_search.c.o
+2026-12-03T22:38:33.0560708Z [100/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/clib.c.o
+2026-12-03T22:38:33.1206201Z [101/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/editor_undo.c.o
+2026-12-03T22:38:33.2176135Z [102/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/history.c.o
+2026-12-03T22:38:33.4635982Z [103/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/editor_pattern.c.o
+2026-12-03T22:38:33.4916583Z [104/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/input.c.o
+2026-12-03T22:38:33.5295912Z [105/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/sound.c.o
+2026-12-03T22:38:33.7506621Z [106/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/main.c.o
+2026-12-03T22:38:34.1094057Z [107/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/keyboard.c.o
+2026-12-03T22:38:34.1736086Z [108/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/lcd.c.o
+2026-12-03T22:38:34.4096066Z [109/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/picocalc_flash.c.o
+2026-12-03T22:38:34.4206110Z [110/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/editor.c.o
+2026-12-03T22:38:34.5006251Z [111/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/picocalc_lfs.c.o
+2026-12-03T22:38:34.7165446Z [112/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/picocalc_storage.c.o
+2026-12-03T22:38:34.7545914Z [113/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/picocalc.c.o
+2026-12-03T22:38:34.8576140Z [114/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/picocalc_console.c.o
+2026-12-03T22:38:35.1176431Z [115/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/screensaver.c.o
+2026-12-03T22:38:35.3883007Z [116/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/picocalc_hardware.c.o
+2026-12-03T22:38:35.4850831Z [117/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/sdcard.c.o
+2026-12-03T22:38:35.6216029Z [118/298] Building C object CMakeFiles/pico-logo.dir/third_party/littlefs/lfs_util.c.o
+2026-12-03T22:38:35.6536132Z [119/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/southbridge.c.o
+2026-12-03T22:38:35.8376099Z [120/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_stdlib/stdlib.c.o
+2026-12-03T22:38:35.9366157Z [121/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2350/pico_platform/platform.c.o
+2026-12-03T22:38:35.9735990Z [122/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/screen.c.o
+2026-12-03T22:38:36.0176276Z [123/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_platform_common/common.c.o
+2026-12-03T22:38:36.0546266Z [124/298] Building ASM object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_platform_panic/custom_panic_function.S.o
+2026-12-03T22:38:36.0696123Z [125/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_platform_panic/panic.c.o
+2026-12-03T22:38:36.1656544Z [126/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_sync/sync.c.o
+2026-12-03T22:38:36.2216108Z [127/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/common/hardware_claim/claim.c.o
+2026-12-03T22:38:36.2386434Z [128/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_sync_spin_lock/sync_spin_lock.c.o
+2026-12-03T22:38:36.2450225Z [129/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_gpio/gpio.c.o
+2026-12-03T22:38:36.2686285Z [130/298] Building ASM object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_irq/irq_handler_chain.S.o
+2026-12-03T22:38:36.3690428Z [131/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/common/pico_sync/sem.c.o
+2026-12-03T22:38:36.3836021Z [132/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/common/pico_sync/lock_core.c.o
+2026-12-03T22:38:36.4146093Z [133/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/fat32.c.o
+2026-12-03T22:38:36.5056240Z [134/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/common/pico_sync/critical_section.c.o
+2026-12-03T22:38:36.5766071Z [135/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/common/pico_sync/mutex.c.o
+2026-12-03T22:38:36.6176081Z [136/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_irq/irq.c.o
+2026-12-03T22:38:36.6259504Z [137/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/common/pico_time/timeout_helper.c.o
+2026-12-03T22:38:36.6486137Z [138/298] Building C object CMakeFiles/pico-logo.dir/devices/picocalc/editor_vi.c.o
+2026-12-03T22:38:36.7266380Z [139/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/common/pico_util/datetime.c.o
+2026-12-03T22:38:36.7506075Z [140/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/common/pico_util/fixed_bitset.c.o
+2026-12-03T22:38:36.9586539Z [141/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/common/pico_util/pheap.c.o
+2026-12-03T22:38:36.9996260Z [142/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_uart/uart.c.o
+2026-12-03T22:38:37.0146095Z [143/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/common/pico_time/time.c.o
+2026-12-03T22:38:37.0731267Z [144/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_timer/timer.c.o
+2026-12-03T22:38:37.0808296Z [145/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_vreg/vreg.c.o
+2026-12-03T22:38:37.0838834Z [146/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/common/pico_util/queue.c.o
+2026-12-03T22:38:37.1136143Z [147/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_pll/pll.c.o
+2026-12-03T22:38:37.1906228Z [148/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_ticks/ticks.c.o
+2026-12-03T22:38:37.1975977Z [149/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_watchdog/watchdog.c.o
+2026-12-03T22:38:37.2126416Z [150/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_bootrom/bootrom_lock.c.o
+2026-12-03T22:38:37.2686210Z [151/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_flash/flash.c.o
+2026-12-03T22:38:37.2796173Z [152/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_xosc/xosc.c.o
+2026-12-03T22:38:37.3166101Z [153/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_clocks/clocks.c.o
+2026-12-03T22:38:37.3246083Z [154/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_divider/divider.c.o
+2026-12-03T22:38:37.3275985Z [155/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_boot_lock/boot_lock.c.o
+2026-12-03T22:38:37.3551457Z [156/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_runtime/runtime.c.o
+2026-12-03T22:38:37.3826087Z [157/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_bootrom/bootrom.c.o
+2026-12-03T22:38:37.3856093Z [158/298] Building ASM object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_bit_ops/bit_ops_aeabi.S.o
+2026-12-03T22:38:37.3995476Z [159/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init_clocks.c.o
+2026-12-03T22:38:37.4131673Z [160/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init_stack_guard.c.o
+2026-12-03T22:38:37.4535071Z [161/298] Building ASM object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_double/double_aeabi_dcp.S.o
+2026-12-03T22:38:37.4668624Z [162/298] Building ASM object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_double/double_fma_dcp.S.o
+2026-12-03T22:38:37.4886385Z [163/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init.c.o
+2026-12-03T22:38:37.5056103Z [164/298] Building ASM object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_double/double_sci_m33.S.o
+2026-12-03T22:38:37.5196157Z [165/298] Building ASM object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_double/double_conv_m33.S.o
+2026-12-03T22:38:37.5506151Z [166/298] Building ASM object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_float/float_conv32_vfp.S.o
+2026-12-03T22:38:37.5596049Z [167/298] Building ASM object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_float/float_common_m33.S.o
+2026-12-03T22:38:37.5986091Z [168/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_divider/divider_compiler.c.o
+2026-12-03T22:38:37.6046023Z [169/298] Building ASM object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_float/float_sci_m33_vfp.S.o
+2026-12-03T22:38:37.6916417Z [170/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_malloc/malloc.c.o
+2026-12-03T22:38:37.7606145Z [171/298] Building CXX object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_cxx_options/new_delete.cpp.o
+2026-12-03T22:38:37.7800560Z [172/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_standard_binary_info/standard_binary_info.c.o
+2026-12-03T22:38:37.8632765Z [173/298] Building ASM object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_crt0/crt0.S.o
+2026-12-03T22:38:37.8786054Z [174/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_atomic/atomic.c.o
+2026-12-03T22:38:37.9786353Z [175/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_clib_interface/cxa_guard.c.o
+2026-12-03T22:38:38.0688801Z [176/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_float/float_math.c.o
+2026-12-03T22:38:38.1526413Z [177/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_clib_interface/newlib_interface.c.o
+2026-12-03T22:38:38.1920335Z [178/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_thread_local/thread_local.c.o
+2026-12-03T22:38:38.2156146Z [179/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_double/double_math.c.o
+2026-12-03T22:38:38.3386125Z [180/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_stdio/stdio.c.o
+2026-12-03T22:38:38.3781038Z [181/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_unique_id/unique_id.c.o
+2026-12-03T22:38:38.4034466Z [182/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_rand/rand.c.o
+2026-12-03T22:38:38.4706069Z [183/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_xip_cache/xip_cache.c.o
+2026-12-03T22:38:38.5576121Z [184/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_flash/flash.c.o
+2026-12-03T22:38:38.5786092Z [185/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_printf/printf.c.o
+2026-12-03T22:38:38.6886108Z [186/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/cyw43-driver/src/cyw43_stats.c.o
+2026-12-03T22:38:38.7336115Z [187/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_status_led/status_led.c.o
+2026-12-03T22:38:38.8666337Z [188/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_cyw43_driver/cyw43_driver.c.o
+2026-12-03T22:38:38.9746299Z [189/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_pio/pio.c.o
+2026-12-03T22:38:39.1613885Z [190/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/cyw43-driver/src/cyw43_lwip.c.o
+2026-12-03T22:38:39.2016363Z [191/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/cyw43-driver/src/cyw43_ctrl.c.o
+2026-12-03T22:38:39.4010066Z [192/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_cyw43_driver/cybt_shared_bus/cybt_shared_bus.c.o
+2026-12-03T22:38:39.4326329Z [193/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_dma/dma.c.o
+2026-12-03T22:38:39.5606108Z [194/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_exception/exception.c.o
+2026-12-03T22:38:39.5626346Z [195/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_cyw43_driver/cybt_shared_bus/cybt_shared_bus_driver.c.o
+2026-12-03T22:38:39.7056262Z [196/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_adc/adc.c.o
+2026-12-03T22:38:39.7126229Z [197/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_async_context/async_context_threadsafe_background.c.o
+2026-12-03T22:38:39.7206154Z [198/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_cyw43_driver/cyw43_bus_pio_spi.c.o
+2026-12-03T22:38:39.7282886Z [199/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_async_context/async_context_base.c.o
+2026-12-03T22:38:39.9236111Z [200/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_spi/spi.c.o
+2026-12-03T22:38:39.9616202Z [201/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_lwip/lwip_nosys.c.o
+2026-12-03T22:38:39.9946084Z [202/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/init.c.o
+2026-12-03T22:38:40.0296215Z [203/298] Building C object CMakeFiles/pico-logo.dir/third_party/littlefs/lfs.c.o
+2026-12-03T22:38:40.0626058Z [204/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/hardware_i2c/i2c.c.o
+2026-12-03T22:38:40.2136032Z [205/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/inet_chksum.c.o
+2026-12-03T22:38:40.2376459Z [206/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ip.c.o
+2026-12-03T22:38:40.2406344Z [207/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/def.c.o
+2026-12-03T22:38:40.4113539Z [208/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/mem.c.o
+2026-12-03T22:38:40.4506035Z [209/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/dns.c.o
+2026-12-03T22:38:40.5225787Z [210/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/memp.c.o
+2026-12-03T22:38:40.5476311Z [211/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/netif.c.o
+2026-12-03T22:38:40.6036194Z [212/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/stats.c.o
+2026-12-03T22:38:40.6346179Z [213/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/sys.c.o
+2026-12-03T22:38:40.7870172Z [214/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/raw.c.o
+2026-12-03T22:38:40.8336186Z [215/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/altcp_alloc.c.o
+2026-12-03T22:38:41.0289277Z [216/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/altcp.c.o
+2026-12-03T22:38:41.0372081Z [217/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/cyw43-driver/src/cyw43_ll.c.o
+2026-12-03T22:38:41.0447681Z [218/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/pbuf.c.o
+2026-12-03T22:38:41.0701146Z [219/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/altcp_tcp.c.o
+2026-12-03T22:38:41.1796966Z [220/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv4/autoip.c.o
+2026-12-03T22:38:41.5616114Z [221/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/timeouts.c.o
+2026-12-03T22:38:41.5626355Z [222/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/tcp_in.c.o
+2026-12-03T22:38:41.5816228Z [223/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/udp.c.o
+2026-12-03T22:38:41.7306146Z [224/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv4/icmp.c.o
+2026-12-03T22:38:41.9289329Z [225/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv4/dhcp.c.o
+2026-12-03T22:38:41.9818391Z [226/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/tcp.c.o
+2026-12-03T22:38:42.0115973Z [227/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv4/igmp.c.o
+2026-12-03T22:38:42.1616257Z [228/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/tcp_out.c.o
+2026-12-03T22:38:42.2006053Z [229/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv4/ip4_addr.c.o
+2026-12-03T22:38:42.2566094Z [230/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv4/ip4_frag.c.o
+2026-12-03T22:38:42.2567387Z [231/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv4/etharp.c.o
+2026-12-03T22:38:42.2729041Z [232/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv6/dhcp6.c.o
+2026-12-03T22:38:42.3096532Z [233/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv6/ethip6.c.o
+2026-12-03T22:38:42.3736240Z [234/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv4/acd.c.o
+2026-12-03T22:38:42.3946224Z [235/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv6/ip6_addr.c.o
+2026-12-03T22:38:42.4257881Z [236/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv6/inet6.c.o
+2026-12-03T22:38:42.4306098Z [237/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv6/icmp6.c.o
+2026-12-03T22:38:42.4335221Z [238/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv4/ip4.c.o
+2026-12-03T22:38:42.4445197Z [239/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv6/ip6.c.o
+2026-12-03T22:38:42.4806070Z [240/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv6/mld6.c.o
+2026-12-03T22:38:42.4982325Z [241/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv6/ip6_frag.c.o
+2026-12-03T22:38:42.5466033Z [242/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/api/api_msg.c.o
+2026-12-03T22:38:42.5645968Z [243/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/api/if_api.c.o
+2026-12-03T22:38:42.5915897Z [244/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/core/ipv6/nd6.c.o
+2026-12-03T22:38:42.5982794Z [245/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/api/api_lib.c.o
+2026-12-03T22:38:42.6094148Z [246/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/api/netbuf.c.o
+2026-12-03T22:38:42.6128386Z [247/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/api/err.c.o
+2026-12-03T22:38:42.6475891Z [248/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/api/netifapi.c.o
+2026-12-03T22:38:42.6595825Z [249/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/api/netdb.c.o
+2026-12-03T22:38:42.7122656Z [250/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/api/sockets.c.o
+2026-12-03T22:38:42.7635894Z [251/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/api/tcpip.c.o
+2026-12-03T22:38:42.7986297Z [252/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/bridgeif_fdb.c.o
+2026-12-03T22:38:42.8401994Z [253/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/slipif.c.o
+2026-12-03T22:38:42.8621266Z [254/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ethernet.c.o
+2026-12-03T22:38:42.8646116Z [255/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/lowpan6_common.c.o
+2026-12-03T22:38:42.9306067Z [256/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/lowpan6_ble.c.o
+2026-12-03T22:38:42.9395969Z [257/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/lowpan6.c.o
+2026-12-03T22:38:42.9496416Z [258/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/ccp.c.o
+2026-12-03T22:38:42.9859961Z [259/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/auth.c.o
+2026-12-03T22:38:43.0046630Z [260/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/zepif.c.o
+2026-12-03T22:38:43.0316173Z [261/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/chap_ms.c.o
+2026-12-03T22:38:43.0646044Z [262/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/bridgeif.c.o
+2026-12-03T22:38:43.0736333Z [263/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/demand.c.o
+2026-12-03T22:38:43.0926982Z [264/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/chap-md5.c.o
+2026-12-03T22:38:43.0975977Z [265/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/chap-new.c.o
+2026-12-03T22:38:43.1176142Z [266/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/eap.c.o
+2026-12-03T22:38:43.1803346Z [267/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/ipcp.c.o
+2026-12-03T22:38:43.1856026Z [268/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/ipv6cp.c.o
+2026-12-03T22:38:43.2016315Z [269/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/eui64.c.o
+2026-12-03T22:38:43.2045935Z [270/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/ecp.c.o
+2026-12-03T22:38:43.2256012Z [271/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/fsm.c.o
+2026-12-03T22:38:43.2426048Z [272/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/lcp.c.o
+2026-12-03T22:38:43.2905923Z [273/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/magic.c.o
+2026-12-03T22:38:43.3136021Z [274/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/multilink.c.o
+2026-12-03T22:38:43.3165922Z [275/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/pppapi.c.o
+2026-12-03T22:38:43.3376786Z [276/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/mppe.c.o
+2026-12-03T22:38:43.3838322Z [277/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/pppcrypt.c.o
+2026-12-03T22:38:43.3895276Z [278/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/ppp.c.o
+2026-12-03T22:38:43.4085053Z [279/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/pppoe.c.o
+2026-12-03T22:38:43.4115994Z [280/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/pppol2tp.c.o
+2026-12-03T22:38:43.4538908Z [281/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/upap.c.o
+2026-12-03T22:38:43.4686117Z [282/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/pppos.c.o
+2026-12-03T22:38:43.4994453Z [283/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/utils.c.o
+2026-12-03T22:38:43.5015929Z [284/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/vj.c.o
+2026-12-03T22:38:43.5406033Z [285/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/polarssl/des.c.o
+2026-12-03T22:38:43.5671305Z [286/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/polarssl/arc4.c.o
+2026-12-03T22:38:43.5731725Z [287/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_cyw43_arch/cyw43_arch_poll.c.o
+2026-12-03T22:38:43.5846120Z [288/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/polarssl/md4.c.o
+2026-12-03T22:38:43.5902085Z [289/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/polarssl/md5.c.o
+2026-12-03T22:38:43.6066377Z [290/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/netif/ppp/polarssl/sha1.c.o
+2026-12-03T22:38:43.6186417Z [291/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_cyw43_arch/cyw43_arch_freertos.c.o
+2026-12-03T22:38:43.6496115Z [292/298] Building ASM object pico-sdk/src/rp2350/boot_stage2/CMakeFiles/bs2_default_library.dir/bs2_default_padded.S.o
+2026-12-03T22:38:43.8096213Z [293/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_cyw43_arch/cyw43_arch_threadsafe_background.c.o
+2026-12-03T22:38:43.9322581Z [294/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/src/rp2_common/pico_cyw43_arch/cyw43_arch.c.o
+2026-12-03T22:38:43.9578599Z [295/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/apps/mdns/mdns_domain.c.o
+2026-12-03T22:38:43.9713689Z [296/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/apps/mdns/mdns_out.c.o
+2026-12-03T22:38:44.3781719Z [297/298] Building C object CMakeFiles/pico-logo.dir/pico-sdk/lib/lwip/src/apps/mdns/mdns.c.o
+2026-12-03T22:38:44.7101058Z [298/298] Linking CXX executable pico-logo.elf
+2026-12-03T22:38:44.7101906Z Memory region         Used Size  Region Size  %age Used
+2026-12-03T22:38:44.7102425Z            FLASH:      854644 B         4 MB     20.38%
+2026-12-03T22:38:44.7102880Z            PSRAM:           0 B          0 B
+2026-12-03T22:38:44.7103366Z          XIP_RAM:           0 B        16 KB      0.00%
+2026-12-03T22:38:44.7103866Z              RAM:      460324 B       512 KB     87.80%
+2026-12-03T22:38:44.7104381Z        SCRATCH_X:           0 B         4 KB      0.00%
+2026-12-03T22:38:44.7105148Z        SCRATCH_Y:          4 KB         4 KB    100.00%
+2026-12-03T22:38:44.7232691Z Post job cleanup.
+2026-12-03T22:38:44.8089555Z [command]/usr/bin/git version
+2026-12-03T22:38:44.8134105Z git version 2.56.1
+2026-12-03T22:38:44.8169993Z Temporarily overriding HOME='/home/runner/work/_temp/39bcf24a-e249-42a1-8ff5-8e863e28a9d7' before making global git config changes
+2026-12-03T22:38:44.8171360Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:38:44.8177732Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pico-logo/pico-logo/pico-sdk
+2026-12-03T22:38:44.8211613Z Removing SSH command configuration
+2026-12-03T22:38:44.8218374Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:38:44.8254316Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:38:44.8501092Z Entering 'lib/btstack'
+2026-12-03T22:38:44.8549925Z Entering 'lib/cyw43-driver'
+2026-12-03T22:38:44.8601506Z Entering 'lib/lwip'
+2026-12-03T22:38:44.8654911Z Entering 'lib/mbedtls'
+2026-12-03T22:38:44.8713028Z Entering 'lib/mbedtls/framework'
+2026-12-03T22:38:44.8764072Z Entering 'lib/tinyusb'
+2026-12-03T22:38:44.8822050Z Removing HTTP extra header
+2026-12-03T22:38:44.8829261Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:38:44.8890486Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:38:44.9138950Z Entering 'lib/btstack'
+2026-12-03T22:38:44.9185006Z Entering 'lib/cyw43-driver'
+2026-12-03T22:38:44.9222989Z Entering 'lib/lwip'
+2026-12-03T22:38:44.9261293Z Entering 'lib/mbedtls'
+2026-12-03T22:38:44.9299271Z Entering 'lib/mbedtls/framework'
+2026-12-03T22:38:44.9339509Z Entering 'lib/tinyusb'
+2026-12-03T22:38:44.9388960Z Removing includeIf entries pointing to credentials config files
+2026-12-03T22:38:44.9395524Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:38:44.9419804Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git.path
+2026-12-03T22:38:44.9420484Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/worktrees/*.path
+2026-12-03T22:38:44.9422165Z includeif.gitdir:/github/workspace/pico-sdk/.git.path
+2026-12-03T22:38:44.9422933Z includeif.gitdir:/github/workspace/pico-sdk/.git/worktrees/*.path
+2026-12-03T22:38:44.9430036Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git.path
+2026-12-03T22:38:44.9454006Z /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:44.9464326Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:44.9532016Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/worktrees/*.path
+2026-12-03T22:38:44.9554878Z /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:44.9562846Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:44.9596062Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/pico-sdk/.git.path
+2026-12-03T22:38:44.9616866Z /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:44.9623233Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/pico-sdk/.git.path \/github\/runner_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:44.9652285Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/pico-sdk/.git/worktrees/*.path
+2026-12-03T22:38:44.9672259Z /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:44.9679846Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/pico-sdk/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:44.9711940Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:38:44.9929719Z Entering 'lib/btstack'
+2026-12-03T22:38:44.9949012Z file:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/btstack/config	remote.origin.url
+2026-12-03T22:38:44.9972764Z Entering 'lib/cyw43-driver'
+2026-12-03T22:38:44.9990608Z file:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/cyw43-driver/config	remote.origin.url
+2026-12-03T22:38:45.0006839Z Entering 'lib/lwip'
+2026-12-03T22:38:45.0024472Z file:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/lwip/config	remote.origin.url
+2026-12-03T22:38:45.0041273Z Entering 'lib/mbedtls'
+2026-12-03T22:38:45.0059073Z file:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/config	remote.origin.url
+2026-12-03T22:38:45.0074352Z Entering 'lib/mbedtls/framework'
+2026-12-03T22:38:45.0092411Z file:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/modules/framework/config	remote.origin.url
+2026-12-03T22:38:45.0112432Z Entering 'lib/tinyusb'
+2026-12-03T22:38:45.0129974Z file:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/tinyusb/config	remote.origin.url
+2026-12-03T22:38:45.0164899Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/btstack/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:38:45.0191030Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/btstack.path
+2026-12-03T22:38:45.0192211Z includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/btstack.path
+2026-12-03T22:38:45.0199283Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/btstack/config --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/btstack.path
+2026-12-03T22:38:45.0227088Z /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:45.0236248Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/btstack/config --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/btstack.path \/home\/runner\/work\/_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:45.0273924Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/btstack/config --get-all includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/btstack.path
+2026-12-03T22:38:45.0294618Z /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:45.0304363Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/btstack/config --unset includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/btstack.path \/github\/runner_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:45.0337450Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/cyw43-driver/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:38:45.0358302Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/cyw43-driver.path
+2026-12-03T22:38:45.0359696Z includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/cyw43-driver.path
+2026-12-03T22:38:45.0366722Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/cyw43-driver/config --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/cyw43-driver.path
+2026-12-03T22:38:45.0387332Z /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:45.0401562Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/cyw43-driver/config --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/cyw43-driver.path \/home\/runner\/work\/_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:45.0439043Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/cyw43-driver/config --get-all includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/cyw43-driver.path
+2026-12-03T22:38:45.0462486Z /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:45.0471552Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/cyw43-driver/config --unset includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/cyw43-driver.path \/github\/runner_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:45.0512404Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/lwip/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:38:45.0536413Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/lwip.path
+2026-12-03T22:38:45.0537187Z includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/lwip.path
+2026-12-03T22:38:45.0548630Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/lwip/config --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/lwip.path
+2026-12-03T22:38:45.0575536Z /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:45.0585939Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/lwip/config --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/lwip.path \/home\/runner\/work\/_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:45.0620857Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/lwip/config --get-all includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/lwip.path
+2026-12-03T22:38:45.0655698Z /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:45.0658519Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/lwip/config --unset includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/lwip.path \/github\/runner_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:45.0710122Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:38:45.0728746Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls.path
+2026-12-03T22:38:45.0730325Z includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/mbedtls.path
+2026-12-03T22:38:45.0741027Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/config --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls.path
+2026-12-03T22:38:45.0774990Z /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:45.0780076Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/config --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls.path \/home\/runner\/work\/_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:45.0814839Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/config --get-all includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/mbedtls.path
+2026-12-03T22:38:45.0836645Z /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:45.0846496Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/config --unset includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/mbedtls.path \/github\/runner_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:45.0880061Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/modules/framework/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:38:45.0907441Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/modules/framework.path
+2026-12-03T22:38:45.0908741Z includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/mbedtls/modules/framework.path
+2026-12-03T22:38:45.0987475Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/modules/framework/config --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/modules/framework.path
+2026-12-03T22:38:45.1026387Z /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:45.1031226Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/modules/framework/config --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/modules/framework.path \/home\/runner\/work\/_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:45.1070846Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/modules/framework/config --get-all includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/mbedtls/modules/framework.path
+2026-12-03T22:38:45.1091473Z /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:45.1098470Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/lib/mbedtls/modules/framework/config --unset includeif.gitdir:/github/workspace/pico-sdk/.git/modules/lib/mbedtls/modules/framework.path \/github\/runner_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:45.1132697Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/tinyusb/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:38:45.1154368Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/tinyusb.path
+2026-12-03T22:38:45.1155573Z includeif.gitdir:/github/workspace/pico-sdk/.git/modules/tinyusb.path
+2026-12-03T22:38:45.1163034Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/tinyusb/config --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/tinyusb.path
+2026-12-03T22:38:45.1184479Z /home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:45.1213226Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/tinyusb/config --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/tinyusb.path \/home\/runner\/work\/_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:45.1225721Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/tinyusb/config --get-all includeif.gitdir:/github/workspace/pico-sdk/.git/modules/tinyusb.path
+2026-12-03T22:38:45.1246066Z /github/runner_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config
+2026-12-03T22:38:45.1252935Z [command]/usr/bin/git config --file /home/runner/work/pico-logo/pico-logo/pico-sdk/.git/modules/tinyusb/config --unset includeif.gitdir:/github/workspace/pico-sdk/.git/modules/tinyusb.path \/github\/runner_temp\/git\-credentials\-ac4a1df3\-5943\-4fd0\-a5d6\-551fee90d2b9\.config
+2026-12-03T22:38:45.1281626Z Removing credentials config '/home/runner/work/_temp/git-credentials-ac4a1df3-5943-4fd0-a5d6-551fee90d2b9.config'
+2026-12-03T22:38:45.1456942Z Post job cleanup.
+2026-12-03T22:38:45.2397582Z [command]/usr/bin/git version
+2026-12-03T22:38:45.2453551Z git version 2.56.1
+2026-12-03T22:38:45.2490901Z Temporarily overriding HOME='/home/runner/work/_temp/cd19b2d7-ac47-4904-bd4a-d52199f29fca' before making global git config changes
+2026-12-03T22:38:45.2492441Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T22:38:45.2497083Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pico-logo/pico-logo
+2026-12-03T22:38:45.2540881Z Removing SSH command configuration
+2026-12-03T22:38:45.2548970Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T22:38:45.2584967Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T22:38:45.2896790Z Removing HTTP extra header
+2026-12-03T22:38:45.2897451Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T22:38:45.2942242Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T22:38:45.3209717Z Removing includeIf entries pointing to credentials config files
+2026-12-03T22:38:45.3220536Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T22:38:45.3250506Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path
+2026-12-03T22:38:45.3251218Z includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path
+2026-12-03T22:38:45.3251669Z includeif.gitdir:/github/workspace/.git.path
+2026-12-03T22:38:45.3252018Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T22:38:45.3262565Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path
+2026-12-03T22:38:45.3282545Z /home/runner/work/_temp/git-credentials-ccdeb194-d904-4fec-8675-716bad867328.config
+2026-12-03T22:38:45.3291759Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-ccdeb194\-d904\-4fec\-8675\-716bad867328\.config
+2026-12-03T22:38:45.3337480Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path
+2026-12-03T22:38:45.3365177Z /home/runner/work/_temp/git-credentials-ccdeb194-d904-4fec-8675-716bad867328.config
+2026-12-03T22:38:45.3373239Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pico-logo/pico-logo/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-ccdeb194\-d904\-4fec\-8675\-716bad867328\.config
+2026-12-03T22:38:45.3401284Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-03T22:38:45.3420561Z /github/runner_temp/git-credentials-ccdeb194-d904-4fec-8675-716bad867328.config
+2026-12-03T22:38:45.3427739Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-ccdeb194\-d904\-4fec\-8675\-716bad867328\.config
+2026-12-03T22:38:45.3455943Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T22:38:45.3474240Z /github/runner_temp/git-credentials-ccdeb194-d904-4fec-8675-716bad867328.config
+2026-12-03T22:38:45.3481901Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ccdeb194\-d904\-4fec\-8675\-716bad867328\.config
+2026-12-03T22:38:45.3509944Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T22:38:45.3727037Z Removing credentials config '/home/runner/work/_temp/git-credentials-ccdeb194-d904-4fec-8675-716bad867328.config'
+2026-12-03T22:38:45.3860972Z Cleaning up orphan processes

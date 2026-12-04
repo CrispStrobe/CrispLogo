@@ -107,13 +107,17 @@ errors, bounded output, Stop on an infinite loop, immediate restart, route
 changes, disposal, and no stale messages or filesystem leakage across runs.
 Node-only WASM execution is useful intermediate evidence, not browser proof.
 
-**2026-12-03 candidate:** [PR #5](https://github.com/CrispStrobe/pico-logo/pull/5)
-adds the pinned Emscripten build, parent-owned Stop/replacement, generation and
-native-run identity checks, independent turtle/message bounds, standalone canvas
-and a fixed admitted package. Native/Node/package evidence is recorded separately
-from the still-open real-browser gate. See the [harness guide](BROWSER-HARNESS.md)
-and [receipt](qualification/2026-12-03-browser.md). No CL04 availability follows
-from the candidate alone.
+**2026-12-04 qualification:** [PR #5](https://github.com/CrispStrobe/pico-logo/pull/5)
+is merged at `d6e62de4f5109a927fb688609970e2d33e9766ff`. Clean source
+`7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4` passed all 13 real-browser
+scenarios in Linux Chromium 151.0.7922.34 against its extracted 21-file package.
+The pinned Emscripten build, parent-owned Stop/replacement, native-run identity,
+independent turtle/message bounds and rendered canvas are qualified for this
+standalone profile. See the [harness guide](BROWSER-HARNESS.md) and
+[hosted receipt](qualification/2026-12-04-browser.md). The earlier
+[blocked local attempt](qualification/2026-12-03-browser.md) remains historical
+evidence. Local-only HTTP serving is established; other browser engines,
+installed PWA caching and CL04 consumer availability retain their own gates.
 
 ### CL04 — Brickwright Code and turtle integration (P0 consumer; depends CL03)
 
@@ -126,6 +130,12 @@ Acceptance includes a square with independently checked edges, pen-up gaps,
 recursion, edited-source rerun, save/reopen, error display, cancellation and
 existing profile regressions. Do not mark the profile available before its
 supplier package and end-to-end route are qualified.
+
+The supplier gate is now satisfied for the initial Chromium profile. Begin
+consumer package admission with an immutable archive/source identity and
+preserved notices. Reconcile Brickwright's live shared Code IDE, Run and
+example-selection lanes before editing their UI paths. Package staging alone
+does not close the authored-source, save/reopen or rendered-consumer criteria.
 
 ### CL05 — Source stepper and debugger (P1; depends CL02/CL04)
 
@@ -224,7 +234,7 @@ Brickwright's existing curriculum model.
 | Linux ARM64 / ARMv7 | Candidate | Native build/run and host API qualification |
 | macOS ARM64 / x64 | Candidate | Real compiler/build/run, packaging and optional signing |
 | Windows x64 / ARM64 | Port work | Replace/adapt POSIX assumptions; real build/run and package |
-| Browser / WASM / Web Worker | Planned | CL02/CL03 plus actual browser evidence |
+| Browser / WASM / Web Worker | Initial Linux Chromium standalone CL03 scope qualified | Preserve [13-scenario package evidence](qualification/2026-12-04-browser.md); other engines, platforms and consumer integration need separate results |
 | PWA / Tauri | Consumer packaging planned | Qualified browser/native runtime, lifecycle and offline checks |
 | RP2350 Pico 2 / Pico 2 W / Pico Plus 2 W | Existing upstream board presets | Preserve builds; separately audit firmware dependencies and filesystem contents |
 | ESP32 / C3 / S3, STM32, micro:bit v2, PyBadge | Candidates | Device adapters, SDK/license review and measured RAM/flash; individual qualification |

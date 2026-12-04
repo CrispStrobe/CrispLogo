@@ -1,6 +1,6 @@
 # Pico Logo fork: portable Logo implementation plan
 
-## Purpose and current state — 2026-12-03
+## Purpose and current state — 2026-12-04
 
 This existing `CrispStrobe/pico-logo` fork is the implementation home for the
 portable Logo work discussed as **CrispLogo**. Keep the upstream Pico Logo
@@ -22,8 +22,8 @@ text interpreter, not a desktop graphics runtime or a Logo compiler.
 | CL00 | Source, dependency and distribution admission | Initial Linux package implemented in PR #2. Fixed six-file inventory, MIT/BSD notices, original example and hashes; excluded inherited assets. Full SDK/other-target admission remains open. |
 | CL01 | Native command-line execution | Initial Linux implementation in PR #2. File/eval/batch inputs, separate program input, nonzero failures and deterministic startup; 39 actual-process tests pass. See [host guide](docs/HOST-CLI.md). |
 | CL02 | Portable host/session boundary | Initial Linux hosted session implementation in PR #4. Fresh serial runs, tagged callbacks, latched Stop, resource limits and cleanup; see [session contract](docs/HOST-SESSIONS.md) and [qualification](docs/qualification/2026-12-03-host-sessions.md). |
-| CL03 | Browser/WASM interpreter | Candidate in draft PR #5: pinned WASM, owned-worker harness and admitted package; native/Node/package checks executed. Real-browser qualification remains open; see [guide](docs/BROWSER-HARNESS.md). |
-| CL04 | Brickwright Code and turtle integration | Planned in Brickwright after the supplier is qualified. Authored source, import/export, examples, Controller output, turtle host and Stop behavior. |
+| CL03 | Browser/WASM interpreter | Initial standalone Linux Chromium scope qualified and merged in PR #5: 13/13 real-browser scenarios, pinned WASM and admitted package. See [receipt](docs/qualification/2026-12-04-browser.md) and [guide](docs/BROWSER-HARNESS.md). Other browser/platform cells remain open. |
+| CL04 | Brickwright Code and turtle integration | Next: exact supplier-package admission in Brickwright, then Code/Controller integration after reconciling active shared Code lanes. Authored source, import/export, examples, save/reopen and rendered Run/Stop remain consumer gates; no available profile is claimed. |
 | CL05 | Source stepper/debugger | Planned. Procedure/source locations, step/continue/breakpoints and variable inspection, with cancellation and Code-tab acceptance. |
 | CL06 | Native graphics and application bundles | Planned. SDL-based turtle/input/audio adapter and relocatable packages; qualify each OS/architecture separately. |
 | CL07 | GPIO, sensors and robots | Planned. Capability-based host operations, simulator tests, then separately measured firmware/device paths. |
@@ -68,8 +68,9 @@ hosted CI result are recorded in the
 The host package contains a Linux x86-64 ELF executable and requires the
 host's loader, libc and libm; these are not bundled. No static-runtime,
 minimum-glibc, Windows/macOS, graphics, firmware-execution or browser claim
-follows from these Linux results. The initial CL02 hosted session implementation is recorded below. Next: CL03
-browser/WASM adapter qualification, followed by Brickwright consumer qualification.
+follows from these Linux results. The later CL02 hosted-session and CL03
+standalone-browser checkpoints are recorded below. Brickwright consumer
+qualification remains separate.
 
 ## Cross-repository boundaries
 
@@ -108,7 +109,33 @@ was replayed after recovery. Draft status during that interruption is not a
 completed acceptance claim.
 
 This is a synchronous, serial hosted contract. Device callbacks must return
-for cooperative Stop to progress. A future owned worker must still prove
-Stop/restart, disposal and stale-message refusal in a real browser. Core
+for cooperative Stop to progress. CL03 separately qualifies parent-owned
+worker Stop/restart, disposal and stale-message refusal as recorded below. Core
 caches remain process-lived; no complete heap reclamation, reentrancy,
 rendered desktop graphics, new firmware target or compiler is claimed.
+
+## Standalone browser qualification — 2026-12-04
+
+[PR #5](https://github.com/CrispStrobe/pico-logo/pull/5) is merged at
+`d6e62de4f5109a927fb688609970e2d33e9766ff`. Hosted qualification of clean
+source `7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4` passed all **13 real-browser
+scenarios** in Linux Chromium 151.0.7922.34. The package was extracted and
+relocated through spaces and Unicode before execution. The recorded scenarios
+cover actual worker/WASM execution, source errors and input, turtle coordinates
+and rendered pixels, occupied-loop Stop/restart, disposal, stale callbacks,
+four independent budgets, harness navigation and missing-WASM diagnostics.
+
+The [source and artifact receipt](docs/qualification/2026-12-04-browser.md)
+preserves the hosted report, screenshot, logs and exact 176,423-byte archive.
+Both clean builds matched; 58 Node cases and 18 browser-package tests passed.
+All five ordinary CI jobs passed on a synthetic merge with the same tree as
+the tested head and final merge, including 89 native CTest targets, 39 CLI
+tests, 11 native package tests and four golden cases. The earlier blocked
+local-browser attempt remains in its historical receipt.
+
+This closes the initial CL03 standalone scope: a single-turtle window-mode
+runtime served from local HTTP with all package requests local. It does not
+qualify Firefox, Safari, installed PWA/offline caching, native desktop graphics
+or physical board execution. Brickwright's earlier documentation PR #2198 is
+also merged. CL04 starts with exact package admission; its shared Code UI,
+persistence and Controller journey still require their own qualification.

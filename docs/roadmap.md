@@ -4357,3 +4357,28 @@ automatic workflow are prepared, but the local browser was blocked before any
 scenario ran. CL03 therefore remains a candidate; CL04 does not import it.
 The [guide](BROWSER-HARNESS.md) describes the supported turtle subset, input and
 lifecycle boundaries, limits and reproduction commands.
+
+## 2026-12-04 — CL03 standalone browser scope qualified
+
+[PR #5](https://github.com/CrispStrobe/pico-logo/pull/5) is merged at
+`d6e62de4f5109a927fb688609970e2d33e9766ff`. Hosted execution of clean source
+`7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4` passed **13/13 scenarios** in
+Linux Chromium 151.0.7922.34. The extracted, relocated package executed real
+module Workers and WASM, rendered independently checked turtle pixels, stopped
+occupied infinite loops, restarted, rejected stale callbacks, bounded four
+resources independently and handled navigation and missing runtime files.
+
+The [completed receipt](qualification/2026-12-04-browser.md) preserves the
+176,423-byte hosted archive, authenticated artifact ZIP, browser JSON/screenshot
+and all six successful job logs. Both clean builds matched; 58 Node cases,
+18 browser-package cases, 89 native CTest targets, 39 CLI tests, 11 native
+package tests and four golden cases passed. Existing firmware presets built
+successfully. The CI composition and final merge have exactly the tested tree.
+The earlier blocked local-browser checkpoint remains above and in its receipt.
+
+The initial CL03 scope is complete for this standalone single-turtle profile
+served locally over HTTP. Other browser engines, installed offline caching,
+desktop graphics and physical firmware execution retain separate gates.
+Brickwright documentation PR #2198 is merged; CL04 now starts exact package
+admission, with Code/Controller integration following reconciliation of live
+shared UI lanes and its own rendered/persistence acceptance.
