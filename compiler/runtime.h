@@ -48,8 +48,10 @@ struct LgValue {
 
 #ifdef LOGO_LITERAL_LISTS
 // A terminated array of words and sublists. All arrays have static storage.
-static const LgValue lg_nil[] = { { .kind = LG_NO_OUTPUT } };
+enum { LG_TEXT_CAPACITY = 128 };
 static inline LgValue lg_list(const LgValue *items) { return (LgValue){ LG_LIST, { .list = items } }; }
+#else
+enum { LG_TEXT_CAPACITY = 32 };
 #endif
 
 typedef struct { const char *name; LgValue value; } LgBinding;
@@ -132,26 +134,26 @@ static inline void lg_print_list(LgRun *run, const LgValue *items)
 
 // Diagnostics include the outer brackets. The interpreter reserves the last
 // two bytes of its 128-byte value buffer for a closing bracket and terminator.
-static inline size_t lg_describe_list(const LgValue *items, char buf[128], size_t pos)
+static inline size_t lg_describe_list(const LgValue *items, char buf[LG_TEXT_CAPACITY], size_t pos)
 {
-    if (pos == 127) return pos;
+    if (pos == LG_TEXT_CAPACITY - 1) return pos;
     buf[pos++] = '[';
-    for (const LgValue *item = items; pos < 126 && item->kind != LG_NO_OUTPUT; ++item) {
+    for (const LgValue *item = items; pos < LG_TEXT_CAPACITY - 2 && item->kind != LG_NO_OUTPUT; ++item) {
         if (item != items) buf[pos++] = ' ';
         if (item->kind == LG_WORD) {
             const char *word = item->as.word;
-            while (*word && pos < 126) buf[pos++] = *word++;
+            while (*word && pos < LG_TEXT_CAPACITY - 2) buf[pos++] = *word++;
         } else {
             pos = lg_describe_list(item->as.list, buf, pos);
         }
     }
-    if (pos < 127) buf[pos++] = ']';
+    if (pos < LG_TEXT_CAPACITY - 1) buf[pos++] = ']';
     buf[pos] = '\0';
     return pos;
 }
 #endif
 
-static inline const char *lg_text(LgValue v, char buf[128])
+static inline const char *lg_text(LgValue v, char buf[LG_TEXT_CAPACITY])
 {
     if (v.kind == LG_WORD) return v.as.word;
     if (v.kind == LG_NUMBER) {
@@ -174,7 +176,7 @@ static inline void lg_print(LgRun *run, LgValue v)
     else
 #endif
     {
-        char buf[128];
+        char buf[LG_TEXT_CAPACITY];
         lg_write(run, lg_text(v, buf));
     }
     lg_write(run, "\n");
@@ -291,7 +293,7 @@ static inline bool lg_as_number(LgValue v, float *out)
 
 static inline float lg_numeric(LgRun *run, const char *op, LgValue v)
 {
-    char buf[128];
+    char buf[LG_TEXT_CAPACITY];
     float n;
     if (!lg_as_number(v, &n)) lg_fail(run, "%s doesn't like %s as input", op, lg_text(v, buf));
     return n;
@@ -352,7 +354,7 @@ static inline int lg_count(LgRun *run, LgValue v)
 static inline void lg_unused(LgRun *run, LgValue v)
 {
     if (v.kind != LG_NO_OUTPUT) {
-        char buf[128];
+        char buf[LG_TEXT_CAPACITY];
         lg_fail(run, "I don't know what to do with %s", lg_text(v, buf));
     }
 }

@@ -313,13 +313,16 @@ static void procedure(Emitter *e, int index)
 bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
 {
     Emitter e = { out, program, 0 };
+    bool lists = false, empty_list = false;
     for (int i = 1; i <= program->node_count; i++) {
         if (program->nodes[i].op == LC_LIST) {
-            fputs("#define LOGO_LITERAL_LISTS 1\n", out);
-            break;
+            lists = true;
+            if (!program->nodes[i].first) empty_list = true;
         }
     }
+    if (lists) fputs("#define LOGO_LITERAL_LISTS 1\n", out);
     if (fwrite(lc_runtime, 1, sizeof lc_runtime, out) != sizeof lc_runtime) return false;
+    if (empty_list) fputs("\nstatic const LgValue lg_nil[] = { { .kind = LG_NO_OUTPUT } };\n", out);
     fputs("\n/* Logo program */\n", out);
     for (int i = 0; i < program->proc_count; i++) {
         signature(&e, i);

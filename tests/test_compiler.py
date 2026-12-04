@@ -35,7 +35,8 @@ class CompilerTests(unittest.TestCase):
         return execute([COMPILER, self.source, "-o", self.generated], self.cwd)
 
     def build(self, c_source, executable):
-        result = execute([CC, "-std=c99", "-pedantic-errors", "-O2", c_source,
+        result = execute([CC, "-std=c99", "-pedantic-errors", "-Wall", "-Wextra", "-Werror",
+                          "-O2", c_source,
                           "-lm", "-o", executable], self.moved)
         self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
 
@@ -219,6 +220,8 @@ class CompilerTests(unittest.TestCase):
             ("", "print 1 / 0", "before\n", 2, 2, 9, divide, divide),
             ("", "print sum [red [blue]] 1", "before\n", 2, 2, 7,
              "sum doesn't like [red [blue]] as input", "sum doesn't like [red [blue]] as input"),
+            ("", "if [] [print 7]", "before\n", 2, 2, 1,
+             "if is not true or false", "if is not true or false"),
             ("", "repeat [] [print 7]", "before\n", 2, 2, 1,
              "repeat doesn't like [] as input", "repeat doesn't like [] as input"),
             ("to words.p\noutput [one two]\nend\n", "words.p", "before\n", 5, 5, 1,
