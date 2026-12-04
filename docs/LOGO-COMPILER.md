@@ -11,9 +11,45 @@ to pass its own execution tests.
 | Project | Existing interface | Application to Logo |
 | --- | --- | --- |
 | [CrispBASIC compiler](https://github.com/CrispStrobe/crispbasic/blob/80d53fa36c5c9874c63b3a5dd7f9f99eb8e5f9cd/COMPILER.md) | The independent compiler emits C with a support runtime for an explicit BBC BASIC subset. Its CLI also offers a separate interpreter bundle. Native debug builds carry source and frame information. | Offer run, bundle and compile as distinct operations. Keep the Logo interpreter as an executable oracle. Emit ordinary C functions and control flow, with a small Logo runtime for observable language behaviour. Attach source locations before lowering. |
-| [CrispCloud Office language registry](https://github.com/CrispStrobe/CrispCloud/blob/38593da789c7b81dc99ef94068cac71d7d14a424/packages/quds_office_engine/lib/src/automation/office_macro_language.dart) and [runtime](https://github.com/CrispStrobe/CrispCloud/blob/38593da789c7b81dc99ef94068cac71d7d14a424/packages/quds_office_engine/lib/src/automation/office_macro_runtime.dart) | The Quds adapters compile explicit Excel, Word or PowerPoint VBA-subset source to a bounded OfficeMacro plan. The host validates the plan and supplies tools, budgets and cancellation. | Represent calls such as printing and turtle drawing explicitly. Compilation has no device access. A target advertises its capabilities and the execution host supplies them. Logo loops, branches and procedures remain executable control flow; expanding them into a list of drawing commands at compile time loses input-dependent behaviour and Stop. |
+| [Cowgol toolchain](https://github.com/CrispStrobe/cowgol/blob/8e9d82b0be6fa39b0f815b97913a29cb8225f0b7/doc/toolchain.md) | `cowfe` emits statement trees and metadata. The table-driven `cowbe` selects instructions. `cowlink` analyses the call graph and overlays workspace for subroutines whose activations cannot coexist. | Keep a Logo-owned intermediate representation, an explicit calling convention and independent backends. Apply static workspace allocation only to a proven bounded subset. Ordinary recursive Logo needs a separate activation for each live call, and dynamic name lookup can reach into a caller. |
 | [ACK external EM](https://github.com/CrispStrobe/ack/blob/6b85d95111b34461ef181f4b2bb1bb0abc4b5b41/doc/EXTERNAL-EM.md) | External producers can emit readable EM, select a word/pointer model and runtime, then link and execute with ACK. EM44 supports an interpreted image and a separate Linux/i386 native route. EM22 has separate narrow-machine routes. | Add EM only after the Logo semantics and ABI have a working implementation. Start with console output and bounded arithmetic on EM44, link Logo helpers explicitly, compare both execution routes. Measure EM22 memory and helper costs before choosing one retro machine. |
-| [Cowgol external-EM routes](https://github.com/CrispStrobe/cowgol/blob/8e9d82b0be6fa39b0f815b97913a29cb8225f0b7/README.md) | Cowgol owns language checking and static workspace allocation before targeting multiple machine backends. | Reuse that division of responsibility and the per-target execution tests. General Logo requires dynamic bindings, variable-size words/lists and recursive activations. A static workspace requires an explicitly bounded profile. |
+
+## How the toolchains could work together
+
+For the first release, emit ordinary C and give Logo operations a small
+support library. Use a system C compiler on Linux. The same generated program
+can later target application Wasm with an explicit console/turtle host
+interface. Building the Logo compiler itself to run inside a browser is a
+separate deliverable. Cowgol already distinguishes those two uses in its
+[application and compiler workflows](https://github.com/CrispStrobe/cowgol/blob/8e9d82b0be6fa39b0f815b97913a29cb8225f0b7/doc/compilation-workflows.md).
+
+For a second independent backend, emit a static JavaScript module from the
+Logo representation. It gives Brickwright an inspectable web export and
+exercises whether the frontend has really specified eval order, numeric
+conversions, errors and source locations. Represent printing and turtle
+operations as calls into a supplied host. A REPEAT remains a loop so an
+input-dependent count and cancellation both work. Both C and JavaScript
+must distinguish a procedure's STOP from a host Stop request.
+
+Cowgol gives a concrete pattern for an eventual direct EM backend. Its
+[EM44 backend](https://github.com/CrispStrobe/cowgol/blob/8e9d82b0be6fa39b0f815b97913a29cb8225f0b7/doc/ack-em-backend.md)
+writes readable EM and bridges to the C calling convention at the runtime
+boundary. Its [EM22 backend](https://github.com/CrispStrobe/cowgol/blob/8e9d82b0be6fa39b0f815b97913a29cb8225f0b7/doc/ack-em22-backend.md)
+has its own word size, pointer size, operations, runtime and machine tests.
+A Logo backend could share ACK's public ingress and execution tooling while
+implementing its own frames, values and operations. Exercise the EM interpreter
+and a real or emulated target with the same inputs. A working EM44 program
+alone says nothing about the size of a linked CP/M program.
+
+Translating Logo source into Cowgol would force the general runtime to
+simulate recursion and dynamic bindings inside Cowgol's static allocation
+model. A compact profile could earn that route if its call graph is fixed,
+the needed activation/storage bounds can be proved, and a representative
+program is smaller on a named target. A recursive spiral drawing is a good
+counterexample for the general design. The same procedure must preserve a
+different length at each level when it has work to do after returning.
+Until code-size and RAM measurements justify another backend, the C emitter
+and ACK's existing EM machinery cover the first experiments.
 
 ## Language contract for the first pilot
 

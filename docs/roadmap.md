@@ -4410,7 +4410,7 @@ links the independent oracles, runtime results and scope of this small corpus.
 ## 2026-12-04 — CL10 and CL11 compiler design
 
 The [compiler proposal](LOGO-COMPILER.md) compares CrispBASIC C generation,
-CrispCloud Office macro plans and ACK external EM. It proposes a native C99
+Cowgol code generation and workspace allocation, and ACK external EM. It proposes a native C99
 pilot followed by a static JavaScript module, both checked against the same
 [original Logo fixture](../tests/fixtures/compiler/semantics.lgo). Code
 generation, compiled debugging and per-target qualification remain open.
