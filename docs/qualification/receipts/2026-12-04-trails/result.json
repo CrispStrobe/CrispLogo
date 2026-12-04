@@ -1,0 +1,29 @@
+{
+  "commit": "f5187cab9a231269a2dad907314af22de5ebff00",
+  "source_git_blob": "13fe0557ea364b94ced2916e05f7080c432a25cb",
+  "source_sha256": "c130b74f55182e122ad7db91454f2cce845c9670db76d7a6c28c40a9da752565",
+  "original_commit": "7cca284a2ca9d4077c9bc099c685099558b45d3d",
+  "original_blob": "cb63608707d18818806e759fb85e777c00c374e7",
+  "archive_sha256": "68c1ae9ddc0e45c6e785875cccff58ca0fa07e36eae874a218b4b04e3c1bde37",
+  "wasm_sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728",
+  "wasm_bytes": 285894,
+  "execution": "Pinned release Wasm, evaluated through its C session ABI using evanw/polywasm dc0f222e7eadc49e3bddf7fe8cf433e1aca00db5 in a JavaScript isolate",
+  "costumes": {
+    "native_status": 0,
+    "source_bitmaps": 20,
+    "rows_per_bitmap": 16,
+    "pixels_per_row": 16,
+    "matching_palette_indices": 5120,
+    "stdout_bytes": 10560,
+    "stdout_sha256": "d4a3bc7e0b92f91d1394be9d9546f2c5e5332b123beb61a3d592ac620e767c0f"
+  },
+  "rules": {
+    "native_status": 0,
+    "stdout": "36\n28\n236\n28\n1\n2\n235\n10\n10\ntrue\n"
+  },
+  "browser_entry": {
+    "native_status": 1,
+    "diagnostic": "<browser>:1865: I can't run setpalette on this device in setup.palette\n"
+  },
+  "native_mock_status": "Separate CTest pending at the time of this receipt."
+}
