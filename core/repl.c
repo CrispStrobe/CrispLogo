@@ -22,7 +22,6 @@
 #include "core/memory.h"
 #include "core/primitives.h"
 #include "core/procedures.h"
-#include "core/syntax_highlight.h"
 #include "devices/stream.h"
 
 // Forward declaration for pause continue check
@@ -134,9 +133,9 @@ bool repl_line_starts_with_to(const char *line)
     if (strncasecmp(line, "to", 2) != 0)
         return false;
 
-    // Must be followed by whitespace or end of line
+    // A line comment can start immediately after the keyword.
     char c = line[2];
-    return c == '\0' || isspace((unsigned char)c);
+    return c == '\0' || c == ';' || isspace((unsigned char)c);
 }
 
 bool repl_line_is_end(const char *line)
@@ -164,10 +163,17 @@ bool repl_line_is_end(const char *line)
 // brackets or parentheses. Requiring it to be last is what keeps `pr [the end]`
 // and `pr "end` from closing the definition, and it guarantees that closing one
 // never discards anything else on the line.
-int repl_find_end_token(const char *line)
+static int find_definition_end(const char *line, bool title)
 {
     Lexer lexer;
     lexer_init(&lexer, line);
+    if (title)
+    {
+        // In "to end", the word END occupies the name slot. Only a later
+        // token can close the definition, including in "to end end".
+        lexer_next_token(&lexer);
+        lexer_next_token(&lexer);
+    }
 
     int depth = 0;
     const char *found = NULL;
@@ -187,10 +193,15 @@ int repl_find_end_token(const char *line)
     return found ? (int)(found - line) : -1;
 }
 
+int repl_find_end_token(const char *line)
+{
+    return find_definition_end(line, repl_line_starts_with_to(line));
+}
+
 ProcDefStatus repl_proc_def_append(char *buffer, size_t capacity, size_t *len,
                                    const char *line)
 {
-    int end_offset = repl_find_end_token(line);
+    int end_offset = find_definition_end(line, *len == 0);
     size_t body_len = (end_offset >= 0) ? (size_t)end_offset : strlen(line);
 
     // Whitespace sitting in front of an inline `end` is not a body line
@@ -262,7 +273,18 @@ int repl_count_bracket_balance(const char *line)
 
 int repl_next_bracket_depth(int current_depth, const char *line)
 {
-    return syntax_highlight_text_depth(line, current_depth);
+    // The editor's visual depth can reset on a TO line to resynchronize
+    // highlighting. During execution the word TO can be data in an open list.
+    Lexer lexer;
+    lexer_init(&lexer, line);
+    for (Token t = lexer_next_token(&lexer); t.type != TOKEN_EOF; t = lexer_next_token(&lexer))
+    {
+        if (t.type == TOKEN_LEFT_BRACKET || t.type == TOKEN_LEFT_PAREN)
+            current_depth++;
+        else if (current_depth > 0 && (t.type == TOKEN_RIGHT_BRACKET || t.type == TOKEN_RIGHT_PAREN))
+            current_depth--;
+    }
+    return current_depth;
 }
 
 // Initialize REPL state
@@ -489,8 +511,16 @@ Result repl_run(ReplState *state)
         }
 
         // Handle procedure definitions (if enabled)
-        if ((state->flags & REPL_FLAG_ALLOW_PROC_DEF) && !state->in_procedure_def && repl_line_starts_with_to(state->line))
+        if ((state->flags & REPL_FLAG_ALLOW_PROC_DEF) && !state->in_procedure_def &&
+            state->bracket_depth == 0 && repl_line_starts_with_to(state->line))
         {
+            Result title = proc_validate_title(state->line);
+            if (title.status == RESULT_ERROR)
+            {
+                logo_io_write_error_line(state->io, error_format(title));
+                continue;
+            }
+
             // Extract procedure name and check if it's a primitive
             char name_buf[64];
             const char *proc_name = repl_extract_proc_name(state->line, name_buf, sizeof(name_buf));
@@ -547,7 +577,7 @@ Result repl_run(ReplState *state)
             if (state->expr_len + line_len + 1 < REPL_MAX_PROC_BUFFER)
             {
                 memcpy(state->expr_buffer + state->expr_len, state->line, line_len);
-                state->expr_buffer[state->expr_len + line_len] = ' ';
+                state->expr_buffer[state->expr_len + line_len] = '\n';
                 state->expr_len += line_len + 1;
                 state->expr_buffer[state->expr_len] = '\0';
 
@@ -590,7 +620,8 @@ Result repl_run(ReplState *state)
                 if (line_len < REPL_MAX_PROC_BUFFER - 1)
                 {
                     memcpy(state->expr_buffer, state->line, line_len);
-                    state->expr_buffer[line_len] = ' ';
+                    // Preserve the physical line boundary for Logo line comments.
+                    state->expr_buffer[line_len] = '\n';
                     state->expr_len = line_len + 1;
                     state->expr_buffer[state->expr_len] = '\0';
                 }

@@ -170,6 +170,10 @@ mutation and tail calls). Start with original permissive fixtures and reviewed
 Pico tests. Optional independent interpreters are references, not dependencies
 of distributed execution.
 
+The first original CL08 regression fixes B110 in procedure titles. The
+[native and browser receipt](qualification/2026-12-04-procedure-titles.md) records
+the failure, the title-line diagnostic and recovery in the public input paths.
+
 The private research corpus initially reports 2,286 files: 3 permissive, 272
 copyleft, 2,011 unclear. Its broad `.l` collection includes 1,755 non-Logo Lisp
 files among 2,010 RosettaCodeData entries. Curate by actual language/content

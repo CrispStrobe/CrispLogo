@@ -1,0 +1,48 @@
+{
+  "source": {
+    "dirty": false,
+    "revision": "500981c3ffe13113566b7f236ade101c4a6ea22c",
+    "tree": "f9c46795247f82b994c9b2b6c82f893028178892"
+  },
+  "toolchain": {
+    "version": "4.0.23",
+    "revision": "7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed"
+  },
+  "twoBuildsIdentical": {
+    "pico-logo.mjs": {
+      "bytes": 28829,
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e"
+    },
+    "pico-logo.wasm": {
+      "bytes": 286630,
+      "sha256": "01178aa449e77b36813b511f066f30863e161fceeeab51f2efa84e64f9702031"
+    },
+    "build.json": {
+      "bytes": 17842,
+      "sha256": "8d2071d180a6b3a0284064df5b02c0d3011c536d5631f21748517fd0a113a744"
+    }
+  },
+  "packages": {
+    "pico-logo-browser.tar.gz": {
+      "bytes": 176697,
+      "sha256": "6b1e14292cd97bffbbc2516d774e7a6fb42d23ca1a043f25105daa9d39c4a0f0"
+    },
+    "pico-logo-linux-x86_64.tar.gz": {
+      "bytes": 268496,
+      "sha256": "72749c56263f1d99d0bedd8a25735f1a0a1b582c3603ad79a2f8d3470743cecc"
+    }
+  },
+  "baseline": {
+    "source": {
+      "dirty": false,
+      "revision": "624ad56dda0759be4dcd6db84b54950ca9e07304",
+      "tree": "3e9d8c08cda0df21a4a7872159e0823f3958598e"
+    },
+    "chromium": {
+      "pass": 12,
+      "fail": 1,
+      "failedScenario": "errors"
+    },
+    "unchangedCore": "e4c554af58c61159e67309e115a082230eaaf053"
+  }
+}

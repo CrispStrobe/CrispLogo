@@ -29,7 +29,6 @@ edge case)
 | [B51](#b51--an-arithmetic-statement-got-23--slower-on-the-board-and-only-on-the-board) | An arithmetic statement got 23 % slower on the board, and only on the board | interpreter | medium | 2026-08-24 | open |
 | [B19](#b19--collision-tests-ignore-the-wrapped-playfield) | Collision tests ignore the wrapped playfield (Asteroids) | games | low | 2026-08-12 | open |
 | [B6](#b6--penreverse-ignores-pen-size-always-1-px) | `penreverse` ignores pen size (always 1 px) | graphics | low | 2026-07-18 | won't fix (documented) |
-| [B110](#b110--a-bare-to-line-can-take-end-as-the-procedure-name) | A bare `to` line can take the following `end` as the procedure name | procedure parser | low | 2026-12-03 | open |
 
 ### B93 — A top-level repeat-command abandons its body cells, which reads as atom loss below `LOGO_ATOM_LIMIT`
 
@@ -295,6 +294,7 @@ pixels twice and speckle the line. Thick reverse drawing is therefore left at
 | Date | Bug | Area | Fix | Ref |
 |---|---|---|---|---|
 | 2026-12-04 | A word used as a `FOR` start, limit or step fails before the body (B117) | control flow | Evaluate word and list bounds in the caller's scope. A reporter supplies one numeric result before iteration. The unchanged PLE triples program reproduces the defect with a nested loop limit. See the [fixtures](../tests/fixtures/ple/README.md) and [regressions](../tests/test_primitives_control_flow.c). | |
+| 2026-12-04 | A bare `to` title takes its name from the next line (B110) | procedure parser | The shared title parser requires a word on the opening line. The REPL, editor, loader and batch reader check it before collecting a body. See [B110](#b110--a-bare-to-line-can-take-end-as-the-procedure-name). | |
 | 2026-12-03 | Strict-C11 WASM build fails on undeclared `strcasecmp` and nonstandard `M_PI` (B114) | portability | Include `<strings.h>` at the existing comparison uses and replace the extension constant with the identical rounded float value. Two real Emscripten builds fail before these fixes; the corrected module passes its actual execution suite. | [CL03 browser guide](BROWSER-HARNESS.md) |
 | 2026-12-03 | Browser callback failures can retain a failed worker or stop its replacement (B115) | browser ownership | Retire workers after a fatal result and apply callback exceptions only to their captured active run/worker. Independent regressions fail on both preceding implementations and pass after the ownership checks. | [Lifecycle tests](../tests/test_browser_session.mjs) |
 | 2026-12-03 | Browser package verifier accepts a self-consistent unreviewed compiler/profile receipt (B116) | package admission | Require the exact Emscripten revision, compiler inventory, flags, fixed memory profile and four observed linked archive families. Nine tampered-receipt checks fail before the policy fix. Final package execution remains a separate qualification gate. | [Package tests](../tests/test_package_browser.py) |
@@ -459,8 +459,10 @@ po "end
 
 The original REPL prints `end defined`, then `to end` / `end`; the batch
 interface suppresses definition confirmations but prints the same procedure.
-A missing name should be diagnosed on the `to` line instead of consuming the
-next line as a name. Status: **open**, low severity, reproduced in actual host
-processes. This is a shared parser defect, not fixed by the new CLI wrapper;
-CL08 should add a focused parser regression and resolve it for all entry
-points together. No firmware-only behavior is inferred.
+The corrected title parser reports `Not enough inputs to to` on the opening
+line, before interning a name or reading the body. A comment after `to` leaves
+the name missing as well. The interactive REPL and editor resume at the next
+line. Batch execution and `load` stop at the malformed title. Explicitly naming
+a procedure `end` still works when its definition has a separate terminator.
+Within an open top-level list, the REPL keeps `to` as data and preserves
+physical newlines so comments end before the following line.

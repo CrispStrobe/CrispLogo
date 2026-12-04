@@ -716,6 +716,21 @@ void test_edit_undefined_procedure_accept_creates_procedure(void)
     TEST_ASSERT_TRUE(proc_exists("newproc"));
 }
 
+void test_edit_reports_a_bare_to_and_processes_the_next_line(void)
+{
+    mock_device_clear_editor();
+    mock_device_set_editor_result(LOGO_EDITOR_ACCEPT);
+    mock_device_set_editor_content("to\nend\nTO\nmake \"resumed 42\n");
+
+    Result r = run_string("(edit)");
+    TEST_ASSERT_EQUAL(RESULT_NONE, r.status);
+    TEST_ASSERT_FALSE(proc_exists("end"));
+    TEST_ASSERT_NOT_NULL(strstr(mock_device_get_output(), "Not enough inputs"));
+    Value val;
+    TEST_ASSERT_TRUE(var_get("resumed", &val));
+    TEST_ASSERT_EQUAL_FLOAT(42.0, val.as.number);
+}
+
 // A blank line inside a definition is part of the procedure's layout and must
 // survive the edit, so the editor keeps handling it separately from the shared
 // repl_proc_def_append (which never sees an empty line).
@@ -1564,6 +1579,7 @@ int main(void)
     RUN_TEST(test_edit_undefined_procedure_opens_with_template);
     RUN_TEST(test_edit_list_with_undefined_procedure_opens_with_template);
     RUN_TEST(test_edit_undefined_procedure_accept_creates_procedure);
+    RUN_TEST(test_edit_reports_a_bare_to_and_processes_the_next_line);
     RUN_TEST(test_edit_preserves_blank_line_inside_definition);
     RUN_TEST(test_edit_cancel_does_nothing);
     RUN_TEST(test_edit_accept_redefines_procedure);
