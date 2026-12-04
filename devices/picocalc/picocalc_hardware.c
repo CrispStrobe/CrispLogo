@@ -295,6 +295,10 @@ static bool ensure_status_led_initialized(void)
 // not `psram_reinitialize()`, which re-issues QUAD_ENABLE and calls
 // `flash_start_xip()`. An XIP teardown is not the way to change a timing field.
 //
+// Adapted from hardware_psram/psram.c in Pico SDK 2.3.0.
+// Copyright (c) 2026 Raspberry Pi (Trading) Ltd.
+// This timing calculation is distributed under BSD-3-Clause.
+// See third_party/pico-sdk/LICENSE.TXT for the conditions and disclaimer.
 // The arithmetic is `psram_configure_params`'s, reproduced because it keeps its
 // results in statics the SDK does not expose. `psram_set_params` is still
 // called so the SDK's own copy agrees with the hardware, in case anything later

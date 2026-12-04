@@ -59,10 +59,10 @@ self-contained manifests only detect changes relative to their own contents.
 ## Build, run and package
 
 The [2026-12-04 qualification record](qualification/2026-12-04-browser.md)
-contains the reviewed hosted archive, exact source pin, runtime hashes and
-executed browser results. Its 176,423-byte archive identifies source `7b9519e`;
-it is distinct from the 176,419-byte `4b0c613` candidate preserved in the
-[earlier blocked-browser record](qualification/2026-12-03-browser.md).
+records the exact source pin, hashes and executed browser results. The historical
+176,423-byte archive used source `7b9519e`; the earlier 176,419-byte candidate
+used `4b0c613`. Fresh redistribution builds use the current notice inventory
+and PCG implementation. See the [runtime provenance record](qualification/2026-12-04-runtime-notices.md).
 
 Install and activate Emscripten **4.0.23**, compiler revision
 `7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed`. The build script refuses a different
@@ -185,9 +185,8 @@ same capability boundary. Native/firmware turtle behavior is unchanged.
 
 ## Admission and evidence boundary
 
-The fixed package inventory contains 21 files: eight original harness/example
-files, the generated loader/WASM/build receipt, eight runtime notices, README
-and manifest. The actual link map contains only libc, compiler-rt, emmalloc and
+The current package has 23 files. They comprise eight harness/example files,
+the three generated runtime files, ten notices, the README and the manifest. The actual link map contains only libc, compiler-rt, emmalloc and
 stub runtime archive members. Build tools and test browsers stay external.
 Manifest verification rejects changed, unapproved, duplicate or unsafe entries,
 wrong notices and mismatched compiler/profile/build inputs. The build receipt

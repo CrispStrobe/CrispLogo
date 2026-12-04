@@ -103,20 +103,20 @@ python3 scripts/package_host.py verify dist/pico-logo-linux-x86_64.tar.gz
 `build` packages the **already-built supplied executable**. It does not
 compile it and refuses to replace an existing output. The archive is
 deterministic for identical payload and source-checkout metadata. It contains
-exactly these six files:
+eight files.
 
 | Path | Purpose |
 | --- | --- |
 | `bin/logo` | Linux x86-64 text interpreter |
 | `licenses/pico-logo-MIT.txt` | Original MIT license notice |
+| `licenses/tailwindcss-MIT.txt` | Tailwind Labs notice for the colour table compiled into the turtle primitives |
+| `licenses/pcg-MIT.txt` | Melissa O’Neill and PCG Project contributors’ notice for random number generation |
 | `licenses/littlefs-BSD-3-Clause.txt` | Bundled littlefs notice |
 | `examples/hello.lgo` | Original minimal MIT example |
 | `README.md` | Package usage and actual host requirements |
 | `manifest.json` | Payload hashes, sizes, modes, source metadata and ELF dependency metadata |
 
-No inherited games, historical sources, artwork, fonts, SDK files or firmware
-filesystem image are selected. Do not substitute the inherited `dist.sh`
-whole-`logo/` image for this package.
+The separate `./dist.sh` source ZIP contains the reviewed device programs and their MIT notice.
 
 The verifier checks the fixed inventory, regular-file types and modes,
 payload hashes, exact reviewed notice texts and ELF target metadata. It
@@ -144,7 +144,7 @@ toolchain/system-library license audit, or a minimum-glibc portability claim.
 
 ## Generated native help
 
-The native executable embeds descriptions extracted from the language reference. Its six-file archive inventory cannot establish the origin of those embedded words. The [example and manual review](EXAMPLE-PROVENANCE.md#other-inherited-material) records identified Berkeley- and Apple-derived passages, the current replacements and the outstanding review of other manual sections. Earlier builds retain their original help bytes. Treat their test receipts as execution evidence. Commercial redistribution of the complete native help still requires review.
+The current executable embeds HELP from the [fork-authored reference](../reference/Pico_Logo_Reference.md). Older binary receipts identify the help and code of their original revisions. Rebuild the interpreter and package it from the same source revision to ship the revised help, palette notice and PCG implementation. See the [runtime provenance record](qualification/2026-12-04-runtime-notices.md).
 
 ## Verification
 
