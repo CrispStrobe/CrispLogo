@@ -369,70 +369,15 @@ Result LOGO_HOT(eval_primary)(Evaluator *eval)
             // this same lookup is answered from the memo just written.
             WordBinding paren_binding = resolve_word(next);
             const Primitive *prim = paren_binding.prim;
-            if (prim)
+            // (ticks + ...) is a grouped expression using the default arity.
+            // Leave it to the normal infix parser, which can resume a deferred
+            // reporter on the right. (files "ext) still uses explicit inputs.
+            if (prim && !(prim->default_args == 0 &&
+                          get_infix_bp(token_source_peek_second_type(&eval->token_source)) != BP_NONE))
             {
-                Node user_name_atom = paren_binding.atom;   // for error messages
                 const char *user_name = paren_binding.name;
-                
                 advance(eval); // consume procedure name
-                
-                // For 0-arg primitives, check if followed by infix operator or )
-                // This allows (xcor+3) to work like xcor+3, while (files "ext") still works
-                if (prim->default_args == 0)
-                {
-                    Token after = peek(eval);
-                    
-                    // Check if next token is an infix operator
-                    int bp = get_infix_bp(after.type);
-                    if (bp != BP_NONE)
-                    {
-                        // Call the primitive with no args first
-                        Result r = eval_call_primitive(eval, prim, 0, NULL);
-                        if (r.status != RESULT_OK)
-                        {
-                            eval->paren_depth--;
-                            return result_set_error_proc(r, user_name);
-                        }
-                        
-                        // Continue with infix expression parsing
-                        Result lhs = r;
-                        while (true)
-                        {
-                            Token op = peek(eval);
-                            int op_bp = get_infix_bp(op.type);
 
-                            if (op_bp == BP_NONE)
-                                break;
-
-                            advance(eval);
-
-                            Result rhs = eval_expr_bp(eval, op_bp + 1);
-                            if (rhs.status != RESULT_OK)
-                            {
-                                eval->paren_depth--;
-                                return rhs;
-                            }
-
-                            lhs = apply_binary_op(op.type, lhs.value, rhs.value);
-                            if (lhs.status != RESULT_OK)
-                            {
-                                eval->paren_depth--;
-                                return lhs;
-                            }
-                        }
-
-                        // Consume closing paren
-                        Token closing = peek(eval);
-                        if (closing.type == TOKEN_RIGHT_PAREN)
-                        {
-                            advance(eval);
-                        }
-                        eval->paren_depth--;
-                        return lhs;
-                    }
-                    // Otherwise fall through to normal greedy arg collection
-                }
-                
                 // Greedily collect all arguments until )
                 Value args[MAX_PRIM_ARGS];
                 int argc = 0;
