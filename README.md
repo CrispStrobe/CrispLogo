@@ -64,7 +64,7 @@ All **13 real-browser scenarios passed** in Linux Chromium 151.0.7922.34
 against an extracted, relocated package, including rendered turtle pixels,
 infinite-loop Stop, immediate restart and stale-message refusal. The
 [qualification record](docs/qualification/2026-12-04-browser.md) identifies
-the tested source, [176,423-byte package](docs/qualification/receipts/2026-12-04-browser/pico-logo-browser-7b9519e.tar.gz),
+the tested source, historical 176,423-byte package,
 hashes, screenshot and successful native/Node/package checks. 
 
 The later CL08 package passed the same 13 scenarios in Linux Chromium and
@@ -72,7 +72,7 @@ Firefox. It also runs two of the three unchanged MIT examples from Ray Toal's
 PLE collection, including the program that enumerates all 16 Pythagorean
 triples through 40. The clock example reaches an `IFELSE` branch outside the
 Pico dialect. The [CL08 receipt](docs/qualification/2026-12-04-ple.md)
-contains the browser download, Linux CLI package digest, tested source and results.
+contains the historical browser and Linux CLI package digests, tested source and results.
 
 Serve the extracted package over local HTTP as described in the
 [harness guide](docs/BROWSER-HARNESS.md). It makes no external package
@@ -80,7 +80,7 @@ requests. Installed PWA caching and Safari still need qualification.
 
 ## Brickwright integration
 
-Brickwright pins this package by archive hash and preserves its notices
+Brickwright pinned an earlier browser archive by hash. That archive predates the palette and random-generator notice review. The consumer can update its pin after the new package passes qualification
 ([#2208](https://github.com/CrispStrobe/brickwright/pull/2208)). A Brickwright
 Logo profile is not yet marked available. That still needs CL04: authored Logo
 in the Code tab, turtle output in the Controller, Run/Stop ownership,

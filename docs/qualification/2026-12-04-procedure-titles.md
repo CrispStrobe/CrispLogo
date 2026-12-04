@@ -1,5 +1,7 @@
 # B110 procedure titles on Linux native and standalone WASM
 
+**Archive withdrawn.** The browser binary measured here predates the palette and random-generator notice review. The recorded hashes identify that historical build. Use the current [browser packaging guide](../BROWSER-HARNESS.md) for new builds.
+
 A procedure name must appear on the same physical line as `TO`. At clean
 source `500981c3ffe13113566b7f236ade101c4a6ea22c`, a nameless title
 reports `Not enough inputs to to` immediately. The file CLI and WASM stop
@@ -42,7 +44,7 @@ and λ. The earlier Brickwright package admission has its own immutable pin.
 
 | Tested archive | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [Browser package](receipts/2026-12-04-procedure-titles/pico-logo-browser.tar.gz) | 176,697 | `6b1e14292cd97bffbbc2516d774e7a6fb42d23ca1a043f25105daa9d39c4a0f0` |
+| Browser package | 176,697 | `6b1e14292cd97bffbbc2516d774e7a6fb42d23ca1a043f25105daa9d39c4a0f0` |
 | Linux x86-64 CLI (historical measurement) | 268,496 | `72749c56263f1d99d0bedd8a25735f1a0a1b582c3603ad79a2f8d3470743cecc` |
 
 The retained browser package was built with the empty help table in
