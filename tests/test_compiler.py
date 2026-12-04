@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +84,50 @@ class CompilerTests(unittest.TestCase):
 
     def test_existing_semantics_fixture(self):
         self.differential(FIXTURE.read_bytes(), "5\n90\n0\n-1\n120\n9\n3\ndone\n")
+
+    def test_unchanged_packaged_hello(self):
+        archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+        with zipfile.ZipFile(archive) as reviewed:
+            shipped = reviewed.read("samples/hello")
+        self.assertEqual(shipped, (ROOT / "examples/portable/hello.lgo").read_bytes())
+        self.differential(shipped, "Hello from Pico Logo\n")
+
+    def test_print_literal_and_nested_lists(self):
+        self.differential(
+            'print []\nprint [a   [b [c]]  [ ] ]\n'
+            'make "n 99\nprint [002 "007 :n []]\n'
+            'repeat 2 [print [print [hi]]]\n',
+            '\na [b [c]] []\n002 "007 :n []\nprint [hi]\nprint [hi]\n')
+
+    def test_lists_in_dynamic_bindings_and_procedure_results(self):
+        self.differential(
+            'to swap.p\nmake "saved :payload\nmake "payload [local [replacement]]\nend\n'
+            'to relay.p :payload\nlocal "saved\nswap.p\nprint :payload\noutput :saved\nend\n'
+            'make "payload [outside]\nprint relay.p [Red [007 :x] []]\nprint :payload\n',
+            "local [replacement]\nRed [007 :x] []\noutside\n")
+
+    def test_list_equality_observes_boundaries_and_word_spelling(self):
+        self.differential(
+            'print [Red [01 :x]] = [red [01 :X]]\nprint [01] = [1]\n'
+            'print [a b] = [ab]\nprint [a [b]] = [[a] b]\nprint ["007] = [007]\n'
+            'print [] = []\nprint [[]] = []\nprint [] = "x\nprint [a] = "a\n'
+            'print [] = 0\nprint [] = "\n',
+            "true\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\nfalse\n")
+
+    def test_list_mutation_and_computed_run_still_refused(self):
+        # Each program is meaningful in the full interpreter. The immutable
+        # literal-data profile diagnoses the unavailable operation before output.
+        cases = (
+            ('make "items [2]\n.setfirst :items 1\nprint :items\n', "1\n"),
+            ('make "commands [print 7]\nrun :commands\n', "7\n"),
+        )
+        for source, output in cases:
+            with self.subTest(source=source):
+                self.source.write_text(source, encoding="ascii")
+                result = execute([ORACLE, self.source], self.cwd)
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (0, output.encode(), b""))
+                self.refusal(source, 2, 1)
 
     def test_prefix_infix_and_grouped_procedure_calls(self):
         self.differential(
@@ -172,6 +217,12 @@ class CompilerTests(unittest.TestCase):
         divide = "Can't divide by zero"
         cases = (
             ("", "print 1 / 0", "before\n", 2, 2, 9, divide, divide),
+            ("", "print sum [red [blue]] 1", "before\n", 2, 2, 7,
+             "sum doesn't like [red [blue]] as input", "sum doesn't like [red [blue]] as input"),
+            ("", "repeat [] [print 7]", "before\n", 2, 2, 1,
+             "repeat doesn't like [] as input", "repeat doesn't like [] as input"),
+            ("to words.p\noutput [one two]\nend\n", "words.p", "before\n", 5, 5, 1,
+             "I don't know what to do with [one two]", "I don't know what to do with [one two]"),
             ("", "print :missing", "before\n", 2, 2, 7,
              "missing has no value", "missing has no value"),
             ("", 'print sum "x 1', "before\n", 2, 2, 7,

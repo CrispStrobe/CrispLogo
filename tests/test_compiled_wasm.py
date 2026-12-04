@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
+import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -113,7 +114,15 @@ def main():
     print("Application flags:", " ".join(FLAGS))
 
     semantics = (ROOT / "tests/fixtures/compiler/semantics.lgo").read_bytes()
+    archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+    with zipfile.ZipFile(archive) as reviewed:
+        hello = reviewed.read("samples/hello")
     cases = [
+        ("archived-hello", hello, (0, b"Hello from Pico Logo\n", b"")),
+        ("literal-lists", b'to relay :x\noutput :x\nend\n'
+         b'print relay [Words [007 :ref] "099 []]\nprint []\n'
+         b'print [A [B]] = [a [b]]\nprint [01] = [1]\n',
+         (0, b'Words [007 :ref] "099 []\n\ntrue\nfalse\n', b"")),
         ("semantics", semantics, (0, b"5\n90\n0\n-1\n120\n9\n3\ndone\n", b"")),
         ("runtime-error", b'print "before\nprint 1 / 0\nprint "after\n',
          (1, b"before\n", b"program.lgo:2:9: Can't divide by zero\n")),

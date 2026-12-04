@@ -35,12 +35,22 @@ typedef struct {
 
 int logo_run(const LogoHost *host);
 
-typedef enum { LG_NO_OUTPUT, LG_EMPTY, LG_NUMBER, LG_WORD, LG_UNBOUND_GLOBAL } LgKind;
-typedef struct {
+typedef enum { LG_NO_OUTPUT, LG_EMPTY, LG_NUMBER, LG_WORD, LG_UNBOUND_GLOBAL, LG_LIST } LgKind;
+typedef struct LgValue LgValue;
+struct LgValue {
     LgKind kind;
-    float number;
-    const char *word;
-} LgValue;
+    union {
+        float number;
+        const char *word;
+        const LgValue *list;
+    } as;
+};
+
+#ifdef LOGO_LITERAL_LISTS
+// A terminated array of words and sublists. All arrays have static storage.
+static const LgValue lg_nil[] = { { .kind = LG_NO_OUTPUT } };
+static inline LgValue lg_list(const LgValue *items) { return (LgValue){ LG_LIST, { .list = items } }; }
+#endif
 
 typedef struct { const char *name; LgValue value; } LgBinding;
 typedef struct LgFrame {
@@ -63,10 +73,10 @@ typedef struct {
 
 enum { LG_MAX_GLOBALS = 254, LG_MAX_LOCALS = 128, LG_MAX_FRAMES = 32 };
 
-static inline LgValue lg_num(float n) { return (LgValue){ LG_NUMBER, n, NULL }; }
-static inline LgValue lg_word(const char *s) { return (LgValue){ LG_WORD, 0, s }; }
-static inline LgValue lg_none(void) { return (LgValue){ LG_NO_OUTPUT, 0, NULL }; }
-static inline LgValue lg_empty(void) { return (LgValue){ LG_EMPTY, 0, NULL }; }
+static inline LgValue lg_num(float n) { return (LgValue){ LG_NUMBER, { .number = n } }; }
+static inline LgValue lg_word(const char *s) { return (LgValue){ LG_WORD, { .word = s } }; }
+static inline LgValue lg_none(void) { return (LgValue){ .kind = LG_NO_OUTPUT }; }
+static inline LgValue lg_empty(void) { return (LgValue){ .kind = LG_EMPTY }; }
 
 static inline void lg_at(LgRun *run, const LgFrame *frame, unsigned line, unsigned column)
 {
@@ -99,23 +109,75 @@ static inline void lg_poll(LgRun *run)
     }
 }
 
-static inline const char *lg_text(LgValue v, char digits[32])
+static inline void lg_write(LgRun *run, const char *s)
 {
-    if (v.kind == LG_WORD) return v.word;
-    if (v.kind == LG_NUMBER) {
-        logo_format_number(digits, 32, v.number);
-        return digits;
+    if (!run->host->write || !run->host->write(run->host->context, s, strlen(s)))
+        lg_fail(run, "Output failed");
+}
+
+#ifdef LOGO_LITERAL_LISTS
+// PRINT streams all elements, with brackets only around sublists.
+static inline void lg_print_list(LgRun *run, const LgValue *items)
+{
+    for (const LgValue *item = items; item->kind != LG_NO_OUTPUT; ++item) {
+        if (item != items) lg_write(run, " ");
+        if (item->kind == LG_WORD) lg_write(run, item->as.word);
+        else {
+            lg_write(run, "[");
+            lg_print_list(run, item->as.list);
+            lg_write(run, "]");
+        }
     }
+}
+
+// Diagnostics include the outer brackets. The interpreter reserves the last
+// two bytes of its 128-byte value buffer for a closing bracket and terminator.
+static inline size_t lg_describe_list(const LgValue *items, char buf[128], size_t pos)
+{
+    if (pos == 127) return pos;
+    buf[pos++] = '[';
+    for (const LgValue *item = items; pos < 126 && item->kind != LG_NO_OUTPUT; ++item) {
+        if (item != items) buf[pos++] = ' ';
+        if (item->kind == LG_WORD) {
+            const char *word = item->as.word;
+            while (*word && pos < 126) buf[pos++] = *word++;
+        } else {
+            pos = lg_describe_list(item->as.list, buf, pos);
+        }
+    }
+    if (pos < 127) buf[pos++] = ']';
+    buf[pos] = '\0';
+    return pos;
+}
+#endif
+
+static inline const char *lg_text(LgValue v, char buf[128])
+{
+    if (v.kind == LG_WORD) return v.as.word;
+    if (v.kind == LG_NUMBER) {
+        logo_format_number(buf, 32, v.as.number);
+        return buf;
+    }
+#ifdef LOGO_LITERAL_LISTS
+    if (v.kind == LG_LIST) {
+        lg_describe_list(v.as.list, buf, 0);
+        return buf;
+    }
+#endif
     return "";
 }
 
 static inline void lg_print(LgRun *run, LgValue v)
 {
-    char digits[32];
-    const char *s = lg_text(v, digits);
-    if (!run->host->write || !run->host->write(run->host->context, s, strlen(s)) ||
-        !run->host->write(run->host->context, "\n", 1))
-        lg_fail(run, "Output failed");
+#ifdef LOGO_LITERAL_LISTS
+    if (v.kind == LG_LIST) lg_print_list(run, v.as.list);
+    else
+#endif
+    {
+        char buf[128];
+        lg_write(run, lg_text(v, buf));
+    }
+    lg_write(run, "\n");
 }
 
 static inline unsigned char lg_fold(unsigned char c)
@@ -146,7 +208,7 @@ static inline LgBinding *lg_local(LgRun *run, LgFrame *frame, const char *name)
     if (frame->count == frame->capacity) lg_fail(run, "Out of space");
     cell = &frame->cells[frame->count++];
     cell->name = name;
-    cell->value = frame->caller ? lg_empty() : (LgValue){ LG_UNBOUND_GLOBAL, 0, NULL };
+    cell->value = frame->caller ? lg_empty() : (LgValue){ .kind = LG_UNBOUND_GLOBAL };
     return cell;
 }
 
@@ -192,9 +254,9 @@ static inline bool lg_digit(char c) { return c >= '0' && c <= '9'; }
 // use a sequence of binary32 divisions, as in core/value.c.
 static inline bool lg_as_number(LgValue v, float *out)
 {
-    if (v.kind == LG_NUMBER) { *out = v.number; return true; }
+    if (v.kind == LG_NUMBER) { *out = v.as.number; return true; }
     if (v.kind != LG_WORD) return false;
-    const char *s = v.word, *p = s;
+    const char *s = v.as.word, *p = s;
     if (*p == '+' || *p == '-') p++;
     bool digits = lg_digit(*p);
     while (lg_digit(*p)) p++;
@@ -229,28 +291,46 @@ static inline bool lg_as_number(LgValue v, float *out)
 
 static inline float lg_numeric(LgRun *run, const char *op, LgValue v)
 {
-    char digits[32];
+    char buf[128];
     float n;
-    if (!lg_as_number(v, &n)) lg_fail(run, "%s doesn't like %s as input", op, lg_text(v, digits));
+    if (!lg_as_number(v, &n)) lg_fail(run, "%s doesn't like %s as input", op, lg_text(v, buf));
     return n;
 }
 
 static inline bool lg_truth(LgRun *run, LgValue v)
 {
     if (v.kind == LG_WORD) {
-        if (lg_same_word(v.word, "true")) return true;
-        if (lg_same_word(v.word, "false")) return false;
+        if (lg_same_word(v.as.word, "true")) return true;
+        if (lg_same_word(v.as.word, "false")) return false;
     }
-    char digits[32];
-    lg_fail(run, "%s is not true or false", lg_text(v, digits));
+    lg_fail(run, "if is not true or false");
     return false;
 }
 
 static inline LgValue lg_bool(bool value) { return lg_word(value ? "true" : "false"); }
 
+#ifdef LOGO_LITERAL_LISTS
+static inline bool lg_same_list(const LgValue *a, const LgValue *b)
+{
+    if (a == b) return true;
+    for (; a->kind == b->kind; ++a, ++b) {
+        if (a->kind == LG_NO_OUTPUT) return true;
+        if (a->kind == LG_WORD) {
+            if (!lg_same_word(a->as.word, b->as.word)) return false;
+        } else if (!lg_same_list(a->as.list, b->as.list)) {
+            return false;
+        }
+    }
+    return false;
+}
+#endif
+
 static inline LgValue lg_equal(LgValue a, LgValue b)
 {
-    if (a.kind == LG_WORD && b.kind == LG_WORD) return lg_bool(lg_same_word(a.word, b.word));
+#ifdef LOGO_LITERAL_LISTS
+    if (a.kind == LG_LIST && b.kind == LG_LIST) return lg_bool(lg_same_list(a.as.list, b.as.list));
+#endif
+    if (a.kind == LG_WORD && b.kind == LG_WORD) return lg_bool(lg_same_word(a.as.word, b.as.word));
     float left, right;
     return lg_bool(lg_as_number(a, &left) && lg_as_number(b, &right) && left == right);
 }
@@ -272,8 +352,8 @@ static inline int lg_count(LgRun *run, LgValue v)
 static inline void lg_unused(LgRun *run, LgValue v)
 {
     if (v.kind != LG_NO_OUTPUT) {
-        char digits[32];
-        lg_fail(run, "I don't know what to do with %s", lg_text(v, digits));
+        char buf[128];
+        lg_fail(run, "I don't know what to do with %s", lg_text(v, buf));
     }
 }
 

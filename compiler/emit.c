@@ -71,13 +71,51 @@ static const char *operator_text(const LcNode *node)
     }
 }
 
+// Build each literal's immutable subarrays before the array that refers to
+// them. Static block scope keeps symbols local and gives returned lists the
+// lifetime of the program, including lists retained by a caller or global.
+static void list_reference(Emitter *e, int id)
+{
+    if (e->program->nodes[id].first) fprintf(e->out, "items%d", id);
+    else fputs("lg_nil", e->out);
+}
+
+static void list_literal(Emitter *e, int id)
+{
+    int first = e->program->nodes[id].first;
+    if (!first) return;
+    for (int child = first; child; child = e->program->nodes[child].next)
+        if (e->program->nodes[child].op == LC_LIST) list_literal(e, child);
+    line(e, "static const LgValue items%d[] = {", id);
+    e->indent++;
+    for (int child = first; child; child = e->program->nodes[child].next) {
+        const LcNode *item = &e->program->nodes[child];
+        indent(e);
+        if (item->op == LC_LIST) {
+            fputs("{ LG_LIST, { .list = ", e->out);
+            list_reference(e, child);
+        } else {
+            fputs("{ LG_WORD, { .word = ", e->out);
+            string_literal(e->out, item->text);
+        }
+        fputs(" } },\n", e->out);
+    }
+    line(e, "{ .kind = LG_NO_OUTPUT }");
+    e->indent--;
+    line(e, "};");
+}
+
 // A child is always evaluated into its own temporary before its sibling.
 // The generated C therefore has no dependency on C argument evaluation order.
 static void expression(Emitter *e, int id, int loop, bool needs_value)
 {
     const LcNode *n = &e->program->nodes[id];
-    for (int a = n->first; a; a = e->program->nodes[a].next)
-        expression(e, a, loop, true);
+    if (n->op == LC_LIST) {
+        list_literal(e, id);
+    } else {
+        for (int a = n->first; a; a = e->program->nodes[a].next)
+            expression(e, a, loop, true);
+    }
 
     int a = n->first, b = e->program->nodes[a].next;
     if (n->op == LC_VAR || n->op == LC_CALL || is_numeric_op(n->op))
@@ -102,6 +140,11 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     case LC_WORD:
         fputs("lg_word(", e->out);
         string_literal(e->out, n->text);
+        fputc(')', e->out);
+        break;
+    case LC_LIST:
+        fputs("lg_list(", e->out);
+        list_reference(e, id);
         fputc(')', e->out);
         break;
     case LC_VAR:
@@ -270,6 +313,12 @@ static void procedure(Emitter *e, int index)
 bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
 {
     Emitter e = { out, program, 0 };
+    for (int i = 1; i <= program->node_count; i++) {
+        if (program->nodes[i].op == LC_LIST) {
+            fputs("#define LOGO_LITERAL_LISTS 1\n", out);
+            break;
+        }
+    }
     if (fwrite(lc_runtime, 1, sizeof lc_runtime, out) != sizeof lc_runtime) return false;
     fputs("\n/* Logo program */\n", out);
     for (int i = 0; i < program->proc_count; i++) {
