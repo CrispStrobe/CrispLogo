@@ -1,0 +1,149 @@
+{
+  "source_commit": "95e128b517e8ca454129b92e0feebd65d4789b03",
+  "host": "Linux x86_64",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "python": "3.12.16",
+  "image": {
+    "filename": "logo.img",
+    "sha256": "bfece9c8abfb611e5a662e4cd47636d035c229401e075480eee768f55868684a",
+    "bytes": 110836,
+    "version": 1,
+    "block_size": 4096,
+    "block_count": 512,
+    "stored_blocks": 27,
+    "header_crc32": 1049317555
+  },
+  "builder": "scripts/package_device_image.py with the production tools/mklfsimg.c and tools/mklfsimg_lib.c",
+  "reader": "tests/test_mklfsimg.c invokes devices/lfs_backup.c logo_lfs_restore() into RAM, mounts the volume and reads LittleFS entries",
+  "commands": [
+    "python3 tests/test_device_image.py -v",
+    "build/reader",
+    "python3 tests/test_device_image.py --round-trip build/mklfsimg build/reader",
+    "python3 scripts/package_device_image.py --mklfsimg build/mklfsimg build/logo.img"
+  ],
+  "native_build": {
+    "flags": [
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-O2",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wl,--gc-sections",
+      "-DLFS_NO_DEBUG",
+      "-DLFS_NO_WARN",
+      "-DLFS_NO_ERROR",
+      "-I.",
+      "-Itools",
+      "-Itests"
+    ],
+    "shared_sources": [
+      "tools/mklfsimg_lib.c",
+      "devices/lfs_backup.c",
+      "devices/stream.c",
+      "third_party/littlefs/lfs.c",
+      "third_party/littlefs/lfs_util.c"
+    ],
+    "builder_main": "tools/mklfsimg.c",
+    "reader_sources": [
+      "tests/test_mklfsimg.c",
+      "tests/unity.c"
+    ],
+    "reader_link": [
+      "-lm"
+    ]
+  },
+  "result": {
+    "python_controls_passed": 3,
+    "native_generic_tests_passed": 2,
+    "independent_expected_source_mapping": "tests/test_device_image.py EXPECTED",
+    "all_file_bytes_equal": true,
+    "all_directory_entries_equal": true,
+    "fresh_restore_for_each_read": true,
+    "hashes_checked_on_saved_image": true,
+    "altered_image_crc_refused": true,
+    "rebuild_with_unadmitted_source_was_byte_identical": true,
+    "tested_device_geometry_only": "2 MiB RAM simulation; no physical-board test"
+  },
+  "restored_directories": [
+    "/",
+    "/demos",
+    "/games",
+    "/network",
+    "/samples",
+    "/tools"
+  ],
+  "restored_files": [
+    {
+      "device_path": "/LICENSE",
+      "repository_source": "LICENSE",
+      "bytes": 1072,
+      "sha256": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e"
+    },
+    {
+      "device_path": "/demos/graphics",
+      "repository_source": "logo/demos/graphics",
+      "bytes": 16032,
+      "sha256": "70e0b9681a642895fcc12fd6fac495e065c1ab34d3a43dff361bed911875635b"
+    },
+    {
+      "device_path": "/demos/sound",
+      "repository_source": "logo/demos/sound",
+      "bytes": 6986,
+      "sha256": "860a47b1389e195815139a3fed63e0e8ef6727b5699d07308ee50ccfddd38703"
+    },
+    {
+      "device_path": "/games/parcel",
+      "repository_source": "logo/games/parcel",
+      "bytes": 873,
+      "sha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f"
+    },
+    {
+      "device_path": "/network/ping",
+      "repository_source": "logo/network/ping",
+      "bytes": 1855,
+      "sha256": "b79a8ec615b73895335dc59140e79c622d3fa72ad4b1a3232f37ed518b2099ac"
+    },
+    {
+      "device_path": "/pfs",
+      "repository_source": "logo/pfs",
+      "bytes": 11467,
+      "sha256": "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b"
+    },
+    {
+      "device_path": "/samples/hello",
+      "repository_source": "examples/portable/hello.lgo",
+      "bytes": 113,
+      "sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883"
+    },
+    {
+      "device_path": "/samples/square",
+      "repository_source": "web/examples/square.lgo",
+      "bytes": 149,
+      "sha256": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79"
+    },
+    {
+      "device_path": "/samples/stars",
+      "repository_source": "logo/samples/stars",
+      "bytes": 227,
+      "sha256": "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e"
+    },
+    {
+      "device_path": "/samples/webturtle",
+      "repository_source": "logo/samples/webturtle",
+      "bytes": 1932,
+      "sha256": "7216f22eab05a89e4bffc4c8d73c8cbde36c2835cd9c4ee43a08158fef1ca5c5"
+    },
+    {
+      "device_path": "/startup",
+      "repository_source": "logo/startup",
+      "bytes": 1242,
+      "sha256": "97019a7bcac0f2d469ce3223b5c9de85443573639693ce3bf695a7bb54f344ff"
+    },
+    {
+      "device_path": "/tools/migrate",
+      "repository_source": "logo/tools/migrate",
+      "bytes": 923,
+      "sha256": "68529da0a9f06d10e8552514d70e0b5dface5d00b2057e9844a80fdbd4d84ea4"
+    }
+  ]
+}

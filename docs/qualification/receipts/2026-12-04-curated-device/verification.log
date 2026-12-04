@@ -1,0 +1,25 @@
+95e128b517e8ca454129b92e0feebd65d4789b03
+Linux x86_64
+cc (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+test_changed_or_missing_input_preserves_previous_image (__main__.DeviceImageTests.test_changed_or_missing_input_preserves_previous_image) ... ok
+test_only_reviewed_bytes_reach_builder (__main__.DeviceImageTests.test_only_reviewed_bytes_reach_builder) ... ok
+test_partial_builder_failure_preserves_output (__main__.DeviceImageTests.test_partial_builder_failure_preserves_output) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.009s
+
+OK
+tests/test_mklfsimg.c:227:test_build_restore_round_trip:PASS
+tests/test_mklfsimg.c:228:test_missing_source_dir_reports_error:PASS
+
+-----------------------
+2 Tests 0 Failures 0 Ignored 
+OK
+wrote /tmp/tmped14jbaq/tmphkk6k9pl/logo.img from /tmp/tmped14jbaq/tmphkk6k9pl/contents (512 blocks x 4096 bytes)
+/tmp/tmped14jbaq/device image.img: 12 reviewed files
+Verified all 12 files and complete restored directory listings.
+wrote /tmp/pico-curated-device-proof-d09d/build/tmpm7gvow1p/logo.img from /tmp/pico-curated-device-proof-d09d/build/tmpm7gvow1p/contents (512 blocks x 4096 bytes)
+build/logo.img: 12 reviewed files
+bfece9c8abfb611e5a662e4cd47636d035c229401e075480eee768f55868684a  build/logo.img
+110836
