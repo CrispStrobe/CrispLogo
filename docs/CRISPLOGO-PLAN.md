@@ -14,7 +14,7 @@ BSD-3-Clause notice. Preserve both notices. The native host build is text-only
 and uses POSIX host facilities. Upstream RP2350 support does not establish a
 Windows, browser, RP2040 or AVR port.
 
-The [example provenance record](EXAMPLE-PROVENANCE.md) gives file-specific decisions for the upstream games, demonstrations, startup utilities and historical candidates. The fork's `dist.sh` stages the PicoCalc restore image from pinned inputs. The review also identified inherited manual prose in native help and a separate Atari-derived board font. Host binaries, board firmware, reference documentation and the browser package each require their own distribution evidence.
+The [example provenance record](EXAMPLE-PROVENANCE.md) identifies the admitted programs, removed ports and artifact-specific terms. Running `./dist.sh` builds a reproducible MIT example ZIP. Use `./dist.sh --device` for local firmware builds. The native and board targets generate help from the fork's original reference. PicoCalc also uses the new 128-glyph font. The [firmware dependency review](EXAMPLE-PROVENANCE.md#runtime-and-board-dependencies) records the additional terms for each target.
 
 CL00 owns an explicit packaging allowlist and notice inventory, using core,
 selected host/device code and reviewed dependencies only. Excluded inherited

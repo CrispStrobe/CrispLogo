@@ -5,7 +5,7 @@
 > inside host applications and in the browser, with Brickwright as its first
 > consumer. Scope and acceptance gates: [PLAN.md](PLAN.md) and the
 > [portable runtime and compiler roadmap](docs/CRISPLOGO-PLAN.md). The PicoCalc guide below describes the fork's curated device filesystem.
-> The [example provenance record](docs/EXAMPLE-PROVENANCE.md) identifies the programs we can ship and the upstream material removed.
+> [Download the MIT example sources](docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip) or reproduce the ZIP with `./dist.sh`. The [provenance record](docs/EXAMPLE-PROVENANCE.md) identifies the included programs, the optional game and the upstream material removed.
 
 ## Fork status — 2026-12-04
 
@@ -17,7 +17,7 @@
 | CL03 browser/WASM runtime | Done: 13 real-browser scenarios on Linux Chromium (PR #5, #6) | [harness](docs/BROWSER-HARNESS.md), [record](docs/qualification/2026-12-04-browser.md) |
 | CL04 Brickwright integration | Package admitted with exact asset identity ([Brickwright #2208](https://github.com/CrispStrobe/brickwright/pull/2208)); the Code/Controller run journey is not yet done | — |
 | CL05 source stepping | Not started; the consumer-side contract now exists (see below) | — |
-| CL08 compatibility corpus | In review: nameless `TO` title fix ([#7](https://github.com/CrispStrobe/pico-logo/pull/7)), first three MIT PLE fixtures and a `FOR` bound repair ([#8](https://github.com/CrispStrobe/pico-logo/pull/8), stacked on #7) | linked from each PR |
+| CL08 compatibility corpus | Procedure titles and word-valued `FOR` bounds repaired. Two of three MIT PLE fixtures execute, one records a dialect exclusion. | [PLE receipt](docs/qualification/2026-12-04-ple.md) |
 | CL06–CL07, CL09–CL13 | Planned | [roadmap](docs/CRISPLOGO-PLAN.md) |
 
 "Done" means qualified within the named platform scope only. Other operating
@@ -37,7 +37,7 @@ File, `--eval` and `--batch` modes stop on uncaught errors, send diagnostics to
 stderr and return a nonzero status. No arguments retain the existing REPL.
 The [host guide](docs/HOST-CLI.md) explains program input, limits, native
 tests and the minimal Linux x86-64 package with MIT/BSD notices. This route is
-text-only; native turtle graphics are CL06. Existing Linux executables incorporate reference-derived help. See the [distribution review](docs/EXAMPLE-PROVENANCE.md#other-inherited-material) before redistributing earlier binaries.
+text-only; native turtle graphics are CL06. Current Linux builds include the [original command reference](reference/Pico_Logo_Reference.md). The two archived Linux packages that embedded earlier help were withdrawn from the active PRs.
 
 ## Embedding in a hosted application
 
@@ -269,7 +269,7 @@ An HTTP **client** — `http.get`, `http.post`, `http.put`, `http.patch`,
 `json.make` for reading and building JSON — and an HTTP **server**:
 `http.listen` plus a `when [http.request?]` demon makes the PicoCalc a web
 server answering at `http://picologo.local/`. Plain `http://` works on any
-wireless board; `https://` needs PSRAM.
+wireless board. HTTPS requires the Pimoroni board's PSRAM and [builder-configured CA certificates](CONTRIBUTING.md#pico-firmware-rp2350).
 
 ### Events and time
 
@@ -379,4 +379,4 @@ applying engineering principles vigorously.
 
 ## License
 
-MIT. Copyright 2025-2026 Blair Leduc. See [LICENSE](LICENSE) for details.
+Pico Logo and the fork-authored examples, display font and reference use MIT. Keep Blair Leduc's [upstream notice](LICENSE) and the notices in each distributed file. The [distribution inventory](docs/EXAMPLE-PROVENANCE.md#runtime-and-board-dependencies) identifies the additional licenses in native, browser and board builds.
