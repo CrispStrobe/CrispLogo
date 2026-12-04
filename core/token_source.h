@@ -70,6 +70,9 @@ extern "C"
     // Peek at the next token without consuming it
     Token token_source_peek(TokenSource *ts);
 
+    // Inspect the token after the current one without consuming either.
+    TokenType token_source_peek_second_type(TokenSource *ts);
+
     // Check if at end of input
     bool token_source_at_end(TokenSource *ts);
 

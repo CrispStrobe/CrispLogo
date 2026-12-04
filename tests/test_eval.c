@@ -622,6 +622,35 @@ void test_paren_user_proc_recursive_count_words(void)
     TEST_ASSERT_EQUAL_FLOAT(4.0f, r.value.as.number);
 }
 
+// B90: a zero-input primitive can start a grouped infix expression. A
+// deferred reporter on its right must return to that same expression.
+void test_zero_input_infix_resumes_nested_reporters(void)
+{
+    const char *params[] = {"x", "y"};
+    define_proc("offset", params, 2, "output :x + :y");
+    define_proc("measure", NULL, 0,
+        "make \"total (ticks + (10 * offset 2 3)) * 2\n"
+        "print :total");
+
+    set_mock_ticks(7);
+    Result r = run_string("measure");
+    TEST_ASSERT_EQUAL(RESULT_NONE, r.status);
+    TEST_ASSERT_EQUAL_STRING("114\n", output_buffer);
+}
+
+void test_zero_input_infix_resumes_more_than_one_call(void)
+{
+    const char *params[] = {"n"};
+    define_proc("twice", params, 1, "output 2 * :n");
+    define_proc("measure", NULL, 0,
+        "output (ticks - (twice 3) - (twice 1))");
+
+    set_mock_ticks(37);
+    Result r = eval_string("measure");
+    TEST_ASSERT_EQUAL(RESULT_OK, r.status);
+    TEST_ASSERT_EQUAL_FLOAT(29.0f, r.value.as.number);
+}
+
 //==========================================================================
 // Grouping parens around a deferred user-proc call (B7)
 //==========================================================================
@@ -962,6 +991,8 @@ int main(void)
     RUN_TEST(test_paren_user_proc_infix_in_proc);
     RUN_TEST(test_paren_user_proc_infix_in_variadic_primitive_arg);
     RUN_TEST(test_paren_user_proc_recursive_count_words);
+    RUN_TEST(test_zero_input_infix_resumes_nested_reporters);
+    RUN_TEST(test_zero_input_infix_resumes_more_than_one_call);
     RUN_TEST(test_b7_grouped_call_inside_operand);
     RUN_TEST(test_b7_grouped_multi_branch_call_inside_operand);
     RUN_TEST(test_b7_grouping_paren_starting_with_call);

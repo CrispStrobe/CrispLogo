@@ -32,9 +32,6 @@ static bool loading_in_progress = false;
 // Procedure-definition accumulation is shared with the REPL; see
 // repl_line_starts_with_to / repl_proc_def_append in core/repl.h.
 
-// Maximum line length for load
-#define LOAD_MAX_LINE 256
-
 // Static buffer for assembling procedure definitions during load.
 // Safe as static because loading_in_progress prevents reentrancy.
 // See LOGO_LOAD_PROC_BUFFER_SIZE in core/limits.h for the size.
@@ -87,20 +84,28 @@ static Result prim_load(Evaluator *eval, int argc, Value *args)
     demons_suspend();
 
     // Read and execute the file line by line
-    char line[LOAD_MAX_LINE];
+    // A host file can return the CRLF in its count; board storage strips it.
+    // Leave room for both bytes so a full legal line is still distinguishable
+    // from the first chunk of an overlong line.
+    char line[REPL_MAX_LINE_LENGTH + 2];
     char *proc_buffer = load_proc_buffer;
     size_t proc_len = 0;
     bool in_procedure_def = false;
     Result result = result_none();
 
-    while (logo_stream_read_line(stream, line, sizeof(line)) >= 0)
+    int len;
+    while ((len = logo_stream_read_line(stream, line, sizeof(line))) >= 0)
     {
-        // Strip trailing newline/carriage return
-        size_t len = strlen(line);
-        while (len > 0 && (line[len - 1] == '\n' || line[len - 1] == '\r'))
+        if (len > 0 && line[len - 1] == '\n')
+            --len;
+        if (len > 0 && line[len - 1] == '\r')
+            --len;
+        if (len >= REPL_MAX_LINE_LENGTH)
         {
-            line[--len] = '\0';
+            result = result_error(ERR_SOURCE_LINE_TOO_LONG);
+            break;
         }
+        line[len] = '\0';
 
         // Skip empty lines
         if (len == 0)

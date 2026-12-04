@@ -384,6 +384,19 @@ Token token_source_peek(TokenSource *ts)
     return ts->current;
 }
 
+TokenType token_source_peek_second_type(TokenSource *ts)
+{
+    // Peeking caches the first token and leaves the underlying cursor after it.
+    token_source_peek(ts);
+    if (ts->type == TOKEN_SOURCE_LEXER)
+    {
+        Lexer cursor = *ts->lexer;
+        return lexer_next_token(&cursor).type;
+    }
+    NodeIterator cursor = ts->node_iter;
+    return node_iter_next(&cursor).type;
+}
+
 // Check if at end
 bool token_source_at_end(TokenSource *ts)
 {

@@ -4406,3 +4406,19 @@ cell on each word evaluation. The unmodified program produces all 16 ordered
 triples through 40. `clockhands.lgo` is recorded as a dialect exclusion at
 its first scalar `IFELSE` branch. The [receipt](qualification/2026-12-04-ple.md)
 links the independent oracles, runtime results and scope of this small corpus.
+
+## 2026-12-04 — CL10 and CL11 compiler design
+
+The [compiler proposal](LOGO-COMPILER.md) compares CrispBASIC C generation,
+Cowgol code generation and workspace allocation, and ACK external EM. It proposes a native C99
+pilot followed by a static JavaScript module, both checked against the same
+[original Logo fixture](../tests/fixtures/compiler/semantics.lgo). Code
+generation, compiled debugging and per-target qualification remain open.
+
+## 2026-12-04 — CL08 grouped arithmetic across procedure calls
+
+A group starting with a zero-input reporter such as `ticks` or `repcount`
+now retains both its left operand and its closing parenthesis when a user
+procedure supplies the right operand. The [B90 qualification](qualification/2026-12-04-grouped-infix.md)
+records the old incorrect result, the corrected outputs, and the native,
+WASM and firmware checks.
