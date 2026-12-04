@@ -43,8 +43,7 @@ sources and lacked the Tailwind license file. Their published hashes
 identify past execution evidence. A distributor with an archived copy can
 retrieve the [companion Tailwind notice](../../third_party/tailwindcss/LICENSE).
 For a runtime with the reviewed PCG source and complete current package
-inventory, rebuild and qualify from the updated fork. Consumers that pin a
-previous WASM archive, including Brickwright, need a new package identity.
+inventory, use the [qualified runtime downloads and SHA-256 digests](https://github.com/CrispStrobe/pico-logo/blob/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/README.md). Consumers that pin a previous WASM archive, including Brickwright, need the replacement browser package.
 
 ## Device-only components
 
