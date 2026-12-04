@@ -4424,3 +4424,13 @@ now retains both its left operand and its closing parenthesis when a user
 procedure supplies the right operand. The [B90 qualification](qualification/2026-12-04-grouped-infix.md)
 records the old incorrect result, the corrected outputs, and the native,
 WASM and firmware checks.
+
+## 2026-12-04 — CL11 multiline procedure blocks and ITEM
+
+The compiler reads bracketed procedure instructions across physical lines
+and preserves source locations for errors inside nested blocks. `ITEM`
+selects immutable list elements and word characters. The [parcel
+qualification](qualification/2026-12-04-compiler-parcel.md) executes the
+shipped game's weight lookup and compares twelve compiled applications in
+Node/WASI and three browser engines. Computed lists for `SENTENCE` are the
+next parcel milestone.

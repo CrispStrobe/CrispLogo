@@ -1,0 +1,18 @@
+emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 4.0.23-git (7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed)
+Node v24.22.3
+Application flags: -std=c99 -O2 -sSTANDALONE_WASM=1 -sSUPPORT_LONGJMP=wasm -sALLOW_MEMORY_GROWTH=0 -sINITIAL_MEMORY=2097152 -sSTACK_SIZE=262144
+archived-hello: passed, 12687 bytes, sha256 8fbba243f4808c6386be6b8f9986b360047a5e93d4a74dabdc3bcaa27658faca
+literal-lists: passed, 16148 bytes, sha256 3614454a9efe76268ef731e3d375386c376bbe4f5eb57fe9dee9be3ea0e478a1
+predicates: passed, 38477 bytes, sha256 0ced269e3ed5c7ef2a2589ae7e606f376279837089d92083b7b44730d25e34c6
+parcel-block: passed, 33463 bytes, sha256 0acf0e3ec3d3fcbc230b35ec8a7351e1b4f27d6a157bce08a60dd9c69f4f88e0
+item: passed, 39132 bytes, sha256 209ea1d57426917715384aac101a0455a691542d0a62ba10b936934d2fc83af7
+block-runtime-error: passed, 31904 bytes, sha256 5402f8a6c514409cec0b1d6677471851cf3450623381e252f346f857c2132ccf
+semantics: passed, 38452 bytes, sha256 1b94e0bd6d29702be40885abb84cf66e182f78455f155e57c51d3c64f885056c
+runtime-error: passed, 30896 bytes, sha256 9c337895ad8dc599f4ca69ec92a064bb2189c0ed50e2d24993e5e0f11c7102a8
+SVG: 7 ordered segments, native/Wasm byte-identical: True
+turtle-svg: passed, 49732 bytes, sha256 bc5540decc35ee8ec7b373419cdcfc4199bd1ed2e20cf0c6670687b6f1f09025
+SVG: 4 ordered segments, native/Wasm byte-identical: True
+archived-square: passed, 48338 bytes, sha256 c43603fb8082219aa02775481575665f7059c3331b2d33a22523d7f229b4906b
+SVG: 2 ordered segments, native/Wasm byte-identical: True
+turtle-reset: passed, 46020 bytes, sha256 26795613cd5c3e9a4c166242cd68c64967ce58743efb2828903af150c9ece252
+cancel-restart: passed, 14774 bytes, sha256 98eeb96250efc87b8f3d99243d167a492008d26d8e45741abb50ca446f7f96d7
