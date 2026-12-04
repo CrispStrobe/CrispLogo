@@ -1,0 +1,133 @@
+name: Native desktop compiler
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/compiler-desktop.yml'
+      - 'scripts/*desktop*.py'
+      - 'compiler/**'
+      - 'CMakeLists.txt'
+      - 'CMakePresets.json'
+      - 'examples/compiler/**'
+      - 'tests/fixtures/compiler/**'
+      - 'docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip'
+      - 'core/**'
+      - 'devices/host/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-compiler-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  linux:
+    name: Prepare and execute C99 on Linux x86-64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      manifest: ${{ steps.identify.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+
+      - name: Build native logoc with Clang
+        run: |
+          cmake --preset host -DCMAKE_C_COMPILER=clang
+          cmake --build --preset host --target logoc
+
+      - name: Generate the four C99 programs
+        run: python3 scripts/qualify_desktop_applications.py prepare --compiler build-host/logoc --output generated
+
+      - name: Identify the corpus transferred to the Mac
+        id: identify
+        run: |
+          hash=$(sha256sum generated/manifest.json | cut -d' ' -f1)
+          echo "sha256=$hash" >> "$GITHUB_OUTPUT"
+
+      - name: Replay the compiler and relocated applications
+        run: |
+          python3 scripts/qualify_desktop_driver.py --compiler build-host/logoc --output linux/driver
+          python3 scripts/qualify_desktop_applications.py run --cc clang --inputs generated --output linux/applications
+          binaries=(--binary build-host/logoc)
+          for file in linux/applications/'relocated applications'/*; do binaries+=(--binary "$file"); done
+          python3 scripts/inspect_desktop_abi.py --target linux-x86_64 --cc clang --output linux/abi.json "${binaries[@]}"
+          git rev-parse HEAD > linux/source.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: desktop-generated-c99
+          path: generated/
+          if-no-files-found: error
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: desktop-linux-receipts
+          path: |
+            linux/**/*.json
+            linux/source.txt
+          if-no-files-found: error
+          retention-days: 14
+
+  macos:
+    name: Execute transferred C99 and native logoc on Apple Silicon
+    needs: linux
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: desktop-generated-c99
+          path: transferred
+
+      - name: Execute the Linux-generated C with Apple Clang
+        env:
+          EXPECTED_MANIFEST: ${{ needs.linux.outputs.manifest }}
+        run: |
+          cc=$(xcrun --find clang)
+          python3 scripts/qualify_desktop_applications.py run --cc "$cc" --inputs transferred \
+            --manifest-sha256 "$EXPECTED_MANIFEST" --output macos/transferred
+
+      - name: Build and exercise the native arm64 compiler
+        run: |
+          cc=$(xcrun --find clang)
+          cmake --preset host -DCMAKE_C_COMPILER="$cc" -DCMAKE_OSX_ARCHITECTURES=arm64
+          cmake --build --preset host --target logoc
+          python3 scripts/qualify_desktop_driver.py --compiler build-host/logoc --output macos/driver
+          python3 scripts/qualify_desktop_applications.py prepare --compiler build-host/logoc --output regenerated
+          for name in hello squares runtime-error parcel; do cmp "transferred/$name.c" "regenerated/$name.c"; done
+          python3 scripts/qualify_desktop_applications.py run --cc "$cc" --inputs regenerated --output macos/native
+
+      - name: Verify all nine native Mach-O executables and record the SDK
+        run: |
+          binaries=(--binary build-host/logoc)
+          for file in macos/{transferred,native}/'relocated applications'/*; do binaries+=(--binary "$file"); done
+          python3 scripts/inspect_desktop_abi.py --target macos-arm64 --cc "$(xcrun --find clang)" \
+            --output macos/abi.json "${binaries[@]}"
+          git rev-parse HEAD > macos/source.txt
+          cp regenerated/manifest.json macos/native/manifest.json
+          cp transferred/manifest.json macos/transferred/manifest.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: desktop-macos-arm64-receipts
+          path: |
+            macos/**/*.json
+            macos/source.txt
+          if-no-files-found: error
+          retention-days: 30
