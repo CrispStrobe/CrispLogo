@@ -2,9 +2,9 @@
 
 ## Installation
 
-From the [Releases](https://github.com/BlairLeduc/pico-logo/releases) page, download the UF2 file for your device and the `logo.img` file. On your SD Card, copy the `logo.img` file into the root folder and insert it into the PicoCalc.  
+Build the fork's UF2 and curated device filesystem with `./dist.sh` as described in [Contributing](../CONTRIBUTING.md#distsh). Copy `dist/logo.img` to the root of the SD card and insert it into the PicoCalc.
 
-Flash the PicoCalc with the latest release and reboot your PicoCalc:
+Flash the UF2 for your board and reboot your PicoCalc:
 
 1. Make sure your PicoCalc is off.
 1. Push and hold the BOOTSEL button, accessible through the back of the PicoCalc, while connecting your PicoCalc with a USB cable to a computer. Use the USB port of the Pico, closest to the bottom of the device. 
@@ -1703,16 +1703,14 @@ setpalette _colournumber_ _list_
 
 `command`
 
-`setpalette` sets the actual colour corresponding to a given _colournumber_ and _colournumber_ must be an integer greater than or equal to 0. The second input is a list of three nonnegative numbers less than 256 specifying the saturation of red, green, and blue in the desired colour.
-
-See [Colours](#appendix-e-colour-palette-for-pico-logo) for the default palette.
+Assign an RGB colour to a palette slot numbered 0 through 255. Give red, green and blue in that order, on the 0–255 scale. [Colours](#appendix-e-colour-palette-for-pico-logo) lists the initial palette.
 
 **Example**:
 
 ```logo
-; Define colour 16 as maple-leaf red
-?setpalette 16 [196 30 58]
-?setpc 16
+?setpalette 132 [32 160 184]
+?show palette 132
+[32 160 184]
 ```
 
 
@@ -1722,15 +1720,14 @@ palette _colournumber_
 
 `operation`
 
-`palette` outputs a list of three nonnegative numbers less than 256 specifying the saturation of red, green, and blue in the colour associated with the given colour number. 
-
-Colour numbers 254 and 255 are the foreground text and background colours.
+Read the RGB triplet for a palette slot. The three numbers give its red, green and blue components on the 0–255 scale. Use [setpalette](#setpalette) to change a slot.
 
 **Example**:
 
 ```logo
-?show palette 4
-[170 0 0]
+?setpalette 131 [96 40 112]
+?show palette 131
+[96 40 112]
 ```
 
 
@@ -4263,17 +4260,17 @@ for _forcontrol_ _instructionlist_
 
 `command`
 
-The first input must be a list containing three or four members: (1) a word, which will be used as the name of a local variable; (2) a word or list that will be evaluated as by RUN to determine a number, the starting value of the variable; (3) a word or list that will be evaluated to determine a number, the limit value of the variable; (4) an optional word or list that will be evaluated to determine the step size. If the fourth member is missing, the step size will be 1 or -1 depending on whether the limit value is greater than or less than the starting value, respectively.
+Use `[name start limit]` or `[name start limit step]` to count through a range. Supply the numeric bounds directly, or enclose a calculation for a bound in its own list. Logo determines the bounds and step before it starts the body. Inside the body, read the counter with a colon before its name.
 
-The second input is an _instructionlist_. The effect of `for` is to run that _instructionlist_ repeatedly, assigning a new value to the control variable (the one named by the first member of the _forcontrol_ list) each time. First the starting value is assigned to the control variable. Then the value is compared to the limit value. `for` is complete when the sign of (current - limit) is the same as the sign of the step size. (If no explicit step size is provided, the _instructionlist_ is always run at least once. An explicit step size can lead to a zero-trip `for`, e.g., `for [i 1 0 1] ...`). Otherwise, the _instructionlist_ is run, then the step is added to the current value of the control variable and `for` returns to the comparison step.
+With the step omitted, Logo counts by one toward the limit, including the starting value. A supplied step may be fractional and must be nonzero. A positive step visits values at or below the limit, and a negative step visits values at or above it. If the starting value already falls outside that range, the body never runs.
+
+**Example**:
 
 ```logo
-? for [i 2 7 1.5] [print :i]
-2
-3.5
+?for [mark 11 4 -3] [print :mark]
+11
+8
 5
-6.5
-?
 ```
 
 
@@ -4564,21 +4561,18 @@ untrace _list_
 
 `command`
 
-`untrace` stops the tracing of procedure _name_ and causes it to execute normally again.
+Turn off tracing for a user procedure. Give a single name as a word, or supply a list of names to disable tracing for several procedures together. See [trace](#trace) to enable it again.
 
 **Example**:
 
 ```logo
-?trace "greet
-?greet "Casey
-==> greet [Casey]
-Hello Casey
-<== greet
-?untrace "greet
-?greet "Casey
-Hello Casey
+?to chime
+>print [ding]
+>end
+?untrace "chime
+?chime
+ding
 ```
-
 
 
 ===
@@ -4586,11 +4580,11 @@ Hello Casey
 
 The primitives in this section let you process lists. Each primitive takes either name of the procedure, a lambda expression or procedure text to apply to each element of the list.
 
-For example, if you wanted to concatenate corresponding elements of two lists, you could use the following `map` command with a named procedure:
+To label rows of seats, give `map` two lists and use `word` to join each row name to its number.
 
 ```logo
-?show (map "word [a b c] [d e f])
-[ad be cf]
+?show (map "word [west east] [2 7])
+[west2 east7]
 ```
 
 A lambda expression is an anonymous procedure. It is written as a list whose first element is a list of input names (with no colons) and whose remaining elements are the expression for the output. For example, the lambda expression that adds 1 to its input would be written as follows:
@@ -4638,19 +4632,15 @@ apply _procedure_ _inputlist_
 
 `command` or `operation`
 
-Runs _procedure_, providing its inputs with the members of _inputlist_. The number of members in _inputlist_ must be an acceptable number of inputs for _procedure_. `apply` outputs what _procedure_ outputs, if anything.
+Call the named procedure or anonymous procedure once. Put its arguments in a list, in the order the procedure expects. A reporter's value comes back through `apply`. Calling a command has the command's usual effect.
 
-Examples:
-
-```logo
-?show apply [[a b c] :a + :b + :c] [1 2 3]
-6
-```
+**Example**:
 
 ```logo
-?show apply "sum [1 2 3 4]
-10
+?print apply "difference [19 7]
+12
 ```
+
 
 ## foreach
 
@@ -4659,26 +4649,14 @@ foreach _data_ _procedure_
 
 `command`
 
-Evaluates _procedure_ repeatedly, once for each member of the _data_ list. If more than one data list are given, each of them must be the same length. (The data inputs can be words, in which case _procedure_ is evaluated once for each character.)
+Visit the data in order and call the procedure supplied last. A list supplies its items, and a word supplies its characters. In the parenthesized form, supply one equally long sequence for each procedure parameter. Each call receives the values at the same position in those sequences.
 
-Each data list provides one input to _procedure_ at each evaluation. Thus, if there are two data lists, _procedure_ must have two inputs; if there are three data lists, _procedure_ must have three inputs; and so on.
-
-Examples:
+**Example**:
 
 ```logo
-?foreach [1 2 3] [[i] print :i]
-1
-2
-3
-?
-```
-
-```
-?(foreach [1 2 3] [4 5 6] [[a b] print :a + :b])
-5
-7
-9
-?
+?(foreach [gate dock] [3 8] [[place n] print list :place :n])
+gate 3
+dock 8
 ```
 
 
@@ -4689,20 +4667,17 @@ map _procedure_ _data_
 
 `operation`
 
-`map` evaluates _procedure_ once for each member of the _data_ list and outputs a object of the results. If more than one data object are given, each of them must be the same length. (The data inputs can be words, in which case _procedure_ is evaluated once for each character.) The output object will be a word if the first _data_ input is a word; otherwise, the output will be a list.
+Call the procedure with successive items of the input. For several inputs, use parentheses and supply one sequence for each parameter. They must all have equal length, since each call takes the next item from every sequence.
 
-Each data list provides one input to _procedure_ at each evaluation. Thus, if there are two data lists, _procedure_ must have two inputs; if there are three data lists, _procedure_ must have three inputs; and so on.
+A list as the first sequence collects the returned values into a new list. A word is traversed character by character. When the first sequence is a word, the procedure must return words or numbers that Logo can join into the result word.
 
-Examples:
+**Example**:
 
 ```logo
-?show map [[x] :x * :x] [1 2 3 4]
-[1 4 9 16]
-?show (map "sum [1 2 3] [4 5 6])
-[5 7 9]
-?show map [[x] ascii :x] "hello"
-104101108108111
-?
+?show (map "difference [12 21] [5 8])
+[7 13]
+?print map [[letter] word :letter :letter] "ink
+iinnkk
 ```
 
 
@@ -4713,21 +4688,13 @@ map.se _procedure_ _data_
 
 `operation`
 
-Outputs a list formed by evaluating the _procedure_ repeatedly and concatenating the results using [`sentence`](#sentence-se). That is, the members of the output are the members of the results of the evaluations. The output list might, therefore, be of a different length from that of the data input(s). (If the result of an evaluation is the empty list, it contributes nothing to the final output.) The data inputs may be words or lists.
-
-Each data list provides one input to _procedure_ at each evaluation. Thus, if there are two data lists, _procedure_ must have two inputs; if there are three data lists, _procedure_ must have three inputs; and so on.
+Use the same procedure and input sequences as [map](#map). The result is always a list. When a call produces a list, `map.se` takes its members individually. A word or number supplies one item, and an empty list supplies none. This lets a procedure expand or omit entries without leaving nested lists.
 
 **Example**:
 
 ```logo
-; Expand rink-counter shorthand to full orders
-?to expand :abbrev
->if equal? :abbrev "DD [output [double double]]
->if equal? :abbrev "KD [output [macaroni dinner]]
->output (list :abbrev)
->end
-?show map.se "expand [DD KD PB]
-[double double macaroni dinner PB]
+?show map.se [[n] list :n :n] [4 9]
+[4 4 9 9]
 ```
 
 
@@ -4737,19 +4704,13 @@ filter _procedure_ _data_
 
 `operation`
 
-`filter` evaluates _procedure_ once for each member of the _data_ list and outputs a list of those members for which _procedure_ outputs `true`. _Procedure_ must have one input.  The output object will be a word if _data_ is a word; otherwise, the output will be a list.
+Keep each item for which the one-input predicate reports `true`. A `false` result drops the item. With a word, Logo tests the characters in order and joins the survivors into a word. With a list, it collects the surviving items in a list.
 
-
-_Procedure_ must output either `true` or `false` for each member of _data_.
-
-Examples:
+**Example**:
 
 ```logo
-?show filter [[x] :x > 2] [1 2 3 4 5]
-[3 4 5]
-?show filter [[x] 105 < ascii :x] "hello
-llo
-?
+?show filter [[size] :size < 6] [8 2 5 9]
+[2 5]
 ```
 
 
@@ -4759,16 +4720,13 @@ find _procedure_ _data_
 
 `operation`
 
-`find` evaluates _procedure_ once for each member of the _data_ list and outputs the first member for which _procedure_ outputs `true`. _Procedure_ must have one input.
+Search from the beginning of the list or word. Call the one-input predicate on each item or character until it reports `true`, then return that item or character immediately. The result is `[]` when every test returns `false`.
 
-_Procedure_ must output either `true` or `false` for each member of _data_.
-
-Example:
+**Example**:
 
 ```logo
-?show find [[x] 0 = remainder :x 2] [1 3 4 5 6]
-4
-?
+?print find [[n] :n > 20] [9 24 32]
+24
 ```
 
 
@@ -4812,25 +4770,17 @@ crossmap _procedure_ _listlist_
 
 `operation`
 
-`crossmap` evaluates _procedure_ for every combination of members from the input lists and outputs a list of the results. If more than one data list are given, each of them can be of different lengths. (The data inputs can be words, in which case _procedure_ is evaluated once for each character.)
+Choose one item from each sequence and call the procedure with that choice. Logo collects one result per combination in a list, advancing the last sequence fastest. Sequences may differ in length. A word supplies individual characters. An empty sequence makes the result empty.
 
-Each data list provides one input to _procedure_ at each evaluation. Thus, if there are two data lists, _procedure_ must have two inputs; if there are three data lists, _procedure_ must have three inputs; and so on.
+Write the sequences inside one outer list, or give them separately in the parenthesized form.
 
-As a special case, if only one data list input is given, that _listlist_ is taken as a list of data lists, and each of its members contributes values to an input of _procedure_.
-
-Examples:
+**Example**:
 
 ```logo
-? show crossmap [[x y] :x + :y] [[1 2] [10 20 30]]
-[11 21 31 12 22 32]
-?
+?show crossmap "word [[row bay] [2 5]]
+[row2 row5 bay2 bay5]
 ```
 
-```logo
-?show (crossmap "word [a b c] [1 2 3 4])
-[a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4]
-?
-```
 
 ===
 # Special Control Characters
@@ -5077,15 +5027,13 @@ bitand _num1_ _num2_
 
 `operation`
 
-Outputs the bitwise AND of its inputs, which must be integers.
+Compare the integers bit by bit. A result bit stays set only when every input has that bit set.
 
 **Example**:
 
 ```logo
-?pr bitand 12 10
-8
-?pr bitand 255 15
-15
+?print bitand 13 7
+5
 ```
 
 
@@ -5096,15 +5044,13 @@ bitor _num1_ _num2_
 
 `operation`
 
-Outputs the bitwise OR of its inputs, which must be integers.
+Combine the set bits from all the integers. A position is one in the result if any input has a one there.
 
 **Example**:
 
 ```logo
-?pr bitor 12 10
-14
-?pr bitor 4 3
-7
+?print bitor 9 6
+15
 ```
 
 
@@ -5115,15 +5061,13 @@ bitxor _num1_ _num2_
 
 `operation`
 
-Outputs the bitwise exclusive OR of its inputs, which must be integers.
+Combine the integers one bit position at a time. A result bit is one when an odd number of the inputs have a one at that position.
 
 **Example**:
 
 ```logo
-?pr bitxor 12 10
-6
-?pr bitxor 255 170
-85
+?print bitxor 6 3
+5
 ```
 
 
@@ -5133,15 +5077,13 @@ bitnot _num_
 
 `operation`
 
-Outputs the bitwise NOT of its input, which must be an integer.
+Invert every bit of the integer. For a signed 32-bit value `n`, the result is `-1 - n`.
 
 **Example**:
 
 ```logo
-?pr bitnot 0
--1
-?pr bitnot 12
--13
+?print bitnot 6
+-7
 ```
 
 
@@ -5151,17 +5093,13 @@ ashift _num1_ _num2_
 
 `operation`
 
-Outputs _num1_ arithmetic-shifted to the left by _num2_ bits. If _num2_ is negative, the shift is to the right with sign extension. The inputs must be integers.
+Treat the first integer as a signed 32-bit pattern. A positive count moves the bits left. A negative count moves them right and copies the sign bit into the positions opened on the left.
 
 **Example**:
 
 ```logo
-?pr ashift 1 4
-16
-?pr ashift 16 -2
-4
-?pr ashift -8 -1
--4
+?print ashift -24 -2
+-6
 ```
 
 
@@ -5171,19 +5109,14 @@ lshift _num1_ _num2_
 
 `operation`
 
-Outputs _num1_ logical-shifted to the left by _num2_ bits. If _num2_ is negative, the shift is to the right with zero fill. The inputs must be integers.
+Shift the first integer's 32-bit pattern by the given count. Positive counts move bits left and negative counts move them right. Newly opened positions receive zeros in either direction.
 
 **Example**:
 
 ```logo
-?pr lshift 1 4
-16
-?pr lshift 16 -2
-4
-?pr lshift -8 -1
-2147483644
+?print lshift -16 -28
+15
 ```
-
 
 
 ===
@@ -5687,8 +5620,8 @@ Speaks _text_ out loud in the background: Logo continues at once, without waitin
 _text_ can be a word or a list:
 
 ```logo
-?say "chicken
-?say [intruder alert]
+?say "river
+?say [rain at noon]
 ```
 
 Numbers are spoken a digit at a time, so `say 42` says "four two". A `.`, `!` or `?` puts a pause in; other punctuation is ignored, and so is any character the rules cannot pronounce.
@@ -5700,7 +5633,7 @@ On a machine with no speaker, `say` does nothing at all, and your program keeps 
 **Example**:
 
 ```logo
-?say [the humanoid must not escape]
+?say [the morning mist hides the reeds]
 to taunt :words
   say :words
   wait 30
@@ -5735,8 +5668,8 @@ Spelling a word out in phonemes is how you say something the machine has no busi
 ?sayphonemes [ax l er t]
 ; a game's vocabulary, one property list rather than
 ; one procedure a word
-?pprop "ph "chicken [ch ih k ax n]
-?sayphonemes gprop "ph "chicken
+?pprop "ph "leaf [l iy f]
+?sayphonemes gprop "ph "leaf
 ```
 
 
@@ -5804,7 +5737,7 @@ A robot is one line, and worth typing in to hear:
 
 ```logo
 ?setvoice [30 150 200 90]
-?say [intruder alert]
+?say [rain at noon]
 ?setvoice [50 128 128 128]     ; back to the ordinary voice
 ```
 
@@ -6380,25 +6313,14 @@ sp _pathname_
 
 `command`
 
-Sets a prefix that will be used as the implicit beginning of filenames in [`open`](#open), [`load`](#load), and [`save`](#save) commands. The input to `setprefix` must be a word, unless it is the empty list, to indicate that there should be no prefix. `sp` is an abbreviation for `setprefix`.
+Choose the directory for subsequent relative file operations such as [open](#open), [load](#load) and [save](#save). Give a pathname as a word. A leading slash starts at the root. Otherwise Logo starts at the current [prefix](#prefix). Use `..` to move to the parent. On storage that can check directories, the directory must already exist.
 
-The _pathname_ can include parent directory references ("`..`") to navigate up the directory tree. For example, if the current prefix is `/sketches/apple/`, then `setprefix ".."` will change the prefix to `/sketches/`, and `setprefix "..\/banana"` will change it to `/sketches/banana/`.
-
-**Examples**:
+**Example**:
 
 ```logo
-?setprefix "/sketches
-?pr prefix
-/sketches/
-?setprefix "apple
-?pr prefix
-/sketches/apple/
-?setprefix "..
-?pr prefix
-/sketches/
-?setprefix "..\/banana
-?pr prefix
-/sketches/banana/
+?setprefix "/
+?print prefix
+/
 ```
 
 
@@ -6408,17 +6330,14 @@ prefix
 
 `operation`
 
-Outputs the current file prefix, or `[]` if there is no prefix.
+Report the current directory prefix as a word. A nonempty directory prefix ends in a slash so relative filenames can follow it. Change the directory with [setprefix](#setprefix-sp).
 
 **Example**:
 
 ```logo
-?setprefix "/sketches
-?pr prefix
-/sketches/
-?setprefix []
-?pr prefix
-[]
+?sp "/
+?show prefix
+/
 ```
 
 
@@ -8048,7 +7967,7 @@ when [http.request?] [
 Upload and download from a computer on the same network:
 
 ```
-curl -T asteroids http://picologo.local/asteroids
+curl -T notes.txt http://picologo.local/notes.txt
 curl -o copy.txt http://picologo.local/notes.txt
 ```
 
@@ -8471,24 +8390,20 @@ goodbye
 ===
 # Appendix A: Useful Tools
 
-The procedures presented here are for your convenience when constructing your own procedures. Some of them were defined as examples for primitives and others appear here for the first time. These procedures are in the logo archive in the release. You can copy the contents of the archive into the root directory of the device's internal storage (or onto a `/sd` card and copy them across). A sample `startup` file is also included to load these tools.
+The device example collection includes an optional `startup` file with the helpers below. Load it to add the procedures to your workspace. The native file CLI and the browser harness start with a fresh workspace unless you explicitly supply a startup file or source.
 
 ## Graphics Tools
 
-These procedures are found in the file `graphics_tools`.
+The arc and circle procedures move the turtle along a polygonal approximation to a circle.
 
 ### arcr and arcl
 
 arcr _radius_ _degrees_  
-arc1 _radius_ _degrees_  
+arcl _radius_ _degrees_  
 
 `command`
 
-`arcr` and `arcl` draw right and left turn arcs, respectively. Their inputs are
-
-- the _radius_ of the circle from which the arc is
-taken
-- the _degrees_ of the arc (the length of the edge)
+`arcr` bends the path to the right and `arcl` to the left. Give a radius in turtle steps and a sweep in degrees. The turtle finishes at the end of the arc, facing the tangent there.
 
 
 ### circler and circlel
@@ -8498,12 +8413,12 @@ circlel _radius_
 
 `command`
 
-`circler` and `circlel` draw right and left turn circles with a specified _radius_ as input.
+Use `circler` for a full right-hand turn or `circlel` for a full left-hand turn. Both use the current turtle position as the starting point on the circumference.
 
 
 ## Math Tools
 
-These procedures are found in the file `math_tools`.
+
 
 
 ### divisor?
@@ -8517,16 +8432,17 @@ divisor? _number1_ _number2_
 
 ## Program Logic or Debugging Tools
 
-These procedures are found in the file `program_tools`.
+
 
 
 ### sort
 
-sort _arg_ _list_
+sort.into _words_ _ordered_  
+insert _word_ _ordered_
 
 `operation`
 
-`sort` takes _list_ of words and outputs them alphabetically.
+`insert` places one word into an already alphabetized list using the ordering of [before?](#before-beforep). `sort.into` adds all the words in its first list to the second. For example, `show sort.into [red blue] [green]` displays `[blue green red]`. The built-in [sort](#sort) continues to take one input.
 
 
 
