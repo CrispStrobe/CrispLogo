@@ -12,7 +12,7 @@ source locations. The production file interpreter supplies the language oracle.
 | Source inspected on 2026-12-04 | Evidence available to reuse |
 | --- | --- |
 | [Main through #23](https://github.com/CrispStrobe/pico-logo/commit/432938d37139f5ef4ea885141437dd202051dbba) | Unchanged `hello` and `square` execute as Linux x86-64 applications and as application Wasm in Node and three Linux browser engines. The parcel excerpt selects weights 2, 3, 4 and 5. [Square](qualification/2026-12-04-compiler-square.md) · [Parcel excerpt](qualification/2026-12-04-compiler-parcel.md) |
-| [Computed lists, #24](https://github.com/CrispStrobe/pico-logo/pull/24) and [parcel, #25](https://github.com/CrispStrobe/pico-logo/pull/25) | Open at intake, with #25 based on #24. At `3b0b7cf` all four full-game transcripts match on Linux, Node/WASI and Chromium, Firefox and WebKit workers on Linux. The input for each browser run is supplied before execution. Use this exact source or its integrated successor for parcel. Its next language milestone is the seeded `samples/stars` drawing. [Parcel receipt](https://github.com/CrispStrobe/pico-logo/blob/3b0b7cf8829a3e47f219b7288da625658523fa5c/docs/qualification/2026-12-04-compiled-parcel-game.md) |
+| [Computed lists, #24](https://github.com/CrispStrobe/pico-logo/pull/24) and [parcel, #25](https://github.com/CrispStrobe/pico-logo/pull/25) | Open at intake, with #25 based on #24. At `3b0b7cf` three of eleven reviewed programs compile unchanged. All four full-game transcripts match on Linux, Node/WASI and Chromium, Firefox and WebKit workers on Linux. The input for each browser run is supplied before execution. Use this exact source or its integrated successor for parcel. Its next language milestone is the seeded `samples/stars` drawing. [Parcel receipt](https://github.com/CrispStrobe/pico-logo/blob/3b0b7cf8829a3e47f219b7288da625658523fa5c/docs/qualification/2026-12-04-compiled-parcel-game.md) |
 | [RP2350 interpreter builds](https://github.com/CrispStrobe/pico-logo/blob/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/README.md) | Three image builds used Pico SDK 2.3.0 and Arm GNU 14.2.1. Their UF2 checks and notice records are precedents for the generated-program builds below. |
 
 Start macOS ARM64, the offline Pico 2 host and the compact profile independently.
@@ -37,7 +37,10 @@ Doing this per target lets another maintainer reproduce exactly one cell.
   libc/libm, host-provided loader/libraries and any tools shipped to the user.
   **Done when** the driver trace, actual link map and ELF inspection agree
   for each advertised artifact (host compiler and/or generated application).
-  Record source, version, license and notice disposition for those inputs.
+  Record source, version, license and required notices for each input. The
+  release inventory must satisfy the fork's permissive distribution policy.
+  Identify any remaining GNU or unclassified component and its role before
+  describing a production build as free of that dependency.
   A clean rebuild and relocated run reproduce the documented identity and
   output. A deliberately substituted disallowed runtime or extra packaged
   file fails admission. Prefer LLVM tools for production and keep historical
@@ -61,7 +64,9 @@ Doing this per target lets another maintainer reproduce exactly one cell.
   atomic replacement for Windows. **Done per cell when** the generated
   application and local compiler each have an execution record, with input
   alias protection, preserved prior output and removal of failed temporary
-  files tested through the real CLI. Record any emulation alongside the
+  files tested through the real CLI. On Windows, send LF and CRLF input
+  through byte pipes and observe a parcel prompt before supplying its reply.
+  Record any emulation alongside the
   architecture actually executed. Admit installers/packages under CL00 when
   supplied. CL06 owns the SDL user interface. [Driver](../compiler/main.c)
 
@@ -109,7 +114,7 @@ Doing this per target lets another maintainer reproduce exactly one cell.
 
 - [ ] **CL12.1 — Define and implement the first compact Logo profile.**
   Keep procedure arguments, caller-visible reads and mutation, `OUTPUT`,
-  procedure `STOP`, `REPEAT`, quoted words and printing. Start with
+  procedure `STOP`, literal `IF` and `REPEAT` blocks, quoted words and printing. Start with
   bounded exact-integer arithmetic whose admitted operations agree with
   Pico binary32. State the range, coercions, call depth, name/word storage,
   available input, lists and turtle facilities. Defer general floats, lists,
@@ -119,8 +124,11 @@ Doing this per target lets another maintainer reproduce exactly one cell.
   early procedure return, a numeric word such as `007` and its printed
   spelling. Check the range at operation boundaries, including lookup of a
   runtime value. Check a positioned refusal of an unsupported form and a
-  bounded resource failure. Preserve existing C99 results. Emit only the
-  required C89 helpers and retain the generated C for inspection.
+  bounded resource failure. A rejected source preserves any previous output.
+  Compile the retained C with strict C89 diagnostics and check the regular
+  C99 fixtures for regressions. Use C89-compatible value constructors,
+  storage and numeric helpers in place of compound literals, designated
+  initializers, flexible arrays and unavailable float-library calls.
 - [ ] **CL12.2 — Execute EM44 through two ACK routes.** From CL12.1, use
   ACK's ANSI C frontend to produce readable `.e` with `mes 2,4,4`. Link
   with the explicit C startup (`--model em44 --runtime c`) and identified
@@ -165,8 +173,9 @@ above uses the Pico SDK. [CrispBASIC C89 precedent](https://github.com/CrispStro
 
 - [ ] **CL11.6 — Qualify the compiled application's worker lifecycle.** Reuse
   the pinned parcel and square Wasm and the current WASI import allowlist,
-  byte and memory bounds. **Done when** a real browser terminates an occupied
-  loop from the parent, starts a fresh worker immediately and rejects output
+  byte and memory bounds. Add a deliberately nonterminating compiled fixture.
+  **Done when** its parent terminates the occupied worker in a real browser,
+  starts a fresh worker immediately and rejects output
   and completion from its retired generation. Verify the application hash,
   bounded output and fresh stdin/state. Keep pre-supplied byte input as the
   replay mode. For a live terminal claim, show the prompt before accepting
@@ -176,8 +185,9 @@ above uses the Pico SDK. [CrispBASIC C89 precedent](https://github.com/CrispStro
   fractional turtle fixtures match the interpreter in Node and a real
   browser, including left-to-right effects, binary32 operation rounding,
   numeric-word spelling, dynamic scope, procedure STOP, authored diagnostics
-  and ordered drawing events. Run under a strict CSP without dynamic source
-  evaluation. [Language and embedding contract](LOGO-COMPILER.md)
+  and ordered drawing events. In a real worker, stop an occupied generated
+  JavaScript loop from the parent, restart and verify that stale events are
+  discarded. Run under a strict CSP without dynamic source evaluation. [Language and embedding contract](LOGO-COMPILER.md)
 - [ ] **CL10.2 — Compile edited Logo and export in the browser.** After
   CL10.1, run the shared compiler frontend locally in the browser and export
   the generated ES module with its admitted support files. **Done when** a
