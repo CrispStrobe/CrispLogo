@@ -4417,6 +4417,16 @@ pilot followed by a static JavaScript module, both checked against the same
 [original Logo fixture](../tests/fixtures/compiler/semantics.lgo). Code
 generation, compiled debugging and per-target qualification remain open.
 
+## 2026-12-04 — Compiler target selection and definitions of done
+
+The [compiler target roadmap](COMPILER-TARGETS.md) sets acceptance criteria for
+native macOS ARM64 execution, a generated offline Pico 2 UF2,
+and compact Logo through ACK C89. It gives separate acceptance tests for
+the physical Pico, EM44, EM22 and CP/M. The browser milestones cover running
+a compiled application in a worker and exporting a locally edited program.
+The release task inventories the toolchain and the components present in
+each artifact. Implementation and execution are tracked per target.
+
 ## 2026-12-04 — CL08 grouped arithmetic across procedure calls
 
 A group starting with a zero-input reporter such as `ticks` or `repcount`

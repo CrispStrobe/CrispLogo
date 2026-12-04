@@ -191,10 +191,11 @@ remains the separate CL10 milestone.
 
 ## How the toolchains could work together
 
-For the first release, emit ordinary C and give Logo operations a small
-support library. Use a system C compiler on Linux. The same generated program
-can later target application Wasm with an explicit console/turtle host
-interface. Building the Logo compiler itself to run inside a browser is a
+The hosted C11 compiler emits C99 with the Logo runtime. Generated programs
+already execute on Linux and as application Wasm with a console or turtle
+host. The [target roadmap](COMPILER-TARGETS.md) specifies how to qualify
+Clang-based desktop builds, Pico firmware, compact ACK applications and
+local browser exports. Building the Logo frontend to run in a browser is a
 separate deliverable. Cowgol already distinguishes those two uses in its
 [application and compiler workflows](https://github.com/CrispStrobe/cowgol/blob/8e9d82b0be6fa39b0f815b97913a29cb8225f0b7/doc/compilation-workflows.md).
 
@@ -337,12 +338,12 @@ Two additional interpreter observations set boundaries for a first compiler.
    Compiling the generated C to an application Wasm module is a separate route
    with its own imports, memory limit and tests. Today's Wasm interpreter
    executes supplied Logo source.
-4. **Target experiments.** Compare C via a contemporary toolchain with direct
-   EM44 plus the C startup and Logo helpers. Time the same workloads and record
-   executable size, runtime data, maximum frames and available memory. Try one
-   constrained board or EM22 machine only after the program and its runtime
-   have a measured budget. Research a compact bytecode VM if measurements
-   identify a workload where it earns its additional runtime and maintenance.
+4. **Target experiments.** [CL11.3–5](COMPILER-TARGETS.md#generated-firmware)
+   qualify generated C99 on the offline Pico 2, then RP2040. Independently,
+   [CL12.1–4](COMPILER-TARGETS.md#compact-c89-and-ack) try compact C89 through
+   ACK, using EM44, EM22 and CP/M in order. Record linked code, helpers,
+   frame/stack use and memory headroom. Open a direct EM or bytecode experiment
+   when a measured shortfall supplies a concrete target for comparison.
 
 Use an original parameterized square for turtle acceptance. Call it twice at
 different lengths and run a variant that lifts the pen for one edge. Compare

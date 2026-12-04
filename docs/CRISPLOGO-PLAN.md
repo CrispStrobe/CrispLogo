@@ -208,13 +208,14 @@ relocated execution, observable errors, dynamic scope, recursion and drawing.
 | CL11 dialect coverage | Shipped hello and square execute unchanged. The [square qualification](qualification/2026-12-04-compiler-square.md) covers `LOCALMAKE`, `COUNT`, predicates, clear and visibility. The [parcel receipt](qualification/2026-12-04-compiler-parcel.md) covers multiline procedure blocks and one-based `ITEM`. Next qualify computed lists and variable-arity `SENTENCE` at parcel 10:12, then scripted input and branching. Tail-call and deferred unary behavior still need separate fixtures. |
 | CL05 compiler locations | Extend operation starts into authored ranges with stable statement and procedure IDs. Demonstrate step into, over and out through a nested call and loop. |
 | CL10 ES module | Emit a static module from the same frontend. Compare the console and fractional turtle fixtures in Node and a real browser. Exercise occupied-loop Stop, stale-run refusal and restart in a worker. |
-| CL11 portability | The Node/WASI modules now run in dedicated workers in Chromium, Firefox and WebKit on Linux through a small console adapter. Qualify interactive Stop/replacement, browser-hosted source compilation and each desktop ABI separately. Record compiler/runtime versions, imports, sizes and execution. |
-| CL12 compact targets | Compare C through ACK with direct EM44 on the same workload. Measure code, static data, stack and linked helpers before selecting an EM22 machine. |
+| CL11 portability | [CL11.1–2](COMPILER-TARGETS.md#desktop-and-distribution) qualify generated applications and hosted compilers by desktop ABI. [CL11.3–5](COMPILER-TARGETS.md#generated-firmware) cover generated Pico firmware. [CL11.6 and CL10.1–2](COMPILER-TARGETS.md#browser-execution-and-export) cover the application worker, static ES module and local compilation of edited source. |
+| CL12 compact targets | [CL12.1–4](COMPILER-TARGETS.md#compact-c89-and-ack) qualify a compact Logo profile through ACK C89, full EM44 and Linux/i386, then full EM22 and an 8080 CP/M program. Measurements determine whether to open a direct EM backend. |
 
 ### CL12 — Compact bytecode and constrained targets (P3; research)
 
-Measure a small runtime/subset before designing a bytecode VM or firmware
-compiler. Static limits, float support, stack usage, code/data size, file I/O
+Measure a compact runtime and its admitted Logo operations before designing
+a bytecode VM. Generated C99 firmware on Pico 2 has its own CL11.3–4 tasks.
+Static limits, float support, stack usage, code/data size, file I/O
 and turtle capabilities are part of each profile. Acceptance requires a real
 compiled/linked image and executed workload under the named hardware or
 emulator, with explicit limitations. Do not infer fit from CPU instruction

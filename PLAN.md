@@ -15,6 +15,24 @@ The existing host interpreter builds as C11 and executes arithmetic,
 recursive procedures, dynamic scope and list processing. That baseline is a
 text interpreter, not a desktop graphics runtime or a Logo compiler.
 
+## Compiler target priorities
+
+Use the [compiler target roadmap](docs/COMPILER-TARGETS.md) for the scoped
+tasks and their definitions of done. Start three independent pieces of work.
+Qualify the C99 application and native `logoc` on macOS ARM64 (CL11.1),
+cross-build a generated `hello` for the offline Pico 2 (CL11.3), and
+define the compact C89 console profile with procedures and dynamic bindings
+(CL12.1). CL00.1 tracks the linked inputs and notices of a distributable
+build. CL10.1–2 cover static JavaScript and local browser compilation.
+
+The delivery table records the merged compiler features. At the
+2026-12-04 intake, [#24](https://github.com/CrispStrobe/pico-logo/pull/24)
+already implemented computed lists and
+[#25](https://github.com/CrispStrobe/pico-logo/pull/25) used them in the
+unchanged parcel game. Reuse their receipts for that work. The next language
+fixture on the parcel branch is `samples/stars`; the portability tasks can
+proceed alongside it.
+
 ## Delivery order
 
 | ID | Scoped item | Status / next acceptance |
