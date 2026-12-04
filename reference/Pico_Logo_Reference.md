@@ -8390,24 +8390,20 @@ goodbye
 ===
 # Appendix A: Useful Tools
 
-The procedures presented here are for your convenience when constructing your own procedures. Some of them were defined as examples for primitives and others appear here for the first time. These procedures are in the logo archive in the release. You can copy the contents of the archive into the root directory of the device's internal storage (or onto a `/sd` card and copy them across). A sample `startup` file is also included to load these tools.
+The device example collection includes an optional `startup` file with the helpers below. Load it to add the procedures to your workspace. The native file CLI and the browser harness start with a fresh workspace unless you explicitly supply a startup file or source.
 
 ## Graphics Tools
 
-These procedures are found in the file `graphics_tools`.
+The arc and circle procedures move the turtle along a polygonal approximation to a circle.
 
 ### arcr and arcl
 
 arcr _radius_ _degrees_  
-arc1 _radius_ _degrees_  
+arcl _radius_ _degrees_  
 
 `command`
 
-`arcr` and `arcl` draw right and left turn arcs, respectively. Their inputs are
-
-- the _radius_ of the circle from which the arc is
-taken
-- the _degrees_ of the arc (the length of the edge)
+`arcr` bends the path to the right and `arcl` to the left. Give a radius in turtle steps and a sweep in degrees. The turtle finishes at the end of the arc, facing the tangent there.
 
 
 ### circler and circlel
@@ -8417,12 +8413,12 @@ circlel _radius_
 
 `command`
 
-`circler` and `circlel` draw right and left turn circles with a specified _radius_ as input.
+Use `circler` for a full right-hand turn or `circlel` for a full left-hand turn. Both use the current turtle position as the starting point on the circumference.
 
 
 ## Math Tools
 
-These procedures are found in the file `math_tools`.
+
 
 
 ### divisor?
@@ -8436,16 +8432,17 @@ divisor? _number1_ _number2_
 
 ## Program Logic or Debugging Tools
 
-These procedures are found in the file `program_tools`.
+
 
 
 ### sort
 
-sort _arg_ _list_
+sort.into _words_ _ordered_  
+insert _word_ _ordered_
 
 `operation`
 
-`sort` takes _list_ of words and outputs them alphabetically.
+`insert` places one word into an already alphabetized list using the ordering of [before?](#before-beforep). `sort.into` adds all the words in its first list to the second. For example, `show sort.into [red blue] [green]` displays `[blue green red]`. The built-in [sort](#sort) continues to take one input.
 
 
 
