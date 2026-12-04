@@ -16,7 +16,7 @@ engine is finished and Berzerk is not started, so the adoption is a game
 milestone. §11 below is what P15 builds, and it stays here because it is the
 worked example of the surface.
 
-[Berzerk §14.3](berzerk-design.md) asked for this and deliberately did not
+[Berzerk §14.3](https://github.com/BlairLeduc/pico-logo/blob/9fc26ed547e9d5153a3cc8b415e81e6460536287/docs/berzerk-design.md) asked for this and deliberately did not
 block on it: emulating the cabinet's speech part is the wrong target because
 *the voice is in Stern's ROM, not in the decoder*, and that ROM cannot live in
 an MIT repository. The alternative it named — a formant synthesizer and a `say`
@@ -72,7 +72,7 @@ with `SetVoice`, `Voice`, `Voices` and `WaitForSpeech` around it. Terrapin's
 web Logo adds the rule that matters most to us: *"On computers without a speech
 synthesizer, SAY does nothing."*
 
-**This corrects [Berzerk §14.3](berzerk-design.md), which says "Apple Logo had
+**This corrects [Berzerk §14.3](https://github.com/BlairLeduc/pico-logo/blob/9fc26ed547e9d5153a3cc8b415e81e6460536287/docs/berzerk-design.md), which says "Apple Logo had
 `SAY`."** Apple Logo II is silent — [sound-design.md](sound-design.md) §3.2
 already established that the Apple II had a click speaker and Apple Logo II
 exposed no sound primitives at all, and speech on that machine needed a
@@ -168,7 +168,7 @@ This is the split [sound-design.md](sound-design.md) §7 already made for
 `play`, applied again:
 
 ```
-  say [intruder alert]
+  say [rain at noon]
         |
         |  core/phonemes.c      NRL rules, 329 of them.
         v                       Pure function. Runs on the host.
@@ -201,7 +201,7 @@ Six primitives. Each is justified below; §15 Q1 asks whether that is too many.
 ### 5.1 `say`
 
 ```logo
-say [intruder alert]           ; a list — the sentence
+say [rain at noon]           ; a list — the sentence
 say "chicken                   ; a word
 ```
 
@@ -657,46 +657,9 @@ the sound ops already do.
 own `help` text per the recurring checklist; `stopsound` gains a sentence and
 `toot`'s cross-reference list gains `say`.
 
-## 11. What Berzerk does with it
+## 11. Testing successive phrases
 
-**This section is [P15](roadmap.md#p15--berzerk-design-first)'s to build**, as
-of the 2026-08-29 move; it is kept here as the worked example of §5's surface.
-Berzerk's ROM holds 30 words ($01–$1D) and assembles sentences from word
-indices at runtime ([berzerk-design.md](berzerk-design.md) §14.2). The faithful
-port is the same structure, and `sayphonemes`' append semantics make it
-one loop:
-
-```logo
-to voc
-  pprop "ph "intruder [ih n t r uw d er]
-  pprop "ph "alert    [ax l er t]
-  pprop "ph "humanoid [hh y uw m ax n oy d]
-  pprop "ph "chicken  [ch ih k ax n]
-  ; ... 30 in all
-end
-
-to speak :words                 ; a sentence is a list of word indices
-  if empty? :words [stop]
-  sayphonemes gprop "ph first :words
-  speak butfirst :words
-end
-```
-
-Then §14.2's five utterances are five calls, and the taunt generator —
-`<get|charge|attack|destroy|shoot|kill>` plus
-`<the chicken|it|the humanoid|the intruder>` — is `speak` over two `pick`s,
-which is what `GENERATE_ROBOT_SPEECH` ($2B97) is.
-
-Two notes for whoever writes that file:
-
-- **Property lists, not procedures.** Berzerk is already close to the
-  `MAX_PROCEDURES` ceiling of 128 that Battlezone hit exactly; thirty words as
-  thirty procedures would blow it and the failure mode is that the last `to` in
-  the file is silently dropped. One property list is one name.
-- **The on-screen caption stays.** §14.2 ships text on line 26 whether or not
-  this lands, and it should stay after it lands: the arcade's speech is
-  famously hard to make out, the caption is what the Vectrex port did, and a
-  player who cannot hear the room should still be told they are a chicken.
+The speech queue accepts successive calls. The fork's listening tests use independently selected vocabulary and a pair of phrases to exercise the boundary between them. See [the speech synthesizer tests](../tests/test_speech_synth.c).
 
 ## 12. Milestones
 

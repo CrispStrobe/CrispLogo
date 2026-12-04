@@ -2,9 +2,9 @@
 
 ## Installation
 
-From the [Releases](https://github.com/BlairLeduc/pico-logo/releases) page, download the UF2 file for your device and the `logo.img` file. On your SD Card, copy the `logo.img` file into the root folder and insert it into the PicoCalc.  
+Build the fork's UF2 and curated device filesystem with `./dist.sh` as described in [Contributing](../CONTRIBUTING.md#distsh). Copy `dist/logo.img` to the root of the SD card and insert it into the PicoCalc.
 
-Flash the PicoCalc with the latest release and reboot your PicoCalc:
+Flash the UF2 for your board and reboot your PicoCalc:
 
 1. Make sure your PicoCalc is off.
 1. Push and hold the BOOTSEL button, accessible through the back of the PicoCalc, while connecting your PicoCalc with a USB cable to a computer. Use the USB port of the Pico, closest to the bottom of the device. 
@@ -1026,9 +1026,9 @@ Freshly zambonied ice
 ===
 # Turtle Graphics
 
-Pico Logo has two kinds of screens: the graphics screen and the text screen. The commands [`fullscreen`](#fullscreen-fs), [`splitscreen`](#splitscreen-ss), and [`textscreen`](#textscreen-ts) allow you to switch between the two kinds of screens, and the `F1`, `F2`, and `F3` keys do the same from the keyboard. Only those commands and keys change which screen you see: drawing while the text screen is up is not an error, and it does not switch screens. The turtle goes on drawing on the graphics screen, and your picture is waiting for you the next time you look at it.
+PicoCalc keeps the drawing canvas separate from the text buffer. Select the view with [textscreen](#textscreen-ts), [splitscreen](#splitscreen-ss) or [fullscreen](#fullscreen-fs). A drawing command updates the canvas even when you are looking at text.
 
-The screen limits are 320 turtle steps high and 320 steps wide. Hence, when using Cartesian coordinates (as in [`setpos`](#setpos)), you reach the edge of the screen when the y-coordinate is 160 (top) or -159 (bottom) and the x-coordinate is -159 (left edge) or 160 (right edge). 
+The PicoCalc canvas is 320 by 320 pixels. Logo places the origin in the centre, with north at the top. Use [setpos](#setpos) to move to a point by its coordinates.
 
 
 ## back (bk)
@@ -1038,12 +1038,12 @@ bk _distance_
 
 `command`
 
-The `back` command moves the turtle _distance_ steps back. Its heading does not change. If the pen is down, Logo draws a line the specified _distance_.
+Travel the given distance opposite the turtle's heading. Its orientation stays fixed. The current pen mode determines the trace of the move.
 
 **Example**:
 
 ```logo
-?bk 50
+?bk 18
 ```
 
 
@@ -1054,7 +1054,7 @@ cs
 
 `command`
 
-`clearscreen` erases the graphics screen, puts the turtle in the center of the screen, and sets the turtle's heading too (north). The center of the screen is position [0 0] and is called the **home position**.
+Start a fresh drawing. Logo clears the canvas, stops turtle motion and addresses turtle 0 at the origin, facing north. It returns home with the pen temporarily lifted.
 
 **Example**:
 
@@ -1070,13 +1070,12 @@ fd _distance_
 
 `command`
 
-`forward` moves the turtle forward _distance_ steps in the direction in which it is heading. If the pen is down, Logo draws a line the specified _distance_.
+Travel the given distance along the current heading. Use a negative distance to reverse direction. When drawing is enabled, the path appears on the canvas.
 
 **Example**:
 
 ```logo
-; Draw a maple-leaf stem
-?fd 100
+?fd 26
 ```
 
 
@@ -1114,13 +1113,14 @@ ht
 
 `command`
 
-`hideturtle` makes the turtle invisible. (The turtle draws faster when it is hidden.)
+Hide the turtle marker while keeping its drawing and movement active. Restore the marker with [showturtle](#showturtle-st).
 
 **Example**:
 
 ```logo
 ?ht
-?repeat 4 [fd 50 rt 90]
+?fd 16
+?st
 ```
 
 
@@ -1130,11 +1130,14 @@ home
 
 `command`
 
-The `home` command moves the turtle to the center of the screen and sets its heading to 0. If the pen is down, Logo draws a line to the new position. The `home` command is equivalent to
+Return to `[0 0]` and face north. Lift the pen first to travel home without a visible stroke.
+
+**Example**:
 
 ```logo
-setpos [0 0]
-setheading 0
+?pu
+?home
+?pd
 ```
 
 
@@ -1145,13 +1148,12 @@ lt _degrees_
 
 `command`
 
-The `left` command turns the turtle left (counterclockwise) the specified number of degrees. The number of degrees must not be greater than approximately 3.4e38, the maximum value for a (32-bit) IEEE 754 floating point number.
+Rotate in place by the given angle in degrees. A positive angle turns counterclockwise from the current heading.
 
 **Example**:
 
 ```logo
-; Turn to face west
-?lt 90
+?lt 35
 ```
 
 
@@ -1190,13 +1192,12 @@ rt _degrees_
 
 `command`
 
-The `right` command turns the turtle right (clockwise) the specified number of degrees. The number of degrees must not be greater than than approximately 3.4e38, the maximum value for a (32-bit) IEEE 754 floating point number.
+Rotate in place by the given angle in degrees. A positive angle turns clockwise from the current heading.
 
 **Example**:
 
 ```logo
-; Draw an equilateral triangle
-?repeat 3 [fd 80 rt 120]
+?rt 35
 ```
 
 
@@ -1207,14 +1208,12 @@ seth _degrees_
 
 `command`
 
-`setheading` turns the turtle so that it is heading in the direction _degrees_, which can be any decimal number less than than approximately 3.4e38, the maximum value for a (32-bit) IEEE 754 floating point number. Positive numbers are clockwise from north, negative numbers are counterclockwise from north. Note that [`right`](#right-rt) and [`left`](#left-lt) do relative motion, but `setheading` does absolute motion.
+Point the turtle along an absolute compass bearing in degrees. Zero faces north and 90 faces east. Angles that differ by 360 give the same orientation.
 
 **Example**:
 
 ```logo
-; Face west (towards British Columbia from Ontario)
-?seth 270
-?fd 100
+?seth 225
 ```
 
 
@@ -1225,15 +1224,12 @@ setpos [_xcor_ _ycor_]
 
 `command`
 
-The `setpos` (for set position) command moves the turtle to the indicated coordinates. If the pen is down, Logo draws a line to the new position.
+Move directly to an absolute point. Give its coordinates as `[x y]`, or supply two separate numbers in the parenthesized form. A lowered pen traces the direct path.
 
 **Example**:
 
 ```logo
-; Move to the top of the screen (representing north)
-?pu
-?setpos [0 100]
-?pd
+?(setpos 16 28)
 ```
 
 
@@ -1260,15 +1256,12 @@ setx _xcor_
 
 `command`
 
-`setx` moves the turtle horizontally to a point with x-coordinate _xcor_. The y-coordinate is unchanged. If the pen is down, Logo draws a line to the new position.
+Move horizontally to the supplied x coordinate. The y coordinate and heading stay fixed.
 
 **Example**:
 
 ```logo
-; Draw a horizontal line across the centre of the screen
-?setpos [-159 0]
-?pd
-?setx 160
+?setx 33
 ```
 
 
@@ -1278,15 +1271,12 @@ sety _ycor_
 
 `command`
 
-`sety` moves the turtle vertically to a point with y-coordinate _ycor_. The x-coordinate is unchanged. If the pen is down, Logo draws a line to the new position.
+Move vertically to the supplied y coordinate. The x coordinate and heading stay fixed.
 
 **Example**:
 
 ```logo
-; Draw a vertical line (like a flagpole)
-?setpos [0 -100]
-?pd
-?sety 100
+?sety -27
 ```
 
 
@@ -1330,13 +1320,13 @@ heading
 
 `operation`
 
-`heading` outputs the turtle's heading, a decimal number greater than or equal to 0 and less than 360. Logo follows the compass system where north is a heading of 0 degrees, east 90, south 180, and west 270. When you start up Logo, the turtle has a heading of 0 (straight up).
+Read the turtle's compass bearing in degrees. The reported angle runs from zero up to, but excluding, 360.
 
 **Example**:
 
 ```logo
-?seth 90
-?pr heading
+?seth 450
+?print heading
 90
 ```
 
@@ -1347,14 +1337,14 @@ pos
 
 `operation`
 
-`pos` (for position) outputs the coordinates of the current position of the turtle in the form of a list `[xcor ycor]`. When you start up Logo, the turtle is at `[0 0]`, the centre of the turtle field.
+Read both coordinates as `[x y]`. The origin is in the centre of the drawing area, with positive x to the right and positive y upward.
 
 **Example**:
 
 ```logo
-?setpos [50 80]
+?setpos [-8 15]
 ?show pos
-[50 80]
+[-8 15]
 ```
 
 
@@ -1365,15 +1355,13 @@ shownp
 
 `operation`
 
-`shown?` outputs `true` if the turtle is not hidden, `false` otherwise.
+Check whether the turtle marker is visible. Drawing with a hidden marker still changes the canvas.
 
 **Example**:
 
 ```logo
-?pr shown?
-true
 ?ht
-?pr shown?
+?print shown?
 false
 ```
 
@@ -1384,15 +1372,14 @@ towards [_xcor_ _ycor_]
 
 `operation`
 
-`towards` outputs a heading that would make the turtle face in the direction indicated by [_xcor_ _ycor_].
+Calculate the compass bearing from the turtle to a target `[x y]`. The calculation leaves the turtle in place. Pass the result to [setheading](#setheading-seth) to aim at that point.
 
 **Example**:
 
 ```logo
-; What heading points from home toward the west coast ferry?
 ?home
-?pr towards [-100 0]
-270
+?print towards [12 12]
+45
 ```
 
 
@@ -1402,14 +1389,14 @@ xcor
 
 `operation`
 
-`xcor` outputs the x-coordinate of the current position of the turtle.
+Read the turtle's horizontal coordinate. Positions to the left of the origin have negative x.
 
 **Example**:
 
 ```logo
-?setpos [45 80]
-?pr xcor
-45
+?setpos [-17 2]
+?print xcor
+-17
 ```
 
 
@@ -1419,14 +1406,14 @@ ycor
 
 `operation`
 
-`ycor` outputs the y-coordinate of the current position of the turtle.
+Read the turtle's vertical coordinate. Positions above the origin have positive y.
 
 **Example**:
 
 ```logo
-?setpos [45 80]
-?pr ycor
-80
+?setpos [2 17]
+?print ycor
+17
 ```
 
 
@@ -1455,14 +1442,14 @@ The arc is drawn with the current pen state and colour: with the pen up nothing 
 
 clean  
 
-`operation`
+`command`
 
-The `clean` command erases the graphics screen but doesn't affect the turtle.
+Erase the drawing while leaving the turtle's position and bearing alone. Use [clearscreen](#clearscreen-cs) when the turtle should also start over at home.
 
 **Example**:
 
 ```logo
-?repeat 4 [fd 60 rt 90]
+?fd 32
 ?clean
 ```
 
@@ -1473,13 +1460,12 @@ dot [_xcor_ _ycor_]
 
 `command`
 
-The `dot` command puts a dot of the current pen colour at the specified coordinates, without moving the turtle. It does not draw a line, even if the pen is down.
+Mark one point on the canvas using the pen colour. Supply the location as `[x y]`. The turtle stays where it was.
 
 **Example**:
 
 ```logo
-; Mark the centre of the screen (home position)
-?dot [0 0]
+?dot [-6 13]
 ```
 
 
@@ -1489,16 +1475,13 @@ fence
 
 `command`
 
-The `fence` command fences in the turtle within the edges of the screen. If you try to move the turtle beyond the edges of the screen, an error, "Turtle out of bounds" occurs and the turtle does not move. If the turtle is already out of bounds, Logo repositions it at its home position [0 0].
-
-See [`window`](#window) and [`wrap`](#wrap).
+Use the screen boundary as a movement limit. A move that would cross it reports an out-of-bounds error. On PicoCalc, changing from window mode while the turtle is off screen sends it home.
 
 **Example**:
 
 ```logo
 ?fence
-?fd 1000
-Turtle out of bounds
+?fd 9
 ```
 
 
@@ -1508,14 +1491,14 @@ fill
 
 `command`
 
-The `fill` command fills the shape outlined by the current pen colour with the current pen colour. If the turtle is not enclosed, the background is filled with the current pen colour. Logo ignores lines of colours other than the current pen colour when determining what to fill.
+Flood the canvas starting at the turtle. On PicoCalc, pen-down mode fills with the pen colour and stops at pixels already of that colour. Erase mode uses the background. A lifted or reversing pen leaves the picture alone.
 
 **Example**:
 
 ```logo
-; Draw and fill a square (like a red maple leaf background)
-?setpc 4
-?repeat 4 [fd 60 rt 90]
+?pd
+?setpc 36
+?arc 360 18
 ?fill
 ```
 
@@ -1527,15 +1510,15 @@ pd
 
 `command`
 
-The `pendown` command puts the turtle's pen down. When the turtle moves, it draws lines in the current pen colour. When you start up Logo, the pen is down.
+Select drawing mode for subsequent turtle movement. Strokes use the colour selected by [setpc](#setpc-setpencolor).
 
 **Example**:
 
 ```logo
 ?pu
-?setpos [0 0]
+?fd 5
 ?pd
-?fd 80
+?fd 12
 ```
 
 
@@ -1546,15 +1529,14 @@ pe
 
 `command`
 
-`penerase` puts the turtle's eraser down. When the turtle moves, it erases lines it passes over. To take away the eraser, use either [`pendown`](#pendown-pd) or [`penup`](#penup-pu).
+Switch to erase mode. Subsequent strokes use the background colour. Select [pendown](#pendown-pd) to draw with the pen colour again.
 
 **Example**:
 
 ```logo
-; Draw then erase part of a line
-?fd 80
+?fd 22
 ?pe
-?bk 40
+?bk 6
 ?pd
 ```
 
@@ -1566,13 +1548,14 @@ px
 
 `command`
 
-`penreverse` puts the reversing pen down. When the turtle moves, it tries to interchange the pen colour and background colour, drawing where there aren't lines and erasing where there are. The exact effect of this reversal is complex; what it looks like on the screen depends on the pen colour, background colour, and whether lines are horizontal or vertical. The best results are on a black background.
+Select reversible strokes. On the PicoCalc canvas this combines the pen colour with the existing pixels. Retracing the same pixels with the same settings reverses the effect.
 
 **Example**:
 
 ```logo
 ?px
-?repeat 4 [fd 60 rt 90]
+?fd 20
+?bk 20
 ?pd
 ```
 
@@ -1584,14 +1567,13 @@ pu
 
 `command`
 
-The `penup` command lifts the pen up: when the turtle moves, it does not draw lines. The turtle cannot draw until the pen is put down again.
+Disable strokes during movement. The turtle can now travel to a new starting point without connecting it to the previous one.
 
 **Example**:
 
 ```logo
-; Reposition turtle without drawing
 ?pu
-?setpos [50 50]
+?setpos [14 -9]
 ?pd
 ```
 
@@ -1603,17 +1585,12 @@ setbackground _colournumber_
 
 `command`
 
-The `setbg` (for set background) command sets the background colour to the colour represented by _colournumber_, where _colournumber_ is a value between 0 and 254. The backgound colour is used for the background of the full graphics screen and not for the text screen. To set the background colour for text see [`settextcolor`](#settextcolor-settc).
-
-The background colour number is 255. The default background colour number is 0.
-
-See [Colours](#appendix-e-colour-palette-for-pico-logo) for the default palette.
+Choose a palette index from 0 through 254 for the graphics background. To change the text display colours, use [settextcolor](#settextcolor-settc).
 
 **Example**:
 
 ```logo
-; Set a red background for the stop sign you nearly missed
-?setbg 4
+?setbg 22
 ```
 
 
@@ -1623,16 +1600,13 @@ setpc _colournumber_
 
 `command`
 
-The `setpc` (for set pencolor) command sets the color of the pen to _colourumber_, where _colournumber_ is a value between 0 and 255. 
-
-See [Colours](#appendix-e-colour-palette-for-pico-logo) for the default palette.
+Choose the pen's palette index for subsequent marks. See [Colours](#appendix-e-colour-palette-for-pico-logo) for the Pico palette.
 
 **Example**:
 
 ```logo
-; Draw in red (maple leaf red)
-?setpc 4
-?repeat 4 [fd 60 rt 90]
+?setpc 42
+?fd 14
 ```
 
 
@@ -1703,16 +1677,14 @@ setpalette _colournumber_ _list_
 
 `command`
 
-`setpalette` sets the actual colour corresponding to a given _colournumber_ and _colournumber_ must be an integer greater than or equal to 0. The second input is a list of three nonnegative numbers less than 256 specifying the saturation of red, green, and blue in the desired colour.
-
-See [Colours](#appendix-e-colour-palette-for-pico-logo) for the default palette.
+Assign an RGB colour to a palette slot numbered 0 through 255. Give red, green and blue in that order, on the 0–255 scale. [Colours](#appendix-e-colour-palette-for-pico-logo) lists the initial palette.
 
 **Example**:
 
 ```logo
-; Define colour 16 as maple-leaf red
-?setpalette 16 [196 30 58]
-?setpc 16
+?setpalette 132 [32 160 184]
+?show palette 132
+[32 160 184]
 ```
 
 
@@ -1722,15 +1694,14 @@ palette _colournumber_
 
 `operation`
 
-`palette` outputs a list of three nonnegative numbers less than 256 specifying the saturation of red, green, and blue in the colour associated with the given colour number. 
-
-Colour numbers 254 and 255 are the foreground text and background colours.
+Read the RGB triplet for a palette slot. The three numbers give its red, green and blue components on the 0–255 scale. Use [setpalette](#setpalette) to change a slot.
 
 **Example**:
 
 ```logo
-?show palette 4
-[170 0 0]
+?setpalette 131 [96 40 112]
+?show palette 131
+[96 40 112]
 ```
 
 
@@ -1756,18 +1727,14 @@ window
 
 `command`
 
-The `window` command makes the turtle field unbounded; what you see is a portion of the turtle field as if looking through a small window around the centre of the screen. When the turtle moves beyond the visible bounds of the screen, it continues to move but can't be seen: The screen is 320 turtle steps high and 320 steps wide. The entire turtle field is 32,768 steps high and 32,768 steps wide.
-
-Changing `window` to [`fence`](#fence) or [`wrap`](#wrap) when the turtle is off the screen sends the turtle to its home position `[0 0]`.
-
-See [`fence`](#fence) and [`wrap`](#wrap).
+Allow turtle coordinates to pass beyond the visible canvas. Drawing outside its edges stays out of view. To change the edge behaviour, use [wrap](#wrap) or [fence](#fence).
 
 **Example**:
 
 ```logo
-; Allow the turtle to wander off screen
 ?window
-?fd 500
+?setx 200
+?setx 12
 ```
 
 
@@ -1777,16 +1744,14 @@ wrap
 
 `command`
 
-The `wrap` command makes the turtle field wrap around the edges of the screen: if the turtle moves beyond one edge of the screen, it continues from the opposite edge. The turtle never leaves the visible bounds of the screen; when it tries to, it wraps around to the other side.
-
-See [`fence`](#fence) and [`window`](#window).
+Join opposite edges of the graphics canvas for movement. A turtle that crosses the right edge reappears at the left, and the top and bottom connect in the same way.
 
 **Example**:
 
 ```logo
-; The turtle wraps around from right to left edge
 ?wrap
-?fd 1000
+?seth 90
+?fd 330
 ```
 
 
@@ -1817,13 +1782,14 @@ dotp [_xcor_ _ycor_]
 
 `operation`
 
-The `dot?` operation outputs `true` if there is a dot on the screen at the indicated coordinates. If there is no dot, `dot?` outputs `false`.
+Test the canvas at `[x y]`. PicoCalc reports `true` when the stored pixel differs from the default background pixel.
 
 **Example**:
 
 ```logo
-?dot [0 0]
-?pr dot? [0 0]
+?setpc 18
+?dot [7 -3]
+?print dot? [7 -3]
 true
 ```
 
@@ -1834,16 +1800,14 @@ pen
 
 `operation`
 
-`pen` outputs the current state of the turtle's pen. The states are `pendown`, `penerase`, `penup`, and `penreverse`. When the turtle first starts up, `pen` outputs `pendown`.
+Read the current pen mode. The returned word is `pendown`, `penup`, `penerase` or `penreverse`.
 
 **Example**:
 
 ```logo
-?pr pen
-pendown
-?pu
-?pr pen
-penup
+?pe
+?print pen
+penerase
 ```
 
 
@@ -1854,16 +1818,14 @@ pc
 
 `operation`
 
-`pencolor` outputs a number representing the current colour of the pen.
-
-See [Colours](#appendix-e-colour-palette-for-pico-logo) for the default palette.
+Read the palette index selected for the turtle's pen. To change it, use [setpc](#setpc-setpencolor).
 
 **Example**:
 
 ```logo
-?setpc 4
-?pr pencolor
-4
+?setpc 21
+?print pc
+21
 ```
 
 
@@ -2287,14 +2249,7 @@ thaw
 ===
 # Text and Screen Commands
 
-Your PicoCalc has 32 lines of text on the screen, with 40 characters on each line. You can use the screen entirely for text or entirely for graphics. The PicoCalc also lets you use the top 24 lines (240 turtle units) for graphics and the bottom eight for text at the same time. When you start up Logo, the entire screen is available for text. 
-
-There are two ways to change the use of your screen:
-
-- With regular Logo commands, which you can type at top level or insert within procedures ([`fullscreen`](#fullscreen-fs), [`splitscreen`](#splitscreen-ss), and [`textscreen`](#textscreen-ts))
-- With special control characters, which are read from the keyboard and obeyed almost immediately (while a procedure continues running); these cannot be placed within procedures (`F1`–textscreen, `F2`–splitscreen, and `F3`–fullscreen).
-
-You always can use the entire text screen and the entire graphics screen at the same time, but you cannot display both at the same time. When you use the `fullscreen` command, the text screen is still there, but you can't see it until you use `textscreen` or `splitscreen`. When you use `textscreen`, the graphics screen is still there, but you can't see it until you use `fullscreen` or `splitscreen`. When you use `splitscreen`, both screens are still there, but you can only see the top 24 lines of the graphics screen (240 turtle units) and the bottom eight lines of the text screen.
+PicoCalc starts in text view with 40 columns and 32 rows. F1 selects text, F2 selects split view and F3 selects graphics. In a program use [textscreen](#textscreen-ts), [splitscreen](#splitscreen-ss) or [fullscreen](#fullscreen-fs). Split view displays 240 rows of graphics above eight lines of text. Changing the view preserves both buffers.
 
 
 ## cleartext (ct)
@@ -2304,12 +2259,12 @@ ct
 
 `command`
 
-`cleartext` clears the entire screen and puts the cursor at the upper-left corner of the text part of the screen. If you have been using the split screen, the cursor is on the eighth line from the bottom.
+Clear text output and reset its insertion position. In PicoCalc split view the insertion position returns to the start of the visible text area.
 
 **Example**:
 
 ```logo
-?pr [Snow route starts at midnight]
+?print [Temporary message]
 ?ct
 ```
 
@@ -2320,16 +2275,14 @@ cursor
 
 `operation`
 
-`cursor` outputs a list of the column and line numbers of the cursor position. The upper-left corner of the screen is `[0 0]`. The upper-right is `[39 0]`.
-
-See [`setcursor`](#setcursor).
+Read the text insertion position as `[column row]`. Coordinates are zero-based. See [setcursor](#setcursor) to choose where the next character appears.
 
 **Example**:
 
 ```logo
-?setcursor [10 5]
+?setcursor [7 26]
 ?show cursor
-[10 5]
+[7 26]
 ```
 
 
@@ -2340,16 +2293,14 @@ fs
 
 `command`
 
-The `fullscreen` command devotes the entire screen to graphics. Only the turtle field shows; any text you type will be invisible to you, although Logo will still carry out your instructions.
-
-If Logo needs to display an error message while you are using the full graphics screen, Logo splits the screen.
+Show the graphics canvas across the PicoCalc display. Logo can still execute commands while the text buffer is hidden. Use [splitscreen](#splitscreen-ss) to see text with graphics.
 
 **Example**:
 
 ```logo
 ?fs
-?repeat 4 [fd 80 rt 90]
-?ts
+?fd 23
+?ss
 ```
 
 
@@ -2394,16 +2345,13 @@ setcursor [_columnnumber_ _linenumber_]
 
 `command`
 
-`setcursor` sets the cursor to the position indicated by _columnnumber_ and _linenumber_. Lines on the screen are numbered from 0 to 31. Character positions (columns) are numbered from 0 to 39.
-
-In [`splitscreen`](#splitscreen-ss) only the bottom eight lines of the text screen are visible, which are **lines 24 to 31**. Text you put on a line above those is kept and shown the next time you use [`textscreen`](#textscreen-ts), but it does not appear while the split screen is up. A status line under a picture therefore goes on lines 24 to 31, and a line printed on line 31 scrolls the text screen as it does anywhere else.
+Position the next text output by column and row. PicoCalc accepts columns 0–39 and rows 0–31. In split view, rows 24–31 are visible. An off-view row can still receive text, which becomes visible in [textscreen](#textscreen-ts). Printing a newline on row 31 scrolls the text.
 
 **Example**:
 
 ```logo
-; Position the cursor near the centre of the screen
-?setcursor [20 15]
-?type "Curling
+?setcursor [4 25]
+?type [Ready]
 ```
 
 
@@ -2488,17 +2436,15 @@ ts
 
 `command`
 
-`textscreen` devotes the entire screen to text; the graphics screen is invisible to you until you use [`splitscreen`](#splitscreen-ss) or [`fullscreen`](#fullscreen-fs). A turtle command given while the text screen is up still draws, but it does not bring the graphics screen back.
+Show the whole PicoCalc text buffer. Turtle instructions still update the graphics canvas in the background. Return to [fullscreen](#fullscreen-fs) or [splitscreen](#splitscreen-ss) to see that drawing.
 
 **Example**:
 
 ```logo
-?fs
-?repeat 4 [fd 80 rt 90]
 ?ts
-?pr [Back to text mode]
+?fd 19
+?ss
 ```
-
 
 
 ===
@@ -4263,17 +4209,17 @@ for _forcontrol_ _instructionlist_
 
 `command`
 
-The first input must be a list containing three or four members: (1) a word, which will be used as the name of a local variable; (2) a word or list that will be evaluated as by RUN to determine a number, the starting value of the variable; (3) a word or list that will be evaluated to determine a number, the limit value of the variable; (4) an optional word or list that will be evaluated to determine the step size. If the fourth member is missing, the step size will be 1 or -1 depending on whether the limit value is greater than or less than the starting value, respectively.
+Use `[name start limit]` or `[name start limit step]` to count through a range. Supply the numeric bounds directly, or enclose a calculation for a bound in its own list. Logo determines the bounds and step before it starts the body. Inside the body, read the counter with a colon before its name.
 
-The second input is an _instructionlist_. The effect of `for` is to run that _instructionlist_ repeatedly, assigning a new value to the control variable (the one named by the first member of the _forcontrol_ list) each time. First the starting value is assigned to the control variable. Then the value is compared to the limit value. `for` is complete when the sign of (current - limit) is the same as the sign of the step size. (If no explicit step size is provided, the _instructionlist_ is always run at least once. An explicit step size can lead to a zero-trip `for`, e.g., `for [i 1 0 1] ...`). Otherwise, the _instructionlist_ is run, then the step is added to the current value of the control variable and `for` returns to the comparison step.
+With the step omitted, Logo counts by one toward the limit, including the starting value. A supplied step may be fractional and must be nonzero. A positive step visits values at or below the limit, and a negative step visits values at or above it. If the starting value already falls outside that range, the body never runs.
+
+**Example**:
 
 ```logo
-? for [i 2 7 1.5] [print :i]
-2
-3.5
+?for [mark 11 4 -3] [print :mark]
+11
+8
 5
-6.5
-?
 ```
 
 
@@ -4564,21 +4510,18 @@ untrace _list_
 
 `command`
 
-`untrace` stops the tracing of procedure _name_ and causes it to execute normally again.
+Turn off tracing for a user procedure. Give a single name as a word, or supply a list of names to disable tracing for several procedures together. See [trace](#trace) to enable it again.
 
 **Example**:
 
 ```logo
-?trace "greet
-?greet "Casey
-==> greet [Casey]
-Hello Casey
-<== greet
-?untrace "greet
-?greet "Casey
-Hello Casey
+?to chime
+>print [ding]
+>end
+?untrace "chime
+?chime
+ding
 ```
-
 
 
 ===
@@ -4586,11 +4529,11 @@ Hello Casey
 
 The primitives in this section let you process lists. Each primitive takes either name of the procedure, a lambda expression or procedure text to apply to each element of the list.
 
-For example, if you wanted to concatenate corresponding elements of two lists, you could use the following `map` command with a named procedure:
+To label rows of seats, give `map` two lists and use `word` to join each row name to its number.
 
 ```logo
-?show (map "word [a b c] [d e f])
-[ad be cf]
+?show (map "word [west east] [2 7])
+[west2 east7]
 ```
 
 A lambda expression is an anonymous procedure. It is written as a list whose first element is a list of input names (with no colons) and whose remaining elements are the expression for the output. For example, the lambda expression that adds 1 to its input would be written as follows:
@@ -4638,19 +4581,15 @@ apply _procedure_ _inputlist_
 
 `command` or `operation`
 
-Runs _procedure_, providing its inputs with the members of _inputlist_. The number of members in _inputlist_ must be an acceptable number of inputs for _procedure_. `apply` outputs what _procedure_ outputs, if anything.
+Call the named procedure or anonymous procedure once. Put its arguments in a list, in the order the procedure expects. A reporter's value comes back through `apply`. Calling a command has the command's usual effect.
 
-Examples:
-
-```logo
-?show apply [[a b c] :a + :b + :c] [1 2 3]
-6
-```
+**Example**:
 
 ```logo
-?show apply "sum [1 2 3 4]
-10
+?print apply "difference [19 7]
+12
 ```
+
 
 ## foreach
 
@@ -4659,26 +4598,14 @@ foreach _data_ _procedure_
 
 `command`
 
-Evaluates _procedure_ repeatedly, once for each member of the _data_ list. If more than one data list are given, each of them must be the same length. (The data inputs can be words, in which case _procedure_ is evaluated once for each character.)
+Visit the data in order and call the procedure supplied last. A list supplies its items, and a word supplies its characters. In the parenthesized form, supply one equally long sequence for each procedure parameter. Each call receives the values at the same position in those sequences.
 
-Each data list provides one input to _procedure_ at each evaluation. Thus, if there are two data lists, _procedure_ must have two inputs; if there are three data lists, _procedure_ must have three inputs; and so on.
-
-Examples:
+**Example**:
 
 ```logo
-?foreach [1 2 3] [[i] print :i]
-1
-2
-3
-?
-```
-
-```
-?(foreach [1 2 3] [4 5 6] [[a b] print :a + :b])
-5
-7
-9
-?
+?(foreach [gate dock] [3 8] [[place n] print list :place :n])
+gate 3
+dock 8
 ```
 
 
@@ -4689,20 +4616,17 @@ map _procedure_ _data_
 
 `operation`
 
-`map` evaluates _procedure_ once for each member of the _data_ list and outputs a object of the results. If more than one data object are given, each of them must be the same length. (The data inputs can be words, in which case _procedure_ is evaluated once for each character.) The output object will be a word if the first _data_ input is a word; otherwise, the output will be a list.
+Call the procedure with successive items of the input. For several inputs, use parentheses and supply one sequence for each parameter. They must all have equal length, since each call takes the next item from every sequence.
 
-Each data list provides one input to _procedure_ at each evaluation. Thus, if there are two data lists, _procedure_ must have two inputs; if there are three data lists, _procedure_ must have three inputs; and so on.
+A list as the first sequence collects the returned values into a new list. A word is traversed character by character. When the first sequence is a word, the procedure must return words or numbers that Logo can join into the result word.
 
-Examples:
+**Example**:
 
 ```logo
-?show map [[x] :x * :x] [1 2 3 4]
-[1 4 9 16]
-?show (map "sum [1 2 3] [4 5 6])
-[5 7 9]
-?show map [[x] ascii :x] "hello"
-104101108108111
-?
+?show (map "difference [12 21] [5 8])
+[7 13]
+?print map [[letter] word :letter :letter] "ink
+iinnkk
 ```
 
 
@@ -4713,21 +4637,13 @@ map.se _procedure_ _data_
 
 `operation`
 
-Outputs a list formed by evaluating the _procedure_ repeatedly and concatenating the results using [`sentence`](#sentence-se). That is, the members of the output are the members of the results of the evaluations. The output list might, therefore, be of a different length from that of the data input(s). (If the result of an evaluation is the empty list, it contributes nothing to the final output.) The data inputs may be words or lists.
-
-Each data list provides one input to _procedure_ at each evaluation. Thus, if there are two data lists, _procedure_ must have two inputs; if there are three data lists, _procedure_ must have three inputs; and so on.
+Use the same procedure and input sequences as [map](#map). The result is always a list. When a call produces a list, `map.se` takes its members individually. A word or number supplies one item, and an empty list supplies none. This lets a procedure expand or omit entries without leaving nested lists.
 
 **Example**:
 
 ```logo
-; Expand rink-counter shorthand to full orders
-?to expand :abbrev
->if equal? :abbrev "DD [output [double double]]
->if equal? :abbrev "KD [output [macaroni dinner]]
->output (list :abbrev)
->end
-?show map.se "expand [DD KD PB]
-[double double macaroni dinner PB]
+?show map.se [[n] list :n :n] [4 9]
+[4 4 9 9]
 ```
 
 
@@ -4737,19 +4653,13 @@ filter _procedure_ _data_
 
 `operation`
 
-`filter` evaluates _procedure_ once for each member of the _data_ list and outputs a list of those members for which _procedure_ outputs `true`. _Procedure_ must have one input.  The output object will be a word if _data_ is a word; otherwise, the output will be a list.
+Keep each item for which the one-input predicate reports `true`. A `false` result drops the item. With a word, Logo tests the characters in order and joins the survivors into a word. With a list, it collects the surviving items in a list.
 
-
-_Procedure_ must output either `true` or `false` for each member of _data_.
-
-Examples:
+**Example**:
 
 ```logo
-?show filter [[x] :x > 2] [1 2 3 4 5]
-[3 4 5]
-?show filter [[x] 105 < ascii :x] "hello
-llo
-?
+?show filter [[size] :size < 6] [8 2 5 9]
+[2 5]
 ```
 
 
@@ -4759,16 +4669,13 @@ find _procedure_ _data_
 
 `operation`
 
-`find` evaluates _procedure_ once for each member of the _data_ list and outputs the first member for which _procedure_ outputs `true`. _Procedure_ must have one input.
+Search from the beginning of the list or word. Call the one-input predicate on each item or character until it reports `true`, then return that item or character immediately. The result is `[]` when every test returns `false`.
 
-_Procedure_ must output either `true` or `false` for each member of _data_.
-
-Example:
+**Example**:
 
 ```logo
-?show find [[x] 0 = remainder :x 2] [1 3 4 5 6]
-4
-?
+?print find [[n] :n > 20] [9 24 32]
+24
 ```
 
 
@@ -4812,25 +4719,17 @@ crossmap _procedure_ _listlist_
 
 `operation`
 
-`crossmap` evaluates _procedure_ for every combination of members from the input lists and outputs a list of the results. If more than one data list are given, each of them can be of different lengths. (The data inputs can be words, in which case _procedure_ is evaluated once for each character.)
+Choose one item from each sequence and call the procedure with that choice. Logo collects one result per combination in a list, advancing the last sequence fastest. Sequences may differ in length. A word supplies individual characters. An empty sequence makes the result empty.
 
-Each data list provides one input to _procedure_ at each evaluation. Thus, if there are two data lists, _procedure_ must have two inputs; if there are three data lists, _procedure_ must have three inputs; and so on.
+Write the sequences inside one outer list, or give them separately in the parenthesized form.
 
-As a special case, if only one data list input is given, that _listlist_ is taken as a list of data lists, and each of its members contributes values to an input of _procedure_.
-
-Examples:
+**Example**:
 
 ```logo
-? show crossmap [[x y] :x + :y] [[1 2] [10 20 30]]
-[11 21 31 12 22 32]
-?
+?show crossmap "word [[row bay] [2 5]]
+[row2 row5 bay2 bay5]
 ```
 
-```logo
-?show (crossmap "word [a b c] [1 2 3 4])
-[a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4]
-?
-```
 
 ===
 # Special Control Characters
@@ -5077,15 +4976,13 @@ bitand _num1_ _num2_
 
 `operation`
 
-Outputs the bitwise AND of its inputs, which must be integers.
+Compare the integers bit by bit. A result bit stays set only when every input has that bit set.
 
 **Example**:
 
 ```logo
-?pr bitand 12 10
-8
-?pr bitand 255 15
-15
+?print bitand 13 7
+5
 ```
 
 
@@ -5096,15 +4993,13 @@ bitor _num1_ _num2_
 
 `operation`
 
-Outputs the bitwise OR of its inputs, which must be integers.
+Combine the set bits from all the integers. A position is one in the result if any input has a one there.
 
 **Example**:
 
 ```logo
-?pr bitor 12 10
-14
-?pr bitor 4 3
-7
+?print bitor 9 6
+15
 ```
 
 
@@ -5115,15 +5010,13 @@ bitxor _num1_ _num2_
 
 `operation`
 
-Outputs the bitwise exclusive OR of its inputs, which must be integers.
+Combine the integers one bit position at a time. A result bit is one when an odd number of the inputs have a one at that position.
 
 **Example**:
 
 ```logo
-?pr bitxor 12 10
-6
-?pr bitxor 255 170
-85
+?print bitxor 6 3
+5
 ```
 
 
@@ -5133,15 +5026,13 @@ bitnot _num_
 
 `operation`
 
-Outputs the bitwise NOT of its input, which must be an integer.
+Invert every bit of the integer. For a signed 32-bit value `n`, the result is `-1 - n`.
 
 **Example**:
 
 ```logo
-?pr bitnot 0
--1
-?pr bitnot 12
--13
+?print bitnot 6
+-7
 ```
 
 
@@ -5151,17 +5042,13 @@ ashift _num1_ _num2_
 
 `operation`
 
-Outputs _num1_ arithmetic-shifted to the left by _num2_ bits. If _num2_ is negative, the shift is to the right with sign extension. The inputs must be integers.
+Treat the first integer as a signed 32-bit pattern. A positive count moves the bits left. A negative count moves them right and copies the sign bit into the positions opened on the left.
 
 **Example**:
 
 ```logo
-?pr ashift 1 4
-16
-?pr ashift 16 -2
-4
-?pr ashift -8 -1
--4
+?print ashift -24 -2
+-6
 ```
 
 
@@ -5171,19 +5058,14 @@ lshift _num1_ _num2_
 
 `operation`
 
-Outputs _num1_ logical-shifted to the left by _num2_ bits. If _num2_ is negative, the shift is to the right with zero fill. The inputs must be integers.
+Shift the first integer's 32-bit pattern by the given count. Positive counts move bits left and negative counts move them right. Newly opened positions receive zeros in either direction.
 
 **Example**:
 
 ```logo
-?pr lshift 1 4
-16
-?pr lshift 16 -2
-4
-?pr lshift -8 -1
-2147483644
+?print lshift -16 -28
+15
 ```
-
 
 
 ===
@@ -5687,8 +5569,8 @@ Speaks _text_ out loud in the background: Logo continues at once, without waitin
 _text_ can be a word or a list:
 
 ```logo
-?say "chicken
-?say [intruder alert]
+?say "river
+?say [rain at noon]
 ```
 
 Numbers are spoken a digit at a time, so `say 42` says "four two". A `.`, `!` or `?` puts a pause in; other punctuation is ignored, and so is any character the rules cannot pronounce.
@@ -5700,7 +5582,7 @@ On a machine with no speaker, `say` does nothing at all, and your program keeps 
 **Example**:
 
 ```logo
-?say [the humanoid must not escape]
+?say [the morning mist hides the reeds]
 to taunt :words
   say :words
   wait 30
@@ -5735,8 +5617,8 @@ Spelling a word out in phonemes is how you say something the machine has no busi
 ?sayphonemes [ax l er t]
 ; a game's vocabulary, one property list rather than
 ; one procedure a word
-?pprop "ph "chicken [ch ih k ax n]
-?sayphonemes gprop "ph "chicken
+?pprop "ph "leaf [l iy f]
+?sayphonemes gprop "ph "leaf
 ```
 
 
@@ -5804,7 +5686,7 @@ A robot is one line, and worth typing in to hear:
 
 ```logo
 ?setvoice [30 150 200 90]
-?say [intruder alert]
+?say [rain at noon]
 ?setvoice [50 128 128 128]     ; back to the ordinary voice
 ```
 
@@ -6380,25 +6262,14 @@ sp _pathname_
 
 `command`
 
-Sets a prefix that will be used as the implicit beginning of filenames in [`open`](#open), [`load`](#load), and [`save`](#save) commands. The input to `setprefix` must be a word, unless it is the empty list, to indicate that there should be no prefix. `sp` is an abbreviation for `setprefix`.
+Choose the directory for subsequent relative file operations such as [open](#open), [load](#load) and [save](#save). Give a pathname as a word. A leading slash starts at the root. Otherwise Logo starts at the current [prefix](#prefix). Use `..` to move to the parent. On storage that can check directories, the directory must already exist.
 
-The _pathname_ can include parent directory references ("`..`") to navigate up the directory tree. For example, if the current prefix is `/sketches/apple/`, then `setprefix ".."` will change the prefix to `/sketches/`, and `setprefix "..\/banana"` will change it to `/sketches/banana/`.
-
-**Examples**:
+**Example**:
 
 ```logo
-?setprefix "/sketches
-?pr prefix
-/sketches/
-?setprefix "apple
-?pr prefix
-/sketches/apple/
-?setprefix "..
-?pr prefix
-/sketches/
-?setprefix "..\/banana
-?pr prefix
-/sketches/banana/
+?setprefix "/
+?print prefix
+/
 ```
 
 
@@ -6408,17 +6279,14 @@ prefix
 
 `operation`
 
-Outputs the current file prefix, or `[]` if there is no prefix.
+Report the current directory prefix as a word. A nonempty directory prefix ends in a slash so relative filenames can follow it. Change the directory with [setprefix](#setprefix-sp).
 
 **Example**:
 
 ```logo
-?setprefix "/sketches
-?pr prefix
-/sketches/
-?setprefix []
-?pr prefix
-[]
+?sp "/
+?show prefix
+/
 ```
 
 
@@ -8048,7 +7916,7 @@ when [http.request?] [
 Upload and download from a computer on the same network:
 
 ```
-curl -T asteroids http://picologo.local/asteroids
+curl -T notes.txt http://picologo.local/notes.txt
 curl -o copy.txt http://picologo.local/notes.txt
 ```
 
@@ -8471,24 +8339,20 @@ goodbye
 ===
 # Appendix A: Useful Tools
 
-The procedures presented here are for your convenience when constructing your own procedures. Some of them were defined as examples for primitives and others appear here for the first time. These procedures are in the logo archive in the release. You can copy the contents of the archive into the root directory of the device's internal storage (or onto a `/sd` card and copy them across). A sample `startup` file is also included to load these tools.
+The device example collection includes an optional `startup` file with the helpers below. Load it to add the procedures to your workspace. The native file CLI and the browser harness start with a fresh workspace unless you explicitly supply a startup file or source.
 
 ## Graphics Tools
 
-These procedures are found in the file `graphics_tools`.
+The arc and circle procedures move the turtle along a polygonal approximation to a circle.
 
 ### arcr and arcl
 
 arcr _radius_ _degrees_  
-arc1 _radius_ _degrees_  
+arcl _radius_ _degrees_  
 
 `command`
 
-`arcr` and `arcl` draw right and left turn arcs, respectively. Their inputs are
-
-- the _radius_ of the circle from which the arc is
-taken
-- the _degrees_ of the arc (the length of the edge)
+`arcr` bends the path to the right and `arcl` to the left. Give a radius in turtle steps and a sweep in degrees. The turtle finishes at the end of the arc, facing the tangent there.
 
 
 ### circler and circlel
@@ -8498,12 +8362,12 @@ circlel _radius_
 
 `command`
 
-`circler` and `circlel` draw right and left turn circles with a specified _radius_ as input.
+Use `circler` for a full right-hand turn or `circlel` for a full left-hand turn. Both use the current turtle position as the starting point on the circumference.
 
 
 ## Math Tools
 
-These procedures are found in the file `math_tools`.
+
 
 
 ### divisor?
@@ -8517,16 +8381,17 @@ divisor? _number1_ _number2_
 
 ## Program Logic or Debugging Tools
 
-These procedures are found in the file `program_tools`.
+
 
 
 ### sort
 
-sort _arg_ _list_
+sort.into _words_ _ordered_  
+insert _word_ _ordered_
 
 `operation`
 
-`sort` takes _list_ of words and outputs them alphabetically.
+`insert` places one word into an already alphabetized list using the ordering of [before?](#before-beforep). `sort.into` adds all the words in its first list to the second. For example, `show sort.into [red blue] [green]` displays `[blue green red]`. The built-in [sort](#sort) continues to take one input.
 
 
 
