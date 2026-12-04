@@ -1,0 +1,17 @@
+Test project /workspace/scratch/c80e8c240037/verification/wasm-25cf9091/sanitizers
+    Start 19: test_primitives_control_flow
+1/6 Test #19: test_primitives_control_flow ......   Passed    1.08 sec
+    Start 22: test_primitives_editor
+2/6 Test #22: test_primitives_editor ............   Passed    0.04 sec
+    Start 26: test_primitives_procedures
+3/6 Test #26: test_primitives_procedures ........   Passed    0.89 sec
+    Start 34: test_primitives_files_load_save
+4/6 Test #34: test_primitives_files_load_save ...   Passed    0.03 sec
+    Start 57: test_repl
+5/6 Test #57: test_repl .........................   Passed    0.02 sec
+    Start 89: test_host_session
+6/6 Test #89: test_host_session .................   Passed    0.01 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =   2.08 sec

@@ -1,0 +1,27 @@
+{
+  "source": "25cf9091d9f6521bb9f1c1460424b331116ec87b",
+  "nativePackageSha256": "3647c57edbb84b1006f245b30fe65314cfa8143b64a6626625d88031ae781d61",
+  "results": [
+    {
+      "path": "logo/hello.lgo",
+      "sourceSha256": "c6aba4b5a275cb9125e6c5395a81168a4d16dd01604586b68b53ea0681851d05",
+      "status": 0,
+      "stdout": "Hello, World!\n",
+      "stderr": ""
+    },
+    {
+      "path": "logo/triple.lgo",
+      "sourceSha256": "09fb41cb53b574e54d56df39a7f1f9d6d3bb6b914f306b3ce65249c949a13339",
+      "status": 0,
+      "stdout": "3, 4, 5\n6, 8, 10\n5, 12, 13\n9, 12, 15\n8, 15, 17\n12, 16, 20\n15, 20, 25\n7, 24, 25\n10, 24, 26\n20, 21, 29\n18, 24, 30\n16, 30, 34\n21, 28, 35\n12, 35, 37\n15, 36, 39\n24, 32, 40\n",
+      "stderr": ""
+    },
+    {
+      "path": "logo/clockhands.lgo",
+      "sourceSha256": "48d809b5487c3450f6099f0997c35b335503ec731dbf4372870822a2862d629c",
+      "status": 1,
+      "stdout": "",
+      "stderr": "logo/clockhands.lgo:5: IFELSE doesn't like 12 as input\n"
+    }
+  ]
+}

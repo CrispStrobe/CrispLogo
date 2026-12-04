@@ -199,13 +199,14 @@ file fetching for tests; it does not exercise browser loading, CSP, rendering or
 navigation. Consult the [qualification receipt](qualification/2026-12-04-browser.md)
 for exact commits, hashes, completed checks and remaining gates.
 
-The observed browser is Linux Chromium 151.0.7922.34. The harness ran under
+The initial CL03 run used Linux Chromium 151.0.7922.34. The harness ran under
 its packaged CSP, including `script-src 'self' 'wasm-unsafe-eval'`,
 `worker-src 'self'` and `connect-src 'self'`. The test server served local
 HTTP with external requests refused; the report records none. Service workers
-were blocked. This qualifies local package serving and this harness policy,
-not an installed offline cache or another application's CSP. Firefox, Safari,
-mobile WebViews and PWA/Tauri packaging need their own acceptance results.
+were blocked. The later [CL08 package](qualification/2026-12-04-ple.md)
+passed all 13 standalone scenarios in both that Chromium version and Linux
+Firefox 153.0. The receipts cover local HTTP serving under the packaged CSP.
+Safari, mobile WebViews and installed PWA/Tauri packaging remain open.
 
 ## Intake and interruption — 2026-12-03
 

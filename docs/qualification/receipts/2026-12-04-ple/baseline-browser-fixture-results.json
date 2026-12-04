@@ -1,0 +1,202 @@
+{
+  "source": {
+    "dirty": false,
+    "repository": "https://github.com/CrispStrobe/pico-logo",
+    "revision": "500981c3ffe13113566b7f236ade101c4a6ea22c",
+    "tree": "f9c46795247f82b994c9b2b6c82f893028178892"
+  },
+  "archive": {
+    "bytes": 176697,
+    "sha256": "6b1e14292cd97bffbbc2516d774e7a6fb42d23ca1a043f25105daa9d39c4a0f0"
+  },
+  "wasmSha256": "01178aa449e77b36813b511f066f30863e161fceeeab51f2efa84e64f9702031",
+  "packageFilesVerified": 21,
+  "packageVerifier": {
+    "path": "scripts/package_browser.py",
+    "sha256": "73f4e9aee7a897ad2d17ffc5de55b7ad9460edc8508237547925d40ee6acf417",
+    "archiveAndDirectoryPassed": true
+  },
+  "fixtureRevision": "eb6af6b549121c3fa39f570624f156548fe2a139",
+  "platform": "Linux x86_64",
+  "pythonPlaywright": "1.62.0",
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "executableSha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+      "programs": [
+        {
+          "path": "logo/hello.lgo",
+          "sourceSha256": "c6aba4b5a275cb9125e6c5395a81168a4d16dd01604586b68b53ea0681851d05",
+          "expected": "greeting",
+          "matchedExpectation": true,
+          "result": {
+            "status": "ok",
+            "nativeStatus": 0,
+            "polls": "0:8",
+            "outputBytes": 14,
+            "turtleEvents": 2,
+            "reason": null,
+            "messages": 3,
+            "messageBytes": 680,
+            "deliveredTurtleEvents": 2,
+            "deliveredOutputBytes": 14,
+            "generation": 1,
+            "requestId": 1,
+            "nativeRunId": "0:1"
+          },
+          "stdout": "Hello, World!\n",
+          "stderr": ""
+        },
+        {
+          "path": "logo/triple.lgo",
+          "sourceSha256": "09fb41cb53b574e54d56df39a7f1f9d6d3bb6b914f306b3ce65249c949a13339",
+          "expected": "pythagorean-triples",
+          "matchedExpectation": false,
+          "result": {
+            "status": "error",
+            "nativeStatus": 1,
+            "polls": "0:16",
+            "outputBytes": 42,
+            "turtleEvents": 2,
+            "reason": null,
+            "messages": 3,
+            "messageBytes": 713,
+            "deliveredTurtleEvents": 2,
+            "deliveredOutputBytes": 42,
+            "generation": 1,
+            "requestId": 1,
+            "nativeRunId": "0:1"
+          },
+          "stdout": "",
+          "stderr": "<browser>:1: FOR doesn't like :c as input\n"
+        },
+        {
+          "path": "logo/clockhands.lgo",
+          "sourceSha256": "48d809b5487c3450f6099f0997c35b335503ec731dbf4372870822a2862d629c",
+          "expected": "dialect-exclusion",
+          "matchedExpectation": true,
+          "result": {
+            "status": "error",
+            "nativeStatus": 1,
+            "polls": "0:28",
+            "outputBytes": 45,
+            "turtleEvents": 2,
+            "reason": null,
+            "messages": 3,
+            "messageBytes": 716,
+            "deliveredTurtleEvents": 2,
+            "deliveredOutputBytes": 45,
+            "generation": 1,
+            "requestId": 1,
+            "nativeRunId": "0:1"
+          },
+          "stdout": "",
+          "stderr": "<browser>:5: IFELSE doesn't like 12 as input\n"
+        }
+      ],
+      "servedFiles": [
+        "/harness.mjs",
+        "/index.html",
+        "/protocol.mjs",
+        "/runtime/build.json",
+        "/runtime/pico-logo.mjs",
+        "/runtime/pico-logo.wasm",
+        "/session.mjs",
+        "/styles.css",
+        "/turtle.mjs",
+        "/worker.mjs"
+      ],
+      "externalRequests": []
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "executableSha256": "8d314974ef7412dfbfaf76a9557fc0f45ae4f72558e81d87385f6941cd7fec6e",
+      "programs": [
+        {
+          "path": "logo/hello.lgo",
+          "sourceSha256": "c6aba4b5a275cb9125e6c5395a81168a4d16dd01604586b68b53ea0681851d05",
+          "expected": "greeting",
+          "matchedExpectation": true,
+          "result": {
+            "status": "ok",
+            "nativeStatus": 0,
+            "polls": "0:8",
+            "outputBytes": 14,
+            "turtleEvents": 2,
+            "reason": null,
+            "messages": 3,
+            "messageBytes": 680,
+            "deliveredTurtleEvents": 2,
+            "deliveredOutputBytes": 14,
+            "generation": 1,
+            "requestId": 1,
+            "nativeRunId": "0:1"
+          },
+          "stdout": "Hello, World!\n",
+          "stderr": ""
+        },
+        {
+          "path": "logo/triple.lgo",
+          "sourceSha256": "09fb41cb53b574e54d56df39a7f1f9d6d3bb6b914f306b3ce65249c949a13339",
+          "expected": "pythagorean-triples",
+          "matchedExpectation": false,
+          "result": {
+            "status": "error",
+            "nativeStatus": 1,
+            "polls": "0:16",
+            "outputBytes": 42,
+            "turtleEvents": 2,
+            "reason": null,
+            "messages": 3,
+            "messageBytes": 713,
+            "deliveredTurtleEvents": 2,
+            "deliveredOutputBytes": 42,
+            "generation": 1,
+            "requestId": 1,
+            "nativeRunId": "0:1"
+          },
+          "stdout": "",
+          "stderr": "<browser>:1: FOR doesn't like :c as input\n"
+        },
+        {
+          "path": "logo/clockhands.lgo",
+          "sourceSha256": "48d809b5487c3450f6099f0997c35b335503ec731dbf4372870822a2862d629c",
+          "expected": "dialect-exclusion",
+          "matchedExpectation": true,
+          "result": {
+            "status": "error",
+            "nativeStatus": 1,
+            "polls": "0:28",
+            "outputBytes": 45,
+            "turtleEvents": 2,
+            "reason": null,
+            "messages": 3,
+            "messageBytes": 716,
+            "deliveredTurtleEvents": 2,
+            "deliveredOutputBytes": 45,
+            "generation": 1,
+            "requestId": 1,
+            "nativeRunId": "0:1"
+          },
+          "stdout": "",
+          "stderr": "<browser>:5: IFELSE doesn't like 12 as input\n"
+        }
+      ],
+      "servedFiles": [
+        "/harness.mjs",
+        "/index.html",
+        "/protocol.mjs",
+        "/runtime/build.json",
+        "/runtime/pico-logo.mjs",
+        "/runtime/pico-logo.wasm",
+        "/session.mjs",
+        "/styles.css",
+        "/turtle.mjs",
+        "/worker.mjs"
+      ],
+      "externalRequests": []
+    }
+  ]
+}

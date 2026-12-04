@@ -126,9 +126,9 @@ recursion, edited-source rerun, save/reopen, error display, cancellation and
 existing profile regressions. Do not mark the profile available before its
 supplier package and end-to-end route are qualified.
 
-The supplier gate is now satisfied for the initial Chromium profile. Begin
-consumer package admission with an immutable archive/source identity and
-preserved notices. Reconcile Brickwright's live shared Code IDE, Run and
+The supplier gate is satisfied for the initial Chromium profile.
+[Brickwright PR #2208](https://github.com/CrispStrobe/brickwright/pull/2208)
+stages that exact archive and its notices. Reconcile Brickwright's live shared Code IDE, Run and
 example-selection lanes before editing their UI paths. Package staging alone
 does not close the authored-source, save/reopen or rendered-consumer criteria.
 
@@ -165,15 +165,21 @@ mutation and tail calls). Start with original permissive fixtures and reviewed
 Pico tests. Optional independent interpreters are references, not dependencies
 of distributed execution.
 
+The first original CL08 regression fixes B110 in procedure titles. The
+[native and browser receipt](qualification/2026-12-04-procedure-titles.md) records
+the failure, the title-line diagnostic and recovery in the public input paths.
+
 The private research corpus initially reports 2,286 files: 3 permissive, 272
 copyleft, 2,011 unclear. Its broad `.l` collection includes 1,755 non-Logo Lisp
 files among 2,010 RosettaCodeData entries. Curate by actual language/content
 and preserve exclusions/provenance before quoting a compatibility percentage.
 No bulk publication or vendoring of that corpus is authorized by this scope.
-Three candidates from MIT `rtoal/ple` at
-`eb6af6b549121c3fa39f570624f156548fe2a139` are `logo/hello.lgo`,
-`logo/clockhands.lgo` and `logo/triple.lgo`; review and execute them from their
-public source with its notice before admission.
+The [three public MIT examples](../tests/fixtures/ple/README.md) from
+`rtoal/ple` at `eb6af6b549121c3fa39f570624f156548fe2a139` are now pinned
+with their original notice and file hashes. Their native and WASM tests check
+two exact successful outputs and one specified dialect refusal. The
+[qualification receipt](qualification/2026-12-04-ple.md) records their scope
+and the `FOR` defect exposed by the unchanged triples program.
 
 Acceptance: each admitted fixture has an explicit license/source and expected
 behavior; each dialect exclusion or unsupported program has a reason;
@@ -229,7 +235,7 @@ Brickwright's existing curriculum model.
 | Linux ARM64 / ARMv7 | Candidate | Native build/run and host API qualification |
 | macOS ARM64 / x64 | Candidate | Real compiler/build/run, packaging and optional signing |
 | Windows x64 / ARM64 | Port work | Replace/adapt POSIX assumptions; real build/run and package |
-| Browser / WASM / Web Worker | Initial Linux Chromium standalone CL03 scope qualified | Preserve [13-scenario package evidence](qualification/2026-12-04-browser.md); other engines, platforms and consumer integration need separate results |
+| Browser / WASM / Web Worker | Initial Linux Chromium CL03 qualified; subsequent CL08 build also verified in Linux Firefox | Preserve the [original CL03 receipt](qualification/2026-12-04-browser.md) and the [two-engine CL08 receipt](qualification/2026-12-04-ple.md). Safari, mobile, installed offline and consumer integration remain open |
 | PWA / Tauri | Consumer packaging planned | Qualified browser/native runtime, lifecycle and offline checks |
 | RP2350 Pico 2 / Pico 2 W / Pico Plus 2 W | Existing upstream board presets | Preserve builds; separately audit firmware dependencies and filesystem contents |
 | ESP32 / C3 / S3, STM32, micro:bit v2, PyBadge | Candidates | Device adapters, SDK/license review and measured RAM/flash; individual qualification |

@@ -254,6 +254,28 @@ void token_source_init_list(TokenSource *ts, Node list)
     ts->has_current = false;
 }
 
+void token_source_init_expression(TokenSource *ts, Node input)
+{
+    if (!mem_is_word(input))
+    {
+        token_source_init_list(ts, input);
+        return;
+    }
+
+    // The cached token is the entire expression. Once consumed, the empty
+    // iterator yields EOF without allocating a temporary one-member list.
+    token_source_init_list(ts, NODE_NIL);
+    const char *text;
+    size_t length;
+    uint8_t cls = word_view(input, &text, &length);
+    if (cls != ATOM_CLASS_COMMENT)
+    {
+        ts->current = token_from_class(cls, text, length, true);
+        ts->current.atom = input;
+        ts->has_current = true;
+    }
+}
+
 // Get next token from node iterator
 static Token node_iter_next(NodeIterator *iter)
 {
@@ -426,6 +448,8 @@ void token_source_gc_mark(const TokenSource *ts)
     if (ts->type == TOKEN_SOURCE_NODE_ITERATOR)
     {
         mem_gc_mark(ts->node_iter.current);
+        if (ts->has_current)
+            mem_gc_mark(ts->current.atom);
         if (ts->node_iter.has_pending_sublist)
         {
             mem_gc_mark(ts->node_iter.pending_sublist);

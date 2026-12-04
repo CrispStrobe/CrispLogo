@@ -1,0 +1,30 @@
+{
+  "repository": "https://github.com/rtoal/ple",
+  "revision": "eb6af6b549121c3fa39f570624f156548fe2a139",
+  "upstreamDialect": "FMSLogo",
+  "license": {
+    "spdx": "MIT",
+    "copyright": "Copyright (c) 2014 Ray Toal",
+    "path": "LICENSE",
+    "sha256": "ca9b0f3216d511a3f3e3d06e5d6bf8d14776471af92a6cc88448e44a86299e9e"
+  },
+  "programs": [
+    {
+      "path": "logo/hello.lgo",
+      "sha256": "c6aba4b5a275cb9125e6c5395a81168a4d16dd01604586b68b53ea0681851d05",
+      "expect": "greeting"
+    },
+    {
+      "path": "logo/triple.lgo",
+      "sha256": "09fb41cb53b574e54d56df39a7f1f9d6d3bb6b914f306b3ce65249c949a13339",
+      "expect": "pythagorean-triples"
+    },
+    {
+      "path": "logo/clockhands.lgo",
+      "sha256": "48d809b5487c3450f6099f0997c35b335503ec731dbf4372870822a2862d629c",
+      "expect": "dialect-exclusion",
+      "line": 5,
+      "diagnostic": "IFELSE doesn't like 12 as input"
+    }
+  ]
+}

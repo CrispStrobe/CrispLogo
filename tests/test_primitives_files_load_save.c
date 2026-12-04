@@ -238,6 +238,25 @@ void test_load_defines_procedure(void)
     TEST_ASSERT_EQUAL_FLOAT(100.0, val.as.number);
 }
 
+void test_load_rejects_a_bare_to_before_executing_the_rest_of_the_file(void)
+{
+    mock_fs_create_file("bad.logo", "to\nend\nmake \"later 1\n");
+    Result r = run_string("load \"bad.logo");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_NOT_ENOUGH_INPUTS, result_get_error_code(r));
+    TEST_ASSERT_FALSE(proc_exists("end"));
+    Value val;
+    TEST_ASSERT_FALSE(var_get("later", &val));
+}
+
+void test_load_rejects_a_nameless_header_at_end_of_file(void)
+{
+    mock_fs_create_file("bare.logo", "TO\t\n");
+    Result r = run_string("load \"bare.logo");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_NOT_ENOUGH_INPUTS, result_get_error_code(r));
+}
+
 // B2: a file may write a whole definition on one line. The inline `end` closes
 // it, so the procedures that follow are not absorbed into the first one.
 void test_load_defines_one_line_procedures(void)
@@ -842,6 +861,8 @@ int main(void)
     // Load/Save tests
     RUN_TEST(test_load_executes_file);
     RUN_TEST(test_load_defines_procedure);
+    RUN_TEST(test_load_rejects_a_bare_to_before_executing_the_rest_of_the_file);
+    RUN_TEST(test_load_rejects_a_nameless_header_at_end_of_file);
     RUN_TEST(test_load_defines_one_line_procedures);
     RUN_TEST(test_load_end_inside_list_does_not_close_definition);
     RUN_TEST(test_load_calls_procedure_defined_in_same_file);
