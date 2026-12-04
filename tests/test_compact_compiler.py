@@ -2,6 +2,7 @@
 """Compare compact C89 applications with the file interpreter and exercise profile limits."""
 
 import argparse
+import os
 from pathlib import Path
 import shutil
 import tempfile
@@ -66,6 +67,16 @@ class CompactCompilerTests(unittest.TestCase):
                   'print "Left = "lEFT\nprint "x = 1\nprint "03 < "06\n')
         self.differential(source, b"32767\n-32767\n0\nfalse\ntrue\ntrue\nfalse\ntrue\n")
 
+    def test_exact_division_fractional_result_and_zero_divisor(self):
+        self.differential('print quotient -32766 2\nprint 32767 / -1\nprint 0 / -32767\n',
+                          b"-16383\n-32767\n0\n")
+        for divisor, detail in (("2", b"exact integer"), ("0", b"zero")):
+            with self.subTest(divisor=divisor):
+                result = self.application('print "before\nprint 3 / ' + divisor + '\n')
+                self.assertEqual(result.stdout, b"before\n")
+                self.positioned_failure(result, 2, 9)
+                self.assertIn(detail, result.stderr)
+
     def test_range_failures_precede_later_operations(self):
         # Even when the whole expression is in range, each operand conversion and
         # intermediate result must itself belong to the exact-integer profile.
@@ -91,6 +102,31 @@ class CompactCompilerTests(unittest.TestCase):
         self.assertEqual(result.stdout, b"before\n")
         self.positioned_failure(result, 3, 14)
 
+    def test_existing_names_can_be_updated_at_global_capacity(self):
+        full = ''.join(f'make "v{i} {i}\n' for i in range(32))
+        full += 'make "v31 42\nprint :v31\n'
+        self.differential(full, b"42\n")
+        result = self.application(full + 'make "extra 1\n')
+        self.assertEqual(result.stdout, b"42\n")
+        self.positioned_failure(result, 35, 1)
+
+    def test_repeated_local_declarations_at_per_frame_capacity(self):
+        procedure = ('to reserve :n\n  localmake "value 19\n'
+                     '  repeat :n [local "value]\n  print :value\nend\n')
+        self.differential(procedure + 'reserve 14\nreserve 14\n', b"19\n19\n")
+        result = self.application(procedure + 'print "before\nreserve 15\n')
+        self.assertEqual(result.stdout, b"before\n")
+        self.positioned_failure(result, 3, 14)
+
+    def test_live_local_bindings_across_calls(self):
+        # One parameter plus fifteen locals fill one quarter of the shared pool.
+        procedure = ('to fill.pool :n\n' + ''.join(f'  local "v{i}\n' for i in range(15)) +
+                     '  if :n = 1 [output 9]\n  output 0 + fill.pool (:n - 1)\nend\n')
+        self.differential(procedure + 'print fill.pool 4\nprint fill.pool 4\n', b"9\n9\n")
+        result = self.application(procedure + 'print "before\nprint fill.pool 5\n')
+        self.assertEqual(result.stdout, b"before\n")
+        self.positioned_failure(result, 18, 14)
+
     def test_compact_refusal_preserves_previous_application(self):
         self.assertEqual(self.application('print "previous\n').stdout, b"previous\n")
         previous = self.generated.read_bytes()
@@ -104,6 +140,48 @@ class CompactCompilerTests(unittest.TestCase):
                 self.assertEqual(set(self.cwd.iterdir()), files)
         rerun = execute([self.executable], self.cwd)
         self.assertEqual((rerun.returncode, rerun.stdout, rerun.stderr), (0, b"previous\n", b""))
+
+    def test_explicit_c99_preserves_default_output(self):
+        self.source.write_text('print [C99 literal list]\n', encoding="ascii")
+        arguments = [self.source, "-o", self.generated]
+        default = execute([COMPILER, *arguments], self.cwd)
+        self.assertEqual(default.returncode, 0, default.stderr)
+        previous = self.generated.read_bytes()
+        self.generated.unlink()
+        explicit = execute([COMPILER, "--target", "c99", *arguments], self.cwd)
+        self.assertEqual(explicit.returncode, 0, explicit.stderr)
+        self.assertEqual(self.generated.read_bytes(), previous)
+
+    def test_invalid_and_missing_target_arguments(self):
+        self.source.write_text('print 7\n', encoding="ascii")
+        self.generated.write_bytes(b"saved\n")
+        for options in (["--target"], ["--target", self.source, "-o", self.generated],
+                        ["--target", "bogus", self.source, "-o", self.generated]):
+            with self.subTest(options=options):
+                result = execute([COMPILER, *options], self.cwd)
+                self.assertEqual((result.returncode, result.stdout), (2, b""))
+                self.assertIn(b"--target", result.stderr)
+                self.assertEqual(self.generated.read_bytes(), b"saved\n")
+
+    def test_compact_output_cannot_alias_source(self):
+        original = b"print 7\n"
+        self.source.write_bytes(original)
+        hardlink, symlink = self.cwd / "hard.c", self.cwd / "sym.c"
+        os.link(self.source, hardlink)
+        symlink.symlink_to(self.source)
+        for alias in (self.source, hardlink, symlink):
+            with self.subTest(alias=alias):
+                result = execute([COMPILER, "--target", "c89", self.source, "-o", alias], self.cwd)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(b"output names the input", result.stderr)
+                self.assertEqual(self.source.read_bytes(), original)
+                self.assertEqual(alias.read_bytes(), original)
+
+    def test_uncalled_procedures_must_obey_compact_profile(self):
+        rejected = self.generate('to unused\n  forward 5\nend\nprint 7\n')
+        self.positioned_failure(rejected, 2, 3)
+        self.assertFalse(self.generated.exists())
+        self.assertEqual(set(self.cwd.iterdir()), {self.source})
 
 
 if __name__ == "__main__":
