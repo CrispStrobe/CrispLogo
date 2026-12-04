@@ -4382,3 +4382,17 @@ desktop graphics and physical firmware execution retain separate gates.
 Brickwright documentation PR #2198 is merged; CL04 now starts exact package
 admission, with Code/Controller integration following reconciliation of live
 shared UI lanes and its own rendered/persistence acceptance.
+
+
+## 2026-12-04 — CL08 procedure title lines (B110)
+
+[PR #7](https://github.com/CrispStrobe/pico-logo/pull/7) fixes a procedure
+definition that could take its name from the following line. REPL and editor
+sessions report the error immediately and accept the next instruction. The
+batch host, WASM session and loader stop at the malformed title. A procedure
+explicitly named `end` can have a body and its own terminator. A line containing
+`to` inside a continued REPL list is ordinary list data.
+
+The [B110 qualification](qualification/2026-12-04-procedure-titles.md) identifies
+the original failing binaries and the clean corrected build. Existing CL03
+consumers can continue to identify their precise package by its published hash.
