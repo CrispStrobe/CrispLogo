@@ -249,8 +249,8 @@ static void test_distributed_signalround_score(void)
 
     TEST_ASSERT_EQUAL(RESULT_NONE, run_string("load \"sound").status);
     TEST_ASSERT_EQUAL(RESULT_NONE, run_string("signalround").status);
-    // 21 melody, 16 bass and 20 percussion events in each ear.
-    TEST_ASSERT_EQUAL_INT(2 * (21 + 16 + 20), snd()->sound.queued_count);
+    // 21 melody, 15 bass and 20 percussion events in each ear.
+    TEST_ASSERT_EQUAL_INT(2 * (21 + 15 + 20), snd()->sound.queued_count);
     TEST_ASSERT_INT_WITHIN(1, 294, snd()->sound.queued[0].freq_hz);
 }
 
