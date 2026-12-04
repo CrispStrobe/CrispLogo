@@ -1,0 +1,380 @@
+{
+  "source": {
+    "repository": "CrispStrobe/pico-logo",
+    "commit": "fc1b14e2fb071a579297d3394be7ef423e17180c",
+    "game": "logo/games/parcel",
+    "gameBlob": "20571b1152f5f148716d0cb2c2455e422aaeb859",
+    "startup": "logo/startup",
+    "startupBlob": "e4df8477bdddc4e0896932ab37f76421126733d1"
+  },
+  "runtime": {
+    "distribution": "docs/qualification/receipts/2026-12-04-browser/pico-logo-browser-7b9519e.tar.gz",
+    "archiveSha256": "68c1ae9ddc0e45c6e785875cccff58ca0fa07e36eae874a218b4b04e3c1bde37",
+    "moduleSha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728",
+    "loaderSha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e",
+    "moduleBytes": 285894,
+    "engine": "polywasm 0.2.0 in a V8 JavaScript isolate",
+    "engineBundle": "https://github.com/esbuild/esbuild.github.io/blob/8472e0b7b43ff84b9c729cecfcb67bf07eead2c6/try/worker.js",
+    "engineBundleSha256": "fc7b13902fa2c2f3f5aaa6e93b78cb2195979316969fbd87cedb178a780b8c37",
+    "enginePackageLock": "https://github.com/esbuild/esbuild.github.io/blob/e5865297d0d78e21088b3eac57385bdd08fcca27/package-lock.json",
+    "adapter": "Unchanged Wasm bytecode. Supplied the archived loader's module URL and factory export to an in-memory host, with local byte buffers, UTF-8 conversion and millisecond clock. Native calls were logo_wasm_create, logo_wasm_eval and logo_wasm_destroy (destroy is used by the Node replay). No browser UI, board, speaker, network device or device filesystem was attached.",
+    "limits": {
+      "outputBytes": 65536,
+      "polls": 4000000,
+      "elapsedMs": 25000,
+      "turtleEvents": 15000
+    }
+  },
+  "parcel": {
+    "sha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+    "observations": [
+      {
+        "name": "mixed-case balanced",
+        "input": "BluE\ngOLd\nGOLD\nbLuE\n",
+        "status": 0,
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n",
+        "stderr": ""
+      },
+      {
+        "name": "losing",
+        "input": "gold\ngold\ngold\ngold\n",
+        "status": 0,
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 0 Gold 2\nParcel weight 3 Choose blue or gold.\nBlue 0 Gold 5\nParcel weight 4 Choose blue or gold.\nBlue 0 Gold 9\nParcel weight 5 Choose blue or gold.\nBlue 0 Gold 14\nUneven delivery.\n",
+        "stderr": ""
+      },
+      {
+        "name": "invalid choice",
+        "input": "blue\nred\n",
+        "status": 0,
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nDelivery ended. Enter parcel to start again.\n",
+        "stderr": ""
+      },
+      {
+        "name": "immediate EOF",
+        "input": "",
+        "status": 0,
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended.\n",
+        "stderr": ""
+      },
+      {
+        "name": "EOF after one parcel",
+        "input": "gold\n",
+        "status": 0,
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 0 Gold 2\nParcel weight 3 Choose blue or gold.\nDelivery ended.\n",
+        "stderr": ""
+      }
+    ],
+    "comparison": "All five complete UTF-8 transcripts match the independent per-input shelf-total and termination oracle, including stderr and status."
+  },
+  "startup": {
+    "sha256": "97019a7bcac0f2d469ce3223b5c9de85443573639693ce3bf695a7bb54f344ff",
+    "sourceMode": "Startup definitions evaluated directly as source.",
+    "commands": "print divisor? 4 20\nprint divisor? 4 22\nshow insert \"b [a c]\nshow insert \"a []\nshow sort.into [red blue] [green]\nshow sort [9 1 2]\n",
+    "stdout": "true\nfalse\n[a b c]\n[a]\n[blue green red]\n[1 2 9]\n",
+    "status": 0,
+    "stderr": "",
+    "geometry": [
+      {
+        "source": "arcr 20 90",
+        "pass": true,
+        "endpoint": {
+          "type": "turtle",
+          "x": 20,
+          "y": 19.999998092651367,
+          "heading": 90,
+          "visible": true
+        }
+      },
+      {
+        "source": "arcl 20 90",
+        "pass": true,
+        "endpoint": {
+          "type": "turtle",
+          "x": -20,
+          "y": 19.999998092651367,
+          "heading": -90,
+          "visible": true
+        }
+      },
+      {
+        "source": "circler 14",
+        "pass": true,
+        "endpoint": {
+          "type": "turtle",
+          "x": 0.00005608368883258663,
+          "y": -0.00002638241130625829,
+          "heading": 360.0001525878906,
+          "visible": true
+        }
+      },
+      {
+        "source": "circlel 14",
+        "pass": true,
+        "endpoint": {
+          "type": "turtle",
+          "x": -0.00005608368883258663,
+          "y": -0.00002638241130625829,
+          "heading": -360.0001525878906,
+          "visible": true
+        }
+      },
+      {
+        "source": "arcr 18 0",
+        "pass": true,
+        "endpoint": {
+          "type": "turtle",
+          "x": 0,
+          "y": 0,
+          "heading": 0,
+          "visible": true
+        }
+      }
+    ]
+  },
+  "programDefinitions": [
+    {
+      "path": "logo/demos/graphics",
+      "append": "print defined? \"graphicsdemo\n",
+      "status": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "blob": "8a9a70112234d095e5f339784c2c425801d66cd9",
+      "sha256": "70e0b9681a642895fcc12fd6fac495e065c1ab34d3a43dff361bed911875635b"
+    },
+    {
+      "path": "logo/demos/sound",
+      "append": "print defined? \"sounddemo\n",
+      "status": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "blob": "f3e62a64fb78dd385a2e6efb5507f3098f059bce",
+      "sha256": "860a47b1389e195815139a3fed63e0e8ef6727b5699d07308ee50ccfddd38703"
+    },
+    {
+      "path": "logo/network/ping",
+      "append": "print defined? \"ipaddress?\n",
+      "status": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "blob": "c08ad5a720f98d6fc99c64f2ab62177f7c0ee765",
+      "sha256": "b79a8ec615b73895335dc59140e79c622d3fa72ad4b1a3232f37ed518b2099ac"
+    },
+    {
+      "path": "logo/pfs",
+      "append": "print defined? \"pfs\n",
+      "status": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "blob": "7f7b402389820856399be8b00b832e913c5613fb",
+      "sha256": "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b"
+    },
+    {
+      "path": "logo/samples/stars",
+      "append": "print defined? \"stars\n",
+      "status": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "blob": "491cd103b39fb586772f0b279b87839837ac5565",
+      "sha256": "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e"
+    },
+    {
+      "path": "logo/samples/webturtle",
+      "append": "print defined? \"webturtle\n",
+      "status": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "blob": "c758644c42a5d184e01e13130d0a4a9c14942c29",
+      "sha256": "7216f22eab05a89e4bffc4c8d73c8cbde36c2835cd9c4ee43a08158fef1ca5c5"
+    },
+    {
+      "path": "logo/tools/migrate",
+      "append": "print defined? \"migrate\n",
+      "status": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "blob": "e49c0b7b65b0a7ecc480465f69a3e42f10648ac3",
+      "sha256": "68529da0a9f06d10e8552514d70e0b5dface5d00b2057e9844a80fdbd4d84ea4"
+    }
+  ],
+  "pureHelperCalls": {
+    "logo/network/ping": {
+      "append": "print ipaddress? \"192.168.1.17\nprint ipaddress? \"wrong\n",
+      "status": 0,
+      "stdout": "true\nfalse\n",
+      "stderr": ""
+    },
+    "logo/tools/migrate": {
+      "append": "print pathcat \"/ \"notes\nprint pathcat \"/home \"notes\n",
+      "status": 0,
+      "stdout": "/notes\n/home/notes\n",
+      "stderr": ""
+    }
+  },
+  "deviceDemoObservations": [
+    {
+      "path": "logo/demos/graphics",
+      "call": "graphicsdemo",
+      "status": 1,
+      "stdout": "",
+      "stderr": "<browser>:537: I can't run setpalette on this device in gfx.palette\n",
+      "turtleEvents": 2
+    },
+    {
+      "path": "logo/demos/sound",
+      "call": "sounddemo",
+      "status": 3,
+      "stdout": "The Pico Logo sound synthesizer:\n8 voices, 3 tone and 1 noise per ear.\n\nFirst, the classic: toot 150 523\n",
+      "stderr": "",
+      "turtleEvents": 2
+    },
+    {
+      "path": "logo/samples/stars",
+      "call": "stars",
+      "status": 1,
+      "stdout": "",
+      "stderr": "<browser>:16: I can't run wrap on this device in stars\n",
+      "turtleEvents": 806
+    }
+  ],
+  "reference": {
+    "revision": "6de9000f95f0ac70ae649dd211aa2291d418bad4",
+    "representativeTextExamples": {
+      "suite": [
+        {
+          "name": "for",
+          "status": 0,
+          "matches": true,
+          "stdout": "11\n8\n5\n",
+          "stderr": ""
+        },
+        {
+          "name": "map.se",
+          "status": 0,
+          "matches": true,
+          "stdout": "[4 4 9 9]\n",
+          "stderr": ""
+        },
+        {
+          "name": "foreach",
+          "status": 0,
+          "matches": true,
+          "stdout": "gate 3\ndock 8\n",
+          "stderr": ""
+        },
+        {
+          "name": "map",
+          "status": 0,
+          "matches": true,
+          "stdout": "[7 13]\niinnkk\n",
+          "stderr": ""
+        },
+        {
+          "name": "apply",
+          "status": 0,
+          "matches": true,
+          "stdout": "12\n",
+          "stderr": ""
+        },
+        {
+          "name": "crossmap",
+          "status": 0,
+          "matches": true,
+          "stdout": "[row2 row5 bay2 bay5]\n",
+          "stderr": ""
+        },
+        {
+          "name": "filter",
+          "status": 0,
+          "matches": true,
+          "stdout": "[2 5]\n",
+          "stderr": ""
+        },
+        {
+          "name": "find",
+          "status": 0,
+          "matches": true,
+          "stdout": "24\n",
+          "stderr": ""
+        },
+        {
+          "name": "ashift",
+          "status": 0,
+          "matches": true,
+          "stdout": "-6\n",
+          "stderr": ""
+        },
+        {
+          "name": "lshift",
+          "status": 0,
+          "matches": true,
+          "stdout": "15\n",
+          "stderr": ""
+        },
+        {
+          "name": "bitnot",
+          "status": 0,
+          "matches": true,
+          "stdout": "-7\n",
+          "stderr": ""
+        },
+        {
+          "name": "bitxor",
+          "status": 0,
+          "matches": true,
+          "stdout": "5\n",
+          "stderr": ""
+        },
+        {
+          "name": "bitand",
+          "status": 0,
+          "matches": true,
+          "stdout": "5\n",
+          "stderr": ""
+        },
+        {
+          "name": "bitor",
+          "status": 0,
+          "matches": true,
+          "stdout": "15\n",
+          "stderr": ""
+        },
+        {
+          "name": "setpalette",
+          "status": 1,
+          "matches": false,
+          "stdout": "",
+          "stderr": "<browser>:1: I can't run setpalette on this device\n"
+        },
+        {
+          "name": "palette",
+          "status": 1,
+          "matches": false,
+          "stdout": "",
+          "stderr": "<browser>:1: I can't run setpalette on this device\n"
+        },
+        {
+          "name": "untrace",
+          "status": 0,
+          "matches": true,
+          "stdout": "ding\n",
+          "stderr": ""
+        },
+        {
+          "name": "setprefix (sp)",
+          "status": 0,
+          "matches": true,
+          "stdout": "/\n",
+          "stderr": ""
+        },
+        {
+          "name": "prefix",
+          "status": 0,
+          "matches": true,
+          "stdout": "/\n",
+          "stderr": ""
+        }
+      ],
+      "interpretation": "The CL03 browser adapter refused both setpalette calls. Seventeen other samples reproduced the expected text."
+    }
+  }
+}
