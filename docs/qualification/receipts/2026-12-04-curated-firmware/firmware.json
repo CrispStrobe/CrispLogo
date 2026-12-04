@@ -1,0 +1,240 @@
+{
+  "source": {
+    "repository": "CrispStrobe/pico-logo",
+    "commit": "95e128b517e8ca454129b92e0feebd65d4789b03",
+    "tree": "342acf8e6d1b52284bb1d244ae081e846fc2f5b0",
+    "trackedCheckoutClean": true
+  },
+  "host": {
+    "system": "Linux x86_64, Debian 13",
+    "cmake": "cmake version 4.5.1",
+    "ninja": "1.13.2.git.kitware.jobserver-pipe-1"
+  },
+  "toolchain": {
+    "sdk": "https://github.com/raspberrypi/pico-sdk",
+    "sdkVersion": "2.3.0",
+    "sdkCommit": "98a542c1a62fb549ffb5d66a3e5892b06276b670",
+    "sdkSubmodules": {
+      "lib/btstack": "075a0780f0fad7ff67d58ac19f46e8953656a752",
+      "lib/cyw43-driver": "055d64274b014dd7b1c2fc94d26e8a18face7124",
+      "lib/lwip": "77dcd25a72509eb83f72b033d219b1d40cd8eb95",
+      "lib/mbedtls": "0bebf8b8c7f07abe3571ded48a11aa907a1ffb20",
+      "lib/mbedtls/framework": "dff9da04438d712f7647fd995bc90fadd0c0e2ce",
+      "lib/tinyusb": "86ad6e56c1700e85f1c5678607a762cfe3aa2f47"
+    },
+    "armGcc": "arm-none-eabi-gcc (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119",
+    "armArchiveUrl": "https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi.tar.xz",
+    "armArchiveSha256": "62a63b981fe391a9cbad7ef51b17e49aeaa3e7b0d029b36ca1e9c3b2a9b78823",
+    "armChecksumSource": "same Arm download URL with .sha256asc suffix",
+    "picotool": "picotool v2.3.0 (Linux, GNU-11.4.0, Release)",
+    "picotoolRelease": "https://github.com/raspberrypi/pico-sdk-tools/releases/tag/v2.3.0-0",
+    "picotoolArchive": "picotool-2.3.0-x86_64-lin.tar.gz",
+    "picotoolArchiveSha256": "d8222dbb04e83427bcaef8466fe6e76b0e0193c3a140029934bd365dae49f61f"
+  },
+  "recipe": [
+    "Initialize the pinned Pico SDK checkout including its recursive submodules. Set PICO_SDK_PATH and PICO_TOOLCHAIN_PATH to their local installation paths.",
+    "For each listed preset, run cmake --preset=<preset> -DCMAKE_MAKE_PROGRAM=<ninja> -Dpicotool_DIR=<official-picotool-package>.",
+    "Run cmake --build --preset=<preset> --parallel 2, then picotool info -a build-<preset>/pico-logo.uf2."
+  ],
+  "presets": {
+    "pico2": {
+      "board": "pico2",
+      "family": "rp2350-arm-s",
+      "chip": "RP2350",
+      "imageType": "ARM Secure",
+      "sdkInImage": "2.3.0",
+      "imageStart": "0x10000000",
+      "imageEndExclusive": "0x1007fc6c",
+      "elfEntry": "0x1000014d",
+      "images": {
+        "uf2": {
+          "bytes": 1047552,
+          "sha256": "eb30646161c96f7b88cb79f17c3bfda8c69b3e1ac3cc82f3db065ccfcb24e710"
+        },
+        "elf": {
+          "bytes": 3786420,
+          "sha256": "4f11b8674b8585e9b40c54b5bf20114312cf4f650eb70fd28673f9b9f94bc601"
+        },
+        "bin": {
+          "bytes": 523372,
+          "sha256": "c0390317fd89af71979ca310b3595874c42dda6472899cd04d75cf38e901bf84"
+        },
+        "hex": {
+          "bytes": 1472188,
+          "sha256": "35bd4c5cbde0a7b5b672536516903e7a638a1a73e9971cc9f69281796bb7d0cb"
+        }
+      },
+      "checks": {
+        "uf2PayloadBlocks": 2045,
+        "additionalFamilyIdTagBlock": "0xe48bff57",
+        "uf2MainPayloadMatchesBin": true,
+        "hexDataBytesVerified": 523368,
+        "hexChecksumsAndPayloadMatchBin": true,
+        "elf32LittleEndianArmExecutable": true,
+        "objcopyFromElfMatchesBin": true,
+        "twoRevisedHelpEntriesPresent": true,
+        "twoSupersededPhrasesAbsent": true
+      },
+      "linkerRegions": {
+        "FLASH": {
+          "used": "523372 B",
+          "capacity": "4 MB"
+        },
+        "PSRAM": {
+          "used": "0 B",
+          "capacity": "0 B"
+        },
+        "XIP_RAM": {
+          "used": "0 B",
+          "capacity": "16 KB"
+        },
+        "RAM": {
+          "used": "473508 B",
+          "capacity": "512 KB"
+        },
+        "SCRATCH_X": {
+          "used": "0 B",
+          "capacity": "4 KB"
+        },
+        "SCRATCH_Y": {
+          "used": "4 KB",
+          "capacity": "4 KB"
+        }
+      },
+      "picotoolInfo": "pico2-info.txt"
+    },
+    "pico2w": {
+      "board": "pico2_w",
+      "family": "rp2350-arm-s",
+      "chip": "RP2350",
+      "imageType": "ARM Secure",
+      "sdkInImage": "2.3.0",
+      "imageStart": "0x10000000",
+      "imageEndExclusive": "0x100cf434",
+      "elfEntry": "0x1000014d",
+      "images": {
+        "uf2": {
+          "bytes": 1698816,
+          "sha256": "b1192c1e4d535f678346027fc2f35e10d542b77fffa1b5d1f94fc5b5e2dacce5"
+        },
+        "elf": {
+          "bytes": 5111204,
+          "sha256": "70e42ff1fceda7ebdfa2981346aaf8e206b5df3f66b0ea8365b117cec9074a39"
+        },
+        "bin": {
+          "bytes": 848948,
+          "sha256": "6aaed1dc22a1a4a698c6f08909532aed9a22e8fb1a6cf5b72af768b98aebc66a"
+        },
+        "hex": {
+          "bytes": 2387949,
+          "sha256": "36ab850f5faf4b5f9fc957d34f0294f3ed73cd238acc3f04125e953a472af2a5"
+        }
+      },
+      "checks": {
+        "uf2PayloadBlocks": 3317,
+        "additionalFamilyIdTagBlock": "0xe48bff57",
+        "uf2MainPayloadMatchesBin": true,
+        "hexDataBytesVerified": 848944,
+        "hexChecksumsAndPayloadMatchBin": true,
+        "elf32LittleEndianArmExecutable": true,
+        "objcopyFromElfMatchesBin": true,
+        "twoRevisedHelpEntriesPresent": true,
+        "twoSupersededPhrasesAbsent": true
+      },
+      "linkerRegions": {
+        "FLASH": {
+          "used": "848948 B",
+          "capacity": "4 MB"
+        },
+        "PSRAM": {
+          "used": "0 B",
+          "capacity": "0 B"
+        },
+        "XIP_RAM": {
+          "used": "0 B",
+          "capacity": "16 KB"
+        },
+        "RAM": {
+          "used": "460332 B",
+          "capacity": "512 KB"
+        },
+        "SCRATCH_X": {
+          "used": "0 B",
+          "capacity": "4 KB"
+        },
+        "SCRATCH_Y": {
+          "used": "4 KB",
+          "capacity": "4 KB"
+        }
+      },
+      "picotoolInfo": "pico2w-info.txt"
+    },
+    "pico+2w": {
+      "board": "pimoroni_pico_plus2_w_rp2350",
+      "family": "rp2350-arm-s",
+      "chip": "RP2350",
+      "imageType": "ARM Secure",
+      "sdkInImage": "2.3.0",
+      "imageStart": "0x10000000",
+      "imageEndExclusive": "0x100ee634",
+      "elfEntry": "0x1000014d",
+      "images": {
+        "uf2": {
+          "bytes": 1953792,
+          "sha256": "67167ca1ba590bf56241d3a56b76e5d785d402c7f7e21ecdc7362139b080de87"
+        },
+        "elf": {
+          "bytes": 6467024,
+          "sha256": "bdbbf48d2fb8ff6d1387378350a4f1499bc9176f39716a13b226ea9bf338cb00"
+        },
+        "bin": {
+          "bytes": 976436,
+          "sha256": "824d6cb8539aacbe7ef10478c402ef7a3dfb79fd524d5914e89c05a5f960e0c9"
+        },
+        "hex": {
+          "bytes": 2746564,
+          "sha256": "cc35dcb2747aa0c9d88d752c10e16e19242ea0a8c8bbc941582937e7e6dd9a30"
+        }
+      },
+      "checks": {
+        "uf2PayloadBlocks": 3815,
+        "additionalFamilyIdTagBlock": "0xe48bff57",
+        "uf2MainPayloadMatchesBin": true,
+        "hexDataBytesVerified": 976436,
+        "hexChecksumsAndPayloadMatchBin": true,
+        "elf32LittleEndianArmExecutable": true,
+        "objcopyFromElfMatchesBin": true,
+        "twoRevisedHelpEntriesPresent": true,
+        "twoSupersededPhrasesAbsent": true
+      },
+      "linkerRegions": {
+        "FLASH": {
+          "used": "976436 B",
+          "capacity": "16 MB"
+        },
+        "PSRAM": {
+          "used": "0 B",
+          "capacity": "8 MB"
+        },
+        "XIP_RAM": {
+          "used": "0 B",
+          "capacity": "16 KB"
+        },
+        "RAM": {
+          "used": "486068 B",
+          "capacity": "512 KB"
+        },
+        "SCRATCH_X": {
+          "used": "0 B",
+          "capacity": "4 KB"
+        },
+        "SCRATCH_Y": {
+          "used": "4 KB",
+          "capacity": "4 KB"
+        }
+      },
+      "picotoolInfo": "pico+2w-info.txt"
+    }
+  },
+  "scope": "Cross-compiled release images and offline inspection. No physical board was flashed. Checksums identify these builds; debug/build-date metadata may differ across hosts. Material packaged for release and remaining manual/SDK/device-asset rights require separate admission. No firmware binary is included here."
+}
