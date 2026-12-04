@@ -56,6 +56,12 @@ for h in text_colors:
     palette_24.append((r << 16) | (g << 8) | b)
     palette_16.append(rgb565_round(r, g, b))
 
+# These three text colours have independent LCD values in devices/palette.h.
+# Keep the board appearance when regenerating both tables.
+palette_16[2] = 0xAD55
+palette_16[6] = 0xFCCA
+palette_16[9] = 0x8790
+
 for hue in hue_order:
     for h in tailwind[hue]:
         r, g, b = hex_to_rgb(h)
