@@ -223,7 +223,7 @@ is not itself test evidence. A subsequent real-browser attempt was blocked by
 the host refusing Chromium's required socket before any page opened; the cloud
 browser could not reach the local server. No browser pass follows from those
 attempts. The later hosted execution closed that initial standalone gate;
-its actual report and package are preserved in the
+its report and the historical package digest are preserved in the
 [2026-12-04 receipt](qualification/2026-12-04-browser.md). PR #5 and Brickwright
-documentation PR #2198 are now merged. CL04 package admission is next; Code
+documentation PR #2198 are now merged. CL04 needs a refreshed consumer pin. Code
 integration must reconcile the live shared UI lanes and pass consumer checks.

@@ -126,7 +126,7 @@ and rendered pixels, occupied-loop Stop/restart, disposal, stale callbacks,
 four independent budgets, harness navigation and missing-WASM diagnostics.
 
 The [source and artifact receipt](docs/qualification/2026-12-04-browser.md)
-preserves the hosted report, screenshot, logs and exact 176,423-byte archive.
+preserves the hosted report, screenshot, logs and digest of the withdrawn 176,423-byte archive.
 Both clean builds matched; 58 Node cases and 18 browser-package tests passed.
 All five ordinary CI jobs passed on a synthetic merge with the same tree as
 the tested head and final merge, including 89 native CTest targets, 39 CLI

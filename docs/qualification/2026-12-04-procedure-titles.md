@@ -47,8 +47,8 @@ and λ. The earlier Brickwright package admission has its own immutable pin.
 | Browser package | 176,697 | `6b1e14292cd97bffbbc2516d774e7a6fb42d23ca1a043f25105daa9d39c4a0f0` |
 | Linux x86-64 CLI (historical measurement) | 268,496 | `72749c56263f1d99d0bedd8a25735f1a0a1b582c3603ad79a2f8d3470743cecc` |
 
-The retained browser package was built with the empty help table in
-`devices/wasm/wasm_help.c`. Its toolchain notices travel with the package.
+The withdrawn browser build used the empty help table in
+`devices/wasm/wasm_help.c`. It predates the reviewed palette and PCG notices.
 The native executable embedded the earlier manual. Its size and digest above
 identify the tested output; the archive has been removed from this tree.
 

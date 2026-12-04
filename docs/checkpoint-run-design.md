@@ -3,9 +3,8 @@
 **Removed 2026-08-28 — see roadmap P14.** Kept as history.
 
 Status: **design revised 2026-07-27; implementation in progress.**
-The first implementation was withdrawn (see §16). Target files are
-[`logo/games/checkrun`](../logo/games/checkrun) and
-[`tests/test_checkrun.c`](../tests/test_checkrun.c).
+The withdrawn implementation (§16) formerly occupied `logo/games/checkrun` and
+`tests/test_checkrun.c`.
 
 This document specifies a maze-driving game inspired by the 1980 arcade game
 *Rally-X*, developed by Namco and distributed in North America by Midway. The
