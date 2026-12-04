@@ -105,6 +105,12 @@ target_compile_definitions(test_bench_throughput PRIVATE
     # numbers can be pasted into a design doc instead of read off a screen.
     BENCH_REPORT="${CMAKE_BINARY_DIR}/bench-throughput.txt")
 
+add_logo_test(test_optional_turtle_trails)
+target_compile_definitions(test_optional_turtle_trails PRIVATE
+    MOCK_FILE_SIZE=65536
+    TRAILS_SOURCE="${CMAKE_SOURCE_DIR}/examples/optional/turtle-trails/trails")
+set_tests_properties(test_optional_turtle_trails PROPERTIES TIMEOUT 60)
+
 # File-server example test — loads logo/pfs into the interpreter and
 # drives real HTTP requests through the mock connection. The source path is
 # passed in as a compile definition.
