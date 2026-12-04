@@ -61,6 +61,40 @@ two actions in the same Logo block. The interpreter's current EvalOp records
 hold live evaluation state, including token iterators; a portable compiler
 artifact needs stable identifiers and operands independent of those records.
 
+## Executable interpreter baseline
+
+The [original fixture](../tests/fixtures/compiler/semantics.lgo) runs through
+the production native file CLI and the real Wasm interpreter in the adapter
+test. The native Linux baseline was built from
+`a46f520cf8132996bfad501e2871aaccb5e9c620`. The same file ran on the
+[published Linux and browser packages](https://github.com/CrispStrobe/pico-logo/blob/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/README.md).
+The browser archive had SHA-256
+`7cd124859f71039d5f6695a5ad8d97f6550eb97d5330116021f739ea5397e540`.
+The extracted module ran under Node. Each run produced the following lines,
+empty stderr and status 0.
+
+| Lines | Expected observation |
+| --- | --- |
+| `5`, `90` | A zero-input procedure changes the caller's parameter from 4 to 5. The same-named global retains 90. |
+| `0` | 16,777,216 plus 1 rounds back to 16,777,216 before subtraction. |
+| `-1` | The left input to DIFFERENCE increments a counter and returns 1. The right input increments it again and returns 2. |
+| `120` | Recursive factorial returns through each pending multiplication. |
+| `9` | The quoted word `007` supplies a numeric input to SUM. |
+| `3`, `done` | STOP exits the procedure for 0, the next call prints 3, and its caller continues. |
+
+Two additional interpreter observations set boundaries for a first compiler.
+
+* `make "body sentence [print] [7]` followed by `run :body` prints 7 on the
+  native interpreter. The proposed compiler diagnoses the computed RUN at its
+  source span before producing any executable.
+* A parent activation can have a local `x` set to 77 while a same-named
+  global holds 8. The published Wasm interpreter returned the global 8 from
+  a self-tail call in this situation, but returned 77 when a final STOP in
+  the caller put the same call outside tail position. The evaluator reuses
+  the frame for a self-tail call. Initially refuse self-tail calls whose
+  dynamic binding behaviour the compiler cannot reproduce. Keep ordinary
+  non-tail recursion, such as the factorial fixture, in the pilot.
+
 ## Delivery and evidence
 
 1. **Interpreter baseline.** Set independent expected outputs and errors for
