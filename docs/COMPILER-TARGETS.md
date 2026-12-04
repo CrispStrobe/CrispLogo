@@ -15,8 +15,8 @@ source locations. The production file interpreter supplies the language oracle.
 | [Computed lists, #24](https://github.com/CrispStrobe/pico-logo/pull/24) and [parcel, #25](https://github.com/CrispStrobe/pico-logo/pull/25) | Open at intake, with #25 based on #24. At `3b0b7cf` three of eleven reviewed programs compile unchanged. All four full-game transcripts match on Linux, Node/WASI and Chromium, Firefox and WebKit workers on Linux. The input for each browser run is supplied before execution. Use this exact source or its integrated successor for parcel. Its next language milestone is the seeded `samples/stars` drawing. [Parcel receipt](https://github.com/CrispStrobe/pico-logo/blob/3b0b7cf8829a3e47f219b7288da625658523fa5c/docs/qualification/2026-12-04-compiled-parcel-game.md) |
 | [RP2350 interpreter builds](https://github.com/CrispStrobe/pico-logo/blob/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/README.md) | Three image builds used Pico SDK 2.3.0 and Arm GNU 14.2.1. Their UF2 checks and notice records are precedents for the generated-program builds below. |
 
-Start macOS ARM64, the offline Pico 2 host and the compact profile independently.
-Each can use fixtures on main. Bring in the qualified parcel source when a task
+The macOS ARM64 and offline Pico 2 tasks can each start with fixtures on main.
+The compact profile has its own [executed console fixtures](qualification/2026-12-04-compact.md). Bring in the qualified parcel source when a task
 first needs byte input or computed lists. Continue language coverage in CL11.
 The unchecked items below are open. Close a task by linking its receipt here.
 
@@ -112,7 +112,12 @@ Doing this per target lets another maintainer reproduce exactly one cell.
 
 ## Compact C89 and ACK
 
-- [ ] **CL12.1 — Define and implement the first compact Logo profile.**
+[Execution record for CL12.1–4](qualification/2026-12-04-compact.md) ·
+[Compile the example](COMPACT-C89.md). The checkmarks apply to each named
+fixture and runner. The two CP/M images each have an independent stack trace
+and target section map.
+
+- [x] **CL12.1 — Define and implement the first compact Logo profile.**
   Keep procedure arguments, caller-visible reads and mutation, `OUTPUT`,
   procedure `STOP`, literal `IF` and `REPEAT` blocks, quoted words and printing. Start with
   bounded exact-integer arithmetic whose admitted operations agree with
@@ -129,7 +134,7 @@ Doing this per target lets another maintainer reproduce exactly one cell.
   C99 fixtures for regressions. Use C89-compatible value constructors,
   storage and numeric helpers in place of compound literals, designated
   initializers, flexible arrays and unavailable float-library calls.
-- [ ] **CL12.2 — Execute EM44 through two ACK routes.** From CL12.1, use
+- [x] **CL12.2 — Execute EM44 through two ACK routes.** From CL12.1, use
   ACK's ANSI C frontend to produce readable `.e` with `mes 2,4,4`. Link
   with the explicit C startup (`--model em44 --runtime c`) and identified
   Logo helpers. **Done when** the same program module runs as a linked image
@@ -138,7 +143,7 @@ Doing this per target lets another maintainer reproduce exactly one cell.
   fixture on both. Show that a missing C startup cannot produce a false pass.
   Record code, static data, helper contribution, stack/frame costs and
   profile limits. [ACK external EM contract](https://github.com/CrispStrobe/ack/blob/734ac2999c30323dda7d699130ee4fa4abbd3ff5/doc/EXTERNAL-EM.md)
-- [ ] **CL12.3 — Qualify the EM22 data model.** Regenerate with two-byte
+- [x] **CL12.3 — Qualify the EM22 data model.** Regenerate with two-byte
   words/pointers (`mes 2,2,2`) and link with its C startup. Probe actual
   `int`, `long`, pointer and size widths. Audit checked allocation and index
   arithmetic, slot/reference sizes, frame depth and the error-report stack.
@@ -150,7 +155,7 @@ Doing this per target lets another maintainer reproduce exactly one cell.
   within stated code, static storage, heap and stack budgets. Qualify decimal
   conversion, per-operation rounding and fractional geometry before extending
   the compact numeric profile. [ACK data models](https://github.com/CrispStrobe/ack/blob/734ac2999c30323dda7d699130ee4fa4abbd3ff5/doc/TARGET-DATA-MODELS.md)
-- [ ] **CL12.4 — Produce a CP/M-80 program.** Link EM22 for ACK's 8080
+- [x] **CL12.4 — Produce a CP/M-80 program.** Link EM22 for ACK's 8080
   `cpm` target. **Done when** a relocated `.COM` fits the declared transient
   program area including working storage, and a pinned CP/M runner executes
   the success and failure fixtures. Capture the expected CRLF bytes,
@@ -159,6 +164,15 @@ Doing this per target lets another maintainer reproduce exactly one cell.
   exit code. Record the image hash, map, loaded size and headroom. DOS
   `msdos86` needs its own guest termination word. A `pc86` boot image needs
   its boot/halt framing. Each is a separate follow-up.
+
+- [ ] **CL12.5 — Bound the CP/M stack for more demanding programs.** The
+  qualified console uses 352 of the 512 reserved bytes. Measure peak SP
+  for deeper procedure and expression nesting, including the error path,
+  with a stack guard. **Done when** the target either reserves sufficient
+  stack for a stated set of programs or refuses an over-budget program
+  before the stack crosses its reservation. Record the map, exact-limit
+  and one-past outcome, and replay both CL12.4 images with the chosen
+  policy. DOS execution remains a separate target.
 
 Open a direct Logo-to-EM pilot only if the C89 results identify a specific
 size, stack, speed or diagnostic shortfall. Write down the budget and compare

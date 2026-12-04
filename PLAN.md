@@ -18,14 +18,15 @@ text interpreter, not a desktop graphics runtime or a Logo compiler.
 ## Compiler target priorities
 
 Use the [compiler target roadmap](docs/COMPILER-TARGETS.md) for the scoped
-tasks and their definitions of done. Start three independent pieces of work.
-Qualify the C99 application and native `logoc` on macOS ARM64 (CL11.1),
-cross-build a generated `hello` for the offline Pico 2 (CL11.3), and
-define the compact C89 console profile with procedures and dynamic bindings
-(CL12.1). CL00.1 tracks the linked inputs and notices of a distributable
+tasks and their definitions of done. Qualify the C99 application and native
+`logoc` on macOS ARM64 (CL11.1) and cross-build a generated `hello` for
+the offline Pico 2 (CL11.3). The [compact C89 qualification](docs/qualification/2026-12-04-compact.md)
+covers Linux, full ACK EM44/EM22, Linux i386 under QEMU and two CP/M-80
+applications. CP/M stack headroom is the next compact constraint to measure
+on deeper programs. CL00.1 tracks the linked inputs and notices of a distributable
 build. CL10.1–2 cover static JavaScript and local browser compilation.
 
-The delivery table records the merged compiler features. At the
+The delivery table records the compiler work and its qualification scope. At the
 2026-12-04 intake, [#24](https://github.com/CrispStrobe/pico-logo/pull/24)
 already implemented computed lists and
 [#25](https://github.com/CrispStrobe/pico-logo/pull/25) used them in the
@@ -49,7 +50,7 @@ proceed alongside it.
 | CL09 | Standalone executable bundling | Planned. Package source plus interpreter with reproducible identity; distinguish bundling from Logo compilation. |
 | CL10 | Logo-to-JavaScript compiler experiment | The [compiler pilot design](docs/LOGO-COMPILER.md) specifies a shared frontend, a static ES module and interpreter comparison fixtures. The C compiler now supplies the first shared, source-positioned tree. JavaScript emission and Node/browser comparisons remain open. |
 | CL11 | Logo-to-C compiler experiment | [PR #22](https://github.com/CrispStrobe/pico-logo/pull/22) includes the compiler from #20 and literal lists from #21. The C99 emitter handles dynamic locals, common predicates, counts and a single turtle. The unchanged shipped hello and square execute natively, under Node/WASI and in Chromium, Firefox and WebKit workers using the same application Wasm. The [square receipt](docs/qualification/2026-12-04-compiler-square.md) records both outputs and the first blockers of the other nine programs. The [parcel qualification](docs/qualification/2026-12-04-compiler-parcel.md) covers multiline procedure blocks, physical diagnostic positions and `ITEM` on lists, words and numbers. The shipped weight loop selects 2, 3, 4 and 5. Next implement computed lists and the three-input `SENTENCE` at 10:12, then scripted input and shelf selection. |
-| CL12 | Compact bytecode and smaller/retro targets | Research only. Measured memory budgets and a separate compatibility profile before any target support claim. |
+| CL12 | Compact C89 and smaller targets | [PR #27](https://github.com/CrispStrobe/pico-logo/pull/27) implements CL12.1–4. The [executed profiles](docs/qualification/2026-12-04-compact.md) cover bounded integer and word programs. The original console fixture uses 352 of the CP/M startup’s 512 stack bytes. CL12.5 measures admission of larger programs. |
 | CL13 | Academy lessons and examples | Planned in Brickwright. Original or reviewed permissive material, executable examples and a progression from turtle geometry to recursion and robotics. |
 
 ## Working sequence

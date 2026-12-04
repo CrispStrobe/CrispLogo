@@ -19,7 +19,8 @@
 | CL05 source stepping | Not started; the consumer-side contract now exists (see below) | — |
 | CL08 compatibility corpus | Procedure titles and word-valued `FOR` bounds repaired. Two of three MIT PLE fixtures execute, one records a dialect exclusion. | [PLE receipt](docs/qualification/2026-12-04-ple.md) |
 | CL11 native compiler | `logoc` emits standalone C99 for console and turtle programs. Linux x86-64, plus the same standalone application Wasm under Node/WASI and in Chromium, Firefox and WebKit workers on Linux | [compile a program or draw an SVG](docs/LOGO-COMPILER.md), [execution record](docs/qualification/2026-12-04-native-compiler.md), [shipped hello and square](docs/qualification/2026-12-04-compiler-square.md), [parcel weight loop and current archive audit](docs/qualification/2026-12-04-compiler-parcel.md) |
-| CL06–CL07, CL09–CL10, CL12–CL13 | Planned | [roadmap](docs/CRISPLOGO-PLAN.md) |
+| CL12 compact compiler | `logoc --target c89` emits standalone C89 for bounded integer and word programs. Fixtures run on Linux x86-64, full ACK EM44 and EM22, emulated Linux i386 and CP/M-80. | [compile the example](docs/COMPACT-C89.md), [measurements and replay](docs/qualification/2026-12-04-compact.md) |
+| CL06–CL07, CL09–CL10, CL13 | Planned | [roadmap](docs/CRISPLOGO-PLAN.md) |
 
 "Done" means qualified within the named platform scope only. Other operating
 systems, browser engines, boards and the Brickwright profile each need their
