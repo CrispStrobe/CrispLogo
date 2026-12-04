@@ -129,11 +129,45 @@ the next poll. A missing output or drawing callback raises an error when the
 program uses that capability. The [process tests](../tests/test_compiler.py)
 exercise cancellation, restart and diagnostic locations.
 
-The generated C also compiles to standalone application Wasm with the pinned
-Emscripten toolchain. A Node/WASI host executes the resulting binary.
-The [qualification record](qualification/2026-12-04-native-compiler.md)
-lists the executed targets and comparisons. The design below records the
-reasoning behind the shared frontend and the remaining target work.
+## Run a compiled application in a browser worker
+
+The same Wasm bytes run under Node/WASI and in a browser's
+`WebAssembly` engine. To build the square above with the pinned Emscripten
+toolchain, use:
+
+```sh
+emcc -std=c99 -O2 -sSTANDALONE_WASM=1 -sSUPPORT_LONGJMP=wasm \
+  -sALLOW_MEMORY_GROWTH=0 -sINITIAL_MEMORY=2097152 -sSTACK_SIZE=262144 \
+  -DLOGO_NO_MAIN -include square.c examples/compiler/svg_host.c -o square.wasm
+```
+
+Serve the module and the [browser host](../examples/compiler/browser_wasi.mjs)
+beside your ES module worker. Inside that worker:
+
+```js
+import {runCompiledLogo} from './browser_wasi.mjs';
+
+const response = await fetch('./square.wasm');
+if (!response.ok) throw new Error(`square.wasm: HTTP ${response.status}`);
+const {status, stdout, stderr} = await runCompiledLogo(await response.arrayBuffer());
+const decoder = new TextDecoder();
+postMessage({status, svg: decoder.decode(stdout), console: decoder.decode(stderr)});
+```
+
+The host accepts Wasm bytes or a compiled `WebAssembly.Module`. Each call
+creates a fresh instance. For an ordinary console program, stdout carries
+Logo output. For the SVG adapter above, stdout carries the SVG and stderr
+carries both Logo console text and any diagnostics. The two byte streams
+share a default 1 MiB output limit. Pass `{maxOutputBytes: n}` to set it.
+The module executes synchronously inside the worker once instantiated.
+The calling page owns worker termination for an immediate Stop. This host
+provides the four WASI Preview 1 functions used by the tested applications.
+A guest requiring another import receives an error.
+
+The [execution receipt](qualification/2026-12-04-compiler-square.md) ties
+the browser observations to the same nine module hashes as the Node replay.
+Generating a static JavaScript application directly from the Logo frontend
+remains the separate CL10 milestone.
 
 ## What to borrow
 

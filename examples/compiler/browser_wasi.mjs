@@ -7,7 +7,7 @@ export async function runCompiledLogo(input, {maxOutputBytes = 1024 * 1024} = {}
     const module = input instanceof WebAssembly.Module ? input : await WebAssembly.compile(input);
     const streams = new Map([1, 2].map(fd =>
         [fd, {data: new Uint8Array(0), used: 0, closed: false}]));
-    const EBADF = 8, EFAULT = 21, ESPIPE = 70;
+    const EBADF = 8, EFAULT = 21, EOVERFLOW = 61, ESPIPE = 70;
     let memory;
     let total = 0;
     let status = 0;
@@ -37,6 +37,7 @@ export async function runCompiledLogo(input, {maxOutputBytes = 1024 * 1024} = {}
                 outputError = new RangeError('Compiled Logo output limit exceeded');
                 throw outputError;
             }
+            if (size > 0xffffffff) return EOVERFLOW; // WASI32 nwritten is a u32.
             const needed = stream.used + size;
             if (needed > stream.data.length) {
                 const capacity = Math.min(maxOutputBytes, Math.max(needed, 256, 2 * stream.data.length));
