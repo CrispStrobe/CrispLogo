@@ -2,10 +2,7 @@
 //  Pico Logo
 //  Copyright 2026 Blair Leduc. See LICENSE for details.
 //
-//  Trimmed CA root bundle for the HTTPS client (see ca_certs.c). The bundle is
-//  generated from a system/Mozilla trust store by tools/gen_ca_certs.py; only a
-//  small high-coverage set of roots is kept to bound flash and the RAM cost of
-//  parsing the trust store during the TLS handshake.
+//  Public trust anchors supplied for this firmware build by its builder.
 //
 
 #ifndef PICOCALC_CA_CERTS_H
