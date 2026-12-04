@@ -74,11 +74,10 @@ def observations(result):
     return result.returncode, result.stdout, result.stderr
 
 
-def check_svg(native, wasm):
-    expected = json.loads((ROOT / "tests/fixtures/compiler/squares-trace.json").read_text())["segments"]
+def check_svg(native, wasm, expected, console):
     ns = "{http://www.w3.org/2000/svg}"
     for target, result in [("native C", native), ("Wasm", wasm)]:
-        if result.returncode or result.stderr:
+        if result.returncode or result.stderr != console:
             raise AssertionError(f"{target} SVG host failed: {observations(result)!r}")
         root = ET.fromstring(result.stdout)
         if root.tag != ns + "svg" or root.get("viewBox") != "0 0 640 480" or len(root) != 1:
@@ -92,7 +91,7 @@ def check_svg(native, wasm):
             if line.tag != ns + "line" or not all(math.isclose(a, b, rel_tol=0.0, abs_tol=0.0001)
                                                   for a, b in zip(coords, ideal)):
                 raise AssertionError(f"{target}: segment {coords} differs from {ideal}")
-    print(f"SVG: seven ordered segments, native/Wasm byte-identical: {native.stdout == wasm.stdout}")
+    print(f"SVG: {len(expected)} ordered segments, native/Wasm byte-identical: {native.stdout == wasm.stdout}")
 
 
 def main():
@@ -117,6 +116,14 @@ def main():
     archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
     with zipfile.ZipFile(archive) as reviewed:
         hello = reviewed.read("samples/hello")
+        square = reviewed.read("samples/square")
+    drawing = json.loads((ROOT / "tests/fixtures/compiler/squares-trace.json").read_text())
+    reset = json.loads((ROOT / "tests/fixtures/compiler/turtle-reset.json").read_text())
+    svg_segments = {
+        "turtle-svg": drawing["segments"],
+        "archived-square": [[0, 0, 0, 80], [0, 80, 80, 80], [80, 80, 80, 0], [80, 0, 0, 0]],
+        "turtle-reset": reset["visible_segments"],
+    }
     cases = [
         ("archived-hello", hello, (0, b"Hello from Pico Logo\n", b"")),
         ("literal-lists", b'to relay :x\noutput :x\nend\n'
@@ -126,7 +133,9 @@ def main():
         ("semantics", semantics, (0, b"5\n90\n0\n-1\n120\n9\n3\ndone\n", b"")),
         ("runtime-error", b'print "before\nprint 1 / 0\nprint "after\n',
          (1, b"before\n", b"program.lgo:2:9: Can't divide by zero\n")),
-        ("turtle-svg", (ROOT / "examples/compiler/squares.lgo").read_bytes(), None),
+        ("turtle-svg", (ROOT / "examples/compiler/squares.lgo").read_bytes(), (0, b"", b"")),
+        ("archived-square", square, (0, b"Square complete\n", b"")),
+        ("turtle-reset", ("\n".join(reset["instructions"]) + "\n").encode("ascii"), (0, b"", b"")),
         ("cancel-restart", b'print "start\nrepeat 12 []\nprint "done\n',
          (0, b"start\nstart\ndone\n", b"")),
     ]
@@ -138,8 +147,6 @@ def main():
             expected_native = expected
             if name == "runtime-error":
                 expected_native = (1, b"before\n", b"program.lgo:2: Can't divide by zero\n")
-            elif name == "turtle-svg":
-                expected_native = (0, b"", b"")  # console-only Logo CLI
             elif name == "cancel-restart":
                 expected_native = (0, b"start\ndone\n", b"")
             if observations(native) != expected_native:
@@ -148,7 +155,7 @@ def main():
             require_success([compiler, "program.lgo", "-o", "program.c"], work)
             sources = ["program.c"]
             native_svg = None
-            if name == "turtle-svg":
+            if name in svg_segments:
                 sources = ["-DLOGO_NO_MAIN", "-include", "program.c", ROOT / "examples/compiler/svg_host.c"]
                 require_success([cc, "-std=c99", "-O2", *sources, "-lm", "-o", "draw"], work)
                 native_svg = run([work / "draw"], work)
@@ -165,7 +172,8 @@ def main():
             result = run([node, "--no-warnings", "--input-type=module", "-e", RUNNER, module.name],
                          relocated, timeout=15)
             if native_svg is not None:
-                check_svg(native_svg, result)
+                # The SVG host writes Logo console output to stderr.
+                check_svg(native_svg, result, svg_segments[name], expected[1])
             elif observations(result) != expected:
                 raise AssertionError(f"{name} application: {observations(result)!r}")
             data = module.read_bytes()
