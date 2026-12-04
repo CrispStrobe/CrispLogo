@@ -1,0 +1,32 @@
+name: Curated device image qualification
+
+on:
+  push:
+    branches: [qualification/curated-device-image-20261204]
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    name: Build, restore and compare all image entries
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compile the native image builder and restored-volume reader
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p build-image
+          ccflags=(-std=c11 -D_GNU_SOURCE -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections -DLFS_NO_DEBUG -DLFS_NO_WARN -DLFS_NO_ERROR -I. -Itools -Itests)
+          common=(tools/mklfsimg_lib.c devices/lfs_backup.c devices/stream.c third_party/littlefs/lfs.c third_party/littlefs/lfs_util.c)
+          cc "${ccflags[@]}" tools/mklfsimg.c "${common[@]}" -o build-image/mklfsimg
+          cc "${ccflags[@]}" tests/test_mklfsimg.c tests/unity.c "${common[@]}" -lm -o build-image/reader
+      - name: Check staging controls, generic restore and production package round trip
+        run: |
+          python3 tests/test_device_image.py -v
+          build-image/reader
+          python3 tests/test_device_image.py --round-trip build-image/mklfsimg build-image/reader
+          python3 scripts/package_device_image.py --mklfsimg build-image/mklfsimg build-image/logo.img
+          sha256sum build-image/logo.img
