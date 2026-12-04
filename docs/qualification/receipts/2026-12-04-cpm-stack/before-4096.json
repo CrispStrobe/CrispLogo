@@ -1,0 +1,228 @@
+{
+  "cases": {
+    "compact-console": {
+      "com_bytes": 13899,
+      "com_sha256": "f947260ca81b3dc69bcdb6906224fcd108ad0905fa5ef55a80d2d46aba94abc5",
+      "console": "5\r\n40\r\n007\r\n9\r\ndone\r\n",
+      "logo_sha256": "44da86426cfd40d289083c6dcc087c7a9bd8e01771a443e0de981694eb0931c6",
+      "memory": {
+        "gap_to_ceiling": 43101,
+        "guest_return_pc": 65278,
+        "heap_ceiling_exclusive": 63226,
+        "heap_growth": 512,
+        "peak_program_break": 20125,
+        "stack_base": 14193,
+        "stack_free_at_peak": 3744,
+        "stack_peak": 352,
+        "stack_reservation": 4096,
+        "static_end": 19613
+      },
+      "sections": {
+        "bss": {
+          "base": 14155,
+          "size": 5458
+        },
+        "data": {
+          "base": 14069,
+          "size": 86
+        },
+        "rom": {
+          "base": 13246,
+          "size": 823
+        },
+        "text": {
+          "base": 256,
+          "size": 12990
+        }
+      }
+    },
+    "compact-range-failure": {
+      "com_bytes": 11496,
+      "com_sha256": "a025bee90cd820a5619d18580d65fecc00d9e22769193b70ea845f154c497c31",
+      "console": "before\r\ncompact-range-failure.lgo:4:7: numeric word outside compact range -32767..32767\r\n",
+      "logo_sha256": "911b82caef7856e985474e30189be3a1352697e3bbd007a4a77dad88e302db0e",
+      "memory": {
+        "gap_to_ceiling": 44992,
+        "guest_return_pc": 65278,
+        "heap_ceiling_exclusive": 63226,
+        "heap_growth": 1024,
+        "peak_program_break": 18234,
+        "stack_base": 11790,
+        "stack_free_at_peak": 3862,
+        "stack_peak": 234,
+        "stack_reservation": 4096,
+        "static_end": 17210
+      },
+      "sections": {
+        "bss": {
+          "base": 11752,
+          "size": 5458
+        },
+        "data": {
+          "base": 11666,
+          "size": 86
+        },
+        "rom": {
+          "base": 10925,
+          "size": 741
+        },
+        "text": {
+          "base": 256,
+          "size": 10669
+        }
+      }
+    },
+    "depth16": {
+      "com_bytes": 12110,
+      "com_sha256": "82f2990ffb07cf5dea844f5892da95186f31512e9f762c4395ea42e23192cffe",
+      "console": "7\r\n",
+      "logo_sha256": "4d39446ddd248aa550d721d58f06d4302f003e6a9c80149f59f55b0b0c3f4459",
+      "memory": {
+        "gap_to_ceiling": 44890,
+        "guest_return_pc": 65278,
+        "heap_ceiling_exclusive": 63226,
+        "heap_growth": 512,
+        "peak_program_break": 18336,
+        "stack_base": 12404,
+        "stack_free_at_peak": 1970,
+        "stack_peak": 2126,
+        "stack_reservation": 4096,
+        "static_end": 17824
+      },
+      "sections": {
+        "bss": {
+          "base": 12366,
+          "size": 5458
+        },
+        "data": {
+          "base": 12280,
+          "size": 86
+        },
+        "rom": {
+          "base": 11563,
+          "size": 717
+        },
+        "text": {
+          "base": 256,
+          "size": 11307
+        }
+      }
+    },
+    "depth17": {
+      "com_bytes": 12276,
+      "com_sha256": "bf4b05749b0ca31cd2e25fa58e62e3649b379218979178dbafd474376b31c5b2",
+      "console": "before\r\ndepth17.lgo:3:14: compact procedure depth limit exceeded\r\n",
+      "logo_sha256": "a749940d3f00d26b8beefdbdac08b67cb2675276451a0e83e53e7b2676224505",
+      "memory": {
+        "gap_to_ceiling": 44212,
+        "guest_return_pc": 65278,
+        "heap_ceiling_exclusive": 63226,
+        "heap_growth": 1024,
+        "peak_program_break": 19014,
+        "stack_base": 12570,
+        "stack_free_at_peak": 1846,
+        "stack_peak": 2250,
+        "stack_reservation": 4096,
+        "static_end": 17990
+      },
+      "sections": {
+        "bss": {
+          "base": 12532,
+          "size": 5458
+        },
+        "data": {
+          "base": 12446,
+          "size": 86
+        },
+        "rom": {
+          "base": 11715,
+          "size": 731
+        },
+        "text": {
+          "base": 256,
+          "size": 11459
+        }
+      }
+    },
+    "left32": {
+      "com_bytes": 15489,
+      "com_sha256": "14df64214ca7fa2a7934e9143fd76beec29db004da2402fa211aedb42f1849e1",
+      "console": "32\r\n",
+      "logo_sha256": "8fdb57ce995a1663b0d58d46a9fcaf4c32474dafed69170c0f11234bd21bf146",
+      "memory": {
+        "gap_to_ceiling": 41511,
+        "guest_return_pc": 65278,
+        "heap_ceiling_exclusive": 63226,
+        "heap_growth": 512,
+        "peak_program_break": 21715,
+        "stack_base": 15783,
+        "stack_free_at_peak": 3566,
+        "stack_peak": 530,
+        "stack_reservation": 4096,
+        "static_end": 21203
+      },
+      "sections": {
+        "bss": {
+          "base": 15745,
+          "size": 5458
+        },
+        "data": {
+          "base": 15659,
+          "size": 86
+        },
+        "rom": {
+          "base": 14898,
+          "size": 761
+        },
+        "text": {
+          "base": 256,
+          "size": 14642
+        }
+      }
+    },
+    "right32": {
+      "com_bytes": 15561,
+      "com_sha256": "2db5fdaf29383b0516c3e0bf5dc7455aad7565704249090d0364ba4c542e0780",
+      "console": "32\r\n",
+      "logo_sha256": "c7368efffb564a8cf600cd9e90a39b1a3f6a341e504d4fa6b7021233a12c20d4",
+      "memory": {
+        "gap_to_ceiling": 41439,
+        "guest_return_pc": 65278,
+        "heap_ceiling_exclusive": 63226,
+        "heap_growth": 512,
+        "peak_program_break": 21787,
+        "stack_base": 15855,
+        "stack_free_at_peak": 3386,
+        "stack_peak": 710,
+        "stack_reservation": 4096,
+        "static_end": 21275
+      },
+      "sections": {
+        "bss": {
+          "base": 15817,
+          "size": 5458
+        },
+        "data": {
+          "base": 15731,
+          "size": 86
+        },
+        "rom": {
+          "base": 14970,
+          "size": 761
+        },
+        "text": {
+          "base": 256,
+          "size": 14714
+        }
+      }
+    }
+  },
+  "sha256": {
+    "ack": "b6c8ad1de41ffec86862b3cc6329132e3c18492b9338978deda7fcd2b9dd1dce",
+    "boot.s": "0da23993c34b526d7f9877652b0d30520f7cffc20ad0d7e98b97b12d89398178",
+    "logoc": "e528f2e4a1734813a4c57c3535ac9835674ba0f993a98c6c17865bf421789b9e",
+    "runner": "a63aaf412e6b5bf430e0c69711a120e4d3327a6bbf4fd29a7a3cac8c8529134a"
+  },
+  "stack_guard_bytes": 16,
+  "stack_reservation": 4096
+}
