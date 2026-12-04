@@ -1,0 +1,17 @@
+; MIT. Exercise Logo ITEM on words, numbers and immutable list elements.
+to choose :position :payload
+  output item :position :payload
+end
+localmake "parcels [2 003 [blue [gold]] []]
+repeat 4 [print choose repcount :parcels]
+make "letter choose 2.9 "gOld
+make "digit choose "3n0 -12.5
+print :letter
+print :digit
+print sum :digit 4
+print item 2 item 3 :parcels
+print word? item 2 :parcels
+print list? item 4 :parcels
+print equal? item 2 :parcels "3
+print equal? item 2 :parcels 3
+print item 3 1000000

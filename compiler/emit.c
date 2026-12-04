@@ -119,7 +119,8 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
 
     int a = n->first, b = e->program->nodes[a].next;
     if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
-        n->op == LC_COUNT || is_numeric_op(n->op))
+        n->op == LC_COUNT || n->op == LC_ITEM || n->op == LC_NUMBER_P ||
+        n->op == LC_EQ || n->op == LC_NE || is_numeric_op(n->op))
         location(e, n);
     if (n->op == LC_CALL) line(e, "lg_poll(run);");
     if (is_numeric_op(n->op)) {
@@ -181,18 +182,23 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     case LC_LT: fprintf(e->out, "lg_bool(number%d < number%d)", a, b); break;
     case LC_GT: fprintf(e->out, "lg_bool(number%d > number%d)", a, b); break;
     case LC_EQ: case LC_NE:
-        fprintf(e->out, "lg_bool(%slg_equal(value%d, value%d))", n->op == LC_NE ? "!" : "", a, b);
+        fprintf(e->out, "lg_bool(%slg_equal(run, value%d, value%d))", n->op == LC_NE ? "!" : "", a, b);
         break;
     case LC_EMPTY_P: case LC_COUNT:
         fputs(n->op == LC_EMPTY_P ? "lg_bool(lg_empty_p(run, " : "lg_num((float)lg_length(run, ", e->out);
         string_literal(e->out, n->text);
         fprintf(e->out, ", value%d))", a);
         break;
+    case LC_ITEM:
+        fputs("lg_item(run, ", e->out);
+        string_literal(e->out, n->text);
+        fprintf(e->out, ", value%d, value%d)", a, b);
+        break;
     case LC_LIST_P: fprintf(e->out, "lg_bool(value%d.kind == LG_LIST)", a); break;
     case LC_WORD_P:
         fprintf(e->out, "lg_bool(value%d.kind == LG_WORD || value%d.kind == LG_NUMBER)", a, a);
         break;
-    case LC_NUMBER_P: fprintf(e->out, "lg_bool(lg_number_p(value%d))", a); break;
+    case LC_NUMBER_P: fprintf(e->out, "lg_bool(lg_number_p(run, value%d))", a); break;
     default: break;  // only expression operations reach this emitter
     }
     fputs(";\n", e->out);

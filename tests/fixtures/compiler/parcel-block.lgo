@@ -1,0 +1,14 @@
+; Copyright 2026 Pico Logo fork contributors. MIT.
+to weigh
+  localmake "blue 0
+  repeat 4 [ ; A bracket in this comment does not close the block: ]
+    ; Skip this whole line, including [
+    if repcount > 2 [
+      make "blue sum :blue repcount
+    ]
+
+    print repcount
+  ] print :blue
+  print [Delivery ended.]
+end
+weigh

@@ -11,8 +11,7 @@
 #include <string.h>
 
 // A parse error abandons the entire tree. The parser owns no allocations.
-// Keeping each physical line separate also prevents a missing input at EOL
-// from consuming the next batch instruction.
+// Only an open bracket in a procedure joins successive physical lines.
 typedef struct {
     LcProgram *program;
     const char *filename;
@@ -22,17 +21,27 @@ typedef struct {
     Token token;
     unsigned line;
     int proc;
-    char buffer[REPL_MAX_LINE_LENGTH];
+    char buffer[REPL_MAX_PROC_BUFFER];
 } Parser;
 
-static unsigned column(const Parser *p, Token token)
+typedef struct { unsigned line, column; } SourcePosition;
+
+static SourcePosition position(const Parser *p, Token token)
 {
-    return (unsigned)(token.start - p->buffer) + 1;
+    const char *start = p->buffer;
+    unsigned line = p->line;
+    const char *newline;
+    while ((newline = memchr(start, '\n', (size_t)(token.start - start))) != NULL) {
+        start = newline + 1;
+        line++;
+    }
+    return (SourcePosition){line, (unsigned)(token.start - start) + 1};
 }
 
 static void fail_at(Parser *p, Token token, const char *reason)
 {
-    fprintf(p->errors, "%s:%u:%u: %s", p->filename, p->line, column(p, token), reason);
+    SourcePosition where = position(p, token);
+    fprintf(p->errors, "%s:%u:%u: %s", p->filename, where.line, where.column, reason);
     if (token.length)
         fprintf(p->errors, " (%.*s)", (int)token.length, token.start);
     fputc('\n', p->errors);
@@ -115,8 +124,9 @@ static int add_node(Parser *p, Token token, LcOp op)
     int index = ++p->program->node_count;
     LcNode *node = &p->program->nodes[index];
     node->op = op;
-    node->line = p->line;
-    node->column = column(p, token);
+    SourcePosition where = position(p, token);
+    node->line = where.line;
+    node->column = where.column;
     return index;
 }
 
@@ -143,7 +153,7 @@ static const Builtin builtins[] = {
     {"listp", LC_LIST_P, 1, false}, {"list?", LC_LIST_P, 1, false},
     {"wordp", LC_WORD_P, 1, false}, {"word?", LC_WORD_P, 1, false},
     {"numberp", LC_NUMBER_P, 1, false}, {"number?", LC_NUMBER_P, 1, false},
-    {"count", LC_COUNT, 1, false},
+    {"count", LC_COUNT, 1, false}, {"item", LC_ITEM, 2, false},
     {"true", LC_WORD, 0, false}, {"false", LC_WORD, 0, false},
     {"print", LC_PRINT, 1, true}, {"pr", LC_PRINT, 1, true},
     {"localmake", LC_LOCALMAKE, 1, true},
@@ -202,8 +212,8 @@ static int call(Parser *p, bool command, unsigned depth, bool tail)
     int index = add_node(p, token, op);
     LcNode *node = &p->program->nodes[index];
     node->proc = callee;
-    // COUNT and EMPTY? name the authored reporter in their type diagnostics.
-    bool diagnostic_spelling = op == LC_COUNT || op == LC_EMPTY_P;
+    // These reporters include the authored spelling in their type diagnostics.
+    bool diagnostic_spelling = op == LC_COUNT || op == LC_EMPTY_P || op == LC_ITEM;
     copy_text(p, token, 0, !diagnostic_spelling, node->text);
     advance(p);
     if ((op == LC_STOP || op == LC_OUTPUT) && p->proc < 0)
@@ -237,6 +247,9 @@ static int literal_list(Parser *p, unsigned depth)
     check_depth(p, depth);
     int index = add_node(p, p->token, LC_LIST);
     int *next = &p->program->nodes[index].first;
+    // Stored procedures keep semicolon comments as single words in data lists.
+    bool previous_comments = p->lexer.preserve_comments;
+    lexer_set_preserve_comments(&p->lexer, p->proc >= 0);
     advance(p);  // opening bracket
     while (p->token.type != TOKEN_RIGHT_BRACKET) {
         int item;
@@ -254,6 +267,7 @@ static int literal_list(Parser *p, unsigned depth)
         *next = item;
         next = &p->program->nodes[item].next;
     }
+    lexer_set_preserve_comments(&p->lexer, previous_comments);
     advance(p);
     return index;
 }
@@ -388,8 +402,9 @@ static void declare_proc(Parser *p)
     if (find_proc(p->program, proc->name) >= 0)
         fail_at(p, name, "duplicate procedure definition");
     p->program->proc_count++;
-    proc->line = p->line;
-    proc->column = column(p, name);
+    SourcePosition where = position(p, name);
+    proc->line = where.line;
+    proc->column = where.column;
     advance(p);
     while (p->token.type != TOKEN_EOF) {
         if (p->token.type != TOKEN_COLON)
@@ -405,6 +420,66 @@ static void declare_proc(Parser *p)
     }
 }
 
+// Read one logical record for either pass. Use the production lexer so that
+// comments, quoted words and escapes have the same bracket boundaries in
+// declaration discovery and in code generation. Keep physical newlines for
+// lexer whitespace and diagnostics, including on CRLF input.
+static size_t read_record(Parser *p, const char **source, unsigned *lines, size_t *procedure_bytes)
+{
+    size_t used = 0;
+    unsigned depth = 0;
+    Token open = {0};
+    do {
+        const char *start = *source;
+        const char *end = strchr(start, '\n');
+        size_t raw_length = end ? (size_t)(end - start) : strlen(start);
+        size_t length = raw_length;
+        if (length && start[length - 1] == '\r') length--;
+        unsigned row = p->line + *lines;
+        ++*lines;
+        if (length >= REPL_MAX_LINE_LENGTH) {
+            fprintf(p->errors, "%s:%u:%u: source line exceeds native file limit\n",
+                    p->filename, row, (unsigned)REPL_MAX_LINE_LENGTH);
+            longjmp(p->failed, 1);
+        }
+        if (used + length + 1 > sizeof p->buffer) {
+            fprintf(p->errors, "%s:%u:1: procedure exceeds native file limit\n", p->filename, row);
+            longjmp(p->failed, 1);
+        }
+        char *line = p->buffer + used;
+        memcpy(line, start, length);
+        line[length] = '\0';
+        used += length;
+        *source = end ? end + 1 : start + raw_length;
+        if (p->proc < 0) break;
+        Lexer lexer;
+        lexer_init(&lexer, line);
+        Token first = lexer_next_token(&lexer);
+        bool terminator = *lines == 1 && keyword(first, "end");
+        for (Token t = first; t.type != TOKEN_EOF; t = lexer_next_token(&lexer)) {
+            if (t.type == TOKEN_LEFT_BRACKET) {
+                if (depth++ == 0) open = t;
+            } else if (t.type == TOKEN_RIGHT_BRACKET && depth) {
+                depth--;
+            }
+        }
+        // The file host reserves one newline and "end" plus NUL even
+        // when checking the terminator itself. Empty lines inside an
+        // open bracket occupy a byte; empty body records occupy none.
+        size_t stored = terminator ? 0 : length;
+        if (*procedure_bytes + stored + 5 > REPL_MAX_PROC_BUFFER) {
+            fprintf(p->errors, "%s:%u:1: procedure exceeds native file limit\n", p->filename, row);
+            longjmp(p->failed, 1);
+        }
+        if (stored || depth) *procedure_bytes += stored + 1;
+        if (depth) {
+            if (!**source) fail_at(p, open, "unclosed bracket in procedure");
+            p->buffer[used++] = '\n';
+        }
+    } while (depth);
+    return used;
+}
+
 static void scan(Parser *p, const char *source, bool declarations)
 {
     p->proc = -1;
@@ -414,17 +489,8 @@ static void scan(Parser *p, const char *source, bool declarations)
     size_t procedure_bytes = 0;
     p->line = 1;
     while (*source) {
-        const char *end = strchr(source, '\n');
-        size_t length = end ? (size_t)(end - source) : strlen(source);
-        if (length && source[length - 1] == '\r')
-            --length;
-        if (length >= sizeof p->buffer) {
-            fprintf(p->errors, "%s:%u:%zu: source line exceeds native file limit\n",
-                    p->filename, p->line, sizeof p->buffer);
-            longjmp(p->failed, 1);
-        }
-        memcpy(p->buffer, source, length);
-        p->buffer[length] = '\0';
+        unsigned lines = 0;
+        size_t length = read_record(p, &source, &lines, &procedure_bytes);
         lexer_init(&p->lexer, p->buffer);
         advance(p);
         if (keyword(p->token, "to")) {
@@ -434,7 +500,7 @@ static void scan(Parser *p, const char *source, bool declarations)
                 declare_proc(p);
             p->proc = next_proc++;
             next = &p->program->procs[p->proc].body;
-            procedure_bytes = 0;
+            procedure_bytes = length + 1;  // TO title and newline
         } else if (keyword(p->token, "end")) {
             if (p->proc < 0)
                 fail_at(p, p->token, "END outside a procedure");
@@ -452,15 +518,8 @@ static void scan(Parser *p, const char *source, bool declarations)
                     next = &p->program->nodes[*next].next;
             }
         }
-        if (p->proc >= 0) {
-            procedure_bytes += length + 1;
-            if (procedure_bytes + 4 > REPL_MAX_PROC_BUFFER)
-                fail_at(p, p->token, "procedure exceeds native file limit");
-        }
-        if (!end)
-            break;
-        source = end + 1;
-        p->line++;
+        if (!*source) break;
+        p->line += lines;
     }
     if (p->proc >= 0)
         fail_at(p, p->token, "missing END");

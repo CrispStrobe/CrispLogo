@@ -137,6 +137,13 @@ def main():
         ("predicates", (ROOT / "tests/fixtures/compiler/predicates.lgo").read_bytes(),
          (0, b"3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n"
           b"3\n4\ntrue\nfalse\ntrue\nfalse\n", b"")),
+        ("parcel-block", (ROOT / "tests/fixtures/compiler/parcel-block.lgo").read_bytes(),
+         (0, b"1\n2\n3\n4\n7\nDelivery ended.\n", b"")),
+        ("item", (ROOT / "tests/fixtures/compiler/item.lgo").read_bytes(),
+         (0, b"2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n", b"")),
+        ("block-runtime-error", b'to weigh\n  repeat 3 [\n    print repcount\n'
+         b'    if repcount = 2 [\n      print 1 / 0\n    ]\n  ]\nend\nweigh\n',
+         (1, b"1\n2\n", b"program.lgo:5:15: Can't divide by zero in weigh\n")),
         ("semantics", semantics, (0, b"5\n90\n0\n-1\n120\n9\n3\ndone\n", b"")),
         ("runtime-error", b'print "before\nprint 1 / 0\nprint "after\n',
          (1, b"before\n", b"program.lgo:2:9: Can't divide by zero\n")),
@@ -154,6 +161,8 @@ def main():
             expected_native = expected
             if name == "runtime-error":
                 expected_native = (1, b"before\n", b"program.lgo:2: Can't divide by zero\n")
+            elif name == "block-runtime-error":
+                expected_native = (1, b"1\n2\n", b"program.lgo:9: Can't divide by zero in weigh\n")
             elif name == "cancel-restart":
                 expected_native = (0, b"start\ndone\n", b"")
             if observations(native) != expected_native:

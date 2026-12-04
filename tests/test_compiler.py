@@ -205,6 +205,75 @@ class CompilerTests(unittest.TestCase):
             'repeat -1 [print 99]\n',
             "-1\n1\n1\n2\n3\n1\n2\n1\n2\n3\n2\n1\n-1\n1\n2\n")
 
+    def test_parcel_style_procedure_block(self):
+        source = (FIXTURE.parent / "parcel-block.lgo").read_bytes()
+        self.differential(source.replace(b"\n", b"\r\n").rstrip(b"\r\n"),
+                          "1\n2\n3\n4\n7\nDelivery ended.\n")
+
+    def test_packaged_parcel_weight_loop_excerpt(self):
+        archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+        with zipfile.ZipFile(archive) as reviewed:
+            lines = reviewed.read("games/parcel").splitlines(keepends=True)
+        # First nine lines of the shipped game initialize the shelves and
+        # select each parcel with ITEM. Replace its interactive body with
+        # one PRINT, then keep its closing bracket, END and actual call.
+        source = b"".join([*lines[:9], b"    print :weight\n", lines[23], *lines[25:]])
+        self.differential(source,
+                          "Four parcels weigh 2 3 4 5. Balance the two shelves.\n2\n3\n4\n5\n")
+
+    def test_line_breaks_inside_instruction_list_are_whitespace(self):
+        self.differential(
+            'to unpack\n  repeat 1 [\n'
+            '    print sum 4 ; the second input follows the comment\n      -2\n'
+            '    print 3\n      - 2\n'
+            '    print (repcount\n      + 3)\n'
+            '    if true\n      [print [parcel [blue gold]]]\n'
+            '  ]\nend\nunpack\n',
+            "2\n1\n4\nparcel [blue gold]\n")
+
+    def test_multiline_literal_list_in_procedure_keeps_structure_and_keywords(self):
+        self.differential(
+            'to labels\n  localmake "tags [alpha\n    [\n      END\n      to\n'
+            '    ]\n    [\n\n    ]\n    :tag "007\n  ]\n'
+            '  print count :tags\n  print :tags\n'
+            '  print count [\n  ]\nend\nlabels\n',
+            '5\nalpha [END to] [] :tag "007\n0\n')
+
+    def test_comments_in_procedure_data_lists_are_words(self):
+        body = ('localmake "labels [alpha ; lIne ] preserved\n'
+                '    [ ; nested [ x\n      tag\n    ]\n  ]\n'
+                '  print count :labels\n  print :labels\n')
+        source = 'to labels\n  ' + body + '  repeat 1 [ ; ignore this ]\n  ' + body
+        source += '  ]\nend\nlabels\n'
+        self.differential(source, "3\nalpha ; lIne ] preserved [; nested [ x tag]\n" * 2)
+
+    def test_runtime_error_inside_a_multiline_procedure_block(self):
+        source = ('to unpack\n  repeat 2 [\n    print repcount\n'
+                  '    if repcount = 2 [\n      print quotient 8 0\n'
+                  '    ]\n  ]\nend\nunpack\n')
+        result, oracle = self.differential(source, "1\n2\n", status=1)
+        cause = "Can't divide by zero in unpack\n"
+        self.assertEqual(result.stderr, f"{self.source}:5:13: {cause}".encode())
+        self.assertEqual(oracle.stderr, f"{self.source}:9: {cause}".encode())
+
+    def test_bad_multiline_blocks_preserve_source_locations_and_output(self):
+        cases = (
+            ('to visit\n  repeat 2 [\n    if true [\n      run :script\n'
+             '    ]\n  ]\nend\n', 4, 7),
+            ('to visit\n  repeat 1 [\n    print 1\nend\n'
+             'to another\nprint 2\nend\n', 2, 12),
+            ('to visit\n  repeat 1 [\n    print 1\n  ] ]\nend\n', 4, 5),
+            ('to visit\n  repeat 1 [\n' + ' ' * 256 + '\n  ]\nend\n', 3, 256),
+            # A complete statement still ends at its physical line. A missing
+            # input outside the block cannot be taken from the following line.
+            ('to visit\n  repeat 1 [\n    print 1\n  ] print\n42\nend\n',
+             4, None),
+            ('repeat 1 [\n  print 1\n]\n', 1, None),
+        )
+        for source, line, column in cases:
+            with self.subTest(source=source):
+                self.refusal(source, line, column)
+
     def test_word_spelling_coercion_and_number_format(self):
         self.differential(
             'print "MiXeD\nprint "007\nprint sum "007 2\nprint 1 = 2\n'
@@ -234,6 +303,38 @@ class CompilerTests(unittest.TestCase):
         self.assertEqual((result.returncode, result.stdout), (1, b""))
         self.assertEqual(result.stderr,
                          f"{self.source}:3:12: Too many nested operations in depth.p\n".encode())
+
+    def test_stored_procedure_capacity_at_closing_end(self):
+        # The file host reserves five bytes at END. Empty lines outside the
+        # REPEAT do not occupy procedure storage, while one inside costs a byte.
+        body = "to bounded\nrepeat 1 [\nprint 7\n]\n"
+        lines, remainder = divmod(4091 - len(body), 255)
+        body += (";" + "x" * 253 + "\n") * lines + ";" + "x" * (remainder - 2) + "\n"
+        self.assertEqual(len(body), 4091)
+        for outside in ("", "\n\n\n"):
+            with self.subTest(outside=len(outside)):
+                valid = body.replace("to bounded\n", "to bounded\n" + outside) + "end\nbounded\n"
+                self.source.write_text(valid)
+                oracle = execute([ORACLE, self.source], self.cwd)
+                self.assertEqual((oracle.returncode, oracle.stdout, oracle.stderr), (0, b"7\n", b""))
+                compiled = self.compile_logo()
+                self.assertEqual(compiled.returncode, 0, compiled.stderr)
+                saved = self.generated.read_bytes()
+                executable = self.moved / "capacity"
+                self.build(self.generated, executable)
+
+                invalid = valid.replace("repeat 1 [\n", "repeat 1 [\n\n")
+                self.source.write_text(invalid)
+                oracle = execute([ORACLE, self.source], self.cwd)
+                end_line = invalid.splitlines().index("end") + 1
+                self.assertEqual((oracle.returncode, oracle.stdout), (1, b""))
+                self.assertEqual(oracle.stderr, f"{self.source}:{end_line}: Procedure too long\n".encode())
+                refused = self.compile_logo()
+                self.assertNotEqual(refused.returncode, 0)
+                self.assertIn(f"{self.source}:{end_line}:".encode(), refused.stderr)
+                self.assertEqual(self.generated.read_bytes(), saved)
+                prior = execute([executable], self.moved)
+                self.assertEqual((prior.returncode, prior.stdout, prior.stderr), (0, b"7\n", b""))
 
     def test_legal_255_byte_source_line(self):
         source = b"print" + b" " * 248 + b"42"
@@ -414,6 +515,60 @@ int main(void) {
                 self.build(adapter, exe)
                 result = execute([exe], self.moved)
                 self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+
+    def test_item_accepts_list_word_and_numeric_inputs(self):
+        self.differential((FIXTURE.parent / "item.lgo").read_bytes(),
+                          "2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n")
+
+    def test_item_input_and_boundary_errors(self):
+        cases = (
+            ('"zero "blue', "ItEm doesn't like zero as input"),
+            ('[] [a b]', "ItEm doesn't like [] as input"),
+            ('0.9 [a]', "ItEm doesn't like 0.9 as input"),
+            ('-1 "blue', "ItEm doesn't like -1 as input"),
+            ('1 []', "Too few items in []"),
+            ('3 [a b]', "Too few items in []"),
+            ('3 "AB', "Too few items in AB"),
+            ('3 12', "Too few items in 12"),
+            ('1 "', "Too few items in "),
+            ('1 :unset', "ItEm doesn't like  as input"),
+        )
+        for inputs, cause in cases:
+            with self.subTest(inputs=inputs):
+                source = f'to probe\nlocal "unset\n  print ItEm {inputs}\nend\nprobe\n'
+                result, oracle = self.differential(source, "", status=1)
+                self.assertEqual(oracle.stderr, f"{self.source}:5: {cause} in probe\n".encode())
+                self.assertEqual(result.stderr, f"{self.source}:3:9: {cause} in probe\n".encode())
+
+    def test_item_preserves_large_n_words_until_numeric_conversion(self):
+        # ITEM may return data that would overflow the interpreter's signed
+        # exponent accumulator only if a later reporter coerces it to a number.
+        setup = 'make "label item 1 [1n2147483648]\n'
+        self.differential(setup + 'print :label\nprint equal? :label [x]\n',
+                          "1n2147483648\nfalse\n")
+        for expression in ("number? :label", "equal? :label 0", "sum :label 0"):
+            with self.subTest(expression=expression):
+                self.source.write_text(setup + f'  print {expression}\n')
+                generated = self.generate()
+                executable = self.moved / "program"
+                self.build(generated, executable)
+                result = execute([executable], self.moved)
+                self.assertEqual((result.returncode, result.stdout), (1, b""))
+                self.assertEqual(result.stderr,
+                                 f"{self.source}:2:9: N exponent outside native integer range\n".encode())
+
+    def test_item_refuses_indices_outside_compiled_integer_range(self):
+        # The interpreter's direct float-to-int cast has no portable result here.
+        for index in ("2147483648", "product 1e35 1e35"):
+            with self.subTest(index=index):
+                self.source.write_text(f'print item {index} "blue\n')
+                generated = self.generate()
+                executable = self.moved / "program"
+                self.build(generated, executable)
+                result = execute([executable], self.moved)
+                self.assertEqual((result.returncode, result.stdout), (1, b""))
+                self.assertEqual(result.stderr,
+                                 f"{self.source}:1:7: ITEM index outside compiled integer range\n".encode())
 
 
 if __name__ == "__main__":
