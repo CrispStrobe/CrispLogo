@@ -65,7 +65,7 @@ class CompilerTests(unittest.TestCase):
         else:
             self.assertEqual(result.stderr, oracle.stderr)
             self.assertEqual(result.stderr, b"")
-        return result
+        return result, oracle
 
     def refusal(self, source, line, column=None):
         self.source.write_bytes(source.encode() if isinstance(source, str) else source)
@@ -104,6 +104,12 @@ class CompilerTests(unittest.TestCase):
             'make "x 9\nouter.p 4\nprint :x\n',
             "\n5\n9\n")
 
+    def test_make_global_from_uninitialized_local(self):
+        self.differential(
+            'to copy.blank\nlocal "temporary\nmake "saved :temporary\nend\n'
+            'copy.blank\nprint :saved\nprint "continued\n',
+            "\ncontinued\n")
+
     def test_nested_repeat_scope_and_return(self):
         self.differential(
             'to relay\noutput repcount\nend\n'
@@ -119,23 +125,67 @@ class CompilerTests(unittest.TestCase):
             'print 1 / 8\nprint 1.234567\nprint -0\n',
             "MiXeD\n007\n9\nfalse\n0.125\n1.23456\n0\n")
 
+    def test_comparison_distinguishes_numbers_from_numeric_words(self):
+        self.differential(
+            'print "a = "A\nprint "007 = "7\nprint "007 = 7\n'
+            'print 7 = "007\nprint "1x = 1\nprint "03 < "06\n'
+            'if true [print "yes]\nif false [print "no]\n',
+            "true\nfalse\ntrue\ntrue\nfalse\ntrue\nyes\n")
+
+    def test_recursion_budget(self):
+        procedure = ('to depth.p :n\nif :n < 1 [output 0]\n'
+                     'output 1 + depth.p (:n - 1)\nend\n')
+        self.differential(procedure + "print depth.p 31\n", "31\n")
+        # At n=32 the interpreter uses 33 live calls successfully. The
+        # compiler explicitly bounds its native application profile at 32.
+        self.source.write_text(procedure + "print depth.p 32\n", encoding="ascii")
+        oracle = execute([ORACLE, self.source], self.cwd)
+        self.assertEqual((oracle.returncode, oracle.stdout, oracle.stderr), (0, b"32\n", b""))
+        moved_c = self.generate()
+        exe = self.moved / "bounded"
+        self.build(moved_c, exe)
+        result = execute([exe], self.moved)
+        self.assertEqual((result.returncode, result.stdout), (1, b""))
+        self.assertEqual(result.stderr,
+                         f"{self.source}:3:12: Too many nested operations in depth.p\n".encode())
+
     def test_legal_255_byte_source_line(self):
         source = b"print" + b" " * 248 + b"42"
         self.assertEqual(len(source), 255)
         self.differential(source + b"\r\n", "42\n")
 
-    def test_runtime_failures_preserve_prior_output(self):
+    def test_runtime_failures_preserve_prior_output_and_cause(self):
+        # The batch oracle names the active top-level instruction. The generated
+        # program can additionally name the procedure body and operator column.
+        divide = "Can't divide by zero"
         cases = (
-            ('', 'print 1 / 0'),
-            ('', 'print :missing'),
-            ('', 'print sum "x 1'),
-            ('to silent.p\nstop\nend\n', 'print silent.p'),
-            ('to report.p\noutput 8\nend\n', 'report.p'),
+            ("", "print 1 / 0", "before\n", 2, 2, 9, divide, divide),
+            ("", "print :missing", "before\n", 2, 2, 7,
+             "missing has no value", "missing has no value"),
+            ("", 'print sum "x 1', "before\n", 2, 2, 7,
+             "sum doesn't like x as input", "sum doesn't like x as input"),
+            ("to silent.p\nstop\nend\n", "print silent.p", "before\n", 5, 5, 7,
+             "Not enough inputs to print", "silent.p didn't output"),
+            ("to report.p\noutput 8\nend\n", "report.p", "before\n", 5, 5, 1,
+             "I don't know what to do with 8", "I don't know what to do with 8"),
+            ('to outer.p\nprint "entered\n  print quotient 3 0\nend\n', 'outer.p',
+             "before\nentered\n", 6, 3, 9, divide + " in outer.p", divide + " in outer.p"),
         )
-        for definition, bad in cases:
+        for definition, bad, prefix, batch_line, line, col, batch_cause, cause in cases:
             with self.subTest(bad=bad):
-                self.differential(definition + 'print "before\n' + bad +
-                                  '\nprint "after\n', "before\n", status=1)
+                source = definition + 'print "before\n' + bad + '\nprint "after\n'
+                result, oracle = self.differential(source, prefix, status=1)
+                self.assertEqual(result.stderr, f"{self.source}:{line}:{col}: {cause}\n".encode())
+                self.assertEqual(oracle.stderr, f"{self.source}:{batch_line}: {batch_cause}\n".encode())
+
+    def test_unary_minus_on_procedure_call(self):
+        definition = 'to zoo\noutput 2\nend\n'
+        self.differential(definition + 'print -zoo\n', "-2\n")
+        in_procedure = definition + 'to test.me\nprint -zoo\nend\ntest.me\n'
+        self.source.write_text(in_procedure, encoding="ascii")
+        oracle = execute([ORACLE, self.source], self.cwd)
+        self.assertEqual((oracle.stdout, oracle.stderr, oracle.returncode), (b"2\n", b"", 0))
+        self.refusal(in_procedure, 5, 7)
 
     def test_dynamic_run_and_unsupported_syntax_refused_atomically(self):
         cases = (
@@ -160,7 +210,13 @@ class CompilerTests(unittest.TestCase):
         self.source.write_text(source, encoding="ascii")
         result = execute([ORACLE, self.source], self.cwd)
         self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b"8\n", b""))
-        self.refusal(source, 5, None)
+        self.refusal(source, 5, 1)
+        final_if = source.replace("inspect.p 0\nend", "if true [inspect.p 0]\nend")
+        self.refusal(final_if, 5, 10)
+        followed = source.replace("inspect.p 0\nend", "inspect.p 0\nprint :n\nend")
+        self.differential(followed, "77\n1\n")
+        in_repeat = source.replace("inspect.p 0\nend", "repeat 1 [inspect.p 0]\nend")
+        self.differential(in_repeat, "77\n")
 
     def test_output_cannot_alias_input(self):
         original = b'print 42\n'

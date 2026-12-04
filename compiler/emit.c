@@ -280,8 +280,20 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
     string_literal(out, filename);
     fputs(", .line = 1, .column = 1, .pen_down = true };\n", out);
     line(&e, "LgRun *run = &state;");
-    line(&e, "LgBinding globals[LG_MAX_GLOBALS];");
-    line(&e, "LgFrame root = { NULL, globals, 0, LG_MAX_GLOBALS, 0, NULL };");
+    // Every global cell originates at a literal MAKE or LOCAL site. The
+    // static site count bounds the workspace even across repeated calls.
+    int global_sites = 0;
+    for (int i = 1; i <= program->node_count; i++) {
+        LcOp op = program->nodes[i].op;
+        if (op == LC_MAKE || op == LC_LOCAL) global_sites++;
+    }
+    if (global_sites) {
+        line(&e, "LgBinding globals[%d < LG_MAX_GLOBALS ? %d : LG_MAX_GLOBALS];",
+             global_sites, global_sites);
+        line(&e, "LgFrame root = { NULL, globals, 0, sizeof globals / sizeof globals[0], 0, NULL };");
+    } else {
+        line(&e, "LgFrame root = { NULL, NULL, 0, 0, 0, NULL };");
+    }
     line(&e, "LgFrame *frame = &root;");
     line(&e, "const int repcount = -1;");
     line(&e, "(void)frame;");

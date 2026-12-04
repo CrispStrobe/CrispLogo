@@ -164,8 +164,8 @@ static int call(Parser *p, bool command, unsigned depth, bool tail)
         callee = find_proc(p->program, name);
         if (callee < 0)
             fail_at(p, token, "unsupported or unknown procedure");
-        if (callee == p->proc && (command || tail))
-            fail_at(p, token, "direct self-call in command or OUTPUT tail position is outside the compiler pilot");
+        if (callee == p->proc && tail)
+            fail_at(p, token, "direct self-call in OUTPUT tail position is outside the compiler pilot");
         op = LC_CALL;
         arity = p->program->procs[callee].arity;
     }
@@ -405,19 +405,23 @@ static void scan(Parser *p, const char *source, bool declarations)
 // recursive emitter. Also detect the interpreter's deferred-unary case: in a
 // procedure, a user call can yield to the evaluator before negation takes
 // place. Such an input would produce different native and compiled values.
-static bool validate_tree(Parser *p, int id, unsigned depth, bool in_procedure)
+static bool validate_tree(Parser *p, int id, unsigned depth, int proc, bool tail_list)
 {
     bool has_call = false;
     while (id) {
         const LcNode *n = &p->program->nodes[id];
         const char *error = NULL;
+        bool last = tail_list && !n->next;
         if (depth > LC_MAX_DEPTH) {
             error = "compiler nesting limit exceeded";
+        } else if (last && n->op == LC_CALL && n->proc == proc) {
+            error = "self-call in command tail position is outside the compiler pilot";
         } else {
-            bool input_calls = validate_tree(p, n->first, depth + 1, in_procedure);
-            if (in_procedure && n->op == LC_NEG && input_calls)
+            bool input_calls = validate_tree(p, n->first, depth + 1, proc, false);
+            if (proc >= 0 && n->op == LC_NEG && input_calls)
                 error = "unary minus with a user procedure input is outside the compiler pilot";
-            validate_tree(p, n->body, depth + 1, in_procedure);
+            // Only a final IF forwards its enclosing command's tail position.
+            validate_tree(p, n->body, depth + 1, proc, last && n->op == LC_IF);
             if (input_calls || n->op == LC_CALL)
                 has_call = true;
         }
@@ -438,8 +442,8 @@ bool lc_parse(LcProgram *program, const char *source, const char *filename, FILE
     primitives_init();
     scan(&p, source, true);
     scan(&p, source, false);
-    validate_tree(&p, program->main_body, 0, false);
+    validate_tree(&p, program->main_body, 0, -1, false);
     for (int i = 0; i < program->proc_count; ++i)
-        validate_tree(&p, program->procs[i].body, 0, true);
+        validate_tree(&p, program->procs[i].body, 0, i, true);
     return true;
 }
