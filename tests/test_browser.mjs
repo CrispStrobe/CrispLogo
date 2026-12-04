@@ -84,6 +84,9 @@ async function exercise({mode, limits = {}}) {
         const error = await run(source);
         check(error.result.status === 'error' && error.stdout === '' && error.stderr.length > 0, 'source error must be explicit and fail fast');
       }
+      const missingName = await run('print 7\nto\nend\npo "end\n');
+      check(missingName.result.status === 'error' && missingName.stdout === '7\n' &&
+        missingName.stderr.includes(':2: Not enough inputs to to'), 'bare TO must fail on its title line');
       check((await run('print 9\n')).stdout === '9\n', 'successful recovery after errors');
     } else if (mode === 'input-storage') {
       const options = {input: 'original\n'};

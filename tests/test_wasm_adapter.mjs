@@ -116,6 +116,17 @@ test('native source errors fail fast, then a later run succeeds', async t => {
   assert.equal(h.run('print 9').stdout, '9\n');
 });
 
+test('bare TO fails on the title line and the next WASM run accepts a definition', async t => {
+  const h = await host(t);
+  const rejected = h.run('print 7\nto\nend\npo "end\n');
+  assert.equal(rejected.result.status, 1);
+  assert.equal(rejected.stdout, '7\n');
+  assert.match(rejected.stderr, /:2: Not enough inputs to to\n/);
+  const recovered = h.run('to twice :x\noutput :x * 2\nend\nprint twice 21\n');
+  assert.equal(recovered.result.status, 0);
+  assert.equal(recovered.stdout, '42\n');
+});
+
 test('native square edges and pen-up gap have independent coordinates', async t => {
   const h = await host(t);
   const square = h.run('repeat 4 [forward 40 right 90]\n');

@@ -183,6 +183,28 @@ print :x
             with self.subTest(source=source):
                 self.failure(self.run_logo("--batch", source=source))
 
+    def test_missing_procedure_name_fails_on_its_own_line(self):
+        for header, tail in [("to", 'end\npo "end\n'),
+                             ("  To \t; missing name", "nextline\nend\n"),
+                             ("TO\t", ""),
+                             ("to", "x" * 256 + "\n")]:
+            with self.subTest(header=header, tail=tail[:12]):
+                source = "print 7\r\n" + header + "\r\n" + tail
+                result = self.run_logo(self.write_source(source, "bad-title.logo"))
+                self.failure(result, stdout=b"7\n")
+                self.assertIn(b"bad-title.logo:2: Not enough inputs to to", result.stderr)
+
+    def test_repl_recovers_immediately_after_missing_procedure_name(self):
+        source = 'to\nto twice :x\noutput :x * 2\nend\nprint twice 21\nprint defined? "end\n'
+        result = self.run_logo(source=source)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.stderr, b"")
+        self.assertIn(b"Not enough inputs to to\n", result.stdout)
+        self.assertTrue(result.stdout.endswith(b"twice defined\n42\nfalse\n"), result.stdout)
+
+    def test_explicit_procedure_name_end_is_still_a_word(self):
+        self.success(self.run_logo("--eval", "to end print 13 end\nend\n"), "13\n")
+
     def test_unmatched_delimiters_fail(self):
         for source in ["print ]", "print )", "print [one]]"]:
             with self.subTest(source=source):
