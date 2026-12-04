@@ -101,6 +101,15 @@ test('actual WASM arithmetic, serial IDs and fresh language state', async t => {
   assert.equal(b.result.inputLimit, false);
 });
 
+test('compiler design semantics on the actual WASM interpreter', async t => {
+  const source = await readFile(new URL('fixtures/compiler/semantics.lgo', import.meta.url), 'utf8');
+  const h = await host(t);
+  const run = h.run(source);
+  assert.equal(run.result.status, 0);
+  assert.equal(run.stderr, '');
+  assert.equal(run.stdout, '5\n90\n0\n-1\n120\n9\n3\ndone\n');
+});
+
 test('native source errors fail fast, then a later run succeeds', async t => {
   const h = await host(t);
   for (const source of [

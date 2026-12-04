@@ -1,0 +1,37 @@
+; Original compiler design fixture. Copyright 2026 Pico Logo fork contributors. MIT.
+
+to bump
+  make "n sum :n 1
+end
+
+to caller :n
+  bump
+  print :n
+end
+
+to tally.next
+  make "n sum :n 1
+  output :n
+end
+
+to factorial.demo :n
+  if :n < 2 [output 1]
+  output :n * factorial.demo (:n - 1)
+end
+
+to capped :n
+  if :n < 1 [stop]
+  print :n
+end
+
+make "n 90
+caller 4
+print :n
+print difference sum 16777216 1 16777216
+make "n 0
+print difference tally.next tally.next
+print factorial.demo 5
+print sum "007 2
+capped 0
+capped 3
+print "done

@@ -48,6 +48,10 @@ class HostCliTests(unittest.TestCase):
         path.write_bytes(text.encode() if isinstance(text, str) else text)
         return path
 
+    def test_compiler_design_semantics_on_native_interpreter(self):
+        source = ROOT / "tests/fixtures/compiler/semantics.lgo"
+        self.success(self.run_logo(source), "5\n90\n0\n-1\n120\n9\n3\ndone\n")
+
     def test_curated_startup_loads_alongside_builtin_sort(self):
         self.write_source((ROOT / "logo/startup").read_bytes(), "startup")
         source = (
@@ -60,6 +64,19 @@ class HostCliTests(unittest.TestCase):
         )
         self.success(self.run_logo("--eval", source),
                      "true\nfalse\n[a b c]\n[blue green red]\n[1 2 9]\n")
+
+    def test_load_physical_line_limit(self):
+        for ending in (b"\n", b"\r\n", b""):
+            with self.subTest(ending=ending):
+                line = b"print" + b" " * 246 + b"2345"
+                self.assertEqual(len(line), 255)
+                self.write_source(line + ending, "limit.lgo")
+                self.success(self.run_logo("--eval", 'load "limit.lgo'), "2345\n")
+
+                self.write_source(b" " + line + ending, "limit.lgo")
+                result = self.run_logo("--eval", 'load "limit.lgo')
+                self.failure(result)
+                self.assertIn(b"Source line too long", result.stderr)
 
     def test_parcel_example(self):
         game = ROOT / "logo/games/parcel"

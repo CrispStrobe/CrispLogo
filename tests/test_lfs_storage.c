@@ -7,7 +7,7 @@
 //  natively (no flash hardware).
 //
 
-#include "unity.h"
+#include "test_scaffold.h"
 #include "devices/lfs_storage.h"
 #include "devices/storage.h"
 #include "devices/stream.h"
@@ -118,6 +118,31 @@ static void test_write_then_read_back(void)
     TEST_ASSERT_EQUAL_STRING("Hello, Logo!", buf);
     s->ops->close(s);
     free(s);
+}
+
+// LittleFS consumes the line terminator inside read_line, unlike host files.
+static void test_load_checks_content_length_on_littlefs(void)
+{
+    test_scaffold_setUp();
+    logo_io_init(&mock_io, &mock_console, &storage, NULL);
+    primitives_set_io(&mock_io);
+
+    char source[280];
+    TEST_ASSERT_EQUAL(257, snprintf(source, sizeof(source), "make \"value %243s\r\n", "2345"));
+    write_file("/valid", source);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("load \"/valid").status);
+    Value value;
+    TEST_ASSERT_TRUE(var_get("value", &value));
+    TEST_ASSERT_EQUAL_FLOAT(2345.0, value.as.number);
+
+    TEST_ASSERT_EQUAL(258, snprintf(source, sizeof(source), "make \"value %244s\r\n", "1234"));
+    write_file("/long", source);
+    Result r = run_string("load \"/long");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_SOURCE_LINE_TOO_LONG, result_get_error_code(r));
+    TEST_ASSERT_TRUE(var_get("value", &value));
+    TEST_ASSERT_EQUAL_FLOAT(2345.0, value.as.number);
+    test_scaffold_tearDown();
 }
 
 // `save` writes many small chunks in one open session, then closes, then a
@@ -456,6 +481,7 @@ int main(void)
     RUN_TEST(test_file_exists_and_size);
     RUN_TEST(test_read_and_write_positions_independent);
     RUN_TEST(test_read_line);
+    RUN_TEST(test_load_checks_content_length_on_littlefs);
     RUN_TEST(test_delete_and_rename);
     RUN_TEST(test_dir_create_exists_delete);
     RUN_TEST(test_dir_delete_nonempty_fails);

@@ -82,7 +82,10 @@ semantics. No concurrent or reentrant session API is claimed.
 The batch reader uses the existing 255-byte physical-line limit (excluding
 LF/CRLF) and 4096-byte multiline/procedure buffer capacity, including the
 terminator and procedure-closing reserve. Long source must be split across
-appropriate physical lines; increasing limits is separate work.
+appropriate physical lines. Logo's `LOAD` applies the same 255-byte limit.
+An oversized line raises Logo error 73 (`Source line too long`) before any
+part of that line runs. Earlier complete instructions have already run.
+An unfinished replacement definition leaves the previous definition available.
 
 Embedded NUL, too-long input, read failures, unmatched delimiters and EOF
 inside an unfinished procedure/list/parenthesized expression fail explicitly.

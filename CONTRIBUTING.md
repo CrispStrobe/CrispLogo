@@ -157,9 +157,21 @@ same list for agent sessions.
   [`reference/Pico_Logo_Reference.md`](reference/Pico_Logo_Reference.md); a
   change to behaviour is a change to that manual too.
 
-CI runs the unit tests, the end-to-end scripts and a reference link check on
-every pull request. The three firmware builds and the standalone browser
-qualification run on `main`, and on a pull request labelled `ci:firmware`,
-`ci:browser` or `ci:full`: the runner pool is shared across all CrispStrobe
-repositories, so add a label when your change needs that evidence before
-merge. Push in batches, and fold small related PRs into one.
+## Continuous integration
+
+For changes to code and build inputs, CI runs the host tests and package checks
+on pull requests and pushes to `main`. The reference manual is compiled into
+HELP, and third-party notices are included in packages. Changes under
+`reference/` or `third_party/` therefore count as build inputs. The host job
+also checks changes to the pinned example-source ZIP used for byte comparison.
+Ordinary Markdown and other files under `docs/` skip these builds. A separate
+workflow checks reference anchors when the manual, checker or its workflow changes.
+
+Firmware and browser qualification run automatically on matching pushes to
+`main`. On a pull request with matching files, use `ci:firmware` for all three
+boards, `ci:browser` for the standalone browser, or `ci:full` for both. Adding a
+label starts its selected jobs without interrupting an existing code run. To
+qualify a documentation-only branch or repeat qualification on a chosen ref,
+use **Run workflow** in **CI** (host and firmware) or **Standalone browser
+qualification**. Push in batches and fold small related PRs into one so the
+shared runner pool stays available.

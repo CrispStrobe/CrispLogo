@@ -51,6 +51,15 @@ P17; recorded so the tripwire change points here and not at the game.
 
 ### B92 — Several nested user-procedure calls in one expression fail, while primitives nest fine
 
+**Retest, 4 December 2026.** On Linux x86-64 at `a46f520`, 1,286
+independently generated programs with one to twelve reporter calls, user
+procedures or `item`, and combinations of `foreach`, `for` and `repeat`
+produced the expected field values. A further 80 checks through direct
+execution and `load` covered rows of up to 256 elements. A 260-byte physical
+line through `load` did reproduce a truncated procedure name even with one
+call. B118 below covers that mechanism. The original failing input and its
+physical line lengths are unknown, so B92 remains open.
+
 Found writing [P17](roadmap.md#p17--dungeons-of-daggorath-design-first)
 M5's save format, which builds a chunk line from eight field values: eight
 nested `(dagg.snap.at :f N)` calls in one `sentence` answers `I don't know
@@ -253,6 +262,7 @@ pixels twice and speckle the line. Thick reverse drawing is therefore left at
 |---|---|---|---|---|
 | 2026-12-04 | A parenthesized zero-input reporter loses its left operand across a nested call (B90) | interpreter | Grouped infix expressions now use the resumable parser. | [Qualification](qualification/2026-12-04-grouped-infix.md) |
 | 2026-12-04 | A word used as a `FOR` start, limit or step fails before the body (B117) | control flow | Evaluate word and list bounds in the caller's scope. A reporter supplies one numeric result before iteration. The unchanged PLE triples program reproduces the defect with a nested loop limit. See the [fixtures](../tests/fixtures/ple/README.md) and [regressions](../tests/test_primitives_control_flow.c). | |
+| 2026-12-04 | `LOAD` splits a source line in the middle of a value or procedure name (B118) | file loader | Reject a physical source line longer than 255 bytes before executing it or installing its enclosing procedure. The earlier loader could silently print 234 for 2345 and report success. A legal 255-byte line works with LF, CRLF and EOF. | [#18](https://github.com/CrispStrobe/pico-logo/pull/18) |
 | 2026-12-04 | A bare `to` title takes its name from the next line (B110) | procedure parser | The shared title parser requires a word on the opening line. The REPL, editor, loader and batch reader check it before collecting a body. See [B110](#b110--a-bare-to-line-can-take-end-as-the-procedure-name). | |
 | 2026-12-03 | Strict-C11 WASM build fails on undeclared `strcasecmp` and nonstandard `M_PI` (B114) | portability | Include `<strings.h>` at the existing comparison uses and replace the extension constant with the identical rounded float value. Two real Emscripten builds fail before these fixes; the corrected module passes its actual execution suite. | [CL03 browser guide](BROWSER-HARNESS.md) |
 | 2026-12-03 | Browser callback failures can retain a failed worker or stop its replacement (B115) | browser ownership | Retire workers after a fatal result and apply callback exceptions only to their captured active run/worker. Independent regressions fail on both preceding implementations and pass after the ownership checks. | [Lifecycle tests](../tests/test_browser_session.mjs) |

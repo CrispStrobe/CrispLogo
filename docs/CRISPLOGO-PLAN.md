@@ -197,6 +197,8 @@ compilation.
 
 ### CL10 / CL11 — Compiler experiments (P2; design gate)
 
+The [compiler design proposal](LOGO-COMPILER.md) specifies the first shared
+frontend experiment and how to check it against the existing interpreter.
 CL10 explores Logo-to-JavaScript; CL11 explores Logo-to-C99. Specify an initial
 subset before implementing either backend: procedures, locals/dynamic name
 resolution, numeric behavior, strings/lists, control flow and host calls.
