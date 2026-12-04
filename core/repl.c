@@ -164,10 +164,17 @@ bool repl_line_is_end(const char *line)
 // brackets or parentheses. Requiring it to be last is what keeps `pr [the end]`
 // and `pr "end` from closing the definition, and it guarantees that closing one
 // never discards anything else on the line.
-int repl_find_end_token(const char *line)
+static int find_definition_end(const char *line, bool title)
 {
     Lexer lexer;
     lexer_init(&lexer, line);
+    if (title)
+    {
+        // In "to end", the word END occupies the name slot. Only a later
+        // token can close the definition, including in "to end end".
+        lexer_next_token(&lexer);
+        lexer_next_token(&lexer);
+    }
 
     int depth = 0;
     const char *found = NULL;
@@ -187,10 +194,15 @@ int repl_find_end_token(const char *line)
     return found ? (int)(found - line) : -1;
 }
 
+int repl_find_end_token(const char *line)
+{
+    return find_definition_end(line, repl_line_starts_with_to(line));
+}
+
 ProcDefStatus repl_proc_def_append(char *buffer, size_t capacity, size_t *len,
                                    const char *line)
 {
-    int end_offset = repl_find_end_token(line);
+    int end_offset = find_definition_end(line, *len == 0);
     size_t body_len = (end_offset >= 0) ? (size_t)end_offset : strlen(line);
 
     // Whitespace sitting in front of an inline `end` is not a body line
@@ -489,8 +501,16 @@ Result repl_run(ReplState *state)
         }
 
         // Handle procedure definitions (if enabled)
-        if ((state->flags & REPL_FLAG_ALLOW_PROC_DEF) && !state->in_procedure_def && repl_line_starts_with_to(state->line))
+        if ((state->flags & REPL_FLAG_ALLOW_PROC_DEF) && !state->in_procedure_def &&
+            state->bracket_depth == 0 && repl_line_starts_with_to(state->line))
         {
+            Result title = proc_validate_title(state->line);
+            if (title.status == RESULT_ERROR)
+            {
+                logo_io_write_error_line(state->io, error_format(title));
+                continue;
+            }
+
             // Extract procedure name and check if it's a primitive
             char name_buf[64];
             const char *proc_name = repl_extract_proc_name(state->line, name_buf, sizeof(name_buf));

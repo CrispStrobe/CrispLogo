@@ -203,15 +203,21 @@ static Result run_editor_and_process(Evaluator *eval, char *buffer)
             char saved = *line_end;
             *line_end = '\0';
             
-            if (!in_procedure_def && repl_line_starts_with_to(line_start))
+            Result title = result_none();
+            if (!in_procedure_def && bracket_depth == 0 && repl_line_starts_with_to(line_start))
             {
                 // Start collecting the definition. The "to" line goes through
                 // the same append as the rest, since it may close it too.
-                in_procedure_def = true;
+                title = proc_validate_title(line_start);
+                in_procedure_def = title.status != RESULT_ERROR;
                 proc_len = 0;
             }
 
-            if (in_procedure_def)
+            if (title.status == RESULT_ERROR)
+            {
+                logo_io_write_line(io, error_format(title));
+            }
+            else if (in_procedure_def)
             {
                 ProcDefStatus status = repl_proc_def_append(proc_buffer, editor_proc_buffer_size,
                                                             &proc_len, line_start);
