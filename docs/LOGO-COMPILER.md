@@ -48,6 +48,7 @@ programs. A turtle command requires a drawing callback.
 | Variables | `:name`, literal-name `MAKE`, `LOCAL` and `LOCALMAKE`. The initializer of `LOCALMAKE` evaluates in the existing environment before declaring the local. A procedure can read or update the nearest binding in a caller. Globals and locals preserve their different initial binding behavior. |
 | Values | Finite decimal literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
 | Literal lists | Empty and nested lists are immutable values. In a procedure, a literal list may span physical lines. They can be passed, returned, stored in variables, printed and compared structurally. Within a list, `007`, `:name` and `"word` retain their exact spelling. |
+| Computed lists | `LIST` retains each input as one element. `SENTENCE` (alias `SE`) splices each list input one level. Both take two inputs by default and zero through sixteen in parentheses. Inputs evaluate in order. Numeric inputs become words in their printed Logo spelling. |
 | Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus within the limits below, grouped expressions and `REPCOUNT`. |
 | Predicates and counts | `EQUAL?`, `NOTEQUAL?`, `EMPTY?`, `LIST?`, `WORD?` and `NUMBER?` also accept the corresponding names ending in `P`. `COUNT` counts immediate list elements or the characters of a word. A number is counted using its printed Logo spelling. |
 | Indexing | `ITEM index object` selects a one-based list element or one character of a word. Nested lists and the spelling of words such as `003` survive selection. A numeric object supplies its printed spelling. The interpreter truncates a representable fractional index toward zero. |
@@ -63,7 +64,7 @@ line. In a stored data list, a semicolon comment counts as one word and
 retains its spaces. In an executable block it comments out the rest of the
 line. Use single-line instructions at file scope and keep a grouped expression
 on one line unless it is already inside an open bracket. The frontend rejects
-computed instruction lists, list construction and mutation primitives, `RUN`, workspace mutation,
+computed instruction lists, destructive list operations, `RUN`, workspace mutation,
 file loading, optional inputs, general explicit-arity calls, escaped words and
 bare N-exponent literals. The interpreter can execute the broader dialect.
 `logoc` reports the authored filename, one-based line and byte column for
@@ -117,8 +118,15 @@ print [007 [a b] :message]
 This prints `Hello from Pico Logo` and then `007 [a b] :message`. The nested
 brackets survive, the leading zeroes survive, and the colon inside the data
 list is literal. In `REPEAT 2 [print :message]` the bracketed instruction
-body is compiled as code. List storage lives for the lifetime of the generated
-program, so returning a literal list from a procedure leaves its elements valid.
+body is compiled as code. Literal lists have static storage. Computed lists and their
+formatted numeric words live in a per-run heap. A procedure may return a list, and a
+caller may retain a selected element after replacing the original binding. The
+heap budget defaults to 1 MiB including block headers and can be set at C build
+time with `-DLOGO_LIST_HEAP_BYTES=8192`, for example. Computed lists have at most
+64 levels. An explicit call in a stored procedure occupies one of eight shared
+staging slots while its inputs evaluate. A user procedure used as an input must
+return a value. The [qualification](qualification/2026-12-04-compiler-lists.md) records
+the file interpreter’s special handling of a missing value at file scope.
 
 ## Embedding generated code
 
@@ -353,19 +361,12 @@ fixture prompts for a length and draws multiple squares from that input.
 
 ## Next shipped-program acceptance
 
-The parcel game's first remaining diagnostic is the parenthesized `SENTENCE`
-at line 10, byte column 12. Its three inputs are a literal list, the weight
-selected by `ITEM`, and another literal list. The next milestone is a
-computed list whose elements survive return from a procedure and assignment
-to a variable. Cover default and explicit arities, one-level splicing,
-nested lists, numeric spelling, empty inputs, and left-to-right evaluation.
-Compare printing, `COUNT`, `ITEM` and equality on the result with the file
-interpreter. Give computed storage an explicit, tested bound.
-
-Later instructions need `READWORD`, `LOWERCASE`, `NOT`, `MEMBER?` and
-`IFELSE`. The [game transcript outcomes](qualification/2026-12-04-compiler-parcel.md)
-give acceptance cases for a balanced delivery, an uneven delivery, an
-invalid shelf and end of input.
+The [computed-list qualification](qualification/2026-12-04-compiler-lists.md)
+covers the four authored prompts in the parcel game. The next instruction is
+`READWORD` at line 11, byte column 22. Qualify the unchanged archived game with
+scripted input, including EOF, case folding, membership, and both branches of
+`IFELSE`. The [expected game outcomes](qualification/2026-12-04-compiler-parcel.md)
+include balanced, uneven and invalid deliveries.
 
 Use the same [predicate fixture](../tests/fixtures/compiler/predicates.lgo),
 [dynamic-scope fixture](../tests/fixtures/compiler/semantics.lgo) and
