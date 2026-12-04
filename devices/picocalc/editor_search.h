@@ -35,8 +35,7 @@ bool editor_search_find(const char *text, size_t text_len,
 // needle/needle_len: the text to match
 // replacement/replacement_len: the text to put in its place (may be empty)
 //
-// Returns the number of occurrences replaced. Nothing is changed when there is
-// no match, or when the result would not fit in capacity.
+// Return the count replaced. A miss or insufficient capacity leaves text intact.
 size_t editor_search_replace_all(char *text, size_t *text_len, size_t capacity,
                                  const char *needle, size_t needle_len,
                                  const char *replacement, size_t replacement_len);

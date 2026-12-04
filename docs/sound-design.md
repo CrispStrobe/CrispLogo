@@ -75,8 +75,7 @@ them on the *same* SN76489-family chip we are modelling.
 [`toot`](../reference/Pico_Logo_Reference.md#toot): `toot duration
 frequency`, `(toot duration leftfrequency rightfrequency)`. Non-blocking;
 a second `toot` waits for the first to finish; frequencies outside
-100–2000 Hz act as a rest. These semantics are load-bearing (reference
-§toot) and are preserved verbatim in this design.
+100–2000 Hz act as a rest. The new synthesis backend retains this timing and frequency handling.
 
 ### 3.2 Apple Logo II (the model dialect)
 
@@ -93,8 +92,8 @@ The strongest period precedent for the *immediate* layer
 - `TOOT voice freq vol dur` — voice 0 or 1, frequency **14–9000 Hz**,
   volume **0–15**, duration in 60ths of a second. Four inputs: the voice
   is addressed explicitly, and volume is per-note.
-- **Background play**: "TOOT will play each note the exact time you give
-  it while your program is off doing something else."
+- **Background playback** allows Logo to continue processing instructions
+  during the note.
 - **`SETENV`** — a per-voice envelope command (decay shaping), giving
   notes a percussive or sustained character. Atari Logo is the direct
   ancestor of this design's `setenv`; we extend decay-only to full ADSR
@@ -110,7 +109,7 @@ way of Jeanne Bamberger's MIT work):
 | Command | Semantics |
 |---|---|
 | `MUSIC [pitches] [durations]` | Append notes to a **music buffer**; chromatic pitch numbers, middle C = 0, range −15…24; durations in time units |
-| `PLAYMUSIC` / `PM` | Play the buffer **in the background** — "you can execute other Logo commands while music is playing" |
+| `PLAYMUSIC` / `PM` | Start playback and return to Logo while the notes sound |
 | `LOOPMUSIC` | Same, repeating forever |
 | `SETVOICE 1–4` | Voice for subsequent notes; **voice 4 is the noise generator**; clears the buffer |
 | `NOTE dur pitch vol` | Single note with explicit volume |
