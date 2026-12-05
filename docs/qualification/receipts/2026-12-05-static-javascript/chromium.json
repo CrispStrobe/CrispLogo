@@ -1,0 +1,32 @@
+{
+  "engine": "chromium",
+  "version": "156.0.8078.79",
+  "policy": "default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'",
+  "moduleSHA256": {
+    "hello": "a760dfb345caa5b64af76fa0a4d0e55ecceda2eeaaabc123d9678a7fc1a1a691",
+    "square": "e231d691391871cc1f22ec0b26e0876911663d25b10d5ad189b60074440817ba",
+    "semantics": "7ad7f381f5c2e8e12cd58ad8f46faa4ecffa445ea65d2b249cdacf1e9fc0e018",
+    "predicates": "255799a7fdea9d369b9d60cb45163ca3c82dd06216ed2319e0198c2fef7e11cb",
+    "squares": "706728cf76425caa425bec8e23d88700f5647dcea0f6f0c598dc3d0a9c7b9950",
+    "failure": "f871a113838248884b158c4de61c5c301590e7961f9df3cc0cbffc5b8455682c",
+    "occupied": "15ee4ece95b7e71e4118a7b1093debb4a5e75d72e3b5d1b754e76d7afc39d54e"
+  },
+  "archivedExamples": {
+    "hello": "Hello from Pico Logo\n",
+    "square": "Square complete\n",
+    "squareSegments": 4
+  },
+  "predicates": "3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n",
+  "console": "5\n90\n0\n-1\n120\n9\n3\ndone\n",
+  "diagnostic": {
+    "file": "failure.lgo",
+    "line": 2,
+    "column": 9,
+    "message": "Can't divide by zero"
+  },
+  "turtleEvents": 26,
+  "segments": 7,
+  "stopped": "AbortError",
+  "staleDeliveries": 3,
+  "sameModuleDrawingReplays": 2
+}

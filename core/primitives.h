@@ -133,6 +133,9 @@ extern "C"
     // the evaluator makes once per collected argument.
     bool primitive_is_output(const Primitive *prim);
 
+    // Includes aliases of REPEAT, which execute the body without exposing its spine.
+    bool primitive_is_repeat(const Primitive *prim);
+
     // Registration helper for primitive modules
     void primitive_register(const char *name, int default_args, PrimitiveFunc func);
 

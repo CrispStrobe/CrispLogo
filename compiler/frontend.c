@@ -2,10 +2,10 @@
 #include "compiler.h"
 #include "core/eval_ops.h"
 #include "core/lexer.h"
+#include "core/n_number_impl.h"
 #include "core/primitives.h"
 #include "core/repl.h"
 
-#include <limits.h>
 #include <math.h>
 #include <setjmp.h>
 #include <stdlib.h>
@@ -91,23 +91,6 @@ static void copy_text(Parser *p, Token token, size_t skip, bool binding, char *d
         dest[i] = binding ? lower(c) : c;
     }
     dest[len] = '\0';
-}
-
-// The interpreter accumulates a quoted N-notation exponent in a signed int
-// before limiting the number of decimal divisions. A larger exponent has no
-// portable interpreter value to compare, even if the C library accepts it.
-static void check_numeric_word(Parser *p, Token token, const char *word)
-{
-    const char *exponent = strpbrk(word, "nN");
-    if (!exponent || !is_number_string(word, strlen(word)))
-        return;
-    int value = 0;
-    for (const char *s = exponent + 1; *s; ++s) {
-        int digit = *s - '0';
-        if (value > (INT_MAX - digit) / 10)
-            fail_at(p, token, "quoted N exponent exceeds the native integer range");
-        value = value * 10 + digit;
-    }
 }
 
 static int find_proc(const LcProgram *program, const char *name)
@@ -199,6 +182,7 @@ static const Builtin builtins[] = {
     {"output", LC_OUTPUT, 1, true}, {"op", LC_OUTPUT, 1, true},
     {"stop", LC_STOP, 0, true}, {"if", LC_IF, 1, true},
     {"ifelse", LC_IFELSE, 1, true}, {"repeat", LC_REPEAT, 1, true},
+    {"forever", LC_FOREVER, 0, true},
     {"forward", LC_FORWARD, 1, true}, {"fd", LC_FORWARD, 1, true},
     {"back", LC_BACK, 1, true}, {"bk", LC_BACK, 1, true},
     {"right", LC_RIGHT, 1, true}, {"rt", LC_RIGHT, 1, true},
@@ -230,8 +214,8 @@ typedef enum { COMMAND, REPORTER, PAREN_COMMAND, PAREN_REPORTER } CallForm;
 
 // 'tail' is propagated only to the first primary of an OUTPUT input. The
 // evaluator can reuse a self-call's frame there before it sees a following
-// infix operator. Inputs to ordinary calls, grouped expressions, and the
-// right-hand operand of an infix operator are evaluated outside that context.
+// infix operator. Ordinary call inputs, grouped expressions, negated operands,
+// and the right-hand operand of an infix operator are outside that context.
 static int call(Parser *p, CallForm form, unsigned depth, bool tail)
 {
     Token token = p->token;
@@ -315,7 +299,7 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         fail_at(p, token, "CRC reporter needs three inputs");
     if (op == LC_RANDOM && i == 0)
         fail_at(p, token, "RANDOM needs one input");
-    if (op == LC_IF || op == LC_IFELSE || op == LC_REPEAT) {
+    if (op == LC_IF || op == LC_IFELSE || op == LC_REPEAT || op == LC_FOREVER) {
         if (p->token.type != TOKEN_LEFT_BRACKET)
             fail_at(p, p->token, "expected a literal instruction block");
         advance(p);
@@ -406,7 +390,7 @@ static int primary(Parser *p, unsigned depth, bool tail)
     }
     if (token.type == TOKEN_UNARY_MINUS || token.type == TOKEN_MINUS) {
         int index = add_node(p, token, LC_NEG);
-        p->program->nodes[index].first = primary(p, depth + 1, tail);
+        p->program->nodes[index].first = primary(p, depth + 1, false);
         return index;
     }
     if (token.type == TOKEN_COLON || token.type == TOKEN_QUOTED) {
@@ -414,25 +398,22 @@ static int primary(Parser *p, unsigned depth, bool tail)
         int index = add_node(p, token, binding ? LC_VAR : LC_WORD);
         char *text = p->program->nodes[index].text;
         copy_text(p, token, 1, binding, text);
-        if (!binding)
-            check_numeric_word(p, token, text);
         return index;
     }
     if (token.type == TOKEN_NUMBER) {
-        // Pico reads a decimal literal through a 64-byte buffer. Longer
-        // spellings and its separate negative-exponent N notation are deferred.
-        if (token.length >= 64 || memchr(token.start, 'n', token.length) ||
-                                  memchr(token.start, 'N', token.length))
-            fail_at(p, token, "unsupported numeric literal");
         char text[64];
+        if (token.length >= sizeof(text) || !is_number_string(token.start, token.length))
+            fail_at(p, token, "unsupported numeric literal");
         memcpy(text, token.start, token.length);
         text[token.length] = '\0';
-        char *end;
-        float value = strtof(text, &end);
-        if (*end || !isfinite(value))
+        const char *marker = strpbrk(text, "nN");
+        float value = marker ? logo_n_number(text, marker + 1, text + token.length)
+                             : strtof(text, NULL);
+        if (!isfinite(value))
             fail_at(p, token, "expected a finite decimal literal");
         int index = add_node(p, token, LC_NUMBER);
         p->program->nodes[index].number = value;
+        p->program->nodes[index].n_literal = marker != NULL;
         return index;
     }
     fail_at(p, token, "expected an expression in the compiler subset");
@@ -639,12 +620,9 @@ static void scan(Parser *p, const char *source, bool declarations)
 
 // The parser iterates a left-associative infix chain; its resulting tree can
 // be deeper than the parser stack. Bound both before giving the tree to a
-// recursive emitter. Also detect the interpreter's deferred-unary case: in a
-// procedure, a user call can yield to the evaluator before negation takes
-// place. Such an input would produce different native and compiled values.
-static bool validate_tree(Parser *p, int id, unsigned depth, int proc, bool tail_list)
+// recursive emitter.
+static void validate_tree(Parser *p, int id, unsigned depth, int proc, bool tail_list)
 {
-    bool has_call = false;
     while (id) {
         const LcNode *n = &p->program->nodes[id];
         const char *error = NULL;
@@ -654,15 +632,11 @@ static bool validate_tree(Parser *p, int id, unsigned depth, int proc, bool tail
         } else if (last && n->op == LC_CALL && n->proc == proc) {
             error = "self-call in command tail position is outside the compiler pilot";
         } else {
-            bool input_calls = validate_tree(p, n->first, depth + 1, proc, false);
-            if (proc >= 0 && n->op == LC_NEG && input_calls)
-                error = "unary minus with a user procedure input is outside the compiler pilot";
+            validate_tree(p, n->first, depth + 1, proc, false);
             // Either branch of a final conditional inherits command tail position.
             bool branch_tail = last && (n->op == LC_IF || n->op == LC_IFELSE);
             validate_tree(p, n->body, depth + 1, proc, branch_tail);
             validate_tree(p, n->else_body, depth + 1, proc, branch_tail);
-            if (input_calls || n->op == LC_CALL)
-                has_call = true;
         }
         if (error) {
             fprintf(p->errors, "%s:%u:%u: %s\n", p->filename, n->line, n->column, error);
@@ -670,7 +644,6 @@ static bool validate_tree(Parser *p, int id, unsigned depth, int proc, bool tail
         }
         id = n->next;
     }
-    return has_call;
 }
 
 bool lc_parse(LcProgram *program, const char *source, const char *filename, FILE *errors)

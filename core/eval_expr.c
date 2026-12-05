@@ -7,6 +7,7 @@
 
 #include "eval_internal.h"
 #include "core/atom_memo.h"
+#include "n_number_impl.h"
 #include "error.h"
 #include "primitives.h"
 #include "procedures.h"
@@ -17,6 +18,23 @@
 #include <stdlib.h>
 #include <ctype.h>
 #include "hot.h"
+
+// A bracket at the start of a raw-text argument constructs a fresh list.
+// If an infix follows, it can only turn that list into a scalar or an error.
+// Stored instructions already own their sublists; variables and reporters
+// can likewise return lists shared with the workspace.
+static Result call_parsed_primitive(Evaluator *eval, const Primitive *prim,
+                                    int argc, Value *args, bool literal_second_arg)
+{
+    bool owns_body = literal_second_arg && argc == 2 &&
+                     args[1].type == VALUE_LIST && primitive_is_repeat(prim) &&
+                     op_stack_is_empty(eval->op_stack);
+    Result r = eval_call_primitive(eval, prim, argc, args);
+    // With no enclosing operation, REPEAT has finished even on error or Stop.
+    if (owns_body)
+        mem_release_list_spine(args[1].as.node);
+    return r;
+}
 
 // Record a resolved binding on the atom, so the next lookup of this name is a
 // single read. An index that will not fit the memo field is simply not cached
@@ -147,37 +165,18 @@ Result apply_binary_op(TokenType op_type, Value left, Value right)
 
 static float parse_number(const char *str, size_t len)
 {
-    // Create null-terminated copy for strtof
+    const char *marker = memchr(str, 'n', len);
+    if (!marker)
+        marker = memchr(str, 'N', len);
+    if (marker)
+        return logo_n_number(str, marker + 1, str + len);
+
+    // Decimal and E tokens need a terminator before the following source.
     char buf[64];
     if (len >= sizeof(buf))
         len = sizeof(buf) - 1;
     memcpy(buf, str, len);
     buf[len] = '\0';
-
-    // Handle 'n' notation: 1n4 = 0.0001
-    char *n_pos = strchr(buf, 'n');
-    if (!n_pos)
-        n_pos = strchr(buf, 'N');
-
-    if (n_pos)
-    {
-        *n_pos = '\0';
-        float mantissa = strtof(buf, NULL);
-        // Parse exponent as digits-only non-negative integer
-        int exp = 0;
-        const char *p = n_pos + 1;
-        while (*p != '\0')
-        {
-            exp = exp * 10 + (*p - '0');
-            p++;
-        }
-        float result = mantissa;
-        for (int i = 0; i < exp; i++)
-        {
-            result /= 10.0f;
-        }
-        return result;
-    }
     return strtof(buf, NULL);
 }
 
@@ -262,11 +261,9 @@ static int parse_list(Evaluator *eval, Node *out)
     return 0;
 }
 
-// Evaluate a primary expression
-Result LOGO_HOT(eval_primary)(Evaluator *eval)
+// Evaluate a primary after any prefix minus signs have been consumed.
+static Result LOGO_HOT(eval_primary_token)(Evaluator *eval, Token t)
 {
-    Token t = peek(eval);
-
     switch (t.type)
     {
     case TOKEN_NUMBER:
@@ -381,6 +378,7 @@ Result LOGO_HOT(eval_primary)(Evaluator *eval)
                 // Greedily collect all arguments until )
                 Value args[MAX_PRIM_ARGS];
                 int argc = 0;
+                bool literal_second_arg = false;
 
                 // Speculative OP_PRIM_CALL for deferred expression handling
                 EvalOp *prim_staging_paren = NULL;
@@ -423,6 +421,8 @@ Result LOGO_HOT(eval_primary)(Evaluator *eval)
                     if (t.type == TOKEN_RIGHT_PAREN || t.type == TOKEN_EOF)
                         break;
                     
+                    literal_second_arg = argc == 1 && t.type == TOKEN_LEFT_BRACKET &&
+                        eval->token_source.type == TOKEN_SOURCE_LEXER;
                     // Arguments to primitives are not in tail position
                     bool old_tail = eval->in_tail_position;
                     eval->in_tail_position = false;
@@ -478,7 +478,7 @@ Result LOGO_HOT(eval_primary)(Evaluator *eval)
                 eval->paren_depth--;
                 
                 // Call primitive and set error_proc if needed
-                Result r = eval_call_primitive(eval, prim, argc, args);
+                Result r = call_parsed_primitive(eval, prim, argc, args, literal_second_arg);
                 return result_set_error_proc(r, user_name);
             }
         }
@@ -523,23 +523,6 @@ Result LOGO_HOT(eval_primary)(Evaluator *eval)
         return r;
     }
 
-    case TOKEN_MINUS:
-    case TOKEN_UNARY_MINUS:
-    {
-        // Unary minus
-        advance(eval);
-        Result r = eval_primary(eval);
-        if (r.status != RESULT_OK)
-            return r;
-
-        float n;
-        if (!value_to_number(r.value, &n))
-        {
-            return result_error_arg(ERR_DONT_KNOW_WHAT, NULL, value_to_string(r.value));
-        }
-        return result_ok(value_number(-n));
-    }
-
     case TOKEN_WORD:
     {
         // Check if it's a number (self-quoting)
@@ -561,6 +544,7 @@ Result LOGO_HOT(eval_primary)(Evaluator *eval)
             // Collect default number of arguments
             Value args[MAX_PRIM_ARGS];
             int argc = 0;
+            bool literal_second_arg = false;
             Node gc_roots[MAX_PRIM_ARGS + 1];
             size_t gc_root_count = 1;
             gc_roots[0] = user_name_atom;
@@ -611,6 +595,8 @@ Result LOGO_HOT(eval_primary)(Evaluator *eval)
                     break;
                 }
 
+                literal_second_arg = i == 1 && next.type == TOKEN_LEFT_BRACKET &&
+                    eval->token_source.type == TOKEN_SOURCE_LEXER;
                 // Arguments to primitives are not in tail position.
                 // EXCEPTION: output/op ALWAYS puts its argument in tail
                 // position when inside a procedure, because output terminates
@@ -683,7 +669,7 @@ Result LOGO_HOT(eval_primary)(Evaluator *eval)
             }
 
             // Call primitive and set error_proc if needed
-            Result r = eval_call_primitive(eval, prim, argc, args);
+            Result r = call_parsed_primitive(eval, prim, argc, args, literal_second_arg);
             mem_gc_roots_pop(&gc_scope);
             return result_set_error_proc(r, user_name);
         }
@@ -862,6 +848,46 @@ Result LOGO_HOT(eval_primary)(Evaluator *eval)
     }
 }
 
+Result apply_unary_sign(Result operand, int8_t sign)
+{
+    if (operand.status == RESULT_NONE)
+        return result_error_arg(ERR_NOT_ENOUGH_INPUTS, "-", NULL);
+    if (operand.status != RESULT_OK)
+        return operand;
+
+    float number;
+    if (!value_to_number(operand.value, &number))
+        return result_error_arg(ERR_DONT_KNOW_WHAT, NULL, value_to_string(operand.value));
+    return result_ok(value_number(sign < 0 ? -number : number));
+}
+
+// If the primary defers, its caller saves the prefix sign with the infix
+// parser state. Two minus signs still coerce a numeric word to a number.
+Result LOGO_HOT(eval_primary)(Evaluator *eval, int8_t *sign)
+{
+    Token t = peek(eval);
+    *sign = 0;
+    if (t.type != TOKEN_MINUS && t.type != TOKEN_UNARY_MINUS)
+        return eval_primary_token(eval, t);
+
+    do
+    {
+        *sign = *sign < 0 ? 1 : -1;
+        advance(eval);
+        t = peek(eval);
+    } while (t.type == TOKEN_MINUS || t.type == TOKEN_UNARY_MINUS);
+
+    // Even in OUTPUT position, the caller must survive to negate the result.
+    bool old_tail = eval->in_tail_position;
+    eval->in_tail_position = false;
+    int depth_before = op_stack_depth(eval->op_stack);
+    Result operand = eval_primary_token(eval, t);
+    eval->in_tail_position = old_tail;
+    if (operand.status == RESULT_NONE && op_stack_depth(eval->op_stack) > depth_before)
+        return operand;
+    return apply_unary_sign(operand, *sign);
+}
+
 // Pratt parser for expressions with infix operators
 // Iterative Pratt parser for infix expressions.
 // Uses an explicit operator stack instead of C recursion, so that when
@@ -874,7 +900,8 @@ Result LOGO_HOT(eval_expr_bp)(Evaluator *eval, int min_bp)
     int depth = 0;
     int depth_before_primary = op_stack_depth(eval->op_stack);
 
-    Result lhs = eval_primary(eval);
+    int8_t sign;
+    Result lhs = eval_primary(eval, &sign);
 
     // If eval_primary pushed a deferred proc call, save expression state.
     // Always push OP_EXPR_EVAL so the infix loop can resume after the
@@ -893,7 +920,7 @@ Result LOGO_HOT(eval_expr_bp)(Evaluator *eval, int min_bp)
         expr_op->saved_source = eval->token_source;
         expr_op->expr_eval.depth = depth;
         expr_op->expr_eval.min_bp = min_bp;
-        expr_op->expr_eval.phase = 0;
+        expr_op->expr_eval.sign = sign;
         return result_none();
     }
 
@@ -940,7 +967,7 @@ Result LOGO_HOT(eval_expr_bp)(Evaluator *eval, int min_bp)
         min_bp = bp + 1;
 
         depth_before_primary = op_stack_depth(eval->op_stack);
-        lhs = eval_primary(eval);
+        lhs = eval_primary(eval, &sign);
 
         // If eval_primary pushed a deferred proc call, save expression state
         if (lhs.status == RESULT_NONE && op_stack_depth(eval->op_stack) > depth_before_primary)
@@ -954,7 +981,7 @@ Result LOGO_HOT(eval_expr_bp)(Evaluator *eval, int min_bp)
             expr_op->saved_source = eval->token_source;
             expr_op->expr_eval.depth = depth;
             expr_op->expr_eval.min_bp = min_bp;
-            expr_op->expr_eval.phase = 0;
+            expr_op->expr_eval.sign = sign;
             for (int i = 0; i < depth; i++)
                 expr_op->expr_eval.ops[i] = op_stack[i];
             return result_none();

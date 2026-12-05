@@ -319,6 +319,10 @@ extern "C"
     // Returns length of line or -1 on EOF/error
     int logo_io_read_line(LogoIO *io, char *buffer, size_t size);
 
+    // Read one complete text line, remove its line ending and drain a rejected line.
+    // Returns a count, LOGO_STREAM_NUL, LOGO_STREAM_LINE_TOO_LONG or a stream error.
+    int logo_io_read_text_line(LogoIO *io, LogoStream *stream, char *buffer, size_t size);
+
     // Check if input is available without blocking (keyp)
     bool logo_io_key_available(LogoIO *io);
 

@@ -86,6 +86,48 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/logo-browser-tests" --package-lock=false --ignore-scripts playwright@1.62.1
           node "$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/cli.js" install --with-deps chromium firefox webkit
 
+      - name: Compare the worker compiler with native logoc in Node and real browsers
+        run: |
+          source build-tools/emsdk/emsdk_env.sh
+          emcmake cmake -S . -B build-logoc-wasm -G Ninja -DBUILD_FOR_HOST=ON \
+            -DLOGO_BUILD_WASM_COMPILER=ON -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-logoc-wasm --target logo-browser-export
+          node --test tests/test_wasm_compiler.mjs
+          mkdir -p dist/browser-evidence
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs"
+          for engine in chromium firefox webkit; do
+            node tests/test_browser_compiler.mjs --engine "$engine" > "dist/browser-evidence/compiler-$engine.json"
+          done
+
+      - name: Edit Logo and replay its downloaded module in disconnected Chromium
+        run: |
+          python3 -m venv "$RUNNER_TEMP/logo-export-tests"
+          "$RUNNER_TEMP/logo-export-tests/bin/pip" install playwright==1.62.0
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs"
+          browser=$(node --input-type=module -e 'const {chromium} = await import(process.env.PLAYWRIGHT_MODULE); console.log(chromium.executablePath())')
+          "$RUNNER_TEMP/logo-export-tests/bin/python" tests/test_browser_js_export.py --browser "$browser"
+
+      - name: Run the same compiled applications in all three browser engines
+        run: |
+          source build-tools/emsdk/emsdk_env.sh
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs"
+          mkdir -p dist/browser-evidence
+          for engine in chromium firefox webkit; do
+            node tests/test_compiled_browser.mjs --engine "$engine" --modules "$RUNNER_TEMP/logo-apps" \
+              --report "dist/browser-evidence/compiled-$engine.json"
+            node tests/test_javascript_browser.mjs --engine "$engine" --compiler build-host/logoc \
+              --report "dist/browser-evidence/javascript-$engine.json"
+          done
+
+      - name: Execute the extracted standalone harness in Chromium
+        run: |
+          source build-tools/emsdk/emsdk_env.sh
+          mkdir -p dist/browser-evidence
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs" \
+            node tests/test_browser.mjs --root 'dist/relocated package λ' \
+            --report dist/browser-evidence/browser.json \
+            --screenshot dist/browser-evidence/browser.png
+
       - name: Check out the CRC-8/SMBUS provider and shared vectors
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -102,24 +144,6 @@ jobs:
           chromium=$(node -e 'console.log(require(process.argv[1]).chromium.executablePath())' "$RUNNER_TEMP/logo-browser-tests/node_modules/playwright")
           "$RUNNER_TEMP/logo-crc8-python/bin/python" checkouts/crisplib-crc8/tools/test-crc8-basic-logo.py \
             --installed --logo . --browser --emcc "$(command -v emcc)" --chromium "$chromium"
-
-      - name: Run the same compiled applications in all three browser engines
-        run: |
-          source build-tools/emsdk/emsdk_env.sh
-          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs"
-          for engine in chromium firefox webkit; do
-            node tests/test_compiled_browser.mjs --engine "$engine" --modules "$RUNNER_TEMP/logo-apps" \
-              --report "dist/browser-evidence/compiled-$engine.json"
-          done
-
-      - name: Execute the extracted standalone harness in Chromium
-        run: |
-          source build-tools/emsdk/emsdk_env.sh
-          mkdir -p dist/browser-evidence
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs" \
-            node tests/test_browser.mjs --root 'dist/relocated package λ' \
-            --report dist/browser-evidence/browser.json \
-            --screenshot dist/browser-evidence/browser.png
 
       - name: Preserve package and actual browser receipt
         if: always()

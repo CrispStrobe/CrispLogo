@@ -98,7 +98,8 @@ extern "C"
     WordBinding resolve_word(Token t);
 
     // Parse a primary expression (number, word, list, proc call, etc.)
-    Result eval_primary(Evaluator *eval);
+    Result eval_primary(Evaluator *eval, int8_t *sign);
+    Result apply_unary_sign(Result operand, int8_t sign);
 
     // Pratt parser for infix expressions with minimum binding power
     Result eval_expr_bp(Evaluator *eval, int min_bp);
