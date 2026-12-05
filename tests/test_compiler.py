@@ -656,13 +656,15 @@ int main(void) {
         self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b"", b""))
 
     def test_unary_minus_on_procedure_call(self):
-        definition = 'to zoo\noutput 2\nend\n'
-        self.differential(definition + 'print -zoo\n', "-2\n")
-        in_procedure = definition + 'to test.me\nprint -zoo\nend\ntest.me\n'
-        self.source.write_text(in_procedure, encoding="ascii")
-        oracle = execute([ORACLE, self.source], self.cwd)
-        self.assertEqual((oracle.stdout, oracle.stderr, oracle.returncode), (b"2\n", b"", 0))
-        self.refusal(in_procedure, 5, 7)
+        source = FIXTURE.with_name("unary-reporters.lgo").read_bytes()
+        self.differential(source, "-1\n-5\n12\n4\n-7\n7\n-5\n")
+
+    def test_unary_minus_rejects_word_reported_by_procedure(self):
+        source = ('to label.p\noutput "blue\nend\nto display.value\n'
+                  'print "before\nprint -label.p\nprint "after\nend\ndisplay.value\n')
+        result, oracle = self.differential(source, "before\n", status=1)
+        self.assertIn(b"I don't know what to do with blue", oracle.stderr)
+        self.assertIn(b":6:7: I don't know what to do with blue", result.stderr)
 
     def test_dynamic_run_and_unsupported_syntax_refused_atomically(self):
         cases = (
