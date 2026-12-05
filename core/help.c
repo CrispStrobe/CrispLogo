@@ -43,6 +43,12 @@ bool help_contains_nocase(const char *haystack, const char *needle)
 
 const char *help_lookup(const char *name)
 {
+#ifdef CRISPLIB_LOGO_ISQRT
+    if (strcasecmp(name, "clisqrt") == 0)
+        return "clisqrt :value\n"
+               "  Reports the floor of the square root of an integer from 0 through 32767.\n"
+               "  Other numbers report -1.\n";
+#endif
     int lo = 0;
     int hi = help_entry_count - 1;
 
