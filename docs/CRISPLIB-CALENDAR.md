@@ -1,4 +1,4 @@
-# Gregorian month lengths in Logo
+# Gregorian calendar reporters in Logo
 
 `crispdatevalid year month day` reports the number `1` for a valid proleptic Gregorian date and `0` for invalid numeric dates. The first two examples below report `0` and `1`. Use an SDK that declares `cl_date_valid` for this reporter.
 
@@ -13,7 +13,7 @@ print crispdaysinmonth 2025 4
 print crispdaysinmonth 2025 13
 ```
 
-The four lines print 28, 29, 30 and 0. The reporter reads no clock, locale or time zone.
+The four month-length calls print 28, 29, 30 and 0. The reporter reads no clock, locale or time zone.
 
 ## Build from source
 
@@ -21,7 +21,7 @@ From a CrispLogo checkout, stage the supplier and configure the host build.
 
 ```sh
 git clone https://github.com/CrispStrobe/CrispLib.git ../CrispLib
-git -C ../CrispLib checkout 5906b650edbe5d9e909283172a5dfd6a9977167a
+git -C ../CrispLib checkout 13ed607e66e30c3e70f2c8bc98ae0201849d1754
 sdk="$(cd ../CrispLib && pwd)"
 cmake -S . -B build-calendar -DBUILD_FOR_HOST=ON -DCRISPLIB_CALENDAR_ROOT="$sdk"
 cmake --build build-calendar --target logo logoc
