@@ -133,7 +133,7 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     }
 
     int a = n->first, b = e->program->nodes[a].next;
-    if (n->op == LC_SORT_INDEX || n->op == LC_SORT_AFTER || n->op == LC_SEARCH_MID || n->op == LC_SEARCH_STEP || n->op == LC_CRC16_HI || n->op == LC_CRC16_LO || n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
+    if (n->op == LC_CALENDAR_DAYS || n->op == LC_SORT_INDEX || n->op == LC_SORT_AFTER || n->op == LC_SEARCH_MID || n->op == LC_SEARCH_STEP || n->op == LC_CRC16_HI || n->op == LC_CRC16_LO || n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
         n->op == LC_COUNT || n->op == LC_ITEM || n->op == LC_NUMBER_P ||
         n->op == LC_MAKE_LIST || n->op == LC_SENTENCE ||
         n->op == LC_RANDOM || n->op == LC_READWORD || n->op == LC_LOWERCASE || n->op == LC_NOT || n->op == LC_MEMBER_P ||
@@ -232,6 +232,11 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         for (int input = a; input; input = e->program->nodes[input].next)
             fprintf(e->out, "%svalue%d", input == a ? "" : ", ", input);
         fprintf(e->out, "}, %d)", n->op == LC_SEARCH_MID ? 2 : 6);
+        break;
+    case LC_CALENDAR_DAYS:
+        fprintf(e->out, "lg_num((float)cl_calendar_days("
+                        "cl_logo_calendar_input(lg_numeric(run, \"crispdaysinmonth\", value%d)), "
+                        "cl_logo_calendar_input(lg_numeric(run, \"crispdaysinmonth\", value%d))))", a, b);
         break;
     case LC_CRC16_HI: case LC_CRC16_LO:
         fprintf(e->out, "cl_logo_report(run, value%d, value%d, value%d, %d)",
@@ -437,6 +442,7 @@ static void procedure(Emitter *e, int index)
 bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
 {
     Emitter e = { .out = out, .program = program };
+    bool calendar = false;
     bool lists = false, empty_list = false, readword = false;
     bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false;
     for (int i = 1; i <= program->node_count; i++) {
@@ -448,6 +454,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (op == LC_SORT_INDEX || op == LC_SORT_AFTER) sort = true;
         if (op == LC_SEARCH_MID || op == LC_SEARCH_STEP) search = true;
         if (op == LC_CRC16_HI || op == LC_CRC16_LO) crc16 = true;
+        if (op == LC_CALENDAR_DAYS) calendar = true;
         if (op == LC_READWORD) readword = true;
         if (op == LC_RERANDOM) seeded_random = true;
         if (program->nodes[i].stages_inputs) stages_inputs = true;
@@ -462,6 +469,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (fwrite(lc_pcg_runtime, 1, sizeof lc_pcg_runtime, out) != sizeof lc_pcg_runtime) return false;
     }
     if (fwrite(lc_runtime, 1, sizeof lc_runtime, out) != sizeof lc_runtime) return false;
+    if (calendar) fputs("\n#include \"bindings/logo/calendar-number.h\"\n", out);
     if (sort) fputs("\n#include \"bindings/logo/sort-rich.h\"\n", out);
     if (search) fputs("\n#include \"bindings/logo/search-rich.h\"\n", out);
     if (crc16) fputs("\n#include \"bindings/logo/rich.h\"\n", out);
