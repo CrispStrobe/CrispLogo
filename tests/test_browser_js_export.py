@@ -20,10 +20,10 @@ RUNTIME_FILES = ("compile-logo.mjs", "compiler-worker.mjs", "logoc.mjs", "logoc.
 COMPILER_CSP = ("default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; "
                 "worker-src 'self'; connect-src 'self'; style-src 'self'")
 APPLICATION_CSP = "default-src 'none'; script-src 'self'; worker-src 'none'; connect-src 'none'"
-HOST = """import {run} from './lesson.mjs';
+HOST = """import {runLogo} from './lesson.mjs';
 let stdout = '';
 const diagnostics = [];
-const status = run({
+const status = runLogo({
     write(text) { stdout += text; return true; },
     diagnostic(error) { diagnostics.push(error); }
 });
