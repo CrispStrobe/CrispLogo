@@ -179,6 +179,7 @@ static const Builtin builtins[] = {
     {"output", LC_OUTPUT, 1, true}, {"op", LC_OUTPUT, 1, true},
     {"stop", LC_STOP, 0, true}, {"if", LC_IF, 1, true},
     {"ifelse", LC_IFELSE, 1, true}, {"repeat", LC_REPEAT, 1, true},
+    {"forever", LC_FOREVER, 0, true},
     {"forward", LC_FORWARD, 1, true}, {"fd", LC_FORWARD, 1, true},
     {"back", LC_BACK, 1, true}, {"bk", LC_BACK, 1, true},
     {"right", LC_RIGHT, 1, true}, {"rt", LC_RIGHT, 1, true},
@@ -293,7 +294,7 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         fail_at(p, token, "crispgcd expects two inputs");
     if (op == LC_RANDOM && i == 0)
         fail_at(p, token, "RANDOM needs one input");
-    if (op == LC_IF || op == LC_IFELSE || op == LC_REPEAT) {
+    if (op == LC_IF || op == LC_IFELSE || op == LC_REPEAT || op == LC_FOREVER) {
         if (p->token.type != TOKEN_LEFT_BRACKET)
             fail_at(p, p->token, "expected a literal instruction block");
         advance(p);
