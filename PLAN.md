@@ -37,7 +37,12 @@ The [desktop qualification](docs/qualification/2026-12-04-desktop-arm64.md)
 closes macOS ARM64 (CL11.1) and the Linux ARM64 cell of CL11.2. Both native
 compilers reproduced the Linux x86-64 reference C byte for byte and executed
 hello, a fractional drawing, a positioned failure and all four parcel replays.
-The remaining desktop targets are macOS Intel and Windows x64/ARM64.
+[PR #44](https://github.com/CrispStrobe/CrispLogo/pull/44) adds the
+[Windows x64 source build](docs/LOGO-COMPILER.md#windows-x64-source-build).
+LLVM-MinGW cross-built the compiler and four C99 applications. The native
+Windows job compares generated C with Linux and replays the compiler and
+applications on Windows. The other open desktop cells are macOS Intel and
+Windows ARM64.
 
 ## Delivery order
 
