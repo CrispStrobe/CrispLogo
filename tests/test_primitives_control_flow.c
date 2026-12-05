@@ -28,6 +28,80 @@ void test_repeat(void)
     TEST_ASSERT_EQUAL_STRING("1\n1\n1\n", output_buffer);
 }
 
+// B93: each top-level command reparses its literal body. Once its words
+// are interned, repeating the same command must not consume an arena cell.
+void test_top_level_repeat_reuses_body_cells(void)
+{
+    // Fill with a live list until the shared frontier first limits ATOMS.
+    // In an empty workspace the atom cap would hide any lost cells.
+    size_t initial_atoms = mem_free_atoms();
+    Node held = NODE_NIL;
+    while (mem_free_atoms() == initial_atoms)
+    {
+        held = mem_cons(NODE_NIL, held);
+        TEST_ASSERT_FALSE(mem_is_nil(held));
+    }
+    TEST_ASSERT_TRUE(var_set("held", value_list(held)));
+
+    const char *line = "repeat 3 [ignore 42]";
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string(line).status);
+    size_t before_nodes = mem_free_nodes();
+    size_t before_atoms = mem_free_atoms();
+    for (int i = 0; i < 64; i++)
+    {
+        TEST_ASSERT_EQUAL(RESULT_NONE, run_string(line).status);
+    }
+    TEST_ASSERT_EQUAL(before_nodes, mem_free_nodes());
+    TEST_ASSERT_EQUAL(before_atoms, mem_free_atoms());
+}
+
+static void check_repeat_cleanup(const char *line, ResultStatus expected)
+{
+    TEST_ASSERT_EQUAL(expected, run_string(line).status);
+    size_t before = mem_free_nodes();
+    TEST_ASSERT_EQUAL(expected, run_string(line).status);
+    TEST_ASSERT_EQUAL(before, mem_free_nodes());
+}
+
+void test_top_level_repeat_releases_parenthesized_and_skipped_bodies(void)
+{
+    check_repeat_cleanup("(repeat 2 [print repcount])", RESULT_NONE);
+    check_repeat_cleanup("repeat 0 [unknown.command]", RESULT_NONE);
+    TEST_ASSERT_EQUAL_STRING("1\n2\n1\n2\n", output_buffer);
+}
+
+void test_top_level_repeat_releases_body_on_error_and_throw(void)
+{
+    check_repeat_cleanup("repeat 2 [unknown.command]", RESULT_ERROR);
+    check_repeat_cleanup("repeat 2 [throw \"done]", RESULT_THROW);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("repeat 1 [print 9]").status);
+    TEST_ASSERT_EQUAL_STRING("9\n", output_buffer);
+}
+
+void test_top_level_repeat_preserves_shared_lists(void)
+{
+    TEST_ASSERT_EQUAL(RESULT_NONE,
+        run_string("repeat 1 [make \"saved [alpha [beta gamma]]]").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE,
+        run_string("make \"body [print first :saved]").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("repeat 1 last list [other] :body").status);
+    // Reuse temporary cells, then read both the escaped nested list and
+    // the caller-owned instruction list again from the same workspace.
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("repeat 3 [ignore 42]").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("repeat 1 :body").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("show :saved").status);
+    TEST_ASSERT_EQUAL_STRING("alpha\nalpha\n[alpha [beta gamma]]\n", output_buffer);
+}
+
+void test_repeat_preserves_procedure_body_across_recycle(void)
+{
+    define_proc("twice", NULL, 0, "repeat 2 [recycle print repcount]");
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("twice").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("repeat 2 [recycle print 9]").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("twice").status);
+    TEST_ASSERT_EQUAL_STRING("1\n2\n9\n9\n1\n2\n", output_buffer);
+}
+
 void test_repcount_basic(void)
 {
     // repcount should output current repeat iteration (1-based)
@@ -773,6 +847,11 @@ int main(void)
     UNITY_BEGIN();
 
     RUN_TEST(test_repeat);
+    RUN_TEST(test_top_level_repeat_reuses_body_cells);
+    RUN_TEST(test_top_level_repeat_releases_parenthesized_and_skipped_bodies);
+    RUN_TEST(test_top_level_repeat_releases_body_on_error_and_throw);
+    RUN_TEST(test_top_level_repeat_preserves_shared_lists);
+    RUN_TEST(test_repeat_preserves_procedure_body_across_recycle);
     RUN_TEST(test_repcount_basic);
     RUN_TEST(test_repcount_no_repeat);
     RUN_TEST(test_repcount_nested);

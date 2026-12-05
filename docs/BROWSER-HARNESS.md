@@ -78,6 +78,23 @@ python3 scripts/package_browser.py build --output dist/pico-logo-browser.tar.gz
 python3 scripts/package_browser.py verify dist/pico-logo-browser.tar.gz
 ```
 
+For a runtime with bounded JSON tokenization, stage the provider as described in
+the [compiler guide](LOGO-COMPILER.md#bounded-json-tokenization) and pass
+`--with-crisplib-json` to `build_wasm.py`. You can also select the existing
+CrispLib modules in the same build. Use the ordinary packager on that output.
+
+```sh
+python3 scripts/build_wasm.py --with-crisplib-json --output /tmp/logo-json-runtime
+python3 scripts/package_browser.py build --runtime /tmp/logo-json-runtime --output dist/logo-json.tar.gz
+python3 scripts/package_browser.py verify dist/logo-json.tar.gz
+python3 tests/test_package_browser.py --runtime /tmp/logo-json-runtime -v
+```
+
+The package stores the two exact MIT notices from the runtime under
+`licenses/CRISPLIB-LICENSE.txt` and `licenses/JSMN-LICENSE.txt`. Its verifier
+checks the feature flags against the recorded provider sources and matches both
+notice files against their reviewed digests.
+
 The builder requires new output/work directories, preserving an earlier build.
 The default output is `web/runtime/`. Use `--output` for an independent build.
 The manifest lists the selected translation units; compiler dependency output

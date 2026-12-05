@@ -25,6 +25,7 @@ void logo_stream_init(LogoStream *stream, LogoStreamType type,
     stream->ops = ops;
     stream->context = context;
     stream->is_open = true;
+    stream->line_continues = false;
     stream->write_error = false;
     stream->disk_full = false;
 
@@ -70,6 +71,10 @@ int logo_stream_read_chars(LogoStream *stream, char *buffer, int count)
 
 int logo_stream_read_line(LogoStream *stream, char *buffer, size_t size)
 {
+    if (stream)
+    {
+        stream->line_continues = false;
+    }
     if (!stream || !stream->is_open || !stream->ops || !stream->ops->read_line)
     {
         return -1;
@@ -80,7 +85,11 @@ int logo_stream_read_line(LogoStream *stream, char *buffer, size_t size)
         return 0;
     }
 
-    return stream->ops->read_line(stream, buffer, size);
+    int count = stream->ops->read_line(stream, buffer, size);
+    // A hosting session validates a callback's count before accepting its data.
+    if (count > 0 && (size_t)count < size && memchr(buffer, 0, (size_t)count))
+        return LOGO_STREAM_NUL;
+    return count;
 }
 
 bool logo_stream_can_read(LogoStream *stream)

@@ -42,6 +42,32 @@ void string_literal(FILE *out, const char *text)
     fputc('"', out);
 }
 
+// C99 permits different exact spellings for %a. Emit only the hexadecimal
+// digits needed by the binary32 significand, including for subnormal inputs.
+static void number_literal(FILE *out, float number)
+{
+    if (signbit(number)) fputc('-', out);
+    if (!isfinite(number)) {
+        fputs(isnan(number) ? "NAN" : "INFINITY", out);
+        return;
+    }
+    if (number == 0.0f) {
+        fputs("0x0p+0f", out);
+        return;
+    }
+    int exponent;
+    float fraction = frexpf(fabsf(number), &exponent) * 2.0f - 1.0f;
+    fputs("0x1", out);
+    if (fraction != 0.0f) fputc('.', out);
+    while (fraction != 0.0f) {
+        fraction *= 16.0f;
+        unsigned digit = (unsigned)fraction;
+        fputc("0123456789abcdef"[digit], out);
+        fraction -= (float)digit;
+    }
+    fprintf(out, "p%+df", exponent - 1);
+}
+
 static void location(Emitter *e, const LcNode *node)
 {
     line(e, "lg_at(run, frame, %u, %u);", node->line, node->column);
@@ -133,7 +159,7 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     }
 
     int a = n->first, b = e->program->nodes[a].next;
-    if (n->op == LC_SORT_INDEX || n->op == LC_SORT_AFTER || n->op == LC_SEARCH_MID || n->op == LC_SEARCH_STEP || n->op == LC_CRC16_HI || n->op == LC_CRC16_LO || n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
+    if (n->op == LC_Q8_MUL || n->op == LC_INI_FIELD || n->op == LC_INI_PUT || n->op == LC_JSON_FIELD || n->op == LC_JSON_PUT || n->op == LC_JSON_TOKENS || n->op == LC_HEX_COUNT || n->op == LC_HEX_PAIR || n->op == LC_PRNG_NEXT || n->op == LC_SORT_INDEX || n->op == LC_SORT_AFTER || n->op == LC_SEARCH_MID || n->op == LC_SEARCH_STEP || n->op == LC_CRC16_HI || n->op == LC_CRC16_LO || n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
         n->op == LC_COUNT || n->op == LC_ITEM || n->op == LC_NUMBER_P ||
         n->op == LC_MAKE_LIST || n->op == LC_SENTENCE ||
         n->op == LC_RANDOM || n->op == LC_READWORD || n->op == LC_LOWERCASE || n->op == LC_NOT || n->op == LC_MEMBER_P ||
@@ -154,8 +180,9 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     fprintf(e->out, "LgValue value%d = ", id);
     switch (n->op) {
     case LC_NUMBER:
-        if (isinf(n->number)) fputs(signbit(n->number) ? "lg_num(-INFINITY)" : "lg_num(INFINITY)", e->out);
-        else fprintf(e->out, "lg_num(%af)", (double)n->number);
+        fputs("lg_num(", e->out);
+        number_literal(e->out, n->number);
+        fputc(')', e->out);
         break;
     case LC_WORD:
         fputs("lg_word(", e->out);
@@ -220,6 +247,34 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         fputs(n->op == LC_EMPTY_P ? "lg_bool(lg_empty_p(run, " : "lg_num((float)lg_length(run, ", e->out);
         string_literal(e->out, n->text);
         fprintf(e->out, ", value%d))", a);
+        break;
+    case LC_Q8_MUL:
+        fprintf(e->out, "lg_num((float)cl_logo_q8_mul(run, value%d, value%d))", a, b);
+        break;
+    case LC_INI_FIELD: case LC_INI_PUT: {
+        const char *op = n->op == LC_INI_PUT ? "cliniput" : "clinifield";
+        fprintf(e->out, "lg_num((float)%s(cl_logo_ini_integer(lg_numeric(run, \"%s\", value%d)), "
+                        "cl_logo_ini_integer(lg_numeric(run, \"%s\", value%d))))",
+                n->op == LC_INI_PUT ? "cl_front_ini_put" : "cl_front_ini_field", op, a, op, b);
+        break;
+    }
+    case LC_JSON_FIELD: case LC_JSON_PUT: case LC_JSON_TOKENS: {
+        const char *op = n->op == LC_JSON_PUT ? "cljsonput" : n->op == LC_JSON_FIELD ? "cljsonfield" : "cljsontokens";
+        fprintf(e->out, "lg_num((float)%s(cl_logo_json_integer(lg_numeric(run, \"%s\", value%d)), "
+                        "cl_logo_json_integer(lg_numeric(run, \"%s\", value%d))))",
+                n->op == LC_JSON_PUT ? "cl_front_json_put" :
+                n->op == LC_JSON_FIELD ? "cl_front_json_field" : "cl_front_json_tokens", op, a, op, b);
+        break;
+    }
+    case LC_HEX_COUNT:
+        fprintf(e->out, "lg_num((float)cl_logo_hex_count(lg_numeric(run, \"clhexcount\", value%d)))", a);
+        break;
+    case LC_HEX_PAIR:
+        fprintf(e->out, "lg_num((float)cl_logo_hex_pair(lg_numeric(run, \"clhexpair\", value%d), "
+                        "lg_numeric(run, \"clhexpair\", value%d)))", a, b);
+        break;
+    case LC_PRNG_NEXT:
+        fprintf(e->out, "lg_num((float)cl_logo_prng_number(lg_numeric(run, \"clprngnext\", value%d)))", a);
         break;
     case LC_SORT_INDEX: case LC_SORT_AFTER:
         fputs("cl_logo_sort_call(run, (const LgValue[]){", e->out);
@@ -442,13 +497,18 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
     Emitter e = { .out = out, .program = program };
     bool gcd = false;
     bool lists = false, empty_list = false, readword = false;
-    bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false;
+    bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false, prng = false, hex = false, json = false, ini = false, q8 = false;
     for (int i = 1; i <= program->node_count; i++) {
         LcOp op = program->nodes[i].op;
         if (op == LC_LIST) {
             lists = true;
             if (!program->nodes[i].first) empty_list = true;
         }
+        if (op == LC_Q8_MUL) q8 = true;
+        if (op == LC_INI_FIELD || op == LC_INI_PUT) ini = true;
+        if (op == LC_JSON_FIELD || op == LC_JSON_PUT || op == LC_JSON_TOKENS) json = true;
+        if (op == LC_HEX_PAIR || op == LC_HEX_COUNT) hex = true;
+        if (op == LC_PRNG_NEXT) prng = true;
         if (op == LC_SORT_INDEX || op == LC_SORT_AFTER) sort = true;
         if (op == LC_SEARCH_MID || op == LC_SEARCH_STEP) search = true;
         if (op == LC_CRC16_HI || op == LC_CRC16_LO) crc16 = true;
@@ -467,6 +527,11 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (fwrite(lc_pcg_runtime, 1, sizeof lc_pcg_runtime, out) != sizeof lc_pcg_runtime) return false;
     }
     if (fwrite(lc_runtime, 1, sizeof lc_runtime, out) != sizeof lc_runtime) return false;
+    if (q8) fputs("\n#include \"bindings/logo/q8-rich.h\"\n", out);
+    if (ini) fputs("\n#include \"bindings/logo/ini-number.h\"\n", out);
+    if (json) fputs("\n#include \"bindings/logo/json-number.h\"\n", out);
+    if (hex) fputs("\n#include \"bindings/logo/hex-number.h\"\n", out);
+    if (prng) fputs("\n#include \"bindings/logo/prng-number.h\"\n", out);
     if (gcd) fputs("\n#include \"bindings/logo/gcd-number.h\"\n", out);
     if (sort) fputs("\n#include \"bindings/logo/sort-rich.h\"\n", out);
     if (search) fputs("\n#include \"bindings/logo/search-rich.h\"\n", out);

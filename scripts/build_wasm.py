@@ -106,6 +106,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--emcc", default=os.environ.get("EMCC", "emcc"))
     parser.add_argument("--output", type=Path, default=ROOT / "web/runtime")
+    parser.add_argument("--with-crisplib-q8", action="store_true",
+                        help="compile signed Q8.8 multiplication under core/crisplib")
+    parser.add_argument("--with-crisplib-ini", action="store_true",
+                        help="compile the bounded inih reader staged under core/crisplib")
+    parser.add_argument("--with-crisplib-json", action="store_true",
+                        help="compile the bounded jsmn tokenizer staged under core/crisplib")
+    parser.add_argument("--with-crisplib-hex", action="store_true",
+                        help="compile the hexadecimal decoder under core/crisplib")
+    parser.add_argument("--with-crisplib-prng", action="store_true",
+                        help="compile the explicit-state PRNG under core/crisplib")
     parser.add_argument("--with-crisplib-sort", action="store_true",
                         help="compile the bounded signed sort under core/crisplib")
     parser.add_argument("--with-crisplib-search", action="store_true",
@@ -152,6 +162,25 @@ def main():
         feature_flags.append("-DCRISPLIB_LOGO_SORT=1")
         if "-Icore/crisplib/include" not in feature_flags:
             feature_flags.append("-Icore/crisplib/include")
+    if args.with_crisplib_q8:
+        sources.extend(("core/crisplib/bindings/logo/q8-interpreter.c", "core/crisplib/c/core/q8.c"))
+        feature_flags.extend(("-DCRISPLIB_LOGO_Q8=1", "-Icore/crisplib", "-Icore/crisplib/include"))
+    if args.with_crisplib_ini:
+        sources.extend(("core/crisplib/bindings/logo/ini-interpreter.c", "core/crisplib/c/core/ini.c"))
+        feature_flags.extend(("-DCRISPLIB_LOGO_INI=1", "-Icore/crisplib", "-Icore/crisplib/include"))
+    if args.with_crisplib_json:
+        sources.extend(("core/crisplib/bindings/logo/json-interpreter.c", "core/crisplib/c/core/json.c"))
+        feature_flags.extend(("-DCRISPLIB_LOGO_JSON=1", "-Icore/crisplib", "-Icore/crisplib/include"))
+    if args.with_crisplib_hex:
+        sources.extend(("core/crisplib/hex-interpreter.c", "core/crisplib/hex.c"))
+        feature_flags.append("-DCRISPLIB_LOGO_HEX=1")
+        if "-Icore/crisplib/include" not in feature_flags:
+            feature_flags.append("-Icore/crisplib/include")
+    if args.with_crisplib_prng:
+        sources.extend(("core/crisplib/prng-interpreter.c", "core/crisplib/prng.c"))
+        feature_flags.append("-DCRISPLIB_LOGO_PRNG=1")
+        if "-Icore/crisplib/include" not in feature_flags:
+            feature_flags.append("-Icore/crisplib/include")
     if args.with_crisplib_gcd:
         sources.extend(("core/crisplib/bindings/logo/gcd-interpreter.c", "core/crisplib/c/core/gcd.c"))
         feature_flags.append("-DCRISPLIB_LOGO_GCD=1")
@@ -182,6 +211,17 @@ def main():
                f"-Wl,-Map={work / 'pico-logo.link.map'}", "-o", str(target)]
     subprocess.run(command, cwd=ROOT, env=env, check=True)
     artifacts = []
+    notices = []
+    notice_files = []
+    if args.with_crisplib_json:
+        notice_files.append(("vendor/jsmn/LICENSE", "JSMN-LICENSE.txt"))
+    if args.with_crisplib_ini:
+        notice_files.append(("vendor/inih/LICENSE.txt", "INIH-LICENSE.txt"))
+    if args.with_crisplib_q8 or args.with_crisplib_gcd or notice_files:
+        notice_files.append(("LICENSE", "CRISPLIB-LICENSE.txt"))
+    for source, dest in notice_files:
+        shutil.copyfile(regular(ROOT / "core/crisplib" / source), work / dest)
+        notices.append({"path": dest, "size": (work / dest).stat().st_size, "sha256": sha256(work / dest)})
     for name in ("pico-logo.mjs", "pico-logo.wasm"):
         path = regular(work / name)
         artifacts.append({"path": name, "size": path.stat().st_size, "sha256": sha256(path)})
@@ -222,6 +262,7 @@ def main():
         "source": state, "inputs": inputs, "flags": FLAGS + feature_flags,
         "linkedArchives": linked_inputs,
         "outputs": artifacts,
+        **({"notices": notices} if notices else {}),
         "profile": {"memoryBytes": 33554432, "stackBytes": 1048576,
                     "memoryGrowth": False, "filesystem": False,
                     "singleTurtle": True, "boundaryMode": "window"},
@@ -230,7 +271,7 @@ def main():
     if state != source_state() or any(
             item["sha256"] != sha256(local_input(item["path"])) for item in inputs):
         raise ValueError("source changed during build; repeat from a stable checkpoint")
-    for item in artifacts:
+    for item in [*artifacts, *notices]:
         shutil.copyfile(work / item["path"], output / item["path"])
     (output / "build.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"runtime": str(output), "workDir": str(work),

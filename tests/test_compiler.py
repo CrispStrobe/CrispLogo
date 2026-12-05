@@ -33,6 +33,16 @@ class CompilerTests(unittest.TestCase):
         self.moved = self.cwd / "relocated C99"
         self.moved.mkdir()
 
+    def test_binary32_literal_spelling_is_independent_of_host_stdio(self):
+        numbers = ["0", "-0", "1", "-13.25", "0.1", "1.00000011920928955078125",
+                   "1.40129846e-45", "1.17549435e-38", "3.40282347e38"]
+        self.source.write_bytes("".join(f"print {n}\n" for n in numbers).encode("ascii"))
+        generated = self.generate().read_bytes()
+        literals = re.findall(rb"LgValue value[0-9]+ = lg_num\(([^)]*)\)", generated)
+        self.assertEqual(literals, [b"0x0p+0f", b"-0x0p+0f", b"0x1p+0f", b"-0x1.a8p+3f",
+                                    b"0x1.99999ap-4f", b"0x1.000002p+0f", b"0x1p-149f",
+                                    b"0x1p-126f", b"0x1.fffffep+127f"])
+
     def test_unused_crisplib_does_not_add_sdk_headers(self):
         self.source.write_text('print 42\n')
         for target in ("c89", "c99"):
@@ -72,6 +82,52 @@ class CompilerTests(unittest.TestCase):
                 else:
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertIn(f'bindings/logo/sort-{header}.h', self.generated.read_text())
+
+    def test_crisplib_json_token_count(self):
+        self.source.write_text("print cljsonput 0 91\nprint cljsonput 1 93\nprint cljsontokens 2 1\n")
+        oracle = execute([ORACLE, self.source], self.cwd)
+        if oracle.returncode == 0:
+            self.assertEqual(oracle.stdout, b"0\n0\n1\n")
+        for target in ("c99", "c89"):
+            result = execute([COMPILER, "--target", target, self.source, "-o", self.generated], self.cwd)
+            with self.subTest(target=target):
+                if oracle.returncode:
+                    self.assertNotEqual(result.returncode, 0)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn("cl_front_json_tokens", self.generated.read_text())
+
+    def test_hex_pair(self):
+        self.source.write_text("print clhexpair 70 102\n")
+        oracle = execute([ORACLE, self.source], self.cwd)
+        if oracle.returncode == 0:
+            self.assertEqual(oracle.stdout, b"255\n")
+        else:
+            self.assertIn(b"clhexpair", oracle.stderr.lower())
+        for target, profile in (("c99", "number"), ("c89", "compact")):
+            result = execute([COMPILER, "--target", target, self.source, "-o", self.generated], self.cwd)
+            with self.subTest(target=target):
+                if oracle.returncode:
+                    self.assertNotEqual(result.returncode, 0)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn(f"bindings/logo/hex-{profile}.h", self.generated.read_text())
+
+    def test_explicit_prng_state(self):
+        self.source.write_text("print clprngnext (clprngnext 1)\n")
+        oracle = execute([ORACLE, self.source], self.cwd)
+        if oracle.returncode == 0:
+            self.assertEqual(oracle.stdout, b"29241\n")
+        else:
+            self.assertIn(b"clprngnext", oracle.stderr.lower())
+        for target, header in (("c99", "bindings/logo/prng-number.h"), ("c89", "crisp/prng.h")):
+            result = execute([COMPILER, "--target", target, self.source, "-o", self.generated], self.cwd)
+            with self.subTest(target=target):
+                if oracle.returncode:
+                    self.assertNotEqual(result.returncode, 0)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn(header, self.generated.read_text())
 
     def compile_logo(self):
         return execute([COMPILER, self.source, "-o", self.generated], self.cwd)
@@ -573,16 +629,20 @@ int main(void) {
                     + b'q' * 255 + b'\nQ\nfalse\n5\nfinal\nF\ntrue\n0\n')
         self.differential(source, expected, stdin=data)
 
-    def test_readword_refuses_nul_and_oversize_input_at_the_reporter(self):
+    def test_readword_reports_oversize_input_in_interpreted_and_generated_programs(self):
+        source = 'print "ready\nprint rw\n'
+        result, oracle = self.differential(source, b"ready\n", status=1, stdin=b'a' * 256)
+        cause = "READWORD input exceeds 255 bytes"
+        self.assertEqual(result.stderr, f"{self.source}:2:7: {cause}\n".encode())
+        self.assertEqual(oracle.stderr, f"{self.source}:2: {cause}\n".encode())
+
+    def test_compiled_readword_refuses_nul_at_the_reporter(self):
         self.source.write_text('print "ready\nprint rw\n')
         app = self.moved / "read"
         self.build(self.generate(), app)
-        for data, cause in ((b'a\x00b\n', "READWORD input contains a NUL byte"),
-                            (b'a' * 256, "READWORD input exceeds 255 bytes")):
-            with self.subTest(cause=cause):
-                result = execute([app], self.moved, stdin=data)
-                self.assertEqual((result.returncode, result.stdout), (1, b"ready\n"))
-                self.assertEqual(result.stderr, f"{self.source}:2:7: {cause}\n".encode())
+        result = execute([app], self.moved, stdin=b'a\x00b\n')
+        self.assertEqual((result.returncode, result.stdout), (1, b"ready\n"))
+        self.assertEqual(result.stderr, f"{self.source}:2:7: READWORD input contains a NUL byte\n".encode())
 
     def test_readword_prompt_is_visible_before_sending_reply(self):
         import asyncio
@@ -656,21 +716,24 @@ int main(void) {
         self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b"", b""))
 
     def test_unary_minus_on_procedure_call(self):
-        definition = 'to zoo\noutput 2\nend\n'
-        self.differential(definition + 'print -zoo\n', "-2\n")
-        in_procedure = definition + 'to test.me\nprint -zoo\nend\ntest.me\n'
-        self.source.write_text(in_procedure, encoding="ascii")
-        oracle = execute([ORACLE, self.source], self.cwd)
-        self.assertEqual((oracle.stdout, oracle.stderr, oracle.returncode), (b"2\n", b"", 0))
-        self.refusal(in_procedure, 5, 7)
+        source = FIXTURE.with_name("unary-reporters.lgo").read_bytes()
+        self.differential(source, "-1\n-5\n12\n4\n-7\n7\n-5\n")
+
+    def test_unary_minus_rejects_word_reported_by_procedure(self):
+        source = ('to label.p\noutput "blue\nend\nto display.value\n'
+                  'print "before\nprint -label.p\nprint "after\nend\ndisplay.value\n')
+        result, oracle = self.differential(source, "before\n", status=1)
+        self.assertIn(b"I don't know what to do with blue", oracle.stderr)
+        self.assertIn(b":6:7: I don't know what to do with blue", result.stderr)
 
     def test_dynamic_run_and_unsupported_syntax_refused_atomically(self):
         cases = (
             ('print "first\n  run :body\n', 2, 3),
             ('to p\n  if 1 [run :body]\nend\n', 2, 9),
             ('print sum 1\n', 1, None),
-            ('print sum "1n2147483648 0\n', 1, 11),
-            ('print 1n3\n', 1, 7),
+            ('print ' + '1n' + '0' * 62 + '\n', 1, 7),
+            ('print ' + '9' * 40 + 'N3\n', 1, 7),
+            ('print -1n2e3\n', 1, 7),
             ('repeat 3 [print 1\n', 1, None),
             ('to forward\nend\n', 1, None),
             ('print 1\n' + ' ' * 256 + '\n', 2, None),
@@ -820,35 +883,42 @@ int main(void) {
                 self.assertEqual(oracle.stderr, f"{self.source}:5: {cause} in probe\n".encode())
                 self.assertEqual(result.stderr, f"{self.source}:3:9: {cause} in probe\n".encode())
 
-    def test_item_preserves_large_n_words_until_numeric_conversion(self):
-        # ITEM may return data that would overflow the interpreter's signed
-        # exponent accumulator only if a later reporter coerces it to a number.
-        setup = 'make "label item 1 [1n2147483648]\n'
-        self.differential(setup + 'print :label\nprint equal? :label [x]\n',
-                          "1n2147483648\nfalse\n")
-        for expression in ("number? :label", "equal? :label 0", "sum :label 0"):
-            with self.subTest(expression=expression):
-                self.source.write_text(setup + f'  print {expression}\n')
-                generated = self.generate()
-                executable = self.moved / "program"
-                self.build(generated, executable)
-                result = execute([executable], self.moved)
-                self.assertEqual((result.returncode, result.stdout), (1, b""))
-                self.assertEqual(result.stderr,
-                                 f"{self.source}:2:9: N exponent outside native integer range\n".encode())
+    def test_n_notation_literals_and_numeric_words(self):
+        large = "1" + "0" * 38
+        padded = "4N" + "0" * 76 + "1"
+        # The old word converter stopped dividing at 45 even for a large mantissa.
+        # Use relational checks so the result cannot disappear in display rounding.
+        self.differential(
+            f'print 1N3\nprint -5.5n1\nprint 1n2147483648\n'
+            f'print sum "1n2147483648 0\nprint sum "{padded} 0\n'
+            f'print {large}n46 > 0\n'
+            f'print {large}n46 < {large}n45\n'
+            f'print {large}n46 = "{large}n46\n'
+            f'print {large}n2147483648 = 0\n'
+            f'print number? readword\n',
+            "0.001\n-0.55\n0\n0\n0.4\ntrue\ntrue\ntrue\ntrue\nfalse\n", stdin=b"1n+2\n")
 
-    def test_item_refuses_indices_outside_compiled_integer_range(self):
-        # The interpreter's direct float-to-int cast has no portable result here.
-        for index in ("2147483648", "product 1e35 1e35"):
+    def test_item_preserves_n_word_spelling_and_allows_numeric_conversion(self):
+        self.differential(
+            'make "label item 1 [1n2147483648]\n'
+            'print :label\nprint equal? :label [x]\n'
+            'print number? :label\nprint equal? :label 0\nprint sum :label 2\n',
+            "1n2147483648\nfalse\ntrue\ntrue\n2\n")
+
+    def test_item_refuses_unrepresentable_and_nonfinite_indices(self):
+        for index in ('"2147483648', '"-2147483904', 'product 1e35 1e35',
+                      'difference :huge :huge'):
             with self.subTest(index=index):
-                self.source.write_text(f'print item {index} "blue\n')
-                generated = self.generate()
-                executable = self.moved / "program"
-                self.build(generated, executable)
-                result = execute([executable], self.moved)
-                self.assertEqual((result.returncode, result.stdout), (1, b""))
-                self.assertEqual(result.stderr,
-                                 f"{self.source}:1:7: ITEM index outside compiled integer range\n".encode())
+                source = 'make "huge product 1e35 1e35\n' + f'  print ItEm {index} "blue\n'
+                result, oracle = self.differential(source, "", status=1)
+                prefix = f"{self.source}:2: ".encode()
+                self.assertTrue(oracle.stderr.startswith(prefix), oracle.stderr)
+                cause = oracle.stderr[len(prefix):]
+                self.assertTrue(cause.startswith(b"ItEm doesn't like "), cause)
+                self.assertTrue(cause.endswith(b" as input\n"), cause)
+                if index.startswith('"'):
+                    self.assertIn(index[1:].encode(), cause)
+                self.assertEqual(result.stderr, f"{self.source}:2:9: ".encode() + cause)
 
 
 if __name__ == "__main__":

@@ -168,6 +168,10 @@ extern "C"
     // return a truncated list.
     bool mem_list_append(Node *head, Node *tail, Node item);
 
+    // Reclaim the outer cells of an exclusively owned, NIL-terminated list.
+    // The caller must own every cell along its cdr chain. Elements are shared.
+    void mem_release_list_spine(Node list);
+
     // Intern a word (string) in the atom table.
     // If the word already exists, returns the existing node.
     // Returns NODE_NIL if out of memory.

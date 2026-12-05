@@ -6,6 +6,7 @@
 //
 
 #include "test_scaffold.h"
+#include <string.h>
 
 void setUp(void)
 {
@@ -16,6 +17,31 @@ void setUp(void)
 void tearDown(void)
 {
     test_scaffold_tearDown();
+}
+
+static void test_readword_recovers_after_oversized_tcp_line(void)
+{
+    // Two full chunks put the line terminator at the start of the third read.
+    const size_t word_size = 2 * 1023;
+    const char suffix[] = "\r\nnext\n";
+    char reply[2 * 1023 + sizeof(suffix) - 1];
+    memset(reply, 'x', word_size);
+    memcpy(reply + word_size, suffix, sizeof(suffix) - 1);
+    mock_device_set_resolve_result("127.0.0.1", true);
+    mock_device_set_tcp_connect_result(true);
+    mock_device_set_tcp_response(reply, sizeof(reply));
+    LogoStream *reader = logo_io_open_network(&mock_io, "localhost", 1234);
+    TEST_ASSERT_NOT_NULL(reader);
+    logo_io_set_reader(&mock_io, reader);
+
+    Result oversized = eval_string("readword");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, oversized.status);
+    TEST_ASSERT_EQUAL(ERR_READWORD_TOO_LONG, result_get_error_code(oversized));
+    Result next = eval_string("rw");
+    TEST_ASSERT_EQUAL(RESULT_OK, next.status);
+    TEST_ASSERT_EQUAL(VALUE_WORD, next.value.type);
+    TEST_ASSERT_EQUAL_STRING("next", mem_word_ptr(next.value.as.node));
+    logo_io_close_all(&mock_io);
 }
 
 // ============================================================================
@@ -354,6 +380,7 @@ void test_ntp_rejects_out_of_range_timezone(void)
 int main(void)
 {
     UNITY_BEGIN();
+    RUN_TEST(test_readword_recovers_after_oversized_tcp_line);
     
     // network.ping tests
     RUN_TEST(test_network_ping_returns_milliseconds_on_success);

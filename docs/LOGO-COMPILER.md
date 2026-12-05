@@ -45,16 +45,42 @@ the seven drawn segments to stdout and Logo console output to stderr. Open
 `squares.svg` in any SVG viewer. The default executable host supports console
 programs. A turtle command requires a drawing callback.
 
+### Windows x64 source build
+
+Use Git Bash with CMake, Ninja, and the x86-64 UCRT LLVM-MinGW archive on
+`PATH`. The desktop workflow pins release `20251104` and verifies the
+archive's SHA-256 before building. Run these commands from the checkout.
+
+```sh
+cmake --preset host -DCMAKE_C_COMPILER=x86_64-w64-mingw32-clang
+cmake --build --preset host --target logoc
+./build-host/logoc.exe tests/fixtures/compiler/semantics.lgo -o program.c
+x86_64-w64-mingw32-clang -std=c99 -O2 program.c -lm -o program.exe
+./program.exe
+```
+
+`logoc.exe` accepts Unicode paths, including names outside the active Windows
+code page. A direct path, case variant, hard link or symbolic link to the
+input is rejected. The compiler stages generated C beside the destination.
+A syntax error or a locked destination preserves the previous output.
+The default C99 console host accepts LF and CRLF through byte pipes and
+emits LF. Each Parcel weight prompt can be read before sending its reply.
+
+The [desktop workflow](../.github/workflows/compiler-desktop.yml) checks the
+Windows file driver, runs the applications from paths containing spaces, and
+compares the Windows-generated C with the Linux reference. Its reports
+include the PE architecture, imported DLLs and output from each replay.
+
 ## Language accepted by the native pilot
 
 | Area | Admitted behavior |
 | --- | --- |
 | Procedures | Definitions precede top-level executable statements. Required parameters, forward calls between those definitions, and bounded recursion. Names and variable bindings are ASCII case-insensitive. |
 | Variables | `:name`, literal-name `MAKE`, `LOCAL` and `LOCALMAKE`. The initializer of `LOCALMAKE` evaluates in the existing environment before declaring the local. A procedure can read or update the nearest binding in a caller. Globals and locals preserve their different initial binding behavior. |
-| Values | Finite decimal literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
+| Values | Finite decimal, E-notation and N-notation literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
 | Literal lists | Empty and nested lists are immutable values. In a procedure, a literal list may span physical lines. They can be passed, returned, stored in variables, printed and compared structurally. Within a list, `007`, `:name` and `"word` retain their exact spelling. |
 | Computed lists | `LIST` retains each input as one element. `SENTENCE` (alias `SE`) splices each list input one level. Both take two inputs by default and zero through sixteen in parentheses. Inputs evaluate in order. Numeric inputs become words in their printed Logo spelling. |
-| Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus within the limits below, grouped expressions and `REPCOUNT`. |
+| Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus on literals, variables and reporter expressions, grouped expressions and `REPCOUNT`. |
 | Random values | One-input `RANDOM n` draws from the host until `RERANDOM` selects seed zero or `(rerandom seed)` selects an explicit seed. Each run owns its PCG32 state. The finite bound must be at least 1 and fit a signed integer before truncation. |
 | Predicates and counts | `EQUAL?`, `NOTEQUAL?`, `EMPTY?`, `LIST?`, `WORD?` and `NUMBER?` also accept the corresponding names ending in `P`. `COUNT` counts immediate list elements or the characters of a word. A number is counted using its printed Logo spelling. |
 | Indexing | `ITEM index object` selects a one-based list element or one character of a word. Nested lists and the spelling of words such as `003` survive selection. A numeric object supplies its printed spelling. The interpreter truncates a representable fractional index toward zero. |
@@ -83,29 +109,35 @@ retains its spaces. In an executable block it comments out the rest of the
 line. Use single-line instructions at file scope and keep a grouped expression
 on one line unless it is already inside an open bracket. The frontend rejects
 computed instruction lists, destructive list operations, `RUN`, workspace mutation,
-file loading, optional inputs, general explicit-arity calls, escaped words and
-bare N-exponent literals. The interpreter can execute the broader dialect.
+file loading, optional inputs, general explicit-arity calls and escaped words. The interpreter can execute the broader dialect.
 `logoc` reports the authored filename, one-based line and byte column for
 an unsupported form. A failed compile preserves an existing output file.
 
 Direct self-calls in tail positions where the interpreter may reuse the
 current frame are refused. A recursive call with work left to do in the
-caller can use a fresh frame. The interpreter also has a reproducible
-negation discrepancy when a stored procedure negates a user reporter.
-The compiler rejects that expression in procedure bodies. See the
-[interpreter bug record](bugs.md#b119--unary-minus-can-be-lost-on-a-deferred-procedure-call).
+caller can use a fresh frame. This includes `output -alternate (:n - 1)`,
+where each returning call still applies its own minus sign. The C99 and compact
+C89 compilers both support this form. [Examples and execution results](qualification/2026-12-05-deferred-negation.md).
 
 The hosted frontend caps source at 1 MiB, physical lines at 255 bytes,
 the source for each procedure definition at the interpreter's 4 KiB buffer, procedures at
 128, required inputs at eight per procedure, words and names at 127 bytes,
-finite decimal/E literals at 63 bytes,
+numeric literals at 63 bytes,
 operations at 8,192 and nesting at 64. Compiled execution caps simultaneous
-procedure frames at 32, globals at 254 and executed local declarations per frame at 128, including parameters. Repeating a local declaration consumes this budget while preserving its current value. Names start with an ASCII letter, accept letters, digits, dots and underscores, and can end in a single `?`. A quoted N-notation numeral with an exponent larger than the host signed integer range receives a compile-time diagnosis (B120).
-Resource exhaustion produces a diagnostic. An `ITEM` index outside the
-target's signed integer range, or a nonfinite index, fails at the reporter.
-An oversized N exponent in a word obtained from a list can be printed as
-text. Converting that word to a number raises a diagnostic at the operation
-requesting the conversion.
+procedure frames at 32, globals at 254 and executed local declarations per frame at 128, including parameters. Repeating a local declaration consumes this budget while preserving its current value. Names start with an ASCII letter, accept letters, digits, dots and underscores, and can end in a single `?`. Resource exhaustion produces a diagnostic.
+
+For N notation, `2N2` is `0.02`. The interpreter and full C99 target both
+round the mantissa to binary32 and divide by ten once per decimal place.
+At most 84 divisions cover the entire finite binary32 range. A quoted or
+list-derived word retains its spelling when printed. Using `"1n2147483648`
+in arithmetic yields zero. The compact C89 profile accepts decimal and E
+literals that round to an integer in its admitted range.
+
+`ITEM` requires a finite index whose truncation is a positive `int`.
+For example, `item 2.9 "abcd` reports `b`. An invalid numeric word keeps
+its spelling in the diagnostic. A positive, representable index past the
+end of the word or list still reports `Too few items`.
+[Native and Wasm examples](qualification/2026-12-05-numeric-boundaries.md).
 
 ## Shipped example coverage
 
@@ -489,3 +521,116 @@ The list routine places its result in `clsorted`. Generated C links the
 SDK's `c/core/sort.c` with `-I"$SDK" -I"$SDK/include"`.
 
 [Supplier revision](https://github.com/CrispStrobe/CrispLib/tree/08c26a51778de3a2a2a24c6f5822eb4b8474a530).
+
+## Explicit PRNG state
+
+Build the host interpreter and compiler with `-DCRISPLIB_PRNG_ROOT="$SDK"`
+to enable the unary reporter `clprngnext`. For example,
+`print clprngnext (clprngnext 1)` prints 29241. Each call accepts an
+integer state from 1 through 30268 and returns the next state. Out-of-range
+numeric states return 0. In the rich profile, fractional states return 0.
+The compact profile retains its signed integer input limits.
+
+Link generated C89 or C99 with `c/core/prng.c` and
+`-I"$SDK" -I"$SDK/include"`. For the browser interpreter, stage the supplier
+inputs in `core/crisplib` and pass `--with-crisplib-prng` to the Wasm builder.
+Those inputs are `prng.c`, `prng-interpreter.c`, `prng-number.h`, and
+`include/crisp/prng.h`.
+
+[Supplier adapters](https://github.com/CrispStrobe/CrispLib/tree/f7b42383265c24af9b7f8d49d561cd743e910f9f/bindings/logo)
+
+## Bounded hexadecimal decoding
+
+Configure the host interpreter and compiler with `-DCRISPLIB_HEX_ROOT="$SDK"`.
+`clhexpair 70 102` reports 255. It takes the ASCII codes of two hexadecimal
+digits and reports −1 for an invalid pair. The SDK's `bindings/logo/hex.lgo`
+validates a complete input before writing to caller-owned storage through
+`clhexread` and `clhexwrite`. The browser Wasm builder accepts
+`--with-crisplib-hex` when the SDK's input files are present under
+`core/crisplib`. Generated applications link `c/core/hex.c`.
+
+## Bounded JSON tokenization
+
+Configure with `-DCRISPLIB_JSON_ROOT=/path/to/CrispLib`. The native interpreter
+and both compiler profiles accept the same reporters. Compile generated C with
+the SDK root and its `include` directory on the include path and link
+`c/core/json.c`.
+
+```logo
+make "r cljsonput 0 91
+make "r cljsonput 1 55
+make "r cljsonput 2 93
+print cljsontokens 3 2
+print cljsonfield 1 1
+print cljsonfield 1 2
+```
+
+This stages the ASCII bytes of `[7]`, prints a token count of 2, then prints
+the value's start and end offsets, 1 and 2. Stage bytes in consecutive order
+from index zero, up to 127 bytes. The second input to `cljsontokens` is the
+token capacity (0–12). After success, `cljsonfield index field` reports kind
+(0), byte start (1), end-exclusive byte offset (2) or child count (3).
+Each new put or count invalidates the previous inspection. Tokenizer semantics
+and status codes are in the supplier's JSON guide.
+
+For a browser build, stage the SDK's `c/core/json.c`, `include/crisp` headers,
+`bindings/logo/json-interpreter.c`, `bindings/logo/json-number.h`,
+`bindings/shared/json-stage.h`, `vendor/jsmn/jsmn.h`, `vendor/jsmn/LICENSE`
+and `LICENSE` with the same relative paths under `core/crisplib`. Pass
+`--with-crisplib-json` to `scripts/build_wasm.py`. Ship the two generated MIT
+notice files with the runtime and with other applications that link this parser.
+
+## Bounded INI lookup
+
+Configure with `-DCRISPLIB_INI_ROOT=/path/to/CrispLib`. The interpreter and
+both compiled profiles accept `cliniput index byte` and `clinifield capacity
+field`. Compile generated C with the SDK root and its `include` on the include
+path, and link `c/core/ini.c`.
+
+```logo
+make "r cliniput 0 10
+make "r cliniput 1 120
+make "r cliniput 2 10
+make "r cliniput 3 120
+make "r cliniput 4 61
+make "r cliniput 5 55
+print clinifield 1 (0 - 1)
+print clinifield 1 0
+```
+
+This stages the global key `x` and the document `x=7`. The length is 1 and
+the value byte is 55. The full request is section, LF, key, LF, document, up
+to 127 ASCII bytes. A new write at zero begins a new request. Supply subsequent
+indices consecutively and check each put result. Field −1 returns length.
+Nonnegative fields select bytes. A malformed request returns −1, a missing
+key −2, insufficient capacity −3, and an invalid argument or field −4.
+
+For the browser runtime, copy the following SDK files into `core/crisplib`
+with their relative paths, then run `scripts/build_wasm.py --with-crisplib-ini`.
+Include both licenses when distributing linked applications.
+
+- `include/crisp/ini.h`, `c/core/ini.c` and `bindings/shared/ini-stage.h`
+- `bindings/logo/ini-interpreter.c` and `bindings/logo/ini-number.h`
+- `vendor/inih/ini.c`, `vendor/inih/ini.h`, `vendor/inih/LICENSE.txt` and `LICENSE`
+
+The browser package includes `licenses/INIH-LICENSE.txt` and
+`licenses/CRISPLIB-LICENSE.txt`. The packager checks the BSD and MIT texts for
+the selected feature set before creating the archive.
+
+## Signed Q8.8 multiplication
+
+Configure the native interpreter and compiler with
+`-DCRISPLIB_Q8_ROOT=/path/to/CrispLib`. The reporter takes two signed integers
+in −32768 through 32767, each measured in units of 1/256. For example,
+`print clq8mul 384 384` prints 576, representing 1.5 × 1.5 = 2.25.
+Products round to the closest integer, with exact half steps away from zero,
+and saturate at the signed endpoints. Fractional and out-of-range inputs fail.
+
+For generated C99 or compact C89, include the SDK root and its `include`
+directory and link `c/core/q8.c`. Compact programs that call this reporter
+can store, print and reuse −32768, and require a C `int` that can hold it.
+The browser build takes `--with-crisplib-q8`. Stage the following SDK paths
+under `core/crisplib/` before building. The package carries the MIT notice.
+
+- `include/crisp/{q8,search,types}.h` and `c/core/q8.c`
+- `bindings/logo/q8-interpreter.c`, `bindings/logo/q8-number.h` and `LICENSE`

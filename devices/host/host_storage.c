@@ -6,6 +6,7 @@
 //
 
 #include "host_storage.h"
+#include "host_stdio.h"
 #include "../storage.h"
 #include "../stream.h"
 
@@ -95,15 +96,13 @@ static int host_file_read_line(LogoStream *stream, char *buffer, size_t size)
     }
 
     // Seek to read position
-    fseek(ctx->file, ctx->read_pos, SEEK_SET);
-    
-    if (fgets(buffer, (int)size, ctx->file) == NULL)
+    if (fseek(ctx->file, ctx->read_pos, SEEK_SET) != 0)
     {
-        return -1; // EOF or error
+        return LOGO_STREAM_EOF;
     }
 
-    int len = (int)strlen(buffer);
-    ctx->read_pos += len;
+    int len = host_stdio_read_line(ctx->file, stream, buffer, size);
+    if (len > 0) ctx->read_pos += len;
     return len;
 }
 
@@ -370,11 +369,11 @@ static LogoStream *logo_host_file_open(const char *pathname)
     }
 
     // Try to open existing file for read/write
-    FILE *file = fopen(pathname, "r+");
+    FILE *file = fopen(pathname, "rb+");
     if (!file)
     {
         // Try to create the file
-        file = fopen(pathname, "w+");
+        file = fopen(pathname, "wb+");
     }
     if (!file)
     {

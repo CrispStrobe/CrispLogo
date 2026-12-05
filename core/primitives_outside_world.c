@@ -233,11 +233,13 @@ static Result prim_readlist(Evaluator *eval, int argc, Value *args)
     }
 
     static char buffer[1024];
-    int len = logo_io_read_line(io, buffer, sizeof(buffer));
+    int len = logo_io_read_text_line(io, io->reader, buffer, sizeof(buffer));
     if (len == LOGO_STREAM_INTERRUPTED)
     {
         return result_error(ERR_STOPPED);
     }
+    if (len == LOGO_STREAM_NUL) return result_error(ERR_NUL_TEXT_INPUT);
+    if (len == LOGO_STREAM_LINE_TOO_LONG) return result_error(ERR_READLIST_TOO_LONG);
     if (len < 0)
     {
         // EOF - return empty word
@@ -266,31 +268,23 @@ static Result prim_readword(Evaluator *eval, int argc, Value *args)
     }
 
     static char buffer[1024];
-    int len = logo_io_read_line(io, buffer, sizeof(buffer));
+    int len = logo_io_read_text_line(io, io->reader, buffer, sizeof(buffer));
     if (len == LOGO_STREAM_INTERRUPTED)
     {
         return result_error(ERR_STOPPED);
     }
+    if (len == LOGO_STREAM_NUL) return result_error(ERR_NUL_TEXT_INPUT);
+    if (len == LOGO_STREAM_LINE_TOO_LONG) return result_error(ERR_READWORD_TOO_LONG);
     if (len < 0)
     {
         // EOF - return empty list
         return result_ok(value_list(NODE_NIL));
     }
 
-    // Strip trailing newline if present
-    if (len > 0 && buffer[len - 1] == '\n')
-    {
-        len--;
-    }
-    
-    // Strip trailing carriage return if present (for Windows line endings)
-    if (len > 0 && buffer[len - 1] == '\r')
-    {
-        len--;
-    }
+    if (len > UINT8_MAX) return result_error(ERR_READWORD_TOO_LONG);
 
-    // Return as a single word (even if empty)
-    Node word = mem_atom(buffer, len);
+    Node word = mem_atom(buffer, (size_t)len);
+    if (mem_is_nil(word)) return result_error(ERR_OUT_OF_SPACE);
     return result_ok(value_word(word));
 }
 

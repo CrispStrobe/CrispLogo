@@ -50,6 +50,11 @@ static Result prim_repeat(Evaluator *eval, int argc, Value *args)
     return eval_push_repeat(eval, count, args[1].as.node);
 }
 
+bool primitive_is_repeat(const Primitive *prim)
+{
+    return prim->func == prim_repeat;
+}
+
 static Result prim_repcount(Evaluator *eval, int argc, Value *args)
 {
     UNUSED(argc); UNUSED(args);

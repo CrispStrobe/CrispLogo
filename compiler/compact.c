@@ -26,18 +26,34 @@ static char binary_operator(LcOp op)
 }
 
 // Visit the entire source, including procedures which are never called.
-static bool validate(const LcProgram *program, const char *filename, FILE *errors)
+static bool validate(const LcProgram *program, const char *filename, FILE *errors, bool q8)
 {
     for (int i = 1; i <= program->node_count; ++i) {
         const LcNode *node = &program->nodes[i];
+        if (node->n_literal) {
+            fprintf(errors, "%s:%u:%u: compact C89 requires a decimal or E-notation literal\n",
+                    filename, node->line, node->column);
+            return false;
+        }
         switch (node->op) {
         case LC_GCD: break;
         case LC_NUMBER:
-            if (node->number >= -32767 && node->number <= 32767 &&
+            if (node->number >= (q8 ? -32768L : -32767L) && node->number <= 32767 &&
                 (long)node->number == node->number) break;
-            fprintf(errors, "%s:%u:%u: compact C89 requires an exact integer from -32767 to 32767\n",
-                    filename, node->line, node->column);
+            /* The lexer can represent a signed literal as unary minus applied
+             * to its magnitude. The emitter folds this particular boundary. */
+            if (q8 && node->number == 32768 && i > 1 &&
+                program->nodes[i - 1].op == LC_NEG && program->nodes[i - 1].first == i)
+                break;
+            fprintf(errors, "%s:%u:%u: compact C89 requires an exact integer from %ld to 32767\n",
+                    filename, node->line, node->column, q8 ? -32768L : -32767L);
             return false;
+        case LC_Q8_MUL:
+        case LC_INI_FIELD: case LC_INI_PUT:
+        case LC_JSON_FIELD: case LC_JSON_PUT: case LC_JSON_TOKENS:
+        case LC_HEX_COUNT:
+        case LC_HEX_PAIR:
+        case LC_PRNG_NEXT:
         case LC_SORT_INDEX: case LC_SORT_AFTER:
         case LC_SEARCH_MID: case LC_SEARCH_STEP:
         case LC_CRC16_HI: case LC_CRC16_LO:
@@ -92,6 +108,11 @@ static int temporary_count(const LcProgram *program, int id)
 static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs_value)
 {
     const LcNode *node = &e->program->nodes[id];
+    if (node->op == LC_NEG && e->program->nodes[node->first].op == LC_NUMBER &&
+        e->program->nodes[node->first].number == 32768) {
+        start(e, "v[%d] = c_num(-32768L);\n", slot);
+        return;
+    }
     int next_slot = slot;
     for (int a = node->first; a; a = e->program->nodes[a].next)
         expression(e, a, next_slot++, loop, true);
@@ -112,6 +133,27 @@ static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs
         fputs("c_num(", e->out);
         repeat_value(e->out, loop);
         fputc(')', e->out);
+        break;
+    case LC_Q8_MUL:
+        fprintf(e->out, "c_num(cl_q8_mul_sat((cl_i16)c_integer(v[%d]), (cl_i16)c_integer(v[%d])))", slot, slot + 1);
+        break;
+    case LC_INI_FIELD: case LC_INI_PUT:
+        fprintf(e->out, "c_num(%s(c_integer(v[%d]), c_integer(v[%d])))",
+                node->op == LC_INI_PUT ? "cl_front_ini_put" : "cl_front_ini_field", slot, slot + 1);
+        break;
+    case LC_JSON_FIELD: case LC_JSON_PUT: case LC_JSON_TOKENS:
+        fprintf(e->out, "c_num(%s(c_integer(v[%d]), c_integer(v[%d])))",
+                node->op == LC_JSON_PUT ? "cl_front_json_put" :
+                node->op == LC_JSON_FIELD ? "cl_front_json_field" : "cl_front_json_tokens", slot, slot + 1);
+        break;
+    case LC_HEX_COUNT:
+        fprintf(e->out, "c_num(cl_logo_hex_count(c_integer(v[%d])))", slot);
+        break;
+    case LC_HEX_PAIR:
+        fprintf(e->out, "c_num(cl_logo_hex_pair(c_integer(v[%d]), c_integer(v[%d])))", slot, slot + 1);
+        break;
+    case LC_PRNG_NEXT:
+        fprintf(e->out, "c_num(cl_prng_next((int)c_integer(v[%d])))", slot);
         break;
     case LC_SORT_INDEX: case LC_SORT_AFTER:
         fprintf(e->out, "cl_logo_sort_call(v + %d, %d)", slot, node->op == LC_SORT_INDEX ? 1 : 4);
@@ -217,7 +259,11 @@ static void signature(CompactEmitter *e, int index)
 
 bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, FILE *errors)
 {
-    if (!validate(program, filename, errors)) return false;
+    bool q8 = false;
+    for (int i = 1; i <= program->node_count; ++i)
+        if (program->nodes[i].op == LC_Q8_MUL) q8 = true;
+    if (!validate(program, filename, errors, q8)) return false;
+    if (q8) fputs("#define C_Q8_PROFILE 1\n#include <crisp/q8.h>\n", out);
     if (fwrite(lc_compact_runtime, 1, sizeof lc_compact_runtime, out) != sizeof lc_compact_runtime)
         return false;
     for (int i = 1; i <= program->node_count; ++i) {
@@ -235,6 +281,30 @@ bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, 
     for (int i = 1; i <= program->node_count; ++i) {
         if (program->nodes[i].op == LC_SORT_INDEX || program->nodes[i].op == LC_SORT_AFTER) {
             fputs("\n#include \"bindings/logo/sort-compact.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_PRNG_NEXT) {
+            fputs("\n#include <crisp/prng.h>\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_HEX_PAIR || program->nodes[i].op == LC_HEX_COUNT) {
+            fputs("\n#include \"bindings/logo/hex-compact.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_JSON_FIELD || program->nodes[i].op == LC_JSON_PUT || program->nodes[i].op == LC_JSON_TOKENS) {
+            fputs("\n#include \"bindings/shared/json-stage.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_INI_FIELD || program->nodes[i].op == LC_INI_PUT) {
+            fputs("\n#include \"bindings/shared/ini-stage.h\"\n", out);
             break;
         }
     }

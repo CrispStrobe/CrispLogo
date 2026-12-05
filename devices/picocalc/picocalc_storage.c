@@ -134,12 +134,22 @@ static int picocalc_file_read_line(LogoStream *stream, char *buffer, size_t size
         ctx->read_pos++;
         if (buffer[total_read] == '\n' || buffer[total_read] == '\r')
         {
+            // Keep the next byte for a lone CR. Reads resume at read_pos.
+            if (buffer[total_read] == '\r')
+            {
+                char next;
+                if (fat32_read(ctx->file, &next, 1, &read) == FAT32_OK && read == 1 && next == '\n')
+                {
+                    ctx->read_pos++;
+                }
+            }
             line_ended = true;
             break; // End of line
         }
         total_read++;
     }
     buffer[total_read] = '\0';
+    stream->line_continues = total_read > 0 && total_read == size - 1;
     // Return -1 only for EOF/error at start of line, not for empty lines
     return (total_read > 0 || line_ended) ? (int)total_read : -1;
 }
