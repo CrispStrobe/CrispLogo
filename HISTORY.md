@@ -1,6 +1,6 @@
 # CrispLogo implementation history
 
-The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpreter and RP2350 board presets. This record covers work integrated through [`c779058`](https://github.com/CrispStrobe/CrispLogo/commit/c7790582093716bf5c471ab14df56d718be3ad72). [Current tasks](PLAN.md) · [Previous plan and checkpoint log](https://github.com/CrispStrobe/CrispLogo/blob/c7790582093716bf5c471ab14df56d718be3ad72/PLAN.md) · [Upstream feature history](docs/roadmap.md)
+The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpreter and RP2350 board presets. The initial entries cover work integrated through [`c779058`](https://github.com/CrispStrobe/CrispLogo/commit/c7790582093716bf5c471ab14df56d718be3ad72). [Current tasks](PLAN.md) · [Previous plan and checkpoint log](https://github.com/CrispStrobe/CrispLogo/blob/c7790582093716bf5c471ab14df56d718be3ad72/PLAN.md) · [Upstream feature history](docs/roadmap.md)
 
 ## 3 December 2026
 
@@ -25,3 +25,4 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 - **Pico targets (CL11.3).** Arm GNU cross-built Hello for the offline Pico 2. Hello and Parcel ran in the RP2040 simulator. Arm Clang and LLD reproduced a 20,716-byte RP2350 Hello flash image with an itemized linker inventory. [Firmware and simulator](docs/qualification/2026-12-05-generated-pico-uart.md) · [Arm Clang image](docs/qualification/2026-12-05-pico2-arm-clang.md)
 - **Compact distribution and DOS (CL00.1/12.6).** Two Linux x86-64 builds reproduced the compact console's static ELF and four-file ZIP. DOSBox-X ran the console and range-error images on its 8086, 80186 and 286 settings with exact output and guest exit codes. [Linux application package](docs/qualification/receipts/2026-12-05-compact-linux/README.md) · [DOS execution](docs/qualification/2026-12-05-compact-dos.md)
 - **Optional CrispLib reporters.** The native interpreter, C compiler profiles and browser build gained CRC-16, signed-16 search and sort, explicit-state PRNG, hexadecimal decoding, JSON tokenization, INI lookup and signed Q8.8 multiplication. [Reporter contracts and build options](docs/LOGO-COMPILER.md#optional-crisplib-checksum-reporters) · [Merged CrispLib integrations](https://github.com/CrispStrobe/CrispLogo/pulls?q=is%3Apr+is%3Amerged+head%3Awork%2F)
+- **CrispLib greatest common divisor.** The opt-in `crispgcd` reporter computes the GCD of two nonnegative integers in interpreted and compiled Logo. [Contract and replay](docs/CRISPLIB-GCD.md)
