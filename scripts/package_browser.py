@@ -69,6 +69,9 @@ CRISPLIB_MODULE_INPUTS = {
                              "search-number.h", "include/crisp/search.h"),
     "CRISPLIB_LOGO_SORT": ("sort.c", "sort-interpreter.c", "sort-arguments.h", "search-number.h",
                            "include/crisp/sort.h", "include/crisp/search.h"),
+    "CRISPLIB_LOGO_HEX_ENCODE": ("c/core/hex_encode.c", "bindings/logo/hex_encode-interpreter.c",
+                                "bindings/logo/hex_encode-number.h", "bindings/shared/hex_encode-stage.h",
+                                "include/crisp/hex_encode.h"),
     "CRISPLIB_LOGO_INI": ("c/core/ini.c", "bindings/logo/ini-interpreter.c",
                           "bindings/logo/ini-number.h", "bindings/shared/ini-stage.h",
                           "include/crisp/ini.h", "vendor/inih/ini.c", "vendor/inih/ini.h"),
@@ -157,6 +160,8 @@ def package_guide(receipt):
         guide += JSON_GUIDE
     if "INIH-LICENSE.txt" in notices:
         guide += b"\nThis runtime includes the bounded CrispLib INI reader. Stage the section, key and document with cliniput, then read the value length or bytes with clinifield. See licenses/INIH-LICENSE.txt.\n"
+    if "-DCRISPLIB_LOGO_HEX_ENCODE=1" in receipt["flags"]:
+        guide += b"\nStage up to 63 bytes with clhexeput index byte. Use clhexeread capacity (-1) for the lowercase hex length and clhexeread capacity index for each ASCII code.\n"
     return guide
 
 
@@ -206,7 +211,7 @@ def check_feature_profile(receipt, input_paths):
     flags = BUILD_FLAGS.copy()
     expected = []
     if sources:
-        if not sources.intersection({"c/core/json.c", "c/core/ini.c"}):
+        if not sources.intersection({"c/core/json.c", "c/core/ini.c", "c/core/hex_encode.c"}):
             raise ValueError("unreviewed CrispLib browser package profile")
         required = set()
         for feature, inputs in CRISPLIB_MODULE_INPUTS.items():
@@ -216,7 +221,7 @@ def check_feature_profile(receipt, input_paths):
             if feature != "CRISPLIB_LOGO_INI":
                 required.add("include/crisp/types.h")
             flags.append(f"-D{feature}=1")
-            if feature in ("CRISPLIB_LOGO_JSON", "CRISPLIB_LOGO_INI"):
+            if feature in ("CRISPLIB_LOGO_JSON", "CRISPLIB_LOGO_INI", "CRISPLIB_LOGO_HEX_ENCODE"):
                 flags.extend(("-Icore/crisplib", "-Icore/crisplib/include"))
             elif "-Icore/crisplib/include" not in flags:
                 flags.append("-Icore/crisplib/include")

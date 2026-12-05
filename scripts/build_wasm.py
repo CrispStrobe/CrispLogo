@@ -106,6 +106,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--emcc", default=os.environ.get("EMCC", "emcc"))
     parser.add_argument("--output", type=Path, default=ROOT / "web/runtime")
+    parser.add_argument("--with-crisplib-hex-encode", action="store_true",
+                        help="compile bounded lowercase hex encoding under core/crisplib")
     parser.add_argument("--with-crisplib-ini", action="store_true",
                         help="compile the bounded inih reader staged under core/crisplib")
     parser.add_argument("--with-crisplib-json", action="store_true",
@@ -158,6 +160,9 @@ def main():
         feature_flags.append("-DCRISPLIB_LOGO_SORT=1")
         if "-Icore/crisplib/include" not in feature_flags:
             feature_flags.append("-Icore/crisplib/include")
+    if args.with_crisplib_hex_encode:
+        sources.extend(("core/crisplib/bindings/logo/hex_encode-interpreter.c", "core/crisplib/c/core/hex_encode.c"))
+        feature_flags.extend(("-DCRISPLIB_LOGO_HEX_ENCODE=1", "-Icore/crisplib", "-Icore/crisplib/include"))
     if args.with_crisplib_ini:
         sources.extend(("core/crisplib/bindings/logo/ini-interpreter.c", "core/crisplib/c/core/ini.c"))
         feature_flags.extend(("-DCRISPLIB_LOGO_INI=1", "-Icore/crisplib", "-Icore/crisplib/include"))
@@ -205,7 +210,7 @@ def main():
         notice_files.append(("vendor/jsmn/LICENSE", "JSMN-LICENSE.txt"))
     if args.with_crisplib_ini:
         notice_files.append(("vendor/inih/LICENSE.txt", "INIH-LICENSE.txt"))
-    if notice_files:
+    if args.with_crisplib_hex_encode or notice_files:
         notice_files.append(("LICENSE", "CRISPLIB-LICENSE.txt"))
     for source, dest in notice_files:
         shutil.copyfile(regular(ROOT / "core/crisplib" / source), work / dest)
