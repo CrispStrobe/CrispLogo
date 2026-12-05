@@ -60,6 +60,14 @@ cmake --build build-logoc-wasm --target logoc
 node --test tests/test_wasm_compiler.mjs
 ```
 
+The standalone browser qualification builds this compiler with the repository’s
+pinned Emscripten 4.0.23. To check a browser locally with Playwright installed,
+run `node tests/test_browser_compiler.mjs --engine firefox` from the same
+directory as the build commands. The check serves the four compiler files from
+loopback, compares C89 and C99 output against native `logoc`, and verifies the
+source position of a bad edit. It also repeats compilation with WebAssembly
+explicitly denied by the response policy.
+
 Keep `compile-logo.mjs`, `compiler-worker.mjs`, `logoc.mjs` and `logoc.wasm`
 together. Serve them from the application origin for web use. A caller in
 Node can import the same module directly from the build directory.
