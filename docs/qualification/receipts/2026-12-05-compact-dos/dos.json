@@ -1,0 +1,127 @@
+{
+  "cases": {
+    "compact-console": {
+      "com_bytes": 9198,
+      "direct_c89_com_sha256": "1800a103f98ec3363e24ae5de6eed22f38517fac36cef0c5c63040db8d0b4f63",
+      "runs": [
+        {
+          "core": "normal",
+          "cputype": "8086",
+          "stderr": "",
+          "stdout": "5\r\n40\r\n007\r\n9\r\ndone\r\n",
+          "termination_word_hex": "0000"
+        },
+        {
+          "core": "normal",
+          "cputype": "80186",
+          "stderr": "",
+          "stdout": "5\r\n40\r\n007\r\n9\r\ndone\r\n",
+          "termination_word_hex": "0000"
+        },
+        {
+          "core": "normal",
+          "cputype": "286",
+          "stderr": "",
+          "stdout": "5\r\n40\r\n007\r\n9\r\ndone\r\n",
+          "termination_word_hex": "0000"
+        }
+      ],
+      "sections": {
+        "bss": {
+          "base": 9454,
+          "size": 662
+        },
+        "data": {
+          "base": 9338,
+          "size": 116
+        },
+        "rom": {
+          "base": 8510,
+          "size": 828
+        },
+        "text": {
+          "base": 256,
+          "size": 8254
+        }
+      },
+      "segment_bytes_after_bss": 55420,
+      "sha256": {
+        "c": "44bc8912de5436142e13e244407b0f4c618911dd2662180699042c9707d30b08",
+        "com": "1800a103f98ec3363e24ae5de6eed22f38517fac36cef0c5c63040db8d0b4f63",
+        "e": "c9750d54b1dff21d806542904cc1e3daa021b3cbf9b3f6b6b1def1a494afaff5",
+        "lgo": "44da86426cfd40d289083c6dcc087c7a9bd8e01771a443e0de981694eb0931c6"
+      },
+      "static_end_exclusive": 10116
+    },
+    "compact-range-failure": {
+      "com_bytes": 7456,
+      "direct_c89_com_sha256": "b998d320cabbc4af227893014f9bb77f01b51e6e7d67149e7be2247205ab1990",
+      "runs": [
+        {
+          "core": "normal",
+          "cputype": "8086",
+          "stderr": "compact-range-failure.lgo:4:7: numeric word outside compact range -32767..32767\r\n",
+          "stdout": "before\r\n",
+          "termination_word_hex": "0100"
+        },
+        {
+          "core": "normal",
+          "cputype": "80186",
+          "stderr": "compact-range-failure.lgo:4:7: numeric word outside compact range -32767..32767\r\n",
+          "stdout": "before\r\n",
+          "termination_word_hex": "0100"
+        },
+        {
+          "core": "normal",
+          "cputype": "286",
+          "stderr": "compact-range-failure.lgo:4:7: numeric word outside compact range -32767..32767\r\n",
+          "stdout": "before\r\n",
+          "termination_word_hex": "0100"
+        }
+      ],
+      "sections": {
+        "bss": {
+          "base": 7712,
+          "size": 662
+        },
+        "data": {
+          "base": 7596,
+          "size": 116
+        },
+        "rom": {
+          "base": 6850,
+          "size": 746
+        },
+        "text": {
+          "base": 256,
+          "size": 6594
+        }
+      },
+      "segment_bytes_after_bss": 57162,
+      "sha256": {
+        "c": "89f98ff2af963e4896c0618e871ce5e5d2cc5a085ee3a350645506b8278206c9",
+        "com": "b998d320cabbc4af227893014f9bb77f01b51e6e7d67149e7be2247205ab1990",
+        "e": "5031b8fd3918ef38b8e0bc97205b43406cf3492f858469841b542f8facaf0d91",
+        "lgo": "911b82caef7856e985474e30189be3a1352697e3bbd007a4a77dad88e302db0e"
+      },
+      "static_end_exclusive": 8374
+    }
+  },
+  "dosbox_version": "DOSBox-X version 2025.02.01 SDL2, copyright 2011-2025 The DOSBox-X Team.",
+  "format": "DOS .COM",
+  "sdk": {
+    "host": "linux-x86_64",
+    "repository": "https://github.com/CrispStrobe/ack",
+    "revision": "734ac2999c30323dda7d699130ee4fa4abbd3ff5",
+    "sourceTree": "88aae31000a812edcfefeb5b1515f713db47c380"
+  },
+  "target": "msdos86",
+  "tool_sha256": {
+    "ack": "b6c8ad1de41ffec86862b3cc6329132e3c18492b9338978deda7fcd2b9dd1dce",
+    "dosbox_x": "bbd53de9caa572c3712b5578476e26b20f4003a171e068f965aede2c456f9d9c",
+    "external_em": "38f09340be2cb3bbe7647d41522d5e7c2bd4f6564bb3b03299853813fa62f5fa",
+    "launcher_com": "8b1a021589d0cd33ae38ec117e009bad3e81e524d1093c7a365ec351af17d24f",
+    "launcher_source": "626379ad73219473d29d3af83e7f189d1c0773a45245983816f506a1e9db3a43",
+    "logoc": "659cc3bef13186abe00d06b65090470f99d9a7f87aa3e9c358d90a6c34fbd6b4"
+  }
+}
