@@ -184,6 +184,18 @@ and target section map.
   is specific to those programs and inputs.
   [Measurements, maps and replay](qualification/2026-12-04-cpm-stack.md).
 
+- [ ] **CL12.6 — Run compact Logo programs under MS-DOS.** Compile the
+  existing console and range-error fixtures to C89 and ACK EM22. Link each
+  module with the explicit C startup for `msdos86`. **Done when** an
+  independently flattened section map reproduces each raw DOS COM image
+  and both images run in a pinned DOS emulator. Require the guest's normal
+  termination word (exit codes 0 and 1) and compare stdout and stderr
+  separately, including CRLF and the Logo error at line 4, column 7.
+  [PR #32](https://github.com/CrispStrobe/CrispLogo/pull/32) already checks
+  the Brickwright DOS screen and exit code for browser-generated programs.
+  Record the compiler, launcher, emulator, image hashes and section sizes,
+  and give a command for building a learner's own console program.
+
 Open a direct Logo-to-EM pilot only if the C89 results identify a specific
 size, stack, speed or diagnostic shortfall. Write down the budget and compare
 on the same fixture and target before adopting a second backend. Consider
