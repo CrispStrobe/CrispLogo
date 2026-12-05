@@ -96,7 +96,7 @@ class BrowserPackageTests(unittest.TestCase):
                 selected.append(("JSMN-LICENSE.txt", "vendor/jsmn/LICENSE"))
             if "-DCRISPLIB_LOGO_INI=1" in runtime_receipt["flags"]:
                 selected.append(("INIH-LICENSE.txt", "vendor/inih/LICENSE.txt"))
-            if selected:
+            if selected or "-DCRISPLIB_LOGO_Q8=1" in runtime_receipt["flags"]:
                 selected.append(("CRISPLIB-LICENSE.txt", "LICENSE"))
             for name, source in selected:
                 expected.add("licenses/" + name)
