@@ -96,6 +96,14 @@ follows from these Linux results. The later CL02 hosted-session and CL03
 standalone-browser checkpoints are recorded below. Brickwright consumer
 qualification remains separate.
 
+## Numeric input and indexing — 2026-12-05
+
+The [numeric conversion qualification](docs/qualification/2026-12-05-numeric-boundaries.md)
+covers two CL08/CL11 defects. The interpreter and full C99 applications now
+agree on long negative exponents and on invalid indices passed to `ITEM`.
+The next recorded input discrepancy is [B123](docs/bugs.md#b123--readword-can-return-an-empty-word-for-oversized-input),
+where the interpreter loses a `READWORD` line over 255 bytes.
+
 ## Cross-repository boundaries
 
 - [Brickwright's Logo plan](https://github.com/CrispStrobe/brickwright/blob/main/docs/LOGO-LANGUAGE-PLAN.md)
