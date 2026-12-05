@@ -11,6 +11,21 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests/fixtures/compiler"
 
 
+def position_changes(trace):
+    # The board exposes movement primitives. The compiled host also receives
+    # poses for turns and visibility. Compare changes of position and every
+    # explicit WRAP transition, preserving the heading at those observations.
+    previous = (0, 0)
+    for row in trace.splitlines():
+        op, *values = row.split()
+        if op not in ("pose", "move", "wrap"):
+            continue
+        x, y, heading = map(float, values)
+        if op == "wrap" or (x, y) != previous:
+            yield ("wrap" if op == "wrap" else "move", x, y, heading % 360)
+        previous = (x, y)
+
+
 class WrapTests(unittest.TestCase):
     def app(self, source):
         work = tempfile.TemporaryDirectory(prefix="Logo wrap ")
@@ -56,6 +71,30 @@ class WrapTests(unittest.TestCase):
                  if row.startswith("pose ")]
         self.assertEqual(poses, [[-1, 1, 0], [1, -1, 0]])
 
+    def test_viewport_fixture_matches_device_positions_and_complete_canvas(self):
+        source = (FIXTURES / "wrap-viewport.lgo").read_text()
+        device = subprocess.run([ORACLE], input=source, text=True, capture_output=True,
+                                check=True, timeout=10)
+        run = self.run_host(self.app(source), 320, 320)
+        self.assertEqual((run.returncode, run.stderr, device.stderr), (0, "", ""))
+        reference = list(position_changes(device.stdout))
+        compiled = list(position_changes(run.stdout))
+        self.assertEqual(len(compiled), len(reference))
+        for actual, wanted in zip(compiled, reference):
+            self.assertEqual(actual[0], wanted[0])
+            for number, expected in zip(actual[1:], wanted[1:]):
+                self.assertAlmostEqual(number, expected, delta=0.0001)
+
+        strokes = [row for row in run.stdout.splitlines()
+                   if row.startswith("line ") or row == "window" or row.startswith("wrap ")]
+        records = ["wrap" if row.startswith("wrap ") else row for row in strokes]
+        raster = subprocess.run([ORACLE, "--raster"], input="\n".join(records),
+                                text=True, capture_output=True, check=True, timeout=10)
+        self.assertEqual(raster.stderr, "")
+        self.assertEqual(raster.stdout.splitlines(),
+                         [r for r in device.stdout.splitlines() if r.startswith("ink ")])
+        self.assertIn("ink 212 0 319 23", raster.stdout.splitlines())
+
     def test_unknown_viewport_fails_at_move_before_drawing(self):
         app = self.app('wrap window fd 2 wrap\n  fd 10\nprint "after\n')
         for width, height in [(0, 0), (5, 0), (0, 3)]:
@@ -71,6 +110,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--compiler", required=True, type=Path)
     parser.add_argument("--cc", default="clang")
+    parser.add_argument("--oracle", required=True, type=Path)
     args, extra = parser.parse_known_args()
-    COMPILER, CC = args.compiler.resolve(), args.cc
+    COMPILER, CC, ORACLE = args.compiler.resolve(), args.cc, args.oracle.resolve()
     unittest.main(argv=[__file__, *extra])
