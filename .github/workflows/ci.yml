@@ -35,14 +35,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install Ninja
+      - name: Install host build and desktop test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ninja-build
+          sudo apt-get install -y ninja-build libsdl2-dev xvfb xauth python3-xlib
 
       - name: Configure and build unit tests
         run: |
-          cmake --preset=tests
+          cmake --preset=tests -DLOGO_BUILD_SDL_HOST=ON
           cmake --build --preset=tests
 
       - name: Run unit tests
@@ -55,8 +55,14 @@ jobs:
 
       - name: Build host REPL
         run: |
-          cmake --preset=host
+          cmake --preset=host -DLOGO_BUILD_SDL_HOST=ON
           cmake --build --preset=host
+
+      - name: Run the relocated SDL desktop interpreter on X11
+        run: |
+          cmake --install build-host --prefix "$RUNNER_TEMP/logo-sdl-stage"
+          mv "$RUNNER_TEMP/logo-sdl-stage" "$RUNNER_TEMP/relocated logo"
+          xvfb-run -a /usr/bin/python3 tests/test_sdl_x11.py "$RUNNER_TEMP/relocated logo"
 
       - name: Run standalone JavaScript exports in Node and Chromium
         run: |

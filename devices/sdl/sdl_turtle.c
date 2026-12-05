@@ -23,14 +23,36 @@ static SDL_Point pixel_at(float px, float py)
                        canvas->h / 2 - (int)lroundf(py)};
 }
 
+// Clip one axis and interpolate the other. Older SDL2 releases use 32-bit
+// products in SDL_IntersectRectAndLine. For WINDOW endpoints at +/-1e9
+// those products require 64 bits even for a small desktop canvas.
+static bool clip_axis(int *from, int *to, int *other_from, int *other_to, int low, int high)
+{
+    if ((*from < low && *to < low) || (*from > high && *to > high))
+        return false;
+    int start = *from, end = *to;
+    int64_t delta = (int64_t)*other_to - *other_from;
+    if (start < low || start > high)
+    {
+        *from = start < low ? low : high;
+        *other_from += (int)(delta * (*from - start) / (end - start));
+    }
+    if (end < low || end > high)
+    {
+        *to = end < low ? low : high;
+        *other_to += (int)(delta * (*to - end) / (end - start));
+    }
+    return true;
+}
+
 static void stroke(SDL_Point from, SDL_Point to)
 {
     // Bound work to the portion of the stroke that could touch the canvas.
     // The reverse pen has a single-pixel tip, as on the board.
     int width = pen == LOGO_PEN_REVERSE ? 1 : pen_size;
     int radius = width / 2;
-    SDL_Rect region = {-radius, -radius, canvas->w + 2 * radius, canvas->h + 2 * radius};
-    if (!SDL_IntersectRectAndLine(&region, &from.x, &from.y, &to.x, &to.y))
+    if (!clip_axis(&from.x, &to.x, &from.y, &to.y, -radius, canvas->w - 1 + radius) ||
+        !clip_axis(&from.y, &to.y, &from.x, &to.x, -radius, canvas->h - 1 + radius))
         return;
 
     int dx = abs(to.x - from.x), dy = -abs(to.y - from.y);
@@ -101,20 +123,29 @@ static void set_palette(uint8_t slot, uint8_t r, uint8_t g, uint8_t b)
     SDL_SetPaletteColors(canvas->format->palette, &colour, slot, 1);
     dirty = true;
 }
-static void restore_palette(void)
+static void get_palette(uint8_t slot, uint8_t *r, uint8_t *g, uint8_t *b)
 {
-    // Slot 255 follows the background selected by the user.
-    for (int slot = 0; slot < 255; ++slot)
-    {
-        uint32_t rgb = palette_24bit[slot];
-        set_palette((uint8_t)slot, rgb >> 16, rgb >> 8, rgb);
-    }
+    SDL_Color colour = canvas->format->palette->colors[slot];
+    *r = colour.r;
+    *g = colour.g;
+    *b = colour.b;
 }
 static void set_background(uint8_t slot)
 {
     SDL_Color colour = canvas->format->palette->colors[slot];
     set_palette(255, colour.r, colour.g, colour.b);
     background = slot;
+}
+static void restore_palette(void)
+{
+    // Pico's display copies the selected slot to the background again after
+    // restoring slots 0..254. This also discards direct edits to slot 255.
+    for (int slot = 0; slot < 255; ++slot)
+    {
+        uint32_t rgb = palette_24bit[slot];
+        set_palette((uint8_t)slot, rgb >> 16, rgb >> 8, rgb);
+    }
+    set_background(background);
 }
 static uint8_t get_background(void) { return background; }
 static void clear(void) { SDL_FillRect(canvas, NULL, 255); dirty = true; }
@@ -128,7 +159,7 @@ static const LogoConsoleTurtle turtle_ops = {
     .set_pen_size = set_pen_size, .get_pen_size = get_pen_size,
     .set_visible = set_visible, .get_visible = get_visible,
     .set_bg_colour = set_background, .get_bg_colour = get_background,
-    .set_palette = set_palette, .restore_palette = restore_palette,
+    .set_palette = set_palette, .get_palette = get_palette, .restore_palette = restore_palette,
 };
 
 void logo_sdl_turtle_reset(void)
@@ -138,8 +169,8 @@ void logo_sdl_turtle_reset(void)
     pen = LOGO_PEN_DOWN;
     pen_size = 1;
     pen_colour = 254;
+    background = 0;
     restore_palette();
-    set_background(0);
     clear();
 }
 
