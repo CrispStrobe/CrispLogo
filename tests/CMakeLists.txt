@@ -420,3 +420,19 @@ add_test(NAME test_device_image_roundtrip
 # The compiled stars regression compares its output against this file interpreter.
 add_executable(stars_oracle stars_oracle.c)
 target_link_libraries(stars_oracle PRIVATE test_utils logo_session)
+
+# The board turtle wraps in screen coordinates. Execute its actual console and
+# canvas code so device-specific seam positions and strokes are observable.
+add_executable(wrap_oracle
+    wrap_oracle.c
+    fake_lcd.c
+    ${CMAKE_SOURCE_DIR}/devices/picocalc/picocalc_console.c
+    ${CMAKE_SOURCE_DIR}/devices/picocalc/screen.c
+    ${CMAKE_SOURCE_DIR}/devices/picocalc/dirty_tiles.c
+    ${CMAKE_SOURCE_DIR}/devices/picocalc/costumes.c
+)
+target_include_directories(wrap_oracle PRIVATE mocks ${CMAKE_SOURCE_DIR}/devices/picocalc)
+target_link_libraries(wrap_oracle PRIVATE logo_session m)
+add_test(NAME test_wrap_viewport_oracle
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_wrap_oracle.py
+            $<TARGET_FILE:wrap_oracle>)
