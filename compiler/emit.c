@@ -42,6 +42,32 @@ void string_literal(FILE *out, const char *text)
     fputc('"', out);
 }
 
+// C99 permits different exact spellings for %a. Emit only the hexadecimal
+// digits needed by the binary32 significand, including for subnormal inputs.
+static void number_literal(FILE *out, float number)
+{
+    if (signbit(number)) fputc('-', out);
+    if (!isfinite(number)) {
+        fputs(isnan(number) ? "NAN" : "INFINITY", out);
+        return;
+    }
+    if (number == 0.0f) {
+        fputs("0x0p+0f", out);
+        return;
+    }
+    int exponent;
+    float fraction = frexpf(fabsf(number), &exponent) * 2.0f - 1.0f;
+    fputs("0x1", out);
+    if (fraction != 0.0f) fputc('.', out);
+    while (fraction != 0.0f) {
+        fraction *= 16.0f;
+        unsigned digit = (unsigned)fraction;
+        fputc("0123456789abcdef"[digit], out);
+        fraction -= (float)digit;
+    }
+    fprintf(out, "p%+df", exponent - 1);
+}
+
 static void location(Emitter *e, const LcNode *node)
 {
     line(e, "lg_at(run, frame, %u, %u);", node->line, node->column);
@@ -154,8 +180,9 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     fprintf(e->out, "LgValue value%d = ", id);
     switch (n->op) {
     case LC_NUMBER:
-        if (isinf(n->number)) fputs(signbit(n->number) ? "lg_num(-INFINITY)" : "lg_num(INFINITY)", e->out);
-        else fprintf(e->out, "lg_num(%af)", (double)n->number);
+        fputs("lg_num(", e->out);
+        number_literal(e->out, n->number);
+        fputc(')', e->out);
         break;
     case LC_WORD:
         fputs("lg_word(", e->out);

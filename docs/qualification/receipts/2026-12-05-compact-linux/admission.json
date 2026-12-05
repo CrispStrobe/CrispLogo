@@ -1,0 +1,15 @@
+{
+  "compilerRevision": "6f1cf93fefc4dcd34c34fb2acd6a29a7fa8ea75b",
+  "source": "44bc8912de5436142e13e244407b0f4c618911dd2662180699042c9707d30b08",
+  "object": "95a98a580b88e778ea5612d8659d1985f56ba4e978105392e96c995ad70b259b",
+  "elf": "821cffc17f5d56b1cd4e4a95899a50b152bd8f6b0cb80183b2b98d55a9d833ce",
+  "elfBytes": 20448,
+  "map": "99911b300b3d645b966a8bfb8308b0115d2aafd7c9fe0fbfb91be60c9b9b96ea",
+  "headerList": "47685f4fd1500d1244dfd8243ed52d87aba5efe815fbc9eb31743e5428c0fb74",
+  "elfInspection": "dabe85e888a5d0e5cb83d41a50f21c89c13095b08d06fb7bbcceca6d65372042",
+  "notices": {
+    "LICENSE": "02ebdb1f30a4d43bd497e8bc869ffc35364305b7bd2e060bf03b6acb295b674e",
+    "MUSL-COPYRIGHT": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+  },
+  "zip": "cf8cba10289300cc954eda44e91ea03f7739dc79a8d22fecd67711af0b98c2df"
+}

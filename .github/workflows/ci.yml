@@ -48,6 +48,11 @@ jobs:
       - name: Run unit tests
         run: ctest --preset=tests
 
+      - name: Check the generated Pico 2 image and linker inventory verifiers
+        run: |
+          python3 tests/test_pico2_hello_image.py
+          python3 tests/test_pico_link_inputs.py
+
       - name: Check out the qualified Base64 provider and vectors
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
