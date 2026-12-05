@@ -43,7 +43,9 @@ async function application(t, source, filename = 'program.lgo') {
   mkdirSync(destination);
   renameSync(join(cwd, 'app.mjs'), join(destination, 'app.mjs'));
   rmSync(join(cwd, filename));
-  return (await import(pathToFileURL(join(destination, 'app.mjs')))).runLogo;
+  const exported = await import(pathToFileURL(join(destination, 'app.mjs')));
+  assert.equal(exported.run, exported.runLogo, 'existing browser download hosts can import run');
+  return exported.runLogo;
 }
 
 function observe(runLogo, extra = {}) {
