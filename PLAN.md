@@ -45,9 +45,10 @@ compilers reproduced the Linux x86-64 reference C byte for byte and executed
 hello, a fractional drawing, a positioned failure and all four parcel replays.
 [PR #44](https://github.com/CrispStrobe/CrispLogo/pull/44) adds the
 [Windows x64 source build](docs/LOGO-COMPILER.md#windows-x64-source-build).
-LLVM-MinGW cross-built the compiler and four C99 applications. The native
-Windows job compares generated C with Linux and replays the compiler and
-applications on Windows. The other open desktop cells are macOS Intel and
+On Windows Server 2022 x64, Clang 21.1.5 built `logoc.exe` and regenerated
+four C99 files byte for byte against the Linux output. The runner executed the
+transferred and regenerated applications and inspected all nine executables.
+[Native Windows execution record](https://github.com/CrispStrobe/CrispLogo/actions/runs/47504049963/job/145657170734). The other open desktop cells are macOS Intel and
 Windows ARM64.
 
 [CL11.6](docs/qualification/2026-12-05-compiled-worker.md) qualifies Stop
