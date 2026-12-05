@@ -99,6 +99,19 @@ class StarsTests(unittest.TestCase):
                 self.compare_trace(lines, [("line", line) for line in star_edges(placements)])
                 self.assertEqual(reference[-1][1], [*positions[-1], 0, pens[-1], 0, 1, 1])
 
+    def test_absolute_lines_palette_aliases_and_window_restore(self):
+        source = (b"fullscreen window setbackground 17.9 setpencolor 255\n"
+                  b"setpos [1.5 2] setpc 256 setpos [0 0]\n"
+                  b"wrap window pu setpos [-3 7] pd setpc 65535 wrap\n")
+        expected = [
+            ("fullscreen", []), ("window", []), ("background", [17]), ("pen", [255]),
+            ("line", [0, 0, 1.5, 2, 255]), ("pen", [0]), ("line", [1.5, 2, 0, 0, 0]),
+            ("wrap", [0, 0, 0, 0, 17, 1, 1]), ("window", []), ("up", [-3, 7]),
+            ("pen", [255]), ("wrap", [-3, 7, 0, 255, 17, 1, 1]),
+        ]
+        self.compare_trace(self.success(self.execute(ORACLE, data=source)), expected)
+        self.compare_trace(self.success(self.execute(self.build(source))), expected)
+
     def test_host_random_and_explicit_seed(self):
         source = (b'print random 99\n(rerandom -1)\nprint random 1000\n'
                   b'rerandom\nprint random "0100\n')
@@ -114,6 +127,7 @@ class StarsTests(unittest.TestCase):
     def test_malformed_inputs_and_missing_device(self):
         for instruction, option, column in [
                 ("setpos [10]", "", 1), ("setpos [2 bad]", "", 1),
+                ("setpc -1", "", 1), ("setpc 65536", "", 1),
                 ("setbg 255", "", 1), ("print random 0", "", 7),
                 ("print random 0.5", "", 7), ("(rerandom \"blue)", "", 0),
                 ("fullscreen", "no-turtle", 1), ("setpc 7", "no-turtle", 1)]:
