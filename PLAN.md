@@ -58,6 +58,12 @@ The remaining desktop targets are macOS Intel and Windows x64/ARM64.
 | CL12 | Compact C89 and smaller targets | [PR #27](https://github.com/CrispStrobe/pico-logo/pull/27) implements CL12.1–4. The [executed profiles](docs/qualification/2026-12-04-compact.md) cover bounded integer and word programs. The console now peaks at 270 bytes. CL12.5 qualifies a per-image 2,048-byte reservation for [six CP/M programs](docs/qualification/2026-12-04-cpm-stack.md), including the depth error on a 17th call. |
 | CL13 | Academy lessons and examples | Planned in Brickwright. Original or reviewed permissive material, executable examples and a progression from turtle geometry to recursion and robotics. |
 
+## CrispLib hexadecimal encoding
+
+The optional [hexadecimal encoder](docs/CRISPLIB-HEX-ENCODE.md) plugs into the
+native and browser interpreters and the C99 and compact C89 emitters. The
+hex-encode workflow replays the encoder alone and with the existing decoder.
+
 ## Working sequence
 
 1. Merge this scope and the corresponding Brickwright plan links before code.
