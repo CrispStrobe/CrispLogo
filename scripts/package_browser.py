@@ -57,8 +57,9 @@ NOTICE_HASHES = {
     "licenses/compiler-rt-Apache-LLVM.txt": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
 }
 # These names are also emitted in the runtime's separate notice inventory.
-JSON_NOTICES = {
+PROVIDER_NOTICES = {
     "JSMN-LICENSE.txt": (1061, "4675b94a50d2afe811c52785463c854f1156056632cce17cc7133939eac8ed55"),
+    "INIH-LICENSE.txt": (1510, "9ae3b39e83e9158e44b67733baa3bb2d84e80efdcfb14a5820210a42c7abdf7f"),
     "CRISPLIB-LICENSE.txt": (1078, "bddd7c54c915cd4bf69a13658cc866ae8c913178ce2d807acb53fa1538835e14"),
 }
 # The first path in each tuple identifies the independently selected provider.
@@ -68,6 +69,9 @@ CRISPLIB_MODULE_INPUTS = {
                              "search-number.h", "include/crisp/search.h"),
     "CRISPLIB_LOGO_SORT": ("sort.c", "sort-interpreter.c", "sort-arguments.h", "search-number.h",
                            "include/crisp/sort.h", "include/crisp/search.h"),
+    "CRISPLIB_LOGO_INI": ("c/core/ini.c", "bindings/logo/ini-interpreter.c",
+                          "bindings/logo/ini-number.h", "bindings/shared/ini-stage.h",
+                          "include/crisp/ini.h", "vendor/inih/ini.c", "vendor/inih/ini.h"),
     "CRISPLIB_LOGO_JSON": ("c/core/json.c", "bindings/logo/json-interpreter.c",
                            "bindings/logo/json-number.h", "bindings/shared/json-stage.h",
                            "include/crisp/json.h", "vendor/jsmn/jsmn.h"),
@@ -79,7 +83,7 @@ FILES = {name: 0o644 for name in (
     *NOTICE_HASHES, "README.md",
 )}
 MEMBERS = {**FILES, "manifest.json": 0o644}
-ALL_MEMBERS = {*MEMBERS, *("licenses/" + name for name in JSON_NOTICES)}
+ALL_MEMBERS = {*MEMBERS, *("licenses/" + name for name in PROVIDER_NOTICES)}
 DIRECTORIES = {"runtime", "examples", "licenses"}
 MAX_WASM = 8 * 1024 * 1024
 MAX_TEXT = 512 * 1024
@@ -146,6 +150,16 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def package_guide(receipt):
+    notices = {item["path"] for item in receipt.get("notices", [])}
+    guide = README
+    if "JSMN-LICENSE.txt" in notices:
+        guide += JSON_GUIDE
+    if "INIH-LICENSE.txt" in notices:
+        guide += b"\nThis runtime includes the bounded CrispLib INI reader. Stage the section, key and document with cliniput, then read the value length or bytes with clinifield. See licenses/INIH-LICENSE.txt.\n"
+    return guide
+
+
 def json_object(pairs):
     result = {}
     for key, value in pairs:
@@ -192,22 +206,28 @@ def check_feature_profile(receipt, input_paths):
     flags = BUILD_FLAGS.copy()
     expected = []
     if sources:
-        if "c/core/json.c" not in sources:
+        if not sources.intersection({"c/core/json.c", "c/core/ini.c"}):
             raise ValueError("unreviewed CrispLib browser package profile")
-        required = {"include/crisp/types.h"}
+        required = {"include/crisp/types.h"} if sources - set(CRISPLIB_MODULE_INPUTS["CRISPLIB_LOGO_INI"]) else set()
         for feature, inputs in CRISPLIB_MODULE_INPUTS.items():
             if inputs[0] not in sources:
                 continue
             required.update(inputs)
             flags.append(f"-D{feature}=1")
-            if feature == "CRISPLIB_LOGO_JSON":
+            if feature in ("CRISPLIB_LOGO_JSON", "CRISPLIB_LOGO_INI"):
                 flags.extend(("-Icore/crisplib", "-Icore/crisplib/include"))
             elif "-Icore/crisplib/include" not in flags:
                 flags.append("-Icore/crisplib/include")
         if sources != required:
             raise ValueError("CrispLib sources differ from the selected provider inventory")
-        expected = [{"path": name, "size": size, "sha256": digest}
-                    for name, (size, digest) in JSON_NOTICES.items()]
+        names = []
+        if "c/core/json.c" in sources:
+            names.append("JSMN-LICENSE.txt")
+        if "c/core/ini.c" in sources:
+            names.append("INIH-LICENSE.txt")
+        names.append("CRISPLIB-LICENSE.txt")
+        expected = [{"path": name, "size": PROVIDER_NOTICES[name][0], "sha256": PROVIDER_NOTICES[name][1]}
+                    for name in names]
     if receipt.get("flags") != flags:
         raise ValueError("compiler flags differ from the admitted finite-memory browser profile")
     if receipt.get("notices", []) != expected:
@@ -312,7 +332,7 @@ def check_payload(payload, modes):
     for name, expected in {**NOTICE_HASHES, **notices}.items():
         if sha256(payload[name]) != expected:
             raise ValueError(f"required notice differs from the reviewed text: {name}")
-    if payload["README.md"] != (README + JSON_GUIDE if notices else README):
+    if payload["README.md"] != package_guide(receipt):
         raise ValueError("package guide differs from the reviewed text")
     if manifest.get("runtimeBuild") != {
             "receipt": "runtime/build.json", "sha256": sha256(payload["runtime/build.json"]),
@@ -378,7 +398,7 @@ def build(runtime, output):
                     for name in RUNTIME_FILES})
     payload.update({name: read_regular(ROOT / "web" / name, MAX_TEXT) for name in NOTICE_HASHES})
     receipt = check_build(payload)
-    payload["README.md"] = README + JSON_GUIDE if receipt.get("notices") else README
+    payload["README.md"] = package_guide(receipt)
     for notice in receipt.get("notices", []):
         name = notice["path"]
         payload["licenses/" + name] = read_regular(runtime / name, MAX_TEXT)
