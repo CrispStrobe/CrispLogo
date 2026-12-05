@@ -1249,6 +1249,27 @@ void test_editfile_loads_existing_file(void)
     TEST_ASSERT_NOT_NULL(strstr(editor_input, "Original content"));
 }
 
+void test_editfile_rejects_embedded_nul_before_opening_editor(void)
+{
+    setUp_with_storage();
+    static const char content[] = "first line\nprefix\0suffix\nlast line\n";
+    MockFile *file = mock_fs_get_file("binary.txt", true);
+    TEST_ASSERT_NOT_NULL(file);
+    memcpy(file->data, content, sizeof(content) - 1);
+    file->size = sizeof(content) - 1;
+    mock_device_clear_editor();
+    mock_device_set_editor_result(LOGO_EDITOR_ACCEPT);
+    mock_device_set_editor_content("replacement\n");
+
+    Result r = run_string("editfile \"binary.txt");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_NUL_TEXT_INPUT, result_get_error_code(r));
+    TEST_ASSERT_FALSE(mock_device_was_editor_called());
+    TEST_ASSERT_FALSE(logo_io_is_open(&mock_io, "binary.txt"));
+    TEST_ASSERT_EQUAL_UINT(sizeof(content) - 1, file->size);
+    TEST_ASSERT_EQUAL_MEMORY(content, file->data, file->size);
+}
+
 void test_editfile_modifies_existing_file(void)
 {
     setUp_with_storage();
@@ -1625,6 +1646,7 @@ int main(void)
     // editfile tests
     RUN_TEST(test_editfile_creates_new_file);
     RUN_TEST(test_editfile_loads_existing_file);
+    RUN_TEST(test_editfile_rejects_embedded_nul_before_opening_editor);
     RUN_TEST(test_editfile_modifies_existing_file);
     RUN_TEST(test_editfile_cancel_preserves_file);
     RUN_TEST(test_editfile_cancel_does_not_create_file);

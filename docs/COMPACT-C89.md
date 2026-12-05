@@ -54,6 +54,24 @@ memory layout. For a new program, allow for its deepest call path, expression
 temporaries and errors, then measure the exact image on the intended target.
 [ACK SDK, stack measurements and replay](qualification/2026-12-04-cpm-stack.md).
 
+## Build for 16-bit DOS
+
+Set `LOGOC` to the absolute path of the native compiler and `ACKDIR` to
+the unpacked ACK SDK. From a directory containing a copy of the
+[console example](../tests/fixtures/compiler/compact-console.lgo), run the
+two commands below. For your own program, substitute its Logo filename.
+The compiler embeds that filename in runtime diagnostics.
+
+```sh
+"$LOGOC" --target c89 compact-console.lgo -o lesson.c
+"$ACKDIR/bin/ack" -mmsdos86 -o lesson.com lesson.c
+```
+
+Copy `lesson.com` to your DOS drive and run `LESSON`. It prints the five
+lines shown above. Both this fixture and the range-error fixture ran with the
+8086, 80186 and 286 CPU settings of DOSBox-X. [Pinned SDK, image sizes,
+exact output and replay](qualification/2026-12-05-compact-dos.md).
+
 ## Values and operations
 
 | Logo source | Compact behavior |
@@ -107,8 +125,9 @@ stores the word `"32768` and prints `before`. The subsequent
 `DIFFERENCE` tries to convert that word and fails at line 4, column 7.
 The earlier output remains visible.
 
-The [Linux x86-64 musl receipt](qualification/receipts/2026-12-04-compact/musl/README.md)
-records the provider inputs, object and archive membership, static ELF
-identity, relocation and replay command for the example above. The
+On Linux x86-64 you can [download and run the compiled console example](qualification/receipts/2026-12-05-compact-linux/README.md).
+The ZIP contains the 20,448-byte static application, its notices and a short
+README. The [original musl build](qualification/receipts/2026-12-04-compact/musl/README.md)
+records the toolchain and the earlier executable's identity. The
 [compact and ACK roadmap](COMPILER-TARGETS.md#compact-c89-and-ack) tracks
 each data model and retro target separately.

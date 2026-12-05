@@ -1,0 +1,29 @@
+{
+  "board": "pico2",
+  "target": "RP2350 Cortex-M33 Arm Secure",
+  "entry_point": "0x1000014d",
+  "elf_compiler": "clang version 19.1.5",
+  "elf_linker": "LLD 19.1.5",
+  "source_sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+  "generated_c_sha256": "478be1cb335dd27ad59c004eb8e62f8f3a4a832caab28670af149476d3bea874",
+  "elf_sha256": "e971752a9278f0734c10ac23812c6d7edef199df41e2838439a8b09a61e9dae7",
+  "map_sha256": "04199e9d7fe522235637abc7d0b3404c8b95d06a296cefa39a303647b03b8ce4",
+  "binary_sha256": "6ca5cdf807fa319c30f7ede645ddbfb3299da6f4553c425ed97eceaa72a19928",
+  "flash_image_bytes": 20716,
+  "uf2_sha256": "dc235e038730915d4369f7ce3f495c6a05974aa36fc59b95c4ced68b87682d05",
+  "uf2_bytes": 41984,
+  "uf2": {
+    "arm_secure_blocks": 81,
+    "rp2350_e10_blocks": 1
+  },
+  "memory": {
+    "static_ram_bytes_including_alignment": 1132,
+    "core0_stack_reserved_bytes": 4096,
+    "core1_stack_reserved_bytes": 0,
+    "heap_start": "0x2000046c",
+    "heap_ceiling": "0x20080000",
+    "heap_capacity_bytes": 523156,
+    "scratch_unreserved_bytes": 4096,
+    "remaining_ram_including_heap_capacity_bytes": 527252
+  }
+}

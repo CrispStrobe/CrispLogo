@@ -22,6 +22,7 @@
 
 #include "unity.h"
 #include "fat32.h"
+#include "picocalc_storage.h"
 #include "sdcard.h"
 #include "mock_sdcard.h"
 #include "fat32_image.h"
@@ -125,6 +126,41 @@ static void test_create_write_read_roundtrip(void)
     TEST_ASSERT_EQUAL_UINT(sizeof(payload), read_n);
     TEST_ASSERT_EQUAL_STRING(payload, readback);
     fat32_close(&f2);
+}
+
+// The READWORD buffer can fill several times on a single physical line.
+// Each following read must resume after exactly one CRLF, LF, or CR.
+static void test_file_stream_continuation_and_line_endings(void)
+{
+    TEST_ASSERT_EQUAL_INT(FAT32_OK, fat32_mount());
+    LogoStorage *storage = logo_picocalc_storage_create();
+    TEST_ASSERT_NOT_NULL(storage);
+    LogoStream *stream = storage->ops->open("words.txt");
+    TEST_ASSERT_NOT_NULL(stream);
+
+    char chunk[1024];
+    memset(chunk, 'x', sizeof(chunk));
+    for (int i = 0; i < 2; i++)
+        logo_stream_write_bytes(stream, chunk, sizeof(chunk) - 1);
+    logo_stream_write(stream, "!\r\none\ntwo\rthree\r\n\nlast");
+    TEST_ASSERT_FALSE(stream->write_error);
+
+    for (int i = 0; i < 2; i++)
+    {
+        TEST_ASSERT_EQUAL_INT(1023, logo_stream_read_line(stream, chunk, sizeof(chunk)));
+        TEST_ASSERT_TRUE(stream->line_continues);
+    }
+    const char *lines[] = {"!", "one", "two", "three", "", "last"};
+    for (size_t i = 0; i < sizeof(lines) / sizeof(lines[0]); i++)
+    {
+        TEST_ASSERT_EQUAL_INT((int)strlen(lines[i]), logo_stream_read_line(stream, chunk, sizeof(chunk)));
+        TEST_ASSERT_EQUAL_STRING(lines[i], chunk);
+        TEST_ASSERT_FALSE(stream->line_continues);
+    }
+    TEST_ASSERT_EQUAL_INT(LOGO_STREAM_EOF, logo_stream_read_line(stream, chunk, sizeof(chunk)));
+    logo_stream_close(stream);
+    free(stream);
+    logo_picocalc_storage_destroy(storage);
 }
 
 // Regression for #11: opening a file read-only and closing it must NOT
@@ -632,6 +668,7 @@ int main(void)
     RUN_TEST(test_mount_rejects_bad_boot_signature);
     RUN_TEST(test_mount_rejects_bad_fs_type);
     RUN_TEST(test_create_write_read_roundtrip);
+    RUN_TEST(test_file_stream_continuation_and_line_endings);
     RUN_TEST(test_readonly_close_does_not_write);
     RUN_TEST(test_write_past_eof_zero_fills);
     RUN_TEST(test_long_filename_roundtrip);

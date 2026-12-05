@@ -627,6 +627,31 @@ bool mem_list_append(Node *head, Node *tail, Node item)
     return true;
 }
 
+// Only the spine is private. Its elements may still be in the workspace.
+void mem_release_list_spine(Node list)
+{
+    uint16_t index = (uint16_t)NODE_GET_INDEX(list);
+    while (index != 0)
+    {
+        uint32_t *cell = get_node_ptr(index);
+        uint16_t next = CELL_GET_CDR(*cell);
+        *cell = CELL_MAKE(0, free_list);
+        free_list = index;
+        free_count++;
+        index = next;
+    }
+
+    // A newly parsed flat list normally occupied the end of the node pool.
+    // Give that contiguous space back to the atom table as well.
+    while (free_list != 0 && free_list == node_count)
+    {
+        free_list = CELL_GET_CDR(*get_node_ptr(free_list));
+        free_count--;
+        node_count--;
+        node_bottom += sizeof(uint32_t);
+    }
+}
+
 //==========================================================================
 // Atom Table (Interned Words)
 //==========================================================================

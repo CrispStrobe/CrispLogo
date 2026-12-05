@@ -494,6 +494,7 @@ LG_INLINE bool lg_digit(char c) { return c >= '0' && c <= '9'; }
 // use a sequence of binary32 divisions, as in core/value.c.
 LG_INLINE bool lg_as_number(LgRun *run, LgValue v, float *out)
 {
+    (void)run;
     if (v.kind == LG_NUMBER) { *out = v.as.number; return true; }
     if (v.kind != LG_WORD) return false;
     const char *s = v.as.word, *p = s;
@@ -515,18 +516,7 @@ LG_INLINE bool lg_as_number(LgRun *run, LgValue v, float *out)
         while (lg_digit(*p)) p++;
         if (*p) return false;
         if (negative_exp) {
-            // A literal list can contain arbitrary words. After ITEM extracts
-            // one, the interpreter would accumulate its N exponent in an int.
-            int exp = 0;
-            for (; exponent != p; ++exponent) {
-                int digit = *exponent - '0';
-                if (exp > (INT_MAX - digit) / 10)
-                    lg_fail(run, "N exponent outside native integer range");
-                exp = exp * 10 + digit;
-            }
-            float result = strtof(s, NULL);
-            for (int i = 0; i < exp && i < 45; i++) result /= 10.0f;
-            *out = result;
+            *out = logo_n_number(s, exponent, p);
             return true;
         }
     }
@@ -696,11 +686,9 @@ LG_INLINE LgValue lg_item(LgRun *run, const char *op, LgValue position, LgValue 
 {
     char buf[LG_TEXT_CAPACITY];
     float n = lg_numeric(run, op, position);
-    // Match the file interpreter's truncation wherever its cast is defined.
-    if (!isfinite(n) || (double)n > (double)INT_MAX || (double)n < (double)INT_MIN)
-        lg_fail(run, "ITEM index outside compiled integer range");
+    if (!(n >= 1.0f && n < (float)((unsigned)INT_MAX + 1u)))
+        lg_fail(run, "%s doesn't like %s as input", op, lg_text(position, buf));
     int index = (int)n;
-    if (index < 1) lg_fail(run, "%s doesn't like %s as input", op, lg_text(position, buf));
     if (object.kind == LG_LIST) {
         const LgValue *item = object.as.list;
         while (index > 1 && item->kind != LG_NO_OUTPUT) { --index; ++item; }
@@ -710,12 +698,13 @@ LG_INLINE LgValue lg_item(LgRun *run, const char *op, LgValue position, LgValue 
     if (object.kind != LG_WORD && object.kind != LG_NUMBER)
         lg_fail(run, "%s doesn't like %s as input", op, lg_text(object, buf));
     const char *word = lg_text(object, buf);
-    if ((size_t)index > strlen(word)) lg_fail(run, "Too few items in %s", word);
+    size_t offset = (size_t)index - 1u;
+    if (offset >= strlen(word)) lg_fail(run, "Too few items in %s", word);
     // READWORD can supply tabs and bytes outside printable ASCII. A selected
     // byte must outlive the current call, including after its source is freed.
 #ifdef LOGO_READWORD
-    unsigned char ch = (unsigned char)word[index - 1];
-    if (ch < ' ' || ch > '~') return lg_owned_word(run, word + index - 1, 1);
+    unsigned char ch = (unsigned char)word[offset];
+    if (ch < ' ' || ch > '~') return lg_owned_word(run, word + offset, 1);
 #endif
     static const char letters[][2] = {
         " ", "!", "\"", "#", "$", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/",
@@ -725,7 +714,7 @@ LG_INLINE LgValue lg_item(LgRun *run, const char *op, LgValue position, LgValue 
         "`", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o",
         "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "{", "|", "}", "~",
     };
-    return lg_word(letters[(unsigned char)word[index - 1] - ' ']);
+    return lg_word(letters[(unsigned char)word[offset] - ' ']);
 }
 
 LG_INLINE LgValue lg_divide(LgRun *run, float a, float b)
@@ -885,6 +874,10 @@ LG_INLINE void lg_pen(LgRun *run, bool down)
 }
 
 #ifndef LOGO_NO_MAIN
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
 #ifdef LOGO_READWORD
 static int lg_console_read(void *ctx)
 {
@@ -898,7 +891,12 @@ static int lg_console_read(void *ctx)
 static bool lg_console_write(void *ctx, const char *data, size_t size)
 {
     (void)ctx;
-    return fwrite(data, 1, size, stdout) == size;
+    if (fwrite(data, 1, size, stdout) != size) return false;
+#ifdef LOGO_READWORD
+    // Flush complete PRINT lines even when stdout is a Windows byte pipe.
+    if (memchr(data, '\n', size)) return fflush(stdout) == 0;
+#endif
+    return true;
 }
 
 static void lg_console_error(void *ctx, const char *file, unsigned line, unsigned column, const char *message)
@@ -910,10 +908,15 @@ static void lg_console_error(void *ctx, const char *file, unsigned line, unsigne
 int main(void)
 {
     LogoHost host = { .write = lg_console_write, .diagnostic = lg_console_error };
+#ifdef _WIN32
+    // Keep pipe output byte-exact and let READWORD handle CRLF and literal ^Z.
+    if (_setmode(_fileno(stdout), _O_BINARY) < 0 ||
+        _setmode(_fileno(stderr), _O_BINARY) < 0) return EXIT_FAILURE;
+#endif
 #ifdef LOGO_READWORD
-    // A parent running the CLI through pipes must see each PRINT prompt
-    // before it sends the answer. The interpreter flushes after PRINT.
-    if (setvbuf(stdout, NULL, _IOLBF, 0) != 0) return EXIT_FAILURE;
+#ifdef _WIN32
+    if (_setmode(_fileno(stdin), _O_BINARY) < 0) return EXIT_FAILURE;
+#endif
     host.read_byte = lg_console_read;
 #endif
     int status = logo_run(&host);

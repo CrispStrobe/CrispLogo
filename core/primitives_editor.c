@@ -816,6 +816,10 @@ static Result prim_editfile(Evaluator *eval, int argc, Value *args)
         
         editor_buffer[content_len] = '\0';
         logo_io_close(io, pathname);
+        if (len == LOGO_STREAM_NUL)
+            return result_error(ERR_NUL_TEXT_INPUT);
+        if (len == LOGO_STREAM_INTERRUPTED)
+            return result_error(ERR_STOPPED);
     }
     // If file doesn't exist, start with empty buffer (will create on save)
     
