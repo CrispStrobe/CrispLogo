@@ -77,6 +77,11 @@ application cases. [Execution and ABI records](qualification/2026-12-04-desktop-
 
 ## Generated firmware
 
+The [Pico UART application](../examples/compiler/pico_uart/README.md) runs
+generated Hello and Parcel firmware in Brickwright's RP2040 simulator and
+cross-builds the Hello image for Pico 2 Arm Secure. Its qualification record
+separates the simulator and build results from the physical-board milestones.
+
 - [ ] **CL11.3 — Cross-build an offline Pico 2 application.** Start with
   unchanged shipped `hello` on the non-wireless `pico2`, RP2350 Arm Cortex-M33.
   Pin the SDK revision, `pico_arm_clang` selection, actual target/toolchain,
