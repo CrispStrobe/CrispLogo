@@ -12,6 +12,7 @@ typedef struct {
     const LcProgram *program;
     unsigned indent;
     bool uses_heap;
+    bool uses_sequences;
     bool uses_forever;
 } Emitter;
 
@@ -83,22 +84,9 @@ static void repeat_value(Emitter *e, int loop)
 
 static bool is_numeric_op(LcOp op)
 {
+    if (op == LC_INT || op == LC_ABS || op == LC_SIN || op == LC_REMAINDER) return true;
     return op == LC_ADD || op == LC_SUB || op == LC_MUL || op == LC_DIV ||
-           op == LC_LT || op == LC_GT || op == LC_NEG ||
-           op == LC_INT || op == LC_ABS || op == LC_SIN || op == LC_REMAINDER;
-}
-
-// FIRST is ITEM at index one. The remaining operations use the optional
-// sequence runtime, so earlier generated applications keep their exact bytes.
-static const char *sequence_reporter(LcOp op)
-{
-    switch (op) {
-    case LC_BUTFIRST: return "lg_butfirst";
-    case LC_FPUT: return "lg_fput";
-    case LC_REVERSE: return "lg_reverse";
-    case LC_BEFORE_P: return "lg_before";
-    default: return NULL;
-    }
+           op == LC_LT || op == LC_GT || op == LC_NEG;
 }
 
 static const char *operator_text(const LcNode *node)
@@ -147,6 +135,19 @@ static void list_literal(Emitter *e, int id)
     line(e, "{ .kind = LG_NO_OUTPUT }");
     e->indent--;
     line(e, "};");
+}
+
+// FIRST is ITEM at index one. The remaining operations use the optional
+// sequence runtime, so earlier generated applications keep their exact bytes.
+static const char *sequence_reporter(LcOp op)
+{
+    switch (op) {
+    case LC_BUTFIRST: return "lg_butfirst";
+    case LC_FPUT: return "lg_fput";
+    case LC_REVERSE: return "lg_reverse";
+    case LC_BEFORE_P: return "lg_before";
+    default: return NULL;
+    }
 }
 
 static void begin_staged_inputs(Emitter *e, const LcNode *n)
@@ -566,7 +567,7 @@ static void procedure(Emitter *e, int index)
 bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
 {
     Emitter e = { .out = out, .program = program };
-    bool lists = false, empty_list = false, readword = false, sequences = false;
+    bool lists = false, empty_list = false, readword = false;
     bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false, prng = false, hex = false, json = false, ini = false, q8 = false;
     for (int i = 1; i <= program->node_count; i++) {
         LcOp op = program->nodes[i].op;
@@ -585,7 +586,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (op == LC_CRC16_HI || op == LC_CRC16_LO) crc16 = true;
         if (op == LC_READWORD) readword = true;
         if (sequence_reporter(op)) {
-            sequences = true;
+            e.uses_sequences = true;
             if (op != LC_BEFORE_P) e.uses_heap = true;
         }
         if (op == LC_RERANDOM) seeded_random = true;
@@ -601,8 +602,6 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (fwrite(lc_pcg_runtime, 1, sizeof lc_pcg_runtime, out) != sizeof lc_pcg_runtime) return false;
     }
     if (fwrite(lc_runtime, 1, sizeof lc_runtime, out) != sizeof lc_runtime) return false;
-    if (sequences && fwrite(lc_sequence_runtime, 1, sizeof lc_sequence_runtime, out) != sizeof lc_sequence_runtime)
-        return false;
     if (q8) fputs("\n#include \"bindings/logo/q8-rich.h\"\n", out);
     if (ini) fputs("\n#include \"bindings/logo/ini-number.h\"\n", out);
     if (json) fputs("\n#include \"bindings/logo/json-number.h\"\n", out);
@@ -611,6 +610,8 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
     if (sort) fputs("\n#include \"bindings/logo/sort-rich.h\"\n", out);
     if (search) fputs("\n#include \"bindings/logo/search-rich.h\"\n", out);
     if (crc16) fputs("\n#include \"bindings/logo/rich.h\"\n", out);
+    if (e.uses_sequences && fwrite(lc_sequence_runtime, 1, sizeof lc_sequence_runtime, out) != sizeof lc_sequence_runtime)
+        return false;
     if (empty_list) fputs("\nstatic const LgValue lg_nil[] = { { .kind = LG_NO_OUTPUT } };\n", out);
     fputs("\n/* Logo program */\n", out);
     for (int i = 0; i < program->proc_count; i++) {
