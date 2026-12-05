@@ -439,3 +439,80 @@ static ES module emitter. The target must preserve binary32 arithmetic,
 numeric-word coercion, caller mutation and error locations. Measure the
 helpers, frame storage and output size of an EM44 prototype on these same
 programs before choosing a smaller ACK target.
+
+## Optional CrispLib checksum reporters
+
+Set `CRISPLIB_ROOT` to an absolute [CrispLib SDK checkout](https://github.com/CrispStrobe/CrispLib)
+when configuring the host interpreter and compiler. Both `clcrc16hi hi lo octet`
+and `clcrc16lo hi lo octet` take three integer bytes and return one byte of
+the next CRC-16/CCITT-FALSE state. Start with 255 for each state byte and
+compute both results using the original pair before updating it. Integer inputs
+outside 0…255 return −1. This representation fits the compact integer model.
+
+```sh
+cmake --preset=host -DCRISPLIB_ROOT="$SDK"
+cmake --build --preset=host --target logo logoc
+build-host/logoc --target c89 checksum.lgo -o checksum.c
+clang -std=c89 -I"$SDK" -I"$SDK/include" checksum.c "$SDK/c/core/crc16.c" -lm -o checksum
+```
+
+Use `--target c99` and `-std=c99` for the rich route. Programs that use
+neither reporter compile without SDK headers. See the SDK's `tests/logo`
+for a runnable streaming example.
+
+The browser interpreter uses its separate admitted-source build. To enable the
+same C-backed reporters, stage the five named SDK inputs under `core/crisplib`
+as described in the SDK's `docs/basic-logo.md`, then run
+`python3 scripts/build_wasm.py --with-crisplib-crc16`. The normal build
+requires no CrispLib inputs. The build receipt records the two extra translation
+units, all transitive headers and the opt-in flags.
+
+## Indexed signed-16 search
+
+Set `-DCRISPLIB_SEARCH_ROOT="$SDK"` when configuring a host build to register
+`clsearchmid` and `clsearchstep` with the compiler and interpreter. Rich C99
+and compact C89 applications with these reporters link `$SDK/c/core/search.c`
+using `-I"$SDK" -I"$SDK/include"`. The supplied `cllowerbound` procedure
+searches through a zero-based reader, with values represented by a signed
+high byte and an unsigned low byte. The rich dialect also has a supplied list
+reader. The browser worker builder accepts `--with-crisplib-search` using the
+named SDK inputs documented in the [supplier guide](https://github.com/CrispStrobe/CrispLib/blob/work/i16-search-consumers/docs/search-basic-logo.md).
+
+## Bounded signed-16 sort
+
+Use `-DCRISPLIB_SORT_ROOT="$SDK"` for the host compiler and interpreter or
+`--with-crisplib-sort` for the browser interpreter. The SDK supplies
+`clsort capacity first limit` for indexed, writable data and the rich
+`clsortlist entries first limit` for lists of signed-high/unsigned-low
+pairs. Both use zero-based, half-open bounds and return status in `clstatus`.
+The list routine places its result in `clsorted`. Generated C links the
+SDK's `c/core/sort.c` with `-I"$SDK" -I"$SDK/include"`.
+
+[Supplier revision](https://github.com/CrispStrobe/CrispLib/tree/08c26a51778de3a2a2a24c6f5822eb4b8474a530).
+
+## Explicit PRNG state
+
+Build the host interpreter and compiler with `-DCRISPLIB_PRNG_ROOT="$SDK"`
+to enable the unary reporter `clprngnext`. For example,
+`print clprngnext (clprngnext 1)` prints 29241. Each call accepts an
+integer state from 1 through 30268 and returns the next state. Out-of-range
+numeric states return 0. In the rich profile, fractional states return 0.
+The compact profile retains its signed integer input limits.
+
+Link generated C89 or C99 with `c/core/prng.c` and
+`-I"$SDK" -I"$SDK/include"`. For the browser interpreter, stage the supplier
+inputs in `core/crisplib` and pass `--with-crisplib-prng` to the Wasm builder.
+Those inputs are `prng.c`, `prng-interpreter.c`, `prng-number.h`, and
+`include/crisp/prng.h`.
+
+[Supplier adapters](https://github.com/CrispStrobe/CrispLib/tree/f7b42383265c24af9b7f8d49d561cd743e910f9f/bindings/logo)
+
+## Bounded hexadecimal decoding
+
+Configure the host interpreter and compiler with `-DCRISPLIB_HEX_ROOT="$SDK"`.
+`clhexpair 70 102` reports 255. It takes the ASCII codes of two hexadecimal
+digits and reports −1 for an invalid pair. The SDK's `bindings/logo/hex.lgo`
+validates a complete input before writing to caller-owned storage through
+`clhexread` and `clhexwrite`. The browser Wasm builder accepts
+`--with-crisplib-hex` when the SDK's input files are present under
+`core/crisplib`. Generated applications link `c/core/hex.c`.

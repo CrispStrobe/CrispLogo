@@ -145,6 +145,21 @@ typedef struct {
 } Builtin;
 
 static const Builtin builtins[] = {
+#ifdef CRISPLIB_LOGO_HEX
+    {"clhexpair", LC_HEX_PAIR, 2, false}, {"clhexcount", LC_HEX_COUNT, 1, false},
+#endif
+#ifdef CRISPLIB_LOGO_PRNG
+    {"clprngnext", LC_PRNG_NEXT, 1, false},
+#endif
+#ifdef CRISPLIB_LOGO_SORT
+    {"clsortindex", LC_SORT_INDEX, 1, false}, {"clsortafter", LC_SORT_AFTER, 4, false},
+#endif
+#ifdef CRISPLIB_LOGO_SEARCH
+    {"clsearchmid", LC_SEARCH_MID, 2, false}, {"clsearchstep", LC_SEARCH_STEP, 6, false},
+#endif
+#ifdef CRISPLIB_LOGO
+    {"clcrc16hi", LC_CRC16_HI, 3, false}, {"clcrc16lo", LC_CRC16_LO, 3, false},
+#endif
     {"sum", LC_ADD, 2, false}, {"difference", LC_SUB, 2, false},
     {"product", LC_MUL, 2, false}, {"quotient", LC_DIV, 2, false},
     {"repcount", LC_REPCOUNT, 0, false},
@@ -260,6 +275,18 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         *next = input;
         next = &p->program->nodes[input].next;
     }
+    if (op == LC_HEX_COUNT && i != arity)
+        fail_at(p, token, "clhexcount expects one input");
+    if (op == LC_HEX_PAIR && i != arity)
+        fail_at(p, token, "clhexpair expects two inputs");
+    if (op == LC_PRNG_NEXT && i != arity)
+        fail_at(p, token, "clprngnext expects one input");
+    if ((op == LC_SORT_INDEX || op == LC_SORT_AFTER) && i != arity)
+        fail_at(p, token, "wrong number of inputs for the sort reporter");
+    if ((op == LC_SEARCH_MID || op == LC_SEARCH_STEP) && i != arity)
+        fail_at(p, token, "wrong number of inputs for the search reporter");
+    if ((op == LC_CRC16_HI || op == LC_CRC16_LO) && i != 3)
+        fail_at(p, token, "CRC reporter needs three inputs");
     if (op == LC_RANDOM && i == 0)
         fail_at(p, token, "RANDOM needs one input");
     if (op == LC_IF || op == LC_IFELSE || op == LC_REPEAT) {
@@ -331,7 +358,10 @@ static int primary(Parser *p, unsigned depth, bool tail)
             const Primitive *prim = primitive_find_n(p->token.start, p->token.length);
             LcOp op;
             if (builtin && (builtin->op == LC_MAKE_LIST || builtin->op == LC_SENTENCE ||
-                            builtin->op == LC_RANDOM))
+                            builtin->op == LC_RANDOM || builtin->op == LC_CRC16_HI ||
+                            builtin->op == LC_CRC16_LO || builtin->op == LC_SEARCH_MID ||
+                            builtin->op == LC_SEARCH_STEP || builtin->op == LC_SORT_INDEX ||
+                            builtin->op == LC_SORT_AFTER || builtin->op == LC_PRNG_NEXT || builtin->op == LC_HEX_PAIR || builtin->op == LC_HEX_COUNT))
                 inner = call(p, PAREN_REPORTER, depth + 1, false);
             else if (prim && (prim->default_args != 0 ||
                               !infix(lexer_peek_token(&p->lexer).type, &op)))

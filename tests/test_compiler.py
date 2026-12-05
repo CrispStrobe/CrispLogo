@@ -33,6 +33,78 @@ class CompilerTests(unittest.TestCase):
         self.moved = self.cwd / "relocated C99"
         self.moved.mkdir()
 
+    def test_unused_crisplib_does_not_add_sdk_headers(self):
+        self.source.write_text('print 42\n')
+        for target in ("c89", "c99"):
+            with self.subTest(target=target):
+                result = execute([COMPILER, "--target", target, self.source, "-o", self.generated], self.cwd)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertNotIn("bindings/logo/", self.generated.read_text())
+
+    def test_search_reporters_follow_interpreter_configuration(self):
+        self.source.write_text("print clsearchmid 0 7\nprint clsearchstep 0 7 -128 0 0 1\n")
+        oracle = execute([ORACLE, self.source], self.cwd)
+        if oracle.returncode == 0:
+            self.assertEqual(oracle.stdout, b"3\n-4\n")
+        else:
+            self.assertIn(b"clsearchmid", oracle.stderr.lower())
+        for target, header in (("c99", "rich"), ("c89", "compact")):
+            result = execute([COMPILER, "--target", target, self.source, "-o", self.generated], self.cwd)
+            with self.subTest(target=target):
+                if oracle.returncode:
+                    self.assertNotEqual(result.returncode, 0)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn(f'bindings/logo/search-{header}.h', self.generated.read_text())
+
+    def test_sort_reporters_follow_interpreter_configuration(self):
+        self.source.write_text("print clsortindex 2\nprint clsortafter 127 255 -128 0\n")
+        oracle = execute([ORACLE, self.source], self.cwd)
+        if oracle.returncode == 0:
+            self.assertEqual(oracle.stdout, b"2\n1\n")
+        else:
+            self.assertIn(b"clsortindex", oracle.stderr.lower())
+        for target, header in (("c99", "rich"), ("c89", "compact")):
+            result = execute([COMPILER, "--target", target, self.source, "-o", self.generated], self.cwd)
+            with self.subTest(target=target):
+                if oracle.returncode:
+                    self.assertNotEqual(result.returncode, 0)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn(f'bindings/logo/sort-{header}.h', self.generated.read_text())
+
+    def test_hex_pair(self):
+        self.source.write_text("print clhexpair 70 102\n")
+        oracle = execute([ORACLE, self.source], self.cwd)
+        if oracle.returncode == 0:
+            self.assertEqual(oracle.stdout, b"255\n")
+        else:
+            self.assertIn(b"clhexpair", oracle.stderr.lower())
+        for target, profile in (("c99", "number"), ("c89", "compact")):
+            result = execute([COMPILER, "--target", target, self.source, "-o", self.generated], self.cwd)
+            with self.subTest(target=target):
+                if oracle.returncode:
+                    self.assertNotEqual(result.returncode, 0)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn(f"bindings/logo/hex-{profile}.h", self.generated.read_text())
+
+    def test_explicit_prng_state(self):
+        self.source.write_text("print clprngnext (clprngnext 1)\n")
+        oracle = execute([ORACLE, self.source], self.cwd)
+        if oracle.returncode == 0:
+            self.assertEqual(oracle.stdout, b"29241\n")
+        else:
+            self.assertIn(b"clprngnext", oracle.stderr.lower())
+        for target, header in (("c99", "bindings/logo/prng-number.h"), ("c89", "crisp/prng.h")):
+            result = execute([COMPILER, "--target", target, self.source, "-o", self.generated], self.cwd)
+            with self.subTest(target=target):
+                if oracle.returncode:
+                    self.assertNotEqual(result.returncode, 0)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn(header, self.generated.read_text())
+
     def compile_logo(self):
         return execute([COMPILER, self.source, "-o", self.generated], self.cwd)
 

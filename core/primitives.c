@@ -84,6 +84,26 @@ void primitives_init(void)
     primitives_exceptions_init();
     primitives_logical_init();
     primitives_bitwise_init();
+#ifdef CRISPLIB_LOGO_HEX
+    extern void cl_logo_register_hex(void);
+    cl_logo_register_hex();
+#endif
+#ifdef CRISPLIB_LOGO_PRNG
+    extern void cl_logo_register_prng(void);
+    cl_logo_register_prng();
+#endif
+#ifdef CRISPLIB_LOGO_SORT
+    extern void cl_logo_register_sort(void);
+    cl_logo_register_sort();
+#endif
+#ifdef CRISPLIB_LOGO_SEARCH
+    extern void cl_logo_register_search(void);
+    cl_logo_register_search();
+#endif
+#ifdef CRISPLIB_LOGO
+    extern void cl_logo_register_crc16(void);
+    cl_logo_register_crc16();
+#endif
     primitives_variables_init();
     primitives_words_lists_init();
     primitives_procedures_init();

@@ -37,6 +37,12 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
             fprintf(errors, "%s:%u:%u: compact C89 requires an exact integer from -32767 to 32767\n",
                     filename, node->line, node->column);
             return false;
+        case LC_HEX_COUNT:
+        case LC_HEX_PAIR:
+        case LC_PRNG_NEXT:
+        case LC_SORT_INDEX: case LC_SORT_AFTER:
+        case LC_SEARCH_MID: case LC_SEARCH_STEP:
+        case LC_CRC16_HI: case LC_CRC16_LO:
         case LC_WORD: case LC_VAR: case LC_CALL: case LC_NEG: case LC_REPCOUNT:
         case LC_PRINT: case LC_MAKE: case LC_LOCAL: case LC_LOCALMAKE:
         case LC_OUTPUT: case LC_STOP: case LC_IF: case LC_REPEAT:
@@ -108,6 +114,25 @@ static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs
         fputs("c_num(", e->out);
         repeat_value(e->out, loop);
         fputc(')', e->out);
+        break;
+    case LC_HEX_COUNT:
+        fprintf(e->out, "c_num(cl_logo_hex_count(c_integer(v[%d])))", slot);
+        break;
+    case LC_HEX_PAIR:
+        fprintf(e->out, "c_num(cl_logo_hex_pair(c_integer(v[%d]), c_integer(v[%d])))", slot, slot + 1);
+        break;
+    case LC_PRNG_NEXT:
+        fprintf(e->out, "c_num(cl_prng_next((int)c_integer(v[%d])))", slot);
+        break;
+    case LC_SORT_INDEX: case LC_SORT_AFTER:
+        fprintf(e->out, "cl_logo_sort_call(v + %d, %d)", slot, node->op == LC_SORT_INDEX ? 1 : 4);
+        break;
+    case LC_SEARCH_MID: case LC_SEARCH_STEP:
+        fprintf(e->out, "cl_logo_search_call(v + %d, %d)", slot, node->op == LC_SEARCH_MID ? 2 : 6);
+        break;
+    case LC_CRC16_HI: case LC_CRC16_LO:
+        fprintf(e->out, "cl_logo_report(v[%d], v[%d], v[%d], %d)",
+                slot, slot + 1, slot + 2, node->op == LC_CRC16_HI);
         break;
     case LC_CALL:
         fprintf(e->out, "procedure%d(", node->proc);
@@ -202,6 +227,36 @@ bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, 
     if (!validate(program, filename, errors)) return false;
     if (fwrite(lc_compact_runtime, 1, sizeof lc_compact_runtime, out) != sizeof lc_compact_runtime)
         return false;
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_CRC16_HI || program->nodes[i].op == LC_CRC16_LO) {
+            fputs("\n#include \"bindings/logo/compact.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_SEARCH_MID || program->nodes[i].op == LC_SEARCH_STEP) {
+            fputs("\n#include \"bindings/logo/search-compact.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_SORT_INDEX || program->nodes[i].op == LC_SORT_AFTER) {
+            fputs("\n#include \"bindings/logo/sort-compact.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_PRNG_NEXT) {
+            fputs("\n#include <crisp/prng.h>\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_HEX_PAIR || program->nodes[i].op == LC_HEX_COUNT) {
+            fputs("\n#include \"bindings/logo/hex-compact.h\"\n", out);
+            break;
+        }
+    }
     CompactEmitter e = { out, program, 1 };
     fputs("\n/* Compiled Logo procedures */\n", out);
     for (int i = 0; i < program->proc_count; ++i) {

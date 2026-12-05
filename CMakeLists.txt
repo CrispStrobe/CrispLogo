@@ -753,3 +753,39 @@ if(BUILD_FOR_HOST AND UNIX AND NOT EMSCRIPTEN)
     target_include_directories(logoc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
     target_link_libraries(logoc PRIVATE logo_core logo_devices m)
 endif()
+
+# The optional CrispLib host integration uses sources from the caller's SDK checkout.
+if(BUILD_FOR_HOST AND CRISPLIB_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_ROOT}/bindings/logo/interpreter.c" "${CRISPLIB_ROOT}/c/core/crc16.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO=1)
+endif()
+
+if(BUILD_FOR_HOST AND CRISPLIB_SEARCH_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_SEARCH_ROOT}/bindings/logo/search-interpreter.c" "${CRISPLIB_SEARCH_ROOT}/c/core/search.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_SEARCH_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_SEARCH=1)
+endif()
+
+if(BUILD_FOR_HOST AND CRISPLIB_SORT_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_SORT_ROOT}/bindings/logo/sort-interpreter.c" "${CRISPLIB_SORT_ROOT}/c/core/sort.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_SORT_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_SORT=1)
+endif()
+
+if(BUILD_FOR_HOST AND CRISPLIB_PRNG_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_PRNG_ROOT}/bindings/logo/prng-interpreter.c" "${CRISPLIB_PRNG_ROOT}/c/core/prng.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_PRNG_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_PRNG=1)
+endif()
+
+if(BUILD_FOR_HOST AND CRISPLIB_HEX_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_HEX_ROOT}/bindings/logo/hex-interpreter.c" "${CRISPLIB_HEX_ROOT}/c/core/hex.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_HEX_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_HEX=1)
+endif()
