@@ -55,7 +55,7 @@ static bool read_program(FILE *input, const char *name, char *source)
 
 #ifdef _WIN32
 // Keep command-line paths in their original UTF-16. Only diagnostic and
-// generated source labels use UTF-8, independent of the active code page.
+// generated C source labels use UTF-8, independent of the active code page.
 static char *utf8_label(const wchar_t *path)
 {
     int size = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, path, -1, NULL, 0, NULL, NULL);
@@ -169,10 +169,10 @@ static FILE *open_temp(const char *output, char **temp)
 }
 #endif
 
-typedef enum { TARGET_C99, TARGET_C89, TARGET_JS } OutputTarget;
+typedef enum { TARGET_C99, TARGET_C89, TARGET_JS } Target;
 
 static bool publish(const LcProgram *program, const char *filename,
-                    const PathChar *output, const char *output_label, OutputTarget target)
+                    const PathChar *output, const char *output_label, Target target)
 {
     PathChar *temp;
     FILE *stream = open_temp(output, &temp);
@@ -182,12 +182,9 @@ static bool publish(const LcProgram *program, const char *filename,
         return false;
     }
     bool ok;
-    if (target == TARGET_JS)
-        ok = lc_emit_javascript(stream, program, filename, stderr);
-    else if (target == TARGET_C89)
-        ok = lc_emit_compact(stream, program, filename, stderr);
-    else
-        ok = lc_emit(stream, program, filename);
+    if (target == TARGET_JS) ok = lc_emit_js(stream, program, filename, stderr);
+    else if (target == TARGET_C89) ok = lc_emit_compact(stream, program, filename, stderr);
+    else ok = lc_emit(stream, program, filename);
     bool write_error = ferror(stream) != 0;
     if (fclose(stream) != 0) write_error = true;
     if (write_error) {
@@ -212,7 +209,7 @@ static bool publish(const LcProgram *program, const char *filename,
 }
 
 static int compile_file(const PathChar *source_path, const char *source_label,
-                        const PathChar *output_path, const char *output_label, OutputTarget target)
+                        const PathChar *output_path, const char *output_label, Target target)
 {
 #ifdef _WIN32
     FILE *input = _wfopen(source_path, L"rb");
@@ -248,12 +245,10 @@ int main(int argc, char **argv)
         fputs(usage, stdout);
         return 0;
     }
-    OutputTarget target = TARGET_C99;
+    Target target = TARGET_C99;
     if (argc == 6 && path_compare(argv[1], PATH_LITERAL("--target")) == 0) {
-        if (path_compare(argv[2], PATH_LITERAL("js")) == 0)
-            target = TARGET_JS;
-        else if (path_compare(argv[2], PATH_LITERAL("c89")) == 0)
-            target = TARGET_C89;
+        if (path_compare(argv[2], PATH_LITERAL("c89")) == 0) target = TARGET_C89;
+        else if (path_compare(argv[2], PATH_LITERAL("js")) == 0) target = TARGET_JS;
         else if (path_compare(argv[2], PATH_LITERAL("c99")) != 0) {
             fputs(usage, stderr);
             return 2;

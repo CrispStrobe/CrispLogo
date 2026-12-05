@@ -1,8 +1,8 @@
 # Embed the readable support sources in logoc so its output can be moved alone.
 file(READ "${ROOT}/LICENSE" license HEX)
-if(JAVASCRIPT)
-    file(READ "${ROOT}/compiler/javascript_runtime.mjs" runtime HEX)
-    set(symbol lc_js_runtime)
+if(JS)
+    file(READ "${ROOT}/compiler/js_runtime.mjs" runtime HEX)
+    set(symbol logo_js_runtime)
 elseif(COMPACT)
     file(READ "${ROOT}/compiler/compact_runtime.h" runtime HEX)
     set(symbol lc_compact_runtime)
@@ -15,13 +15,13 @@ else()
     file(READ "${ROOT}/third_party/pcg/LICENSE-MIT.txt" pcg_license HEX)
     set(symbol lc_runtime)
 endif()
-# Carry the complete MIT notice in every generated program.
+# A C comment encloses the upstream MIT notice in the generated translation unit.
 set(bytes "2f2a0a${license}0a2a2f0a${formatter}0a${runtime}0a")
 string(REGEX REPLACE "(..)" "0x\\1," bytes "${bytes}")
 string(REPLACE "0x0a," "0x0a,\n" bytes "${bytes}")
 file(WRITE "${OUTPUT}" "static const unsigned char ${symbol}[] = {\n${bytes}\n};\n")
 
-if(NOT COMPACT AND NOT JAVASCRIPT)
+if(NOT COMPACT AND NOT JS)
     set(bytes "2f2a0a${pcg_license}0a2a2f0a${pcg}0a")
     string(REGEX REPLACE "(..)" "0x\\1," bytes "${bytes}")
     string(REPLACE "0x0a," "0x0a,\n" bytes "${bytes}")
