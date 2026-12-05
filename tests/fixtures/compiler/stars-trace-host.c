@@ -19,7 +19,7 @@ static uint32_t device_random(void *context) { (void)context; return 0x89abcdefu
 
 static bool trace(void *context, const LogoTurtleEvent *e)
 {
-    (void)context;
+    if (context && e->kind == LOGO_PEN_COLOUR) return false;
     switch (e->kind) {
     case LOGO_LINE:
         printf("line %.9g %.9g %.9g %.9g %u\n", e->x1, e->y1, e->x2, e->y2,
@@ -48,6 +48,11 @@ int main(int argc, char **argv)
                      .random_u32 = device_random};
     if (argc == 2 && strcmp(argv[1], "no-random") == 0) host.random_u32 = NULL;
     if (argc == 2 && strcmp(argv[1], "no-turtle") == 0) host.turtle = NULL;
+    if (argc == 2 && strcmp(argv[1], "reject-pen") == 0) {
+        host.context = &host;  // Reject just the first run's colour change.
+        if (logo_run(&host) != 1) return 3;
+        host.context = NULL;
+    }
     int status = logo_run(&host);
     if (status == 0 && argc == 2 && strcmp(argv[1], "twice") == 0)
         status = logo_run(&host);

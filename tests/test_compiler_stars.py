@@ -124,6 +124,43 @@ class StarsTests(unittest.TestCase):
         self.assertEqual(absent.returncode, 1)
         self.assertIn(b"stars.lgo:1:7:", absent.stderr)
 
+    def test_setpos_orders_dynamic_arguments_and_accepts_a_list_tail(self):
+        source = (b'to point :bound\nprint :bound\noutput random :bound\nend\n'
+                  b'(rerandom 42)\nwindow pu setpos (se point 7 point 13)\nsetpos [1 2 ignored]\n')
+        expected = [("window", []), ("up", [4, 7]), ("up", [1, 2])]
+        for result in (self.execute(ORACLE, data=source), self.execute(self.build(source))):
+            self.compare_trace(self.success(result, b"7\n13\n"), expected)
+
+    def test_movement_after_wrap_reports_its_source_position(self):
+        source = b'setbg 0 wrap\n  fd 1\nprint "after\n'
+        result = self.execute(self.build(source))
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stderr,
+                         b"stars.lgo:2:3: Movement in WRAP mode is outside the compiled turtle profile\n")
+        self.compare_trace(events(result.stdout), [
+            ("background", [0]), ("wrap", [0, 0, 0, 254, 0, 1, 1])])
+
+    def test_host_rejection_unwinds_and_restores_seeded_state(self):
+        source = b'window\n(rerandom 42)\nsetpc random 100\nfd 1\nprint "done\n'
+        result = self.execute(self.build(source), "reject-pen")
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.stderr, b"stars.lgo:3:1: Turtle host rejected event\ndone\n")
+        pc = 0xc2f57bd6 % 100
+        self.compare_trace(events(result.stdout),
+                           [("window", []), ("window", []), ("pen", [pc]),
+                            ("line", [0, 0, 0, 1, pc])])
+
+    def test_seeded_code_and_license_travel_together(self):
+        license_bytes = (ROOT / "third_party/pcg/LICENSE-MIT.txt").read_bytes()
+        for source, seeded in ((b"rerandom\nprint random 10\n", True),
+                               (b"print random 10\n", False)):
+            (self.cwd / "stars.lgo").write_bytes(source)
+            result = self.execute(COMPILER, "stars.lgo", "-o", "stars.c")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            generated = (self.cwd / "stars.c").read_bytes()
+            self.assertEqual(license_bytes in generated, seeded)
+            self.assertEqual(b"PCG Random Number Generation for C." in generated, seeded)
+
     def test_malformed_inputs_and_missing_device(self):
         for instruction, option, column in [
                 ("setpos [10]", "", 1), ("setpos [2 bad]", "", 1),
