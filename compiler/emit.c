@@ -84,7 +84,7 @@ static void repeat_value(Emitter *e, int loop)
 static bool is_numeric_op(LcOp op)
 {
     return op == LC_ADD || op == LC_SUB || op == LC_MUL || op == LC_DIV ||
-           op == LC_LT || op == LC_GT || op == LC_NEG || op == LC_GCD || op == LC_POPCOUNT16;
+           op == LC_LT || op == LC_GT || op == LC_NEG || op == LC_GCD || op == LC_POPCOUNT16 || op == LC_ISQRT;
 }
 
 static const char *operator_text(const LcNode *node)
@@ -258,6 +258,9 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         fputs(n->op == LC_EMPTY_P ? "lg_bool(lg_empty_p(run, " : "lg_num((float)lg_length(run, ", e->out);
         string_literal(e->out, n->text);
         fprintf(e->out, ", value%d))", a);
+        break;
+    case LC_ISQRT:
+        fprintf(e->out, "lg_num((float)cl_logo_isqrt_number(number%d))", a);
         break;
     case LC_POPCOUNT16:
         fprintf(e->out, "lg_num((float)crisp_popcount16(cl_logo_popcount16_arg(number%d), cl_logo_popcount16_arg(number%d)))", a, b);
@@ -547,7 +550,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
 {
     Emitter e = { .out = out, .program = program };
     bool gcd = false;
-    bool popcount16 = false;
+    bool popcount16 = false, isqrt = false;
     bool calendar = false;
     bool lists = false, empty_list = false, readword = false;
     bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false, prng = false, hex = false, json = false, ini = false, base64 = false, base64_encode = false, q8 = false, crc8 = false;
@@ -559,6 +562,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
             lists = true;
             if (!program->nodes[i].first) empty_list = true;
         }
+        if (op == LC_ISQRT) isqrt = true;
         if (op == LC_POPCOUNT16) popcount16 = true;
         if (op == LC_CRC8_UPDATE) crc8 = true;
         if (op == LC_Q8_MUL) q8 = true;
@@ -588,6 +592,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (fwrite(lc_pcg_runtime, 1, sizeof lc_pcg_runtime, out) != sizeof lc_pcg_runtime) return false;
     }
     if (fwrite(lc_runtime, 1, sizeof lc_runtime, out) != sizeof lc_runtime) return false;
+    if (isqrt) fputs("\n#include \"bindings/logo/isqrt-number.h\"\n", out);
     if (popcount16) fputs("\n#include \"bindings/logo/popcount16-number.h\"\n", out);
     if (crc8) fputs("\n#include \"bindings/logo/crc8-number.h\"\n", out);
     if (calendar) fputs("\n#include \"bindings/logo/calendar-number.h\"\n", out);

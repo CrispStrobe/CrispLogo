@@ -59,6 +59,12 @@ const char *help_lookup(const char *name)
                "Read lowercase hex as ASCII. Field -1 gives the length.\n"
                "If capacity is too small, retry after the -2 result.\n";
 #endif
+#ifdef CRISPLIB_LOGO_ISQRT
+    if (strcasecmp(name, "clisqrt") == 0)
+        return "clisqrt :value\n"
+               "  Reports the floor of the square root of an integer from 0 through 32767.\n"
+               "  Other numbers report -1.\n";
+#endif
 #ifdef CRISPLIB_LOGO_POPCOUNT16
     if (strcasecmp(name, "clpopcount16") == 0)
         return "clpopcount16 :high :low\n"

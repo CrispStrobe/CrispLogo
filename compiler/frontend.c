@@ -128,6 +128,9 @@ typedef struct {
 } Builtin;
 
 static const Builtin builtins[] = {
+#ifdef CRISPLIB_LOGO_ISQRT
+    {"clisqrt", LC_ISQRT, 1, false},
+#endif
 #ifdef CRISPLIB_LOGO_POPCOUNT16
     {"clpopcount16", LC_POPCOUNT16, 2, false},
 #endif
@@ -290,6 +293,8 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         *next = input;
         next = &p->program->nodes[input].next;
     }
+    if (op == LC_ISQRT && i != arity)
+        fail_at(p, token, "clisqrt expects one input");
     if (op == LC_POPCOUNT16 && i != arity)
         fail_at(p, token, "clpopcount16 expects two inputs");
     if (op == LC_CRC8_UPDATE && i != arity)
@@ -397,7 +402,7 @@ static int primary(Parser *p, unsigned depth, bool tail)
                             builtin->op == LC_CRC16_LO || builtin->op == LC_SEARCH_MID ||
                             builtin->op == LC_SEARCH_STEP || builtin->op == LC_SORT_INDEX ||
                             builtin->op == LC_GCD || builtin->op == LC_SORT_AFTER || builtin->op == LC_PRNG_NEXT || builtin->op == LC_HEX_PAIR || builtin->op == LC_HEX_COUNT ||
-                            builtin->op == LC_POPCOUNT16 || builtin->op == LC_CRC8_UPDATE ||
+                            builtin->op == LC_ISQRT || builtin->op == LC_POPCOUNT16 || builtin->op == LC_CRC8_UPDATE ||
                             builtin->op == LC_Q8_MUL ||
                             builtin->op == LC_INI_PUT || builtin->op == LC_INI_FIELD ||
                             builtin->op == LC_HEX_ENCODE_PUT || builtin->op == LC_HEX_ENCODE_READ ||

@@ -863,6 +863,14 @@ if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_BASE64_ENCODE_ROOT)
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_BASE64_ENCODE=1)
 endif()
 
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_ISQRT_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_ISQRT_ROOT}/bindings/logo/isqrt-interpreter.c"
+        "${CRISPLIB_ISQRT_ROOT}/c/core/isqrt.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_ISQRT_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_ISQRT=1)
+endif()
+
 if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_POPCOUNT16_ROOT)
     target_sources(logo_core PRIVATE
         "${CRISPLIB_POPCOUNT16_ROOT}/bindings/logo/popcount16-interpreter.c"
