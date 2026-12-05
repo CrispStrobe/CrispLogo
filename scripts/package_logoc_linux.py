@@ -3,6 +3,8 @@
 # Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
 
 import argparse
+from collections import Counter
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -36,6 +38,20 @@ def reviewed(actual, expected, label):
         raise ValueError(f"{label} differs from the reviewed Linux logoc package")
 
 
+def check_notice_inventory(build):
+    with NOTICES.with_name("linked-inputs.tsv").open() as source:
+        covered = Counter((row["input"], row["extraction_symbol"])
+                          for row in csv.DictReader(source, delimiter="\t"))
+    with (build / "members.tsv").open() as source:
+        linked = Counter((row["extracted"], row["symbol"])
+                         for row in csv.DictReader(source, delimiter="\t"))
+    # LLD records direct objects in --trace without an extraction symbol.
+    for name in (build / "link.trace").read_text().splitlines():
+        if "(" not in name:
+            linked[name, ""] += 1
+    reviewed(linked, covered, "notice inventory")
+
+
 def package_bytes(replay):
     receipt = json.loads((RELEASE / "receipt.json").read_bytes())
     observed = json.loads((replay / "receipt.json").read_bytes())
@@ -43,6 +59,7 @@ def package_bytes(replay):
     for name in ("first", "second"):
         for path, expected in receipt["files"].items():
             reviewed(sha(replay / name / path), expected, f"{name}/{path}")
+    check_notice_inventory(replay / "first")
     return executable_zip({
         "logoc": (replay / "first/logoc").read_bytes(),
         "LICENSE": (ROOT / "LICENSE").read_bytes(),
