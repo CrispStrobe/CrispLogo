@@ -305,6 +305,18 @@ void test_n_word_scales_large_mantissa_beyond_45_divisions(void)
     TEST_ASSERT_TRUE(result == expected);
 }
 
+void test_largest_binary32_mantissa_reaches_zero_on_division_84(void)
+{
+    // The exact decimal spelling of FLT_MAX followed by N83 and N84.
+    char word[] = "340282346638528859811704183484516925440N83";
+    float result;
+    TEST_ASSERT_TRUE(value_to_number(value_word(mem_atom(word, sizeof(word) - 1)), &result));
+    TEST_ASSERT_TRUE(result == 0x1p-148f);
+    word[sizeof(word) - 2] = '4';
+    TEST_ASSERT_TRUE(value_to_number(value_word(mem_atom(word, sizeof(word) - 1)), &result));
+    TEST_ASSERT_TRUE(result == 0.0f);
+}
+
 void test_value_to_number_from_word_n_notation_rejects_sign(void)
 {
     // "1n-5" should be rejected - signs not allowed after n
@@ -1395,6 +1407,7 @@ int main(void)
     RUN_TEST(test_value_to_number_from_word_n_notation_with_mantissa);
     RUN_TEST(test_n_word_underflows_to_signed_zero);
     RUN_TEST(test_n_word_scales_large_mantissa_beyond_45_divisions);
+    RUN_TEST(test_largest_binary32_mantissa_reaches_zero_on_division_84);
     RUN_TEST(test_value_to_number_from_word_n_notation_rejects_sign);
     RUN_TEST(test_value_to_number_from_word_n_notation_rejects_plus);
     RUN_TEST(test_value_to_number_from_word_n_notation_rejects_decimal);

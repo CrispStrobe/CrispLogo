@@ -30,13 +30,13 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
 {
     for (int i = 1; i <= program->node_count; ++i) {
         const LcNode *node = &program->nodes[i];
+        if (node->n_literal) {
+            fprintf(errors, "%s:%u:%u: compact C89 requires a decimal or E-notation literal\n",
+                    filename, node->line, node->column);
+            return false;
+        }
         switch (node->op) {
         case LC_NUMBER:
-            if (node->n_literal) {
-                fprintf(errors, "%s:%u:%u: compact C89 requires a decimal or E-notation literal\n",
-                        filename, node->line, node->column);
-                return false;
-            }
             if (node->number >= -32767 && node->number <= 32767 &&
                 (long)node->number == node->number) break;
             fprintf(errors, "%s:%u:%u: compact C89 requires an exact integer from -32767 to 32767\n",

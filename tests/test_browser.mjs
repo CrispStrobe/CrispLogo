@@ -87,6 +87,12 @@ async function exercise({mode, limits = {}}) {
       const missingName = await run('print 7\nto\nend\npo "end\n');
       check(missingName.result.status === 'error' && missingName.stdout === '7\n' &&
         missingName.stderr.includes(':2: Not enough inputs to to'), 'bare TO must fail on its title line');
+      const exponents = await run('print 1n2147483648\nmake "x item 1 [1n2147483648]\nprint :x\nprint sum :x 0\nprint 100n2\n');
+      check(exponents.result.status === 'ok' && exponents.stdout === '0\n1n2147483648\n0\n1\n' &&
+        exponents.stderr === '', 'literal and stored-word N exponents must agree and preserve the word spelling');
+      const index = await run('print "before\nprint ItEm "2147483648 [a b]\nprint "after\n');
+      check(index.result.status === 'error' && index.stdout === 'before\n' &&
+        index.stderr === "<browser>:2: ItEm doesn't like 2147483648 as input\n", 'invalid ITEM must stop at its source line');
       check((await run('print 9\n')).stdout === '9\n', 'successful recovery after errors');
     } else if (mode === 'input-storage') {
       const options = {input: 'original\n'};
