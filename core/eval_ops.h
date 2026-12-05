@@ -149,7 +149,7 @@ extern "C"
         PendingBinOp ops[MAX_EXPR_OPS];  // Saved operator stack
         int depth;                        // Number of entries in ops[]
         int min_bp;                       // Current minimum binding power
-        uint8_t phase;                    // 0 = waiting for proc call result
+        int8_t sign;                      // 0 = no prefix, otherwise +1 or -1
     } ExprEvalState;
 
     // Maximum arguments accepted by parenthesized primitive calls.

@@ -1928,7 +1928,10 @@ Read up to the requested number of characters from the current input stream.
 
 `operation`
 
-Read an input line and parse its contents into a Logo list.
+Read an input line and parse its contents into a Logo list. On the native host,
+the line can contain up to 1,023 bytes before its ending. A longer line raises
+error 76. A NUL byte raises error 75. After a catch, the next read begins on
+the following line.
 
 ## readword (rw)
 
@@ -1936,8 +1939,10 @@ Read an input line and parse its contents into a Logo list.
 
 `operation`
 
-Read an input line as one word. An empty line gives the empty word and end of
-file gives an empty list.
+Read an input line as one word, up to 255 bytes excluding the line ending.
+A longer word raises an error. An empty line gives the empty word. End of
+file before any input gives an empty list. A NUL byte in native text input
+raises error 75. After a catch, the next read begins on the following line.
 
 ## print (pr)
 

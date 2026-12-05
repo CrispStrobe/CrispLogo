@@ -48,6 +48,18 @@ class CompactCompilerTests(unittest.TestCase):
     def test_original_console_program(self):
         self.differential(FIXTURE.read_text(encoding="ascii"), b"5\n40\n007\n9\ndone\n")
 
+    def test_unary_minus_on_procedure_call(self):
+        source = FIXTURE.with_name("unary-reporters.lgo").read_text(encoding="ascii")
+        self.differential(source, b"-1\n-5\n12\n4\n-7\n7\n-5\n")
+
+    def test_unary_minus_checks_reported_word_at_operator(self):
+        source = ('to large.word\noutput "32768\nend\nto display.value\n'
+                  'print "before\nprint -large.word\nprint "after\nend\ndisplay.value\n')
+        result = self.application(source)
+        self.assertEqual(result.stdout, b"before\n")
+        self.positioned_failure(result, 6, 7)
+        self.assertIn(b"numeric word outside compact range", result.stderr)
+
     def test_left_to_right_effects_and_nested_repeat(self):
         source = ('to tick\nmake "count sum :count 1\noutput :count\nend\n'
                   'to add.index\nmake "count sum :count repcount\nend\n'
@@ -126,6 +138,19 @@ class CompactCompilerTests(unittest.TestCase):
         result = self.application(procedure + 'print "before\nprint fill.pool 5\n')
         self.assertEqual(result.stdout, b"before\n")
         self.positioned_failure(result, 18, 14)
+
+    def test_compact_n_notation_preserves_the_integer_profile(self):
+        self.differential('print "1n2147483648\n', b"1n2147483648\n")
+        result = self.application('print sum "1n2147483648 0\n')
+        self.positioned_failure(result, 1, 7)
+        self.assertIn(b"compact numeric word requires decimal integer spelling", result.stderr)
+        previous = self.generated.read_bytes()
+        for literal in ("2N1", "1n2147483648"):
+            with self.subTest(literal=literal):
+                result = self.generate(f'print {literal}\n')
+                self.positioned_failure(result, 1, 7)
+                self.assertIn(b"compact C89 requires a decimal or E-notation literal", result.stderr)
+                self.assertEqual(self.generated.read_bytes(), previous)
 
     def test_compact_refusal_preserves_previous_application(self):
         self.assertEqual(self.application('print "previous\n').stdout, b"previous\n")

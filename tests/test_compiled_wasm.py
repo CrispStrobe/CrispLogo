@@ -236,6 +236,11 @@ def main():
          (0, b"1\n2\n3\n4\n7\nDelivery ended.\n", b"")),
         ("item", (ROOT / "tests/fixtures/compiler/item.lgo").read_bytes(),
          (0, b"2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n", b"")),
+        ("boundary-n", b'print 1n2147483648\nmake "x item 1 [1n2147483648]\n'
+         b'print :x\nprint sum :x 0\nprint 100n2\n',
+         (0, b"0\n1n2147483648\n0\n1\n", b"")),
+        ("boundary-item", b'print "before\nprint ItEm "2147483648 [a b]\nprint "after\n',
+         (1, b"before\n", b"program.lgo:2:7: ItEm doesn't like 2147483648 as input\n")),
         ("block-runtime-error", b'to weigh\n  repeat 3 [\n    print repcount\n'
          b'    if repcount = 2 [\n      print 1 / 0\n    ]\n  ]\nend\nweigh\n',
          (1, b"1\n2\n", b"program.lgo:5:15: Can't divide by zero in weigh\n")),
@@ -261,6 +266,8 @@ def main():
                 expected_native = wanted
                 if name == "runtime-error":
                     expected_native = (1, b"before\n", b"program.lgo:2: Can't divide by zero\n")
+                elif name == "boundary-item":
+                    expected_native = (1, b"before\n", b"program.lgo:2: ItEm doesn't like 2147483648 as input\n")
                 elif name == "block-runtime-error":
                     expected_native = (1, b"1\n2\n", b"program.lgo:9: Can't divide by zero in weigh\n")
                 elif name == "cancel-restart":

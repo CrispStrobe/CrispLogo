@@ -740,7 +740,8 @@ if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND (NOT EMSCRIPTEN OR LOGO_BUILD_WASM_COM
         OUTPUT "${embedded_runtime}"
         COMMAND ${CMAKE_COMMAND} "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}"
                 "-DOUTPUT=${embedded_runtime}" -P "${CMAKE_CURRENT_SOURCE_DIR}/compiler/embed_runtime.cmake"
-        DEPENDS LICENSE core/format_number_impl.h compiler/runtime.h compiler/embed_runtime.cmake
+        DEPENDS LICENSE core/format_number_impl.h core/n_number_impl.h
+                compiler/runtime.h compiler/embed_runtime.cmake
                 third_party/pcg/pcg32_impl.h third_party/pcg/LICENSE-MIT.txt
         VERBATIM
     )
@@ -791,4 +792,39 @@ if(BUILD_FOR_HOST AND CRISPLIB_SORT_ROOT)
         "${CRISPLIB_SORT_ROOT}/bindings/logo/sort-interpreter.c" "${CRISPLIB_SORT_ROOT}/c/core/sort.c")
     target_include_directories(logo_core PRIVATE "${CRISPLIB_SORT_ROOT}/include")
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_SORT=1)
+endif()
+
+if(BUILD_FOR_HOST AND CRISPLIB_PRNG_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_PRNG_ROOT}/bindings/logo/prng-interpreter.c" "${CRISPLIB_PRNG_ROOT}/c/core/prng.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_PRNG_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_PRNG=1)
+endif()
+
+if(BUILD_FOR_HOST AND CRISPLIB_HEX_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_HEX_ROOT}/bindings/logo/hex-interpreter.c" "${CRISPLIB_HEX_ROOT}/c/core/hex.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_HEX_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_HEX=1)
+endif()
+
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_JSON_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_JSON_ROOT}/bindings/logo/json-interpreter.c" "${CRISPLIB_JSON_ROOT}/c/core/json.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_JSON_ROOT}" "${CRISPLIB_JSON_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_JSON=1)
+endif()
+
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_INI_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_INI_ROOT}/bindings/logo/ini-interpreter.c" "${CRISPLIB_INI_ROOT}/c/core/ini.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_INI_ROOT}" "${CRISPLIB_INI_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_INI=1)
+endif()
+
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_Q8_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_Q8_ROOT}/bindings/logo/q8-interpreter.c" "${CRISPLIB_Q8_ROOT}/c/core/q8.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_Q8_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_Q8=1)
 endif()

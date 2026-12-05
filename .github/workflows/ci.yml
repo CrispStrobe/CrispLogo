@@ -48,6 +48,11 @@ jobs:
       - name: Run unit tests
         run: ctest --preset=tests
 
+      - name: Check the generated Pico 2 image and linker inventory verifiers
+        run: |
+          python3 tests/test_pico2_hello_image.py
+          python3 tests/test_pico_link_inputs.py
+
       - name: Build host REPL
         run: |
           cmake --preset=host
