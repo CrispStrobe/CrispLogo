@@ -1,0 +1,46 @@
+/* Copyright 2026 CrispLogo contributors. MIT; see LICENSE. */
+:root {
+    color-scheme: light dark;
+    font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    color: #222e32;
+    background: #f7f8f6;
+}
+body { margin: 0; }
+main { max-width: 48rem; margin: 0 auto; padding: clamp(2rem, 8vw, 5rem) 1.25rem; }
+h1 { margin: 0 0 2rem; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
+label { display: flex; align-items: baseline; justify-content: space-between; font-weight: 650; }
+label span, textarea { font-family: "Courier Prime", ui-monospace, monospace; }
+label span { font-size: .875rem; font-weight: 400; }
+textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: .5rem 0 1rem;
+    padding: 1rem;
+    resize: vertical;
+    border: 1px solid #849495;
+    border-radius: .4rem;
+    font-size: 1rem;
+    line-height: 1.55;
+    tab-size: 2;
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+button {
+    padding: .65rem 1.25rem;
+    background: #186251;
+    color: white;
+    border: 1px solid transparent;
+    border-radius: .35rem;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+button:disabled { opacity: .6; cursor: default; }
+a { color: #155c50; }
+:focus-visible { outline: 3px solid #1a8871; outline-offset: 3px; }
+#diagnostic { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (prefers-color-scheme: dark) {
+    :root { background: #172122; color: #e5ece9; }
+    textarea { background: #1e2b2c; color: inherit; }
+    a { color: #93d7c0; }
+}

@@ -1097,6 +1097,9 @@ Result LOGO_HOT(step_expr_eval)(Evaluator *eval, EvalOp *op)
     Result lhs = op->result;
     op->result = result_none();
 
+    if (st->sign != 0)
+        lhs = apply_unary_sign(lhs, st->sign);
+
     // If the proc call returned an error/stop/output/throw, propagate it
     if (lhs.status != RESULT_OK && lhs.status != RESULT_NONE)
     {
@@ -1162,12 +1165,14 @@ Result LOGO_HOT(step_expr_eval)(Evaluator *eval, EvalOp *op)
         min_bp = bp + 1;
 
         int depth_before_primary = op_stack_depth(eval->op_stack);
-        lhs = eval_primary(eval);
+        int8_t sign;
+        lhs = eval_primary(eval, &sign);
 
         // If eval_primary pushed another deferred proc call, save and yield again
         if (lhs.status == RESULT_NONE && op_stack_depth(eval->op_stack) > depth_before_primary)
         {
             // Update our saved state for the next resume
+            st->sign = sign;
             st->depth = depth;
             st->min_bp = min_bp;
             for (int i = 0; i < depth; i++)

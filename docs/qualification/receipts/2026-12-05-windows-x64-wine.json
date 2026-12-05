@@ -1,0 +1,193 @@
+{
+  "execution": "Cross-built Windows x64 PE32+ executables run by Wine in an x86-64 Linux QEMU guest.",
+  "driver_pe": {
+    "bytes": 741888,
+    "sha256": "9b7485de3ae9ec9530b5460713213327d1d98018a3f24d522cc1180c9a0d0e15"
+  },
+  "native_c_reference_compiler_sha256": "7e788cc4a65dc6116f3858ca74dcc8f9dbc63d5dad44236d5aedb06e2ade8175",
+  "environment": {
+    "cpu": "QEMU 10.0.13 x86_64, TCG single-thread, Nehalem, one vCPU, 256 MiB, network disabled",
+    "guest_linux": "Debian 6.12.117+deb13-amd64",
+    "kernel_sha256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed",
+    "windows_api": "Debian Wine 10.0~repack-6 (64-bit)",
+    "toolchain": "LLVM-MinGW 20251104 UCRT (Ubuntu cross build)",
+    "optional_guest_services": "Wine startup reported that optional device services and 32-bit rundll32 were unavailable."
+  },
+  "programs": {
+    "hello": {
+      "logo": {
+        "bytes": 113,
+        "sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883"
+      },
+      "generated_c": {
+        "bytes": 40341,
+        "sha256": "864469d1b73d942808c39751b133bca5458e6face36ae5b3def6243cae963e8d"
+      },
+      "pe": {
+        "bytes": 92160,
+        "sha256": "9b3423156403c51d12e79daf7af010653f2a6ca7643bc5dcf945e315fdfccc08"
+      }
+    },
+    "squares": {
+      "logo": {
+        "bytes": 292,
+        "sha256": "f10fc526123f9685200dcba8ad129d8d14104a8379970e19aa10e5a0d5f57be5"
+      },
+      "generated_c": {
+        "bytes": 43076,
+        "sha256": "e0cfff373e9a1059840833e5e3e3d2ad9a6e880929b4c901e3574235e661bafe"
+      },
+      "pe": {
+        "bytes": 104448,
+        "sha256": "f4f5982728eb2b43b1e55c9cb4875fad4ffdbdcb9d3f14d56d54b73bf836c26e"
+      }
+    },
+    "runtime-error": {
+      "logo": {
+        "bytes": 39,
+        "sha256": "8aebe0eb74a8724fd00a7dedc0910bbfc9a85c4fa66ea7e1799ff828959fb80c"
+      },
+      "generated_c": {
+        "bytes": 40474,
+        "sha256": "4f273d71f48fbbedc1d0e21062b62b472afa16e6b8711c1c45f729eb63da801e"
+      },
+      "pe": {
+        "bytes": 94720,
+        "sha256": "aae34e7179d713e1deff0d1706c5a0639b13d3c8a3addd21f61ce9693381e6ad"
+      }
+    },
+    "parcel": {
+      "logo": {
+        "bytes": 873,
+        "sha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f"
+      },
+      "generated_c": {
+        "bytes": 53516,
+        "sha256": "cafed5ec32520c1e156dd37cf23b740699a668fb1dabaa54c68f915f29c81777"
+      },
+      "pe": {
+        "bytes": 116736,
+        "sha256": "37d08602f80e5e80c8692bcaf39c73e50dd0f3ade2403f12dc21a3a13ceedf55"
+      }
+    }
+  },
+  "execution_observations": {
+    "hello": {
+      "status": 0,
+      "stdout": "Hello from Pico Logo\n"
+    },
+    "runtime-error": {
+      "status": 1,
+      "stdout": "before\n",
+      "stderr": "runtime-error.lgo:2:9: Can't divide by zero\n"
+    },
+    "squares": {
+      "status": 0,
+      "stdout_bytes": 564,
+      "stdout_sha256": "029bdd2e8522c58dec159bd152971d5a809c503f2a6cad5b4d767a42a8b56b44",
+      "reference_lf_bytes": 553,
+      "reference_lf_sha256": "478fefd87b7253b0ec187cf73843176c350ed040c1a147aa61e5449605d403b9",
+      "crlf_newlines": 11,
+      "geometry": "Identical to the geometrically validated Linux SVG after newline normalization.",
+      "stdout": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\">\r\n<g stroke=\"black\" fill=\"none\" transform=\"translate(320 240) scale(1 -1)\">\r\n<line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"40\"/>\r\n<line x1=\"0\" y1=\"40\" x2=\"40\" y2=\"40\"/>\r\n<line x1=\"40\" y1=\"40\" x2=\"39.9999962\" y2=\"0\"/>\r\n<line x1=\"39.9999962\" y1=\"0\" x2=\"-3.81469727e-06\" y2=\"4.7699524e-07\"/>\r\n<line x1=\"59.9999962\" y1=\"-2.14568809e-06\" x2=\"59.9999962\" y2=\"20.4999981\"/>\r\n<line x1=\"80.5\" y1=\"20.4999981\" x2=\"80.5\" y2=\"-1.90734863e-06\"/>\r\n<line x1=\"80.5\" y1=\"-1.90734863e-06\" x2=\"60\" y2=\"-1.66288862e-06\"/>\r\n</g>\r\n</svg>\r\n"
+    },
+    "parcel-balanced": {
+      "status": 0,
+      "stdin": "bLuE\ngold\ngold\nBLUE\n",
+      "stdout_bytes": 276,
+      "stdout_sha256": "341043e30dfb864f09f64acfa453fe1050f9b4deaa9269c84ee6db133e43d857"
+    },
+    "parcel-uneven": {
+      "status": 0,
+      "stdin": "blue\nblue\nblue\nblue\n",
+      "stdout_bytes": 275,
+      "stdout_sha256": "580c44eb516dfefa21c6f083cda22bdc62c64fd50aacb0baa0fc255020a9f204"
+    },
+    "parcel-invalid": {
+      "status": 0,
+      "stdin": "red\n",
+      "stdout_bytes": 135,
+      "stdout_sha256": "1b244b77fe3f1b6abf1378997ccb93797b59ebaa4f99fbf93f522c0ce7e9d53f"
+    },
+    "parcel-eof": {
+      "status": 0,
+      "stdin": "",
+      "stdout_bytes": 106,
+      "stdout_sha256": "a5d2e995683f14c9b6778cbdddefe75e5e3b0214ee9acd4bd3f2851da9049e54"
+    },
+    "parcel-live-crlf": {
+      "status": 0,
+      "replies_after_published_stdout_prefix": [
+        "bLuE\r\n",
+        "gold\r\n",
+        "gold\r\n",
+        "BLUE\r\n"
+      ],
+      "stdout_sha256": "341043e30dfb864f09f64acfa453fe1050f9b4deaa9269c84ee6db133e43d857",
+      "stderr": ""
+    },
+    "parcel-control-z": {
+      "stdin": "\u001a\n",
+      "status": 0,
+      "stdout_sha256": "1b244b77fe3f1b6abf1378997ccb93797b59ebaa4f99fbf93f522c0ce7e9d53f",
+      "stderr": ""
+    }
+  },
+  "checks": [
+    "syntax-error-preserved-existing-C",
+    "direct-source-alias-rejected",
+    "hard-link-source-alias-rejected",
+    "guest-filesystem-symbolic-link-source-alias-rejected",
+    "case-only-source-alias-rejected",
+    "locked-destination-refused-and-preserved-without-temporary-file",
+    "existing-C-replaced-after-unlock",
+    "exact-error-stdout-stderr-and-status",
+    "nine-binary32-literals-source-identical-to-native-C",
+    "captured-PE-SVG-passed-scripts/qualify_desktop_applications.py-check_drawing"
+  ],
+  "binary32_literals": {
+    "fixture": {
+      "bytes": 142,
+      "sha256": "97f29809acb9e0e2bd1350582a8243300a94c3523bf4ef3ab78b547e36310225"
+    },
+    "generated_c": {
+      "bytes": 40973,
+      "sha256": "68e55a35b3d0fe6fed542a6e31b8ea31060d3421658c84f9b58a993cf6244e55"
+    },
+    "decimal_inputs": [
+      "print 0",
+      "print -0",
+      "print 1",
+      "print -13.25",
+      "print 0.1",
+      "print 1.00000011920928955078125",
+      "print 1.40129846e-45",
+      "print 1.17549435e-38",
+      "print 3.40282347e38"
+    ]
+  },
+  "method": [
+    "The guest executed logoc.exe with each original Logo filename as its argument and compared generated files with cmp against the Linux compiler outputs. The four PE32+ applications used the C files with the recorded hashes.",
+    "The guest ran each PE application with redirected byte streams. It compared each complete parcel transcript against its repository fixture. A separate live parcel invocation blocked on a FIFO. For each prompt the guest compared the complete stdout prefix before sending exactly one CRLF-terminated reply. Another process received the two bytes 1a 0a.",
+    "Input identity probes used the same path, a hard link, a guest-filesystem symlink and an uppercase spelling. Each refusal left the Logo bytes intact. Another PE held old.c open without delete sharing while it launched logoc.exe. The compiler refused replacement, preserved the old bytes, removed its temporary output and later succeeded after the handle closed.",
+    "The guest captured the fractional SVG and the host ran the repository geometry checker against those exact bytes. The custom SVG host emitted eleven CRLF newlines. The capture is byte-identical to the Linux reference after newline normalization."
+  ],
+  "source_build_inputs_commit": "688db30f0e040206a377d74ee43bf2e718fb8ec1",
+  "driver_source_local": "3618874ac5f73eb56c2d69ef52434024d9975127",
+  "unicode_paths": {
+    "path_creation": "Win32 wide-character APIs (CreateDirectoryW, CopyFileW, CreateProcessW) in the C.UTF-8 guest",
+    "compiler": "relocated compiler \ud83d\udc22\\logoc.exe",
+    "source": "Logo \u6559\u5ba4\\my \u7a0b\u5f0f.lgo",
+    "output": "Logo \u6559\u5ba4\\\u751f\u6210 \ud83d\udc22.c",
+    "compiled_bytes": 40040,
+    "success_status": 0,
+    "success_stdout": "",
+    "success_stderr": "",
+    "invalid_status": 1,
+    "invalid_stdout": "",
+    "invalid_stderr": "Logo \u6559\u5ba4\\broken \ud83d\udc22.lgo:2:3: unsupported or unknown procedure (run)\r\n",
+    "prior_output_bytes_compared": 40040,
+    "prior_output_preserved": true,
+    "temporary_files": []
+  }
+}

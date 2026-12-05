@@ -16,6 +16,7 @@
 #include "random.h"
 #include "devices/io.h"
 #include <assert.h>
+#include <limits.h>
 #include <string.h>
 #include <strings.h>
 #include <stdio.h>
@@ -306,15 +307,13 @@ static Result prim_item(Evaluator *eval, int argc, Value *args)
     UNUSED(eval); UNUSED(argc);
     
     float index_f;
-    if (!value_to_number(args[0], &index_f))
+    // INT_MAX can round up in binary32. Its exclusive upper bound is exact.
+    if (!value_to_number(args[0], &index_f) ||
+        !(index_f >= 1.0f && index_f < (float)((unsigned)INT_MAX + 1u)))
     {
         return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(args[0]));
     }
     int index = (int)index_f;
-    if (index < 1)
-    {
-        return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(args[0]));
-    }
     
     Value obj = args[1];
     if (!normalize_to_word(&obj))

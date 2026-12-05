@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Copyright 2026 CrispLogo contributors. MIT; see LICENSE. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Logo to JavaScript · CrispLogo</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+    <main>
+        <h1>Logo to JavaScript</h1>
+        <form id="editor">
+            <label for="source">Logo source <span>lesson.lgo</span></label>
+            <textarea id="source" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off">to double :n
+  output product 2 :n
+end
+
+print double 21
+</textarea>
+            <div class="actions">
+                <button id="compile" type="submit" disabled>Compile</button>
+                <a id="download" download="lesson.mjs" hidden>Download lesson.mjs</a>
+            </div>
+            <p id="diagnostic" role="status" aria-live="polite" aria-atomic="true"></p>
+        </form>
+        <noscript>This editor requires JavaScript.</noscript>
+    </main>
+</body>
+</html>

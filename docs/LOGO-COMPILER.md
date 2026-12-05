@@ -1,12 +1,49 @@
 # Compiling Pico Logo programs
 
 The host build produces `logoc`, a compiler for a console and single-turtle
-subset of Pico Logo. It generates a self-contained C99 translation unit.
+subset of Pico Logo. Its default target generates a self-contained C99 translation unit.
 Each Logo procedure becomes a C function. Arithmetic operands are evaluated
 left to right into temporaries, and `IF`, `IFELSE` and `REPEAT` become C branches
 and loops. A small runtime implements Logo values, dynamic bindings, console
 output, drawing and cancellation. The generated program carries the MIT
 notice and the same number formatter as the interpreter.
+
+## Export a standalone JavaScript module
+
+From the repository root, compile Hello and give its output to Node.
+
+```sh
+cmake --preset host
+cmake --build --preset host --target logoc
+build-host/logoc --target js examples/portable/hello.lgo -o hello.mjs
+node --input-type=module -e 'import {runLogo} from "./hello.mjs"; process.exitCode = runLogo({write: text => process.stdout.write(text)})'
+```
+
+This prints `Hello from Pico Logo` and a newline. Move `hello.mjs` to run it elsewhere. The module includes the compiled procedures, runtime and MIT notice. Each call to `runLogo(host)` starts a fresh workspace and turtle. Earlier download hosts may import the same function as `run`.
+
+| Optional host method | Behavior |
+| --- | --- |
+| `write(text)` | Receives each printed line including its newline. Returning `false` rejects it. |
+| `turtle(event)` | Receives ordered `line`, `pose` and `clear` events. Coordinates are in Logo units. Returning `false` rejects the event. |
+| `diagnostic({file, line, column, message})` | Receives the authored filename, one-based line and byte column, and Logo error text. |
+| `cancelled()` | Returning a truthy value at a poll stops execution. |
+
+The result is `0` for success, `1` for a Logo error and `2` for cooperative cancellation. Supply the callbacks the program needs. A drawing requires `turtle`, and a `PRINT` requires `write`. A JavaScript exception thrown by a synchronous host callback propagates to its caller.
+
+For a browser UI, use [the worker runner](../compiler/js-application.mjs). Serve the runner, its neighboring `js-application-worker.mjs`, and the generated application as local static modules. `runner.stop()` terminates an occupied worker and rejects the pending run with `AbortError`. A subsequent run gets a fresh worker. The event envelope provides `type` and `value`.
+
+```js
+import {LogoApplicationRunner} from "./js-application.mjs";
+
+const runner = new LogoApplicationRunner();
+const status = await runner.run("./hello.mjs", event => {
+    if (event.type === "write") console.log(event.value.trimEnd());
+});
+```
+
+The target accepts procedures, dynamic bindings, `OUTPUT`, procedure `STOP`, `IF`, `IFELSE`, `REPEAT`, binary32 arithmetic and comparisons, literal words and lists, and basic single-turtle movement. `COUNT` measures immediate list items or the characters in a word's Logo spelling. For example, `count "007` gives 3. `EMPTY?`, `WORD?`, `NUMBER?` and `LIST?` also accept their names ending in `P`. Both `word? "007` and `number? "007` report true. The interpreter supplies numeric word conversion during compilation.
+
+Programs using computed lists, `ITEM`, `READWORD`, random numbers, viewport modes, palette changes or optional CrispLib bindings currently receive a compile-time error at the source position. A failed export preserves the previous output file. The [qualification record](qualification/2026-12-05-static-javascript.md) covers execution of the exported module. The browser editor and download journey are tracked in [PR #56](https://github.com/CrispStrobe/CrispLogo/pull/56).
 
 ## Build and run a native program
 
@@ -71,22 +108,128 @@ Windows file driver, runs the applications from paths containing spaces, and
 compares the Windows-generated C with the Linux reference. Its reports
 include the PE architecture, imported DLLs and output from each replay.
 
+## Compile from a WebAssembly worker
+
+Build the native compiler for comparison, then build `logoc` with the
+Emscripten toolchain. This compiler runs separately from the interpreter and
+its generated applications.
+
+```sh
+cmake --preset host
+cmake --build --preset host --target logoc
+emcmake cmake -S . -B build-logoc-wasm -G Ninja \
+  -DBUILD_FOR_HOST=ON -DLOGO_BUILD_WASM_COMPILER=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build-logoc-wasm --target logoc
+node --test tests/test_wasm_compiler.mjs
+```
+
+The standalone browser qualification builds this compiler with the repository’s
+pinned Emscripten 4.0.23. To check a browser locally with Playwright installed,
+run `node tests/test_browser_compiler.mjs --engine firefox` from the same
+directory as the build commands. The check serves the four compiler files from
+loopback, compares C89, C99 and JavaScript exports against native
+`logoc`, and verifies the
+source position of a bad edit. It also repeats compilation with WebAssembly
+explicitly denied by the response policy.
+
+Keep `compile-logo.mjs`, `compiler-worker.mjs`, `logoc.mjs` and `logoc.wasm`
+together. Serve them from the application origin for web use. A caller in
+Node can import the same module directly from the build directory.
+
+```js
+import {compileLogo} from './build-logoc-wasm/compile-logo.mjs';
+
+const generatedC = await compileLogo('print sum 40 2\n', {
+    profile: 'c89',
+    filename: 'lesson.lgo'
+});
+```
+
+`compileLogo` returns generated source as a string. It accepts `js`, `c89` or
+`c99` (the default), a Logo filename for diagnostics, a deadline and an optional
+`AbortSignal`. It creates a fresh worker and private in-memory filesystem per
+call. Cancellation or timeout terminates that worker. The compiler accepts
+up to 1 MiB of UTF-8 source and has 32 MiB of fixed linear memory. Build and
+run the returned C with the chosen target toolchain. A JavaScript export runs as an ES module.
+
+For an offline end-to-end check with a Brickwright checkout and its locked
+dependencies, run the console fixture through Brickwright's pinned ACK
+WebAssembly compiler and guest runtimes:
+
+```sh
+BRICKWRIGHT_TREE=/path/to/brickwright node --test tests/test_retro_wasm_pipeline.mjs
+```
+
+This qualification checks exact output under 8080 and Z80 CP/M, the 8086
+DOS bench, a BIOS-booted 8086 floppy, and EM22 and EM44. The DOS negative
+case checks the preceding output, authored source location and status.
+Set `LOGOC_LINUX386_KERNEL` to the verified Debian kernel listed in the
+[qualification record](qualification/2026-12-04-wasm-compiler.md) to also
+boot and check the Linux/i386 ELF in `qemu-system-i386`.
+The retro checks exercise Node workers and Brickwright’s execution modules.
+The browser test above checks the compiler worker’s content security policy.
+Brickwright Code and Controller integration and a redistributable compiler
+package with pinned build inputs and notices still require qualification.
+
+## Edit Logo and download JavaScript
+
+With the Emscripten build configured as above, stage the editor and start
+a local server from the repository root. The build copies the editor and
+its four compiler files into one directory.
+
+```sh
+cmake --build build-logoc-wasm --target logo-browser-export
+python3 -m http.server 8000 --bind 127.0.0.1 --directory build-logoc-wasm/browser-export
+```
+
+Open `http://127.0.0.1:8000/`, choose **Compile**, then **Download lesson.mjs**.
+The example defines `double` and calls it with `21`. Change the call to
+`print double 24` for `48`. Change the procedure body to `output sum 2 :n`
+for `26`. Compile after each edit to update the download. A rejected edit shows
+its position in `lesson.lgo`. The link labeled **Download last successful
+export** still supplies the preceding module.
+
+In the download directory, run the exported example with Node.
+
+```sh
+node --input-type=module -e 'import {runLogo} from "./lesson.mjs"; process.exitCode = runLogo({write: s => process.stdout.write(s), diagnostic: d => console.error(d)});'
+```
+
+The ES module contains the program and its Logo runtime. A browser host can
+import the same `runLogo` function and supply console or turtle callbacks.
+The [qualification record](qualification/2026-12-05-browser-js-export.md)
+includes independent compiler and interpreter comparisons and an offline
+page reload. To embed the compiler in an existing page, pass
+`{profile: 'js', filename: 'lesson.lgo'}` to `compileLogo` and save the
+returned text as a UTF-8 `.mjs` file.
+
 ## Language accepted by the native pilot
 
 | Area | Admitted behavior |
 | --- | --- |
 | Procedures | Definitions precede top-level executable statements. Required parameters, forward calls between those definitions, and bounded recursion. Names and variable bindings are ASCII case-insensitive. |
 | Variables | `:name`, literal-name `MAKE`, `LOCAL` and `LOCALMAKE`. The initializer of `LOCALMAKE` evaluates in the existing environment before declaring the local. A procedure can read or update the nearest binding in a caller. Globals and locals preserve their different initial binding behavior. |
-| Values | Finite decimal literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
+| Values | Finite decimal, E-notation and N-notation literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
 | Literal lists | Empty and nested lists are immutable values. In a procedure, a literal list may span physical lines. They can be passed, returned, stored in variables, printed and compared structurally. Within a list, `007`, `:name` and `"word` retain their exact spelling. |
 | Computed lists | `LIST` retains each input as one element. `SENTENCE` (alias `SE`) splices each list input one level. Both take two inputs by default and zero through sixteen in parentheses. Inputs evaluate in order. Numeric inputs become words in their printed Logo spelling. |
-| Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus within the limits below, grouped expressions and `REPCOUNT`. |
+| Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus on literals, variables and reporter expressions, grouped expressions and `REPCOUNT`. |
 | Random values | One-input `RANDOM n` draws from the host until `RERANDOM` selects seed zero or `(rerandom seed)` selects an explicit seed. Each run owns its PCG32 state. The finite bound must be at least 1 and fit a signed integer before truncation. |
 | Predicates and counts | `EQUAL?`, `NOTEQUAL?`, `EMPTY?`, `LIST?`, `WORD?` and `NUMBER?` also accept the corresponding names ending in `P`. `COUNT` counts immediate list elements or the characters of a word. A number is counted using its printed Logo spelling. |
 | Indexing | `ITEM index object` selects a one-based list element or one character of a word. Nested lists and the spelling of words such as `003` survive selection. A numeric object supplies its printed spelling. The interpreter truncates a representable fractional index toward zero. |
 | Input and words | `READWORD/RW` reads one line. A blank line returns an empty word, while EOF before any input returns an empty list. `LOWERCASE` folds ASCII capitals. `MEMBER?/MEMBERP` tests list elements or a case-insensitive substring of a word. `NOT` negates a Logo boolean. |
-| Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, `IF`, `IFELSE` and `REPEAT` with literal instruction blocks. Only the selected arm of `IFELSE` executes. Nested loops and calls preserve the current repeat counter. |
+| Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, and literal instruction blocks for `IF`, `IFELSE`, `REPEAT` and `FOREVER`. Only the selected arm of `IFELSE` executes. |
 | Turtle | `FORWARD/FD`, `BACK/BK`, `RIGHT/RT`, `LEFT/LT`, `PENUP/PU`, `PENDOWN/PD`, `CLEARSCREEN/CS`, `HIDETURTLE/HT` and `SHOWTURTLE/ST`. The turtle starts visible at the origin, heading north, pen down. Clearing removes strokes, homes the turtle and preserves pen and visibility. |
+
+In the rich C99 profile, `FOREVER [instructions]` repeats its body until a
+procedure return, run failure or cancellation. `REPCOUNT` starts at 1 and
+reports the innermost active loop's counter, including in called procedures.
+Leaving that loop restores the enclosing counter, or −1 outside any loop.
+After the target's `INT_MAX` iterations, `FOREVER` continues to execute.
+Reading its exhausted counter raises a runtime error at the authored
+`REPCOUNT` position. New inner loops still start at 1.
+`STOP` and `OUTPUT` leave the current procedure. Each iteration polls the
+host's cancellation callback even for `FOREVER []`. The compact C89 profile
+rejects `FOREVER` at compile time.
 
 `FULLSCREEN/FS`, `WINDOW` and `WRAP` report mode changes to the host.
 `SETPOS` consumes the first two numbers in a list and draws from the previous
@@ -109,29 +252,35 @@ retains its spaces. In an executable block it comments out the rest of the
 line. Use single-line instructions at file scope and keep a grouped expression
 on one line unless it is already inside an open bracket. The frontend rejects
 computed instruction lists, destructive list operations, `RUN`, workspace mutation,
-file loading, optional inputs, general explicit-arity calls, escaped words and
-bare N-exponent literals. The interpreter can execute the broader dialect.
+file loading, optional inputs, general explicit-arity calls and escaped words. The interpreter can execute the broader dialect.
 `logoc` reports the authored filename, one-based line and byte column for
 an unsupported form. A failed compile preserves an existing output file.
 
 Direct self-calls in tail positions where the interpreter may reuse the
 current frame are refused. A recursive call with work left to do in the
-caller can use a fresh frame. The interpreter also has a reproducible
-negation discrepancy when a stored procedure negates a user reporter.
-The compiler rejects that expression in procedure bodies. See the
-[interpreter bug record](bugs.md#b119--unary-minus-can-be-lost-on-a-deferred-procedure-call).
+caller can use a fresh frame. This includes `output -alternate (:n - 1)`,
+where each returning call still applies its own minus sign. The C99 and compact
+C89 compilers both support this form. [Examples and execution results](qualification/2026-12-05-deferred-negation.md).
 
 The hosted frontend caps source at 1 MiB, physical lines at 255 bytes,
 the source for each procedure definition at the interpreter's 4 KiB buffer, procedures at
 128, required inputs at eight per procedure, words and names at 127 bytes,
-finite decimal/E literals at 63 bytes,
+numeric literals at 63 bytes,
 operations at 8,192 and nesting at 64. Compiled execution caps simultaneous
-procedure frames at 32, globals at 254 and executed local declarations per frame at 128, including parameters. Repeating a local declaration consumes this budget while preserving its current value. Names start with an ASCII letter, accept letters, digits, dots and underscores, and can end in a single `?`. A quoted N-notation numeral with an exponent larger than the host signed integer range receives a compile-time diagnosis (B120).
-Resource exhaustion produces a diagnostic. An `ITEM` index outside the
-target's signed integer range, or a nonfinite index, fails at the reporter.
-An oversized N exponent in a word obtained from a list can be printed as
-text. Converting that word to a number raises a diagnostic at the operation
-requesting the conversion.
+procedure frames at 32, globals at 254 and executed local declarations per frame at 128, including parameters. Repeating a local declaration consumes this budget while preserving its current value. Names start with an ASCII letter, accept letters, digits, dots and underscores, and can end in a single `?`. Resource exhaustion produces a diagnostic.
+
+For N notation, `2N2` is `0.02`. The interpreter and full C99 target both
+round the mantissa to binary32 and divide by ten once per decimal place.
+At most 84 divisions cover the entire finite binary32 range. A quoted or
+list-derived word retains its spelling when printed. Using `"1n2147483648`
+in arithmetic yields zero. The compact C89 profile accepts decimal and E
+literals that round to an integer in its admitted range.
+
+`ITEM` requires a finite index whose truncation is a positive `int`.
+For example, `item 2.9 "abcd` reports `b`. An invalid numeric word keeps
+its spelling in the diagnostic. A positive, representable index past the
+end of the word or list still reports `Too few items`.
+[Native and Wasm examples](qualification/2026-12-05-numeric-boundaries.md).
 
 ## Shipped example coverage
 
@@ -234,43 +383,65 @@ emcc -std=c99 -O2 -sSTANDALONE_WASM=1 -sSUPPORT_LONGJMP=wasm \
   -DLOGO_NO_MAIN -include square.c examples/compiler/svg_host.c -o square.wasm
 ```
 
-Serve the module and the [browser host](../examples/compiler/browser_wasi.mjs)
-beside your ES module worker. Inside that worker:
+Serve the compiled application with the [runner](../examples/compiler/compiled_runner.mjs),
+[module worker](../examples/compiler/compiled_worker.mjs) and [WASI adapter](../examples/compiler/browser_wasi.mjs).
+Keep the three JavaScript files together. Use HTTPS or localhost so the worker
+can check the application with Web Crypto. Record the lowercase SHA-256 hex
+digest when building or admitting each Wasm file. The page takes that expected
+value from its trusted build manifest so it can detect a substituted or
+outdated application before the program runs.
 
 ```js
-import {runCompiledLogo} from './browser_wasi.mjs';
+import {CompiledLogoRunner} from './compiled_runner.mjs';
 
-const response = await fetch('./square.wasm');
-if (!response.ok) throw new Error(`square.wasm: HTTP ${response.status}`);
-const {status, stdout, stderr} = await runCompiledLogo(await response.arrayBuffer());
-const decoder = new TextDecoder();
-postMessage({status, svg: decoder.decode(stdout), console: decoder.decode(stderr)});
+const runner = new CompiledLogoRunner();
+document.querySelector('#stop').addEventListener('click', () => runner.stop());
+
+export async function runSquare(expectedSha256) {
+    const response = await fetch('./square.wasm');
+    if (!response.ok) throw new Error(`square.wasm: HTTP ${response.status}`);
+    const result = await runner.run(await response.arrayBuffer(), {sha256: expectedSha256});
+    const decoder = new TextDecoder();
+    return {status: result.status, svg: decoder.decode(result.stdout), console: decoder.decode(result.stderr)};
+}
 ```
 
-The host accepts Wasm bytes or a compiled `WebAssembly.Module`. Each call
-creates a fresh instance. For an ordinary console program, stdout carries
-Logo output. For the SVG adapter above, stdout carries the SVG and stderr
-carries both Logo console text and any diagnostics. The two byte streams
-share a default 1 MiB output limit. Pass `{maxOutputBytes: n}` to set it.
-The module executes synchronously inside the worker once instantiated.
-The calling page owns worker termination for an immediate Stop. This host
-provides WASI Preview 1 console writes, close, seek and process exit. Input
-programs additionally use `fd_read` on descriptor zero. To run the complete
-parcel game with scripted replies in a worker:
+The runner accepts an `ArrayBuffer` or `Uint8Array` and starts a fresh worker
+and instance for each run. One runner owns one active application. Calling
+`stop()` synchronously retires that worker, returns `true` and rejects the
+pending promise with `AbortError`. The page can immediately start another run.
+Output already delivered to the page stays visible. Queued output, errors and
+completion from the retired worker are discarded. Calling `stop()` when idle
+returns `false`.
+
+An ordinary console program writes Logo output to stdout. The square's SVG
+adapter writes its drawing to stdout and Logo text and diagnostics to stderr.
+Pass `onOutput(fd, bytes)` to observe each nonempty WASI write in order, with
+descriptor 1 for stdout and 2 for stderr. A successful run also returns the
+complete streams. Both streams share a 1 MiB default output limit. Set
+`maxOutputBytes` in the run options to change it. A write that would exceed
+the remaining budget rejects the run before that write reaches the callback.
+The build above fixes Wasm linear memory at 2 MiB and the stack at 256 KiB.
+
+The WASI adapter supplies Preview 1 writes, close, seek, process exit and
+optional reads from stdin. Pass the complete input as a byte array when
+starting the parcel game. The worker reads EOF after the supplied bytes.
 
 ```js
 const stdin = new TextEncoder().encode("bLuE\ngold\ngold\nBLUE\n");
-const {status, stdout} = await runCompiledLogo(parcelModule, {stdin});
+const {status, stdout} = await runner.run(parcelBytes, {sha256: parcelSha256, stdin});
 ```
 
-Each invocation starts at the beginning of its supplied bytes. Omission supplies EOF.
+Omitting stdin supplies immediate EOF. For an existing worker with its own
+lifecycle, the lower-level `runCompiledLogo(bytesOrModule, options)` adapter
+also accepts a precompiled `WebAssembly.Module`. It executes the application's
+entry point synchronously.
 The [parcel qualification](qualification/2026-12-04-compiled-parcel-game.md)
 records the runtime and module identities.
 
 The [execution receipt](qualification/2026-12-04-compiler-square.md) ties
 the browser observations to the same nine module hashes as the Node replay.
-Generating a static JavaScript application directly from the Logo frontend
-remains the separate CL10 milestone.
+For an ES module emitted directly from the same frontend, use the [JavaScript target](#export-a-standalone-javascript-module).
 
 ## What to borrow
 

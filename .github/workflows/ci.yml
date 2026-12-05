@@ -48,10 +48,22 @@ jobs:
       - name: Run unit tests
         run: ctest --preset=tests
 
+      - name: Check the generated Pico 2 image and linker inventory verifiers
+        run: |
+          python3 tests/test_pico2_hello_image.py
+          python3 tests/test_pico_link_inputs.py
+
       - name: Build host REPL
         run: |
           cmake --preset=host
           cmake --build --preset=host
+
+      - name: Run standalone JavaScript exports in Node and Chromium
+        run: |
+          node --test tests/test_js_export.mjs
+          python3 -m venv "$RUNNER_TEMP/logo-js-tests"
+          "$RUNNER_TEMP/logo-js-tests/bin/pip" install playwright==1.62.0
+          "$RUNNER_TEMP/logo-js-tests/bin/python" tests/test_js_export_browser.py --compiler build-host/logoc --browser "$(command -v google-chrome)"
 
       - name: Compile and run original Logo programs as C99 applications
         run: |

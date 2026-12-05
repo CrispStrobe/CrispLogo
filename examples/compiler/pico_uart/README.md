@@ -8,7 +8,7 @@ image.
 
 ## Build
 
-Build the native compiler from the repository root. The firmware build needs
+Build the native compiler from the repository root. The original GNU firmware build uses
 Pico SDK 2.2.0, Arm GNU Toolchain 14.2.Rel1, Ninja and `picotool` on `PATH`.
 Use the SDK checkout and compiler directory you installed locally. The
 [qualification record](../../../docs/qualification/2026-12-05-generated-pico-uart.md)
@@ -39,6 +39,44 @@ accepts CR, LF or CRLF and Ctrl+D sends end of input. The application runs
 once per reset. Normal output passes through as written. Diagnostic and exit
 lines begin with ASCII record separator (`0x1e`), followed by `logo-error`
 or `logo-exit`.
+
+## Reproduce the Pico 2 Arm Clang Hello image
+
+Run from the repository root on Linux x86-64 with CMake, Ninja and a native C/C++
+compiler. The [qualification record](../../../docs/qualification/2026-12-05-pico2-arm-clang.md)
+lists the three source/download hashes. Extract the pinned Pico SDK 2.2.0,
+LLVM Embedded Toolchain for Arm 19.1.5 and picotool 2.3.1 release source.
+Set `sdk`, `llvm` and `picotool_src` to their **absolute** directories.
+The LLVM directory contains `bin/clang` and `lib/clang-runtimes`.
+The picotool release archive includes the generated data needed by its host build.
+
+```sh
+export SOURCE_DATE_EPOCH=0
+cmake --preset host
+cmake --build --preset host --target logoc
+cmake -S "$picotool_src" -B build-pico-uart/picotool -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release -DPICO_SDK_PATH="$sdk" \
+    -DPICOTOOL_NO_LIBUSB=ON -DPICOTOOL_FLAT_INSTALL=1
+cmake --build build-pico-uart/picotool --target picotool
+
+build="$PWD/build-pico-uart/clang-hello"
+cmake -S examples/compiler/pico_uart -B "$build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350-arm-s \
+    -DPICO_COMPILER=pico_arm_clang -DPICO_TOOLCHAIN_PATH="$llvm/bin" \
+    -DPICO_SDK_PATH="$sdk" -DLOGO_PICOTOOL="$PWD/build-pico-uart/picotool/picotool" \
+    -DLOGOC="$PWD/build-host/logoc" -DLOGO_SOURCE="$PWD/examples/portable/hello.lgo" \
+    -DPICO_DEBUG_INFO_IN_RELEASE=OFF -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+    -DLOGO_PICO_LINK_AUDIT=ON
+cmake --build "$build" --verbose
+python3 scripts/qualify_pico2_hello.py "$build" --llvm-bin "$llvm/bin"
+python3 scripts/pico_link_inputs.py "$build" --sdk "$sdk" --toolchain "$llvm"
+```
+
+The first report checks the source, regenerated C, ELF, map, BIN and UF2 and
+prints the linker memory bounds. The second identifies each file opened by LLD,
+the extracted archive members and their contributions to device memory. The audit
+writes its intermediate inputs and linker response into `logo_pico.link.tar`
+in the build directory. The ordinary build can omit `LOGO_PICO_LINK_AUDIT`.
 
 ## Import a Pico application in Brickwright
 

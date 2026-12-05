@@ -15,7 +15,7 @@ source locations. The production file interpreter supplies the language oracle.
 | [Computed lists, #24](https://github.com/CrispStrobe/pico-logo/pull/24) and [parcel, #25](https://github.com/CrispStrobe/pico-logo/pull/25) | Merged through [main 818f187](https://github.com/CrispStrobe/pico-logo/commit/818f1874577cc151018736ac91eb727841746465), with #25 originally based on #24. At `3b0b7cf` three of eleven reviewed programs compile unchanged. All four full-game transcripts match on Linux, Node/WASI and Chromium, Firefox and WebKit workers on Linux. The input for each browser run is supplied before execution. Use this exact source or its integrated successor for parcel. Its next language milestone is the seeded `samples/stars` drawing. [Parcel receipt](https://github.com/CrispStrobe/pico-logo/blob/3b0b7cf8829a3e47f219b7288da625658523fa5c/docs/qualification/2026-12-04-compiled-parcel-game.md) |
 | [RP2350 interpreter builds](https://github.com/CrispStrobe/pico-logo/blob/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/README.md) | Three image builds used Pico SDK 2.3.0 and Arm GNU 14.2.1. Their UF2 checks and notice records are precedents for the generated-program builds below. |
 
-The [macOS and Linux ARM64 desktop runs](qualification/2026-12-04-desktop-arm64.md) are complete. The [Pico UART build](qualification/2026-12-05-generated-pico-uart.md) supplies an offline Pico 2 Hello image using Arm GNU. CL11.3 retains the Arm Clang and linked-input qualification.
+The [macOS and Linux ARM64 desktop runs](qualification/2026-12-04-desktop-arm64.md) are complete. The [Pico UART build](qualification/2026-12-05-generated-pico-uart.md) supplies an offline Pico 2 Hello image using Arm GNU. The [CL11.3 Arm Clang build and linked-input inventory](qualification/2026-12-05-pico2-arm-clang.md) qualify the same Hello source for RP2350 Arm Secure.
 The compact profile has its own [executed console fixtures](qualification/2026-12-04-compact.md). Bring in the qualified parcel source when a task
 first needs byte input or computed lists. The [stars receipt](qualification/2026-12-05-compiled-stars.md) adds seeded drawing to CL11. The [WRAP qualification](qualification/2026-12-05-compiled-wrap.md) compares compiled movement with the PicoCalc framebuffer and exercises the SVG viewport in native and browser applications.
 The unchecked items below are open. Close a task by linking its receipt here.
@@ -30,6 +30,12 @@ prior output. A package claim additionally needs the CL00 inventory below.
 Doing this per target lets another maintainer reproduce exactly one cell.
 
 ## Desktop and distribution
+
+**CL00.1, compact-console application on Linux x86-64.** The
+[package and rebuild record](qualification/receipts/2026-12-05-compact-linux/README.md)
+covers the linked startup objects, all 32 extracted musl members, tool roles
+and the shipped notices. Two clean builds and a relocated run reproduced
+the archive. The host `logoc` executable remains an open distribution target.
 
 - [ ] **CL00.1 — Qualify a Linux x86-64 distribution toolchain.** Start with
   Clang, LLD, compiler-rt and a pinned musl sysroot as a candidate. Inventory
@@ -63,12 +69,15 @@ driver cases. Both the transferred and regenerated files passed the seven
 application cases. [Execution and ABI records](qualification/2026-12-04-desktop-arm64.md).
 
 - [ ] **CL11.2 — Extend the desktop matrix one ABI at a time.** The remaining
-  cells are macOS x86-64, Windows x64 and Windows ARM64. Keep Linux
-  x86-64 as the comparison. The [Windows x64 implementation](LOGO-COMPILER.md#windows-x64-source-build)
+  cells are macOS x86-64 and Windows ARM64. Linux x86-64 supplies the
+  comparison corpus. [The native Windows x64 job](https://github.com/CrispStrobe/CrispLogo/actions/runs/47504049963/job/145657170734)
+  passed on Windows Server 2022 at `688db30`. LLVM-MinGW UCRT (Clang
+  21.1.5) regenerated Hello, Squares, Runtime Error and Parcel byte for
+  byte, executed both sets of applications and inspected the nine PE files.
+  The [seven-file receipt archive](qualification/receipts/2026-12-05-windows-x64/desktop-windows-x64-receipts.zip)
+  has SHA-256 `3858e132f6166f3a65d410e94241d8766c42c89b8d060ad54017dc4c0c975028`. The [Windows x64 implementation](LOGO-COMPILER.md#windows-x64-source-build)
   uses LLVM-MinGW UCRT, Unicode paths, handle-based file identity and
-  same-directory output replacement. The desktop workflow compares the four
-  transferred Linux C files with locally generated Windows C and inspects
-  the compiler and all eight application builds. **Done per cell when** the generated
+  same-directory output replacement. **Done per cell when** the generated
   application and local compiler each have an execution record, with input
   alias protection, preserved prior output and removal of failed temporary
   files tested through the real CLI. On Windows, send LF and CRLF input
@@ -84,7 +93,7 @@ generated Hello and Parcel firmware in Brickwright's RP2040 simulator and
 cross-builds the Hello image for Pico 2 Arm Secure. Its qualification record
 separates the simulator and build results from the physical-board milestones.
 
-- [ ] **CL11.3 — Cross-build an offline Pico 2 application.** Start with
+- [x] **CL11.3 — Cross-build an offline Pico 2 application.** The [ELF, BIN and UF2 checks and independent relink](qualification/2026-12-05-pico2-arm-clang.md) and the [input notice inventory](qualification/2026-12-05-pico2-clang-inputs.md) cover the build described below. CL00 owns admission of a future firmware package. Start with
   unchanged shipped `hello` on the non-wireless `pico2`, RP2350 Arm Cortex-M33.
   Pin the SDK revision, `pico_arm_clang` selection, actual target/toolchain,
   C library and flags. Wrap generated C99 with `LOGO_NO_MAIN` and call
@@ -173,8 +182,8 @@ and target section map.
   the success and failure fixtures. Capture the expected CRLF bytes,
   distinct application result markers and a return to the command processor
   or verified guest termination within a timeout. CP/M has no guest process
-  exit code. Record the image hash, map, loaded size and headroom. DOS
-  `msdos86` needs its own guest termination word. A `pc86` boot image needs
+  exit code. Record the image hash, map, loaded size and headroom. CL12.6 records
+  the DOS `msdos86` guest termination word below. A `pc86` boot image needs
   its boot/halt framing. Each is a separate follow-up.
 
 - [x] **CL12.5 — Bound the CP/M stack for more demanding programs.** A
@@ -185,6 +194,17 @@ and target section map.
   16 bytes of the stack and checks SP on each instruction. Its coverage
   is specific to those programs and inputs.
   [Measurements, maps and replay](qualification/2026-12-04-cpm-stack.md).
+
+- [x] **CL12.6 — Run compact Logo programs under MS-DOS.** The native
+  compiler and pinned ACK SDK produce two raw COM programs. The documented
+  direct build and the explicit EM22 link produced identical image hashes,
+  which also matched the flattened section maps. DOSBox-X ran both images
+  with its 8086, 80186 and 286 settings. All six runs matched separate
+  stdout/stderr bytes, CRLF and the normal guest exit code (0 or 1).
+  [DOS qualification and replay](qualification/2026-12-05-compact-dos.md)
+  · [Build your own console program](COMPACT-C89.md#build-for-16-bit-dos).
+  [PR #32](https://github.com/CrispStrobe/CrispLogo/pull/32) covers the
+  browser compiler and Brickwright DOS screen separately.
 
 Open a direct Logo-to-EM pilot only if the C89 results identify a specific
 size, stack, speed or diagnostic shortfall. Write down the budget and compare
@@ -197,16 +217,24 @@ above uses the Pico SDK. [CrispBASIC C89 precedent](https://github.com/CrispStro
 
 ## Browser execution and export
 
+The [worker-hosted compiler](qualification/2026-12-04-wasm-compiler.md)
+already generates C89 and C99 locally in Chromium, Firefox and WebKit under
+a same-origin content security policy. CL10.1–2 below cover the JavaScript
+backend and learner-facing export.
+
 - [ ] **CL11.6 — Qualify the compiled application's worker lifecycle.** Reuse
   the pinned parcel and square Wasm and the current WASI import allowlist,
-  byte and memory bounds. Add a deliberately nonterminating compiled fixture.
-  **Done when** its parent terminates the occupied worker in a real browser,
-  starts a fresh worker immediately and rejects output
-  and completion from its retired generation. Verify the application hash,
-  bounded output and fresh stdin/state. Keep pre-supplied byte input as the
-  replay mode. For a live terminal claim, show the prompt before accepting
-  a newly typed reply, prove Stop during a pending read, then restart.
-- [ ] **CL10.1 — Emit static JavaScript.** Generate an ES module from the
+  byte and memory bounds. Track evidence by input mode.
+  - [x] **Pre-supplied input.** The parent stops an occupied worker after
+    observing a Logo write and starts Parcel immediately with fresh input.
+    Chromium, Firefox and WebKit discard late output, completion and errors
+    from the retired worker. The [execution record](qualification/2026-12-05-compiled-worker.md)
+    identifies the application hashes, output limits, fixed Wasm memory and
+    negative controls.
+  - [ ] **Live terminal input.** For this additional capability, display a
+    Parcel prompt, accept a newly typed reply after that prompt, stop during
+    a pending read, then start a fresh run and replay EOF.
+- [x] **CL10.1 — Emit static JavaScript.** The [execution record](qualification/2026-12-05-static-javascript.md) covers the Node and three-browser acceptance cases, including the occupied worker, the archived Hello and Square programs, and five word/list reporters. Generate an ES module from the
   shared frontend with explicit host calls. **Done when** the console and
   fractional turtle fixtures match the interpreter in Node and a real
   browser, including left-to-right effects, binary32 operation rounding,
@@ -214,7 +242,10 @@ above uses the Pico SDK. [CrispBASIC C89 precedent](https://github.com/CrispStro
   and ordered drawing events. In a real worker, stop an occupied generated
   JavaScript loop from the parent, restart and verify that stale events are
   discarded. Run under a strict CSP without dynamic source evaluation. [Language and embedding contract](LOGO-COMPILER.md)
-- [ ] **CL10.2 — Compile edited Logo and export in the browser.** After
+- [x] **CL10.2 — Compile edited Logo and export in the browser.**
+  [Chromium editor, download and disconnected replay](qualification/2026-12-05-browser-js-export.md)
+  · [Build and open the editor](LOGO-COMPILER.md#edit-logo-and-download-javascript).
+  After
   CL10.1, run the shared compiler frontend locally in the browser and export
   the generated ES module with its admitted support files. **Done when** a
   learner edits a literal and a procedure, sees both changes in the exported

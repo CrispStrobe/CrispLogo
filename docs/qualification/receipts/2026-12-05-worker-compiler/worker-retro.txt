@@ -1,0 +1,20 @@
+✔ compact Logo runs under both 8080 and Z80 CP/M (1009.032809ms)
+✔ compact Logo runs on the Brickwright 8086 DOS bench (1023.679288ms)
+✔ compact Logo boots from a PC floppy without DOS services (889.732875ms)
+✔ compact Logo runs through em22 (1078.791694ms)
+✔ compact Logo runs through em44 (683.064715ms)
+✔ compact execution reports the authored range failure on the DOS bench (733.521904ms)
+✔ compact Logo runs under Linux/i386 in QEMU (8448.655752ms)
+✔ c89 worker and native compiler emit identical C (112.789327ms)
+✔ c99 worker and native compiler emit identical C (237.737796ms)
+✔ diagnostics retain the authored source position and a new run can compile (403.894021ms)
+✔ cancellation and deadlines retire the worker before a fresh job (157.969683ms)
+✔ invalid inputs are rejected before creating a worker (3.717112ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14039.658576

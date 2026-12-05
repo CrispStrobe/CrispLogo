@@ -1,0 +1,114 @@
+{
+  "baseline": {
+    "dirty": false,
+    "revision": "c2a26a619e0348b16e473a16e4b63b6337cf3621",
+    "tree": "92615e14664d688b2d3d3bf95501515f7fe52ff2"
+  },
+  "implementation": {
+    "dirty": false,
+    "revision": "27f258947573bd740d3ab8434378d51b55fee888",
+    "tree": "e826dc6c8e11cebf20f9a1ce72585bf6c78d2719"
+  },
+  "toolchain": {
+    "name": "emscripten",
+    "version": "4.0.23",
+    "revision": "7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed"
+  },
+  "runtime": {
+    "baseline": [
+      {
+        "path": "pico-logo.mjs",
+        "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e",
+        "size": 28829
+      },
+      {
+        "path": "pico-logo.wasm",
+        "sha256": "d30e10618e5a31eef34649bd17b27e97e0feea2fffe1798c4729f375ed29a4cc",
+        "size": 286616
+      }
+    ],
+    "implementation": [
+      {
+        "path": "pico-logo.mjs",
+        "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e",
+        "size": 28829
+      },
+      {
+        "path": "pico-logo.wasm",
+        "sha256": "d78f7d5cd10a6352f62a9aa74c2f2264d84e38c5771d2f2081ab27b7f4dd1898",
+        "size": 287062
+      }
+    ],
+    "implementationBuildReceiptSha256": "ba4c9f55577df4f377ef15efaf49f84737f42415fd2b6349c478dca8947ff465",
+    "independentIdenticalBuilds": 2
+  },
+  "package": {
+    "baseline": {
+      "members": 23,
+      "bytes": 177308,
+      "sha256": "cdee030dda8519fb1f69e4311177ed24cef8faf4753e192bf2c151caa87676a2"
+    },
+    "implementation": {
+      "members": 23,
+      "bytes": 177560,
+      "sha256": "526ad062bbe162b71d88d040f4df9acea22a2b6e11b9347ccc7a6cd0d81fa406"
+    }
+  },
+  "tests": {
+    "node": {
+      "runner": "node --test tests/test_browser_session.mjs tests/test_browser_channel.mjs tests/test_wasm_adapter.mjs tests/test_worker_execution.mjs",
+      "passed": 66
+    },
+    "package": {
+      "runner": "python3 tests/test_package_browser.py --runtime web/runtime",
+      "passed": 18
+    },
+    "browser": {
+      "runner": "tests/test_browser.mjs",
+      "scenario": "execution",
+      "engines": {
+        "chromium": {
+          "version": "151.0.7922.34",
+          "node": "v24.22.3",
+          "externalRequests": 0,
+          "baseline": {
+            "passed": 12,
+            "failed": [
+              "execution"
+            ],
+            "stdout": "2\n12\n",
+            "stderr": ""
+          },
+          "implementation": {
+            "passed": 13,
+            "failed": [],
+            "result": "ok",
+            "stdout": "-2\n8\n",
+            "stderr": ""
+          }
+        },
+        "firefox": {
+          "version": "153.0",
+          "node": "v24.22.3",
+          "externalRequests": 0,
+          "baseline": {
+            "passed": 12,
+            "failed": [
+              "execution"
+            ],
+            "stdout": "2\n12\n",
+            "stderr": ""
+          },
+          "implementation": {
+            "passed": 13,
+            "failed": [],
+            "result": "ok",
+            "stdout": "-2\n8\n",
+            "stderr": ""
+          }
+        }
+      },
+      "source": "to two.p\noutput 2\nend\nto sample\nprint -two.p\nprint 10 + -(two.p)\nend\nsample\n"
+    }
+  }
+}
