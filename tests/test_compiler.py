@@ -33,6 +33,14 @@ class CompilerTests(unittest.TestCase):
         self.moved = self.cwd / "relocated C99"
         self.moved.mkdir()
 
+    def test_unused_crisplib_does_not_add_sdk_headers(self):
+        self.source.write_text('print 42\n')
+        for target in ("c89", "c99"):
+            with self.subTest(target=target):
+                result = execute([COMPILER, "--target", target, self.source, "-o", self.generated], self.cwd)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertNotIn("bindings/logo/", self.generated.read_text())
+
     def compile_logo(self):
         return execute([COMPILER, self.source, "-o", self.generated], self.cwd)
 

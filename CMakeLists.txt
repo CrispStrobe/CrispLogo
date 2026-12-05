@@ -753,3 +753,11 @@ if(BUILD_FOR_HOST AND UNIX AND NOT EMSCRIPTEN)
     target_include_directories(logoc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
     target_link_libraries(logoc PRIVATE logo_core logo_devices m)
 endif()
+
+# The optional CrispLib host integration uses sources from the caller's SDK checkout.
+if(BUILD_FOR_HOST AND CRISPLIB_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_ROOT}/bindings/logo/interpreter.c" "${CRISPLIB_ROOT}/c/core/crc16.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO=1)
+endif()

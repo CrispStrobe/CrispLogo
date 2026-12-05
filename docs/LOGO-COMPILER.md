@@ -439,3 +439,30 @@ static ES module emitter. The target must preserve binary32 arithmetic,
 numeric-word coercion, caller mutation and error locations. Measure the
 helpers, frame storage and output size of an EM44 prototype on these same
 programs before choosing a smaller ACK target.
+
+## Optional CrispLib checksum reporters
+
+Set `CRISPLIB_ROOT` to an absolute [CrispLib SDK checkout](https://github.com/CrispStrobe/CrispLib)
+when configuring the host interpreter and compiler. Both `clcrc16hi hi lo octet`
+and `clcrc16lo hi lo octet` take three integer bytes and return one byte of
+the next CRC-16/CCITT-FALSE state. Start with 255 for each state byte and
+compute both results using the original pair before updating it. Integer inputs
+outside 0…255 return −1. This representation fits the compact integer model.
+
+```sh
+cmake --preset=host -DCRISPLIB_ROOT="$SDK"
+cmake --build --preset=host --target logo logoc
+build-host/logoc --target c89 checksum.lgo -o checksum.c
+clang -std=c89 -I"$SDK" -I"$SDK/include" checksum.c "$SDK/c/core/crc16.c" -lm -o checksum
+```
+
+Use `--target c99` and `-std=c99` for the rich route. Programs that use
+neither reporter compile without SDK headers. See the SDK's `tests/logo`
+for a runnable streaming example.
+
+The browser interpreter uses its separate admitted-source build. To enable the
+same C-backed reporters, stage the five named SDK inputs under `core/crisplib`
+as described in the SDK's `docs/basic-logo.md`, then run
+`python3 scripts/build_wasm.py --with-crisplib-crc16`. The normal build
+requires no CrispLib inputs. The build receipt records the two extra translation
+units, all transitive headers and the opt-in flags.

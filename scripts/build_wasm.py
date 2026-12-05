@@ -106,6 +106,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--emcc", default=os.environ.get("EMCC", "emcc"))
     parser.add_argument("--output", type=Path, default=ROOT / "web/runtime")
+    parser.add_argument("--with-crisplib-crc16", action="store_true",
+                        help="compile the reviewed CrispLib sources staged under core/crisplib")
     parser.add_argument("--work-dir", type=Path,
                         help="Keep linker map and symbol map in this build-only directory.")
     args = parser.parse_args()
@@ -129,7 +131,11 @@ def main():
             or manifest.get("emscriptenVersion") != VERSION
             or manifest.get("emscriptenRevision") != REVISION):
         raise ValueError("invalid pinned source manifest")
-    sources = manifest["sources"]
+    sources = list(manifest["sources"])
+    feature_flags = []
+    if args.with_crisplib_crc16:
+        sources.extend(("core/crisplib/interpreter.c", "core/crisplib/crc16.c"))
+        feature_flags = ["-DCRISPLIB_LOGO=1", "-Icore/crisplib/include"]
     if not sources or len(set(sources)) != len(sources):
         raise ValueError("empty or duplicate source inventory")
     for name in sources:
@@ -147,9 +153,9 @@ def main():
     if target.exists() or (work / "pico-logo.wasm").exists():
         raise ValueError("work directory already contains a runtime")
     common = ["-std=c11", "-DMAX_OP_STACK_DEPTH=512", "-I", str(ROOT)]
-    inputs = discover_inputs(emcc, sources, common, env)
+    inputs = discover_inputs(emcc, sources, common + feature_flags, env)
     state = source_state()
-    command = [str(emcc), *FLAGS, "-I", str(ROOT),
+    command = [str(emcc), *FLAGS, *feature_flags, "-I", str(ROOT),
                f"-ffile-prefix-map={ROOT}=.", f"-fmacro-prefix-map={ROOT}=.",
                *sources, "-lm", "--emit-symbol-map",
                f"-Wl,-Map={work / 'pico-logo.link.map'}", "-o", str(target)]
@@ -192,7 +198,7 @@ def main():
         "toolchain": {"name": "emscripten", "version": VERSION,
                       "revision": REVISION, "emccVersion": version_output,
                       "files": tool_files},
-        "source": state, "inputs": inputs, "flags": FLAGS,
+        "source": state, "inputs": inputs, "flags": FLAGS + feature_flags,
         "linkedArchives": linked_inputs,
         "outputs": artifacts,
         "profile": {"memoryBytes": 33554432, "stackBytes": 1048576,
