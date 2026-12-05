@@ -2,7 +2,7 @@
 * text=auto
 
 # logoc copies these source bytes into generated programs on every host.
-LICENSE text eol=lf
+/LICENSE text eol=lf
 compiler/*runtime.h text eol=lf
 core/format_number_impl.h text eol=lf
 third_party/pcg/pcg32_impl.h text eol=lf
@@ -10,5 +10,6 @@ third_party/pcg/LICENSE-MIT.txt text eol=lf
 
 # Preserve the reviewed desktop fixture and the build-time shell/awk inputs.
 examples/compiler/squares.lgo text eol=lf
+reference/Pico_Logo_Reference.md text eol=lf
 scripts/generate_help.sh text eol=lf
 scripts/generate_help.awk text eol=lf
