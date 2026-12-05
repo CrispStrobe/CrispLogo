@@ -206,7 +206,7 @@ above uses the Pico SDK. [CrispBASIC C89 precedent](https://github.com/CrispStro
   bounded output and fresh stdin/state. Keep pre-supplied byte input as the
   replay mode. For a live terminal claim, show the prompt before accepting
   a newly typed reply, prove Stop during a pending read, then restart.
-- [ ] **CL10.1 — Emit static JavaScript.** Generate an ES module from the
+- [x] **CL10.1 — Emit static JavaScript.** The [execution record](qualification/2026-12-05-static-javascript.md) covers the Node and three-browser acceptance cases, including the occupied worker, the archived Hello and Square programs, and five word/list reporters. Generate an ES module from the
   shared frontend with explicit host calls. **Done when** the console and
   fractional turtle fixtures match the interpreter in Node and a real
   browser, including left-to-right effects, binary32 operation rounding,
@@ -214,7 +214,7 @@ above uses the Pico SDK. [CrispBASIC C89 precedent](https://github.com/CrispStro
   and ordered drawing events. In a real worker, stop an occupied generated
   JavaScript loop from the parent, restart and verify that stale events are
   discarded. Run under a strict CSP without dynamic source evaluation. [Language and embedding contract](LOGO-COMPILER.md)
-- [ ] **CL10.2 — Compile edited Logo and export in the browser.** After
+- [x] **CL10.2 — Compile edited Logo and export in the browser.** [PR #56](https://github.com/CrispStrobe/CrispLogo/pull/56) supplies the local editor and download path. The [combined supplier qualification in Chromium](qualification/2026-12-05-static-javascript.md#edit-download-and-run-offline) covers literal and procedure edits, a positioned error, and two offline executions of each exported program. After
   CL10.1, run the shared compiler frontend locally in the browser and export
   the generated ES module with its admitted support files. **Done when** a
   learner edits a literal and a procedure, sees both changes in the exported

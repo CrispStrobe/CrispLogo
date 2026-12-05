@@ -1,12 +1,49 @@
 # Compiling Pico Logo programs
 
 The host build produces `logoc`, a compiler for a console and single-turtle
-subset of Pico Logo. It generates a self-contained C99 translation unit.
+subset of Pico Logo. Its default target generates a self-contained C99 translation unit.
 Each Logo procedure becomes a C function. Arithmetic operands are evaluated
 left to right into temporaries, and `IF`, `IFELSE` and `REPEAT` become C branches
 and loops. A small runtime implements Logo values, dynamic bindings, console
 output, drawing and cancellation. The generated program carries the MIT
 notice and the same number formatter as the interpreter.
+
+## Export a standalone JavaScript module
+
+From the repository root, compile Hello and give its output to Node.
+
+```sh
+cmake --preset host
+cmake --build --preset host --target logoc
+build-host/logoc --target js examples/portable/hello.lgo -o hello.mjs
+node --input-type=module -e 'import {runLogo} from "./hello.mjs"; process.exitCode = runLogo({write: text => process.stdout.write(text)})'
+```
+
+This prints `Hello from Pico Logo` and a newline. Move `hello.mjs` to run it elsewhere. The module includes the compiled procedures, runtime and MIT notice. Each call to `runLogo(host)` starts a fresh workspace and turtle. Earlier download hosts may import the same function as `run`.
+
+| Optional host method | Behavior |
+| --- | --- |
+| `write(text)` | Receives each printed line including its newline. Returning `false` rejects it. |
+| `turtle(event)` | Receives ordered `line`, `pose` and `clear` events. Coordinates are in Logo units. Returning `false` rejects the event. |
+| `diagnostic({file, line, column, message})` | Receives the authored filename, one-based line and byte column, and Logo error text. |
+| `cancelled()` | Returning a truthy value at a poll stops execution. |
+
+The result is `0` for success, `1` for a Logo error and `2` for cooperative cancellation. Supply the callbacks the program needs. A drawing requires `turtle`, and a `PRINT` requires `write`. A JavaScript exception thrown by a synchronous host callback propagates to its caller.
+
+For a browser UI, use [the worker runner](../compiler/js-application.mjs). Serve the runner, its neighboring `js-application-worker.mjs`, and the generated application as local static modules. `runner.stop()` terminates an occupied worker and rejects the pending run with `AbortError`. A subsequent run gets a fresh worker. The event envelope provides `type` and `value`.
+
+```js
+import {LogoApplicationRunner} from "./js-application.mjs";
+
+const runner = new LogoApplicationRunner();
+const status = await runner.run("./hello.mjs", event => {
+    if (event.type === "write") console.log(event.value.trimEnd());
+});
+```
+
+The target accepts procedures, dynamic bindings, `OUTPUT`, procedure `STOP`, `IF`, `IFELSE`, `REPEAT`, binary32 arithmetic and comparisons, literal words and lists, and basic single-turtle movement. `COUNT` measures immediate list items or the characters in a word's Logo spelling. For example, `count "007` gives 3. `EMPTY?`, `WORD?`, `NUMBER?` and `LIST?` also accept their names ending in `P`. Both `word? "007` and `number? "007` report true. The interpreter supplies numeric word conversion during compilation.
+
+Programs using computed lists, `ITEM`, `READWORD`, random numbers, viewport modes, palette changes or optional CrispLib bindings currently receive a compile-time error at the source position. A failed export preserves the previous output file. The [qualification record](qualification/2026-12-05-static-javascript.md) covers execution of the exported module. The browser editor and download journey are tracked in [PR #56](https://github.com/CrispStrobe/CrispLogo/pull/56).
 
 ## Build and run a native program
 
@@ -269,8 +306,7 @@ records the runtime and module identities.
 
 The [execution receipt](qualification/2026-12-04-compiler-square.md) ties
 the browser observations to the same nine module hashes as the Node replay.
-Generating a static JavaScript application directly from the Logo frontend
-remains the separate CL10 milestone.
+For an ES module emitted directly from the same frontend, use the [JavaScript target](#export-a-standalone-javascript-module).
 
 ## What to borrow
 
