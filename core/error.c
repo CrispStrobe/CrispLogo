@@ -160,14 +160,21 @@ const char *error_format(Result r)
         break;
 
     case ERR_NO_VALUE:
-        // For ERR_NO_VALUE, the variable name is in error_arg
-        if (result_get_error_arg(r))
+    case ERR_DONT_KNOW_WHAT:
+    {
+        // These messages name the value or variable. An enclosing primitive
+        // may also have supplied its own name while the error unwound.
+        const char *subject = result_get_error_arg(r);
+        if (!subject && code == ERR_DONT_KNOW_WHAT)
+            subject = result_get_error_proc(r);
+        if (subject)
         {
-            snprintf(buf, sizeof(buf), tmpl, result_get_error_arg(r));
+            snprintf(buf, sizeof(buf), tmpl, subject);
             append_caller_suffix(buf, sizeof(buf), result_get_error_caller(r));
             return buf;
         }
         break;
+    }
 
     case ERR_DONT_KNOW_HOW:
     case ERR_NOT_PROCEDURE:
@@ -178,7 +185,6 @@ const char *error_format(Result r)
     case ERR_TOO_MANY_INPUTS:
     case ERR_DIDNT_OUTPUT:
     case ERR_NOT_BOOL:
-    case ERR_DONT_KNOW_WHAT:
     case ERR_ALREADY_DEFINED:
     case ERR_NO_CATCH:
     case ERR_CANT_FIND_LABEL:

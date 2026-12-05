@@ -686,6 +686,31 @@ void test_unary_minus_converts_even_when_two_signs_cancel(void)
     TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
     TEST_ASSERT_EQUAL(ERR_DONT_KNOW_WHAT, result_get_error_code(r));
     TEST_ASSERT_EQUAL_STRING("x", result_get_error_arg(r));
+    TEST_ASSERT_EQUAL_STRING("I don't know what to do with x in measure", error_format(r));
+}
+
+void test_unary_minus_requires_a_value_from_a_finished_call(void)
+{
+    define_proc("silent", NULL, 0, "stop");
+    define_proc("measure", NULL, 0, "print -silent");
+
+    Result r = run_string("print -silent");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL_STRING("Not enough inputs to -", error_format(r));
+
+    r = run_string("measure");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL_STRING("Not enough inputs to - in measure", error_format(r));
+}
+
+void test_unary_minus_preserves_a_reporter_error(void)
+{
+    define_proc("divide", NULL, 0, "output quotient 1 0");
+    define_proc("measure", NULL, 0, "print -divide");
+
+    Result r = run_string("measure");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL_STRING("Can't divide by zero in divide", error_format(r));
 }
 
 //==========================================================================
@@ -1033,6 +1058,8 @@ int main(void)
     RUN_TEST(test_unary_minus_resumes_before_the_following_infix);
     RUN_TEST(test_output_negating_self_call_keeps_each_sign);
     RUN_TEST(test_unary_minus_converts_even_when_two_signs_cancel);
+    RUN_TEST(test_unary_minus_requires_a_value_from_a_finished_call);
+    RUN_TEST(test_unary_minus_preserves_a_reporter_error);
     RUN_TEST(test_b7_grouped_call_inside_operand);
     RUN_TEST(test_b7_grouped_multi_branch_call_inside_operand);
     RUN_TEST(test_b7_grouping_paren_starting_with_call);
