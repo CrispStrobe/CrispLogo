@@ -768,3 +768,10 @@ if(BUILD_FOR_HOST AND CRISPLIB_SEARCH_ROOT)
     target_include_directories(logo_core PRIVATE "${CRISPLIB_SEARCH_ROOT}/include")
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_SEARCH=1)
 endif()
+
+if(BUILD_FOR_HOST AND CRISPLIB_SORT_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_SORT_ROOT}/bindings/logo/sort-interpreter.c" "${CRISPLIB_SORT_ROOT}/c/core/sort.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_SORT_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_SORT=1)
+endif()
