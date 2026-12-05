@@ -223,6 +223,8 @@ class BrowserPackageTests(unittest.TestCase):
             flag, source, notice = "-DCRISPLIB_LOGO_INI=1", "vendor/inih/ini.c", "INIH-LICENSE.txt"
         elif "-DCRISPLIB_LOGO_JSON=1" in original["flags"]:
             flag, source, notice = "-DCRISPLIB_LOGO_JSON=1", "vendor/jsmn/jsmn.h", "JSMN-LICENSE.txt"
+        elif "-DCRISPLIB_LOGO_Q8=1" in original["flags"]:
+            flag, source, notice = "-DCRISPLIB_LOGO_Q8=1", "c/core/q8.c", "CRISPLIB-LICENSE.txt"
         else:
             original["notices"] = [{"path": "JSMN-LICENSE.txt", "size": 0, "sha256": "0" * 64}]
             self.write_member(package, path, json.dumps(original).encode())
@@ -234,7 +236,7 @@ class BrowserPackageTests(unittest.TestCase):
                 if kind == "missing":
                     receipt.pop("notices")
                 elif kind == "duplicate":
-                    receipt["notices"][1] = receipt["notices"][0]
+                    receipt["notices"].append(receipt["notices"][0])
                 elif kind == "rehash":
                     receipt["notices"][0]["sha256"] = "0" * 64
                 elif kind == "missing-source":
