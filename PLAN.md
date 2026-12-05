@@ -58,6 +58,15 @@ The remaining desktop targets are macOS Intel and Windows x64/ARM64.
 | CL12 | Compact C89 and smaller targets | [PR #27](https://github.com/CrispStrobe/pico-logo/pull/27) implements CL12.1–4. The [executed profiles](docs/qualification/2026-12-04-compact.md) cover bounded integer and word programs. The console now peaks at 270 bytes. CL12.5 qualifies a per-image 2,048-byte reservation for [six CP/M programs](docs/qualification/2026-12-04-cpm-stack.md), including the depth error on a 17th call. |
 | CL13 | Academy lessons and examples | Planned in Brickwright. Original or reviewed permissive material, executable examples and a progression from turtle geometry to recursion and robotics. |
 
+## Interpreter input qualification
+
+The CL01 file interpreter and CL03 packaged interpreter preserve a 255-byte
+input word and report an error on oversized text. The [B123 receipt](docs/qualification/2026-12-05-readword.md)
+covers caught-error recovery on chunked streams and the browser's separate
+input limit. PRs [#50](https://github.com/CrispStrobe/CrispLogo/pull/50) and
+[#51](https://github.com/CrispStrobe/CrispLogo/pull/51) track the
+deferred-reporter and numeric-boundary changes independently.
+
 ## Working sequence
 
 1. Merge this scope and the corresponding Brickwright plan links before code.

@@ -22,25 +22,16 @@ edge case)
 
 | ID | Bug | Area | Severity | Found | Status |
 |---|---|---|---|---|---|
-| [B123](#b123--readword-can-return-an-empty-word-for-oversized-input) | `READWORD` silently loses a line that exceeds the atom limit | interpreter input | medium | 2026-12-04 | open |
 | [B121](#b121--item-converts-an-unrepresentable-index-to-int) | A nonfinite or out-of-range index reaches a float-to-int cast in `ITEM` | interpreter | medium | 2026-12-04 | open |
 | [B119](#b119--unary-minus-can-be-lost-on-a-deferred-procedure-call) | Unary minus on a user reporter inside a stored procedure can return the positive operand | evaluator | medium | 2026-12-04 | open |
 | [B120](#b120--a-large-n-exponent-overflows-the-interpreters-integer-accumulator) | Very long N exponents can give incorrect numeric-word conversion | numeric input | medium | 2026-12-04 | open |
+| [B124](#b124--a-native-file-reader-stalls-at-an-embedded-nul) | A redirected native text reader can repeatedly return an empty word at an embedded NUL | host storage | medium | 2026-12-05 | open |
 | [B93](#b93--a-top-level-repeat-command-abandons-its-body-cells-which-reads-as-atom-loss-below-logo_atom_limit) | A top-level repeat-command abandons its body cells, which reads as atom loss below `LOGO_ATOM_LIMIT` | interpreter | low | 2026-09-04 | open |
 | [B92](#b92--several-nested-user-procedure-calls-in-one-expression-fail-while-primitives-nest-fine) | Several nested user-procedure calls in one expression fail, while primitives nest fine | interpreter | medium | 2026-09-04 | open |
 | [B65](#b65--the-internal-littlefs-walk-fails-on-a-board-so-free-writes-past-256-bytes-and-backup-all-fail) | The internal LittleFS walk fails on a board, so `free`, writes past 256 bytes and `backup` all fail | files | high | 2026-08-29 | open |
 | [B51](#b51--an-arithmetic-statement-got-23--slower-on-the-board-and-only-on-the-board) | An arithmetic statement got 23 % slower on the board, and only on the board | interpreter | medium | 2026-08-24 | open |
 | [B19](#b19--collision-tests-ignore-the-wrapped-playfield) | Collision tests ignore the wrapped playfield (Asteroids) | games | low | 2026-08-12 | open |
 | [B6](#b6--penreverse-ignores-pen-size-always-1-px) | `penreverse` ignores pen size (always 1 px) | graphics | low | 2026-07-18 | won't fix (documented) |
-
-### B123 — READWORD can return an empty word for oversized input
-
-With 255 ASCII letters followed by LF, the native file host returns a word of
-length 255. With 256 or 257 letters it succeeds with a word of length zero.
-`prim_readword` wraps the result of `mem_atom` without checking that the word
-was allocated. The compiled profile reports an input-limit error at `READWORD`
-for the same oversized line. Preserve blank-line and EOF behavior when repairing
-the interpreter and requalify the packaged interpreter builds.
 
 ### B119 — Unary minus can be lost on a deferred procedure call
 
@@ -71,6 +62,17 @@ The file interpreter's `prim_item` converts the numeric input to a signed
 check finiteness and the integer range before converting. The interpreter needs
 a corresponding range check with a defined Logo error. The [compiler process
 tests](../tests/test_compiler.py) exercise the rejected inputs in generated code.
+
+### B124 — A native file reader stalls at an embedded NUL
+
+With a native file containing the bytes `78 00 79 0a 6e 65 78 74 0a`,
+select the file via `open` and `setread`. The first `readword` returns
+`x` and `readpos` is 1. Another `readword` returns an empty word and
+`readpos` is still 1. Both main at `c2a26a6` and the B123 repair at
+`40db08b` reproduce this. The native storage reader uses `strlen` on
+the result of `fgets` to advance its logical cursor. A repair needs to
+account for consumed bytes, specify the diagnostic for a NUL in text input,
+and exercise recovery through the console and redirected native files.
 
 ### B93 — A top-level repeat-command abandons its body cells, which reads as atom loss below `LOGO_ATOM_LIMIT`
 
@@ -305,6 +307,7 @@ pixels twice and speckle the line. Thick reverse drawing is therefore left at
 |---|---|---|---|---|
 | 2026-12-04 | Compiler procedure capacity differed from the file host by one byte at `END`, and empty body lines could use phantom capacity (B122) | compiler frontend | Count stored newlines per physical line and reserve the five bytes required by the file host at `END`. The process test executes the last legal size and checks preservation of generated C on refusal. | [Compiler tests](../tests/test_compiler.py) |
 | 2026-12-04 | A parenthesized zero-input reporter loses its left operand across a nested call (B90) | interpreter | Grouped infix expressions now use the resumable parser. | [Qualification](qualification/2026-12-04-grouped-infix.md) |
+| 2026-12-05 | Oversized text input could become an empty word (B123) | interpreter input | Limit words to 255 bytes, raise a catchable error, and consume any remaining input chunks. | [Qualification](qualification/2026-12-05-readword.md) |
 | 2026-12-04 | A word used as a `FOR` start, limit or step fails before the body (B117) | control flow | Evaluate word and list bounds in the caller's scope. A reporter supplies one numeric result before iteration. The unchanged PLE triples program reproduces the defect with a nested loop limit. See the [fixtures](../tests/fixtures/ple/README.md) and [regressions](../tests/test_primitives_control_flow.c). | |
 | 2026-12-04 | `LOAD` splits a source line in the middle of a value or procedure name (B118) | file loader | Reject a physical source line longer than 255 bytes before executing it or installing its enclosing procedure. The earlier loader could silently print 234 for 2345 and report success. A legal 255-byte line works with LF, CRLF and EOF. | [#18](https://github.com/CrispStrobe/pico-logo/pull/18) |
 | 2026-12-04 | A bare `to` title takes its name from the next line (B110) | procedure parser | The shared title parser requires a word on the opening line. The REPL, editor, loader and batch reader check it before collecting a body. See [B110](#b110--a-bare-to-line-can-take-end-as-the-procedure-name). | |
@@ -443,6 +446,14 @@ pixels twice and speckle the line. Thick reverse drawing is therefore left at
 | 2026-07-06 | Default colour values wrong in the 24-bit and 16-bit palettes | graphics | Corrected palette entries | `b72712e` |
 
 ---
+
+### B123 — READWORD can return an empty word for oversized input
+
+Fixed in [#52](https://github.com/CrispStrobe/CrispLogo/pull/52). The native
+file interpreter used to report a length of zero for 256 or 257 ASCII letters.
+It now reports Logo error 74. Blank input still returns a word and EOF returns
+an empty list. The [qualification](qualification/2026-12-05-readword.md) covers
+console, redirected input, storage adapters and browser packages.
 
 ## Reporting a bug
 

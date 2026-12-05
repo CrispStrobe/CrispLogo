@@ -79,6 +79,13 @@ semantics. No concurrent or reentrant session API is claimed.
 
 ## Input limits and diagnostics
 
+For program input, `readword` and `rw` accept up to 255 bytes of text per
+word, excluding LF or CRLF. This also applies to a final line without a
+terminator. A longer word raises Logo error 74, `READWORD input exceeds 255
+bytes`. If the program catches the error, its next read starts on the next
+line. A blank line returns an empty word. EOF before any input returns an
+empty list.
+
 The batch reader uses the existing 255-byte physical-line limit (excluding
 LF/CRLF) and 4096-byte multiline/procedure buffer capacity, including the
 terminator and procedure-closing reserve. Long source must be split across
