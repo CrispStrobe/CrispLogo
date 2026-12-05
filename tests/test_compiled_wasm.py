@@ -141,6 +141,25 @@ def check_svg(native, wasm, expected, console, palette=None):
     print(f"SVG: {len(expected)} ordered segments, native/Wasm byte-identical: {native.stdout == wasm.stdout}")
 
 
+def check_svg_wrap_budget(compiler, cc):
+    # The first command spans exactly 1,024 viewports. It ends back at the
+    # centre, so the next command exceeds the host's limit by one Logo unit.
+    with tempfile.TemporaryDirectory(prefix="Logo SVG wrap limit ") as directory:
+        work = Path(directory)
+        (work / "program.lgo").write_text('wrap\nsetpos [655360 0]\nsetpos [655361 0]\nprint "after\n')
+        require_success([compiler, "program.lgo", "-o", "program.c"], work)
+        require_success([cc, "-std=c99", "-O2", "-DLOGO_NO_MAIN", "-include", "program.c",
+                         ROOT / "examples/compiler/svg_host.c", "-lm", "-o", "draw"], work)
+        result = run([work / "draw"], work)
+        if result.returncode != 1 or result.stderr != b"program.lgo:3:1: Turtle host rejected event\n":
+            raise AssertionError(f"unexpected SVG host refusal: {result.returncode}, {result.stderr!r}")
+        lines = ET.fromstring(result.stdout).findall(".//{http://www.w3.org/2000/svg}line")
+        expected = [(0, 320)] + [(-320, 320)] * 1023 + [(-320, 0)]
+        actual = [(float(line.get("x1")), float(line.get("x2"))) for line in lines]
+        if actual != expected:
+            raise AssertionError("SVG host lost earlier edges or drew part of the rejected stroke")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", required=True, type=Path)
@@ -162,6 +181,8 @@ def main():
     print(version)
     print("Node", require_success([node, "--version"], ROOT).stdout.decode().strip())
     print("Application flags:", " ".join(FLAGS))
+
+    check_svg_wrap_budget(compiler, cc)
 
     semantics = (ROOT / "tests/fixtures/compiler/semantics.lgo").read_bytes()
     archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
@@ -187,6 +208,7 @@ def main():
     svg_segments = {
         "archived-stars": list(star_edges(placements)),
         "turtle-svg": drawing["segments"],
+        "wrap-viewport": json.loads((fixtures / "svg-wrap-viewport.json").read_text())["segments"],
         "archived-square": [[0, 0, 0, 80], [0, 80, 80, 80], [80, 80, 80, 0], [80, 0, 0, 0]],
         "turtle-reset": reset["visible_segments"],
     }
@@ -216,6 +238,7 @@ def main():
         ("turtle-svg", (ROOT / "examples/compiler/squares.lgo").read_bytes(), (0, b"", b"")),
         ("archived-stars", stars + b"\n(rerandom 42)\nstars\n", (0, b"", b"")),
         ("archived-square", square, (0, b"Square complete\n", b"")),
+        ("wrap-viewport", (fixtures / "svg-wrap-viewport.lgo").read_bytes(), (0, b"", b"")),
         ("turtle-reset", ("\n".join(reset["instructions"]) + "\n").encode("ascii"), (0, b"", b"")),
         ("cancel-restart", b'make "message sentence [start] []\n'
          b'print :message\nrepeat 12 []\nprint "done\n',
