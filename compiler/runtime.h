@@ -494,6 +494,7 @@ LG_INLINE bool lg_digit(char c) { return c >= '0' && c <= '9'; }
 // use a sequence of binary32 divisions, as in core/value.c.
 LG_INLINE bool lg_as_number(LgRun *run, LgValue v, float *out)
 {
+    (void)run;
     if (v.kind == LG_NUMBER) { *out = v.as.number; return true; }
     if (v.kind != LG_WORD) return false;
     const char *s = v.as.word, *p = s;
@@ -515,18 +516,7 @@ LG_INLINE bool lg_as_number(LgRun *run, LgValue v, float *out)
         while (lg_digit(*p)) p++;
         if (*p) return false;
         if (negative_exp) {
-            // A literal list can contain arbitrary words. After ITEM extracts
-            // one, the interpreter would accumulate its N exponent in an int.
-            int exp = 0;
-            for (; exponent != p; ++exponent) {
-                int digit = *exponent - '0';
-                if (exp > (INT_MAX - digit) / 10)
-                    lg_fail(run, "N exponent outside native integer range");
-                exp = exp * 10 + digit;
-            }
-            float result = strtof(s, NULL);
-            for (int i = 0; i < exp && i < 45; i++) result /= 10.0f;
-            *out = result;
+            *out = logo_n_number(s, exponent, p);
             return true;
         }
     }
@@ -696,11 +686,9 @@ LG_INLINE LgValue lg_item(LgRun *run, const char *op, LgValue position, LgValue 
 {
     char buf[LG_TEXT_CAPACITY];
     float n = lg_numeric(run, op, position);
-    // Match the file interpreter's truncation wherever its cast is defined.
-    if (!isfinite(n) || (double)n > (double)INT_MAX || (double)n < (double)INT_MIN)
-        lg_fail(run, "ITEM index outside compiled integer range");
+    if (!(n >= 1.0f && n < (float)((unsigned)INT_MAX + 1u)))
+        lg_fail(run, "%s doesn't like %s as input", op, lg_text(position, buf));
     int index = (int)n;
-    if (index < 1) lg_fail(run, "%s doesn't like %s as input", op, lg_text(position, buf));
     if (object.kind == LG_LIST) {
         const LgValue *item = object.as.list;
         while (index > 1 && item->kind != LG_NO_OUTPUT) { --index; ++item; }
@@ -710,12 +698,13 @@ LG_INLINE LgValue lg_item(LgRun *run, const char *op, LgValue position, LgValue 
     if (object.kind != LG_WORD && object.kind != LG_NUMBER)
         lg_fail(run, "%s doesn't like %s as input", op, lg_text(object, buf));
     const char *word = lg_text(object, buf);
-    if ((size_t)index > strlen(word)) lg_fail(run, "Too few items in %s", word);
+    size_t offset = (size_t)index - 1u;
+    if (offset >= strlen(word)) lg_fail(run, "Too few items in %s", word);
     // READWORD can supply tabs and bytes outside printable ASCII. A selected
     // byte must outlive the current call, including after its source is freed.
 #ifdef LOGO_READWORD
-    unsigned char ch = (unsigned char)word[index - 1];
-    if (ch < ' ' || ch > '~') return lg_owned_word(run, word + index - 1, 1);
+    unsigned char ch = (unsigned char)word[offset];
+    if (ch < ' ' || ch > '~') return lg_owned_word(run, word + offset, 1);
 #endif
     static const char letters[][2] = {
         " ", "!", "\"", "#", "$", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/",
@@ -725,7 +714,7 @@ LG_INLINE LgValue lg_item(LgRun *run, const char *op, LgValue position, LgValue 
         "`", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o",
         "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "{", "|", "}", "~",
     };
-    return lg_word(letters[(unsigned char)word[index - 1] - ' ']);
+    return lg_word(letters[(unsigned char)word[offset] - ' ']);
 }
 
 LG_INLINE LgValue lg_divide(LgRun *run, float a, float b)

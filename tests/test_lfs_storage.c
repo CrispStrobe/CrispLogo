@@ -224,6 +224,36 @@ static void test_delete_and_rename(void)
     TEST_ASSERT_FALSE(storage.ops->file_delete("/new.txt")); // gone
 }
 
+static void test_readword_recovers_after_oversized_file_line(void)
+{
+    test_scaffold_setUp();
+    logo_io_init(&mock_io, &mock_console, &storage, NULL);
+    primitives_set_io(&mock_io);
+
+    char input[2200];
+    memset(input, 'x', 2100);
+    strcpy(input + 2100, "\r\nnext\rthird\n\n");
+    write_file("/input", input);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("open \"/input setread \"/input").status);
+    Result oversized = eval_string("readword");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, oversized.status);
+    TEST_ASSERT_EQUAL(ERR_READWORD_TOO_LONG, result_get_error_code(oversized));
+    const char *expected[] = {"next", "third", ""};
+    for (size_t i = 0; i < sizeof(expected) / sizeof(expected[0]); i++)
+    {
+        Result word = eval_string("rw");
+        TEST_ASSERT_EQUAL(RESULT_OK, word.status);
+        TEST_ASSERT_EQUAL(VALUE_WORD, word.value.type);
+        TEST_ASSERT_EQUAL_STRING(expected[i], mem_word_ptr(word.value.as.node));
+    }
+    Result eof = eval_string("rw");
+    TEST_ASSERT_EQUAL(RESULT_OK, eof.status);
+    TEST_ASSERT_EQUAL(VALUE_LIST, eof.value.type);
+    TEST_ASSERT_EQUAL(NODE_NIL, eof.value.as.node);
+    logo_io_close_all(&mock_io);
+    test_scaffold_tearDown();
+}
+
 //============================================================================
 // Directories
 //============================================================================
@@ -481,6 +511,7 @@ int main(void)
     RUN_TEST(test_file_exists_and_size);
     RUN_TEST(test_read_and_write_positions_independent);
     RUN_TEST(test_read_line);
+    RUN_TEST(test_readword_recovers_after_oversized_file_line);
     RUN_TEST(test_load_checks_content_length_on_littlefs);
     RUN_TEST(test_delete_and_rename);
     RUN_TEST(test_dir_create_exists_delete);

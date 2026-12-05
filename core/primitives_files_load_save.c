@@ -194,6 +194,10 @@ static Result prim_load(Evaluator *eval, int argc, Value *args)
             break;
         }
     }
+    if (len == LOGO_STREAM_NUL)
+        result = result_error(ERR_NUL_TEXT_INPUT);
+    else if (len == LOGO_STREAM_INTERRUPTED)
+        result = result_error(ERR_STOPPED);
 
     // Close the file (logo_io_close resolves path internally)
     logo_io_close(io, pathname);
@@ -617,6 +621,10 @@ static Result prim_pofile(Evaluator *eval, int argc, Value *args)
     // Close the file (logo_io_close resolves path internally)
     logo_io_close(io, pathname);
 
+    if (len == LOGO_STREAM_NUL)
+        return result_error(ERR_NUL_TEXT_INPUT);
+    if (len == LOGO_STREAM_INTERRUPTED)
+        return result_error(ERR_STOPPED);
     return result_none();
 }
 

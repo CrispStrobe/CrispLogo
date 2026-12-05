@@ -147,6 +147,31 @@ void test_item_zero_index_errors(void)
     TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
 }
 
+void test_item_checks_index_before_integer_conversion(void)
+{
+    const char *invalid[] = {
+        "item 2147483648 [a]",
+        "item -1e35 \"a",
+        "item product 1e35 1e35 [a]",
+        "item difference product 1e35 1e35 product 1e35 1e35 \"a",
+    };
+    for (size_t i = 0; i < sizeof(invalid) / sizeof(invalid[0]); i++)
+    {
+        Result r = eval_string(invalid[i]);
+        TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+        TEST_ASSERT_EQUAL(ERR_DOESNT_LIKE_INPUT, result_get_error_code(r));
+    }
+
+    // The preceding binary32 value still fits a 32-bit int.
+    Result r = eval_string("item 2147483520 [a]");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_TOO_FEW_ITEMS, result_get_error_code(r));
+
+    r = eval_string("item 2.9 \"ab");
+    TEST_ASSERT_EQUAL(RESULT_OK, r.status);
+    TEST_ASSERT_EQUAL_STRING("b", mem_word_ptr(r.value.as.node));
+}
+
 //==========================================================================
 // Replace Tests
 //==========================================================================
@@ -1602,6 +1627,7 @@ int main(void)
     RUN_TEST(test_item_number);
     RUN_TEST(test_item_is_one_indexed);
     RUN_TEST(test_item_zero_index_errors);
+    RUN_TEST(test_item_checks_index_before_integer_conversion);
     
     // Replace
     RUN_TEST(test_replace_word);

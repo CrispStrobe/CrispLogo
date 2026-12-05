@@ -79,6 +79,27 @@ semantics. No concurrent or reentrant session API is claimed.
 
 ## Input limits and diagnostics
 
+For program input, `readword` and `rw` accept up to 255 bytes of text per
+word, excluding LF or CRLF. This also applies to a final line without a
+terminator. A longer word raises Logo error 74, `READWORD input exceeds 255
+bytes`. If the program catches the error, its next read starts on the next
+line. A blank line returns an empty word. EOF before any input returns an
+empty list.
+
+Native `readlist` accepts a physical line of up to 1,023 text bytes. A
+longer line raises error 76. Both `readlist` and `readword` raise error 75
+(`NUL byte in text input`) on an embedded zero byte, including one found
+while discarding an oversized line. After a catch, the next read starts
+after the LF or CRLF, or sees EOF if the file ended there. On a redirected
+file, `readpos` includes every consumed byte. Use `readchar` or `readchars`
+to read individual bytes including zero.
+
+The interactive prompt also checks its full 255-byte source line. A NUL or
+an oversized line cancels the current input, including a pending procedure
+definition or bracketed expression. The next physical line starts at a fresh
+prompt. `load` and `pofile` close a file on a malformed text chunk.
+`editfile` reports the error before starting the editor or saving the file.
+
 The batch reader uses the existing 255-byte physical-line limit (excluding
 LF/CRLF) and 4096-byte multiline/procedure buffer capacity, including the
 terminator and procedure-closing reserve. Long source must be split across

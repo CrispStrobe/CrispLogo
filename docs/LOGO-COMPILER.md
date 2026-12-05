@@ -77,10 +77,10 @@ include the PE architecture, imported DLLs and output from each replay.
 | --- | --- |
 | Procedures | Definitions precede top-level executable statements. Required parameters, forward calls between those definitions, and bounded recursion. Names and variable bindings are ASCII case-insensitive. |
 | Variables | `:name`, literal-name `MAKE`, `LOCAL` and `LOCALMAKE`. The initializer of `LOCALMAKE` evaluates in the existing environment before declaring the local. A procedure can read or update the nearest binding in a caller. Globals and locals preserve their different initial binding behavior. |
-| Values | Finite decimal literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
+| Values | Finite decimal, E-notation and N-notation literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
 | Literal lists | Empty and nested lists are immutable values. In a procedure, a literal list may span physical lines. They can be passed, returned, stored in variables, printed and compared structurally. Within a list, `007`, `:name` and `"word` retain their exact spelling. |
 | Computed lists | `LIST` retains each input as one element. `SENTENCE` (alias `SE`) splices each list input one level. Both take two inputs by default and zero through sixteen in parentheses. Inputs evaluate in order. Numeric inputs become words in their printed Logo spelling. |
-| Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus within the limits below, grouped expressions and `REPCOUNT`. |
+| Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus on literals, variables and reporter expressions, grouped expressions and `REPCOUNT`. |
 | Random values | One-input `RANDOM n` draws from the host until `RERANDOM` selects seed zero or `(rerandom seed)` selects an explicit seed. Each run owns its PCG32 state. The finite bound must be at least 1 and fit a signed integer before truncation. |
 | Predicates and counts | `EQUAL?`, `NOTEQUAL?`, `EMPTY?`, `LIST?`, `WORD?` and `NUMBER?` also accept the corresponding names ending in `P`. `COUNT` counts immediate list elements or the characters of a word. A number is counted using its printed Logo spelling. |
 | Indexing | `ITEM index object` selects a one-based list element or one character of a word. Nested lists and the spelling of words such as `003` survive selection. A numeric object supplies its printed spelling. The interpreter truncates a representable fractional index toward zero. |
@@ -109,29 +109,35 @@ retains its spaces. In an executable block it comments out the rest of the
 line. Use single-line instructions at file scope and keep a grouped expression
 on one line unless it is already inside an open bracket. The frontend rejects
 computed instruction lists, destructive list operations, `RUN`, workspace mutation,
-file loading, optional inputs, general explicit-arity calls, escaped words and
-bare N-exponent literals. The interpreter can execute the broader dialect.
+file loading, optional inputs, general explicit-arity calls and escaped words. The interpreter can execute the broader dialect.
 `logoc` reports the authored filename, one-based line and byte column for
 an unsupported form. A failed compile preserves an existing output file.
 
 Direct self-calls in tail positions where the interpreter may reuse the
 current frame are refused. A recursive call with work left to do in the
-caller can use a fresh frame. The interpreter also has a reproducible
-negation discrepancy when a stored procedure negates a user reporter.
-The compiler rejects that expression in procedure bodies. See the
-[interpreter bug record](bugs.md#b119--unary-minus-can-be-lost-on-a-deferred-procedure-call).
+caller can use a fresh frame. This includes `output -alternate (:n - 1)`,
+where each returning call still applies its own minus sign. The C99 and compact
+C89 compilers both support this form. [Examples and execution results](qualification/2026-12-05-deferred-negation.md).
 
 The hosted frontend caps source at 1 MiB, physical lines at 255 bytes,
 the source for each procedure definition at the interpreter's 4 KiB buffer, procedures at
 128, required inputs at eight per procedure, words and names at 127 bytes,
-finite decimal/E literals at 63 bytes,
+numeric literals at 63 bytes,
 operations at 8,192 and nesting at 64. Compiled execution caps simultaneous
-procedure frames at 32, globals at 254 and executed local declarations per frame at 128, including parameters. Repeating a local declaration consumes this budget while preserving its current value. Names start with an ASCII letter, accept letters, digits, dots and underscores, and can end in a single `?`. A quoted N-notation numeral with an exponent larger than the host signed integer range receives a compile-time diagnosis (B120).
-Resource exhaustion produces a diagnostic. An `ITEM` index outside the
-target's signed integer range, or a nonfinite index, fails at the reporter.
-An oversized N exponent in a word obtained from a list can be printed as
-text. Converting that word to a number raises a diagnostic at the operation
-requesting the conversion.
+procedure frames at 32, globals at 254 and executed local declarations per frame at 128, including parameters. Repeating a local declaration consumes this budget while preserving its current value. Names start with an ASCII letter, accept letters, digits, dots and underscores, and can end in a single `?`. Resource exhaustion produces a diagnostic.
+
+For N notation, `2N2` is `0.02`. The interpreter and full C99 target both
+round the mantissa to binary32 and divide by ten once per decimal place.
+At most 84 divisions cover the entire finite binary32 range. A quoted or
+list-derived word retains its spelling when printed. Using `"1n2147483648`
+in arithmetic yields zero. The compact C89 profile accepts decimal and E
+literals that round to an integer in its admitted range.
+
+`ITEM` requires a finite index whose truncation is a positive `int`.
+For example, `item 2.9 "abcd` reports `b`. An invalid numeric word keeps
+its spelling in the diagnostic. A positive, representable index past the
+end of the word or list still reports `Too few items`.
+[Native and Wasm examples](qualification/2026-12-05-numeric-boundaries.md).
 
 ## Shipped example coverage
 

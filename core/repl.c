@@ -473,7 +473,18 @@ Result repl_run(ReplState *state)
         }
 
         // Read input line
-        int len = logo_stream_read_line(&state->io->console->input, state->line, sizeof(state->line));
+        int len = logo_io_read_text_line(state->io, &state->io->console->input,
+                                         state->line, sizeof(state->line));
+        if (len == LOGO_STREAM_NUL || len == LOGO_STREAM_LINE_TOO_LONG)
+        {
+            state->in_procedure_def = false;
+            state->proc_len = 0;
+            state->bracket_depth = 0;
+            state->expr_len = 0;
+            int code = len == LOGO_STREAM_NUL ? ERR_NUL_TEXT_INPUT : ERR_SOURCE_LINE_TOO_LONG;
+            logo_io_write_error_line(state->io, error_message(code));
+            continue;
+        }
 
         if (len == LOGO_STREAM_INTERRUPTED)
         {
