@@ -29,6 +29,7 @@
 
 #define LOGO_TURTLE_HAS_CLEAR 1
 #define LOGO_TURTLE_HAS_PALETTE 1
+#define LOGO_TURTLE_HAS_VIEWPORT 1
 
 typedef enum {
     LOGO_LINE, LOGO_POSE, LOGO_CLEAR, LOGO_FULLSCREEN, LOGO_WINDOW,
@@ -51,6 +52,7 @@ typedef struct {
     bool (*turtle)(void *, const LogoTurtleEvent *);
     int (*read_byte)(void *);  // 0..255 or LOGO_INPUT_*; NULL denotes EOF
     uint32_t (*random_u32)(void *);  // unseeded device draws, until RERANDOM
+    uint16_t viewport_width, viewport_height;  // zero in either dimension means unknown
 } LogoHost;
 
 int logo_run(const LogoHost *host);
@@ -760,16 +762,32 @@ LG_INLINE void lg_turtle_event(LgRun *run, LogoTurtleKind kind, float x2, float 
     if (!run->host->turtle(run->host->context, &event)) lg_fail(run, "Turtle host rejected event");
 }
 
+// Screen coordinates grow right and down. PicoCalc places the Logo origin at
+// integer pixel (width/2, height/2), including for odd dimensions.
+LG_INLINE float lg_fold_axis(float coordinate, uint16_t span)
+{
+    float center = (float)(span / 2);
+    float pixel = fmodf(coordinate + center, (float)span);
+    if (pixel < 0.0f) pixel += (float)span;
+    // Rounding a tiny negative remainder up by span can land on the far seam.
+    if (pixel == (float)span) pixel = 0.0f;
+    return pixel - center;
+}
+
 LG_INLINE void lg_position(LgRun *run, float x, float y)
 {
     lg_require_turtle(run);
-    if (run->wrap) lg_fail(run, "Movement in WRAP mode is outside the compiled turtle profile");
+    uint16_t width = run->host->viewport_width, height = run->host->viewport_height;
+    if (run->wrap && (!width || !height))
+        lg_fail(run, "WRAP movement requires a turtle viewport");
     if (!isfinite(x) || !isfinite(y) || fabsf(x) > 1e9f || fabsf(y) > 1e9f)
         lg_fail(run, "Turtle out of bounds");
     if (run->pen_down) lg_turtle_event(run, LOGO_LINE, x, y);
-    run->x = x;
-    run->y = y;
-    lg_turtle_event(run, LOGO_POSE, x, y);
+    // The renderer needs the original endpoint to carry the stroke across
+    // each seam. Only the pose and the origin of the next move are folded.
+    run->x = run->wrap ? lg_fold_axis(x, width) : x;
+    run->y = run->wrap ? -lg_fold_axis(-y, height) : y;
+    lg_turtle_event(run, LOGO_POSE, run->x, run->y);
 }
 
 LG_INLINE void lg_move(LgRun *run, float distance)
@@ -814,9 +832,22 @@ LG_INLINE void lg_colour(LgRun *run, const char *op, LgValue value, bool backgro
 LG_INLINE void lg_mode(LgRun *run, LogoTurtleKind mode)
 {
     lg_require_turtle(run);
+    bool homed = false;
     if (mode == LOGO_WINDOW) run->wrap = false;
-    if (mode == LOGO_WRAP) run->wrap = true;
+    if (mode == LOGO_WRAP) {
+        uint16_t width = run->host->viewport_width, height = run->host->viewport_height;
+        if (!run->wrap && width && height) {
+            float sx = run->x + (float)(width / 2);
+            float sy = -run->y + (float)(height / 2);
+            if (sx < 0.0f || sx >= width || sy < 0.0f || sy >= height) {
+                run->x = run->y = run->heading = 0.0f;
+                homed = true;
+            }
+        }
+        run->wrap = true;
+    }
     lg_turtle_event(run, mode, run->x, run->y);
+    if (homed) lg_turtle_event(run, LOGO_POSE, run->x, run->y);
 }
 
 LG_INLINE void lg_turn(LgRun *run, float angle)
