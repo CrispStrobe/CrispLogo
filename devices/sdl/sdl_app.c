@@ -99,6 +99,8 @@ static void event(App *app, const SDL_Event *e, bool accepting)
     }
     else if (e->type == SDL_TEXTINPUT && accepting && !app->eof)
         append_input(app, e->text.text);
+    else if (e->type == SDL_DROPFILE || e->type == SDL_DROPTEXT)
+        SDL_free(e->drop.file);
 }
 
 static void wait_event(App *app, bool accepting)
@@ -134,6 +136,7 @@ static bool keyboard_ready(LogoStream *stream)
 static int read_char(LogoStream *stream)
 {
     App *app = stream->context;
+    if (app->start == app->end && !app->eof) present(app);
     while (app->action == RUN && app->start == app->end && !app->eof)
         wait_event(app, true);
     if (app->action != RUN) return LOGO_STREAM_INTERRUPTED;
