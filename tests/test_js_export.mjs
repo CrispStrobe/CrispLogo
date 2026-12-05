@@ -1,0 +1,133 @@
+// Copyright 2026 CrispLogo contributors. MIT; see LICENSE.
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {mkdtempSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import test from 'node:test';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const compiler = join(root, 'build-host/logoc');
+const oracle = join(root, 'build-host/logo');
+const board = join(root, 'build-tests/tests/wrap_oracle');
+const fixture = path => readFileSync(join(root, path), 'utf8');
+
+function processResult(binary, args, options = {}) {
+  const result = spawnSync(binary, args, {timeout: 10000, encoding: 'utf8', ...options});
+  if (result.error) throw result.error;
+  assert.equal(result.signal, null);
+  return result;
+}
+
+function workspace(t) {
+  const cwd = mkdtempSync(join(tmpdir(), 'Logo JS '));
+  t.after(() => rmSync(cwd, {recursive: true, force: true}));
+  return cwd;
+}
+
+function compile(cwd, name = 'program.lgo') {
+  return processResult(compiler, ['--target', 'js', name, '-o', 'app.mjs'], {cwd});
+}
+
+async function application(t, source, filename = 'program.lgo') {
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, filename), source);
+  const built = compile(cwd, filename);
+  assert.equal(built.status, 0, built.stderr);
+  const bytes = readFileSync(join(cwd, 'app.mjs'));
+  assert.ok(bytes.includes(fixture('LICENSE').trim()), 'generated module carries the project MIT notice');
+  assert.equal(compile(cwd, filename).status, 0);
+  assert.deepEqual(readFileSync(join(cwd, 'app.mjs')), bytes);
+  const destination = join(cwd, 'moved ü');
+  mkdirSync(destination);
+  renameSync(join(cwd, 'app.mjs'), join(destination, 'app.mjs'));
+  rmSync(join(cwd, filename));
+  return (await import(pathToFileURL(join(destination, 'app.mjs')))).runLogo;
+}
+
+function observe(runLogo, extra = {}) {
+  let output = '';
+  const diagnostics = [], events = [];
+  const status = runLogo({
+    write(text) { output += text; },
+    diagnostic(error) { diagnostics.push(error); },
+    turtle(event) { events.push(event); },
+    ...extra,
+  });
+  return {output, diagnostics, events, status};
+}
+
+async function compareConsole(t, source, expected) {
+  const interpreted = processResult(oracle, ['--batch'], {input: source});
+  assert.equal(interpreted.status, 0, interpreted.stderr);
+  if (expected !== undefined) assert.equal(interpreted.stdout, expected);
+  const runLogo = await application(t, source);
+  for (let i = 0; i < 2; i++) {
+    const run = observe(runLogo);
+    assert.deepEqual([run.status, run.diagnostics, run.output], [0, [], interpreted.stdout]);
+  }
+}
+
+test('console semantics in the interpreter and two fresh runs of a relocated module', async t => {
+  await compareConsole(t, fixture('tests/fixtures/compiler/semantics.lgo'),
+    '5\n90\n0\n-1\n120\n9\n3\ndone\n');
+});
+
+test('Logo float spelling and a numeric word used both as text and number', async t => {
+  await compareConsole(t, [
+    'print "007', 'print sum "007 2', 'print quotient 1 3',
+    'print 0.00001', 'print 1000000', 'print -0', 'print sum "1n3 0',
+    'print sum "1.25e2 0', 'print 12345.67', 'print difference 16777216 16777215',
+  ].join('\n') + '\n');
+});
+
+test('the fractional square produces the interpreter framebuffer and seven ordered edges', async t => {
+  const source = fixture('examples/compiler/squares.lgo');
+  const expected = JSON.parse(fixture('tests/fixtures/compiler/squares-trace.json'));
+  const {events, status, diagnostics} = observe(await application(t, source));
+  assert.deepEqual([status, diagnostics], [0, []]);
+  const lines = events.filter(e => e.kind === 'line');
+  assert.equal(lines.length, expected.segments.length);
+  function close(actual, wanted) {
+    assert.ok(Math.abs(actual - wanted) < 0.0001, `${actual} differs from ${wanted}`);
+  }
+  lines.forEach((e, i) => [e.x1, e.y1, e.x2, e.y2].forEach((x, j) => close(x, expected.segments[i][j])));
+  const pose = events.at(-1);
+  assert.equal(pose.kind, 'pose');
+  [pose.x2, pose.y2, pose.heading].forEach((x, i) => close(x, expected.pose[i]));
+  assert.equal(pose.pen_down, expected.pen_down);
+
+  const ink = events => events.split('\n').filter(row => row.startsWith('ink '));
+  const reference = processResult(board, [], {input: source});
+  const strokes = lines.map(e => ['line', e.x1, e.y1, e.x2, e.y2, e.pen_colour].join(' '));
+  const rendered = processResult(board, ['--raster'], {input: strokes.join('\n') + '\n'});
+  assert.deepEqual([reference.status, rendered.status], [0, 0]);
+  assert.ok(ink(reference.stdout).length > 0);
+  assert.deepEqual(ink(rendered.stdout), ink(reference.stdout));
+});
+
+test('a runtime failure retains the authored Unicode filename and byte column', async t => {
+  const filename = 'dessin été.lgo';
+  const source = 'print "before\n  print quotient 2 0\nprint "after\n';
+  const run = observe(await application(t, source, filename));
+  assert.equal(run.status, 1);
+  assert.equal(run.output, 'before\n');
+  assert.equal(run.diagnostics.length, 1);
+  const {file, line, column, message} = run.diagnostics[0];
+  assert.deepEqual([file, line, column], [filename, 2, 9]);
+  assert.match(message, /zero/i);
+});
+
+test('a failed export preserves the last good file and removes temporary output', t => {
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n');
+  assert.equal(compile(cwd).status, 0);
+  const initial = readFileSync(join(cwd, 'app.mjs'));
+  writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n  print readword\n');
+  const rejected = compile(cwd);
+  assert.equal(rejected.status, 1);
+  assert.match(rejected.stderr, /program\.lgo:2:9:/);
+  assert.deepEqual(readFileSync(join(cwd, 'app.mjs')), initial);
+  assert.deepEqual(readdirSync(cwd).sort(), ['app.mjs', 'program.lgo']);
+});
