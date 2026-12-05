@@ -18,9 +18,8 @@ text interpreter, not a desktop graphics runtime or a Logo compiler.
 ## Compiler target priorities
 
 Use the [compiler target roadmap](docs/COMPILER-TARGETS.md) for the scoped
-tasks and their definitions of done. Qualify the C99 application and native
-`logoc` on macOS ARM64 (CL11.1) and cross-build a generated `hello` for
-the offline Pico 2 (CL11.3). The [compact C89 qualification](docs/qualification/2026-12-04-compact.md)
+tasks and their definitions of done. The next firmware task is to cross-build a
+generated `hello` for the offline Pico 2 (CL11.3). The [compact C89 qualification](docs/qualification/2026-12-04-compact.md)
 covers Linux, full ACK EM44/EM22, Linux i386 under QEMU and two CP/M-80
 applications. The [CP/M stack measurements](docs/qualification/2026-12-04-cpm-stack.md)
 cover six console, recursion and expression programs at a 2,048-byte reservation. CL00.1 tracks the linked inputs and notices of a distributable
@@ -30,7 +29,14 @@ build. CL10.1–2 cover static JavaScript and local browser compilation.
 [#25](https://github.com/CrispStrobe/pico-logo/pull/25) are merged. The
 C99 compiler runs the unchanged parcel game on scripted shelves and input,
 and `samples/stars` is the next language fixture. The compact compiler shares
-this frontend and selects its admitted operations separately.
+this frontend and selects its admitted operations separately. Its first four
+target receipts landed in [#27](https://github.com/CrispStrobe/pico-logo/pull/27).
+
+The [desktop qualification](docs/qualification/2026-12-04-desktop-arm64.md)
+closes macOS ARM64 (CL11.1) and the Linux ARM64 cell of CL11.2. Both native
+compilers reproduced the Linux x86-64 reference C byte for byte and executed
+hello, a fractional drawing, a positioned failure and all four parcel replays.
+The remaining desktop targets are macOS Intel and Windows x64/ARM64.
 
 ## Delivery order
 
