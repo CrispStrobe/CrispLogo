@@ -6,13 +6,13 @@
 // 
 
 #include "devices/host/host_console.h"
+#include "host_stdio.h"
 #include "devices/console.h"
 #include "devices/hardware.h"
 #include "devices/stream.h"
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <stdbool.h>
 #include <time.h>
 
@@ -136,20 +136,14 @@ static int host_input_read_line(LogoStream *stream, char *buffer, size_t size)
         return -1;
     }
 
-    if (!fgets(buffer, (int)size, ctx->input))
-    {
-        return -1;
-    }
-
     // Return length without newline
-    size_t len = strlen(buffer);
-    stream->line_continues = len > 0 && len == size - 1 && buffer[len - 1] != '\n';
+    int len = host_stdio_read_line(ctx->input, stream, buffer, size);
     if (len > 0 && buffer[len - 1] == '\n')
     {
         buffer[len - 1] = '\0';
         len--;
     }
-    return (int)len;
+    return len;
 }
 
 static bool host_input_can_read(LogoStream *stream)

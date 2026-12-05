@@ -131,8 +131,8 @@ static int session_read_line(LogoStream *stream, char *buffer, size_t size)
             return LOGO_STREAM_INTERRUPTED;
         }
         buffer[result] = '\0';
-        stream->line_continues = session->options.console->input.line_continues;
     }
+    stream->line_continues = session->options.console->input.line_continues;
     return result;
 }
 

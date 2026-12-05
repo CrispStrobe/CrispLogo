@@ -85,6 +85,8 @@ extern "C"
     #define ERR_UNCLOSED_BRACKET       72
     #define ERR_SOURCE_LINE_TOO_LONG   73
     #define ERR_READWORD_TOO_LONG      74
+    #define ERR_NUL_TEXT_INPUT         75
+    #define ERR_READLIST_TOO_LONG      76
 
     // Format an error message from a Result
     // Returns pointer to static buffer - do not free

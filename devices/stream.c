@@ -85,7 +85,11 @@ int logo_stream_read_line(LogoStream *stream, char *buffer, size_t size)
         return 0;
     }
 
-    return stream->ops->read_line(stream, buffer, size);
+    int count = stream->ops->read_line(stream, buffer, size);
+    // A hosting session validates a callback's count before accepting its data.
+    if (count > 0 && (size_t)count < size && memchr(buffer, 0, (size_t)count))
+        return LOGO_STREAM_NUL;
+    return count;
 }
 
 bool logo_stream_can_read(LogoStream *stream)
