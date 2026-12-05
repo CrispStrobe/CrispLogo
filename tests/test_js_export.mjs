@@ -155,92 +155,6 @@ test('literal lists retain nested words and compare structurally', async t => {
   ].join('\n') + '\n', '007 :name ["Word []] 1n2147483648\ntrue\nfalse\n');
 });
 
-test('ITEM selects words and sublists and preserves the interpreter’s numeric conversions', async t => {
-  await compareConsole(t, fixture('tests/fixtures/compiler/item.lgo'),
-    '2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n');
-  await compareConsole(t, [
-    'make "label item 1 item 1 [[1n2147483648]]',
-    'print :label', 'print numberp :label', 'print sum :label 2',
-    'print sum item 2 "x7 1', 'print numberp item 2 "A.',
-  ].join('\n') + '\n', '1n2147483648\ntrue\n2\n8\nfalse\n');
-});
-
-test('ITEM evaluates its index and collection once, from left to right', async t => {
-  await compareConsole(t, [
-    'to next.index', '  print "index', '  output 2', 'end',
-    'to parcel.words', '  print "payload', '  output [red blue]', 'end',
-    'print item next.index parcel.words',
-  ].join('\n') + '\n', 'index\npayload\nblue\n');
-});
-
-test('ITEM reports the offending input at the authored call inside a procedure', async t => {
-  for (const [inputs, cause] of [
-    ['[] "ab', "ItEm doesn't like [] as input"],
-    ['0.9 [a]', "ItEm doesn't like 0.9 as input"],
-    ['"2147483648 [a]', "ItEm doesn't like 2147483648 as input"],
-    ['product 1e35 1e35 "a', "ItEm doesn't like inf as input"],
-    ['difference product 1e35 1e35 product 1e35 1e35 "a', "ItEm doesn't like nan as input"],
-    ['2147483520 [a]', 'Too few items in []'],
-    ['1 []', 'Too few items in []'],
-    ['3 "AB', 'Too few items in AB'],
-    ['3 12', 'Too few items in 12'],
-    ['1 :unset', "ItEm doesn't like  as input"],
-  ]) {
-    const source = 'to probe\n  local "unset\n  print ItEm ' + inputs + '\nend\nprobe\n';
-    const native = processResult(oracle, ['--batch'], {input: source});
-    const result = observe(await application(t, source));
-    const message = cause + ' in probe';
-    assert.deepEqual([native.status, native.stdout, native.stderr], [1, '', '<stdin>:5: ' + message + '\n']);
-    assert.deepEqual([result.status, result.output], [1, '']);
-    assert.deepEqual(result.diagnostics, [{file: 'program.lgo', line: 3, column: 9, message}]);
-  }
-});
-
-test('quoted numbers use the interpreter conversion at binary32 rounding boundaries', async t => {
-  await compareConsole(t, [
-    'print equalp sum "1.000000059604644775390625 0 1',
-    'print equalp sum "1.0000000596046447753906250001 0 1',
-    'print equalp sum "1n45 0 0',
-    'print sum "10000000000000000000000000000000000000n60 0',
-  ].join('\n') + '\n');
-});
-
-test('host cancellation, refusal and callback errors each leave the module reusable', async t => {
-  const runLogo = await application(t, 'repeat 3 [print repcount]\n');
-  let polls = 0;
-  const stopped = observe(runLogo, {cancelled: () => ++polls === 3});
-  assert.deepEqual([stopped.status, stopped.output, stopped.diagnostics[0].line], [2, '1\n', 1]);
-  const rejected = observe(runLogo, {write: () => false});
-  assert.deepEqual([rejected.status, rejected.diagnostics[0].message], [1, 'Output failed']);
-  const sentinel = new Error('host failed');
-  assert.throws(() => observe(runLogo, {write() { throw sentinel; }}), error => error === sentinel);
-  assert.deepEqual(observe(runLogo), {output: '1\n2\n3\n', diagnostics: [], events: [], status: 0});
-});
-
-test('COUNT and type predicates agree with the interpreter for numbers, words and nested lists', async t => {
-  await compareConsole(t, fixture('tests/fixtures/compiler/predicates.lgo'),
-    '3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n');
-});
-
-test('an unassigned local retains its distinct Logo type and authored diagnostic', async t => {
-  const prefix = 'to inspect.value\n  local "x\n  print word? :x\n  print list? :x\n  print number? :x\n';
-  for (const name of ['CoUnT', 'EmPtYp']) {
-    const source = prefix + '  print ' + name + ' :x\nend\ninspect.value\n';
-    const native = processResult(oracle, ['--batch'], {input: source});
-    const result = observe(await application(t, source));
-    assert.deepEqual([native.status, result.status, result.output], [1, 1, native.stdout]);
-    assert.equal(result.output, 'false\nfalse\nfalse\n');
-    const message = name + " doesn't like  as input in inspect.value";
-    assert.ok(native.stderr.includes(message), native.stderr);
-    assert.deepEqual(result.diagnostics, [{file: 'program.lgo', line: 6, column: 9, message}]);
-  }
-});
-
-test('a reporter argument executes exactly once before COUNT inspects it', async t => {
-  await compareConsole(t, 'to packet\nmake "calls :calls + 1\noutput [One [two three]]\nend\n' +
-    'make "calls 0\nprint count packet\nprint :calls\n', '2\n1\n');
-});
-
 test('computed LIST and SENTENCE run the same fixture in the interpreter, rich C99 and JavaScript', async t => {
   const source = fixture('tests/fixtures/compiler/computed-lists.lgo');
   const expected = fixture('tests/fixtures/compiler/computed-lists.stdout');
@@ -335,4 +249,109 @@ test('computed list depth, flat length and repeated sublists fail at the authore
       }]);
     }
   }
+});
+
+test('the archived Parcel loop prints four prompts and the full game identifies READWORD', async t => {
+  const archive = join(root, 'docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip');
+  const shipped = processResult('unzip', ['-p', archive, 'games/parcel']);
+  assert.equal(shipped.status, 0, shipped.stderr);
+  const excerpt = shipped.stdout.split('\n', 10).join('\n') + '\n  ]\nend\nparcel\n';
+  const transcripts = JSON.parse(fixture('tests/fixtures/compiler/parcel-transcripts.json'));
+  const balanced = transcripts.find(entry => entry.name === 'balanced');
+  const prompts = balanced.stdout.split('\n').filter(line => line.startsWith('Four parcels') || line.startsWith('Parcel weight'));
+  assert.equal(prompts.length, 5);
+  await compareConsole(t, excerpt, prompts.join('\n') + '\n');
+
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'parcel.lgo'), shipped.stdout);
+  const rejected = compile(cwd, 'parcel.lgo');
+  assert.deepEqual([rejected.status, rejected.stderr],
+    [1, 'parcel.lgo:11:22: readword is outside the JavaScript profile\n']);
+  assert.deepEqual(readdirSync(cwd), ['parcel.lgo']);
+});
+
+test('ITEM selects words and sublists and preserves the interpreter’s numeric conversions', async t => {
+  await compareConsole(t, fixture('tests/fixtures/compiler/item.lgo'),
+    '2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n');
+  await compareConsole(t, [
+    'make "label item 1 item 1 [[1n2147483648]]',
+    'print :label', 'print numberp :label', 'print sum :label 2',
+    'print sum item 2 "x7 1', 'print numberp item 2 "A.',
+  ].join('\n') + '\n', '1n2147483648\ntrue\n2\n8\nfalse\n');
+});
+
+test('ITEM evaluates its index and collection once, from left to right', async t => {
+  await compareConsole(t, [
+    'to next.index', '  print "index', '  output 2', 'end',
+    'to parcel.words', '  print "payload', '  output [red blue]', 'end',
+    'print item next.index parcel.words',
+  ].join('\n') + '\n', 'index\npayload\nblue\n');
+});
+
+test('ITEM reports the offending input at the authored call inside a procedure', async t => {
+  for (const [inputs, cause] of [
+    ['[] "ab', "ItEm doesn't like [] as input"],
+    ['0.9 [a]', "ItEm doesn't like 0.9 as input"],
+    ['"2147483648 [a]', "ItEm doesn't like 2147483648 as input"],
+    ['product 1e35 1e35 "a', "ItEm doesn't like inf as input"],
+    ['difference product 1e35 1e35 product 1e35 1e35 "a', "ItEm doesn't like nan as input"],
+    ['2147483520 [a]', 'Too few items in []'],
+    ['1 []', 'Too few items in []'],
+    ['3 "AB', 'Too few items in AB'],
+    ['3 12', 'Too few items in 12'],
+    ['1 :unset', "ItEm doesn't like  as input"],
+  ]) {
+    const source = 'to probe\n  local "unset\n  print ItEm ' + inputs + '\nend\nprobe\n';
+    const native = processResult(oracle, ['--batch'], {input: source});
+    const result = observe(await application(t, source));
+    const message = cause + ' in probe';
+    assert.deepEqual([native.status, native.stdout, native.stderr], [1, '', '<stdin>:5: ' + message + '\n']);
+    assert.deepEqual([result.status, result.output], [1, '']);
+    assert.deepEqual(result.diagnostics, [{file: 'program.lgo', line: 3, column: 9, message}]);
+  }
+});
+
+test('quoted numbers use the interpreter conversion at binary32 rounding boundaries', async t => {
+  await compareConsole(t, [
+    'print equalp sum "1.000000059604644775390625 0 1',
+    'print equalp sum "1.0000000596046447753906250001 0 1',
+    'print equalp sum "1n45 0 0',
+    'print sum "10000000000000000000000000000000000000n60 0',
+  ].join('\n') + '\n');
+});
+
+test('host cancellation, refusal and callback errors each leave the module reusable', async t => {
+  const runLogo = await application(t, 'repeat 3 [print repcount]\n');
+  let polls = 0;
+  const stopped = observe(runLogo, {cancelled: () => ++polls === 3});
+  assert.deepEqual([stopped.status, stopped.output, stopped.diagnostics[0].line], [2, '1\n', 1]);
+  const rejected = observe(runLogo, {write: () => false});
+  assert.deepEqual([rejected.status, rejected.diagnostics[0].message], [1, 'Output failed']);
+  const sentinel = new Error('host failed');
+  assert.throws(() => observe(runLogo, {write() { throw sentinel; }}), error => error === sentinel);
+  assert.deepEqual(observe(runLogo), {output: '1\n2\n3\n', diagnostics: [], events: [], status: 0});
+});
+
+test('COUNT and type predicates agree with the interpreter for numbers, words and nested lists', async t => {
+  await compareConsole(t, fixture('tests/fixtures/compiler/predicates.lgo'),
+    '3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n');
+});
+
+test('an unassigned local retains its distinct Logo type and authored diagnostic', async t => {
+  const prefix = 'to inspect.value\n  local "x\n  print word? :x\n  print list? :x\n  print number? :x\n';
+  for (const name of ['CoUnT', 'EmPtYp']) {
+    const source = prefix + '  print ' + name + ' :x\nend\ninspect.value\n';
+    const native = processResult(oracle, ['--batch'], {input: source});
+    const result = observe(await application(t, source));
+    assert.deepEqual([native.status, result.status, result.output], [1, 1, native.stdout]);
+    assert.equal(result.output, 'false\nfalse\nfalse\n');
+    const message = name + " doesn't like  as input in inspect.value";
+    assert.ok(native.stderr.includes(message), native.stderr);
+    assert.deepEqual(result.diagnostics, [{file: 'program.lgo', line: 6, column: 9, message}]);
+  }
+});
+
+test('a reporter argument executes exactly once before COUNT inspects it', async t => {
+  await compareConsole(t, 'to packet\nmake "calls :calls + 1\noutput [One [two three]]\nend\n' +
+    'make "calls 0\nprint count packet\nprint :calls\n', '2\n1\n');
 });
