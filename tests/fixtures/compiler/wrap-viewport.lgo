@@ -1,0 +1,11 @@
+wrap
+penup setpos [310 40] pendown setpos [330 40]
+penup setpos [-310 60] pendown setpos [-330 60]
+penup setpos [100 230] pendown setpos [100 250]
+penup setpos [120 -230] pendown setpos [120 -250]
+penup setpos [310 230] pendown setpos [330 250]
+penup setpos [310 200] pendown setpos [350 260]
+penup setpos [300 100] pendown setpos [1620 100]
+penup setpos [300 80] pendown setpos [320 80] setpos [-330 80]
+window
+penup setpos [305 -85] pendown setpos [335 -85]
