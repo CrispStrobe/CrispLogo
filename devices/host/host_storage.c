@@ -103,6 +103,7 @@ static int host_file_read_line(LogoStream *stream, char *buffer, size_t size)
     }
 
     int len = (int)strlen(buffer);
+    stream->line_continues = len > 0 && (size_t)len == size - 1 && buffer[len - 1] != '\n';
     ctx->read_pos += len;
     return len;
 }

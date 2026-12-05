@@ -194,9 +194,49 @@ print :x
     def test_expression_source_preserves_program_stdin(self):
         self.success(self.run_logo("--eval", "print readword", source="separate\n"), "separate\n")
 
+    def run_with_reader(self, source, data, file_input):
+        if file_input:
+            self.write_source(data, "input.txt")
+            source = 'open "input.txt\nsetread "input.txt\n' + source
+            data = b""
+        return self.run_logo(self.write_source(source), source=data)
+
+    def test_readword_byte_limit_and_line_endings(self):
+        # 85 three-byte code points exactly fill a Logo word.
+        exact = "\u2603" * 85
+        for file_input in (False, True):
+            for ending in (b"\n", b"\r\n", b""):
+                with self.subTest(file_input=file_input, ending=ending):
+                    source = 'print rw\nprint list? rw\n'
+                    self.success(self.run_with_reader(source, exact.encode() + ending, file_input),
+                                 exact + "\ntrue\n")
+            with self.subTest(file_input=file_input, blank=True):
+                self.success(self.run_with_reader('print word? rw\nprint list? rw\n', b"\r\n", file_input),
+                             "true\ntrue\n")
+
+    def test_oversize_readword_reports_a_logo_error(self):
+        source = self.write_source('print "ready\nprint readword\nprint "unexpected\n')
+        for count, ending in ((256, b"\n"), (257, b"\r\n"), (256, b"")):
+            with self.subTest(count=count, ending=ending):
+                result = self.run_logo(source, source=b"x" * count + ending)
+                self.failure(result, stdout=b"ready\n")
+                self.assertIn(b":2: READWORD input exceeds 255 bytes", result.stderr)
+
+    def test_caught_readword_error_consumes_one_physical_line(self):
+        source = 'catch "error [print rw]\nprint readword\nprint list? rw\n'
+        for file_input in (False, True):
+            for count in (256, 1022, 1023, 1024, 3075):
+                for ending in (b"\n", b"\r\n"):
+                    with self.subTest(file_input=file_input, count=count, ending=ending):
+                        data = b"x" * count + ending + b"following\n"
+                        self.success(self.run_with_reader(source, data, file_input), "following\ntrue\n")
+            with self.subTest(file_input=file_input, unterminated=True):
+                source_eof = 'catch "error [print rw]\nprint list? readword\n'
+                self.success(self.run_with_reader(source_eof, b"x" * 2046, file_input), "true\n")
+
     def test_stdin_batch_never_uses_source_as_program_input(self):
         result = self.run_logo("--batch", source="print readword\nprint 17\n")
-        # READWORD at EOF returns an empty word. It must not read the next
+        # READWORD at EOF returns an empty list. It must not read the next
         # source instruction as input or prevent that instruction executing.
         self.success(result, "\n17\n")
 

@@ -143,6 +143,7 @@ static int host_input_read_line(LogoStream *stream, char *buffer, size_t size)
 
     // Return length without newline
     size_t len = strlen(buffer);
+    stream->line_continues = len > 0 && len == size - 1 && buffer[len - 1] != '\n';
     if (len > 0 && buffer[len - 1] == '\n')
     {
         buffer[len - 1] = '\0';
