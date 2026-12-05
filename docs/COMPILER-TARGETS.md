@@ -74,7 +74,7 @@ application cases. [Execution and ABI records](qualification/2026-12-04-desktop-
   passed on Windows Server 2022 at `688db30`. LLVM-MinGW UCRT (Clang
   21.1.5) regenerated Hello, Squares, Runtime Error and Parcel byte for
   byte, executed both sets of applications and inspected the nine PE files.
-  The [seven-file receipt archive](https://github.com/CrispStrobe/CrispLogo/actions/runs/47504049963/artifacts/15935146960)
+  The [seven-file receipt archive](qualification/receipts/2026-12-05-windows-x64/desktop-windows-x64-receipts.zip)
   has SHA-256 `3858e132f6166f3a65d410e94241d8766c42c89b8d060ad54017dc4c0c975028`. The [Windows x64 implementation](LOGO-COMPILER.md#windows-x64-source-build)
   uses LLVM-MinGW UCRT, Unicode paths, handle-based file identity and
   same-directory output replacement. **Done per cell when** the generated
