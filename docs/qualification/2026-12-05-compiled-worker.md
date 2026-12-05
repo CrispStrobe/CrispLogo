@@ -52,6 +52,12 @@ The loop keeps running until a direct or inherited counter is read past
 that limit, then reports the authored reporter location. Compact C89 gives
 a positioned refusal and preserves the previous generated file.
 
+The native suite passed all 85 CTest targets in a serial run. An earlier run
+on the shared host exceeded a timing threshold in the interpreter throughput
+benchmark. The serial replay used the same executable and thresholds. The
+50 CLI tests, 11 native package tests, four golden cases, four PLE cases
+and 20 turtle, Stars and WRAP compiler tests passed.
+
 The qualification includes the signed-16 sort integration from PR #38.
 With [its pinned supplier](https://github.com/CrispStrobe/CrispLib/tree/08c26a51778de3a2a2a24c6f5822eb4b8474a530)
 enabled, the file interpreter and generated C99 both print `1` and `2`
