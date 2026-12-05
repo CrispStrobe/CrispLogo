@@ -18,6 +18,23 @@
 #include <ctype.h>
 #include "hot.h"
 
+// A bracket at the start of a raw-text argument constructs a fresh list.
+// If an infix follows, it can only turn that list into a scalar or an error.
+// Stored instructions already own their sublists; variables and reporters
+// can likewise return lists shared with the workspace.
+static Result call_parsed_primitive(Evaluator *eval, const Primitive *prim,
+                                    int argc, Value *args, bool literal_second_arg)
+{
+    bool owns_body = literal_second_arg && argc == 2 &&
+                     args[1].type == VALUE_LIST && primitive_is_repeat(prim) &&
+                     op_stack_is_empty(eval->op_stack);
+    Result r = eval_call_primitive(eval, prim, argc, args);
+    // With no enclosing operation, REPEAT has finished even on error or Stop.
+    if (owns_body)
+        mem_release_list_spine(args[1].as.node);
+    return r;
+}
+
 // Record a resolved binding on the atom, so the next lookup of this name is a
 // single read. An index that will not fit the memo field is simply not cached
 // (the tables are sized to fit, so this is belt and braces).
@@ -260,23 +277,6 @@ static int parse_list(Evaluator *eval, Node *out)
     }
     *out = list;
     return 0;
-}
-
-// A bracket at the start of a raw-text argument constructs a fresh list.
-// If an infix follows, it can only turn that list into a scalar or an error.
-// Stored instructions already own their sublists; variables and reporters
-// can likewise return lists shared with the workspace.
-static Result call_parsed_primitive(Evaluator *eval, const Primitive *prim,
-                                    int argc, Value *args, bool literal_second_arg)
-{
-    bool owns_body = literal_second_arg && argc == 2 &&
-                     args[1].type == VALUE_LIST && primitive_is_repeat(prim) &&
-                     op_stack_is_empty(eval->op_stack);
-    Result r = eval_call_primitive(eval, prim, argc, args);
-    // With no enclosing operation, REPEAT has finished even on error or Stop.
-    if (owns_body)
-        mem_release_list_spine(args[1].as.node);
-    return r;
 }
 
 // Evaluate a primary expression
