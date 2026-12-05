@@ -8,7 +8,10 @@
 #include "input.h"
 #include "editor.h"
 
+#include <errno.h>
+#include <math.h>
 #include <stdlib.h>
+#include <string.h>
 
 // No physical keyboard, editor or palette changes are needed by the fixture.
 volatile bool input_active;
@@ -78,6 +81,77 @@ static void record_canvas(void)
     }
 }
 
+// Consume only the drawing commands used by the compiled-stroke comparison.
+// Keep integer rasterisation and pixel wrapping inside the device's screen.c.
+static bool render_record(char *record)
+{
+    const char *space = " \t\r";
+    char *op = strtok(record, space);
+    if (!op) return false;
+    if (strcmp(op, "line") == 0) {
+        float coords[4];
+        for (size_t i = 0; i < 4; ++i) {
+            char *token = strtok(NULL, space);
+            if (!token) return false;
+            char *end;
+            errno = 0;
+            coords[i] = strtof(token, &end);
+            // This fixture driver limits the loop and integer conversions in
+            // the board rasteriser even when fed a malformed application trace.
+            if (errno || *end || !isfinite(coords[i]) || fabsf(coords[i]) > 8192)
+                return false;
+        }
+        char *token = strtok(NULL, space);
+        if (!token) return false;
+        char *end;
+        errno = 0;
+        long ink = strtol(token, &end, 10);
+        if (errno || *end || ink < 0 || ink > 255 || strtok(NULL, space))
+            return false;
+        screen_gfx_line(SCREEN_WIDTH / 2 + coords[0], SCREEN_HEIGHT / 2 - coords[1],
+                        SCREEN_WIDTH / 2 + coords[2], SCREEN_HEIGHT / 2 - coords[3],
+                        (uint8_t)ink, false, 1, 1);
+        return true;
+    }
+    if (strtok(NULL, space)) return false;
+    if (strcmp(op, "window") == 0)
+        screen_gfx_set_boundary_mode(SCREEN_BOUNDARY_WINDOW);
+    else if (strcmp(op, "wrap") == 0)
+        screen_gfx_set_boundary_mode(SCREEN_BOUNDARY_WRAP);
+    else if (strcmp(op, "clear") == 0)
+        screen_gfx_clear();
+    else
+        return false;
+    return true;
+}
+
+static int render_strokes(void)
+{
+    screen_gfx_clear();
+    screen_gfx_set_boundary_mode(SCREEN_BOUNDARY_WINDOW);
+    char record[192];
+    size_t length = 0, line = 1;
+    int ch;
+    while ((ch = fgetc(stdin)) != EOF) {
+        if (ch == '\n') {
+            record[length] = '\0';
+            if (!render_record(record)) break;
+            ++line;
+            length = 0;
+        } else {
+            if (ch == 0 || length + 1 >= sizeof record) break;
+            record[length++] = (char)ch;
+        }
+    }
+    record[length] = '\0';
+    if (ch != EOF || ferror(stdin) || (length && !render_record(record))) {
+        fprintf(stderr, "Invalid raster record on line %zu\n", line);
+        return 1;
+    }
+    record_canvas();
+    return fflush(stdout) == 0 ? 0 : 2;
+}
+
 static void no_sleep(int ms) { (void)ms; }
 static uint32_t random_unused(void) { return 0; }
 static bool console_bytes(void *context, uint64_t id, const char *data, size_t len)
@@ -86,8 +160,10 @@ static bool console_bytes(void *context, uint64_t id, const char *data, size_t l
     return fwrite(data, 1, len, stderr) == len;
 }
 
-int main(void)
+int main(int argc, char **argv)
 {
+    if (argc == 2 && strcmp(argv[1], "--raster") == 0) return render_strokes();
+    if (argc != 1) return 2;
     LogoConsole *console = logo_picocalc_console_create();
     if (!console) return 2;
     device = console->turtle;
