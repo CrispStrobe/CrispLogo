@@ -64,7 +64,7 @@ def local_input(name):
             or ".." in Path(name).parts or Path(name).is_absolute()):
         raise ValueError(f"invalid source path: {name}")
     allowed = (name.startswith("core/") or name.startswith("devices/")
-               or name == "scripts/build_wasm.py")
+               or name in ("scripts/build_wasm.py", "third_party/pcg/pcg32_impl.h"))
     if not allowed or path.suffix not in (".c", ".h", ".json", ".py"):
         raise ValueError(f"unapproved source input: {name}")
     return regular(path)

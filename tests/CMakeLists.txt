@@ -416,3 +416,7 @@ add_test(NAME test_device_image_admission
 add_test(NAME test_device_image_roundtrip
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_device_image.py
             --round-trip $<TARGET_FILE:mklfsimg> $<TARGET_FILE:test_mklfsimg>)
+
+# The compiled stars regression compares its output against this file interpreter.
+add_executable(stars_oracle stars_oracle.c)
+target_link_libraries(stars_oracle PRIVATE test_utils logo_session)
