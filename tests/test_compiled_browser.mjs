@@ -17,6 +17,7 @@ if (!values.modules || !['chromium', 'firefox', 'webkit'].includes(values.engine
   throw Error('Use --modules DIR [--engine chromium|firefox|webkit] [--browser EXECUTABLE] [--report FILE]');
 }
 const consoleCases = {
+  'terminal-readword': [0, 'true\ntrue\n', ''],
   'archived-hello': [0, 'Hello from Pico Logo\n', ''],
   'literal-lists': [0, 'Words [007 :ref] "099 []\n\ntrue\nfalse\n', ''],
   'computed-lists': [0, await readFile(new URL('./fixtures/compiler/computed-lists.stdout', import.meta.url), 'utf8'), ''],
@@ -224,7 +225,7 @@ try {
   const sha256 = report.modules['archived-parcel'].sha256;
   report.inputIsolation = await page.evaluate(checkInputIsolation, sha256);
   await page.goto(new URL('/terminal.html', page.url()).href);
-  report.terminal = await replayLiveTerminal(page, join(values.modules, 'archived-parcel.wasm'), sha256, parcelScenarios);
+  report.terminal = await replayLiveTerminal(page, values.modules, report.modules, parcelScenarios);
   await page.goto(new URL('/isolated', page.url()).href);
   report.liveInput = await page.evaluate(exerciseLiveInput, {
     sha256, liveProbeHash, eof: parcelScenarios.find(s => s.name === 'eof').stdout

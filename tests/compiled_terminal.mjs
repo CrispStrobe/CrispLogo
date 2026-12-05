@@ -1,5 +1,6 @@
 // Copyright 2026 CrispLogo contributors. MIT; see LICENSE.
 import assert from 'node:assert/strict';
+import {join} from 'node:path';
 
 // Run in the ordinary, unisolated page after the existing scripted-input suite.
 export async function checkInputIsolation(sha256) {
@@ -16,10 +17,13 @@ export async function checkInputIsolation(sha256) {
   throw Error('Live input was accepted without isolation');
 }
 
-export async function replayLiveTerminal(page, application, sha256, scenarios) {
+export async function replayLiveTerminal(page, directory, modules, scenarios) {
   const events = [];
-  await page.locator('#application').setInputFiles(application);
-  await page.locator('#sha256').fill(sha256);
+  const select = async name => {
+    await page.locator('#application').setInputFiles(join(directory, name + '.wasm'));
+    await page.locator('#sha256').fill(modules[name].sha256);
+  };
+  await select('archived-parcel');
   const output = page.locator('#output');
   const reply = page.locator('#reply');
   const statusIs = text => page.waitForFunction(text =>
@@ -63,7 +67,19 @@ export async function replayLiveTerminal(page, application, sha256, scenarios) {
     assert.equal(await output.textContent(), stdout, name);
     events.push({name, replies: answers.length, stdoutBytes: Buffer.byteLength(stdout)});
   }
-  return {stoppedAt: prompt(2).trim(), replays: events};
+  // Parcel intentionally ends on either an empty word or EOF. A second Logo
+  // application reports the type of each READWORD result to distinguish them.
+  await select('terminal-readword');
+  await page.locator('#run').click();
+  await statusIs('Waiting for input');
+  await reply.press('Enter');
+  await page.waitForFunction(() => document.querySelector('#output').textContent === 'false\n' &&
+    !document.querySelector('#eof').disabled, undefined, {timeout: 10000});
+  await page.locator('#eof').click();
+  await statusIs('Finished with status 0');
+  const readwordTypes = await output.textContent();
+  assert.equal(readwordTypes, 'false\ntrue\n');
+  return {stoppedAt: prompt(2).trim(), replays: events, listPredicatesForBlankAndEOF: readwordTypes};
 }
 
 // Serialized into an isolated page; all WASI code below runs inside real module workers.
