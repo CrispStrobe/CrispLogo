@@ -197,6 +197,11 @@ above uses the Pico SDK. [CrispBASIC C89 precedent](https://github.com/CrispStro
 
 ## Browser execution and export
 
+The [worker-hosted compiler](qualification/2026-12-04-wasm-compiler.md)
+already generates C89 and C99 locally in Chromium, Firefox and WebKit under
+a same-origin content security policy. CL10.1–2 below cover the JavaScript
+backend and learner-facing export.
+
 - [ ] **CL11.6 — Qualify the compiled application's worker lifecycle.** Reuse
   the pinned parcel and square Wasm and the current WASI import allowlist,
   byte and memory bounds. Add a deliberately nonterminating compiled fixture.

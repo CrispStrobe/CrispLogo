@@ -1,0 +1,1 @@
+{"engine":"chromium","version":"151.0.7922.34","c89Sha256":"44bc8912de5436142e13e244407b0f4c618911dd2662180699042c9707d30b08","c99Sha256":"8d09ae75d08d7d7d5fd93c8e1625d7e6533ff115292d0585618c3916aabaff44","authoredDiagnostic":"edit.lgo:2:1: unsupported or unknown procedure (unknown_command)","blockedWithoutWasmPermission":true}
