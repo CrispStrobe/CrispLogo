@@ -138,6 +138,15 @@ worker Stop/restart, disposal and stale-message refusal as recorded below. Core
 caches remain process-lived; no complete heap reclamation, reentrancy,
 rendered desktop graphics, new firmware target or compiler is claimed.
 
+## Long-running interpreter sessions
+
+The [B93 pressure replay](docs/qualification/2026-12-05-repeat-literal-cells.md)
+covers a workspace holding a 25,000-element list while it evaluates 5,000
+separately parsed `REPEAT` commands. The file host, REPL and packaged
+Chromium worker retain the list. Direct literal bodies return their outer
+cells when execution finishes. Lists saved by a program continue to use the
+ordinary workspace lifetime and explicit `RECYCLE`.
+
 ## Standalone browser qualification — 2026-12-04
 
 [PR #5](https://github.com/CrispStrobe/pico-logo/pull/5) is merged at
