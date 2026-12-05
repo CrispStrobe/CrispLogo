@@ -25,6 +25,8 @@ extern "C"
     #define LOGO_STREAM_EOF        (-1)   // End of file or error
     #define LOGO_STREAM_INTERRUPTED (-2)  // User pressed BRK key
     #define LOGO_STREAM_TIMEOUT    (-3)   // Network read timeout
+    #define LOGO_STREAM_NUL        (-4)   // Embedded NUL in a text chunk
+    #define LOGO_STREAM_LINE_TOO_LONG (-5) // Physical line exceeds the text buffer
 
     typedef enum LogoStreamType
     {
@@ -44,7 +46,8 @@ extern "C"
         int (*read_char)(LogoStream *stream);
         // Returns count of characters read, or -1 on error
         int (*read_chars)(LogoStream *stream, char *buffer, int count);
-        // Returns length of line read (excluding newline), or -1 on EOF/error
+        // Return the byte count, including any embedded NUL but excluding the C terminator.
+        // File backends may include the newline. Flag a partial chunk with line_continues.
         int (*read_line)(LogoStream *stream, char *buffer, size_t size);
         // Returns true if data is available without blocking (keyp)
         bool (*can_read)(LogoStream *stream);
@@ -75,6 +78,9 @@ extern "C"
         void *context;                      // Implementation-specific data
         char name[LOGO_STREAM_NAME_MAX];    // Pathname for files, device name for console
         bool is_open;
+        // Set by read_line when its buffer filled before consuming the line ending.
+        // The continuation may contain more data, just the line ending, or reach EOF.
+        bool line_continues;
         bool write_error;                   // Set if a write operation failed (partial write)
         bool disk_full;                     // Set when write_error was specifically out-of-space
     };

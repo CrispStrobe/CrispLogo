@@ -13,7 +13,7 @@ import tempfile
 import threading
 from urllib.parse import urlsplit
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import Error as PlaywrightError, expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME_FILES = ("compile-logo.mjs", "compiler-worker.mjs", "logoc.mjs", "logoc.wasm")
@@ -27,7 +27,7 @@ const status = runLogo({
     write(text) { stdout += text; return true; },
     diagnostic(error) { diagnostics.push(error); }
 });
-document.querySelector('output').textContent = JSON.stringify({stdout, status, diagnostics, online: navigator.onLine});
+document.querySelector('output').textContent = JSON.stringify({stdout, status, diagnostics});
 """
 
 
@@ -132,7 +132,7 @@ def edit_and_download(browser, origin, work, compiler, oracle):
     return records, diagnostic
 
 
-def execute_disconnected(browser, work, records):
+def execute_disconnected(browser, work, records, probe_origin):
     for name, result in records.items():
         directory = work / name
         # The only executable Logo artifact in this fresh directory is the download.
@@ -144,7 +144,19 @@ def execute_disconnected(browser, work, records):
         local_files = {p.as_uri() for p in directory.iterdir()}
         assert {p.name for p in directory.iterdir()} == {"index.html", "host.mjs", "lesson.mjs"}
 
-        context = browser.new_context(offline=True, service_workers="block")
+        context = browser.new_context(service_workers="block")
+        # Exercise the network itself: file pages can report navigator.onLine
+        # even when Chromium refuses all network connections.
+        probe = context.new_page()
+        assert probe.goto(probe_origin + "/online.txt").status == 200
+        context.set_offline(True)
+        try:
+            probe.goto(probe_origin + "/offline.txt")
+        except PlaywrightError as error:
+            assert "ERR_INTERNET_DISCONNECTED" in str(error), str(error)
+        else:
+            raise AssertionError("Offline Chromium reached the loopback server")
+        probe.close()
         requested = []
         context.on("request", lambda request: requested.append(request.url))
         page = context.new_page()
@@ -155,7 +167,7 @@ def execute_disconnected(browser, work, records):
             output = page.locator("output:not(:empty)")
             output.wait_for(state="attached", timeout=10000)
             assert json.loads(output.text_content()) == {
-                "stdout": result["stdout"], "status": 0, "diagnostics": [], "online": False}
+                "stdout": result["stdout"], "status": 0, "diagnostics": []}
         assert set(requested) == local_files, requested
         context.close()
 
@@ -192,11 +204,19 @@ def main():
         # Chromium's opt-in grants the local HTML host permission to import its
         # two sibling modules. The network is offline and the compiler server is gone.
         browser = pw.chromium.launch(executable_path=args.browser, args=["--allow-file-access-from-files"])
-        execute_disconnected(browser, work, records)
+        with tempfile.TemporaryDirectory(prefix="logo-connectivity-") as probe_dir:
+            probe = Path(probe_dir)
+            (probe / "online.txt").write_text("online", encoding="ascii")
+            (probe / "offline.txt").write_text("reachable only when online", encoding="ascii")
+            with serve_compiler(probe) as (origin, requests):
+                execute_disconnected(browser, work, records, origin)
+            assert requests.count(("/online.txt", 200)) == len(records)
+            assert not any(path == "/offline.txt" for path, _ in requests)
         browser.close()
         print(json.dumps({"browser": version, "exports": records, "diagnostic": diagnostic,
                           "retainedAfterFailedEdit": True, "compilerWasmRequests": wasm_reads,
-                          "offlineLoadsPerExport": 2, "offlineNetworkRequests": 0}, indent=2))
+                          "offlineLoadsPerExport": 2, "offlineNetworkRequests": 0,
+                          "rejectedConnectivityProbes": len(records)}, indent=2))
 
 
 if __name__ == "__main__":
