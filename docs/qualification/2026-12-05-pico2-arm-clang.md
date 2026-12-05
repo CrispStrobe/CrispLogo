@@ -8,7 +8,10 @@ followed by LF. Physical-board execution is the next milestone, CL11.4.
 
 Two clean builds in separate directories, a clean build with link auditing
 disabled and an independent relink of the captured inputs reproduced the
-same ELF, BIN and UF2. The four runs used Clang/LLD 19.1.5. The earlier
+same ELF, BIN and UF2. A fifth run from an exported PR tree moved both
+the project and the SDK to new paths, rebuilt native `logoc` and reproduced
+all three files and the normalized input inventory. The raw map digest
+changed because LLD records paths. All five runs used Clang/LLD 19.1.5. The earlier
 [Arm GNU build and RP2040 simulator results](2026-12-05-generated-pico-uart.md)
 have their own target and fixtures.
 
@@ -87,3 +90,18 @@ cmp logo_pico.uf2 "$build/logo_pico.uf2"
 The captured response gives LLD a new lookup root. Removing only the
 captured UART host object made the link fail while the original build tree
 remained available. Restoring the object reproduced the three hashes.
+
+## Regression results
+
+All 85 native CTest targets passed with host Clang 19.1.7. The GCC host build
+passed all 50 CLI cases, four REPL golden scripts and 11 host packaging tests.
+With GCC, the 84 other CTest targets passed and the timing benchmark passed in isolation.
+Full GCC runs intermittently exceeded its procedure-scan or expression-timing
+threshold. The benchmark and interpreter sources were unchanged in this PR.
+
+The seven image tests check the Arm Secure payload, workaround page and SRAM
+accounting. The four input-inventory tests cover discarded debug sections,
+map and extraction consistency, archive referrers and unclassified inputs.
+On copies of the real build, replacing the configured toolchain, generated C,
+BIN data, map entry, ELF producer record or ELF program data caused the
+image verifier to reject the result.
