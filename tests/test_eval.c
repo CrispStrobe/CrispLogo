@@ -651,6 +651,43 @@ void test_zero_input_infix_resumes_more_than_one_call(void)
     TEST_ASSERT_EQUAL_FLOAT(29.0f, r.value.as.number);
 }
 
+void test_unary_minus_resumes_before_the_following_infix(void)
+{
+    define_proc("seven", NULL, 0, "output \"007");
+    define_proc("measure", NULL, 0,
+        "print -seven + 3\n"
+        "print 20 + -seven * 2\n"
+        "print -(seven + 3)\n"
+        "print -(-seven)");
+
+    Result r = run_string("measure");
+    TEST_ASSERT_EQUAL(RESULT_NONE, r.status);
+    TEST_ASSERT_EQUAL_STRING("-4\n6\n-10\n7\n", output_buffer);
+}
+
+void test_output_negating_self_call_keeps_each_sign(void)
+{
+    const char *params[] = {"n"};
+    define_proc("alternate", params, 1,
+        "if :n = 0 [output 2]\n"
+        "output -alternate (:n - 1)");
+
+    Result r = run_string("print alternate 3 print alternate 4");
+    TEST_ASSERT_EQUAL(RESULT_NONE, r.status);
+    TEST_ASSERT_EQUAL_STRING("-2\n2\n", output_buffer);
+}
+
+void test_unary_minus_converts_even_when_two_signs_cancel(void)
+{
+    define_proc("letter", NULL, 0, "output \"x");
+    define_proc("measure", NULL, 0, "output -(-letter)");
+
+    Result r = eval_string("measure");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_DONT_KNOW_WHAT, result_get_error_code(r));
+    TEST_ASSERT_EQUAL_STRING("x", result_get_error_arg(r));
+}
+
 //==========================================================================
 // Grouping parens around a deferred user-proc call (B7)
 //==========================================================================
@@ -993,6 +1030,9 @@ int main(void)
     RUN_TEST(test_paren_user_proc_recursive_count_words);
     RUN_TEST(test_zero_input_infix_resumes_nested_reporters);
     RUN_TEST(test_zero_input_infix_resumes_more_than_one_call);
+    RUN_TEST(test_unary_minus_resumes_before_the_following_infix);
+    RUN_TEST(test_output_negating_self_call_keeps_each_sign);
+    RUN_TEST(test_unary_minus_converts_even_when_two_signs_cancel);
     RUN_TEST(test_b7_grouped_call_inside_operand);
     RUN_TEST(test_b7_grouped_multi_branch_call_inside_operand);
     RUN_TEST(test_b7_grouping_paren_starting_with_call);
