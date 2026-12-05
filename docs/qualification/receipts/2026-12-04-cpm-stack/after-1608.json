@@ -1,0 +1,234 @@
+{
+  "cases": {
+    "compact-console": {
+      "com_bytes": 13738,
+      "com_sha256": "592bf1c5943df0978d1cf5673157b2d8e3477485cefe1ca5cd4bb50fbb28a3fc",
+      "console": "5\r\n40\r\n007\r\n9\r\ndone\r\n",
+      "logo_sha256": "44da86426cfd40d289083c6dcc087c7a9bd8e01771a443e0de981694eb0931c6",
+      "memory": {
+        "gap_to_ceiling": 45942,
+        "guest_return_pc": 65278,
+        "heap_ceiling_exclusive": 63226,
+        "heap_growth": 512,
+        "minimum_sp": 15370,
+        "peak_program_break": 17284,
+        "stack_base": 14032,
+        "stack_free_at_peak": 1338,
+        "stack_peak": 270,
+        "stack_reservation": 1608,
+        "static_end": 16772
+      },
+      "sections": {
+        "bss": {
+          "base": 13994,
+          "size": 2778
+        },
+        "data": {
+          "base": 13908,
+          "size": 86
+        },
+        "rom": {
+          "base": 13085,
+          "size": 823
+        },
+        "text": {
+          "base": 256,
+          "size": 12829
+        }
+      }
+    },
+    "compact-range-failure": {
+      "com_bytes": 11375,
+      "com_sha256": "9af36bd3d50afca9108b8633e74c2648fa5d0566b37f708c703bc397a6b7aa18",
+      "console": "before\r\ncompact-range-failure.lgo:4:7: numeric word outside compact range -32767..32767\r\n",
+      "logo_sha256": "911b82caef7856e985474e30189be3a1352697e3bbd007a4a77dad88e302db0e",
+      "memory": {
+        "gap_to_ceiling": 47793,
+        "guest_return_pc": 65278,
+        "heap_ceiling_exclusive": 63226,
+        "heap_growth": 1024,
+        "minimum_sp": 13071,
+        "peak_program_break": 15433,
+        "stack_base": 11669,
+        "stack_free_at_peak": 1402,
+        "stack_peak": 206,
+        "stack_reservation": 1608,
+        "static_end": 14409
+      },
+      "sections": {
+        "bss": {
+          "base": 11631,
+          "size": 2778
+        },
+        "data": {
+          "base": 11545,
+          "size": 86
+        },
+        "rom": {
+          "base": 10804,
+          "size": 741
+        },
+        "text": {
+          "base": 256,
+          "size": 10548
+        }
+      }
+    },
+    "depth16": {
+      "com_bytes": 11991,
+      "com_sha256": "285a4add4cd857e16a68e253ce092e9b5134ff053ff39d5cc1dd0852b5c74ee2",
+      "console": "7\r\n",
+      "logo_sha256": "4d39446ddd248aa550d721d58f06d4302f003e6a9c80149f59f55b0b0c3f4459",
+      "memory": {
+        "gap_to_ceiling": 47689,
+        "guest_return_pc": 65278,
+        "heap_ceiling_exclusive": 63226,
+        "heap_growth": 512,
+        "minimum_sp": 12395,
+        "peak_program_break": 15537,
+        "stack_base": 12285,
+        "stack_free_at_peak": 110,
+        "stack_peak": 1498,
+        "stack_reservation": 1608,
+        "static_end": 15025
+      },
+      "sections": {
+        "bss": {
+          "base": 12247,
+          "size": 2778
+        },
+        "data": {
+          "base": 12161,
+          "size": 86
+        },
+        "rom": {
+          "base": 11444,
+          "size": 717
+        },
+        "text": {
+          "base": 256,
+          "size": 11188
+        }
+      }
+    },
+    "depth17": {
+      "com_bytes": 12155,
+      "com_sha256": "7d1f9e99c66a5605e1217404fd995193a657361fea44927e42c5297c636788c5",
+      "console": "before\r\ndepth17.lgo:3:14: compact procedure depth limit exceeded\r\n",
+      "logo_sha256": "a749940d3f00d26b8beefdbdac08b67cb2675276451a0e83e53e7b2676224505",
+      "memory": {
+        "gap_to_ceiling": 47013,
+        "guest_return_pc": 65278,
+        "heap_ceiling_exclusive": 63226,
+        "heap_growth": 1024,
+        "minimum_sp": 12465,
+        "peak_program_break": 16213,
+        "stack_base": 12449,
+        "stack_free_at_peak": 16,
+        "stack_peak": 1592,
+        "stack_reservation": 1608,
+        "static_end": 15189
+      },
+      "sections": {
+        "bss": {
+          "base": 12411,
+          "size": 2778
+        },
+        "data": {
+          "base": 12325,
+          "size": 86
+        },
+        "rom": {
+          "base": 11594,
+          "size": 731
+        },
+        "text": {
+          "base": 256,
+          "size": 11338
+        }
+      }
+    },
+    "left32": {
+      "com_bytes": 15705,
+      "com_sha256": "ea4fcc862a220aab308734cc3cb23df187bcabff3cd1cf0da823c80fac8c3463",
+      "console": "32\r\n",
+      "logo_sha256": "8fdb57ce995a1663b0d58d46a9fcaf4c32474dafed69170c0f11234bd21bf146",
+      "memory": {
+        "gap_to_ceiling": 43975,
+        "guest_return_pc": 65278,
+        "heap_ceiling_exclusive": 63226,
+        "heap_growth": 512,
+        "minimum_sp": 17213,
+        "peak_program_break": 19251,
+        "stack_base": 15999,
+        "stack_free_at_peak": 1214,
+        "stack_peak": 394,
+        "stack_reservation": 1608,
+        "static_end": 18739
+      },
+      "sections": {
+        "bss": {
+          "base": 15961,
+          "size": 2778
+        },
+        "data": {
+          "base": 15875,
+          "size": 86
+        },
+        "rom": {
+          "base": 15114,
+          "size": 761
+        },
+        "text": {
+          "base": 256,
+          "size": 14858
+        }
+      }
+    },
+    "right32": {
+      "com_bytes": 15743,
+      "com_sha256": "b1ffda3bfef26b63988829ec466ae1cf5547b71ad760e9d3df4564f5a7932dcc",
+      "console": "32\r\n",
+      "logo_sha256": "c7368efffb564a8cf600cd9e90a39b1a3f6a341e504d4fa6b7021233a12c20d4",
+      "memory": {
+        "gap_to_ceiling": 43937,
+        "guest_return_pc": 65278,
+        "heap_ceiling_exclusive": 63226,
+        "heap_growth": 512,
+        "minimum_sp": 17131,
+        "peak_program_break": 19289,
+        "stack_base": 16037,
+        "stack_free_at_peak": 1094,
+        "stack_peak": 514,
+        "stack_reservation": 1608,
+        "static_end": 18777
+      },
+      "sections": {
+        "bss": {
+          "base": 15999,
+          "size": 2778
+        },
+        "data": {
+          "base": 15913,
+          "size": 86
+        },
+        "rom": {
+          "base": 15152,
+          "size": 761
+        },
+        "text": {
+          "base": 256,
+          "size": 14896
+        }
+      }
+    }
+  },
+  "sha256": {
+    "ack": "b6c8ad1de41ffec86862b3cc6329132e3c18492b9338978deda7fcd2b9dd1dce",
+    "boot.s": "0da23993c34b526d7f9877652b0d30520f7cffc20ad0d7e98b97b12d89398178",
+    "logoc": "effde74a719d82d9029185f6bc1ecfb573cc522dd177d41077bd108d26b3a9f9",
+    "runner": "a63aaf412e6b5bf430e0c69711a120e4d3327a6bbf4fd29a7a3cac8c8529134a"
+  },
+  "stack_guard_bytes": 16,
+  "stack_reservation": 1608
+}

@@ -215,8 +215,9 @@ relocated execution, observable errors, dynamic scope, recursion and drawing.
 
 The [compact console compiler](COMPACT-C89.md) and [target receipts](qualification/2026-12-04-compact.md)
 qualify the bounded profile on Linux, through ACK EM44/EM22 and for two
-8080 CP/M applications. CL12.5 covers the 512-byte CP/M startup stack before
-extending that fixture set.
+8080 CP/M applications. [CL12.5](qualification/2026-12-04-cpm-stack.md)
+adds per-program stack sizing and measures six programs at a 2,048-byte
+reservation, including 16 simultaneous procedure calls and the error path.
 
 Measure a compact runtime and its admitted Logo operations before designing
 a bytecode VM. Generated C99 firmware on Pico 2 has its own CL11.3–4 tasks.
@@ -239,8 +240,8 @@ Brickwright's existing curriculum model.
 | Platform | Initial status | Required work before a support claim |
 | --- | --- | --- |
 | Linux x64 CLI / serial sessions | Initial CL00/CL01/CL02 host slices implemented | Preserve [CLI](HOST-CLI.md) and [session](HOST-SESSIONS.md) qualification; broader system-library/portability admission remains separate |
-| Linux ARM64 / ARMv7 | Candidate | Native build/run and host API qualification |
-| macOS ARM64 / x64 | Candidate | Real compiler/build/run, packaging and optional signing |
+| Linux ARM64 / ARMv7 | [Native ARM64 compiler and four C99 applications qualified](qualification/2026-12-04-desktop-arm64.md) | Host-session qualification on ARM64 and native build/run on ARMv7 |
+| macOS ARM64 / x64 | [Native ARM64 compiler and four C99 applications qualified](qualification/2026-12-04-desktop-arm64.md) | Intel execution, desktop packaging and optional signing |
 | Windows x64 / ARM64 | Port work | Replace/adapt POSIX assumptions; real build/run and package |
 | Browser / WASM / Web Worker | Initial Linux Chromium CL03 qualified; subsequent CL08 build also verified in Linux Firefox | Preserve the [original CL03 receipt](qualification/2026-12-04-browser.md) and the [two-engine CL08 receipt](qualification/2026-12-04-ple.md). Safari, mobile, installed offline and consumer integration remain open |
 | PWA / Tauri | Consumer packaging planned | Qualified browser/native runtime, lifecycle and offline checks |

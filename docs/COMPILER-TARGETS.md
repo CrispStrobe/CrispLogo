@@ -15,7 +15,7 @@ source locations. The production file interpreter supplies the language oracle.
 | [Computed lists, #24](https://github.com/CrispStrobe/pico-logo/pull/24) and [parcel, #25](https://github.com/CrispStrobe/pico-logo/pull/25) | Merged through [main 818f187](https://github.com/CrispStrobe/pico-logo/commit/818f1874577cc151018736ac91eb727841746465), with #25 originally based on #24. At `3b0b7cf` three of eleven reviewed programs compile unchanged. All four full-game transcripts match on Linux, Node/WASI and Chromium, Firefox and WebKit workers on Linux. The input for each browser run is supplied before execution. Use this exact source or its integrated successor for parcel. Its next language milestone is the seeded `samples/stars` drawing. [Parcel receipt](https://github.com/CrispStrobe/pico-logo/blob/3b0b7cf8829a3e47f219b7288da625658523fa5c/docs/qualification/2026-12-04-compiled-parcel-game.md) |
 | [RP2350 interpreter builds](https://github.com/CrispStrobe/pico-logo/blob/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/README.md) | Three image builds used Pico SDK 2.3.0 and Arm GNU 14.2.1. Their UF2 checks and notice records are precedents for the generated-program builds below. |
 
-The macOS ARM64 and offline Pico 2 tasks can each start with fixtures on main.
+The [macOS and Linux ARM64 desktop runs](qualification/2026-12-04-desktop-arm64.md) are complete. The offline Pico 2 task can start with the reviewed hello fixture on main.
 The compact profile has its own [executed console fixtures](qualification/2026-12-04-compact.md). Bring in the qualified parcel source when a task
 first needs byte input or computed lists. Continue language coverage in CL11.
 The unchecked items below are open. Close a task by linking its receipt here.
@@ -48,7 +48,7 @@ Doing this per target lets another maintainer reproduce exactly one cell.
   released Wasm module, firmware or retro image from its own link and package
   inputs. [Fork admission policy](CRISPLOGO-PLAN.md#1-baseline-and-licensing-boundary)
   · [Clang's toolchain components](https://clang.llvm.org/docs/Toolchain.html)
-- [ ] **CL11.1 — Qualify macOS ARM64.** First compile the same generated C99
+- [x] **CL11.1 — Qualify macOS ARM64.** [Execution record for Apple Clang 17 and SDK 15.5](qualification/2026-12-04-desktop-arm64.md). First compile the same generated C99
   with Apple Clang or a pinned LLVM installation and execute the arm64 application.
   Then build C11 `logoc` on arm64, compile fresh Logo source there and run
   the result. **Done when** a native arm64 run records OS/SDK, architecture,
@@ -57,8 +57,13 @@ Doing this per target lets another maintainer reproduce exactly one cell.
   spaces, preservation of a previous output on compile failure and the four
   parcel replays once its source is integrated or pinned. Report application
   execution, compiler execution and package admission separately.
-- [ ] **CL11.2 — Extend the desktop matrix one ABI at a time.** Repeat CL11.1
-  for Linux ARM64, macOS x86-64, Windows x64 and Windows ARM64. Keep Linux
+**CL11.2 Linux ARM64 is qualified.** On a native Ubuntu AArch64 runner,
+the compiler regenerated all four C99 files byte for byte and passed seven
+driver cases. Both the transferred and regenerated files passed the seven
+application cases. [Execution and ABI records](qualification/2026-12-04-desktop-arm64.md).
+
+- [ ] **CL11.2 — Extend the desktop matrix one ABI at a time.** The remaining
+  cells are macOS x86-64, Windows x64 and Windows ARM64. Keep Linux
   x86-64 as the comparison. LLVM-MinGW is the initial Windows application
   candidate. Port the compiler driver's file identity, temporary output and
   atomic replacement for Windows. **Done per cell when** the generated
@@ -165,14 +170,14 @@ and target section map.
   `msdos86` needs its own guest termination word. A `pc86` boot image needs
   its boot/halt framing. Each is a separate follow-up.
 
-- [ ] **CL12.5 — Bound the CP/M stack for more demanding programs.** The
-  qualified console uses 352 of the 512 reserved bytes. Measure peak SP
-  for deeper procedure and expression nesting, including the error path,
-  with a stack guard. **Done when** the target either reserves sufficient
-  stack for a stated set of programs or refuses an over-budget program
-  before the stack crosses its reservation. Record the map, exact-limit
-  and one-past outcome, and replay both CL12.4 images with the chosen
-  policy. DOS execution remains a separate target.
+- [x] **CL12.5 — Bound the CP/M stack for more demanding programs.** A
+  per-image reservation of 2,048 bytes covers six named programs on ACK’s
+  8080 runner, including 16 active procedure calls, the positioned error
+  on a 17th call, and left- and right-nested expressions. The deepest
+  observed path used 1,592 bytes. The host qualifier watches the low
+  16 bytes of the stack and checks SP on each instruction. Its coverage
+  is specific to those programs and inputs.
+  [Measurements, maps and replay](qualification/2026-12-04-cpm-stack.md).
 
 Open a direct Logo-to-EM pilot only if the C89 results identify a specific
 size, stack, speed or diagnostic shortfall. Write down the budget and compare

@@ -33,6 +33,27 @@ where `OUTPUT` returns from inside the loop. The global score still prints
 as 40. Later, `announce -1` returns at `STOP`, while `announce "007`
 prints the original word and then the result of adding two.
 
+## Build for CP/M-80
+
+Set `ACKDIR` to the pinned ACK SDK and `ACK_SRC` to its matching source
+checkout. Build `logoc` as above. The following command reserves 2,048
+bytes of RAM for the stack in this application.
+
+```sh
+python3 scripts/build_compact_cpm.py tests/fixtures/compiler/compact-console.lgo \
+  -o lesson.com --logoc build-host/logoc --sdk "$ACKDIR" \
+  --ack-source "$ACK_SRC" --stack-bytes 2048
+```
+
+The builder uses the installed 512-byte startup when both `--ack-source`
+and `--stack-bytes` are omitted. A larger stack uses zero-initialized RAM
+and leaves less room for the heap. For the console example, both reservations
+produce a 13,738-byte file. Add `--linked-output lesson.out` to retain the
+symbol map. The builder checks that static storage fits the pinned runner’s
+memory layout. For a new program, allow for its deepest call path, expression
+temporaries and errors, then measure the exact image on the intended target.
+[ACK SDK, stack measurements and replay](qualification/2026-12-04-cpm-stack.md).
+
 ## Values and operations
 
 | Logo source | Compact behavior |
