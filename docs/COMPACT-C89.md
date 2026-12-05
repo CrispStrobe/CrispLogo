@@ -107,8 +107,9 @@ stores the word `"32768` and prints `before`. The subsequent
 `DIFFERENCE` tries to convert that word and fails at line 4, column 7.
 The earlier output remains visible.
 
-The [Linux x86-64 musl receipt](qualification/receipts/2026-12-04-compact/musl/README.md)
-records the provider inputs, object and archive membership, static ELF
-identity, relocation and replay command for the example above. The
+On Linux x86-64 you can [download and run the compiled console example](qualification/receipts/2026-12-05-compact-linux/README.md).
+The ZIP contains the 20,448-byte static application, its notices and a short
+README. The [original musl build](qualification/receipts/2026-12-04-compact/musl/README.md)
+records the toolchain and the earlier executable's identity. The
 [compact and ACK roadmap](COMPILER-TARGETS.md#compact-c89-and-ack) tracks
 each data model and retro target separately.

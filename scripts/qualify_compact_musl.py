@@ -18,7 +18,11 @@ EXPECTED = b"5\n40\n007\n9\ndone\n"
 
 
 def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def run(args, cwd):
@@ -35,6 +39,8 @@ def link_inputs(args):
 
 def check_provider(args):
     reviewed = json.loads(PROVIDER_RECEIPT.read_text())
+    if sha(args.fixture) != reviewed["fixture"]:
+        raise ValueError("unreviewed compact-console fixture")
     inputs = link_inputs(args)
     for name, digest in reviewed["inputs"].items():
         if sha(inputs[name]) != digest:
@@ -50,7 +56,7 @@ def check_provider(args):
 
 def build(root, args):
     root.mkdir()
-    shutil.copyfile(FIXTURE, root / FIXTURE.name)
+    shutil.copyfile(args.fixture, root / FIXTURE.name)
     (root / "musl-include").symlink_to(args.musl_root / "include/x86_64-linux-musl")
     inputs = link_inputs(args)
     for name, path in inputs.items():
@@ -121,6 +127,8 @@ def main():
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--musl-root", required=True, type=Path,
                         help="Debian musl-dev usr directory containing include/ and lib/")
+    parser.add_argument("--fixture", type=Path, default=FIXTURE,
+                        help="compact-console.lgo from the compiler checkout being qualified")
     parser.add_argument("--output", required=True, type=Path, help="new directory for both builds and receipts")
     parser.add_argument("--check-provider", action="store_true",
                         help="require the reviewed runtime, headers and LLVM/readelf tools before building")
@@ -130,7 +138,10 @@ def main():
         if isinstance(path, Path):
             setattr(args, key, path.absolute())
     if args.check_provider:
-        check_provider(args)
+        try:
+            check_provider(args)
+        except (OSError, ValueError) as error:
+            parser.exit(1, f"compact-console: {error}\n")
     args.output.mkdir()
     first = build(args.output / "first", args)
     second = build(args.output / "second", args)

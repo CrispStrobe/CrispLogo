@@ -104,14 +104,11 @@ def build(replay, output, release):
     data = make_zip(read_replay(replay, release), release)
     require_equal(hashlib.sha256(data).hexdigest(), release["zip"], "complete ZIP")
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=output.parent, delete=False) as tmp:
-        path = Path(tmp.name)
-    try:
+    with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
+        path = Path(temporary) / "compact-console.zip"
         path.write_bytes(data)
         path.chmod(0o644)
         os.replace(path, output)
-    finally:
-        path.unlink(missing_ok=True)
 
 
 def main():
@@ -130,8 +127,7 @@ def main():
         else:
             # This is a fixed release. Authenticating the complete ZIP against
             # the checkout also covers names, permissions, notices and trailing bytes.
-            with args.archive.open("rb") as archive:
-                require_equal(hashlib.file_digest(archive, "sha256").hexdigest(), release["zip"], "complete ZIP")
+            require_equal(sha(args.archive), release["zip"], "complete ZIP")
         print(f"compact-console Linux x86-64 ZIP sha256 {release['zip']}")
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"compact-console: {error}\n")

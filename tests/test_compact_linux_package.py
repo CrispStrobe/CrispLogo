@@ -39,6 +39,8 @@ class PackageTestCase(unittest.TestCase):
         else:
             self.assertNotEqual(result.returncode, 0, result.stdout)
             self.assertNotIn("Traceback", result.stderr)
+            self.assertIn("compact-console:", result.stderr)
+        return result
 
 
 class ShippedArchiveTests(PackageTestCase):
@@ -128,11 +130,40 @@ class FreshBuildTests(PackageTestCase):
             archive = replay / build / "builtins.a"
             archive.unlink()
             archive.write_bytes(replacement)
+        # First keep the original receipt: the archive on disk must be read.
+        failure = self.invoke("build", "--replay", replay, "--output", self.archive, succeeds=False)
+        self.assertIn("builtins.a", failure.stderr)
         receipt_path = replay / "receipt.json"
         receipt = json.loads(receipt_path.read_bytes())
         receipt["inputs"]["builtins.a"] = hashlib.sha256(replacement).hexdigest()
         receipt_path.write_text(json.dumps(receipt))
         self.invoke("build", "--replay", replay, "--output", self.archive, succeeds=False)
+        self.assertFalse(self.archive.exists())
+
+    def test_rejected_rebuild_preserves_output_and_reports_bad_metadata(self):
+        replay = self.copy_accepted_replay()
+        receipt_path = replay / "receipt.json"
+        original = receipt_path.read_bytes()
+        shutil.copyfile(SHIPPED, self.archive)
+        for field in ("link", "tools", "extractedMembers", "invalid JSON"):
+            with self.subTest(field=field):
+                receipt = json.loads(original)
+                if field == "link":
+                    receipt[field].append("foreign.o")
+                elif field == "tools":
+                    receipt[field]["lld"] = "0" * 64
+                elif field == "extractedMembers":
+                    receipt[field].append("unreviewed.a(foreign.o)")
+                receipt_path.write_text(json.dumps(receipt) if field != "invalid JSON" else "{")
+                self.invoke("build", "--replay", replay, "--output", self.archive, succeeds=False)
+                self.assertEqual(self.archive.read_bytes(), SHIPPED.read_bytes())
+
+    def test_changed_driver_trace_in_second_build_is_refused(self):
+        replay = self.copy_accepted_replay()
+        with (replay / "second/driver.trace").open("ab") as trace:
+            trace.write(b"unreviewed compiler option\n")
+        result = self.invoke("build", "--replay", replay, "--output", self.archive, succeeds=False)
+        self.assertIn("driver.trace", result.stderr)
         self.assertFalse(self.archive.exists())
 
     def test_one_changed_second_build_is_refused(self):
