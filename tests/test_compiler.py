@@ -769,6 +769,8 @@ int main(void) {
                      'output 1 + count.p (:n - 1)\nend\n')
         programs = {
             "loop": 'print "start\nrepeat 300 []\nprint "done\n',
+            "forever": ('to spin\nforever [if repcount = 20 [stop]]\nend\n'
+                        'print "start\nspin\nprint "done\n'),
             "recursion": recursion + 'print "start\nmake "result count.p 12\nprint "done\n',
         }
         for name, program in programs.items():
@@ -783,6 +785,14 @@ int main(void) {
     def test_item_accepts_list_word_and_numeric_inputs(self):
         self.differential((FIXTURE.parent / "item.lgo").read_bytes(),
                           "2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n")
+
+    def test_forever_preserves_nested_and_caller_repeat_counts(self):
+        source = ('to show.count\nprint repcount\nend\n'
+                  'to count.twice\nforever [\n  show.count\n  repeat 2 [show.count]\n'
+                  '  if repcount = 2 [stop]\n]\nend\n'
+                  'repeat 2 [count.twice show.count]\nprint repcount\n')
+        self.differential(source, "1\n1\n2\n2\n1\n2\n1\n1\n1\n2\n2\n1\n2\n2\n-1\n")
+        self.refusal('forever "body\n', 1, 9)
 
     def test_item_input_and_boundary_errors(self):
         cases = (

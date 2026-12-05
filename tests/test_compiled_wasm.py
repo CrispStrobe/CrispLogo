@@ -305,6 +305,12 @@ def main():
             work = Path(directory)
             (work / "probe.c").write_text(READ_PROBE, encoding="ascii")
             require_success([emcc, *FLAGS, "probe.c", "-o", probes / "fd-read.wasm"], work)
+            # The parent browser worker test stops this generated application.
+            # It cannot be executed as a normal terminating Node/WASI case.
+            shutil.copyfile(fixtures / "occupied-loop.lgo", work / "program.lgo")
+            require_success([compiler, "program.lgo", "-o", "program.c"], work)
+            require_success([emcc, *FLAGS, "program.c", "-o",
+                             args.keep_modules.resolve() / "occupied-loop.wasm"], work)
 
 
 if __name__ == "__main__":

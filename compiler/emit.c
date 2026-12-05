@@ -47,10 +47,11 @@ static void location(Emitter *e, const LcNode *node)
     line(e, "lg_at(run, frame, %u, %u);", node->line, node->column);
 }
 
-static void repeat_value(FILE *out, int loop)
+static void repeat_value(Emitter *e, int loop)
 {
-    if (loop) fprintf(out, "iteration%d + 1", loop);
-    else fputs("repcount", out);
+    if (!loop) fputs("repcount", e->out);
+    else if (e->program->nodes[loop].op == LC_FOREVER) fprintf(e->out, "iteration%d", loop);
+    else fprintf(e->out, "iteration%d + 1", loop);
 }
 
 static bool is_numeric_op(LcOp op)
@@ -189,12 +190,12 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         break;
     case LC_REPCOUNT:
         fputs("lg_num((float)(", e->out);
-        repeat_value(e->out, loop);
+        repeat_value(e, loop);
         fputs("))", e->out);
         break;
     case LC_CALL:
         fprintf(e->out, "procedure%d(run, frame, ", n->proc);
-        repeat_value(e->out, loop);
+        repeat_value(e, loop);
         for (int arg = a; arg; arg = e->program->nodes[arg].next)
             fprintf(e->out, ", value%d", arg);
         fputc(')', e->out);
@@ -354,10 +355,16 @@ static void statements(Emitter *e, int first, int loop)
                 }
                 line(e, "}");
                 break;
-            case LC_REPEAT:
-                line(e, "int count%d = lg_count(run, value%d);", id, a);
-                line(e, "for (int iteration%d = 0; iteration%d < count%d; iteration%d++) {",
-                     id, id, id, id);
+            case LC_REPEAT: case LC_FOREVER:
+                if (n->op == LC_REPEAT) {
+                    line(e, "int count%d = lg_count(run, value%d);", id, a);
+                    line(e, "for (int iteration%d = 0; iteration%d < count%d; iteration%d++) {",
+                         id, id, id, id);
+                } else {
+                    // FOREVER keeps a one-based count without overflowing signed C arithmetic.
+                    line(e, "for (int iteration%d = 1; ; iteration%d = iteration%d == INT_MAX ?"
+                            " INT_MIN : iteration%d + 1) {", id, id, id, id);
+                }
                 e->indent++;
                 location(e, n);
                 line(e, "lg_poll(run);");
