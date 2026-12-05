@@ -26,6 +26,7 @@ async function replay() {
   const consoleResult = await consoleRun('semantics');
   const predicates = await consoleRun('predicates');
   const item = await consoleRun('item');
+  const computedLists = await consoleRun('computed-lists');
   const itemDiagnostics = [];
   const itemFailure = await run('item-failure', {diagnostic: event => itemDiagnostics.push(event)});
   const hello = await consoleRun('hello');
@@ -67,7 +68,7 @@ async function replay() {
   }
   lateError.call(retired, new ErrorEvent('error', {message: 'retired worker error'}));
   const stopped = await busy, replacement = await fresh;
-  return {consoleResult, predicates, item, itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics, stopped, marker, replacement};
+  return {consoleResult, predicates, item, computedLists, itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics, stopped, marker, replacement};
 }
 
 try {
