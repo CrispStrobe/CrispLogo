@@ -771,6 +771,20 @@ if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND (NOT EMSCRIPTEN OR LOGO_BUILD_WASM_COM
         set_target_properties(logoc PROPERTIES SUFFIX ".mjs")
         configure_file(compiler/compiler-worker.mjs compiler-worker.mjs COPYONLY)
         configure_file(compiler/compile-logo.mjs compile-logo.mjs COPYONLY)
+        set(export_page "${CMAKE_CURRENT_BINARY_DIR}/browser-export")
+        set(export_sources "${CMAKE_CURRENT_SOURCE_DIR}/examples/compiler/browser-export")
+        add_custom_target(logo-browser-export
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${export_page}/runtime"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    "${export_sources}/index.html" "${export_sources}/app.mjs" "${export_sources}/styles.css"
+                    "${export_page}"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    "${CMAKE_CURRENT_BINARY_DIR}/compile-logo.mjs" "${CMAKE_CURRENT_BINARY_DIR}/compiler-worker.mjs"
+                    "$<TARGET_FILE:logoc>" "$<TARGET_FILE_DIR:logoc>/logoc.wasm" "${export_page}/runtime"
+            DEPENDS logoc
+            COMMENT "Stage the Logo editor and its local compiler in browser-export"
+            VERBATIM
+        )
         target_link_options(logoc PRIVATE
             "-sMODULARIZE=1" "-sEXPORT_ES6=1" "-sEXPORT_NAME=createLogoc"
             "-sENVIRONMENT=web,worker,node" "-sDYNAMIC_EXECUTION=0"
