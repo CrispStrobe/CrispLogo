@@ -106,6 +106,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--emcc", default=os.environ.get("EMCC", "emcc"))
     parser.add_argument("--output", type=Path, default=ROOT / "web/runtime")
+    parser.add_argument("--with-crisplib-search", action="store_true",
+                        help="compile the reviewed indexed search under core/crisplib")
     parser.add_argument("--with-crisplib-crc16", action="store_true",
                         help="compile the reviewed CrispLib sources staged under core/crisplib")
     parser.add_argument("--work-dir", type=Path,
@@ -136,6 +138,11 @@ def main():
     if args.with_crisplib_crc16:
         sources.extend(("core/crisplib/interpreter.c", "core/crisplib/crc16.c"))
         feature_flags = ["-DCRISPLIB_LOGO=1", "-Icore/crisplib/include"]
+    if args.with_crisplib_search:
+        sources.extend(("core/crisplib/search-interpreter.c", "core/crisplib/search.c"))
+        feature_flags.append("-DCRISPLIB_LOGO_SEARCH=1")
+        if "-Icore/crisplib/include" not in feature_flags:
+            feature_flags.append("-Icore/crisplib/include")
     if not sources or len(set(sources)) != len(sources):
         raise ValueError("empty or duplicate source inventory")
     for name in sources:
