@@ -35,11 +35,15 @@ class LinuxCompilerPackageTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1, result.stderr)
             self.assertTrue(result.stderr.strip())
             self.assertNotIn("Traceback", result.stderr)
+        return result
 
     def test_reviewed_archive_and_permissions(self):
         self.invoke("verify", SHIPPED)
         with zipfile.ZipFile(SHIPPED) as archive:
-            self.assertIn("logoc", archive.namelist())
+            self.assertCountEqual(archive.namelist(), ("logoc", "LICENSE", "NOTICES.txt", "README.txt"))
+            self.assertEqual(archive.read("LICENSE"), (ROOT / "LICENSE").read_bytes())
+            notices = ROOT / "examples/compiler/logoc-linux-notices/NOTICES.txt"
+            self.assertEqual(archive.read("NOTICES.txt"), notices.read_bytes())
             for entry in archive.infolist():
                 self.assertEqual(entry.external_attr >> 16,
                                  stat.S_IFREG | (0o755 if entry.filename == "logoc" else 0o644))
@@ -105,6 +109,19 @@ class LinuxCompilerPackageTests(unittest.TestCase):
                 (changed / item.name).symlink_to(item, target_is_directory=item.is_dir())
         (changed / "receipt.json").write_text("{}\n")
         self.invoke("build", "--replay", changed, "--output", output, success=False)
+        self.assertEqual(output.read_bytes(), SHIPPED.read_bytes())
+
+        # Even a correct receipt must not vouch for a changed second binary.
+        shutil.copyfile(replay / "receipt.json", changed / "receipt.json")
+        second = changed / "second"
+        second.unlink()
+        second.mkdir()
+        for item in (replay / "second").iterdir():
+            if item.name != "logoc":
+                (second / item.name).symlink_to(item, target_is_directory=item.is_dir())
+        (second / "logoc").write_bytes(b"substituted executable")
+        failure = self.invoke("build", "--replay", changed, "--output", output, success=False)
+        self.assertIn("second/logoc", failure.stderr)
         self.assertEqual(output.read_bytes(), SHIPPED.read_bytes())
 
 
