@@ -145,6 +145,9 @@ typedef struct {
 } Builtin;
 
 static const Builtin builtins[] = {
+#ifdef CRISPLIB_LOGO_Q8
+    {"clq8mul", LC_Q8_MUL, 2, false},
+#endif
 #ifdef CRISPLIB_LOGO_INI
     {"clinifield", LC_INI_FIELD, 2, false}, {"cliniput", LC_INI_PUT, 2, false},
 #endif
@@ -285,6 +288,8 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         *next = input;
         next = &p->program->nodes[input].next;
     }
+    if (op == LC_Q8_MUL && i != arity)
+        fail_at(p, token, "clq8mul expects two inputs");
     if ((op == LC_INI_FIELD || op == LC_INI_PUT) && i != arity)
         fail_at(p, token, "CrispLib INI reporter expects two inputs");
     if ((op == LC_HEX_ENCODE_READ || op == LC_HEX_ENCODE_PUT) && i != arity)
@@ -378,6 +383,7 @@ static int primary(Parser *p, unsigned depth, bool tail)
                             builtin->op == LC_CRC16_LO || builtin->op == LC_SEARCH_MID ||
                             builtin->op == LC_SEARCH_STEP || builtin->op == LC_SORT_INDEX ||
                             builtin->op == LC_SORT_AFTER || builtin->op == LC_PRNG_NEXT || builtin->op == LC_HEX_PAIR || builtin->op == LC_HEX_COUNT ||
+                            builtin->op == LC_Q8_MUL ||
                             builtin->op == LC_INI_PUT || builtin->op == LC_INI_FIELD ||
                             builtin->op == LC_HEX_ENCODE_PUT || builtin->op == LC_HEX_ENCODE_READ ||
                             builtin->op == LC_JSON_PUT || builtin->op == LC_JSON_TOKENS || builtin->op == LC_JSON_FIELD))

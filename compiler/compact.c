@@ -26,17 +26,23 @@ static char binary_operator(LcOp op)
 }
 
 // Visit the entire source, including procedures which are never called.
-static bool validate(const LcProgram *program, const char *filename, FILE *errors)
+static bool validate(const LcProgram *program, const char *filename, FILE *errors, bool q8)
 {
     for (int i = 1; i <= program->node_count; ++i) {
         const LcNode *node = &program->nodes[i];
         switch (node->op) {
         case LC_NUMBER:
-            if (node->number >= -32767 && node->number <= 32767 &&
+            if (node->number >= (q8 ? -32768L : -32767L) && node->number <= 32767 &&
                 (long)node->number == node->number) break;
-            fprintf(errors, "%s:%u:%u: compact C89 requires an exact integer from -32767 to 32767\n",
-                    filename, node->line, node->column);
+            /* The lexer can represent a signed literal as unary minus applied
+             * to its magnitude. The emitter folds this particular boundary. */
+            if (q8 && node->number == 32768 && i > 1 &&
+                program->nodes[i - 1].op == LC_NEG && program->nodes[i - 1].first == i)
+                break;
+            fprintf(errors, "%s:%u:%u: compact C89 requires an exact integer from %ld to 32767\n",
+                    filename, node->line, node->column, q8 ? -32768L : -32767L);
             return false;
+        case LC_Q8_MUL:
         case LC_INI_FIELD: case LC_INI_PUT:
         case LC_HEX_ENCODE_READ: case LC_HEX_ENCODE_PUT:
         case LC_JSON_FIELD: case LC_JSON_PUT: case LC_JSON_TOKENS:
@@ -97,6 +103,11 @@ static int temporary_count(const LcProgram *program, int id)
 static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs_value)
 {
     const LcNode *node = &e->program->nodes[id];
+    if (node->op == LC_NEG && e->program->nodes[node->first].op == LC_NUMBER &&
+        e->program->nodes[node->first].number == 32768) {
+        start(e, "v[%d] = c_num(-32768L);\n", slot);
+        return;
+    }
     int next_slot = slot;
     for (int a = node->first; a; a = e->program->nodes[a].next)
         expression(e, a, next_slot++, loop, true);
@@ -117,6 +128,9 @@ static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs
         fputs("c_num(", e->out);
         repeat_value(e->out, loop);
         fputc(')', e->out);
+        break;
+    case LC_Q8_MUL:
+        fprintf(e->out, "c_num(cl_q8_mul_sat((cl_i16)c_integer(v[%d]), (cl_i16)c_integer(v[%d])))", slot, slot + 1);
         break;
     case LC_INI_FIELD: case LC_INI_PUT:
         fprintf(e->out, "c_num(%s(c_integer(v[%d]), c_integer(v[%d])))",
@@ -240,7 +254,11 @@ static void signature(CompactEmitter *e, int index)
 
 bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, FILE *errors)
 {
-    if (!validate(program, filename, errors)) return false;
+    bool q8 = false;
+    for (int i = 1; i <= program->node_count; ++i)
+        if (program->nodes[i].op == LC_Q8_MUL) q8 = true;
+    if (!validate(program, filename, errors, q8)) return false;
+    if (q8) fputs("#define C_Q8_PROFILE 1\n#include <crisp/q8.h>\n", out);
     if (fwrite(lc_compact_runtime, 1, sizeof lc_compact_runtime, out) != sizeof lc_compact_runtime)
         return false;
     for (int i = 1; i <= program->node_count; ++i) {
