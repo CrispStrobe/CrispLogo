@@ -12,6 +12,7 @@ on:
       - 'third_party/**'
       # The host job compares the freshly packaged sources with this ZIP.
       - 'docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip'
+      - 'docs/qualification/receipts/2026-12-05-interpreted-parcel/parcel-linux-x86_64.zip'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths:
@@ -22,6 +23,7 @@ on:
       - 'third_party/**'
       # The host job compares the freshly packaged sources with this ZIP.
       - 'docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip'
+      - 'docs/qualification/receipts/2026-12-05-interpreted-parcel/parcel-linux-x86_64.zip'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event.action == 'labeled' && format('label-{0}', github.event.label.name) || github.event_name }}
@@ -87,6 +89,14 @@ jobs:
 
       - name: Verify minimal Linux host packaging
         run: python3 tests/test_package_host.py --binary build-host/logo -v
+
+      - name: Reproduce and play the interpreted Parcel download
+        env:
+          PARCEL_HOST_URL: https://raw.githubusercontent.com/CrispStrobe/CrispLogo/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/pico-logo-linux-x86_64.tar.gz
+        run: |
+          curl --fail --location --retry 3 --silent --show-error "$PARCEL_HOST_URL" --output "$RUNNER_TEMP/parcel-host.tar.gz"
+          python3 tests/test_package_parcel.py --runtime "$RUNNER_TEMP/parcel-host.tar.gz" -v
+          python3 scripts/package_parcel.py verify docs/qualification/receipts/2026-12-05-interpreted-parcel/parcel-linux-x86_64.zip
 
       - name: Package the tested host interpreter
         run: |

@@ -27,6 +27,8 @@ repeat 220 [forward repcount right 88]
 
 ## Run Logo from a shell
 
+To play **Parcel** on Linux x86-64, [download the interpreted game](docs/qualification/receipts/2026-12-05-interpreted-parcel/README.md), extract it and run `./play`. The ZIP includes its interpreter. Edit `parcel.lgo` in the extracted directory to change the next game.
+
 On Linux x86-64, you can [download and run a compiled Logo example](docs/qualification/receipts/2026-12-05-compact-linux/README.md) with no compiler or Logo installation.
 
 The Linux host build uses Clang, CMake, Ninja and Python 3. Run these commands from the repository root.
