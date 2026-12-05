@@ -232,6 +232,28 @@ test('bounded supplied input, overlong-line refusal, and reset', async t => {
   assert.equal(c.stdout, 'new\n');
 });
 
+test('READWORD enforces the atom limit in bytes and preserves the next line', async t => {
+  const h = await host(t);
+  const maximum = 'é'.repeat(127) + 'x';
+  const accepted = h.run('print readword\nprint word? readword\nprint list? readword\n', maximum + '\r\n\n');
+  assert.equal(accepted.result.status, 0);
+  assert.equal(accepted.stdout, maximum + '\ntrue\ntrue\n');
+  assert.equal(accepted.stderr, '');
+
+  for (const word of ['é'.repeat(128), 'x'.repeat(257), 'x'.repeat(1023)]) {
+    const failed = h.run('print "before\nprint readword\nprint "after\n', word);
+    assert.equal(failed.result.status, 1);
+    assert.equal(failed.result.inputLimit, false);
+    assert.equal(failed.stdout, 'before\n');
+    assert.equal(failed.stderr, '<browser>:2: READWORD input exceeds 255 bytes\n');
+  }
+
+  const caught = h.run('catch "error [print readword]\nprint readword\n', 'x'.repeat(256) + '\r\nnext');
+  assert.equal(caught.result.status, 0);
+  assert.equal(caught.stdout, 'next\n');
+  assert.equal(caught.stderr, '');
+});
+
 test('console-byte budget is independent of turtle delivery', async t => {
   const h = await host(t, {outputBytes: 10, maxPolls: 0, maxElapsedMs: 0});
   const result = h.run('forever [type "abcdefghij]\n');
