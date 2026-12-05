@@ -1669,6 +1669,7 @@ static int network_stream_read_line(LogoStream *stream, char *buffer, size_t siz
     }
 
     buffer[pos] = '\0';
+    stream->line_continues = pos > 0 && pos == size - 1;
     return (int)pos;
 }
 

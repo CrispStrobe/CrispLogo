@@ -101,12 +101,18 @@ static int lfs_stream_read_line(LogoStream *stream, char *buffer, size_t size)
         ctx->read_pos++;
         if (ch == '\n' || ch == '\r')
         {
+            // All reads seek to read_pos. Advance it past LF only for CRLF.
+            if (ch == '\r' && lfs_file_read(g_lfs, &ctx->file, &ch, 1) == 1 && ch == '\n')
+            {
+                ctx->read_pos++;
+            }
             line_ended = true;
             break;
         }
         buffer[total++] = ch;
     }
     buffer[total] = '\0';
+    stream->line_continues = total > 0 && total == size - 1;
     return (total > 0 || line_ended) ? (int)total : -1;
 }
 

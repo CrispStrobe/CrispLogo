@@ -75,6 +75,9 @@ extern "C"
         void *context;                      // Implementation-specific data
         char name[LOGO_STREAM_NAME_MAX];    // Pathname for files, device name for console
         bool is_open;
+        // Set by read_line when its buffer filled before consuming the line ending.
+        // The continuation may contain more data, just the line ending, or reach EOF.
+        bool line_continues;
         bool write_error;                   // Set if a write operation failed (partial write)
         bool disk_full;                     // Set when write_error was specifically out-of-space
     };

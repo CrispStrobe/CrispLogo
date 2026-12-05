@@ -573,16 +573,20 @@ int main(void) {
                     + b'q' * 255 + b'\nQ\nfalse\n5\nfinal\nF\ntrue\n0\n')
         self.differential(source, expected, stdin=data)
 
-    def test_readword_refuses_nul_and_oversize_input_at_the_reporter(self):
+    def test_readword_reports_oversize_input_in_interpreted_and_generated_programs(self):
+        source = 'print "ready\nprint rw\n'
+        result, oracle = self.differential(source, b"ready\n", status=1, stdin=b'a' * 256)
+        cause = "READWORD input exceeds 255 bytes"
+        self.assertEqual(result.stderr, f"{self.source}:2:7: {cause}\n".encode())
+        self.assertEqual(oracle.stderr, f"{self.source}:2: {cause}\n".encode())
+
+    def test_compiled_readword_refuses_nul_at_the_reporter(self):
         self.source.write_text('print "ready\nprint rw\n')
         app = self.moved / "read"
         self.build(self.generate(), app)
-        for data, cause in ((b'a\x00b\n', "READWORD input contains a NUL byte"),
-                            (b'a' * 256, "READWORD input exceeds 255 bytes")):
-            with self.subTest(cause=cause):
-                result = execute([app], self.moved, stdin=data)
-                self.assertEqual((result.returncode, result.stdout), (1, b"ready\n"))
-                self.assertEqual(result.stderr, f"{self.source}:2:7: {cause}\n".encode())
+        result = execute([app], self.moved, stdin=b'a\x00b\n')
+        self.assertEqual((result.returncode, result.stdout), (1, b"ready\n"))
+        self.assertEqual(result.stderr, f"{self.source}:2:7: READWORD input contains a NUL byte\n".encode())
 
     def test_readword_prompt_is_visible_before_sending_reply(self):
         import asyncio

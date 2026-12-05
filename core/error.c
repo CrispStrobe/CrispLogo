@@ -82,6 +82,7 @@ static const char *error_templates[] = {
     [ERR_BACKUP_INVALID] = "Backup file is not valid for this device",
     [ERR_UNCLOSED_BRACKET] = "[ without ]",
     [ERR_SOURCE_LINE_TOO_LONG] = "Source line too long",
+    [ERR_READWORD_TOO_LONG] = "READWORD input exceeds 255 bytes",
 };
 
 #define NUM_ERRORS (sizeof(error_templates) / sizeof(error_templates[0]))

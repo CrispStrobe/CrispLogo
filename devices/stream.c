@@ -25,6 +25,7 @@ void logo_stream_init(LogoStream *stream, LogoStreamType type,
     stream->ops = ops;
     stream->context = context;
     stream->is_open = true;
+    stream->line_continues = false;
     stream->write_error = false;
     stream->disk_full = false;
 
@@ -70,6 +71,10 @@ int logo_stream_read_chars(LogoStream *stream, char *buffer, int count)
 
 int logo_stream_read_line(LogoStream *stream, char *buffer, size_t size)
 {
+    if (stream)
+    {
+        stream->line_continues = false;
+    }
     if (!stream || !stream->is_open || !stream->ops || !stream->ops->read_line)
     {
         return -1;

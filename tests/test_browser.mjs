@@ -104,6 +104,12 @@ async function exercise({mode, limits = {}}) {
       const result = await pending;
       observations.push({result, stdout: text('stdout')});
       check(result.status === 'ok' && text('stdout') === 'original\n', 'run must capture supplied input');
+      const maxWord = 'x'.repeat(255);
+      const maximum = await run('print readword\n', maxWord);
+      check(maximum.result.status === 'ok' && maximum.stdout === maxWord + '\n', 'READWORD must retain all 255 bytes');
+      const oversized = await run('print "before\nprint readword\nprint "after\n', maxWord + 'x\n');
+      check(oversized.result.status === 'error' && oversized.stdout === 'before\n' &&
+        oversized.stderr === '<browser>:2: READWORD input exceeds 255 bytes\n', 'oversized READWORD must fail on its source line');
       check((await run('print readword\n', 'new\n')).stdout === 'new\n', 'input must reset');
       check((await run('open "record\n')).result.status === 'error', 'storage must be absent');
       check((await run('print file? "record\n')).stdout === 'false\n', 'storage must remain absent in next run');

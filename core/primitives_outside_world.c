@@ -289,8 +289,22 @@ static Result prim_readword(Evaluator *eval, int argc, Value *args)
         len--;
     }
 
-    // Return as a single word (even if empty)
-    Node word = mem_atom(buffer, len);
+    // The interned word's length occupies one byte. On chunked streams,
+    // consume the remainder so a caught error leaves the next line ready.
+    if (len > UINT8_MAX)
+    {
+        while (io->reader->line_continues)
+        {
+            if (logo_io_check_user_interrupt(io)) return result_error(ERR_STOPPED);
+            int next = logo_io_read_line(io, buffer, sizeof(buffer));
+            if (next == LOGO_STREAM_INTERRUPTED) return result_error(ERR_STOPPED);
+            if (next < 0) break;
+        }
+        return result_error(ERR_READWORD_TOO_LONG);
+    }
+
+    Node word = mem_atom(buffer, (size_t)len);
+    if (mem_is_nil(word)) return result_error(ERR_OUT_OF_SPACE);
     return result_ok(value_word(word));
 }
 
