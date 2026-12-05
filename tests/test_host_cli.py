@@ -234,6 +234,60 @@ print :x
                 source_eof = 'catch "error [print rw]\nprint list? readword\n'
                 self.success(self.run_with_reader(source_eof, b"x" * 2046, file_input), "true\n")
 
+    def test_nul_in_text_input_fails_at_the_read_without_printing_a_prefix(self):
+        for reader in ("readword", "readlist"):
+            for file_input in (False, True):
+                with self.subTest(reader=reader, file_input=file_input):
+                    source = f'print "ready\nprint {reader}\nprint "unexpected\n'
+                    result = self.run_with_reader(source, b"x\x00y\nnext\n", file_input)
+                    self.failure(result, stdout=b"ready\n")
+                    line = 4 if file_input else 2
+                    self.assertIn(f"program.logo:{line}: NUL byte in text input".encode(), result.stderr)
+
+    def test_caught_nul_consumes_one_line_and_preserves_the_following_input(self):
+        for reader in ("rw", "rl"):
+            for file_input in (False, True):
+                for bad_line in (b"x\x00y\n", b"\x00" + b"a" * 3075 + b"\r\n", b"tail\x00"):
+                    with self.subTest(reader=reader, file_input=file_input, line_bytes=len(bad_line)):
+                        source = f'catch "error [print {reader}]\nprint first error\n'
+                        expected = "75\n"
+                        if file_input:
+                            source += 'print readpos\n'
+                            expected += f"{len(bad_line)}\n"
+                        data = bad_line
+                        if bad_line.endswith(b"\n"):
+                            data += b"next\n\r\n"
+                            source += 'print readword\nprint word? readword\n'
+                            expected += "next\ntrue\n"
+                        source += 'print list? readword\n'
+                        self.success(self.run_with_reader(source, data, file_input), expected + "true\n")
+
+    def test_character_readers_can_consume_nul_at_the_file_cursor(self):
+        source = 'print count readchar\nprint readpos\nprint count readchars 2\nprint readpos\nprint readword\n'
+        self.success(self.run_with_reader(source, b"\x00a\x00next\n", True), "1\n1\n2\n3\nnext\n")
+
+    def test_load_and_pofile_reject_nul_and_close_the_file(self):
+        data = b'print 21\nprint 42\x00 ignored\nprint 99\n'
+        self.write_source(data, "bad.logo")
+        for command, first_line in (("load", "21"), ("pofile", "print 21")):
+            with self.subTest(command=command):
+                source = (f'catch "error [{command} "bad.logo]\n'
+                          'print first error\nopen "bad.logo\nclose "bad.logo\nprint 7\n')
+                self.success(self.run_logo("--eval", source), f"{first_line}\n75\n7\n")
+
+    def test_repl_nul_abandons_the_current_input_and_resumes(self):
+        for start, bad_line in ((b"", b"print 99"), (b"to p\n", b"print 99"),
+                                (b"repeat 1 [\n", b"print 99]")):
+            with self.subTest(start=start):
+                # A partially read replacement must leave the old procedure callable.
+                data = (b"to p\nprint 21\nend\n" + start + bad_line
+                        + b"\x00ignored\n" + b"p\nprint 7\n")
+                result = self.run_logo(source=data)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stderr, b"")
+                self.assertTrue(result.stdout.endswith(b"p defined\nNUL byte in text input\n21\n7\n"),
+                                result.stdout)
+
     def test_stdin_batch_never_uses_source_as_program_input(self):
         result = self.run_logo("--batch", source="print readword\nprint 17\n")
         # READWORD at EOF returns an empty list. It must not read the next
