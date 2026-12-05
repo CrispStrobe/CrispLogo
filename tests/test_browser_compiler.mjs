@@ -24,7 +24,8 @@ const cases = [
 ];
 const expected = [];
 const computedLists = {profile: 'js', filename: 'computed-lists.lgo', path: './fixtures/compiler/computed-lists.lgo'};
-cases.push(computedLists);
+const parcel = {profile: 'js', filename: 'parcel.lgo', path: '../logo/games/parcel'};
+cases.push(computedLists, parcel);
 const work = await mkdtemp(join(tmpdir(), 'logo-browser-compiler-'));
 try {
     for (const testCase of cases) {
@@ -97,6 +98,7 @@ try {
     assert.match(denied.error || '', /wasm|webassembly|content security policy/i, 'removing wasm-unsafe-eval must block compilation');
     process.stdout.write(JSON.stringify({engine: values.engine, version: browser.version(),
         computedListsJsSha256: expected[cases.indexOf(computedLists)],
+        parcelJsSha256: expected[cases.indexOf(parcel)],
         c89Sha256: expected[0], c99Sha256: expected[1], starsC99Sha256: expected[2], jsSha256: expected[3], squaresJsSha256: expected[4],
         authoredDiagnostic: allowed.value.compilerError,
         blockedWithoutWasmPermission: true}) + '\n');

@@ -283,6 +283,22 @@ test('READWORD distinguishes blank lines, byte words, and EOF on a reused module
   assert.deepEqual(observe(runLogo), {status: 0, diagnostics: [], events: [], output: 'false\n0\n\n'.repeat(4)});
 });
 
+test('numbers read at runtime follow the interpreter at binary32 rounding boundaries', async t => {
+  const inputs = ['1.000000059604644775390625', '1.0000000596046447753906250001',
+    '+1.E-2', '.5', '1N45', '1n2147483648', '1e', '+.', '1n-3'];
+  const source = 'repeat ' + inputs.length + ' [make "v rw print number? :v ' +
+    'if number? :v [print equal? sum :v 0 1 print sum :v 0]]\n';
+  const stdin = inputs.join('\n');
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'numeric.lgo'), source);
+  const native = processResult(oracle, ['numeric.lgo'], {cwd, input: stdin});
+  assert.deepEqual([native.status, native.stderr], [0, '']);
+  // The two nearby decimals print alike with six digits but compare differently.
+  assert.ok(native.stdout.startsWith('true\ntrue\n1\ntrue\nfalse\n1\n'));
+  const run = observe(await application(t, source), {readByte: byteReader(Buffer.from(stdin))});
+  assert.deepEqual([run.status, run.diagnostics, run.output], [0, [], native.stdout]);
+});
+
 test('READWORD checks the input limit, invalid bytes and Stop at the authored reporter', async t => {
   const runLogo = await application(t, 'to receive\n  print ReAdWoRd\nend\nreceive\n');
   const max = 'a'.repeat(255);
