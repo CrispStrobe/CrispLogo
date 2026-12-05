@@ -64,7 +64,8 @@ The standalone browser qualification builds this compiler with the repository’
 pinned Emscripten 4.0.23. To check a browser locally with Playwright installed,
 run `node tests/test_browser_compiler.mjs --engine firefox` from the same
 directory as the build commands. The check serves the four compiler files from
-loopback, compares C89 and C99 output against native `logoc`, and verifies the
+loopback, compares the compact console, square and seeded stars against native
+`logoc`, and verifies the
 source position of a bad edit. It also repeats compilation with WebAssembly
 explicitly denied by the response policy.
 
@@ -116,11 +117,20 @@ package with pinned build inputs and notices each need separate qualification.
 | Literal lists | Empty and nested lists are immutable values. In a procedure, a literal list may span physical lines. They can be passed, returned, stored in variables, printed and compared structurally. Within a list, `007`, `:name` and `"word` retain their exact spelling. |
 | Computed lists | `LIST` retains each input as one element. `SENTENCE` (alias `SE`) splices each list input one level. Both take two inputs by default and zero through sixteen in parentheses. Inputs evaluate in order. Numeric inputs become words in their printed Logo spelling. |
 | Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus within the limits below, grouped expressions and `REPCOUNT`. |
+| Random values | One-input `RANDOM n` draws from the host until `RERANDOM` selects seed zero or `(rerandom seed)` selects an explicit seed. Each run owns its PCG32 state. The finite bound must be at least 1 and fit a signed integer before truncation. |
 | Predicates and counts | `EQUAL?`, `NOTEQUAL?`, `EMPTY?`, `LIST?`, `WORD?` and `NUMBER?` also accept the corresponding names ending in `P`. `COUNT` counts immediate list elements or the characters of a word. A number is counted using its printed Logo spelling. |
 | Indexing | `ITEM index object` selects a one-based list element or one character of a word. Nested lists and the spelling of words such as `003` survive selection. A numeric object supplies its printed spelling. The interpreter truncates a representable fractional index toward zero. |
 | Input and words | `READWORD/RW` reads one line. A blank line returns an empty word, while EOF before any input returns an empty list. `LOWERCASE` folds ASCII capitals. `MEMBER?/MEMBERP` tests list elements or a case-insensitive substring of a word. `NOT` negates a Logo boolean. |
 | Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, `IF`, `IFELSE` and `REPEAT` with literal instruction blocks. Only the selected arm of `IFELSE` executes. Nested loops and calls preserve the current repeat counter. |
 | Turtle | `FORWARD/FD`, `BACK/BK`, `RIGHT/RT`, `LEFT/LT`, `PENUP/PU`, `PENDOWN/PD`, `CLEARSCREEN/CS`, `HIDETURTLE/HT` and `SHOWTURTLE/ST`. The turtle starts visible at the origin, heading north, pen down. Clearing removes strokes, homes the turtle and preserves pen and visibility. |
+
+`FULLSCREEN/FS`, `WINDOW` and `WRAP` report mode changes to the host.
+`SETPOS` consumes the first two numbers in a list and draws from the previous
+position if the pen is down. `SETBACKGROUND/SETBG` and `SETPENCOLOR/SETPC`
+select palette indices. Window motion uses unbounded screen coordinates
+within the runtime's numeric limits. After `WRAP`, a move reports an error at
+its Logo instruction until `WINDOW` is selected again. Crossing an edge in wrap
+mode needs a viewport and a renderer that can split the stroke at the boundary.
 
 A procedure has a `TO` title, a body and a separate `END` line. An open
 square bracket in the body continues the instruction across physical lines.
@@ -158,7 +168,7 @@ requesting the conversion.
 
 ## Shipped example coverage
 
-Three of the eleven programs in the reviewed ZIP compile unchanged.
+Four of the eleven programs in the reviewed ZIP compile unchanged.
 `games/parcel` prompts for four shelf assignments and reports the totals.
 `samples/hello` prints `Hello from Pico Logo`. `samples/square` draws four
 80-unit edges and prints `Square complete`. Compile the shipped drawing
@@ -175,7 +185,25 @@ The SVG host writes the picture to stdout and the Logo message to stderr.
 The [square acceptance and example audit](qualification/2026-12-04-compiler-square.md)
 record the ordered strokes and final pose. The [parcel qualification](qualification/2026-12-04-compiler-parcel.md)
 runs the original weight-loop excerpt. The [whole-game receipt](qualification/2026-12-04-compiled-parcel-game.md)
-includes the current archive audit and four complete input/output transcripts.
+includes four complete input/output transcripts. The [stars receipt](qualification/2026-12-05-compiled-stars.md)
+includes the latest archive audit and the seeded drawing. The archived file
+defines `stars` and sets the Logo variable `startup`. To render it, append an
+explicit seed and call after the archived bytes:
+
+```sh
+unzip -p docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip samples/stars > stars.lgo
+printf '\n(rerandom 42)\nstars\n' >> stars.lgo
+build-host/logoc stars.lgo -o stars.c
+clang -std=c99 -O2 -DLOGO_NO_MAIN -include stars.c examples/compiler/svg_host.c -lm -o stars
+./stars > stars.svg
+```
+
+The SVG adapter uses the board's indexed RGB palette once a program explicitly
+selects a pen or background colour. It stores each line's pen index and resolves
+background slot 255 when writing the final image. The earlier monochrome examples
+still render with black strokes on a transparent background. For distribution,
+the palette uses the [Tailwind MIT notice](../third_party/tailwindcss/LICENSE).
+Generated C that uses `RERANDOM` contains the [PCG MIT notice](../third_party/pcg/LICENSE-MIT.txt).
 Repeat the inventory with `python3 scripts/audit_compiler_examples.py`.
 
 ```logo
@@ -210,7 +238,8 @@ using designated fields. Each call starts with fresh variable and turtle state.
 | `cancelled` | Optional cooperative poll at entry, before a procedure call and on each loop iteration, including empty bodies. Return true to stop the whole run. |
 | `diagnostic` | Receive file, line, byte column and message for execution failures and cancellation. |
 | `read_byte` | Optional synchronous input callback. Return a byte (0–255), `LOGO_INPUT_EOF`, `LOGO_INPUT_ERROR` or `LOGO_INPUT_STOP`. Omitting the callback supplies EOF. |
-| `turtle` | Receive `LOGO_LINE`, `LOGO_POSE` and `LOGO_CLEAR` events with coordinates, heading, pen state and visibility. A clear discards previous strokes. Two following poses home the turtle, first its position, then its heading. Return false to reject a drawing event. |
+| `random_u32` | Optional source of a 32-bit device draw for unseeded `RANDOM`. Without it, an unseeded draw reports a positioned error. |
+| `turtle` | Receive lines, poses, clears, fullscreen/window/wrap transitions and pen/background selections. Events carry coordinates, accumulated heading, visibility, pen state and both palette indices. A clear discards previous strokes. Two following poses home the turtle, first its position, then its heading. Return false to reject a drawing event. |
 
 `logo_run` returns 0 on completion, 1 on execution or host failure and 2 on
 host cancellation. Logo `STOP` returns from the current procedure. Host
@@ -446,15 +475,14 @@ the same origin and tolerance as the browser harness. Console and turtle
 capabilities should remain independently selectable. A useful subsequent
 fixture prompts for a length and draws multiple squares from that input.
 
-## Next shipped-program acceptance
+## Next drawing acceptance
 
-After the [complete parcel game](qualification/2026-12-04-compiled-parcel-game.md),
-the smallest remaining reviewed sample is `samples/stars`. Its first diagnostic
-is `FS` at 2:6. Add display modes and palette state, absolute positioning and
-seeded one-input `RANDOM`. The file defines `stars` and assigns `[stars]` to
-`startup`. Invoke the definition explicitly in the first replay and separately
-qualify any automatic startup behavior. Compare 50 stars, 250 drawn edges,
-pen-up repositioning and color changes against the interpreter.
+The [seeded stars replay](qualification/2026-12-05-compiled-stars.md) covers motion in window mode
+and the final switch to wrap. The next drawing task is movement across a
+viewport boundary. Specify its dimensions in the host contract, then compare
+horizontal, vertical and corner crossings with the interpreter on a device
+that implements wrapping. Check that pen-up moves leave no line, pen-down
+crossings split at the edges, and the final pose has the wrapped coordinates.
 
 Use the same [predicate fixture](../tests/fixtures/compiler/predicates.lgo),
 [dynamic-scope fixture](../tests/fixtures/compiler/semantics.lgo) and

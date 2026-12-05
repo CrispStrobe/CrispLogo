@@ -148,6 +148,7 @@ static const Builtin builtins[] = {
     {"sum", LC_ADD, 2, false}, {"difference", LC_SUB, 2, false},
     {"product", LC_MUL, 2, false}, {"quotient", LC_DIV, 2, false},
     {"repcount", LC_REPCOUNT, 0, false},
+    {"random", LC_RANDOM, 1, false}, {"rerandom", LC_RERANDOM, 0, true},
     {"equalp", LC_EQ, 2, false}, {"equal?", LC_EQ, 2, false},
     {"notequalp", LC_NE, 2, false}, {"notequal?", LC_NE, 2, false},
     {"emptyp", LC_EMPTY_P, 1, false}, {"empty?", LC_EMPTY_P, 1, false},
@@ -173,6 +174,11 @@ static const Builtin builtins[] = {
     {"left", LC_LEFT, 1, true}, {"lt", LC_LEFT, 1, true},
     {"penup", LC_PENUP, 0, true}, {"pu", LC_PENUP, 0, true},
     {"pendown", LC_PENDOWN, 0, true}, {"pd", LC_PENDOWN, 0, true},
+    {"setpos", LC_SETPOS, 1, true},
+    {"setpencolor", LC_SETPC, 1, true}, {"setpc", LC_SETPC, 1, true},
+    {"setbackground", LC_SETBG, 1, true}, {"setbg", LC_SETBG, 1, true},
+    {"fullscreen", LC_FULLSCREEN, 0, true}, {"fs", LC_FULLSCREEN, 0, true},
+    {"window", LC_WINDOW, 0, true}, {"wrap", LC_WRAP, 0, true},
     {"clearscreen", LC_CLEARSCREEN, 0, true}, {"cs", LC_CLEARSCREEN, 0, true},
     {"hideturtle", LC_HIDETURTLE, 0, true}, {"ht", LC_HIDETURTLE, 0, true},
     {"showturtle", LC_SHOWTURTLE, 0, true}, {"st", LC_SHOWTURTLE, 0, true}
@@ -189,7 +195,7 @@ static const Builtin *lookup(Token token)
 static int expression(Parser *p, int min_precedence, unsigned depth, bool tail);
 static int statements(Parser *p, bool in_block, unsigned depth);
 
-typedef enum { COMMAND, REPORTER, PAREN_LIST_REPORTER } CallForm;
+typedef enum { COMMAND, REPORTER, PAREN_COMMAND, PAREN_REPORTER } CallForm;
 
 // 'tail' is propagated only to the first primary of an OUTPUT input. The
 // evaluator can reuse a self-call's frame there before it sees a following
@@ -202,7 +208,7 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
     LcOp op;
     const Builtin *builtin = lookup(token);
     if (builtin) {
-        bool command = form == COMMAND;
+        bool command = form == COMMAND || form == PAREN_COMMAND;
         if (command != builtin->command)
             fail_at(p, token, command ? "expected a command" : "expected a reporter");
         op = builtin->op;
@@ -221,11 +227,14 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
     int index = add_node(p, token, op);
     LcNode *node = &p->program->nodes[index];
     node->proc = callee;
-    node->stages_list_inputs = form == PAREN_LIST_REPORTER && p->proc >= 0;
+    bool explicit_arity = form == PAREN_REPORTER || form == PAREN_COMMAND;
+    node->stages_inputs = explicit_arity && p->proc >= 0;
     // These reporters include the authored spelling in their type diagnostics.
     bool diagnostic_spelling = op == LC_COUNT || op == LC_EMPTY_P || op == LC_ITEM ||
                                op == LC_IF || op == LC_IFELSE || op == LC_NOT ||
-                               op == LC_LOWERCASE || op == LC_MEMBER_P;
+                               op == LC_LOWERCASE || op == LC_MEMBER_P ||
+                               op == LC_RANDOM || op == LC_RERANDOM || op == LC_SETPOS ||
+                               op == LC_SETPC || op == LC_SETBG;
     copy_text(p, token, 0, !diagnostic_spelling, node->text);
     advance(p);
     if ((op == LC_STOP || op == LC_OUTPUT) && p->proc < 0)
@@ -237,10 +246,13 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         advance(p);
     }
     int *next = &node->first;
-    for (int i = 0; form == PAREN_LIST_REPORTER ? p->token.type != TOKEN_RIGHT_PAREN : i < arity; ++i) {
-        if (form == PAREN_LIST_REPORTER) {
+    int i = 0;
+    for (; explicit_arity ? p->token.type != TOKEN_RIGHT_PAREN : i < arity; ++i) {
+        if (explicit_arity) {
             if (p->token.type == TOKEN_EOF || p->token.type == TOKEN_RIGHT_BRACKET)
                 fail_at(p, p->token, "expected closing parenthesis on this line");
+            if ((op == LC_RANDOM || op == LC_RERANDOM) && i == 1)
+                fail_at(p, p->token, "too many inputs to parenthesized random primitive");
             if (i == MAX_PRIM_ARGS)
                 fail_at(p, p->token, "too many inputs to parenthesized list reporter");
         }
@@ -248,6 +260,8 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         *next = input;
         next = &p->program->nodes[input].next;
     }
+    if (op == LC_RANDOM && i == 0)
+        fail_at(p, token, "RANDOM needs one input");
     if (op == LC_IF || op == LC_IFELSE || op == LC_REPEAT) {
         if (p->token.type != TOKEN_LEFT_BRACKET)
             fail_at(p, p->token, "expected a literal instruction block");
@@ -316,8 +330,9 @@ static int primary(Parser *p, unsigned depth, bool tail)
             const Builtin *builtin = lookup(p->token);
             const Primitive *prim = primitive_find_n(p->token.start, p->token.length);
             LcOp op;
-            if (builtin && (builtin->op == LC_MAKE_LIST || builtin->op == LC_SENTENCE))
-                inner = call(p, PAREN_LIST_REPORTER, depth + 1, false);
+            if (builtin && (builtin->op == LC_MAKE_LIST || builtin->op == LC_SENTENCE ||
+                            builtin->op == LC_RANDOM))
+                inner = call(p, PAREN_REPORTER, depth + 1, false);
             else if (prim && (prim->default_args != 0 ||
                               !infix(lexer_peek_token(&p->lexer).type, &op)))
                 fail_at(p, p->token, "parenthesized primitive calls are outside the compiler pilot");
@@ -400,9 +415,17 @@ static int statements(Parser *p, bool in_block, unsigned depth)
     check_depth(p, depth);
     int head = 0, *next = &head;
     while (p->token.type != TOKEN_EOF && p->token.type != TOKEN_RIGHT_BRACKET) {
-        if (p->token.type != TOKEN_WORD)
-            fail_at(p, p->token, "expected a command in the compiler subset");
-        *next = call(p, COMMAND, depth, false);
+        if (p->token.type == TOKEN_LEFT_PAREN) {
+            advance(p);
+            if (!keyword(p->token, "rerandom"))
+                fail_at(p, p->token, "parenthesized command is outside the compiler pilot");
+            *next = call(p, PAREN_COMMAND, depth, false);
+            advance(p);  // call stopped at the closing parenthesis
+        } else {
+            if (p->token.type != TOKEN_WORD)
+                fail_at(p, p->token, "expected a command in the compiler subset");
+            *next = call(p, COMMAND, depth, false);
+        }
         next = &p->program->nodes[*next].next;
     }
     if (in_block) {

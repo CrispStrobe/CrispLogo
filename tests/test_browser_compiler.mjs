@@ -17,14 +17,15 @@ const wasmDir = resolve(process.env.LOGOC_WASM_DIR || 'build-logoc-wasm');
 const compiler = resolve(process.env.LOGOC_NATIVE || 'build-host/logoc');
 const cases = [
     {profile: 'c89', filename: 'compact-console.lgo', path: './fixtures/compiler/compact-console.lgo'},
-    {profile: 'c99', filename: 'square.lgo', path: '../web/examples/square.lgo'}
+    {profile: 'c99', filename: 'square.lgo', path: '../web/examples/square.lgo'},
+    {profile: 'c99', filename: 'stars.lgo', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'}
 ];
 const expected = [];
 const work = await mkdtemp(join(tmpdir(), 'logo-browser-compiler-'));
 try {
     for (const testCase of cases) {
         const path = new URL(testCase.path, import.meta.url);
-        testCase.source = await readFile(path, 'utf8');
+        testCase.source = await readFile(path, 'utf8') + (testCase.invocation || '');
         // Use the same authored filename on both hosts.
         await writeFile(join(work, testCase.filename), testCase.source);
         execFileSync(compiler, ['--target', testCase.profile, testCase.filename, '-o', 'program.c'], {cwd: work});
@@ -91,7 +92,8 @@ try {
     const denied = await run('denied');
     assert.match(denied.error || '', /wasm|webassembly|content security policy/i, 'removing wasm-unsafe-eval must block compilation');
     process.stdout.write(JSON.stringify({engine: values.engine, version: browser.version(),
-        c89Sha256: expected[0], c99Sha256: expected[1], authoredDiagnostic: allowed.value.compilerError,
+        c89Sha256: expected[0], c99Sha256: expected[1], starsC99Sha256: expected[2],
+        authoredDiagnostic: allowed.value.compilerError,
         blockedWithoutWasmPermission: true}) + '\n');
 } finally {
     await browser.close();

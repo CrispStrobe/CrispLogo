@@ -17,7 +17,7 @@ source locations. The production file interpreter supplies the language oracle.
 
 The [macOS and Linux ARM64 desktop runs](qualification/2026-12-04-desktop-arm64.md) are complete. The offline Pico 2 task can start with the reviewed hello fixture on main.
 The compact profile has its own [executed console fixtures](qualification/2026-12-04-compact.md). Bring in the qualified parcel source when a task
-first needs byte input or computed lists. Continue language coverage in CL11.
+first needs byte input or computed lists. The [stars receipt](qualification/2026-12-05-compiled-stars.md) adds seeded drawing to CL11. Wrap-mode motion across viewport edges is the next drawing case.
 The unchecked items below are open. Close a task by linking its receipt here.
 
 ### Evidence for each claimed result

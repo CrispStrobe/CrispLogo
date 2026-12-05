@@ -19,7 +19,8 @@ typedef enum {
     LC_FORWARD, LC_BACK, LC_RIGHT, LC_LEFT, LC_PENUP, LC_PENDOWN, LC_LIST,
     LC_CLEARSCREEN, LC_HIDETURTLE, LC_SHOWTURTLE, LC_LOCALMAKE,
     LC_NE, LC_EMPTY_P, LC_LIST_P, LC_WORD_P, LC_NUMBER_P, LC_COUNT, LC_ITEM,
-    LC_MAKE_LIST, LC_SENTENCE, LC_READWORD, LC_LOWERCASE, LC_NOT, LC_MEMBER_P, LC_IFELSE
+    LC_MAKE_LIST, LC_SENTENCE, LC_READWORD, LC_LOWERCASE, LC_NOT, LC_MEMBER_P, LC_IFELSE,
+    LC_RANDOM, LC_RERANDOM, LC_SETPOS, LC_SETPC, LC_SETBG, LC_FULLSCREEN, LC_WINDOW, LC_WRAP
 } LcOp;
 
 typedef struct {
@@ -28,7 +29,7 @@ typedef struct {
     int first, next;                   // first operand/list item and next sibling (0 = none)
     int body, else_body;               // first statements in literal control-flow blocks
     int proc;                          // callee index for LC_CALL
-    bool stages_list_inputs;           // explicit-arity list call inside a stored procedure
+    bool stages_inputs;           // explicit-arity primitive call inside a stored procedure
     float number;
     char text[LC_MAX_TEXT];            // word or name; normalized for bindings
 } LcNode;

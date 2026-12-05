@@ -12,6 +12,9 @@ import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 
+from test_compiler_stars import star_edges
+from test_palette_data import colour_values
+
 
 ROOT = Path(__file__).resolve().parents[1]
 FLAGS = ["-std=c99", "-O2", "-sSTANDALONE_WASM=1", "-sSUPPORT_LONGJMP=wasm",
@@ -109,23 +112,32 @@ def observations(result):
     return result.returncode, result.stdout, result.stderr
 
 
-def check_svg(native, wasm, expected, console):
+def check_svg(native, wasm, expected, console, palette=None):
     ns = "{http://www.w3.org/2000/svg}"
     for target, result in [("native C", native), ("Wasm", wasm)]:
         if result.returncode or result.stderr != console:
             raise AssertionError(f"{target} SVG host failed: {observations(result)!r}")
         root = ET.fromstring(result.stdout)
-        if root.tag != ns + "svg" or root.get("viewBox") != "0 0 640 480" or len(root) != 1:
+        if root.tag != ns + "svg" or root.get("viewBox") != "0 0 640 480":
             raise AssertionError(f"{target}: invalid SVG viewport")
-        group = root[0]
+        if palette is None:
+            if len(root) != 1:
+                raise AssertionError(f"{target}: unexpected SVG element")
+        else:
+            if (len(root) != 2 or root[0].tag != ns + "rect" or
+                    root[0].attrib != {"width": "640", "height": "480", "fill": "#000000"}):
+                raise AssertionError(f"{target}: wrong star field background")
+        group = root[-1]
         if (group.tag != ns + "g" or group.get("transform") != "translate(320 240) scale(1 -1)"
                 or len(group) != len(expected)):
             raise AssertionError(f"{target}: invalid drawing group or segment count")
         for line, ideal in zip(group, expected):
             coords = [float(line.attrib[k]) for k in ("x1", "y1", "x2", "y2")]
             if line.tag != ns + "line" or not all(math.isclose(a, b, rel_tol=0.0, abs_tol=0.0001)
-                                                  for a, b in zip(coords, ideal)):
+                                                  for a, b in zip(coords, ideal[:4])):
                 raise AssertionError(f"{target}: segment {coords} differs from {ideal}")
+            if palette is not None and line.get("stroke") != f"#{palette[ideal[4]]:06x}":
+                raise AssertionError(f"{target}: wrong stroke for palette index {ideal[4]}")
     print(f"SVG: {len(expected)} ordered segments, native/Wasm byte-identical: {native.stdout == wasm.stdout}")
 
 
@@ -156,6 +168,7 @@ def main():
     with zipfile.ZipFile(archive) as reviewed:
         hello = reviewed.read("samples/hello")
         square = reviewed.read("samples/square")
+        stars = reviewed.read("samples/stars")
         parcel_game = reviewed.read("games/parcel")
         parcel = parcel_game.splitlines(keepends=True)
     # Run through the first real prompt for each weight. Reuse the game's
@@ -169,7 +182,10 @@ def main():
                         for case in json.loads((fixtures / "parcel-transcripts.json").read_text())]
     drawing = json.loads((ROOT / "tests/fixtures/compiler/squares-trace.json").read_text())
     reset = json.loads((ROOT / "tests/fixtures/compiler/turtle-reset.json").read_text())
+    placements = json.loads((fixtures / "stars-seed42.json").read_text())["placements"]
+    palette = colour_values((ROOT / "devices/palette.h").read_text(), 6)
     svg_segments = {
+        "archived-stars": list(star_edges(placements)),
         "turtle-svg": drawing["segments"],
         "archived-square": [[0, 0, 0, 80], [0, 80, 80, 80], [80, 80, 80, 0], [80, 0, 0, 0]],
         "turtle-reset": reset["visible_segments"],
@@ -198,6 +214,7 @@ def main():
         ("runtime-error", b'print "before\nprint 1 / 0\nprint "after\n',
          (1, b"before\n", b"program.lgo:2:9: Can't divide by zero\n")),
         ("turtle-svg", (ROOT / "examples/compiler/squares.lgo").read_bytes(), (0, b"", b"")),
+        ("archived-stars", stars + b"\n(rerandom 42)\nstars\n", (0, b"", b"")),
         ("archived-square", square, (0, b"Square complete\n", b"")),
         ("turtle-reset", ("\n".join(reset["instructions"]) + "\n").encode("ascii"), (0, b"", b"")),
         ("cancel-restart", b'make "message sentence [start] []\n'
@@ -245,7 +262,10 @@ def main():
                 result = run(command, relocated, timeout=15, stdin=stdin)
                 if native_svg is not None:
                     # The SVG host writes Logo console output to stderr.
-                    check_svg(native_svg, result, svg_segments[name], wanted[1])
+                    check_svg(native_svg, result, svg_segments[name], wanted[1],
+                              palette if name == "archived-stars" else None)
+                    if name == "archived-stars" and args.keep_modules is not None:
+                        (args.keep_modules / "archived-stars.svg").write_bytes(result.stdout)
                 elif observations(result) != wanted:
                     raise AssertionError(f"{label} application: {observations(result)!r}")
                 if name == "archived-parcel":
