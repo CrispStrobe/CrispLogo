@@ -319,6 +319,17 @@ void test_successive_runs_reset_workspace_random_and_caught_error(void)
     TEST_ASSERT_EQUAL_UINT64(b.run_id, first.ended.run_id);
 }
 
+#ifdef CRISPLIB_LOGO_INI
+void test_ini_request_is_scoped_to_one_program(void)
+{
+    create(&first);
+    TEST_ASSERT_EQUAL(LOGO_SESSION_OK, run(&first, "print cliniput 0 10\n").status);
+    TEST_ASSERT_EQUAL_STRING("0\n", first.output);
+    TEST_ASSERT_EQUAL(LOGO_SESSION_OK, run(&first, "print cliniput 1 107\n").status);
+    TEST_ASSERT_EQUAL_STRING("-4\n", first.output);
+}
+#endif
+
 #ifdef CRISPLIB_LOGO_JSON
 void test_json_staging_and_tokens_are_scoped_to_one_program(void)
 {
@@ -579,6 +590,9 @@ void test_incomplete_source_and_interactive_debug_do_not_poison_next_run(void)
 int main(void)
 {
     UNITY_BEGIN();
+#ifdef CRISPLIB_LOGO_INI
+    RUN_TEST(test_ini_request_is_scoped_to_one_program);
+#endif
 #ifdef CRISPLIB_LOGO_JSON
     RUN_TEST(test_json_staging_and_tokens_are_scoped_to_one_program);
 #endif

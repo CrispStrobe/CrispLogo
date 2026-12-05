@@ -796,3 +796,10 @@ if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_JSON_ROOT)
     target_include_directories(logo_core PRIVATE "${CRISPLIB_JSON_ROOT}" "${CRISPLIB_JSON_ROOT}/include")
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_JSON=1)
 endif()
+
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_INI_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_INI_ROOT}/bindings/logo/ini-interpreter.c" "${CRISPLIB_INI_ROOT}/c/core/ini.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_INI_ROOT}" "${CRISPLIB_INI_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_INI=1)
+endif()
