@@ -222,6 +222,10 @@ function createRuntime(host, file) {
             // An unassigned procedure local has neither a length nor contents.
             fail(spelling + " doesn't like  as input");
         },
+        repcount(value) {
+            if (value === 0) fail("REPCOUNT outside compiled integer range");
+            return f32(value);
+        },
         count(value) {
             const n = numeric(value, "repeat");
             if (!Number.isFinite(n) || n > 2147483647 || n < -2147483648)
