@@ -15,7 +15,8 @@ enum { C_NONE, C_EMPTY, C_NUMBER, C_WORD };
 
 typedef struct {
     unsigned char kind;
-    union { long number; const char *word; } as;
+    /* Every admitted integer fits C89 int, including on a 16-bit target. */
+    union { int number; const char *word; } as;
 } CValue;
 
 typedef struct { const char *name; CValue value; } CBinding;
@@ -84,7 +85,7 @@ CValue c_num(long n)
     if (n < -C_LIMIT || n > C_LIMIT)
         c_fail("", "integer outside compact range -32767..32767");
     value.kind = C_NUMBER;
-    value.as.number = n;
+    value.as.number = (int)n;
     return value;
 }
 

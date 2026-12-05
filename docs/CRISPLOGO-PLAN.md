@@ -215,8 +215,9 @@ relocated execution, observable errors, dynamic scope, recursion and drawing.
 
 The [compact console compiler](COMPACT-C89.md) and [target receipts](qualification/2026-12-04-compact.md)
 qualify the bounded profile on Linux, through ACK EM44/EM22 and for two
-8080 CP/M applications. CL12.5 covers the 512-byte CP/M startup stack before
-extending that fixture set.
+8080 CP/M applications. [CL12.5](qualification/2026-12-04-cpm-stack.md)
+adds per-program stack sizing and measures six programs at a 2,048-byte
+reservation, including 16 simultaneous procedure calls and the error path.
 
 Measure a compact runtime and its admitted Logo operations before designing
 a bytecode VM. Generated C99 firmware on Pico 2 has its own CL11.3–4 tasks.
