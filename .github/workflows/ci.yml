@@ -53,6 +53,13 @@ jobs:
           cmake --preset=host
           cmake --build --preset=host
 
+      - name: Run standalone JavaScript exports in Node and Chromium
+        run: |
+          node --test tests/test_js_export.mjs
+          python3 -m venv "$RUNNER_TEMP/logo-js-tests"
+          "$RUNNER_TEMP/logo-js-tests/bin/pip" install playwright==1.62.0
+          "$RUNNER_TEMP/logo-js-tests/bin/python" tests/test_js_export_browser.py --compiler build-host/logoc --browser "$(command -v google-chrome)"
+
       - name: Compile and run original Logo programs as C99 applications
         run: |
           python3 tests/test_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc cc
@@ -60,9 +67,6 @@ jobs:
           python3 tests/test_compiler_stars.py --compiler build-host/logoc --oracle build-tests/tests/stars_oracle --cc clang
           python3 tests/test_compiler_wrap.py --compiler build-host/logoc --oracle build-tests/tests/wrap_oracle --cc clang
           python3 scripts/audit_compiler_examples.py --compiler build-host/logoc
-
-      - name: Run standalone JavaScript programs against the file interpreter
-        run: node --test tests/test_javascript_compiler.mjs
 
       - name: Compile and run compact Logo programs as strict C89
         run: python3 tests/test_compact_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc clang

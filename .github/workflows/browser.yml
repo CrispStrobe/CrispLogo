@@ -103,9 +103,12 @@ jobs:
         run: |
           source build-tools/emsdk/emsdk_env.sh
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs"
+          mkdir -p dist/browser-evidence
           for engine in chromium firefox webkit; do
             node tests/test_compiled_browser.mjs --engine "$engine" --modules "$RUNNER_TEMP/logo-apps" \
               --report "dist/browser-evidence/compiled-$engine.json"
+            node tests/test_javascript_browser.mjs --engine "$engine" --compiler build-host/logoc \
+              --report "dist/browser-evidence/javascript-$engine.json"
           done
 
       - name: Execute the extracted standalone harness in Chromium
