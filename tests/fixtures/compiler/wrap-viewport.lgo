@@ -14,3 +14,5 @@ window setpos [161 0]
 wrap
 window setpos [15.5 -2.25] rt 45
 wrap
+pu setpos [0 -52]
+pd setpc 23 setpos [700 -52]
