@@ -244,11 +244,9 @@ static int parse_list(Evaluator *eval, Node *out)
     return 0;
 }
 
-// Evaluate a primary expression
-Result LOGO_HOT(eval_primary)(Evaluator *eval)
+// Evaluate a primary after any prefix minus signs have been consumed.
+static Result LOGO_HOT(eval_primary_token)(Evaluator *eval, Token t)
 {
-    Token t = peek(eval);
-
     switch (t.type)
     {
     case TOKEN_NUMBER:
@@ -503,23 +501,6 @@ Result LOGO_HOT(eval_primary)(Evaluator *eval)
         }
         eval->paren_depth--;
         return r;
-    }
-
-    case TOKEN_MINUS:
-    case TOKEN_UNARY_MINUS:
-    {
-        // Unary minus
-        advance(eval);
-        Result r = eval_primary(eval);
-        if (r.status != RESULT_OK)
-            return r;
-
-        float n;
-        if (!value_to_number(r.value, &n))
-        {
-            return result_error_arg(ERR_DONT_KNOW_WHAT, NULL, value_to_string(r.value));
-        }
-        return result_ok(value_number(-n));
     }
 
     case TOKEN_WORD:
@@ -844,6 +825,46 @@ Result LOGO_HOT(eval_primary)(Evaluator *eval)
     }
 }
 
+Result apply_unary_sign(Result operand, int8_t sign)
+{
+    if (operand.status == RESULT_NONE)
+        return result_error_arg(ERR_NOT_ENOUGH_INPUTS, "-", NULL);
+    if (operand.status != RESULT_OK)
+        return operand;
+
+    float number;
+    if (!value_to_number(operand.value, &number))
+        return result_error_arg(ERR_DONT_KNOW_WHAT, NULL, value_to_string(operand.value));
+    return result_ok(value_number(sign < 0 ? -number : number));
+}
+
+// If the primary defers, its caller saves the prefix sign with the infix
+// parser state. Two minus signs still coerce a numeric word to a number.
+Result LOGO_HOT(eval_primary)(Evaluator *eval, int8_t *sign)
+{
+    Token t = peek(eval);
+    *sign = 0;
+    if (t.type != TOKEN_MINUS && t.type != TOKEN_UNARY_MINUS)
+        return eval_primary_token(eval, t);
+
+    do
+    {
+        *sign = *sign < 0 ? 1 : -1;
+        advance(eval);
+        t = peek(eval);
+    } while (t.type == TOKEN_MINUS || t.type == TOKEN_UNARY_MINUS);
+
+    // Even in OUTPUT position, the caller must survive to negate the result.
+    bool old_tail = eval->in_tail_position;
+    eval->in_tail_position = false;
+    int depth_before = op_stack_depth(eval->op_stack);
+    Result operand = eval_primary_token(eval, t);
+    eval->in_tail_position = old_tail;
+    if (operand.status == RESULT_NONE && op_stack_depth(eval->op_stack) > depth_before)
+        return operand;
+    return apply_unary_sign(operand, *sign);
+}
+
 // Pratt parser for expressions with infix operators
 // Iterative Pratt parser for infix expressions.
 // Uses an explicit operator stack instead of C recursion, so that when
@@ -856,7 +877,8 @@ Result LOGO_HOT(eval_expr_bp)(Evaluator *eval, int min_bp)
     int depth = 0;
     int depth_before_primary = op_stack_depth(eval->op_stack);
 
-    Result lhs = eval_primary(eval);
+    int8_t sign;
+    Result lhs = eval_primary(eval, &sign);
 
     // If eval_primary pushed a deferred proc call, save expression state.
     // Always push OP_EXPR_EVAL so the infix loop can resume after the
@@ -875,7 +897,7 @@ Result LOGO_HOT(eval_expr_bp)(Evaluator *eval, int min_bp)
         expr_op->saved_source = eval->token_source;
         expr_op->expr_eval.depth = depth;
         expr_op->expr_eval.min_bp = min_bp;
-        expr_op->expr_eval.phase = 0;
+        expr_op->expr_eval.sign = sign;
         return result_none();
     }
 
@@ -922,7 +944,7 @@ Result LOGO_HOT(eval_expr_bp)(Evaluator *eval, int min_bp)
         min_bp = bp + 1;
 
         depth_before_primary = op_stack_depth(eval->op_stack);
-        lhs = eval_primary(eval);
+        lhs = eval_primary(eval, &sign);
 
         // If eval_primary pushed a deferred proc call, save expression state
         if (lhs.status == RESULT_NONE && op_stack_depth(eval->op_stack) > depth_before_primary)
@@ -936,7 +958,7 @@ Result LOGO_HOT(eval_expr_bp)(Evaluator *eval, int min_bp)
             expr_op->saved_source = eval->token_source;
             expr_op->expr_eval.depth = depth;
             expr_op->expr_eval.min_bp = min_bp;
-            expr_op->expr_eval.phase = 0;
+            expr_op->expr_eval.sign = sign;
             for (int i = 0; i < depth; i++)
                 expr_op->expr_eval.ops[i] = op_stack[i];
             return result_none();

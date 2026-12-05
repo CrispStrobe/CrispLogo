@@ -79,6 +79,9 @@ async function exercise({mode, limits = {}}) {
       const fresh = await run('print name? "secret\n');
       check(defined.result.nativeRunId === '0:3' && fresh.result.nativeRunId === '0:4', 'same worker native IDs must increase');
       check(fresh.stdout === 'false\n' && workers.length === 1, 'fresh workspace must reuse the initialized worker');
+      const negated = await run('to two.p\noutput 2\nend\nto sample\nprint -two.p\nprint 10 + -(two.p)\nend\nsample\n');
+      check(negated.result.status === 'ok' && negated.stdout === '-2\n8\n' && negated.stderr === '',
+        'negated procedure results in the worker: ' + JSON.stringify([negated.stdout, negated.stderr]));
     } else if (mode === 'errors') {
       for (const source of ['notaprocedure\nprint 7\n', 'print quotient 1 0\nprint 7\n', 'repeat 4 [forward 1\n', 'to unfinished :x\nprint :x\n']) {
         const error = await run(source);

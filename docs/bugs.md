@@ -23,7 +23,6 @@ edge case)
 | ID | Bug | Area | Severity | Found | Status |
 |---|---|---|---|---|---|
 | [B123](#b123--readword-can-return-an-empty-word-for-oversized-input) | `READWORD` silently loses a line that exceeds the atom limit | interpreter input | medium | 2026-12-04 | open |
-| [B119](#b119--unary-minus-can-be-lost-on-a-deferred-procedure-call) | Unary minus on a user reporter inside a stored procedure can return the positive operand | evaluator | medium | 2026-12-04 | open |
 | [B93](#b93--a-top-level-repeat-command-abandons-its-body-cells-which-reads-as-atom-loss-below-logo_atom_limit) | A top-level repeat-command abandons its body cells, which reads as atom loss below `LOGO_ATOM_LIMIT` | interpreter | low | 2026-09-04 | open |
 | [B92](#b92--several-nested-user-procedure-calls-in-one-expression-fail-while-primitives-nest-fine) | Several nested user-procedure calls in one expression fail, while primitives nest fine | interpreter | medium | 2026-09-04 | open |
 | [B65](#b65--the-internal-littlefs-walk-fails-on-a-board-so-free-writes-past-256-bytes-and-backup-all-fail) | The internal LittleFS walk fails on a board, so `free`, writes past 256 bytes and `backup` all fail | files | high | 2026-08-29 | open |
@@ -39,17 +38,6 @@ length 255. With 256 or 257 letters it succeeds with a word of length zero.
 was allocated. The compiled profile reports an input-limit error at `READWORD`
 for the same oversized line. Preserve blank-line and EOF behavior when repairing
 the interpreter and requalify the packaged interpreter builds.
-
-### B119 — Unary minus can be lost on a deferred procedure call
-
-Discovered in CL11 compiler qualification against the file interpreter at
-`42ba07d`. Define `two.p` to `output 2`. At file scope `print -two.p`
-prints `-2`. Put the same instruction inside a second procedure and invoke
-that procedure, and it prints `2`. Grouping the user call also reproduces the
-difference. Numeric literals and direct variable reads retained the sign in
-both contexts. The compiler diagnoses negation of an expression containing
-a user-procedure call inside a procedure. The native process regression in
-[test_compiler.py](../tests/test_compiler.py) records both observations.
 
 ### B93 — A top-level repeat-command abandons its body cells, which reads as atom loss below `LOGO_ATOM_LIMIT`
 
@@ -282,6 +270,7 @@ pixels twice and speckle the line. Thick reverse drawing is therefore left at
 
 | Date | Bug | Area | Fix | Ref |
 |---|---|---|---|---|
+| 2026-12-05 | Unary minus disappears when a reporter returns inside a stored procedure (B119) | evaluator and compiler | Resume the pending sign before the infix expression continues. Both C compiler profiles accept the repaired form. | [Reproduction and execution results](qualification/2026-12-05-deferred-negation.md) |
 | 2026-12-04 | Compiler procedure capacity differed from the file host by one byte at `END`, and empty body lines could use phantom capacity (B122) | compiler frontend | Count stored newlines per physical line and reserve the five bytes required by the file host at `END`. The process test executes the last legal size and checks preservation of generated C on refusal. | [Compiler tests](../tests/test_compiler.py) |
 | 2026-12-05 | Large N exponents overflow signed integer conversion (B120) | numeric input | Use one bounded binary32 conversion for bare literals and numeric words, including list elements. | [#51](https://github.com/CrispStrobe/CrispLogo/pull/51) |
 | 2026-12-05 | `ITEM` converts an unrepresentable index to int (B121) | interpreter | Check the one-based index before the cast. Both the interpreter and generated C99 now report the offending input. | [#51](https://github.com/CrispStrobe/CrispLogo/pull/51) |
@@ -438,6 +427,14 @@ Bugs that cannot be reproduced on the host (real lwIP or cyw43 timing, PSRAM,
 audio DMA) should say so explicitly and record how they were validated on
 hardware instead.
 
+
+### B119 — Unary minus can be lost on a deferred procedure call
+
+On the original file interpreter, a reporter returning 2 made `print -two.p`
+print `-2` at file scope and `2` inside another procedure. The evaluator now
+remembers the pending sign while the reporter runs. Negating a recursive
+call keeps the work that must execute after the call returns.
+[Regression and replay](qualification/2026-12-05-deferred-negation.md)
 
 ### B90 — A zero-arg reporter beside a user-procedure call inside parentheses fails to parse
 

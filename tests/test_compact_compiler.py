@@ -48,6 +48,18 @@ class CompactCompilerTests(unittest.TestCase):
     def test_original_console_program(self):
         self.differential(FIXTURE.read_text(encoding="ascii"), b"5\n40\n007\n9\ndone\n")
 
+    def test_unary_minus_on_procedure_call(self):
+        source = FIXTURE.with_name("unary-reporters.lgo").read_text(encoding="ascii")
+        self.differential(source, b"-1\n-5\n12\n4\n-7\n7\n-5\n")
+
+    def test_unary_minus_checks_reported_word_at_operator(self):
+        source = ('to large.word\noutput "32768\nend\nto display.value\n'
+                  'print "before\nprint -large.word\nprint "after\nend\ndisplay.value\n')
+        result = self.application(source)
+        self.assertEqual(result.stdout, b"before\n")
+        self.positioned_failure(result, 6, 7)
+        self.assertIn(b"numeric word outside compact range", result.stderr)
+
     def test_left_to_right_effects_and_nested_repeat(self):
         source = ('to tick\nmake "count sum :count 1\noutput :count\nend\n'
                   'to add.index\nmake "count sum :count repcount\nend\n'
