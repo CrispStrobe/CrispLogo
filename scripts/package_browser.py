@@ -71,11 +71,16 @@ CRISPLIB_MODULE_INPUTS = {
                            "include/crisp/sort.h", "include/crisp/search.h"),
     "CRISPLIB_LOGO_POPCOUNT16": ("c/core/popcount16.c", "bindings/logo/popcount16-interpreter.c",
                                  "bindings/logo/popcount16-number.h", "include/crisp/popcount16.h"),
+    "CRISPLIB_LOGO_CRC8": ("c/core/crc8.c", "bindings/logo/crc8-interpreter.c",
+                           "bindings/logo/crc8-number.h", "include/crisp/crc8.h"),
     "CRISPLIB_LOGO_Q8": ("c/core/q8.c", "bindings/logo/q8-interpreter.c",
                          "bindings/logo/q8-number.h", "include/crisp/q8.h", "include/crisp/search.h"),
     "CRISPLIB_LOGO_HEX_ENCODE": ("c/core/hex_encode.c", "bindings/logo/hex_encode-interpreter.c",
                                 "bindings/logo/hex_encode-number.h", "bindings/shared/hex_encode-stage.h",
                                 "include/crisp/hex_encode.h"),
+    "CRISPLIB_LOGO_BASE64": ("c/core/base64.c", "bindings/logo/base64-interpreter.c",
+                             "bindings/logo/base64-number.h", "bindings/shared/base64-stage.h",
+                             "include/crisp/base64.h"),
     "CRISPLIB_LOGO_INI": ("c/core/ini.c", "bindings/logo/ini-interpreter.c",
                           "bindings/logo/ini-number.h", "bindings/shared/ini-stage.h",
                           "include/crisp/ini.h", "vendor/inih/ini.c", "vendor/inih/ini.h"),
@@ -166,6 +171,8 @@ def package_guide(receipt, payload):
         guide += JSON_GUIDE
     if "INIH-LICENSE.txt" in notices:
         guide += b"\nThis runtime includes the bounded CrispLib INI reader. Stage the section, key and document with cliniput, then read the value length or bytes with clinifield. See licenses/INIH-LICENSE.txt.\n"
+    if "-DCRISPLIB_LOGO_CRC8=1" in receipt["flags"]:
+        guide += b"\nUse crispcrc8 state octet to update a CRC-8/SMBUS checksum. Start the state at zero.\n"
     if "-DCRISPLIB_LOGO_Q8=1" in receipt["flags"]:
         guide += b"\nUse clq8mul a b for saturating Q8.8 multiplication. Both inputs and the result are signed integer counts of 1/256.\n"
     if "-DCRISPLIB_LOGO_POPCOUNT16=1" in receipt["flags"]:
@@ -175,6 +182,8 @@ def package_guide(receipt, payload):
     if "-DCRISPLIB_LOGO_GCD=1" in receipt["flags"]:
         guide += b"\nCrispLib supplies crispgcd a b for integers 0 through 32767.\n\n"
         guide += payload["licenses/CRISPLIB-LICENSE.txt"]
+    if "-DCRISPLIB_LOGO_BASE64=1" in receipt["flags"]:
+        guide += b"\nUse clb64put index byte to stage padded Base64. clb64read capacity (-1) returns its decoded length, and clb64read capacity index reads a decoded byte.\n"
     return guide
 
 
@@ -224,17 +233,17 @@ def check_feature_profile(receipt, input_paths):
     flags = BUILD_FLAGS.copy()
     expected = []
     if sources:
-        if not sources.intersection({"c/core/json.c", "c/core/ini.c", "c/core/q8.c", "c/core/gcd.c", "c/core/hex_encode.c", "c/core/popcount16.c"}):
+        if not sources.intersection({"c/core/json.c", "c/core/ini.c", "c/core/q8.c", "c/core/gcd.c", "c/core/hex_encode.c", "c/core/popcount16.c", "c/core/base64.c", "c/core/crc8.c"}):
             raise ValueError("unreviewed CrispLib browser package profile")
         required = set()
         for feature, inputs in CRISPLIB_MODULE_INPUTS.items():
             if inputs[0] not in sources:
                 continue
             required.update(inputs)
-            if feature not in ("CRISPLIB_LOGO_INI", "CRISPLIB_LOGO_GCD", "CRISPLIB_LOGO_POPCOUNT16"):
+            if feature not in ("CRISPLIB_LOGO_INI", "CRISPLIB_LOGO_GCD", "CRISPLIB_LOGO_POPCOUNT16", "CRISPLIB_LOGO_CRC8"):
                 required.add("include/crisp/types.h")
             flags.append(f"-D{feature}=1")
-            if feature in ("CRISPLIB_LOGO_JSON", "CRISPLIB_LOGO_INI", "CRISPLIB_LOGO_Q8", "CRISPLIB_LOGO_HEX_ENCODE"):
+            if feature in ("CRISPLIB_LOGO_JSON", "CRISPLIB_LOGO_INI", "CRISPLIB_LOGO_Q8", "CRISPLIB_LOGO_HEX_ENCODE", "CRISPLIB_LOGO_CRC8", "CRISPLIB_LOGO_BASE64"):
                 flags.extend(("-Icore/crisplib", "-Icore/crisplib/include"))
             elif "-Icore/crisplib/include" not in flags:
                 flags.append("-Icore/crisplib/include")

@@ -65,6 +65,13 @@ const char *help_lookup(const char *name)
                "Count the set bits in two integer bytes (0 through 255).\n"
                "Invalid numeric inputs report -1.\n";
 #endif
+#ifdef CRISPLIB_LOGO_CRC8
+    if (strcasecmp(name, "crispcrc8") == 0)
+        return "crispcrc8 :state :octet\n"
+               "Update CRC-8/SMBUS with one byte. Start at zero.\n"
+               "Both inputs must be integers from 0 to 255.\n"
+               "Invalid numeric inputs report -1.\n";
+#endif
     int lo = 0;
     int hi = help_entry_count - 1;
 
