@@ -467,3 +467,15 @@ searches through a zero-based reader, with values represented by a signed
 high byte and an unsigned low byte. The rich dialect also has a supplied list
 reader. The browser worker builder accepts `--with-crisplib-search` using the
 named SDK inputs documented in the [supplier guide](https://github.com/CrispStrobe/CrispLib/blob/work/i16-search-consumers/docs/search-basic-logo.md).
+
+## Bounded signed-16 sort
+
+Use `-DCRISPLIB_SORT_ROOT="$SDK"` for the host compiler and interpreter or
+`--with-crisplib-sort` for the browser interpreter. The SDK supplies
+`clsort capacity first limit` for indexed, writable data and the rich
+`clsortlist entries first limit` for lists of signed-high/unsigned-low
+pairs. Both use zero-based, half-open bounds and return status in `clstatus`.
+The list routine places its result in `clsorted`. Generated C links the
+SDK's `c/core/sort.c` with `-I"$SDK" -I"$SDK/include"`.
+
+[Supplier revision](https://github.com/CrispStrobe/CrispLib/tree/08c26a51778de3a2a2a24c6f5822eb4b8474a530).
