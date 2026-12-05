@@ -19,6 +19,7 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 - [ ] **CL00.1 · Package Linux x86-64 `logoc`.** Adapt the [compact application packaging script](scripts/qualify_compact_musl.py) to the compiler. Match linked inputs to notices, reproduce the archive twice and compile Hello after relocation. Verify the package check rejects an extra file. [Distribution criteria](docs/COMPILER-TARGETS.md#desktop-and-distribution)
 - [ ] **CL08/CL11 · Extend example coverage by one program.** Run the [compiler audit](scripts/audit_compiler_examples.py), select one rejected source from the reviewed archive and reduce its first failure to a fixture. Match interpreter output or drawing for the unchanged program and rerun the eleven-source audit. [Language contract](docs/LOGO-COMPILER.md)
 - [ ] **CL11.2 · Qualify Intel macOS and Windows ARM64 independently.** On each native runner, build `logoc`, regenerate the four reference applications, compare C output and run both sets. Record the ABI, failure location and preservation of existing output. [Desktop replay criteria](docs/COMPILER-TARGETS.md#desktop-and-distribution)
+- [ ] **CL10/CL11 · JavaScript Parcel input.** After [#81](https://github.com/CrispStrobe/CrispLogo/pull/81), add `READWORD` to the JavaScript host contract. Replay the first archived Parcel prompt with a scripted reply, a blank line and EOF. Check their Logo types, overflow handling and the authored diagnostic. The next game instructions use `LOWERCASE`, `NOT` and `MEMBER?`.
 
 ## Tasks with prerequisites
 

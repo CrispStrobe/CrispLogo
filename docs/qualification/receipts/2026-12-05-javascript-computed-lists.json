@@ -1,0 +1,624 @@
+{
+  "platform": "Linux x86-64",
+  "compilerSourceCommit": "a589445eb9d1a6745f03ea381916e859c35210cc",
+  "browserCompilerTestCommit": "6c3d879ed33b7ca977c858928756abed17d21368",
+  "parentCompilerCommit": "b01fa038fcf657bf9bf1334eb0f7d5ef44d4cf1d",
+  "toolchain": {
+    "emcc": "4.0.23",
+    "node": "24.22.3",
+    "cc": "GCC 14.2.0"
+  },
+  "compilerWasmSha256": "1b989400171fc386641b4ca880333091c243a3f0a36277fa0c660839a72f5d82",
+  "fixture": "tests/fixtures/compiler/computed-lists.lgo",
+  "fixtureSha256": "d680441650956d71885b6e2a25bdeb76a574f0d6f2e60eb64d397130f8e96619",
+  "testsPassed": {
+    "ctest": 85,
+    "jsExports": 22,
+    "richC99": 64,
+    "compactC89": 19,
+    "hostCli": 61,
+    "hostPackage": 11,
+    "turtle": 6,
+    "stars": 9,
+    "wrap": 5,
+    "wasmCompilerWorker": 6
+  },
+  "browsers": {
+    "chromium": {
+      "compilation": {
+        "engine": "chromium",
+        "version": "151.0.7922.34",
+        "computedListsJsSha256": "090c0c516f21c35d5787de805cc95702533705296e3cdb341cfcc3feca83b076",
+        "c89Sha256": "0704a8658fea57de4c234287f9cac71cb8446825b1183fef0525010cdeebc5ff",
+        "c99Sha256": "182d51e10166f79dccc6c8bf636be1ec2b51876ad96e485c1060bc50dee16281",
+        "starsC99Sha256": "4e5c5e4b757aefff266ab7cbdd6e9a18001b0f2f7ded7c773fadcd8f4db473ba",
+        "jsSha256": "3bf237e842069e44126ea19e778a061c939c370d55691cceb9941b7440a940bc",
+        "squaresJsSha256": "5616420c39422ce75fb3958872b652d0fc18f272e6f376000cfa0570f2366210",
+        "authoredDiagnostic": "edit.lgo:2:1: unsupported or unknown procedure (unknown_command)",
+        "blockedWithoutWasmPermission": true
+      },
+      "application": {
+        "engine": "chromium",
+        "version": "151.0.7922.34",
+        "policy": "default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'",
+        "moduleSHA256": {
+          "hello": "0a50da54af9d8a78520ada0e08bad83d34264f7ccc02b2f70bf260d381f0e70a",
+          "square": "92a2cdd56e49e9de5752e8f66655b57604ee336b42c02f12dbcb5a365280f466",
+          "semantics": "3bf237e842069e44126ea19e778a061c939c370d55691cceb9941b7440a940bc",
+          "predicates": "26be5a00c90251769cb2e2ca1d156f36db8ac925f86de283fc215c3193f4cdbd",
+          "item": "c33dbb344752d86bb2a18a3be5c3c74c09936e2603dcf89633cc2aee271577c2",
+          "computed-lists": "090c0c516f21c35d5787de805cc95702533705296e3cdb341cfcc3feca83b076",
+          "item-failure": "33e9514b25d8c0ef5b288773b71e8c6ebac15143d09634d53871ce1d0adcfb3c",
+          "squares": "5616420c39422ce75fb3958872b652d0fc18f272e6f376000cfa0570f2366210",
+          "failure": "2b595a95fa53e0c080f56d1c25309da9c7b6a6d2e132ef8523b907528e34eff4",
+          "occupied": "e7e8c6c893bd236b2f617ec2d3638b4d2956226828fb298f2246d50115cf66a3"
+        },
+        "archivedExamples": {
+          "hello": "Hello from Pico Logo\n",
+          "square": "Square complete\n",
+          "squareSegments": 4
+        },
+        "predicates": "3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n",
+        "item": "2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n",
+        "itemDiagnostic": {
+          "file": "item-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "Too few items in [] in probe"
+        },
+        "computedLists": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n",
+        "console": "5\n90\n0\n-1\n120\n9\n3\ndone\n",
+        "diagnostic": {
+          "file": "failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "Can't divide by zero"
+        },
+        "turtleEvents": 26,
+        "segments": 7,
+        "stopped": "AbortError",
+        "staleDeliveries": 3,
+        "sameModuleDrawingReplays": 2
+      }
+    },
+    "firefox": {
+      "compilation": {
+        "engine": "firefox",
+        "version": "153.0",
+        "computedListsJsSha256": "090c0c516f21c35d5787de805cc95702533705296e3cdb341cfcc3feca83b076",
+        "c89Sha256": "0704a8658fea57de4c234287f9cac71cb8446825b1183fef0525010cdeebc5ff",
+        "c99Sha256": "182d51e10166f79dccc6c8bf636be1ec2b51876ad96e485c1060bc50dee16281",
+        "starsC99Sha256": "4e5c5e4b757aefff266ab7cbdd6e9a18001b0f2f7ded7c773fadcd8f4db473ba",
+        "jsSha256": "3bf237e842069e44126ea19e778a061c939c370d55691cceb9941b7440a940bc",
+        "squaresJsSha256": "5616420c39422ce75fb3958872b652d0fc18f272e6f376000cfa0570f2366210",
+        "authoredDiagnostic": "edit.lgo:2:1: unsupported or unknown procedure (unknown_command)",
+        "blockedWithoutWasmPermission": true
+      },
+      "application": {
+        "engine": "firefox",
+        "version": "153.0",
+        "policy": "default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'",
+        "moduleSHA256": {
+          "hello": "0a50da54af9d8a78520ada0e08bad83d34264f7ccc02b2f70bf260d381f0e70a",
+          "square": "92a2cdd56e49e9de5752e8f66655b57604ee336b42c02f12dbcb5a365280f466",
+          "semantics": "3bf237e842069e44126ea19e778a061c939c370d55691cceb9941b7440a940bc",
+          "predicates": "26be5a00c90251769cb2e2ca1d156f36db8ac925f86de283fc215c3193f4cdbd",
+          "item": "c33dbb344752d86bb2a18a3be5c3c74c09936e2603dcf89633cc2aee271577c2",
+          "computed-lists": "090c0c516f21c35d5787de805cc95702533705296e3cdb341cfcc3feca83b076",
+          "item-failure": "33e9514b25d8c0ef5b288773b71e8c6ebac15143d09634d53871ce1d0adcfb3c",
+          "squares": "5616420c39422ce75fb3958872b652d0fc18f272e6f376000cfa0570f2366210",
+          "failure": "2b595a95fa53e0c080f56d1c25309da9c7b6a6d2e132ef8523b907528e34eff4",
+          "occupied": "e7e8c6c893bd236b2f617ec2d3638b4d2956226828fb298f2246d50115cf66a3"
+        },
+        "archivedExamples": {
+          "hello": "Hello from Pico Logo\n",
+          "square": "Square complete\n",
+          "squareSegments": 4
+        },
+        "predicates": "3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n",
+        "item": "2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n",
+        "itemDiagnostic": {
+          "file": "item-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "Too few items in [] in probe"
+        },
+        "computedLists": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n",
+        "console": "5\n90\n0\n-1\n120\n9\n3\ndone\n",
+        "diagnostic": {
+          "file": "failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "Can't divide by zero"
+        },
+        "turtleEvents": 26,
+        "segments": 7,
+        "stopped": "AbortError",
+        "staleDeliveries": 3,
+        "sameModuleDrawingReplays": 2
+      }
+    },
+    "webkit": {
+      "compilation": {
+        "engine": "webkit",
+        "version": "26.5",
+        "computedListsJsSha256": "090c0c516f21c35d5787de805cc95702533705296e3cdb341cfcc3feca83b076",
+        "c89Sha256": "0704a8658fea57de4c234287f9cac71cb8446825b1183fef0525010cdeebc5ff",
+        "c99Sha256": "182d51e10166f79dccc6c8bf636be1ec2b51876ad96e485c1060bc50dee16281",
+        "starsC99Sha256": "4e5c5e4b757aefff266ab7cbdd6e9a18001b0f2f7ded7c773fadcd8f4db473ba",
+        "jsSha256": "3bf237e842069e44126ea19e778a061c939c370d55691cceb9941b7440a940bc",
+        "squaresJsSha256": "5616420c39422ce75fb3958872b652d0fc18f272e6f376000cfa0570f2366210",
+        "authoredDiagnostic": "edit.lgo:2:1: unsupported or unknown procedure (unknown_command)",
+        "blockedWithoutWasmPermission": true
+      },
+      "application": {
+        "engine": "webkit",
+        "version": "26.5",
+        "policy": "default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'",
+        "moduleSHA256": {
+          "hello": "0a50da54af9d8a78520ada0e08bad83d34264f7ccc02b2f70bf260d381f0e70a",
+          "square": "92a2cdd56e49e9de5752e8f66655b57604ee336b42c02f12dbcb5a365280f466",
+          "semantics": "3bf237e842069e44126ea19e778a061c939c370d55691cceb9941b7440a940bc",
+          "predicates": "26be5a00c90251769cb2e2ca1d156f36db8ac925f86de283fc215c3193f4cdbd",
+          "item": "c33dbb344752d86bb2a18a3be5c3c74c09936e2603dcf89633cc2aee271577c2",
+          "computed-lists": "090c0c516f21c35d5787de805cc95702533705296e3cdb341cfcc3feca83b076",
+          "item-failure": "33e9514b25d8c0ef5b288773b71e8c6ebac15143d09634d53871ce1d0adcfb3c",
+          "squares": "5616420c39422ce75fb3958872b652d0fc18f272e6f376000cfa0570f2366210",
+          "failure": "2b595a95fa53e0c080f56d1c25309da9c7b6a6d2e132ef8523b907528e34eff4",
+          "occupied": "e7e8c6c893bd236b2f617ec2d3638b4d2956226828fb298f2246d50115cf66a3"
+        },
+        "archivedExamples": {
+          "hello": "Hello from Pico Logo\n",
+          "square": "Square complete\n",
+          "squareSegments": 4
+        },
+        "predicates": "3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n",
+        "item": "2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n",
+        "itemDiagnostic": {
+          "file": "item-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "Too few items in [] in probe"
+        },
+        "computedLists": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n",
+        "console": "5\n90\n0\n-1\n120\n9\n3\ndone\n",
+        "diagnostic": {
+          "file": "failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "Can't divide by zero"
+        },
+        "turtleEvents": 26,
+        "segments": 7,
+        "stopped": "AbortError",
+        "staleDeliveries": 3,
+        "sameModuleDrawingReplays": 2
+      }
+    }
+  },
+  "editorDownload": {
+    "browser": "151.0.7922.34",
+    "exports": {
+      "original": {
+        "sha256": "90840c3c13540934c07fa911b1396446fffadce43f5cd752ebb55a9def0a58c8",
+        "stdout": "42\n"
+      },
+      "literal": {
+        "sha256": "c47d3d2bc1ce7cdfbb6b77a8db88a327f65d1448cfd047266395422a44068ad2",
+        "stdout": "48\n"
+      },
+      "computed-lists": {
+        "sha256": "6f9caec3adb653ff504d909642303facca468fcea45b9348bf2323d5eff1c69a",
+        "stdout": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n"
+      },
+      "procedure": {
+        "sha256": "fc7f431576b6ef8958385355e36bb210eb682eeb780ef5fcd2d717bf78fb29e3",
+        "stdout": "26\n"
+      }
+    },
+    "diagnostic": "lesson.lgo:2:3: unsupported or unknown procedure (unknown.operation)",
+    "retainedAfterFailedEdit": true,
+    "compilerWasmRequests": 5,
+    "offlineLoadsPerExport": 2,
+    "offlineNetworkRequests": 0,
+    "rejectedConnectivityProbes": 4
+  },
+  "archiveComparison": [
+    {
+      "file": "demos/graphics",
+      "profile": "c99",
+      "parent": {
+        "status": 1,
+        "diagnostic": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)"
+      }
+    },
+    {
+      "file": "demos/graphics",
+      "profile": "c89",
+      "parent": {
+        "status": 1,
+        "diagnostic": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)"
+      }
+    },
+    {
+      "file": "demos/graphics",
+      "profile": "js",
+      "parent": {
+        "status": 1,
+        "diagnostic": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)"
+      }
+    },
+    {
+      "file": "demos/sound",
+      "profile": "c99",
+      "parent": {
+        "status": 1,
+        "diagnostic": "demos/sound:39:6: unsupported or unknown procedure (playing?)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "demos/sound:39:6: unsupported or unknown procedure (playing?)"
+      }
+    },
+    {
+      "file": "demos/sound",
+      "profile": "c89",
+      "parent": {
+        "status": 1,
+        "diagnostic": "demos/sound:39:6: unsupported or unknown procedure (playing?)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "demos/sound:39:6: unsupported or unknown procedure (playing?)"
+      }
+    },
+    {
+      "file": "demos/sound",
+      "profile": "js",
+      "parent": {
+        "status": 1,
+        "diagnostic": "demos/sound:39:6: unsupported or unknown procedure (playing?)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "demos/sound:39:6: unsupported or unknown procedure (playing?)"
+      }
+    },
+    {
+      "file": "games/parcel",
+      "profile": "c99",
+      "parent": {
+        "status": 0,
+        "sha256": "b8ebf523cab662755f39c2a1bf427ab9df536ce022cc53d2ea178e7cee7f4893"
+      },
+      "candidate": {
+        "status": 0,
+        "sha256": "b8ebf523cab662755f39c2a1bf427ab9df536ce022cc53d2ea178e7cee7f4893"
+      }
+    },
+    {
+      "file": "games/parcel",
+      "profile": "c89",
+      "parent": {
+        "status": 1,
+        "diagnostic": "games/parcel:6:22: a literal list is outside the compact C89 profile"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "games/parcel:6:22: a literal list is outside the compact C89 profile"
+      }
+    },
+    {
+      "file": "games/parcel",
+      "profile": "js",
+      "parent": {
+        "status": 1,
+        "diagnostic": "games/parcel:10:12: sentence is outside the JavaScript profile"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "games/parcel:11:22: readword is outside the JavaScript profile"
+      }
+    },
+    {
+      "file": "network/ping",
+      "profile": "c99",
+      "parent": {
+        "status": 1,
+        "diagnostic": "network/ping:6:3: unsupported or unknown procedure (foreach)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "network/ping:6:3: unsupported or unknown procedure (foreach)"
+      }
+    },
+    {
+      "file": "network/ping",
+      "profile": "c89",
+      "parent": {
+        "status": 1,
+        "diagnostic": "network/ping:6:3: unsupported or unknown procedure (foreach)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "network/ping:6:3: unsupported or unknown procedure (foreach)"
+      }
+    },
+    {
+      "file": "network/ping",
+      "profile": "js",
+      "parent": {
+        "status": 1,
+        "diagnostic": "network/ping:6:3: unsupported or unknown procedure (foreach)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "network/ping:6:3: unsupported or unknown procedure (foreach)"
+      }
+    },
+    {
+      "file": "pfs",
+      "profile": "c99",
+      "parent": {
+        "status": 1,
+        "diagnostic": "pfs:30:17: unsupported or unknown procedure (last)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "pfs:30:17: unsupported or unknown procedure (last)"
+      }
+    },
+    {
+      "file": "pfs",
+      "profile": "c89",
+      "parent": {
+        "status": 1,
+        "diagnostic": "pfs:30:17: unsupported or unknown procedure (last)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "pfs:30:17: unsupported or unknown procedure (last)"
+      }
+    },
+    {
+      "file": "pfs",
+      "profile": "js",
+      "parent": {
+        "status": 1,
+        "diagnostic": "pfs:30:17: unsupported or unknown procedure (last)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "pfs:30:17: unsupported or unknown procedure (last)"
+      }
+    },
+    {
+      "file": "samples/hello",
+      "profile": "c99",
+      "parent": {
+        "status": 0,
+        "sha256": "1c59afad150c9ef101f3009613f46424d507a7ba46633798e232f3e99e6e488a"
+      },
+      "candidate": {
+        "status": 0,
+        "sha256": "1c59afad150c9ef101f3009613f46424d507a7ba46633798e232f3e99e6e488a"
+      }
+    },
+    {
+      "file": "samples/hello",
+      "profile": "c89",
+      "parent": {
+        "status": 1,
+        "diagnostic": "samples/hello:3:7: a literal list is outside the compact C89 profile"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "samples/hello:3:7: a literal list is outside the compact C89 profile"
+      }
+    },
+    {
+      "file": "samples/hello",
+      "profile": "js",
+      "parent": {
+        "status": 0,
+        "sha256": "fab60308d70a2b3b2e2cee00d7651847351c3a6d1ad047804106bd78aea51c07"
+      },
+      "candidate": {
+        "status": 0,
+        "sha256": "1ea4ad2d329fa03c530276bd39b293ff6603b8844b1d819c935eacd618ecff24"
+      }
+    },
+    {
+      "file": "samples/square",
+      "profile": "c99",
+      "parent": {
+        "status": 0,
+        "sha256": "8ca1a902c8ae4000e87edfd2581caf5190cd4ad1fab9952144a8c6a791db23ff"
+      },
+      "candidate": {
+        "status": 0,
+        "sha256": "8ca1a902c8ae4000e87edfd2581caf5190cd4ad1fab9952144a8c6a791db23ff"
+      }
+    },
+    {
+      "file": "samples/square",
+      "profile": "c89",
+      "parent": {
+        "status": 1,
+        "diagnostic": "samples/square:2:1: clearscreen is outside the compact C89 profile"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "samples/square:2:1: clearscreen is outside the compact C89 profile"
+      }
+    },
+    {
+      "file": "samples/square",
+      "profile": "js",
+      "parent": {
+        "status": 0,
+        "sha256": "6936e435106c7636edd33263876d8a042c12e40ccdcba17e48742e30c4a72425"
+      },
+      "candidate": {
+        "status": 0,
+        "sha256": "87ff8d14a38a6bd284b8ab933af2b27ca11fc7051778e1de8c9aec9075fa3745"
+      }
+    },
+    {
+      "file": "samples/stars",
+      "profile": "c99",
+      "parent": {
+        "status": 0,
+        "sha256": "7d5e5c199f4ad59550537c8e99e4848256c4850e074ecbb1386da54efb44f2f6"
+      },
+      "candidate": {
+        "status": 0,
+        "sha256": "7d5e5c199f4ad59550537c8e99e4848256c4850e074ecbb1386da54efb44f2f6"
+      }
+    },
+    {
+      "file": "samples/stars",
+      "profile": "c89",
+      "parent": {
+        "status": 1,
+        "diagnostic": "samples/stars:2:3: cs is outside the compact C89 profile"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "samples/stars:2:3: cs is outside the compact C89 profile"
+      }
+    },
+    {
+      "file": "samples/stars",
+      "profile": "js",
+      "parent": {
+        "status": 1,
+        "diagnostic": "samples/stars:2:6: fs is outside the JavaScript profile"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "samples/stars:2:6: fs is outside the JavaScript profile"
+      }
+    },
+    {
+      "file": "samples/webturtle",
+      "profile": "c99",
+      "parent": {
+        "status": 1,
+        "diagnostic": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)"
+      }
+    },
+    {
+      "file": "samples/webturtle",
+      "profile": "c89",
+      "parent": {
+        "status": 1,
+        "diagnostic": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)"
+      }
+    },
+    {
+      "file": "samples/webturtle",
+      "profile": "js",
+      "parent": {
+        "status": 1,
+        "diagnostic": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)"
+      }
+    },
+    {
+      "file": "startup",
+      "profile": "c99",
+      "parent": {
+        "status": 1,
+        "diagnostic": "startup:6:25: unsupported or unknown procedure (int)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "startup:6:25: unsupported or unknown procedure (int)"
+      }
+    },
+    {
+      "file": "startup",
+      "profile": "c89",
+      "parent": {
+        "status": 1,
+        "diagnostic": "startup:6:25: unsupported or unknown procedure (int)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "startup:6:25: unsupported or unknown procedure (int)"
+      }
+    },
+    {
+      "file": "startup",
+      "profile": "js",
+      "parent": {
+        "status": 1,
+        "diagnostic": "startup:6:25: unsupported or unknown procedure (int)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "startup:6:25: unsupported or unknown procedure (int)"
+      }
+    },
+    {
+      "file": "tools/migrate",
+      "profile": "c99",
+      "parent": {
+        "status": 1,
+        "diagnostic": "tools/migrate:4:29: unsupported or unknown procedure (word)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "tools/migrate:4:29: unsupported or unknown procedure (word)"
+      }
+    },
+    {
+      "file": "tools/migrate",
+      "profile": "c89",
+      "parent": {
+        "status": 1,
+        "diagnostic": "tools/migrate:4:29: unsupported or unknown procedure (word)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "tools/migrate:4:29: unsupported or unknown procedure (word)"
+      }
+    },
+    {
+      "file": "tools/migrate",
+      "profile": "js",
+      "parent": {
+        "status": 1,
+        "diagnostic": "tools/migrate:4:29: unsupported or unknown procedure (word)"
+      },
+      "candidate": {
+        "status": 1,
+        "diagnostic": "tools/migrate:4:29: unsupported or unknown procedure (word)"
+      }
+    }
+  ]
+}
