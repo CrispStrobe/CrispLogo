@@ -208,7 +208,7 @@ def main():
     svg_segments = {
         "archived-stars": list(star_edges(placements)),
         "turtle-svg": drawing["segments"],
-        "wrap-viewport": json.loads((fixtures / "wrap-viewport.json").read_text())["segments"],
+        "wrap-viewport": json.loads((fixtures / "svg-wrap-viewport.json").read_text())["segments"],
         "archived-square": [[0, 0, 0, 80], [0, 80, 80, 80], [80, 80, 80, 0], [80, 0, 0, 0]],
         "turtle-reset": reset["visible_segments"],
     }
@@ -238,7 +238,7 @@ def main():
         ("turtle-svg", (ROOT / "examples/compiler/squares.lgo").read_bytes(), (0, b"", b"")),
         ("archived-stars", stars + b"\n(rerandom 42)\nstars\n", (0, b"", b"")),
         ("archived-square", square, (0, b"Square complete\n", b"")),
-        ("wrap-viewport", (fixtures / "wrap-viewport.lgo").read_bytes(), (0, b"", b"")),
+        ("wrap-viewport", (fixtures / "svg-wrap-viewport.lgo").read_bytes(), (0, b"", b"")),
         ("turtle-reset", ("\n".join(reset["instructions"]) + "\n").encode("ascii"), (0, b"", b"")),
         ("cancel-restart", b'make "message sentence [start] []\n'
          b'print :message\nrepeat 12 []\nprint "done\n',
