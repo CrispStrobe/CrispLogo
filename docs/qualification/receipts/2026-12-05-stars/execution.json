@@ -1,0 +1,160 @@
+{
+  "source_checkpoint": "351cd0c8775f6582dd46a7f2e7176f6754cc0eb3",
+  "source": {
+    "name": "samples/stars",
+    "bytes": 227,
+    "sha256": "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e"
+  },
+  "replay": {
+    "compiler_input": "program.lgo",
+    "bytes": 248,
+    "sha256": "ca6fd13ddd5349218ca0860c9327165bb2a19554b232a867fc61e11bc69b11cf"
+  },
+  "native_c_compiler": "Debian Clang 19.1.7 (3+b1), Linux x86_64",
+  "emscripten": "4.0.23 (7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed)",
+  "node": "v24.22.3",
+  "wasm": {
+    "bytes": 58947,
+    "sha256": "c1cd19cf52c1634308754f71b2734bb982bf50f607a08238ec95ead430580bc8"
+  },
+  "svg": {
+    "bytes": 19437,
+    "sha256": "17a8e02a8135fb835bfda7eb306fbde65c29d94754ef2c8e38d9bbd6d567d4f0"
+  },
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "playwright": "1.62.1",
+      "edges": 250,
+      "pixels": [
+        [
+          128,
+          128,
+          128,
+          255
+        ],
+        [
+          97,
+          32,
+          6,
+          255
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "svgSha256": "17a8e02a8135fb835bfda7eb306fbde65c29d94754ef2c8e38d9bbd6d567d4f0"
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "playwright": "1.62.1",
+      "edges": 250,
+      "pixels": [
+        [
+          128,
+          128,
+          128,
+          255
+        ],
+        [
+          97,
+          32,
+          6,
+          255
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "svgSha256": "17a8e02a8135fb835bfda7eb306fbde65c29d94754ef2c8e38d9bbd6d567d4f0"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "playwright": "1.62.1",
+      "edges": 250,
+      "pixels": [
+        [
+          128,
+          128,
+          128,
+          255
+        ],
+        [
+          97,
+          32,
+          6,
+          255
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "svgSha256": "17a8e02a8135fb835bfda7eb306fbde65c29d94754ef2c8e38d9bbd6d567d4f0"
+    }
+  ],
+  "archive_audit": [
+    {
+      "source": "demos/graphics",
+      "admitted": false,
+      "diagnostic": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)"
+    },
+    {
+      "source": "demos/sound",
+      "admitted": false,
+      "diagnostic": "demos/sound:39:6: unsupported or unknown procedure (playing?)"
+    },
+    {
+      "source": "games/parcel",
+      "admitted": true
+    },
+    {
+      "source": "network/ping",
+      "admitted": false,
+      "diagnostic": "network/ping:6:3: unsupported or unknown procedure (foreach)"
+    },
+    {
+      "source": "pfs",
+      "admitted": false,
+      "diagnostic": "pfs:30:17: unsupported or unknown procedure (last)"
+    },
+    {
+      "source": "samples/hello",
+      "admitted": true
+    },
+    {
+      "source": "samples/square",
+      "admitted": true
+    },
+    {
+      "source": "samples/stars",
+      "admitted": true
+    },
+    {
+      "source": "samples/webturtle",
+      "admitted": false,
+      "diagnostic": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)"
+    },
+    {
+      "source": "startup",
+      "admitted": false,
+      "diagnostic": "startup:6:25: unsupported or unknown procedure (int)"
+    },
+    {
+      "source": "tools/migrate",
+      "admitted": false,
+      "diagnostic": "tools/migrate:4:29: unsupported or unknown procedure (word)"
+    }
+  ]
+}
