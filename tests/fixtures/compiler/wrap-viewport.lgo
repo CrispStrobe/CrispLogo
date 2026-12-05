@@ -1,0 +1,16 @@
+window ht pu
+setpos [157 10]
+rt 90 wrap
+pd setpc 7 fd 6
+setpc 8 bk 5
+pu setpos [-155.5 158]
+pd setpc 13 setpos [-155.5 162]
+pu setpos [158 -158]
+pd setpc 32 setpos [162 -162]
+pu setpos [160 -160]
+setpos [-160 160]
+setpos [805.25 -802.5]
+window setpos [161 0]
+wrap
+window setpos [15.5 -2.25] rt 45
+wrap
