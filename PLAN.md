@@ -16,11 +16,17 @@ text interpreter, not a desktop graphics runtime or a Logo compiler.
 
 ## Compiler target priorities
 
+CL00.1 now has a [downloadable compact-console application for Linux x86-64](docs/qualification/receipts/2026-12-05-compact-linux/README.md).
+Two builds reproduced its static ELF and four-file ZIP. The host compiler
+and other generated applications still need their own linked-input reviews.
+
 Use the [compiler target roadmap](docs/COMPILER-TARGETS.md) for the scoped
 tasks and their definitions of done. [PR #34](https://github.com/CrispStrobe/CrispLogo/pull/34) cross-built
 generated Hello for the offline Pico 2 using Arm GNU and ran Hello and Parcel
-in the RP2040 simulator. CL11.3 still calls for the Arm Clang build and
-linked-input inventory. The [compact C89 qualification](docs/qualification/2026-12-04-compact.md)
+in the RP2040 simulator. The [CL11.3 Arm Clang qualification](docs/qualification/2026-12-05-pico2-arm-clang.md)
+reproduces the reviewed Hello as a 20,716-byte RP2350 flash image. The linker
+inventory covers startup, picolibc, compiler helpers and discarded inputs.
+CL11.4 next requires physical Pico 2 runs of Parcel and Square. The [compact C89 qualification](docs/qualification/2026-12-04-compact.md)
 covers Linux, full ACK EM44/EM22, Linux i386 under QEMU and two CP/M-80
 applications. The [CP/M stack measurements](docs/qualification/2026-12-04-cpm-stack.md)
 cover six console, recursion and expression programs at a 2,048-byte reservation. CL00.1 tracks the linked inputs and notices of a distributable
@@ -37,7 +43,12 @@ The [desktop qualification](docs/qualification/2026-12-04-desktop-arm64.md)
 closes macOS ARM64 (CL11.1) and the Linux ARM64 cell of CL11.2. Both native
 compilers reproduced the Linux x86-64 reference C byte for byte and executed
 hello, a fractional drawing, a positioned failure and all four parcel replays.
-The remaining desktop targets are macOS Intel and Windows x64/ARM64.
+[PR #44](https://github.com/CrispStrobe/CrispLogo/pull/44) adds the
+[Windows x64 source build](docs/LOGO-COMPILER.md#windows-x64-source-build).
+LLVM-MinGW cross-built the compiler and four C99 applications. The native
+Windows job compares generated C with Linux and replays the compiler and
+applications on Windows. The other open desktop cells are macOS Intel and
+Windows ARM64.
 
 ## Delivery order
 
@@ -51,12 +62,27 @@ The remaining desktop targets are macOS Intel and Windows x64/ARM64.
 | CL05 | Source stepper/debugger | Planned. Procedure/source locations, step/continue/breakpoints and variable inspection, with cancellation and Code-tab acceptance. |
 | CL06 | Native graphics and application bundles | Planned. SDL-based turtle/input/audio adapter and relocatable packages; qualify each OS/architecture separately. |
 | CL07 | GPIO, sensors and robots | Planned. Capability-based host operations, simulator tests, then separately measured firmware/device paths. |
-| CL08 | Dialect compatibility and corpus curation | [Upstream program review](docs/EXAMPLE-PROVENANCE.md) covers games, demos and samples. [PR #7](https://github.com/CrispStrobe/pico-logo/pull/7) repairs B110 title-line handling across the REPL, loader, editor, batch host and WASM. [PR #8](https://github.com/CrispStrobe/pico-logo/pull/8) admits three unchanged MIT PLE fixtures and repairs word-valued `FOR` bounds (B117). Two programs match their output oracles. The third has a documented `IFELSE` dialect exclusion. The [B90 repair](docs/qualification/2026-12-04-grouped-infix.md) preserves grouped arithmetic across deferred procedure calls. |
+| CL08 | Dialect compatibility and corpus curation | [Upstream program review](docs/EXAMPLE-PROVENANCE.md) covers games, demos and samples. [PR #7](https://github.com/CrispStrobe/pico-logo/pull/7) repairs B110 title-line handling across the REPL, loader, editor, batch host and WASM. [PR #8](https://github.com/CrispStrobe/pico-logo/pull/8) admits three unchanged MIT PLE fixtures and repairs word-valued `FOR` bounds (B117). Two programs match their output oracles. The third has a documented `IFELSE` dialect exclusion. The [B90 repair](docs/qualification/2026-12-04-grouped-infix.md) preserves grouped arithmetic across deferred procedure calls. The [B119 repair](docs/qualification/2026-12-05-deferred-negation.md) preserves unary minus on returning reporters in stored procedures. Both C compiler profiles now accept this form. |
 | CL09 | Standalone executable bundling | Planned. Package source plus interpreter with reproducible identity; distinguish bundling from Logo compilation. |
 | CL10 | Logo-to-JavaScript compiler experiment | The [compiler pilot design](docs/LOGO-COMPILER.md) specifies a shared frontend, a static ES module and interpreter comparison fixtures. The C compiler now supplies the first shared, source-positioned tree. JavaScript emission and Node/browser comparisons remain open. |
 | CL11 | Logo-to-C compiler experiment | `logoc` emits standalone C99. Four of eleven reviewed programs now compile unchanged: hello, square, stars and the complete [parcel game](docs/qualification/2026-12-04-compiled-parcel-game.md). The same application Wasm runs under Node/WASI and Linux Chromium, Firefox and WebKit workers. Four parcel transcripts cover balanced, uneven, invalid and EOF outcomes. Previous milestones cover [turtle drawing](docs/qualification/2026-12-04-compiler-square.md), [multiline blocks and ITEM](docs/qualification/2026-12-04-compiler-parcel.md) and [computed lists](docs/qualification/2026-12-04-compiler-computed-lists.md). The [stars replay](docs/qualification/2026-12-05-compiled-stars.md) checks 250 coloured edges and 50 pen-up moves. The [viewport replay](docs/qualification/2026-12-05-compiled-wrap.md) matches the 320 × 320 PicoCalc canvas and checks wrapped SVG strokes in three browser engines. |
-| CL12 | Compact C89 and smaller targets | [PR #27](https://github.com/CrispStrobe/pico-logo/pull/27) implements CL12.1–4. The [executed profiles](docs/qualification/2026-12-04-compact.md) cover bounded integer and word programs. The console now peaks at 270 bytes. CL12.5 qualifies a per-image 2,048-byte reservation for [six CP/M programs](docs/qualification/2026-12-04-cpm-stack.md), including the depth error on a 17th call. |
+| CL12 | Compact C89 and smaller targets | [PR #27](https://github.com/CrispStrobe/pico-logo/pull/27) implements CL12.1–4. The [executed profiles](docs/qualification/2026-12-04-compact.md) cover bounded integer and word programs. The console now peaks at 270 bytes. The [16-bit DOS qualification](docs/qualification/2026-12-05-compact-dos.md) covers the same console and range-error programs on three emulated CPU settings, with separate DOS output streams and guest exit codes. CL12.5 qualifies a per-image 2,048-byte reservation for [six CP/M programs](docs/qualification/2026-12-04-cpm-stack.md), including the depth error on a 17th call. |
 | CL13 | Academy lessons and examples | Planned in Brickwright. Original or reviewed permissive material, executable examples and a progression from turtle geometry to recursion and robotics. |
+
+## Interpreter input qualification
+
+The CL01 file interpreter and CL03 packaged interpreter preserve a 255-byte
+input word and report an error on oversized text. The [B123 receipt](docs/qualification/2026-12-05-readword.md)
+covers caught-error recovery on chunked streams and the browser's separate
+input limit. PRs [#50](https://github.com/CrispStrobe/CrispLogo/pull/50) and
+[#51](https://github.com/CrispStrobe/CrispLogo/pull/51) track the
+deferred-reporter and numeric-boundary changes independently.
+
+[PR #58](https://github.com/CrispStrobe/CrispLogo/pull/58) builds on #52 to fix
+B124. Native text reads now report a NUL at the read, advance through the bad
+line and leave the next line available after a catch. The
+[regression record](docs/qualification/2026-12-05-native-text-nul.md) covers
+redirected files, stdin, the prompt, file commands and the counted Wasm ABI.
 
 ## Working sequence
 
@@ -95,6 +121,14 @@ minimum-glibc, Windows/macOS, graphics, firmware-execution or browser claim
 follows from these Linux results. The later CL02 hosted-session and CL03
 standalone-browser checkpoints are recorded below. Brickwright consumer
 qualification remains separate.
+
+## Numeric input and indexing — 2026-12-05
+
+The [numeric conversion qualification](docs/qualification/2026-12-05-numeric-boundaries.md)
+covers two CL08/CL11 defects. The interpreter and full C99 applications now
+agree on long negative exponents and on invalid indices passed to `ITEM`.
+The next recorded input discrepancy is [B123](docs/bugs.md#b123--readword-can-return-an-empty-word-for-oversized-input),
+where the interpreter loses a `READWORD` line over 255 bytes.
 
 ## Cross-repository boundaries
 
@@ -137,6 +171,15 @@ for cooperative Stop to progress. CL03 separately qualifies parent-owned
 worker Stop/restart, disposal and stale-message refusal as recorded below. Core
 caches remain process-lived; no complete heap reclamation, reentrancy,
 rendered desktop graphics, new firmware target or compiler is claimed.
+
+## Long-running interpreter sessions
+
+The [B93 pressure replay](docs/qualification/2026-12-05-repeat-literal-cells.md)
+covers a workspace holding a 25,000-element list while it evaluates 5,000
+separately parsed `REPEAT` commands. The file host, REPL and packaged
+Chromium worker retain the list. Direct literal bodies return their outer
+cells when execution finishes. Lists saved by a program continue to use the
+ordinary workspace lifetime and explicit `RECYCLE`.
 
 ## Standalone browser qualification — 2026-12-04
 

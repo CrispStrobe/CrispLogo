@@ -79,6 +79,9 @@ async function exercise({mode, limits = {}}) {
       const fresh = await run('print name? "secret\n');
       check(defined.result.nativeRunId === '0:3' && fresh.result.nativeRunId === '0:4', 'same worker native IDs must increase');
       check(fresh.stdout === 'false\n' && workers.length === 1, 'fresh workspace must reuse the initialized worker');
+      const negated = await run('to two.p\noutput 2\nend\nto sample\nprint -two.p\nprint 10 + -(two.p)\nend\nsample\n');
+      check(negated.result.status === 'ok' && negated.stdout === '-2\n8\n' && negated.stderr === '',
+        'negated procedure results in the worker: ' + JSON.stringify([negated.stdout, negated.stderr]));
     } else if (mode === 'errors') {
       for (const source of ['notaprocedure\nprint 7\n', 'print quotient 1 0\nprint 7\n', 'repeat 4 [forward 1\n', 'to unfinished :x\nprint :x\n']) {
         const error = await run(source);
@@ -87,6 +90,12 @@ async function exercise({mode, limits = {}}) {
       const missingName = await run('print 7\nto\nend\npo "end\n');
       check(missingName.result.status === 'error' && missingName.stdout === '7\n' &&
         missingName.stderr.includes(':2: Not enough inputs to to'), 'bare TO must fail on its title line');
+      const exponents = await run('print 1n2147483648\nmake "x item 1 [1n2147483648]\nprint :x\nprint sum :x 0\nprint 100n2\n');
+      check(exponents.result.status === 'ok' && exponents.stdout === '0\n1n2147483648\n0\n1\n' &&
+        exponents.stderr === '', 'literal and stored-word N exponents must agree and preserve the word spelling');
+      const index = await run('print "before\nprint ItEm "2147483648 [a b]\nprint "after\n');
+      check(index.result.status === 'error' && index.stdout === 'before\n' &&
+        index.stderr === "<browser>:2: ItEm doesn't like 2147483648 as input\n", 'invalid ITEM must stop at its source line');
       check((await run('print 9\n')).stdout === '9\n', 'successful recovery after errors');
     } else if (mode === 'input-storage') {
       const options = {input: 'original\n'};
@@ -95,6 +104,12 @@ async function exercise({mode, limits = {}}) {
       const result = await pending;
       observations.push({result, stdout: text('stdout')});
       check(result.status === 'ok' && text('stdout') === 'original\n', 'run must capture supplied input');
+      const maxWord = 'x'.repeat(255);
+      const maximum = await run('print readword\n', maxWord);
+      check(maximum.result.status === 'ok' && maximum.stdout === maxWord + '\n', 'READWORD must retain all 255 bytes');
+      const oversized = await run('print "before\nprint readword\nprint "after\n', maxWord + 'x\n');
+      check(oversized.result.status === 'error' && oversized.stdout === 'before\n' &&
+        oversized.stderr === '<browser>:2: READWORD input exceeds 255 bytes\n', 'oversized READWORD must fail on its source line');
       check((await run('print readword\n', 'new\n')).stdout === 'new\n', 'input must reset');
       check((await run('open "record\n')).result.status === 'error', 'storage must be absent');
       check((await run('print file? "record\n')).stdout === 'false\n', 'storage must remain absent in next run');

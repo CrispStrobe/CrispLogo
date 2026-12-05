@@ -40,6 +40,16 @@ add_executable(logo_pico main.c "${generated}")
 target_include_directories(logo_pico PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
 target_compile_definitions(logo_pico PRIVATE PICO_STACK_SIZE=4096)
 target_link_libraries(logo_pico PRIVATE pico_stdlib hardware_uart m)
+option(LOGO_PICO_LINK_AUDIT "Record the LLVM linker inputs for the generated application" OFF)
+if(LOGO_PICO_LINK_AUDIT)
+    if(NOT CMAKE_C_COMPILER_ID STREQUAL "Clang")
+        message(FATAL_ERROR "LOGO_PICO_LINK_AUDIT requires the Arm Clang/LLD toolchain.")
+    endif()
+    target_link_options(logo_pico PRIVATE
+        "LINKER:--why-extract=${CMAKE_CURRENT_BINARY_DIR}/logo_pico.extract.tsv"
+        "LINKER:--reproduce=${CMAKE_CURRENT_BINARY_DIR}/logo_pico.link.tar"
+    )
+endif()
 pico_enable_stdio_uart(logo_pico 0)
 pico_enable_stdio_usb(logo_pico 0)
 pico_add_extra_outputs(logo_pico)

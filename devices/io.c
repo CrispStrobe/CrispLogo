@@ -1384,6 +1384,45 @@ int logo_io_read_line(LogoIO *io, char *buffer, size_t size)
     return logo_stream_read_line(io->reader, buffer, size);
 }
 
+static int trim_text_ending(char *buffer, int len)
+{
+    if (len > 0 && buffer[len - 1] == '\n') len--;
+    if (len > 0 && buffer[len - 1] == '\r') len--;
+    buffer[len] = '\0';
+    return len;
+}
+
+int logo_io_read_text_line(LogoIO *io, LogoStream *stream, char *buffer, size_t size)
+{
+    if (!stream || !buffer || size < 2) return LOGO_STREAM_EOF;
+    int count = logo_stream_read_line(stream, buffer, size);
+    if (count >= 0 && (size_t)count >= size) return LOGO_STREAM_EOF;
+    if (count < 0 && count != LOGO_STREAM_NUL) return count;
+
+    // At exact capacity, the remaining chunk can be just the delimiter or EOF.
+    // Keep the original bytes until we know whether the complete line fits.
+    bool ending_in_first_chunk = true;
+    while (stream->line_continues)
+    {
+        if (logo_io_check_user_interrupt(io)) return LOGO_STREAM_INTERRUPTED;
+        char tail[64];
+        int len = logo_stream_read_line(stream, tail, sizeof(tail));
+        if (len == LOGO_STREAM_EOF) break;
+        if (len == LOGO_STREAM_NUL)
+        {
+            count = LOGO_STREAM_NUL;
+            continue;
+        }
+        if (len < 0) return len;
+        if ((size_t)len >= sizeof(tail)) return LOGO_STREAM_EOF;
+        // A CR in the tail owns the CR of CRLF. Any preceding CR is data.
+        ending_in_first_chunk = !len || tail[0] != '\r';
+        if ((stream->line_continues || trim_text_ending(tail, len) > 0) && count >= 0)
+            count = LOGO_STREAM_LINE_TOO_LONG;
+    }
+    return count >= 0 && ending_in_first_chunk ? trim_text_ending(buffer, count) : count;
+}
+
 bool logo_io_key_available(LogoIO *io)
 {
     if (!io || !io->reader)
@@ -1669,6 +1708,7 @@ static int network_stream_read_line(LogoStream *stream, char *buffer, size_t siz
     }
 
     buffer[pos] = '\0';
+    stream->line_continues = pos > 0 && pos == size - 1;
     return (int)pos;
 }
 

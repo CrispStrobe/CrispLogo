@@ -429,9 +429,13 @@ if(BUILD_FOR_HOST)
     # Core Logo interpreter library for host (with host device implementations)
     set(HELP_REFERENCE_MD ${CMAKE_CURRENT_SOURCE_DIR}/reference/Pico_Logo_Reference.md)
     set(HELP_DATA_C ${CMAKE_CURRENT_BINARY_DIR}/help_data.c)
+    # Native Windows Ninja needs an explicit POSIX shell for the AWK wrapper.
+    if(CMAKE_HOST_WIN32)
+        find_program(LOGO_HELP_SHELL NAMES sh REQUIRED)
+    endif()
     add_custom_command(
         OUTPUT ${HELP_DATA_C}
-        COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate_help.sh ${HELP_REFERENCE_MD} ${HELP_DATA_C}
+        COMMAND ${LOGO_HELP_SHELL} ${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate_help.sh ${HELP_REFERENCE_MD} ${HELP_DATA_C}
         DEPENDS ${HELP_REFERENCE_MD}
                 ${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate_help.sh
                 ${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate_help.awk
@@ -728,15 +732,15 @@ if(BUILD_FOR_HOST OR BUILD_TESTING)
     target_link_libraries(logo_session PUBLIC logo_core logo_devices m)
 endif()
 
-# CL11 currently qualifies the POSIX file compiler on Linux. Its generated
-# application has only C99 library dependencies and its own Logo host ABI.
-if(BUILD_FOR_HOST AND UNIX AND NOT EMSCRIPTEN)
+# Native POSIX and MinGW file drivers emit the same portable C source.
+if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND NOT EMSCRIPTEN)
     set(embedded_runtime "${CMAKE_CURRENT_BINARY_DIR}/embedded_runtime.h")
     add_custom_command(
         OUTPUT "${embedded_runtime}"
         COMMAND ${CMAKE_COMMAND} "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}"
                 "-DOUTPUT=${embedded_runtime}" -P "${CMAKE_CURRENT_SOURCE_DIR}/compiler/embed_runtime.cmake"
-        DEPENDS LICENSE core/format_number_impl.h compiler/runtime.h compiler/embed_runtime.cmake
+        DEPENDS LICENSE core/format_number_impl.h core/n_number_impl.h
+                compiler/runtime.h compiler/embed_runtime.cmake
                 third_party/pcg/pcg32_impl.h third_party/pcg/LICENSE-MIT.txt
         VERBATIM
     )
@@ -752,6 +756,9 @@ if(BUILD_FOR_HOST AND UNIX AND NOT EMSCRIPTEN)
                    "${embedded_runtime}" "${embedded_compact_runtime}")
     target_include_directories(logoc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
     target_link_libraries(logoc PRIVATE logo_core logo_devices m)
+    if(MINGW)
+        target_link_options(logoc PRIVATE -municode)
+    endif()
 endif()
 
 # The optional CrispLib host integration uses sources from the caller's SDK checkout.
@@ -781,4 +788,39 @@ if(BUILD_FOR_HOST AND CRISPLIB_SORT_ROOT)
         "${CRISPLIB_SORT_ROOT}/bindings/logo/sort-interpreter.c" "${CRISPLIB_SORT_ROOT}/c/core/sort.c")
     target_include_directories(logo_core PRIVATE "${CRISPLIB_SORT_ROOT}/include")
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_SORT=1)
+endif()
+
+if(BUILD_FOR_HOST AND CRISPLIB_PRNG_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_PRNG_ROOT}/bindings/logo/prng-interpreter.c" "${CRISPLIB_PRNG_ROOT}/c/core/prng.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_PRNG_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_PRNG=1)
+endif()
+
+if(BUILD_FOR_HOST AND CRISPLIB_HEX_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_HEX_ROOT}/bindings/logo/hex-interpreter.c" "${CRISPLIB_HEX_ROOT}/c/core/hex.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_HEX_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_HEX=1)
+endif()
+
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_JSON_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_JSON_ROOT}/bindings/logo/json-interpreter.c" "${CRISPLIB_JSON_ROOT}/c/core/json.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_JSON_ROOT}" "${CRISPLIB_JSON_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_JSON=1)
+endif()
+
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_INI_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_INI_ROOT}/bindings/logo/ini-interpreter.c" "${CRISPLIB_INI_ROOT}/c/core/ini.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_INI_ROOT}" "${CRISPLIB_INI_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_INI=1)
+endif()
+
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_Q8_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_Q8_ROOT}/bindings/logo/q8-interpreter.c" "${CRISPLIB_Q8_ROOT}/c/core/q8.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_Q8_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_Q8=1)
 endif()

@@ -1,0 +1,95 @@
+{
+  "source": {
+    "dirty": false,
+    "revision": "40db08b6c90cd03a52be95147016e8bcb3eaf18e",
+    "tree": "292597191fd1c0f37d27102c7bc7177c79685421"
+  },
+  "toolchain": {
+    "name": "emscripten",
+    "revision": "7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed",
+    "version": "4.0.23"
+  },
+  "identicalIndependentBuilds": [
+    "runtime/build.json",
+    "runtime/pico-logo.mjs",
+    "runtime/pico-logo.wasm"
+  ],
+  "files": {
+    "build.json": {
+      "bytes": 18123,
+      "sha256": "93e3f8d8b1c7009eea062b83097a6b04d8c29783edff11ec272b27311d96906c"
+    },
+    "pico-logo.mjs": {
+      "bytes": 28829,
+      "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e"
+    },
+    "pico-logo.wasm": {
+      "bytes": 286782,
+      "sha256": "61e34f8f42d08276d0464db7f5d5855de00f07da98b24c84c1173fe04cdff5dd"
+    },
+    "package.tar.gz": {
+      "bytes": 177363,
+      "sha256": "bb02291a5fe137bfe60e8333edc0e249777c511abce7570f13ea2e949efc29c3"
+    }
+  },
+  "packageMembers": 23,
+  "nodeApiAndWorkerTests": 67,
+  "packageTests": 18,
+  "mainNegativeControl": {
+    "sourceArchive": "c2a26a619e0348b16e473a16e4b63b6337cf3621",
+    "wasm": {
+      "bytes": 286616,
+      "sha256": "d30e10618e5a31eef34649bd17b27e97e0feea2fffe1798c4729f375ed29a4cc"
+    },
+    "scenarioFailedInAllThree": "input-storage",
+    "passedInEach": 12,
+    "failedInEach": 1
+  },
+  "browsers": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "passed": 13,
+      "failed": 0,
+      "externalRequests": 0,
+      "accepted255ByteWord": {
+        "stdoutBytes": 256,
+        "stdoutSha256": "0fb5d15656d780b4719d11891b0f67f5f9d702f5eadc1231a0c08b050699b96e"
+      },
+      "rejected256ByteWord": {
+        "status": "error",
+        "stdout": "before\n",
+        "stderr": "<browser>:2: READWORD input exceeds 255 bytes\n"
+      }
+    },
+    "firefox": {
+      "version": "153.0",
+      "passed": 13,
+      "failed": 0,
+      "externalRequests": 0,
+      "accepted255ByteWord": {
+        "stdoutBytes": 256,
+        "stdoutSha256": "0fb5d15656d780b4719d11891b0f67f5f9d702f5eadc1231a0c08b050699b96e"
+      },
+      "rejected256ByteWord": {
+        "status": "error",
+        "stdout": "before\n",
+        "stderr": "<browser>:2: READWORD input exceeds 255 bytes\n"
+      }
+    },
+    "webkit": {
+      "version": "26.5",
+      "passed": 13,
+      "failed": 0,
+      "externalRequests": 0,
+      "accepted255ByteWord": {
+        "stdoutBytes": 256,
+        "stdoutSha256": "0fb5d15656d780b4719d11891b0f67f5f9d702f5eadc1231a0c08b050699b96e"
+      },
+      "rejected256ByteWord": {
+        "status": "error",
+        "stdout": "before\n",
+        "stderr": "<browser>:2: READWORD input exceeds 255 bytes\n"
+      }
+    }
+  }
+}

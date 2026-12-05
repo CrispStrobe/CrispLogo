@@ -89,8 +89,21 @@ class BrowserPackageTests(unittest.TestCase):
     def test_exact_inventory_hashes_modes_notices_and_build_binding(self):
         manifest = self.invoke("verify", self.archive)
         with tarfile.open(self.archive, "r:gz") as archive:
-            self.assertEqual(set(archive.getnames()), EXPECTED)
-            self.assertEqual(len(archive.getnames()), len(EXPECTED))
+            expected = set(EXPECTED)
+            runtime_receipt = json.loads((RUNTIME / "build.json").read_text())
+            selected = []
+            if "-DCRISPLIB_LOGO_JSON=1" in runtime_receipt["flags"]:
+                selected.append(("JSMN-LICENSE.txt", "vendor/jsmn/LICENSE"))
+            if "-DCRISPLIB_LOGO_INI=1" in runtime_receipt["flags"]:
+                selected.append(("INIH-LICENSE.txt", "vendor/inih/LICENSE.txt"))
+            if selected or {"-DCRISPLIB_LOGO_Q8=1", "-DCRISPLIB_LOGO_CALENDAR=1"}.intersection(runtime_receipt["flags"]):
+                selected.append(("CRISPLIB-LICENSE.txt", "LICENSE"))
+            for name, source in selected:
+                expected.add("licenses/" + name)
+                self.assertEqual(archive.extractfile("licenses/" + name).read(),
+                                 (ROOT / "core/crisplib" / source).read_bytes())
+            self.assertEqual(set(archive.getnames()), expected)
+            self.assertEqual(len(archive.getnames()), len(expected))
             for name, path in (("pico-logo-MIT.txt", "LICENSE"),
                                ("tailwindcss-MIT.txt", "third_party/tailwindcss/LICENSE"),
                                ("pcg-MIT.txt", "third_party/pcg/LICENSE-MIT.txt")):
@@ -200,6 +213,43 @@ class BrowserPackageTests(unittest.TestCase):
     def test_notice_rewrite_cannot_be_authorized_by_manifest(self):
         package = self.extract()
         self.write_member(package, "licenses/musl-MIT.txt", b"unreviewed replacement\n")
+        self.invoke("verify", package, succeeds=False)
+
+    def test_optional_notices_match_selected_compilation_profile(self):
+        package = self.extract()
+        path = "runtime/build.json"
+        original = json.loads((package / path).read_bytes())
+        if "-DCRISPLIB_LOGO_INI=1" in original["flags"]:
+            flag, source, notice = "-DCRISPLIB_LOGO_INI=1", "vendor/inih/ini.c", "INIH-LICENSE.txt"
+        elif "-DCRISPLIB_LOGO_JSON=1" in original["flags"]:
+            flag, source, notice = "-DCRISPLIB_LOGO_JSON=1", "vendor/jsmn/jsmn.h", "JSMN-LICENSE.txt"
+        elif "-DCRISPLIB_LOGO_CALENDAR=1" in original["flags"]:
+            flag, source, notice = "-DCRISPLIB_LOGO_CALENDAR=1", "c/core/calendar.c", "CRISPLIB-LICENSE.txt"
+        elif "-DCRISPLIB_LOGO_Q8=1" in original["flags"]:
+            flag, source, notice = "-DCRISPLIB_LOGO_Q8=1", "c/core/q8.c", "CRISPLIB-LICENSE.txt"
+        else:
+            original["notices"] = [{"path": "JSMN-LICENSE.txt", "size": 0, "sha256": "0" * 64}]
+            self.write_member(package, path, json.dumps(original).encode())
+            self.invoke("verify", package, succeeds=False)
+            return
+        for kind in ("missing", "duplicate", "rehash", "missing-source", "missing-flag"):
+            with self.subTest(kind=kind):
+                receipt = copy.deepcopy(original)
+                if kind == "missing":
+                    receipt.pop("notices")
+                elif kind == "duplicate":
+                    receipt["notices"].append(receipt["notices"][0])
+                elif kind == "rehash":
+                    receipt["notices"][0]["sha256"] = "0" * 64
+                elif kind == "missing-source":
+                    receipt["inputs"] = [row for row in receipt["inputs"]
+                                         if row["path"] != "core/crisplib/" + source]
+                else:
+                    receipt["flags"].remove(flag)
+                self.write_member(package, path, json.dumps(receipt).encode())
+                self.invoke("verify", package, succeeds=False)
+        self.write_member(package, path, json.dumps(original).encode())
+        self.write_member(package, "licenses/" + notice, b"rewritten notice")
         self.invoke("verify", package, succeeds=False)
 
     def test_manifest_cannot_add_inventory_or_claim_authentication(self):

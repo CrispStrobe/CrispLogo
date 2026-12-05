@@ -120,20 +120,22 @@ add_logo_test(test_pfs)
 target_compile_definitions(test_pfs PRIVATE
     PFS_PATH="${CMAKE_SOURCE_DIR}/logo/pfs")
 
-# FAT32 driver test — compiles devices/picocalc/fat32.c on the host with a
-# mock SD-card backend and tiny Pico SDK shim headers.  Independent of
-# logo_core / test_utils because fat32.c has no Logo runtime dependencies.
+# Exercise the FAT32 driver and PicoCalc file streams on a mock SD card.
 add_executable(test_fat32
     test_fat32.c
     fat32_image.c
     mock_sdcard.c
     ${CMAKE_SOURCE_DIR}/devices/picocalc/fat32.c
+    ${CMAKE_SOURCE_DIR}/devices/picocalc/picocalc_storage.c
+    ${CMAKE_SOURCE_DIR}/devices/storage.c
+    ${CMAKE_SOURCE_DIR}/devices/stream.c
     unity.c
 )
 target_include_directories(test_fat32 BEFORE PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/mocks
 )
 target_include_directories(test_fat32 PRIVATE
+    ${CMAKE_SOURCE_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_SOURCE_DIR}/devices/picocalc
 )

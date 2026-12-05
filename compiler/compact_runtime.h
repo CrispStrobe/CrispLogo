@@ -7,6 +7,19 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* A Q8 caller opts into exact signed 16-bit values, including -32768.
+ * The ordinary language profile also runs on C89 hosts whose int stops at -32767. */
+#ifdef C_Q8_PROFILE
+#if INT_MIN > (-32767 - 1)
+#error The Q8.8 compact profile needs int to represent -32768
+#endif
+#define C_MINIMUM (-32768L)
+#define C_RANGE "-32768..32767"
+#else
+#define C_MINIMUM (-32767L)
+#define C_RANGE "-32767..32767"
+#endif
+
 enum {
     C_LIMIT = 32767, C_FRAMES = 16, C_GLOBALS = 32, C_LOCALS = 64,
     C_DECLARATIONS = 16
@@ -82,8 +95,8 @@ CValue c_none(void)
 CValue c_num(long n)
 {
     CValue value;
-    if (n < -C_LIMIT || n > C_LIMIT)
-        c_fail("", "integer outside compact range -32767..32767");
+    if (n < C_MINIMUM || n > C_LIMIT)
+        c_fail("", "integer outside compact range " C_RANGE);
     value.kind = C_NUMBER;
     value.as.number = (int)n;
     return value;
@@ -246,7 +259,7 @@ static int c_as_number(CValue value, long *number)
     if (extended) c_fail("", "compact numeric word requires decimal integer spelling");
     while (c_digit(*start)) {
         magnitude = 10L * magnitude + (*start++ - '0');
-        if (magnitude > C_LIMIT) c_fail("", "numeric word outside compact range -32767..32767");
+        if (magnitude > (negative ? -C_MINIMUM : C_LIMIT)) c_fail("", "numeric word outside compact range " C_RANGE);
     }
     *number = negative ? -magnitude : magnitude;
     return 1;
@@ -287,7 +300,7 @@ CValue c_binary(char op, CValue a, CValue b)
     } else {
         left = c_integer(a);
         right = c_integer(b);
-        /* Both inputs are at most 32767 in magnitude. Even the full
+        /* Both inputs are at most 32768 in magnitude. Even the full
          * product fits in the minimum 32-bit long guaranteed by C89. */
         switch (op) {
         case '+': return c_num(left + right);

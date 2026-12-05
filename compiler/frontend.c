@@ -2,10 +2,10 @@
 #include "compiler.h"
 #include "core/eval_ops.h"
 #include "core/lexer.h"
+#include "core/n_number_impl.h"
 #include "core/primitives.h"
 #include "core/repl.h"
 
-#include <limits.h>
 #include <math.h>
 #include <setjmp.h>
 #include <stdlib.h>
@@ -93,23 +93,6 @@ static void copy_text(Parser *p, Token token, size_t skip, bool binding, char *d
     dest[len] = '\0';
 }
 
-// The interpreter accumulates a quoted N-notation exponent in a signed int
-// before limiting the number of decimal divisions. A larger exponent has no
-// portable interpreter value to compare, even if the C library accepts it.
-static void check_numeric_word(Parser *p, Token token, const char *word)
-{
-    const char *exponent = strpbrk(word, "nN");
-    if (!exponent || !is_number_string(word, strlen(word)))
-        return;
-    int value = 0;
-    for (const char *s = exponent + 1; *s; ++s) {
-        int digit = *s - '0';
-        if (value > (INT_MAX - digit) / 10)
-            fail_at(p, token, "quoted N exponent exceeds the native integer range");
-        value = value * 10 + digit;
-    }
-}
-
 static int find_proc(const LcProgram *program, const char *name)
 {
     for (int i = 0; i < program->proc_count; ++i)
@@ -147,6 +130,22 @@ typedef struct {
 static const Builtin builtins[] = {
 #ifdef CRISPLIB_LOGO_CALENDAR
     {"crispdaysinmonth", LC_CALENDAR_DAYS, 2, false},
+#endif
+#ifdef CRISPLIB_LOGO_Q8
+    {"clq8mul", LC_Q8_MUL, 2, false},
+#endif
+#ifdef CRISPLIB_LOGO_INI
+    {"clinifield", LC_INI_FIELD, 2, false}, {"cliniput", LC_INI_PUT, 2, false},
+#endif
+#ifdef CRISPLIB_LOGO_JSON
+    {"cljsonfield", LC_JSON_FIELD, 2, false},
+    {"cljsonput", LC_JSON_PUT, 2, false}, {"cljsontokens", LC_JSON_TOKENS, 2, false},
+#endif
+#ifdef CRISPLIB_LOGO_HEX
+    {"clhexpair", LC_HEX_PAIR, 2, false}, {"clhexcount", LC_HEX_COUNT, 1, false},
+#endif
+#ifdef CRISPLIB_LOGO_PRNG
+    {"clprngnext", LC_PRNG_NEXT, 1, false},
 #endif
 #ifdef CRISPLIB_LOGO_SORT
     {"clsortindex", LC_SORT_INDEX, 1, false}, {"clsortafter", LC_SORT_AFTER, 4, false},
@@ -211,8 +210,8 @@ typedef enum { COMMAND, REPORTER, PAREN_COMMAND, PAREN_REPORTER } CallForm;
 
 // 'tail' is propagated only to the first primary of an OUTPUT input. The
 // evaluator can reuse a self-call's frame there before it sees a following
-// infix operator. Inputs to ordinary calls, grouped expressions, and the
-// right-hand operand of an infix operator are evaluated outside that context.
+// infix operator. Ordinary call inputs, grouped expressions, negated operands,
+// and the right-hand operand of an infix operator are outside that context.
 static int call(Parser *p, CallForm form, unsigned depth, bool tail)
 {
     Token token = p->token;
@@ -274,6 +273,18 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
     }
     if (op == LC_CALENDAR_DAYS && i != arity)
         fail_at(p, token, "crispdaysinmonth expects two inputs");
+    if (op == LC_Q8_MUL && i != arity)
+        fail_at(p, token, "clq8mul expects two inputs");
+    if ((op == LC_INI_FIELD || op == LC_INI_PUT) && i != arity)
+        fail_at(p, token, "CrispLib INI reporter expects two inputs");
+    if ((op == LC_JSON_FIELD || op == LC_JSON_PUT || op == LC_JSON_TOKENS) && i != arity)
+        fail_at(p, token, "CrispLib JSON reporter expects two inputs");
+    if (op == LC_HEX_COUNT && i != arity)
+        fail_at(p, token, "clhexcount expects one input");
+    if (op == LC_HEX_PAIR && i != arity)
+        fail_at(p, token, "clhexpair expects two inputs");
+    if (op == LC_PRNG_NEXT && i != arity)
+        fail_at(p, token, "clprngnext expects one input");
     if ((op == LC_SORT_INDEX || op == LC_SORT_AFTER) && i != arity)
         fail_at(p, token, "wrong number of inputs for the sort reporter");
     if ((op == LC_SEARCH_MID || op == LC_SEARCH_STEP) && i != arity)
@@ -354,7 +365,10 @@ static int primary(Parser *p, unsigned depth, bool tail)
                             builtin->op == LC_RANDOM || builtin->op == LC_CRC16_HI ||
                             builtin->op == LC_CRC16_LO || builtin->op == LC_SEARCH_MID ||
                             builtin->op == LC_SEARCH_STEP || builtin->op == LC_SORT_INDEX ||
-                            builtin->op == LC_SORT_AFTER))
+                            builtin->op == LC_SORT_AFTER || builtin->op == LC_PRNG_NEXT || builtin->op == LC_HEX_PAIR || builtin->op == LC_HEX_COUNT ||
+                            builtin->op == LC_Q8_MUL ||
+                            builtin->op == LC_INI_PUT || builtin->op == LC_INI_FIELD ||
+                            builtin->op == LC_JSON_PUT || builtin->op == LC_JSON_TOKENS || builtin->op == LC_JSON_FIELD))
                 inner = call(p, PAREN_REPORTER, depth + 1, false);
             else if (prim && (prim->default_args != 0 ||
                               !infix(lexer_peek_token(&p->lexer).type, &op)))
@@ -368,7 +382,7 @@ static int primary(Parser *p, unsigned depth, bool tail)
     }
     if (token.type == TOKEN_UNARY_MINUS || token.type == TOKEN_MINUS) {
         int index = add_node(p, token, LC_NEG);
-        p->program->nodes[index].first = primary(p, depth + 1, tail);
+        p->program->nodes[index].first = primary(p, depth + 1, false);
         return index;
     }
     if (token.type == TOKEN_COLON || token.type == TOKEN_QUOTED) {
@@ -376,25 +390,22 @@ static int primary(Parser *p, unsigned depth, bool tail)
         int index = add_node(p, token, binding ? LC_VAR : LC_WORD);
         char *text = p->program->nodes[index].text;
         copy_text(p, token, 1, binding, text);
-        if (!binding)
-            check_numeric_word(p, token, text);
         return index;
     }
     if (token.type == TOKEN_NUMBER) {
-        // Pico reads a decimal literal through a 64-byte buffer. Longer
-        // spellings and its separate negative-exponent N notation are deferred.
-        if (token.length >= 64 || memchr(token.start, 'n', token.length) ||
-                                  memchr(token.start, 'N', token.length))
-            fail_at(p, token, "unsupported numeric literal");
         char text[64];
+        if (token.length >= sizeof(text) || !is_number_string(token.start, token.length))
+            fail_at(p, token, "unsupported numeric literal");
         memcpy(text, token.start, token.length);
         text[token.length] = '\0';
-        char *end;
-        float value = strtof(text, &end);
-        if (*end || !isfinite(value))
+        const char *marker = strpbrk(text, "nN");
+        float value = marker ? logo_n_number(text, marker + 1, text + token.length)
+                             : strtof(text, NULL);
+        if (!isfinite(value))
             fail_at(p, token, "expected a finite decimal literal");
         int index = add_node(p, token, LC_NUMBER);
         p->program->nodes[index].number = value;
+        p->program->nodes[index].n_literal = marker != NULL;
         return index;
     }
     fail_at(p, token, "expected an expression in the compiler subset");
@@ -601,12 +612,9 @@ static void scan(Parser *p, const char *source, bool declarations)
 
 // The parser iterates a left-associative infix chain; its resulting tree can
 // be deeper than the parser stack. Bound both before giving the tree to a
-// recursive emitter. Also detect the interpreter's deferred-unary case: in a
-// procedure, a user call can yield to the evaluator before negation takes
-// place. Such an input would produce different native and compiled values.
-static bool validate_tree(Parser *p, int id, unsigned depth, int proc, bool tail_list)
+// recursive emitter.
+static void validate_tree(Parser *p, int id, unsigned depth, int proc, bool tail_list)
 {
-    bool has_call = false;
     while (id) {
         const LcNode *n = &p->program->nodes[id];
         const char *error = NULL;
@@ -616,15 +624,11 @@ static bool validate_tree(Parser *p, int id, unsigned depth, int proc, bool tail
         } else if (last && n->op == LC_CALL && n->proc == proc) {
             error = "self-call in command tail position is outside the compiler pilot";
         } else {
-            bool input_calls = validate_tree(p, n->first, depth + 1, proc, false);
-            if (proc >= 0 && n->op == LC_NEG && input_calls)
-                error = "unary minus with a user procedure input is outside the compiler pilot";
+            validate_tree(p, n->first, depth + 1, proc, false);
             // Either branch of a final conditional inherits command tail position.
             bool branch_tail = last && (n->op == LC_IF || n->op == LC_IFELSE);
             validate_tree(p, n->body, depth + 1, proc, branch_tail);
             validate_tree(p, n->else_body, depth + 1, proc, branch_tail);
-            if (input_calls || n->op == LC_CALL)
-                has_call = true;
         }
         if (error) {
             fprintf(p->errors, "%s:%u:%u: %s\n", p->filename, n->line, n->column, error);
@@ -632,7 +636,6 @@ static bool validate_tree(Parser *p, int id, unsigned depth, int proc, bool tail
         }
         id = n->next;
     }
-    return has_call;
 }
 
 bool lc_parse(LcProgram *program, const char *source, const char *filename, FILE *errors)
