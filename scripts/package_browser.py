@@ -56,11 +56,34 @@ NOTICE_HASHES = {
     "licenses/musl-math-notices.txt": "9beab8831a8c3e2dd7126b254ceb59c88d21f6b0d7e8784dceab4f57c42eb99e",
     "licenses/compiler-rt-Apache-LLVM.txt": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
 }
+# These names are also emitted in the runtime's separate notice inventory.
+PROVIDER_NOTICES = {
+    "JSMN-LICENSE.txt": (1061, "4675b94a50d2afe811c52785463c854f1156056632cce17cc7133939eac8ed55"),
+    "INIH-LICENSE.txt": (1510, "9ae3b39e83e9158e44b67733baa3bb2d84e80efdcfb14a5820210a42c7abdf7f"),
+    "CRISPLIB-LICENSE.txt": (1078, "bddd7c54c915cd4bf69a13658cc866ae8c913178ce2d807acb53fa1538835e14"),
+}
+# The first path in each tuple identifies the independently selected provider.
+CRISPLIB_MODULE_INPUTS = {
+    "CRISPLIB_LOGO": ("crc16.c", "interpreter.c", "parts.h", "include/crisp/crc16.h"),
+    "CRISPLIB_LOGO_SEARCH": ("search.c", "search-interpreter.c", "search-arguments.h",
+                             "search-number.h", "include/crisp/search.h"),
+    "CRISPLIB_LOGO_SORT": ("sort.c", "sort-interpreter.c", "sort-arguments.h", "search-number.h",
+                           "include/crisp/sort.h", "include/crisp/search.h"),
+    "CRISPLIB_LOGO_INI": ("c/core/ini.c", "bindings/logo/ini-interpreter.c",
+                          "bindings/logo/ini-number.h", "bindings/shared/ini-stage.h",
+                          "include/crisp/ini.h", "vendor/inih/ini.c", "vendor/inih/ini.h"),
+    "CRISPLIB_LOGO_JSON": ("c/core/json.c", "bindings/logo/json-interpreter.c",
+                           "bindings/logo/json-number.h", "bindings/shared/json-stage.h",
+                           "include/crisp/json.h", "vendor/jsmn/jsmn.h"),
+    "CRISPLIB_LOGO_HEX": ("hex.c", "hex-interpreter.c", "hex-number.h", "include/crisp/hex.h"),
+    "CRISPLIB_LOGO_PRNG": ("prng.c", "prng-interpreter.c", "prng-number.h", "include/crisp/prng.h"),
+}
 FILES = {name: 0o644 for name in (
     *WEB_FILES, *("runtime/" + name for name in RUNTIME_FILES),
     *NOTICE_HASHES, "README.md",
 )}
 MEMBERS = {**FILES, "manifest.json": 0o644}
+ALL_MEMBERS = {*MEMBERS, *("licenses/" + name for name in PROVIDER_NOTICES)}
 DIRECTORIES = {"runtime", "examples", "licenses"}
 MAX_WASM = 8 * 1024 * 1024
 MAX_TEXT = 512 * 1024
@@ -115,8 +138,26 @@ Upstream: https://github.com/BlairLeduc/pico-logo
 """
 
 
+JSON_GUIDE = b"""
+This runtime also includes the CrispLib bounded JSON tokenizer. Stage successive
+ASCII bytes with cljsonput, count tokens with cljsontokens, and read token kinds,
+spans or child counts with cljsonfield. The CrispLib and jsmn MIT notices are in
+licenses/CRISPLIB-LICENSE.txt and licenses/JSMN-LICENSE.txt.
+"""
+
+
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def package_guide(receipt):
+    notices = {item["path"] for item in receipt.get("notices", [])}
+    guide = README
+    if "JSMN-LICENSE.txt" in notices:
+        guide += JSON_GUIDE
+    if "INIH-LICENSE.txt" in notices:
+        guide += b"\nThis runtime includes the bounded CrispLib INI reader. Stage the section, key and document with cliniput, then read the value length or bytes with clinifield. See licenses/INIH-LICENSE.txt.\n"
+    return guide
 
 
 def json_object(pairs):
@@ -159,6 +200,42 @@ def read_regular(path, limit):
     return data
 
 
+def check_feature_profile(receipt, input_paths):
+    sources = {path.removeprefix("core/crisplib/") for path in input_paths
+               if path.startswith("core/crisplib/")}
+    flags = BUILD_FLAGS.copy()
+    expected = []
+    if sources:
+        if not sources.intersection({"c/core/json.c", "c/core/ini.c"}):
+            raise ValueError("unreviewed CrispLib browser package profile")
+        required = set()
+        for feature, inputs in CRISPLIB_MODULE_INPUTS.items():
+            if inputs[0] not in sources:
+                continue
+            required.update(inputs)
+            if feature != "CRISPLIB_LOGO_INI":
+                required.add("include/crisp/types.h")
+            flags.append(f"-D{feature}=1")
+            if feature in ("CRISPLIB_LOGO_JSON", "CRISPLIB_LOGO_INI"):
+                flags.extend(("-Icore/crisplib", "-Icore/crisplib/include"))
+            elif "-Icore/crisplib/include" not in flags:
+                flags.append("-Icore/crisplib/include")
+        if sources != required:
+            raise ValueError("CrispLib sources differ from the selected provider inventory")
+        names = []
+        if "c/core/json.c" in sources:
+            names.append("JSMN-LICENSE.txt")
+        if "c/core/ini.c" in sources:
+            names.append("INIH-LICENSE.txt")
+        names.append("CRISPLIB-LICENSE.txt")
+        expected = [{"path": name, "size": PROVIDER_NOTICES[name][0], "sha256": PROVIDER_NOTICES[name][1]}
+                    for name in names]
+    if receipt.get("flags") != flags:
+        raise ValueError("compiler flags differ from the admitted finite-memory browser profile")
+    if receipt.get("notices", []) != expected:
+        raise ValueError("runtime notices differ from the selected provider inventory")
+
+
 def check_build(payload):
     receipt = parse_json(payload["runtime/build.json"])
     if (not isinstance(receipt, dict)
@@ -191,9 +268,8 @@ def check_build(payload):
             seen.add(path)
         if label == "compiler" and seen != COMPILER_FILES:
             raise ValueError("compiler files differ from the pinned inventory")
-    # Exact equality also rejects duplicate or later overriding settings.
-    if receipt.get("flags") != BUILD_FLAGS:
-        raise ValueError("compiler flags differ from the admitted finite-memory browser profile")
+        if label == "source":
+            check_feature_profile(receipt, seen)
     profile = receipt.get("profile")
     if (not isinstance(profile, dict) or set(profile) != set(PROFILE)
             or any(type(profile[key]) is not type(value) or profile[key] != value
@@ -234,7 +310,12 @@ def check_build(payload):
 
 
 def check_payload(payload, modes):
-    if set(payload) != set(MEMBERS) or modes != MEMBERS:
+    if not MEMBERS.keys() <= payload.keys():
+        raise ValueError("missing required browser package member")
+    receipt = check_build(payload)
+    notices = {"licenses/" + item["path"]: item["sha256"] for item in receipt.get("notices", [])}
+    files_expected = {**FILES, **dict.fromkeys(notices, 0o644)}
+    if modes != {**files_expected, "manifest.json": 0o644} or set(payload) != set(modes):
         raise ValueError("package members or modes differ from the fixed allowlist")
     manifest = parse_json(payload["manifest.json"])
     if (not isinstance(manifest, dict) or manifest.get("schemaVersion") != 1
@@ -244,18 +325,17 @@ def check_payload(payload, modes):
             or manifest["source"].get("repository") != "https://github.com/CrispStrobe/pico-logo"):
         raise ValueError("unsupported or incomplete browser package manifest")
     files = manifest.get("files")
-    if not isinstance(files, dict) or set(files) != set(FILES):
+    if not isinstance(files, dict) or set(files) != set(files_expected):
         raise ValueError("manifest files differ from the fixed allowlist")
-    for name in FILES:
+    for name in files_expected:
         expected = {"sha256": sha256(payload[name]), "size": len(payload[name]), "mode": "0644"}
         if files[name] != expected:
             raise ValueError(f"payload digest, size or mode mismatch: {name}")
-    for name, expected in NOTICE_HASHES.items():
+    for name, expected in {**NOTICE_HASHES, **notices}.items():
         if sha256(payload[name]) != expected:
             raise ValueError(f"required notice differs from the reviewed text: {name}")
-    if payload["README.md"] != README:
+    if payload["README.md"] != package_guide(receipt):
         raise ValueError("package guide differs from the reviewed text")
-    receipt = check_build(payload)
     if manifest.get("runtimeBuild") != {
             "receipt": "runtime/build.json", "sha256": sha256(payload["runtime/build.json"]),
             "source": receipt["source"], "toolchainVersion": "4.0.23"}:
@@ -276,13 +356,13 @@ def verify(path):
             for name in filenames:
                 item = Path(directory) / name
                 name = item.relative_to(path).as_posix()
-                if name not in MEMBERS:
+                if name not in ALL_MEMBERS:
                     raise ValueError(f"unexpected package member: {name}")
                 payload[name] = read_regular(item, limit_for(name))
                 modes[name] = stat.S_IMODE(item.lstat().st_mode)
     else:
         info = path.lstat()
-        maximum = MAX_WASM + len(MEMBERS) * (MAX_TEXT + 1024) + 10240
+        maximum = MAX_WASM + len(ALL_MEMBERS) * (MAX_TEXT + 1024) + 10240
         if not stat.S_ISREG(info.st_mode) or info.st_size > maximum:
             raise ValueError("package archive must be a bounded regular file")
         # Bound decompression before tarfile reads extended headers. Scan past
@@ -294,7 +374,7 @@ def verify(path):
         with tarfile.open(fileobj=io.BytesIO(raw), mode="r:", ignore_zeros=True) as archive:
             for item in archive:
                 limit = limit_for(item.name)
-                if (item.name not in MEMBERS or item.name in payload
+                if (item.name not in ALL_MEMBERS or item.name in payload
                         or not item.isfile() or not 0 <= item.size <= limit):
                     raise ValueError(f"unexpected or invalid package member: {item.name}")
                 with archive.extractfile(item) as stream:
@@ -319,8 +399,11 @@ def build(runtime, output):
     payload.update({"runtime/" + name: read_regular(runtime / name, limit_for("runtime/" + name))
                     for name in RUNTIME_FILES})
     payload.update({name: read_regular(ROOT / "web" / name, MAX_TEXT) for name in NOTICE_HASHES})
-    payload["README.md"] = README
     receipt = check_build(payload)
+    payload["README.md"] = package_guide(receipt)
+    for notice in receipt.get("notices", []):
+        name = notice["path"]
+        payload["licenses/" + name] = read_regular(runtime / name, MAX_TEXT)
     # Reject stale binaries after source changes; documentation-only changes
     # are allowed when the recorded compilation input bytes still match.
     for item in receipt["inputs"]:
@@ -334,7 +417,7 @@ def build(runtime, output):
                 "files": {name: {"sha256": sha256(data), "size": len(data), "mode": "0644"}
                           for name, data in payload.items()}}
     payload["manifest.json"] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
-    check_payload(payload, MEMBERS)
+    check_payload(payload, dict.fromkeys(payload, 0o644))
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
     try:
