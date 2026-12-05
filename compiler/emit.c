@@ -133,7 +133,7 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     }
 
     int a = n->first, b = e->program->nodes[a].next;
-    if (n->op == LC_INI_FIELD || n->op == LC_INI_PUT || n->op == LC_JSON_FIELD || n->op == LC_JSON_PUT || n->op == LC_JSON_TOKENS || n->op == LC_HEX_COUNT || n->op == LC_HEX_PAIR || n->op == LC_PRNG_NEXT || n->op == LC_SORT_INDEX || n->op == LC_SORT_AFTER || n->op == LC_SEARCH_MID || n->op == LC_SEARCH_STEP || n->op == LC_CRC16_HI || n->op == LC_CRC16_LO || n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
+    if (n->op == LC_Q8_MUL || n->op == LC_INI_FIELD || n->op == LC_INI_PUT || n->op == LC_JSON_FIELD || n->op == LC_JSON_PUT || n->op == LC_JSON_TOKENS || n->op == LC_HEX_COUNT || n->op == LC_HEX_PAIR || n->op == LC_PRNG_NEXT || n->op == LC_SORT_INDEX || n->op == LC_SORT_AFTER || n->op == LC_SEARCH_MID || n->op == LC_SEARCH_STEP || n->op == LC_CRC16_HI || n->op == LC_CRC16_LO || n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
         n->op == LC_COUNT || n->op == LC_ITEM || n->op == LC_NUMBER_P ||
         n->op == LC_MAKE_LIST || n->op == LC_SENTENCE ||
         n->op == LC_RANDOM || n->op == LC_READWORD || n->op == LC_LOWERCASE || n->op == LC_NOT || n->op == LC_MEMBER_P ||
@@ -220,6 +220,9 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         fputs(n->op == LC_EMPTY_P ? "lg_bool(lg_empty_p(run, " : "lg_num((float)lg_length(run, ", e->out);
         string_literal(e->out, n->text);
         fprintf(e->out, ", value%d))", a);
+        break;
+    case LC_Q8_MUL:
+        fprintf(e->out, "lg_num((float)cl_logo_q8_mul(run, value%d, value%d))", a, b);
         break;
     case LC_INI_FIELD: case LC_INI_PUT: {
         const char *op = n->op == LC_INI_PUT ? "cliniput" : "clinifield";
@@ -463,13 +466,14 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
 {
     Emitter e = { .out = out, .program = program };
     bool lists = false, empty_list = false, readword = false;
-    bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false, prng = false, hex = false, json = false, ini = false;
+    bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false, prng = false, hex = false, json = false, ini = false, q8 = false;
     for (int i = 1; i <= program->node_count; i++) {
         LcOp op = program->nodes[i].op;
         if (op == LC_LIST) {
             lists = true;
             if (!program->nodes[i].first) empty_list = true;
         }
+        if (op == LC_Q8_MUL) q8 = true;
         if (op == LC_INI_FIELD || op == LC_INI_PUT) ini = true;
         if (op == LC_JSON_FIELD || op == LC_JSON_PUT || op == LC_JSON_TOKENS) json = true;
         if (op == LC_HEX_PAIR || op == LC_HEX_COUNT) hex = true;
@@ -491,6 +495,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (fwrite(lc_pcg_runtime, 1, sizeof lc_pcg_runtime, out) != sizeof lc_pcg_runtime) return false;
     }
     if (fwrite(lc_runtime, 1, sizeof lc_runtime, out) != sizeof lc_runtime) return false;
+    if (q8) fputs("\n#include \"bindings/logo/q8-rich.h\"\n", out);
     if (ini) fputs("\n#include \"bindings/logo/ini-number.h\"\n", out);
     if (json) fputs("\n#include \"bindings/logo/json-number.h\"\n", out);
     if (hex) fputs("\n#include \"bindings/logo/hex-number.h\"\n", out);

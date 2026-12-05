@@ -584,3 +584,21 @@ Include both licenses when distributing linked applications.
 The browser package includes `licenses/INIH-LICENSE.txt` and
 `licenses/CRISPLIB-LICENSE.txt`. The packager checks the BSD and MIT texts for
 the selected feature set before creating the archive.
+
+## Signed Q8.8 multiplication
+
+Configure the native interpreter and compiler with
+`-DCRISPLIB_Q8_ROOT=/path/to/CrispLib`. The reporter takes two signed integers
+in −32768 through 32767, each measured in units of 1/256. For example,
+`print clq8mul 384 384` prints 576, representing 1.5 × 1.5 = 2.25.
+Products round to the closest integer, with exact half steps away from zero,
+and saturate at the signed endpoints. Fractional and out-of-range inputs fail.
+
+For generated C99 or compact C89, include the SDK root and its `include`
+directory and link `c/core/q8.c`. Compact programs that call this reporter
+can store, print and reuse −32768, and require a C `int` that can hold it.
+The browser build takes `--with-crisplib-q8`. Stage the following SDK paths
+under `core/crisplib/` before building. The package carries the MIT notice.
+
+- `include/crisp/{q8,search,types}.h` and `c/core/q8.c`
+- `bindings/logo/q8-interpreter.c`, `bindings/logo/q8-number.h` and `LICENSE`
