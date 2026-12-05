@@ -276,7 +276,7 @@ test('numeric list items retain their formatted spelling and convert back throug
     'print equalp item 3 :values 1.234567',
     'make "big product 1e35 1e35', 'make "special (se :big difference :big :big)',
     'print :special', 'print numberp item 1 :special', 'print numberp item 2 :special',
-  ].join('\n') + '\n');
+  ].join('\n') + '\n', '0.125 1n5 1.23456\n0.25\n2n5\nfalse\ninf nan\nfalse\nfalse\n');
 });
 
 test('both list reporters accept sixteen explicit inputs and reject the seventeenth without replacing output', async t => {
@@ -305,7 +305,7 @@ test('explicit list calls share eight pending input frames across procedures', a
     'to outside', '  output ' + nested(4, 'inside'), 'end',
     'print (list outside)', 'print ' + nested(10, '"top'),
   ].join('\n') + '\n';
-  await compareConsole(t, program(4), 'done\ntop\n');
+  await compareConsole(t, program(4), '[done]\ntop\n');
   const source = program(5);
   const native = processResult(oracle, ['--batch'], {input: source});
   const run = observe(await application(t, source));
