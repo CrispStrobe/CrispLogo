@@ -41,6 +41,14 @@ BUILD_FLAGS = [
     "-sEXPORTED_FUNCTIONS=['_logo_wasm_create','_logo_wasm_eval','_logo_wasm_destroy','_malloc','_free']",
     "-sEXPORTED_RUNTIME_METHODS=['HEAPU8']",
 ]
+CALENDAR_FLAG = "-DCRISPLIB_LOGO_CALENDAR=1"
+CALENDAR_INPUTS = {
+    "core/crisplib/" + path for path in (
+        "bindings/logo/calendar-interpreter.c", "bindings/logo/calendar-number.h",
+        "c/core/calendar.c", "include/crisp/calendar.h", "include/crisp/types.h")
+}
+CALENDAR_GUIDE = b"\nUse crispdaysinmonth year month for Gregorian month lengths.\n\n"
+CALENDAR_LICENSE_SHA256 = "bddd7c54c915cd4bf69a13658cc866ae8c913178ce2d807acb53fa1538835e14"
 PROFILE = {"memoryBytes": 33554432, "stackBytes": 1048576,
            "memoryGrowth": False, "filesystem": False,
            "singleTurtle": True, "boundaryMode": "window"}
@@ -192,7 +200,13 @@ def check_build(payload):
         if label == "compiler" and seen != COMPILER_FILES:
             raise ValueError("compiler files differ from the pinned inventory")
     # Exact equality also rejects duplicate or later overriding settings.
-    if receipt.get("flags") != BUILD_FLAGS:
+    optional_inputs = {path for path in seen if path.startswith("core/crisplib/")}
+    flags = BUILD_FLAGS
+    if optional_inputs:
+        if optional_inputs != CALENDAR_INPUTS:
+            raise ValueError("unreviewed CrispLib source inventory")
+        flags = BUILD_FLAGS + [CALENDAR_FLAG, "-Icore/crisplib/include"]
+    if receipt.get("flags") != flags:
         raise ValueError("compiler flags differ from the admitted finite-memory browser profile")
     profile = receipt.get("profile")
     if (not isinstance(profile, dict) or set(profile) != set(PROFILE)
@@ -253,9 +267,14 @@ def check_payload(payload, modes):
     for name, expected in NOTICE_HASHES.items():
         if sha256(payload[name]) != expected:
             raise ValueError(f"required notice differs from the reviewed text: {name}")
-    if payload["README.md"] != README:
-        raise ValueError("package guide differs from the reviewed text")
     receipt = check_build(payload)
+    guide = payload["README.md"]
+    if CALENDAR_FLAG in receipt["flags"]:
+        prefix = README + CALENDAR_GUIDE
+        if not guide.startswith(prefix) or sha256(guide[len(prefix):]) != CALENDAR_LICENSE_SHA256:
+            raise ValueError("calendar guide or CrispLib MIT notice differs from the reviewed text")
+    elif guide != README:
+        raise ValueError("package guide differs from the reviewed text")
     if manifest.get("runtimeBuild") != {
             "receipt": "runtime/build.json", "sha256": sha256(payload["runtime/build.json"]),
             "source": receipt["source"], "toolchainVersion": "4.0.23"}:
@@ -321,6 +340,8 @@ def build(runtime, output):
     payload.update({name: read_regular(ROOT / "web" / name, MAX_TEXT) for name in NOTICE_HASHES})
     payload["README.md"] = README
     receipt = check_build(payload)
+    if CALENDAR_FLAG in receipt["flags"]:
+        payload["README.md"] += CALENDAR_GUIDE + read_regular(ROOT / "core/crisplib/LICENSE", MAX_TEXT)
     # Reject stale binaries after source changes; documentation-only changes
     # are allowed when the recorded compilation input bytes still match.
     for item in receipt["inputs"]:

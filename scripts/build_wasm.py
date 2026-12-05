@@ -106,6 +106,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--emcc", default=os.environ.get("EMCC", "emcc"))
     parser.add_argument("--output", type=Path, default=ROOT / "web/runtime")
+    parser.add_argument("--with-crisplib-calendar", action="store_true",
+                        help="compile the Gregorian month reporter staged under core/crisplib")
     parser.add_argument("--with-crisplib-sort", action="store_true",
                         help="compile the bounded signed sort under core/crisplib")
     parser.add_argument("--with-crisplib-search", action="store_true",
@@ -148,6 +150,12 @@ def main():
     if args.with_crisplib_sort:
         sources.extend(("core/crisplib/sort-interpreter.c", "core/crisplib/sort.c"))
         feature_flags.append("-DCRISPLIB_LOGO_SORT=1")
+        if "-Icore/crisplib/include" not in feature_flags:
+            feature_flags.append("-Icore/crisplib/include")
+    if args.with_crisplib_calendar:
+        sources.extend(("core/crisplib/bindings/logo/calendar-interpreter.c",
+                        "core/crisplib/c/core/calendar.c"))
+        feature_flags.append("-DCRISPLIB_LOGO_CALENDAR=1")
         if "-Icore/crisplib/include" not in feature_flags:
             feature_flags.append("-Icore/crisplib/include")
     if not sources or len(set(sources)) != len(sources):
