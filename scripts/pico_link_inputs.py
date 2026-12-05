@@ -61,6 +61,7 @@ def inventory(build, sdk, toolchain):
             inputs[path] = row
 
     extracted = {}
+    referrer_members = set()
     with (build / "logo_pico.extract.tsv").open(newline="") as trace:
         rows = csv.DictReader(trace, delimiter="\t")
         if rows.fieldnames != ["reference", "extracted", "symbol"]:
@@ -74,9 +75,17 @@ def inventory(build, sdk, toolchain):
                 origin, origin_member = identity(reference)
                 if origin not in inputs:
                     raise ValueError(f"unrecorded archive referrer: {reference}")
-                reference = f"{origin}({origin_member})" if origin_member else origin
+                if origin_member:
+                    referrer_members.add((origin, origin_member))
+                    reference = f"{origin}({origin_member})"
+                else:
+                    reference = origin
             extracted[path, member] = {"member": member, "symbol": row["symbol"],
                                        "reference": reference}
+
+    # The trace may list a dependent member before the member that requested it.
+    for path, member in sorted(referrer_members - extracted.keys()):
+        raise ValueError(f"archive referrer was not extracted: {path}({member})")
 
     # Input-section rows in an LLD map carry the object's name before ':(...)'.
     # DWARF sections also have nonzero offsets in the map, but are outside

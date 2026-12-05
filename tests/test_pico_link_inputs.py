@@ -43,6 +43,17 @@ class LinkInputs(unittest.TestCase):
         self.assertEqual([r["mapped_section_bytes"] for r in members], [0, 4])
         self.assertEqual(members[1]["reference"], "build/hello.o")
 
+    def test_archive_member_referrer_can_appear_later_but_must_be_extracted(self):
+        trace = self.build / "logo_pico.extract.tsv"
+        original = trace.read_text()
+        forward = original.replace("hello.o\t", f"{self.archive}(discarded.o)\t", 1)
+        trace.write_text(forward)
+        members = inventory(self.build, self.sdk, self.tools)["toolchain/libc.a"]["extracted"]
+        self.assertEqual(members[1]["reference"], "toolchain/libc.a(discarded.o)")
+        trace.write_text(forward.replace("discarded.o)\t", "unknown.o)\t", 1))
+        with self.assertRaisesRegex(ValueError, "archive referrer was not extracted"):
+            inventory(self.build, self.sdk, self.tools)
+
     def test_map_and_extraction_trace_must_agree(self):
         with self.map.open("a") as stream:
             stream.write(f"1000000c 1000000c 4 4 {self.archive}(extra.o):(.text)\n")
