@@ -16,6 +16,10 @@ text interpreter, not a desktop graphics runtime or a Logo compiler.
 
 ## Compiler target priorities
 
+CL00.1 now has a [downloadable compact-console application for Linux x86-64](docs/qualification/receipts/2026-12-05-compact-linux/README.md).
+Two builds reproduced its static ELF and four-file ZIP. The host compiler
+and other generated applications still need their own linked-input reviews.
+
 Use the [compiler target roadmap](docs/COMPILER-TARGETS.md) for the scoped
 tasks and their definitions of done. [PR #34](https://github.com/CrispStrobe/CrispLogo/pull/34) cross-built
 generated Hello for the offline Pico 2 using Arm GNU and ran Hello and Parcel
@@ -23,11 +27,8 @@ in the RP2040 simulator. CL11.3 still calls for the Arm Clang build and
 linked-input inventory. The [compact C89 qualification](docs/qualification/2026-12-04-compact.md)
 covers Linux, full ACK EM44/EM22, Linux i386 under QEMU and two CP/M-80
 applications. The [CP/M stack measurements](docs/qualification/2026-12-04-cpm-stack.md)
-cover six console, recursion and expression programs at a 2,048-byte reservation.
-CL00.1 now has a [downloadable compact-console application for Linux x86-64](docs/qualification/receipts/2026-12-05-compact-linux/README.md).
-Two builds reproduced its static ELF and four-file ZIP. The host compiler
-and other generated applications still need their own linked-input reviews.
-CL10.1–2 cover static JavaScript and local browser compilation.
+cover six console, recursion and expression programs at a 2,048-byte reservation. CL00.1 tracks the linked inputs and notices of a distributable
+build. CL10.1–2 cover static JavaScript and local browser compilation.
 
 [#24](https://github.com/CrispStrobe/pico-logo/pull/24) and
 [#25](https://github.com/CrispStrobe/pico-logo/pull/25) are merged. The
