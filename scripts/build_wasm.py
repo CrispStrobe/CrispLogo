@@ -194,10 +194,11 @@ def main():
                f"-Wl,-Map={work / 'pico-logo.link.map'}", "-o", str(target)]
     subprocess.run(command, cwd=ROOT, env=env, check=True)
     artifacts = []
+    notices = []
     if args.with_crisplib_json:
         for source, dest in (("vendor/jsmn/LICENSE", "JSMN-LICENSE.txt"), ("LICENSE", "CRISPLIB-LICENSE.txt")):
             shutil.copyfile(regular(ROOT / "core/crisplib" / source), work / dest)
-            artifacts.append({"path": dest, "size": (work / dest).stat().st_size, "sha256": sha256(work / dest)})
+            notices.append({"path": dest, "size": (work / dest).stat().st_size, "sha256": sha256(work / dest)})
     for name in ("pico-logo.mjs", "pico-logo.wasm"):
         path = regular(work / name)
         artifacts.append({"path": name, "size": path.stat().st_size, "sha256": sha256(path)})
@@ -238,6 +239,7 @@ def main():
         "source": state, "inputs": inputs, "flags": FLAGS + feature_flags,
         "linkedArchives": linked_inputs,
         "outputs": artifacts,
+        **({"notices": notices} if notices else {}),
         "profile": {"memoryBytes": 33554432, "stackBytes": 1048576,
                     "memoryGrowth": False, "filesystem": False,
                     "singleTurtle": True, "boundaryMode": "window"},
@@ -246,7 +248,7 @@ def main():
     if state != source_state() or any(
             item["sha256"] != sha256(local_input(item["path"])) for item in inputs):
         raise ValueError("source changed during build; repeat from a stable checkpoint")
-    for item in artifacts:
+    for item in [*artifacts, *notices]:
         shutil.copyfile(work / item["path"], output / item["path"])
     (output / "build.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"runtime": str(output), "workDir": str(work),
