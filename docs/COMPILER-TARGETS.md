@@ -222,7 +222,7 @@ already generates C89 and C99 locally in Chromium, Firefox and WebKit under
 a same-origin content security policy. CL10.1–2 below cover the JavaScript
 backend and learner-facing export.
 
-- [ ] **CL11.6 — Qualify the compiled application's worker lifecycle.** Reuse
+- [x] **CL11.6 — Qualify the compiled application's worker lifecycle.** Reuse
   the pinned parcel and square Wasm and the current WASI import allowlist,
   byte and memory bounds. Track evidence by input mode.
   - [x] **Pre-supplied input.** The parent stops an occupied worker after
@@ -231,9 +231,9 @@ backend and learner-facing export.
     from the retired worker. The [execution record](qualification/2026-12-05-compiled-worker.md)
     identifies the application hashes, output limits, fixed Wasm memory and
     negative controls.
-  - [ ] **Live terminal input.** For this additional capability, display a
-    Parcel prompt, accept a newly typed reply after that prompt, stop during
-    a pending read, then start a fresh run and replay EOF.
+  - [x] **Live terminal input.** The [keyboard replay](qualification/2026-12-05-compiled-terminal.md)
+    covers the compiled Parcel prompts, four transcripts, Stop during a
+    pending read and EOF on a fresh run in Chromium, Firefox and WebKit.
 - [x] **CL10.1 — Emit static JavaScript.** The [execution record](qualification/2026-12-05-static-javascript.md) covers the Node and three-browser acceptance cases, including the occupied worker, the archived Hello and Square programs, and five word/list reporters. Generate an ES module from the
   shared frontend with explicit host calls. **Done when** the console and
   fractional turtle fixtures match the interpreter in Node and a real

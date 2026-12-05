@@ -57,11 +57,11 @@ transferred and regenerated applications and inspected all nine executables.
 [Native Windows execution record](https://github.com/CrispStrobe/CrispLogo/actions/runs/47504049963/job/145657170734). The other open desktop cells are macOS Intel and
 Windows ARM64.
 
-[CL11.6](docs/qualification/2026-12-05-compiled-worker.md) qualifies Stop
-and immediate restart for compiled Wasm applications in Chromium, Firefox
-and WebKit. The page can observe output before a program finishes and supply
-a fresh byte stream to its replacement. Live keyboard input during a pending
-read is a separate terminal milestone.
+CL11.6 covers both [pre-supplied stdin](docs/qualification/2026-12-05-compiled-worker.md)
+and [live keyboard input](docs/qualification/2026-12-05-compiled-terminal.md).
+In Chromium, Firefox and WebKit the compiled Parcel game displays each prompt
+before accepting a typed reply. Stop retires a pending read and the next run
+can receive EOF immediately. [Run the terminal locally](docs/LOGO-COMPILER.md#play-parcel-with-live-keyboard-input).
 
 ## Delivery order
 
