@@ -131,6 +131,8 @@ extern "C"
     // of a numeral, shared by the lexer and by value_to_number.
     bool is_number_string(const char *str, size_t len);
 
+    // Coerce a NUL-terminated Logo word using the interpreter's binary32 rules.
+    bool word_to_number(const char *str, float *out);
     bool value_to_number(Value v, float *out);
 
     // Get the node from a word or list value

@@ -732,7 +732,7 @@ if(BUILD_FOR_HOST OR BUILD_TESTING)
     target_link_libraries(logo_session PUBLIC logo_core logo_devices m)
 endif()
 
-# Native POSIX and MinGW file drivers emit the same portable C source.
+# Native POSIX and MinGW file drivers emit portable, standalone source.
 if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND NOT EMSCRIPTEN)
     set(embedded_runtime "${CMAKE_CURRENT_BINARY_DIR}/embedded_runtime.h")
     add_custom_command(
@@ -751,8 +751,16 @@ if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND NOT EMSCRIPTEN)
         DEPENDS LICENSE compiler/compact_runtime.h compiler/embed_runtime.cmake
         VERBATIM
     )
+    set(embedded_js_runtime "${CMAKE_CURRENT_BINARY_DIR}/lc_js_runtime.inc")
+    add_custom_command(
+        OUTPUT "${embedded_js_runtime}"
+        COMMAND ${CMAKE_COMMAND} "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}" -DJAVASCRIPT=ON
+                "-DOUTPUT=${embedded_js_runtime}" -P "${CMAKE_CURRENT_SOURCE_DIR}/compiler/embed_runtime.cmake"
+        DEPENDS LICENSE compiler/javascript_runtime.mjs compiler/embed_runtime.cmake
+        VERBATIM
+    )
     add_executable(logoc compiler/main.c compiler/frontend.c compiler/emit.c compiler/compact.c
-                   "${embedded_runtime}" "${embedded_compact_runtime}")
+                   compiler/javascript.c "${embedded_js_runtime}" "${embedded_runtime}" "${embedded_compact_runtime}")
     target_include_directories(logoc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
     target_link_libraries(logoc PRIVATE logo_core logo_devices m)
     if(MINGW)

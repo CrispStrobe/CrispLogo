@@ -202,12 +202,14 @@ bool value_to_number(Value v, float *out)
         return true;
     }
     if (v.type == VALUE_WORD)
-    {
-        // Try to parse word as number
-        const char *str = mem_word_ptr(v.as.node);
-        if (str == NULL)
-            return false;
+        return word_to_number(mem_word_ptr(v.as.node), out);
+    return false;
+}
 
+bool word_to_number(const char *str, float *out)
+{
+    if (str != NULL)
+    {
         // Reject anything that is not a Logo numeral before strtof sees it.
         if (!is_number_string(str, strlen(str)))
             return false;
