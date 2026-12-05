@@ -42,7 +42,7 @@ The expression prints `42`. The example file prints `Hello from Pico Logo`. Run 
 
 ## Compile a Logo program
 
-Compile the same hello file and run it as a native executable.
+On Linux x86-64, [download the standalone `logoc` compiler](docs/qualification/receipts/2026-12-05-logoc-linux/README.md) and use the extracted `./logoc` in place of `./build-host/logoc` below. To run the generated C as a native application, compile it with Clang or GCC.
 
 ```sh
 ./build-host/logoc examples/portable/hello.lgo -o hello.c

@@ -2,6 +2,9 @@
 """Exercise the shipped Linux compiler and, with LOGOC_MUSL_REPLAY, its rebuild."""
 # Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
 
+import gzip
+import hashlib
+import json
 import os
 from pathlib import Path
 import platform
@@ -47,6 +50,15 @@ class LinuxCompilerPackageTests(unittest.TestCase):
             for entry in archive.infolist():
                 self.assertEqual(entry.external_attr >> 16,
                                  stat.S_IFREG | (0o755 if entry.filename == "logoc" else 0o644))
+
+    def test_published_build_records_match_receipt(self):
+        release = SHIPPED.parent
+        hashes = json.loads((release / "receipt.json").read_bytes())["files"]
+        for name in ("members.tsv", "link.trace", "link.json", "driver.trace", "sources.json", "compile.json"):
+            with self.subTest(name=name):
+                self.assertEqual(hashlib.sha256((release / name).read_bytes()).hexdigest(), hashes[name])
+        link_map = gzip.decompress((release / "link.map.gz").read_bytes())
+        self.assertEqual(hashlib.sha256(link_map).hexdigest(), hashes["link.map"])
 
     @unittest.skipUnless(sys.platform == "linux" and platform.machine() == "x86_64",
                          "the packaged compiler runs on Linux x86-64")
@@ -102,6 +114,11 @@ class LinuxCompilerPackageTests(unittest.TestCase):
         self.invoke("build", "--replay", replay, "--output", output)
         self.assertEqual(output.read_bytes(), SHIPPED.read_bytes())
         self.invoke("verify", output)
+        # The receipt authenticates readelf's raw bytes. The published copy
+        # removes trailing whitespace from each line for Git.
+        raw = (replay / "first/elf.txt").read_bytes()
+        published = b"\n".join(line.rstrip(b" \t") for line in raw.split(b"\n"))
+        self.assertEqual((SHIPPED.parent / "elf.txt").read_bytes(), published)
         changed = self.work / "changed replay"
         changed.mkdir()
         for item in replay.iterdir():
