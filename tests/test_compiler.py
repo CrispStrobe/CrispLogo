@@ -73,6 +73,20 @@ class CompilerTests(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertIn(f'bindings/logo/sort-{header}.h', self.generated.read_text())
 
+    def test_crisplib_json_token_count(self):
+        self.source.write_text("print cljsonput 0 91\nprint cljsonput 1 93\nprint cljsontokens 2 1\n")
+        oracle = execute([ORACLE, self.source], self.cwd)
+        if oracle.returncode == 0:
+            self.assertEqual(oracle.stdout, b"0\n0\n1\n")
+        for target in ("c99", "c89"):
+            result = execute([COMPILER, "--target", target, self.source, "-o", self.generated], self.cwd)
+            with self.subTest(target=target):
+                if oracle.returncode:
+                    self.assertNotEqual(result.returncode, 0)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn("cl_front_json_tokens", self.generated.read_text())
+
     def test_hex_pair(self):
         self.source.write_text("print clhexpair 70 102\n")
         oracle = execute([ORACLE, self.source], self.cwd)

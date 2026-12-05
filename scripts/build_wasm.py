@@ -106,6 +106,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--emcc", default=os.environ.get("EMCC", "emcc"))
     parser.add_argument("--output", type=Path, default=ROOT / "web/runtime")
+    parser.add_argument("--with-crisplib-json", action="store_true",
+                        help="compile the bounded jsmn tokenizer staged under core/crisplib")
     parser.add_argument("--with-crisplib-hex", action="store_true",
                         help="compile the hexadecimal decoder under core/crisplib")
     parser.add_argument("--with-crisplib-prng", action="store_true",
@@ -154,6 +156,9 @@ def main():
         feature_flags.append("-DCRISPLIB_LOGO_SORT=1")
         if "-Icore/crisplib/include" not in feature_flags:
             feature_flags.append("-Icore/crisplib/include")
+    if args.with_crisplib_json:
+        sources.extend(("core/crisplib/bindings/logo/json-interpreter.c", "core/crisplib/c/core/json.c"))
+        feature_flags.extend(("-DCRISPLIB_LOGO_JSON=1", "-Icore/crisplib", "-Icore/crisplib/include"))
     if args.with_crisplib_hex:
         sources.extend(("core/crisplib/hex-interpreter.c", "core/crisplib/hex.c"))
         feature_flags.append("-DCRISPLIB_LOGO_HEX=1")

@@ -37,6 +37,7 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
             fprintf(errors, "%s:%u:%u: compact C89 requires an exact integer from -32767 to 32767\n",
                     filename, node->line, node->column);
             return false;
+        case LC_JSON_PUT: case LC_JSON_TOKENS:
         case LC_HEX_COUNT:
         case LC_HEX_PAIR:
         case LC_PRNG_NEXT:
@@ -114,6 +115,10 @@ static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs
         fputs("c_num(", e->out);
         repeat_value(e->out, loop);
         fputc(')', e->out);
+        break;
+    case LC_JSON_PUT: case LC_JSON_TOKENS:
+        fprintf(e->out, "c_num(%s(c_integer(v[%d]), c_integer(v[%d])))",
+                node->op == LC_JSON_PUT ? "cl_front_json_put" : "cl_front_json_tokens", slot, slot + 1);
         break;
     case LC_HEX_COUNT:
         fprintf(e->out, "c_num(cl_logo_hex_count(c_integer(v[%d])))", slot);
@@ -254,6 +259,12 @@ bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, 
     for (int i = 1; i <= program->node_count; ++i) {
         if (program->nodes[i].op == LC_HEX_PAIR || program->nodes[i].op == LC_HEX_COUNT) {
             fputs("\n#include \"bindings/logo/hex-compact.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_JSON_PUT || program->nodes[i].op == LC_JSON_TOKENS) {
+            fputs("\n#include \"bindings/shared/json-stage.h\"\n", out);
             break;
         }
     }
