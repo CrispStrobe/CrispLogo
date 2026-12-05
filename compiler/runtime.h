@@ -885,6 +885,10 @@ LG_INLINE void lg_pen(LgRun *run, bool down)
 }
 
 #ifndef LOGO_NO_MAIN
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
 #ifdef LOGO_READWORD
 static int lg_console_read(void *ctx)
 {
@@ -898,7 +902,12 @@ static int lg_console_read(void *ctx)
 static bool lg_console_write(void *ctx, const char *data, size_t size)
 {
     (void)ctx;
-    return fwrite(data, 1, size, stdout) == size;
+    if (fwrite(data, 1, size, stdout) != size) return false;
+#ifdef LOGO_READWORD
+    // Flush complete PRINT lines even when stdout is a Windows byte pipe.
+    if (memchr(data, '\n', size)) return fflush(stdout) == 0;
+#endif
+    return true;
 }
 
 static void lg_console_error(void *ctx, const char *file, unsigned line, unsigned column, const char *message)
@@ -910,10 +919,15 @@ static void lg_console_error(void *ctx, const char *file, unsigned line, unsigne
 int main(void)
 {
     LogoHost host = { .write = lg_console_write, .diagnostic = lg_console_error };
+#ifdef _WIN32
+    // Keep pipe output byte-exact and let READWORD handle CRLF and literal ^Z.
+    if (_setmode(_fileno(stdout), _O_BINARY) < 0 ||
+        _setmode(_fileno(stderr), _O_BINARY) < 0) return EXIT_FAILURE;
+#endif
 #ifdef LOGO_READWORD
-    // A parent running the CLI through pipes must see each PRINT prompt
-    // before it sends the answer. The interpreter flushes after PRINT.
-    if (setvbuf(stdout, NULL, _IOLBF, 0) != 0) return EXIT_FAILURE;
+#ifdef _WIN32
+    if (_setmode(_fileno(stdin), _O_BINARY) < 0) return EXIT_FAILURE;
+#endif
     host.read_byte = lg_console_read;
 #endif
     int status = logo_run(&host);

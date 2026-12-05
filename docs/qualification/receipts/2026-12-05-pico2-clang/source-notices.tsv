@@ -1,0 +1,200 @@
+provider	input	target_section_bytes	source_path	source_notice_or_picolibc_key
+CrispLogo	main.c.o	3780	examples/compiler/pico_uart/main.c	MIT (includes generated C99 runtime and Hello)
+pico-sdk	claim.c.o	94	src/common/hardware_claim/claim.c	BSD-3-Clause
+pico-sdk	critical_section.c.o	0	src/common/pico_sync/critical_section.c	BSD-3-Clause
+pico-sdk	lock_core.c.o	14	src/common/pico_sync/lock_core.c	BSD-3-Clause
+pico-sdk	mutex.c.o	376	src/common/pico_sync/mutex.c	BSD-3-Clause
+pico-sdk	sem.c.o	0	src/common/pico_sync/sem.c	BSD-3-Clause
+pico-sdk	time.c.o	2290	src/common/pico_time/time.c	BSD-3-Clause
+pico-sdk	timeout_helper.c.o	0	src/common/pico_time/timeout_helper.c	BSD-3-Clause
+pico-sdk	datetime.c.o	0	src/common/pico_util/datetime.c	SDK root BSD-3-Clause (no file-specific notice)
+pico-sdk	pheap.c.o	0	src/common/pico_util/pheap.c	BSD-3-Clause
+pico-sdk	queue.c.o	0	src/common/pico_util/queue.c	BSD-3-Clause
+pico-sdk	platform.c.o	0	src/rp2350/pico_platform/platform.c	BSD-3-Clause
+pico-sdk	boot_lock.c.o	64	src/rp2_common/hardware_boot_lock/boot_lock.c	BSD-3-Clause
+pico-sdk	clocks.c.o	314	src/rp2_common/hardware_clocks/clocks.c	BSD-3-Clause
+pico-sdk	divider.c.o	0	src/rp2_common/hardware_divider/divider.c	BSD-3-Clause
+pico-sdk	gpio.c.o	62	src/rp2_common/hardware_gpio/gpio.c	BSD-3-Clause
+pico-sdk	irq.c.o	208	src/rp2_common/hardware_irq/irq.c	BSD-3-Clause
+pico-sdk	irq_handler_chain.S.o	0	src/rp2_common/hardware_irq/irq_handler_chain.S	BSD-3-Clause
+pico-sdk	pll.c.o	192	src/rp2_common/hardware_pll/pll.c	BSD-3-Clause
+pico-sdk	sync.c.o	25	src/rp2_common/hardware_sync/sync.c	BSD-3-Clause
+pico-sdk	sync_spin_lock.c.o	302	src/rp2_common/hardware_sync_spin_lock/sync_spin_lock.c	BSD-3-Clause
+pico-sdk	ticks.c.o	26	src/rp2_common/hardware_ticks/ticks.c	BSD-3-Clause
+pico-sdk	timer.c.o	370	src/rp2_common/hardware_timer/timer.c	BSD-3-Clause
+pico-sdk	uart.c.o	332	src/rp2_common/hardware_uart/uart.c	BSD-3-Clause
+pico-sdk	vreg.c.o	0	src/rp2_common/hardware_vreg/vreg.c	BSD-3-Clause
+pico-sdk	watchdog.c.o	0	src/rp2_common/hardware_watchdog/watchdog.c	BSD-3-Clause
+pico-sdk	xosc.c.o	74	src/rp2_common/hardware_xosc/xosc.c	BSD-3-Clause
+pico-sdk	atomic.c.o	0	src/rp2_common/pico_atomic/atomic.c	BSD-3-Clause
+pico-sdk	bit_ops_aeabi.S.o	0	src/rp2_common/pico_bit_ops/bit_ops_aeabi.S	BSD-3-Clause
+pico-sdk	bootrom.c.o	22	src/rp2_common/pico_bootrom/bootrom.c	BSD-3-Clause
+pico-sdk	bootrom_lock.c.o	36	src/rp2_common/pico_bootrom/bootrom_lock.c	BSD-3-Clause
+pico-sdk	picolibc_interface.c.o	74	src/rp2_common/pico_clib_interface/picolibc_interface.c	BSD-3-Clause
+pico-sdk	crt0.S.o	6648	src/rp2_common/pico_crt0/crt0.S	BSD-3-Clause
+pico-sdk	new_delete.cpp.o	0	src/rp2_common/pico_cxx_options/new_delete.cpp	BSD-3-Clause
+pico-sdk	divider_compiler.c.o	0	src/rp2_common/pico_divider/divider_compiler.c	BSD-3-Clause
+pico-sdk	double_aeabi_dcp.S.o	738	src/rp2_common/pico_double/double_aeabi_dcp.S	BSD-3-Clause
+pico-sdk	double_conv_m33.S.o	0	src/rp2_common/pico_double/double_conv_m33.S	BSD-3-Clause
+pico-sdk	double_fma_dcp.S.o	0	src/rp2_common/pico_double/double_fma_dcp.S	BSD-3-Clause
+pico-sdk	double_math.c.o	0	src/rp2_common/pico_double/double_math.c	BSD-3-Clause
+pico-sdk	double_sci_m33.S.o	0	src/rp2_common/pico_double/double_sci_m33.S	BSD-3-Clause
+pico-sdk	flash.c.o	0	src/rp2_common/pico_flash/flash.c	BSD-3-Clause
+pico-sdk	float_common_m33.S.o	0	src/rp2_common/pico_float/float_common_m33.S	BSD-3-Clause
+pico-sdk	float_conv32_vfp.S.o	0	src/rp2_common/pico_float/float_conv32_vfp.S	BSD-3-Clause
+pico-sdk	float_math.c.o	0	src/rp2_common/pico_float/float_math.c	BSD-3-Clause
+pico-sdk	float_sci_m33_vfp.S.o	0	src/rp2_common/pico_float/float_sci_m33_vfp.S	BSD-3-Clause
+pico-sdk	malloc.c.o	0	src/rp2_common/pico_malloc/malloc.c	BSD-3-Clause
+pico-sdk	common.c.o	0	src/rp2_common/pico_platform_common/common.c	BSD-3-Clause
+pico-sdk	panic.c.o	60	src/rp2_common/pico_platform_panic/panic.c	BSD-3-Clause
+pico-sdk	printf.c.o	7436	src/rp2_common/pico_printf/printf.c	MIT (Marco Paland)
+pico-sdk	runtime.c.o	22	src/rp2_common/pico_runtime/runtime.c	BSD-3-Clause
+pico-sdk	runtime_init.c.o	718	src/rp2_common/pico_runtime_init/runtime_init.c	BSD-3-Clause
+pico-sdk	runtime_init_clocks.c.o	304	src/rp2_common/pico_runtime_init/runtime_init_clocks.c	BSD-3-Clause
+pico-sdk	runtime_init_stack_guard.c.o	0	src/rp2_common/pico_runtime_init/runtime_init_stack_guard.c	SDK root BSD-3-Clause (no file-specific notice)
+pico-sdk	standard_binary_info.c.o	112	src/rp2_common/pico_standard_binary_info/standard_binary_info.c	BSD-3-Clause
+pico-sdk	stdio.c.o	808	src/rp2_common/pico_stdio/stdio.c	BSD-3-Clause
+pico-sdk	stdlib.c.o	0	src/rp2_common/pico_stdlib/stdlib.c	BSD-3-Clause
+pico-sdk	bs2_default_padded_checksummed.S.o	0	src/rp2350/boot_stage2/boot2_w25q080.S	BSD-3-Clause (second-stage program selected via compile_time_choice.S)
+libc.a	aeabi_memset.c.o	10	newlib/libc/machine/arm/aeabi_memset.c	BSD3-8
+libc.a	bzero.c.o	8	newlib/libc/machine/arm/bzero.c	BSD3-8
+libc.a	bzero.c.o		newlib/libc/string/bzero.c	Other-16
+libc.a	libc_ctype_ctype_.c.o	0	newlib/libc/ctype/ctype_.c	BSD3-2
+libc.a	libc_errno_errno.c.o	0	newlib/libc/errno/errno.c	BSD-3-Clause / BSD3-1
+libc.a	libc_misc_fini.c.o	58	newlib/libc/misc/fini.c	Other-15
+libc.a	libc_misc_init.c.o	106	newlib/libc/misc/init.c	Other-15
+libc.a	libc_misc_lock.c.o	0	newlib/libc/misc/lock.c	Default-1
+libc.a	libc_picolib_machine_arm_read_tp.S.o	4	newlib/libc/picolib/machine/arm/read_tp.S	BSD-3-Clause / BSD3-1
+libc.a	libc_picolib_machine_arm_tls.c.o	22	newlib/libc/picolib/machine/arm/tls.c	BSD-3-Clause / BSD3-1
+libc.a	libc_picolib_picosbrk.c.o	0	newlib/libc/picolib/picosbrk.c	BSD-3-Clause / BSD3-1
+libc.a	libc_stdlib_div.c.o	0	newlib/libc/stdlib/div.c	BSD3-2
+libc.a	libc_stdlib_environ.c.o	0	newlib/libc/stdlib/environ.c	BSD3-3
+libc.a	libc_stdlib_getenv.c.o	0	newlib/libc/stdlib/getenv.c	UCB-2
+libc.a	libc_stdlib_getenv_r.c.o	0	newlib/libc/stdlib/getenv_r.c	Default-1
+libc.a	libc_stdlib_pico-exit.c.o	34	newlib/libc/stdlib/pico-exit.c	BSD-3-Clause / BSD3-1
+libc.a	libc_string_memcmp.c.o	0	newlib/libc/string/memcmp.c	Other-16
+libc.a	libc_string_strncmp.c.o	0	newlib/libc/string/strncmp.c	Other-16
+libc.a	libc_string_strnlen.c.o	0	newlib/libc/string/strnlen.c	Default-1
+libc.a	libc_time_gettzinfo.c.o	0	newlib/libc/time/gettzinfo.c	Default-1
+libc.a	libc_time_gmtime_r.c.o	0	newlib/libc/time/gmtime_r.c	Other-16
+libc.a	libc_time_gmtime_r.c.o		newlib/libc/time/local.h	Default-1
+libc.a	libc_time_lcltime_r.c.o	0	newlib/libc/time/lcltime_r.c	Other-16
+libc.a	libc_time_lcltime_r.c.o		newlib/libc/time/local.h	Default-1
+libc.a	libc_time_mktime.c.o	0	newlib/libc/time/mktime.c	Other-16
+libc.a	libc_time_mktime.c.o		newlib/libc/time/local.h	Default-1
+libc.a	libc_time_month_lengths.c.o	0	newlib/libc/time/month_lengths.c	Default-1
+libc.a	libc_time_tzcalc_limits.c.o	0	newlib/libc/time/tzcalc_limits.c	Default-1
+libc.a	libc_time_tzcalc_limits.c.o		newlib/libc/time/local.h	Default-1
+libc.a	libc_time_tzset.c.o	0	newlib/libc/time/tzset.c	Default-1
+libc.a	libc_time_tzvars.c.o	0	newlib/libc/time/tzvars.c	Default-1
+libc.a	libc_tinystdio_atod_ryu.c.o	0	newlib/libc/tinystdio/atod_ryu.c	Other-24
+libc.a	libc_tinystdio_atod_ryu.c.o		newlib/libc/tinystdio/ryu/d2s_intrinsics.h	Other-24
+libc.a	libc_tinystdio_atof_ryu.c.o	0	newlib/libc/tinystdio/atof_ryu.c	Other-24
+libc.a	libc_tinystdio_atof_ryu.c.o		newlib/libc/tinystdio/ryu/f2s_intrinsics.h	Other-24
+libc.a	libc_tinystdio_dtoa_ryu.c.o	0	newlib/libc/tinystdio/dtoa_ryu.c	Other-24
+libc.a	libc_tinystdio_dtoa_ryu.c.o		newlib/libc/tinystdio/ryu/d2s_intrinsics.h	Other-24
+libc.a	libc_tinystdio_dtoa_ryu.c.o		newlib/libc/tinystdio/ryu/common.h	Other-24
+libc.a	libc_tinystdio_dtox_engine.c.o	0	newlib/libc/tinystdio/dtox_engine.c	BSD-3-Clause / BSD3-1
+libc.a	libc_tinystdio_fgetc.c.o	0	newlib/libc/tinystdio/fgetc.c	BSD3-13
+libc.a	libc_tinystdio_fgetc.c.o		newlib/libc/tinystdio/stdio_private.h	BSD3-13
+libc.a	libc_tinystdio_filestrget.c.o	0	newlib/libc/tinystdio/filestrget.c	BSD-3-Clause / BSD3-1
+libc.a	libc_tinystdio_filestrput.c.o	0	newlib/libc/tinystdio/filestrput.c	BSD-3-Clause / BSD3-1
+libc.a	libc_tinystdio_fputc.c.o	46	newlib/libc/tinystdio/fputc.c	BSD3-13
+libc.a	libc_tinystdio_printf.c.o	0	newlib/libc/tinystdio/printf.c	BSD3-13
+libc.a	libc_tinystdio_putchar.c.o	0	newlib/libc/tinystdio/putchar.c	BSD3-13
+libc.a	libc_tinystdio_puts.c.o	0	newlib/libc/tinystdio/puts.c	BSD3-13
+libc.a	libc_tinystdio_ryu_divpow2.c.o	0	newlib/libc/tinystdio/ryu_divpow2.c	Other-24
+libc.a	libc_tinystdio_ryu_log10.c.o	0	newlib/libc/tinystdio/ryu_log10.c	Other-24
+libc.a	libc_tinystdio_ryu_log2pow5.c.o	0	newlib/libc/tinystdio/ryu_log2pow5.c	Other-24
+libc.a	libc_tinystdio_ryu_pow5bits.c.o	0	newlib/libc/tinystdio/ryu_pow5bits.c	Other-24
+libc.a	libc_tinystdio_ryu_table.c.o	0	newlib/libc/tinystdio/ryu_table.c	Other-24
+libc.a	libc_tinystdio_ryu_umul128.c.o	0	newlib/libc/tinystdio/ryu_umul128.c	Other-24
+libc.a	libc_tinystdio_snprintf.c.o	0	newlib/libc/tinystdio/snprintf.c	BSD3-13
+libc.a	libc_tinystdio_sscanf.c.o	0	newlib/libc/tinystdio/sscanf.c	BSD3-13
+libc.a	libc_tinystdio_strtoul.c.o	0	newlib/libc/tinystdio/strtoul.c	BSD3-13
+libc.a	libc_tinystdio_strtoul.c.o		newlib/libc/include/ctype.h	BSD3-4
+libc.a	libc_tinystdio_strtoul.c.o		newlib/libc/tinystdio/strtoi.h	BSD3-13
+libc.a	libc_tinystdio_strtoul.c.o		newlib/libc/tinystdio/stdio_private.h	BSD3-13
+libc.a	libc_tinystdio_ungetc.c.o	0	newlib/libc/tinystdio/ungetc.c	BSD3-13
+libc.a	libc_tinystdio_ungetc.c.o		newlib/libc/tinystdio/stdio_private.h	BSD3-13
+libc.a	libc_tinystdio_vfprintf.c.o	0	newlib/libc/tinystdio/vfprintf.c	BSD3-13
+libc.a	libc_tinystdio_vfprintf.c.o		newlib/libc/tinystdio/ultoa_invert.c	BSD3-13
+libc.a	libc_tinystdio_vfscanf.c.o	0	newlib/libc/tinystdio/vfscanf.c	BSD3-13
+libc.a	libc_tinystdio_vfscanf.c.o		newlib/libc/include/ctype.h	BSD3-4
+libc.a	libc_tinystdio_vfscanf.c.o		newlib/libc/tinystdio/stdio_private.h	BSD3-13
+libc.a	libc_tinystdio_vfscanf.c.o		newlib/libc/tinystdio/conv_flt.c	BSD3-13
+libc.a	libc_tinystdio_vprintf.c.o	0	newlib/libc/tinystdio/vprintf.c	BSD3-13
+libc.a	libc_tinystdio_vsnprintf.c.o	0	newlib/libc/tinystdio/vsnprintf.c	BSD3-13
+libc.a	libm_common_math_err_divzero.c.o	0	newlib/libm/common/math_err_divzero.c	BSD-3-Clause / BSD3-30
+libc.a	libm_common_math_err_invalid.c.o	0	newlib/libm/common/math_err_invalid.c	BSD-3-Clause / BSD3-30
+libc.a	libm_common_math_err_oflow.c.o	0	newlib/libm/common/math_err_oflow.c	BSD-3-Clause / BSD3-30
+libc.a	libm_common_math_err_uflow.c.o	0	newlib/libm/common/math_err_uflow.c	BSD-3-Clause / BSD3-30
+libc.a	libm_common_math_errf_divzerof.c.o	0	newlib/libm/common/math_errf_divzerof.c	BSD-3-Clause / BSD3-30
+libc.a	libm_common_math_errf_invalidf.c.o	0	newlib/libm/common/math_errf_invalidf.c	BSD-3-Clause / BSD3-30
+libc.a	libm_common_math_errf_oflowf.c.o	0	newlib/libm/common/math_errf_oflowf.c	BSD-3-Clause / BSD3-30
+libc.a	libm_common_math_errf_uflowf.c.o	0	newlib/libm/common/math_errf_uflowf.c	BSD-3-Clause / BSD3-30
+libc.a	libm_common_s_cbrt.c.o	0	newlib/libm/common/s_cbrt.c	Other-26
+libc.a	libm_common_s_fpclassify.c.o	0	newlib/libm/common/s_fpclassify.c	Other-1
+libc.a	libm_common_s_remquo.c.o	0	newlib/libm/common/s_remquo.c	Other-27
+libc.a	libm_common_s_scalbn.c.o	0	newlib/libm/common/s_scalbn.c	Other-26
+libc.a	libm_common_sf_cbrt.c.o	0	newlib/libm/common/sf_cbrt.c	Other-26
+libc.a	libm_common_sf_fpclassify.c.o	0	newlib/libm/common/sf_fpclassify.c	Other-1
+libc.a	libm_common_sf_remquo.c.o	0	newlib/libm/common/sf_remquo.c	Other-27
+libc.a	libm_machine_arm_s_round.c.o	0	newlib/libm/machine/arm/s_round.c	BSD3-8
+libc.a	libm_machine_arm_s_round.c.o		newlib/libm/common/s_round.c	Other-26
+libc.a	libm_machine_arm_s_sqrt.c.o	0	newlib/libm/machine/arm/s_sqrt.c	BSD2-1
+libc.a	libm_machine_arm_s_sqrt.c.o		newlib/libm/math/s_sqrt.c	Other-26
+libc.a	libm_math_s_atan.c.o	0	newlib/libm/math/s_atan.c	Other-26
+libc.a	libm_math_s_atan2.c.o	0	newlib/libm/math/s_atan2.c	Other-26
+libc.a	libm_math_s_exp.c.o	0	newlib/libm/math/s_exp.c	Other-26
+libc.a	libm_math_s_exp2.c.o	0	newlib/libm/math/s_exp2.c	Other-26
+libc.a	libm_math_s_log.c.o	0	newlib/libm/math/s_log.c	Other-26
+libc.a	libm_math_s_pow.c.o	0	newlib/libm/math/s_pow.c	Other-26
+libc.a	libm_math_s_pow.c.o		newlib/libm/common/math_config.h	BSD-3-Clause / BSD3-30
+libc.a	libm_math_sf_atan.c.o	0	newlib/libm/math/sf_atan.c	Other-26
+libc.a	libm_math_sf_atan2.c.o	0	newlib/libm/math/sf_atan2.c	Other-26
+libc.a	libm_math_sf_exp.c.o	0	newlib/libm/math/sf_exp.c	Other-26
+libc.a	libm_math_sf_log.c.o	0	newlib/libm/math/sf_log.c	Other-26
+libc.a	malloc-calloc.c.o	0	newlib/libc/stdlib/malloc-calloc.c	BSD-3-Clause / BSD3-1
+libc.a	malloc-calloc.c.o		newlib/libc/stdlib/mallocr.c	Default-1
+libc.a	malloc-free.c.o	0	newlib/libc/stdlib/malloc-free.c	BSD3-1
+libc.a	malloc-free.c.o		newlib/libc/stdlib/mallocr.c	Default-1
+libc.a	malloc-malloc.c.o	0	newlib/libc/stdlib/malloc-malloc.c	BSD3-1
+libc.a	malloc-malloc.c.o		newlib/libc/stdlib/mallocr.c	Default-1
+libc.a	malloc-realloc.c.o	0	newlib/libc/stdlib/malloc-realloc.c	BSD3-1
+libc.a	malloc-realloc.c.o		newlib/libc/stdlib/mallocr.c	Default-1
+libc.a	memchr.c.o	0	newlib/libc/machine/arm/memchr.c	BSD3-9
+libc.a	memchr.c.o		newlib/libc/string/memchr.c	Other-16
+libc.a	memcpy.S.o	260	newlib/libc/machine/arm/memcpy.S	BSD3-8
+libc.a	memcpy.S.o		newlib/libc/machine/arm/memcpy-armv7m.S	BSD3-8
+libc.a	memmove.c.o	0	newlib/libc/machine/arm/memmove.c	BSD-3-Clause / BSD3-1
+libc.a	memmove.c.o		newlib/libc/string/memmove.c	Other-16
+libc.a	memset.c.o	398	newlib/libc/machine/arm/memset.c	BSD3-8
+libc.a	memset.c.o		newlib/libc/string/memset.c	Other-16
+libc.a	setjmp.S.o	86	newlib/libc/machine/arm/setjmp.S	Default-1
+libc.a	strlen.c.o	92	newlib/libc/machine/arm/strlen.c	BSD3-8
+libclang_rt.builtins.a	adddf3.c.obj	0	compiler-rt/lib/builtins/adddf3.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	addsf3.c.obj	0	compiler-rt/lib/builtins/addsf3.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	aeabi_dcmp.S.obj	0	compiler-rt/lib/builtins/arm/aeabi_dcmp.S	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	aeabi_fcmp.S.obj	0	compiler-rt/lib/builtins/arm/aeabi_fcmp.S	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	aeabi_ldivmod.S.obj	0	compiler-rt/lib/builtins/arm/aeabi_ldivmod.S	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	aeabi_uldivmod.S.obj	20	compiler-rt/lib/builtins/arm/aeabi_uldivmod.S	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	comparedf2.c.obj	0	compiler-rt/lib/builtins/comparedf2.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	comparesf2.S.obj	0	compiler-rt/lib/builtins/arm/comparesf2.S	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	divdf3.c.obj	0	compiler-rt/lib/builtins/divdf3.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	divmoddi4.c.obj	0	compiler-rt/lib/builtins/divmoddi4.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	divsf3.c.obj	0	compiler-rt/lib/builtins/divsf3.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	extendsfdf2.c.obj	0	compiler-rt/lib/builtins/extendsfdf2.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	fixdfsi.c.obj	0	compiler-rt/lib/builtins/fixdfsi.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	fixsfsi.c.obj	0	compiler-rt/lib/builtins/fixsfsi.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	fixunsdfsi.c.obj	0	compiler-rt/lib/builtins/fixunsdfsi.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	floatsidf.c.obj	0	compiler-rt/lib/builtins/floatsidf.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	floatsisf.c.obj	0	compiler-rt/lib/builtins/floatsisf.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	floatunsidf.c.obj	0	compiler-rt/lib/builtins/floatunsidf.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	fp_mode.c.obj	0	compiler-rt/lib/builtins/arm/fp_mode.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	muldf3.c.obj	0	compiler-rt/lib/builtins/muldf3.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	mulsf3.c.obj	0	compiler-rt/lib/builtins/mulsf3.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	subdf3.c.obj	0	compiler-rt/lib/builtins/subdf3.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	subsf3.c.obj	0	compiler-rt/lib/builtins/subsf3.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	truncdfsf2.c.obj	0	compiler-rt/lib/builtins/truncdfsf2.c	Apache-2.0 WITH LLVM-exception
+libclang_rt.builtins.a	udivmoddi4.c.obj	660	compiler-rt/lib/builtins/udivmoddi4.c	Apache-2.0 WITH LLVM-exception
