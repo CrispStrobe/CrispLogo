@@ -479,3 +479,20 @@ The list routine places its result in `clsorted`. Generated C links the
 SDK's `c/core/sort.c` with `-I"$SDK" -I"$SDK/include"`.
 
 [Supplier revision](https://github.com/CrispStrobe/CrispLib/tree/08c26a51778de3a2a2a24c6f5822eb4b8474a530).
+
+## Explicit PRNG state
+
+Build the host interpreter and compiler with `-DCRISPLIB_PRNG_ROOT="$SDK"`
+to enable the unary reporter `clprngnext`. For example,
+`print clprngnext (clprngnext 1)` prints 29241. Each call accepts an
+integer state from 1 through 30268 and returns the next state. Out-of-range
+numeric states return 0. In the rich profile, fractional states return 0.
+The compact profile retains its signed integer input limits.
+
+Link generated C89 or C99 with `c/core/prng.c` and
+`-I"$SDK" -I"$SDK/include"`. For the browser interpreter, stage the supplier
+inputs in `core/crisplib` and pass `--with-crisplib-prng` to the Wasm builder.
+Those inputs are `prng.c`, `prng-interpreter.c`, `prng-number.h`, and
+`include/crisp/prng.h`.
+
+[Supplier adapters](https://github.com/CrispStrobe/CrispLib/tree/f7b42383265c24af9b7f8d49d561cd743e910f9f/bindings/logo)

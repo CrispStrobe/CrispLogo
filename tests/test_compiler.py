@@ -73,6 +73,22 @@ class CompilerTests(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertIn(f'bindings/logo/sort-{header}.h', self.generated.read_text())
 
+    def test_explicit_prng_state(self):
+        self.source.write_text("print clprngnext (clprngnext 1)\n")
+        oracle = execute([ORACLE, self.source], self.cwd)
+        if oracle.returncode == 0:
+            self.assertEqual(oracle.stdout, b"29241\n")
+        else:
+            self.assertIn(b"clprngnext", oracle.stderr.lower())
+        for target, header in (("c99", "bindings/logo/prng-number.h"), ("c89", "crisp/prng.h")):
+            result = execute([COMPILER, "--target", target, self.source, "-o", self.generated], self.cwd)
+            with self.subTest(target=target):
+                if oracle.returncode:
+                    self.assertNotEqual(result.returncode, 0)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn(header, self.generated.read_text())
+
     def compile_logo(self):
         return execute([COMPILER, self.source, "-o", self.generated], self.cwd)
 

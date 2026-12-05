@@ -37,6 +37,7 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
             fprintf(errors, "%s:%u:%u: compact C89 requires an exact integer from -32767 to 32767\n",
                     filename, node->line, node->column);
             return false;
+        case LC_PRNG_NEXT:
         case LC_SORT_INDEX: case LC_SORT_AFTER:
         case LC_SEARCH_MID: case LC_SEARCH_STEP:
         case LC_CRC16_HI: case LC_CRC16_LO:
@@ -111,6 +112,9 @@ static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs
         fputs("c_num(", e->out);
         repeat_value(e->out, loop);
         fputc(')', e->out);
+        break;
+    case LC_PRNG_NEXT:
+        fprintf(e->out, "c_num(cl_prng_next((int)c_integer(v[%d])))", slot);
         break;
     case LC_SORT_INDEX: case LC_SORT_AFTER:
         fprintf(e->out, "cl_logo_sort_call(v + %d, %d)", slot, node->op == LC_SORT_INDEX ? 1 : 4);
@@ -230,6 +234,12 @@ bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, 
     for (int i = 1; i <= program->node_count; ++i) {
         if (program->nodes[i].op == LC_SORT_INDEX || program->nodes[i].op == LC_SORT_AFTER) {
             fputs("\n#include \"bindings/logo/sort-compact.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_PRNG_NEXT) {
+            fputs("\n#include <crisp/prng.h>\n", out);
             break;
         }
     }
