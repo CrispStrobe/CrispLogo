@@ -432,7 +432,7 @@ const stdin = new TextEncoder().encode("bLuE\ngold\ngold\nBLUE\n");
 const {status, stdout} = await runner.run(parcelBytes, {sha256: parcelSha256, stdin});
 ```
 
-Omitting stdin supplies immediate EOF. For an existing worker with its own
+Omitting both input options supplies immediate EOF. For an existing worker with its own
 lifecycle, the lower-level `runCompiledLogo(bytesOrModule, options)` adapter
 also accepts a precompiled `WebAssembly.Module`. It executes the application's
 entry point synchronously.
@@ -442,6 +442,48 @@ records the runtime and module identities.
 The [execution receipt](qualification/2026-12-04-compiler-square.md) ties
 the browser observations to the same nine module hashes as the Node replay.
 For an ES module emitted directly from the same frontend, use the [JavaScript target](#export-a-standalone-javascript-module).
+
+### Play Parcel with live keyboard input
+
+With the host compiler and Emscripten 4.0.23 available, run the following
+commands from the repository root. The Wasm test builds the reviewed games
+and prints their SHA-256 digests alongside the interpreter comparisons.
+
+```sh
+python3 tests/test_compiled_wasm.py --compiler build-host/logoc --oracle build-host/logo --keep-modules /tmp/logo-apps
+python3 examples/compiler/serve_terminal.py
+```
+
+Open the printed URL, select `/tmp/logo-apps/archived-parcel.wasm` and enter
+the digest printed for `archived-parcel`. Choose **Run**. After each weight
+appears, type `blue`, `gold`, `gold`, then `blue`, pressing Enter after
+each reply. The last score is `Blue 7 Gold 7`. **End input (EOF)** closes
+stdin for the current run. **Stop** interrupts a pending read or a running
+program. **Run** starts the selected application again with fresh input.
+
+The [terminal page](../examples/compiler/terminal.html) uses the runner's
+optional `onInput(signal)` callback. The runner invokes it when a WASI read
+needs more bytes. Return a `Uint8Array` of 1–4,096 bytes, `null` for permanent
+EOF, or a promise for either value. A one-byte LF submits an empty line.
+The worker retains any bytes the guest has yet to consume and can return a
+short read as soon as one reply arrives. Supply one input mode per run.
+The terminal encodes replies as UTF-8 and includes LF in the transport
+limit. Logo's `READWORD` accepts up to 255 bytes of word content.
+
+The callback receives an `AbortSignal` that fires when its run retires.
+Use it to release pending input listeners. A callback rejection ends the
+run, and a late reply from an earlier run is ignored. The runner creates a
+fresh shared buffer for each live run. Only the application's worker waits.
+For other deployments, serve the page and worker from the same origin over
+HTTPS or loopback, with these response headers. The example server supplies
+both. Pre-supplied `stdin` works on ordinary non-isolated hosting.
+
+```http
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+```
+
+[Keyboard, Stop and EOF qualification](qualification/2026-12-05-compiled-terminal.md)
 
 ## What to borrow
 
