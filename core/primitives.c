@@ -84,6 +84,10 @@ void primitives_init(void)
     primitives_exceptions_init();
     primitives_logical_init();
     primitives_bitwise_init();
+#ifdef CRISPLIB_LOGO_SEARCH
+    extern void cl_logo_register_search(void);
+    cl_logo_register_search();
+#endif
 #ifdef CRISPLIB_LOGO
     extern void cl_logo_register_crc16(void);
     cl_logo_register_crc16();

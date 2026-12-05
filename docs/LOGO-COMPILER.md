@@ -456,3 +456,14 @@ as described in the SDK's `docs/basic-logo.md`, then run
 `python3 scripts/build_wasm.py --with-crisplib-crc16`. The normal build
 requires no CrispLib inputs. The build receipt records the two extra translation
 units, all transitive headers and the opt-in flags.
+
+## Indexed signed-16 search
+
+Set `-DCRISPLIB_SEARCH_ROOT="$SDK"` when configuring a host build to register
+`clsearchmid` and `clsearchstep` with the compiler and interpreter. Rich C99
+and compact C89 applications with these reporters link `$SDK/c/core/search.c`
+using `-I"$SDK" -I"$SDK/include"`. The supplied `cllowerbound` procedure
+searches through a zero-based reader, with values represented by a signed
+high byte and an unsigned low byte. The rich dialect also has a supplied list
+reader. The browser worker builder accepts `--with-crisplib-search` using the
+named SDK inputs documented in the [supplier guide](https://github.com/CrispStrobe/CrispLib/blob/work/i16-search-consumers/docs/search-basic-logo.md).
