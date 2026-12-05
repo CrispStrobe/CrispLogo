@@ -373,6 +373,7 @@ static Token read_number(Lexer *lexer)
         lexer->current++;
     }
 
+    bool has_n_exponent = false;
     // Read digits and number characters
     while (*lexer->current && (is_number_char(*lexer->current) || is_digit(*lexer->current)))
     {
@@ -381,6 +382,7 @@ static Token read_number(Lexer *lexer)
              *lexer->current == 'n' || *lexer->current == 'N'))
         {
             bool is_n_notation = (*lexer->current == 'n' || *lexer->current == 'N');
+            has_n_exponent |= is_n_notation;
             lexer->current++;
             if (!is_n_notation && (*lexer->current == '+' || *lexer->current == '-'))
             {
@@ -394,6 +396,10 @@ static Token read_number(Lexer *lexer)
     }
 
     size_t length = lexer->current - start;
+    // Negative literals enter directly from the minus branch, without the
+    // positive lookahead's grammar check. A malformed N spelling is a word.
+    if (*start == '-' && has_n_exponent && !is_valid_number(start, length))
+        return make_token(lexer, TOKEN_WORD, start, length);
     return make_token(lexer, TOKEN_NUMBER, start, length);
 }
 

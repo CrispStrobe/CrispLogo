@@ -191,6 +191,17 @@ void test_large_n_exponent_literal(void)
     TEST_ASSERT_EQUAL_FLOAT(0.01f, r.value.as.number);
 }
 
+void test_malformed_negative_n_literals_are_not_numbers(void)
+{
+    const char *const inputs[] = {"-1n", "-1N2.3", "-1n2e3"};
+    for (size_t i = 0; i < sizeof(inputs) / sizeof(inputs[0]); ++i)
+    {
+        Result r = eval_string(inputs[i]);
+        TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+        TEST_ASSERT_EQUAL(ERR_DONT_KNOW_HOW, result_get_error_code(r));
+    }
+}
+
 void test_error_not_enough_inputs(void)
 {
     // Not enough inputs to sum
@@ -1027,6 +1038,7 @@ int main(void)
     RUN_TEST(test_b10_bare_exponent_in_list_path_is_not_a_number);
     RUN_TEST(test_b10_valid_exponent_forms_still_numbers);
     RUN_TEST(test_large_n_exponent_literal);
+    RUN_TEST(test_malformed_negative_n_literals_are_not_numbers);
 
     RUN_TEST(test_a_quoted_word_reports_a_full_workspace_instead_of_crashing);
     RUN_TEST(test_a_definition_reports_a_full_workspace_instead_of_crashing);

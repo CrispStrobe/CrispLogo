@@ -2,10 +2,10 @@
 #include "compiler.h"
 #include "core/eval_ops.h"
 #include "core/lexer.h"
+#include "core/n_number_impl.h"
 #include "core/primitives.h"
 #include "core/repl.h"
 
-#include <limits.h>
 #include <math.h>
 #include <setjmp.h>
 #include <stdlib.h>
@@ -91,23 +91,6 @@ static void copy_text(Parser *p, Token token, size_t skip, bool binding, char *d
         dest[i] = binding ? lower(c) : c;
     }
     dest[len] = '\0';
-}
-
-// The interpreter accumulates a quoted N-notation exponent in a signed int
-// before limiting the number of decimal divisions. A larger exponent has no
-// portable interpreter value to compare, even if the C library accepts it.
-static void check_numeric_word(Parser *p, Token token, const char *word)
-{
-    const char *exponent = strpbrk(word, "nN");
-    if (!exponent || !is_number_string(word, strlen(word)))
-        return;
-    int value = 0;
-    for (const char *s = exponent + 1; *s; ++s) {
-        int digit = *s - '0';
-        if (value > (INT_MAX - digit) / 10)
-            fail_at(p, token, "quoted N exponent exceeds the native integer range");
-        value = value * 10 + digit;
-    }
 }
 
 static int find_proc(const LcProgram *program, const char *name)
@@ -371,25 +354,22 @@ static int primary(Parser *p, unsigned depth, bool tail)
         int index = add_node(p, token, binding ? LC_VAR : LC_WORD);
         char *text = p->program->nodes[index].text;
         copy_text(p, token, 1, binding, text);
-        if (!binding)
-            check_numeric_word(p, token, text);
         return index;
     }
     if (token.type == TOKEN_NUMBER) {
-        // Pico reads a decimal literal through a 64-byte buffer. Longer
-        // spellings and its separate negative-exponent N notation are deferred.
-        if (token.length >= 64 || memchr(token.start, 'n', token.length) ||
-                                  memchr(token.start, 'N', token.length))
-            fail_at(p, token, "unsupported numeric literal");
         char text[64];
+        if (token.length >= sizeof(text) || !is_number_string(token.start, token.length))
+            fail_at(p, token, "unsupported numeric literal");
         memcpy(text, token.start, token.length);
         text[token.length] = '\0';
-        char *end;
-        float value = strtof(text, &end);
-        if (*end || !isfinite(value))
+        const char *marker = strpbrk(text, "nN");
+        float value = marker ? logo_n_number(text, marker + 1, text + token.length)
+                             : strtof(text, NULL);
+        if (!isfinite(value))
             fail_at(p, token, "expected a finite decimal literal");
         int index = add_node(p, token, LC_NUMBER);
         p->program->nodes[index].number = value;
+        p->program->nodes[index].n_literal = marker != NULL;
         return index;
     }
     fail_at(p, token, "expected an expression in the compiler subset");

@@ -7,6 +7,7 @@
 
 #include "eval_internal.h"
 #include "core/atom_memo.h"
+#include "n_number_impl.h"
 #include "error.h"
 #include "primitives.h"
 #include "procedures.h"
@@ -147,37 +148,18 @@ Result apply_binary_op(TokenType op_type, Value left, Value right)
 
 static float parse_number(const char *str, size_t len)
 {
-    // Create null-terminated copy for strtof
+    const char *marker = memchr(str, 'n', len);
+    if (!marker)
+        marker = memchr(str, 'N', len);
+    if (marker)
+        return logo_n_number(str, marker + 1, str + len);
+
+    // Decimal and E tokens need a terminator before the following source.
     char buf[64];
     if (len >= sizeof(buf))
         len = sizeof(buf) - 1;
     memcpy(buf, str, len);
     buf[len] = '\0';
-
-    // Handle 'n' notation: 1n4 = 0.0001
-    char *n_pos = strchr(buf, 'n');
-    if (!n_pos)
-        n_pos = strchr(buf, 'N');
-
-    if (n_pos)
-    {
-        *n_pos = '\0';
-        float mantissa = strtof(buf, NULL);
-        // Parse exponent as digits-only non-negative integer
-        int exp = 0;
-        const char *p = n_pos + 1;
-        while (*p != '\0')
-        {
-            exp = exp * 10 + (*p - '0');
-            p++;
-        }
-        float result = mantissa;
-        for (int i = 0; i < exp; i++)
-        {
-            result /= 10.0f;
-        }
-        return result;
-    }
     return strtof(buf, NULL);
 }
 

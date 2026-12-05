@@ -671,6 +671,7 @@ int main(void) {
             ('print sum 1\n', 1, None),
             ('print ' + '1n' + '0' * 62 + '\n', 1, 7),
             ('print ' + '9' * 40 + 'N3\n', 1, 7),
+            ('print -1n2e3\n', 1, 7),
             ('repeat 3 [print 1\n', 1, None),
             ('to forward\nend\n', 1, None),
             ('print 1\n' + ' ' * 256 + '\n', 2, None),
