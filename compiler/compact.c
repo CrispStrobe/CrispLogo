@@ -52,7 +52,7 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
         case LC_JSON_FIELD: case LC_JSON_PUT: case LC_JSON_TOKENS:
         case LC_HEX_COUNT:
         case LC_HEX_PAIR:
-        case LC_PRNG_NEXT:
+        case LC_CEILDIV: case LC_PRNG_NEXT:
         case LC_SORT_INDEX: case LC_SORT_AFTER:
         case LC_SEARCH_MID: case LC_SEARCH_STEP:
         case LC_CRC16_HI: case LC_CRC16_LO:
@@ -150,6 +150,10 @@ static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs
         break;
     case LC_HEX_PAIR:
         fprintf(e->out, "c_num(cl_logo_hex_pair(c_integer(v[%d]), c_integer(v[%d])))", slot, slot + 1);
+        break;
+    case LC_CEILDIV:
+        fprintf(e->out, "c_num(cl_ceildiv((int)c_integer(v[%d]), (int)c_integer(v[%d])))",
+                slot, slot + 1);
         break;
     case LC_PRNG_NEXT:
         fprintf(e->out, "c_num(cl_prng_next((int)c_integer(v[%d])))", slot);
@@ -276,6 +280,12 @@ bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, 
     for (int i = 1; i <= program->node_count; ++i) {
         if (program->nodes[i].op == LC_SORT_INDEX || program->nodes[i].op == LC_SORT_AFTER) {
             fputs("\n#include \"bindings/logo/sort-compact.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_CEILDIV) {
+            fputs("\n#include <crisp/ceildiv.h>\n", out);
             break;
         }
     }

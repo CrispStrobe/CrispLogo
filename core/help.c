@@ -43,6 +43,12 @@ bool help_contains_nocase(const char *haystack, const char *needle)
 
 const char *help_lookup(const char *name)
 {
+#ifdef CRISPLIB_LOGO_CEILDIV
+    if (strcasecmp(name, "clceildiv") == 0)
+        return "clceildiv :numerator :denominator\n"
+               "  Rounds an integer quotient up. Inputs range from 0 to 32767 and the denominator must be positive.\n"
+               "  Other numbers report -1.\n";
+#endif
     int lo = 0;
     int hi = help_entry_count - 1;
 
