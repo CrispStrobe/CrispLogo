@@ -133,7 +133,7 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     }
 
     int a = n->first, b = e->program->nodes[a].next;
-    if (n->op == LC_JSON_PUT || n->op == LC_JSON_TOKENS || n->op == LC_HEX_COUNT || n->op == LC_HEX_PAIR || n->op == LC_PRNG_NEXT || n->op == LC_SORT_INDEX || n->op == LC_SORT_AFTER || n->op == LC_SEARCH_MID || n->op == LC_SEARCH_STEP || n->op == LC_CRC16_HI || n->op == LC_CRC16_LO || n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
+    if (n->op == LC_JSON_FIELD || n->op == LC_JSON_PUT || n->op == LC_JSON_TOKENS || n->op == LC_HEX_COUNT || n->op == LC_HEX_PAIR || n->op == LC_PRNG_NEXT || n->op == LC_SORT_INDEX || n->op == LC_SORT_AFTER || n->op == LC_SEARCH_MID || n->op == LC_SEARCH_STEP || n->op == LC_CRC16_HI || n->op == LC_CRC16_LO || n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
         n->op == LC_COUNT || n->op == LC_ITEM || n->op == LC_NUMBER_P ||
         n->op == LC_MAKE_LIST || n->op == LC_SENTENCE ||
         n->op == LC_RANDOM || n->op == LC_READWORD || n->op == LC_LOWERCASE || n->op == LC_NOT || n->op == LC_MEMBER_P ||
@@ -221,11 +221,12 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         string_literal(e->out, n->text);
         fprintf(e->out, ", value%d))", a);
         break;
-    case LC_JSON_PUT: case LC_JSON_TOKENS: {
-        const char *op = n->op == LC_JSON_PUT ? "cljsonput" : "cljsontokens";
+    case LC_JSON_FIELD: case LC_JSON_PUT: case LC_JSON_TOKENS: {
+        const char *op = n->op == LC_JSON_PUT ? "cljsonput" : n->op == LC_JSON_FIELD ? "cljsonfield" : "cljsontokens";
         fprintf(e->out, "lg_num((float)%s(cl_logo_json_integer(lg_numeric(run, \"%s\", value%d)), "
                         "cl_logo_json_integer(lg_numeric(run, \"%s\", value%d))))",
-                n->op == LC_JSON_PUT ? "cl_front_json_put" : "cl_front_json_tokens", op, a, op, b);
+                n->op == LC_JSON_PUT ? "cl_front_json_put" :
+                n->op == LC_JSON_FIELD ? "cl_front_json_field" : "cl_front_json_tokens", op, a, op, b);
         break;
     }
     case LC_HEX_COUNT:
@@ -462,7 +463,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
             lists = true;
             if (!program->nodes[i].first) empty_list = true;
         }
-        if (op == LC_JSON_PUT || op == LC_JSON_TOKENS) json = true;
+        if (op == LC_JSON_FIELD || op == LC_JSON_PUT || op == LC_JSON_TOKENS) json = true;
         if (op == LC_HEX_PAIR || op == LC_HEX_COUNT) hex = true;
         if (op == LC_PRNG_NEXT) prng = true;
         if (op == LC_SORT_INDEX || op == LC_SORT_AFTER) sort = true;

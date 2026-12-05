@@ -146,6 +146,7 @@ typedef struct {
 
 static const Builtin builtins[] = {
 #ifdef CRISPLIB_LOGO_JSON
+    {"cljsonfield", LC_JSON_FIELD, 2, false},
     {"cljsonput", LC_JSON_PUT, 2, false}, {"cljsontokens", LC_JSON_TOKENS, 2, false},
 #endif
 #ifdef CRISPLIB_LOGO_HEX
@@ -278,7 +279,7 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         *next = input;
         next = &p->program->nodes[input].next;
     }
-    if ((op == LC_JSON_PUT || op == LC_JSON_TOKENS) && i != arity)
+    if ((op == LC_JSON_FIELD || op == LC_JSON_PUT || op == LC_JSON_TOKENS) && i != arity)
         fail_at(p, token, "CrispLib JSON reporter expects two inputs");
     if (op == LC_HEX_COUNT && i != arity)
         fail_at(p, token, "clhexcount expects one input");
@@ -367,7 +368,7 @@ static int primary(Parser *p, unsigned depth, bool tail)
                             builtin->op == LC_CRC16_LO || builtin->op == LC_SEARCH_MID ||
                             builtin->op == LC_SEARCH_STEP || builtin->op == LC_SORT_INDEX ||
                             builtin->op == LC_SORT_AFTER || builtin->op == LC_PRNG_NEXT || builtin->op == LC_HEX_PAIR || builtin->op == LC_HEX_COUNT ||
-                            builtin->op == LC_JSON_PUT || builtin->op == LC_JSON_TOKENS))
+                            builtin->op == LC_JSON_PUT || builtin->op == LC_JSON_TOKENS || builtin->op == LC_JSON_FIELD))
                 inner = call(p, PAREN_REPORTER, depth + 1, false);
             else if (prim && (prim->default_args != 0 ||
                               !infix(lexer_peek_token(&p->lexer).type, &op)))

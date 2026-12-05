@@ -194,6 +194,10 @@ def main():
                f"-Wl,-Map={work / 'pico-logo.link.map'}", "-o", str(target)]
     subprocess.run(command, cwd=ROOT, env=env, check=True)
     artifacts = []
+    if args.with_crisplib_json:
+        for source, dest in (("vendor/jsmn/LICENSE", "JSMN-LICENSE.txt"), ("LICENSE", "CRISPLIB-LICENSE.txt")):
+            shutil.copyfile(regular(ROOT / "core/crisplib" / source), work / dest)
+            artifacts.append({"path": dest, "size": (work / dest).stat().st_size, "sha256": sha256(work / dest)})
     for name in ("pico-logo.mjs", "pico-logo.wasm"):
         path = regular(work / name)
         artifacts.append({"path": name, "size": path.stat().st_size, "sha256": sha256(path)})
