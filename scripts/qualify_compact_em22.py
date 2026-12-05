@@ -64,12 +64,15 @@ def qualify(args, work):
     cases = {
         "compact-console": ((FIXTURES / "compact-console.lgo").read_text(), SUCCESS),
         "compact-range-failure": ((FIXTURES / "compact-range-failure.lgo").read_text(), RANGE_FAILURE),
-        "bounds": (recursive + 'print product 151 217\nprint difference 0 32767\nprint descend 15\n',
-                   (0, b"32767\n-32767\n7\n", b"")),
+        "bounds": (recursive + 'print product 151 217\nprint difference 0 32767\n'
+                   'print sum "32767 "-32767\nprint descend 15\n',
+                   (0, b"32767\n-32767\n0\n7\n", b"")),
         "depth": (recursive + 'print "before\nprint descend 16\nprint "after\n',
                   (1, b"before\n", b"depth.lgo:3:14: compact procedure depth limit exceeded\n")),
         "underflow": ('make "n -32767\nprint "before\nprint difference :n 1\n',
                       (1, b"before\n", b"underflow.lgo:3:7: integer outside compact range -32767..32767\n")),
+        "wide-product": ('make "n 32767\nprint product :n :n\n',
+                         (1, b"", b"wide-product.lgo:2:7: integer outside compact range -32767..32767\n")),
     }
     for stem, (program, expected) in cases.items():
         source = work / (stem + ".lgo")
@@ -82,7 +85,7 @@ def qualify(args, work):
         text, _, procedures, _, _, global_data = struct.unpack_from("<6H", image.read_bytes(), 16)
         pools = dict((name, int(size)) for name, size in
                      re.findall(r"^(c_(?:frames|locals|globals))\n bss (\d+),", em, re.M))
-        verify(pools, {"c_frames": 64, "c_locals": 512, "c_globals": 256}, "EM22 static pools")
+        verify(pools, {"c_frames": 64, "c_locals": 384, "c_globals": 192}, "EM22 static pools")
         stack_limit = budget(interpreter, image, work, expected)
         heap_limit = heap_budget(interpreter, image, work, expected)
         verify(execute([interpreter, f"-s{stack_limit}", f"-h{heap_limit}", image.name],
@@ -109,7 +112,7 @@ def qualify(args, work):
         '(int)sizeof(CValue), (int)sizeof(CBinding), (int)sizeof(CFrame)) < 0;\n}\n', encoding='ascii')
     _, image = build("widths")
     observed = execute([interpreter, image.name], work, {})
-    verify(observed, (0, b"8 2 4 2 2 6 8 4\n", b""), "measured widths")
+    verify(observed, (0, b"8 2 4 2 2 4 6 4\n", b""), "measured widths")
     report["abi"] = dict(zip(("CHAR_BIT", "int", "long", "pointer", "size_t", "CValue", "CBinding", "CFrame"),
                              map(int, observed[1].split())))
     # Compile an actual EM44 translation, verify its header, then request EM22.

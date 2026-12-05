@@ -41,6 +41,9 @@ const drawings = {
   'turtle-svg': {segments: (await fixture('squares-trace.json')).segments, console: '',
     ink: [[380,230],[400,230]], blank: [[390,219]]}
 };
+// The Node/WASI replay has checked each edge and palette index against the
+// seeded interpreter fixture. Compare the complete SVG from the same module.
+const starsSVG = await readFile(join(values.modules, 'archived-stars.svg'), 'utf8');
 const parcelScenarios = await fixture('parcel-transcripts.json');
 
 // The normal ES module runs inside a dedicated worker. Overall deadlines belong to its parent.
@@ -80,7 +83,7 @@ const assets = new Map([
   ['/browser_wasi.mjs', ['text/javascript', await readFile(new URL('../examples/compiler/browser_wasi.mjs', import.meta.url))]]
 ]);
 const report = {engine: values.engine, modules: {}, drawings: {}, parcel: {}};
-for (const name of [...Object.keys(consoleCases), ...Object.keys(drawings), 'archived-parcel']) {
+for (const name of [...Object.keys(consoleCases), ...Object.keys(drawings), 'archived-stars', 'archived-parcel']) {
   const bytes = await readFile(join(values.modules, name + '.wasm'));
   assets.set('/' + name + '.wasm', ['application/wasm', bytes]);
   report.modules[name] = {bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex')};
@@ -164,6 +167,29 @@ try {
     assert.ok(display.ink.every(a => a > 0) && display.blank.every(a => a === 0), name + ' pixels');
     report.drawings[name] = display;
   }
+  const stars = await run('archived-stars');
+  assert.deepEqual(stars, {value: [0, starsSVG, '']}, 'seeded stars SVG matches Node/WASI');
+  // Sample the midpoint of the first vertical edge on two stars, plus a
+  // background corner. Edge antialiasing varies among browser engines.
+  const pixels = await page.evaluate(async svg => {
+    const image = new Image();
+    const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
+    root.setAttribute('width', '640');
+    root.setAttribute('height', '480');
+    image.src = 'data:image/svg+xml,' + encodeURIComponent(new XMLSerializer().serializeToString(root));
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = 640;
+    canvas.height = 480;
+    const ctx = canvas.getContext('2d', {willReadFrequently: true});
+    ctx.drawImage(image, 0, 0);
+    return [[320,230], [246,221], [2,2]].map(([x,y]) => [...ctx.getImageData(x,y,1,1).data]);
+  }, starsSVG);
+  const [white, orange, background] = pixels;
+  assert.ok(white[0] > 0 && white[0] === white[1] && white[1] === white[2] && white[3] === 255);
+  assert.ok(orange[0] > orange[1] && orange[1] > orange[2] && orange[3] === 255);
+  assert.deepEqual(background, [0,0,0,255]);
+  report.drawings['archived-stars'] = {edges: 250, pixels, svgSha256: createHash('sha256').update(starsSVG).digest('hex')};
   const errorCase = consoleCases['runtime-error'];
   const budget = Buffer.byteLength(errorCase[1]) + Buffer.byteLength(errorCase[2]);
   assert.deepEqual(await run('runtime-error', 'bounded', {maxOutputBytes: budget}), {value: errorCase});

@@ -170,14 +170,14 @@ and target section map.
   `msdos86` needs its own guest termination word. A `pc86` boot image needs
   its boot/halt framing. Each is a separate follow-up.
 
-- [ ] **CL12.5 — Bound the CP/M stack for more demanding programs.** The
-  qualified console uses 352 of the 512 reserved bytes. Measure peak SP
-  for deeper procedure and expression nesting, including the error path,
-  with a stack guard. **Done when** the target either reserves sufficient
-  stack for a stated set of programs or refuses an over-budget program
-  before the stack crosses its reservation. Record the map, exact-limit
-  and one-past outcome, and replay both CL12.4 images with the chosen
-  policy. DOS execution remains a separate target.
+- [x] **CL12.5 — Bound the CP/M stack for more demanding programs.** A
+  per-image reservation of 2,048 bytes covers six named programs on ACK’s
+  8080 runner, including 16 active procedure calls, the positioned error
+  on a 17th call, and left- and right-nested expressions. The deepest
+  observed path used 1,592 bytes. The host qualifier watches the low
+  16 bytes of the stack and checks SP on each instruction. Its coverage
+  is specific to those programs and inputs.
+  [Measurements, maps and replay](qualification/2026-12-04-cpm-stack.md).
 
 Open a direct Logo-to-EM pilot only if the C89 results identify a specific
 size, stack, speed or diagnostic shortfall. Write down the budget and compare

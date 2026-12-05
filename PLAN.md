@@ -21,8 +21,8 @@ Use the [compiler target roadmap](docs/COMPILER-TARGETS.md) for the scoped
 tasks and their definitions of done. The next firmware task is to cross-build a
 generated `hello` for the offline Pico 2 (CL11.3). The [compact C89 qualification](docs/qualification/2026-12-04-compact.md)
 covers Linux, full ACK EM44/EM22, Linux i386 under QEMU and two CP/M-80
-applications. CP/M stack headroom is the next compact constraint to measure
-on deeper programs. CL00.1 tracks the linked inputs and notices of a distributable
+applications. The [CP/M stack measurements](docs/qualification/2026-12-04-cpm-stack.md)
+cover six console, recursion and expression programs at a 2,048-byte reservation. CL00.1 tracks the linked inputs and notices of a distributable
 build. CL10.1–2 cover static JavaScript and local browser compilation.
 
 [#24](https://github.com/CrispStrobe/pico-logo/pull/24) and
@@ -54,7 +54,7 @@ The remaining desktop targets are macOS Intel and Windows x64/ARM64.
 | CL09 | Standalone executable bundling | Planned. Package source plus interpreter with reproducible identity; distinguish bundling from Logo compilation. |
 | CL10 | Logo-to-JavaScript compiler experiment | The [compiler pilot design](docs/LOGO-COMPILER.md) specifies a shared frontend, a static ES module and interpreter comparison fixtures. The C compiler now supplies the first shared, source-positioned tree. JavaScript emission and Node/browser comparisons remain open. |
 | CL11 | Logo-to-C compiler experiment | `logoc` emits standalone C99. Three of eleven reviewed programs now compile unchanged: hello, square and the complete [parcel game](docs/qualification/2026-12-04-compiled-parcel-game.md). The same application Wasm runs under Node/WASI and Linux Chromium, Firefox and WebKit workers. Four parcel transcripts cover balanced, uneven, invalid and EOF outcomes. Previous milestones cover [turtle drawing](docs/qualification/2026-12-04-compiler-square.md), [multiline blocks and ITEM](docs/qualification/2026-12-04-compiler-parcel.md) and [computed lists](docs/qualification/2026-12-04-compiler-computed-lists.md). Next qualify the stars drawing with display modes, palette, position and seeded random values. |
-| CL12 | Compact C89 and smaller targets | [PR #27](https://github.com/CrispStrobe/pico-logo/pull/27) implements CL12.1–4. The [executed profiles](docs/qualification/2026-12-04-compact.md) cover bounded integer and word programs. The original console fixture uses 352 of the CP/M startup’s 512 stack bytes. CL12.5 measures admission of larger programs. |
+| CL12 | Compact C89 and smaller targets | [PR #27](https://github.com/CrispStrobe/pico-logo/pull/27) implements CL12.1–4. The [executed profiles](docs/qualification/2026-12-04-compact.md) cover bounded integer and word programs. The console now peaks at 270 bytes. CL12.5 qualifies a per-image 2,048-byte reservation for [six CP/M programs](docs/qualification/2026-12-04-cpm-stack.md), including the depth error on a 17th call. |
 | CL13 | Academy lessons and examples | Planned in Brickwright. Original or reviewed permissive material, executable examples and a progression from turtle geometry to recursion and robotics. |
 
 ## Working sequence
