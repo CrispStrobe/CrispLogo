@@ -1,5 +1,8 @@
 // Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
 #include "compiler.h"
+#ifdef CRISPLIB_LOGO_CALENDAR
+#include <crisp/calendar.h>
+#endif
 #include "core/eval_ops.h"
 #include "core/lexer.h"
 #include "core/n_number_impl.h"
@@ -136,6 +139,9 @@ static const Builtin builtins[] = {
 #endif
 #ifdef CRISPLIB_LOGO_CALENDAR
     {"crispdaysinmonth", LC_CALENDAR_DAYS, 2, false},
+#ifdef CL_CALENDAR_HAS_DATE_VALID
+    {"crispdatevalid", LC_DATE_VALID, 3, false},
+#endif
 #endif
 #ifdef CRISPLIB_LOGO_Q8
     {"clq8mul", LC_Q8_MUL, 2, false},
@@ -294,6 +300,8 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         fail_at(p, token, "clpopcount16 expects two inputs");
     if (op == LC_CRC8_UPDATE && i != arity)
         fail_at(p, token, "crispcrc8 expects two inputs");
+    if (op == LC_DATE_VALID && i != arity)
+        fail_at(p, token, "crispdatevalid expects three inputs");
     if (op == LC_CALENDAR_DAYS && i != arity)
         fail_at(p, token, "crispdaysinmonth expects two inputs");
     if (op == LC_Q8_MUL && i != arity)
@@ -392,7 +400,7 @@ static int primary(Parser *p, unsigned depth, bool tail)
             const Builtin *builtin = lookup(p->token);
             const Primitive *prim = primitive_find_n(p->token.start, p->token.length);
             LcOp op;
-            if (builtin && (builtin->op == LC_CALENDAR_DAYS || builtin->op == LC_MAKE_LIST || builtin->op == LC_SENTENCE ||
+            if (builtin && (builtin->op == LC_CALENDAR_DAYS || builtin->op == LC_DATE_VALID || builtin->op == LC_MAKE_LIST || builtin->op == LC_SENTENCE ||
                             builtin->op == LC_RANDOM || builtin->op == LC_CRC16_HI ||
                             builtin->op == LC_CRC16_LO || builtin->op == LC_SEARCH_MID ||
                             builtin->op == LC_SEARCH_STEP || builtin->op == LC_SORT_INDEX ||

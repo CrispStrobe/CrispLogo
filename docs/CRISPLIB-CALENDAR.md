@@ -1,8 +1,12 @@
 # Gregorian month lengths in Logo
 
+`crispdatevalid year month day` reports the number `1` for a valid proleptic Gregorian date and `0` for invalid numeric dates. The first two examples below report `0` and `1`. Use an SDK that declares `cl_date_valid` for this reporter.
+
 With the CrispLib calendar provider enabled, `crispdaysinmonth year month` returns the number of days in the requested civil month. The proleptic Gregorian calendar applies the same leap-year rule before and after the historical reform. October 1582 has 31 days in this model. The input range is 1 through 9999 for years and 1 through 12 for months. Invalid numeric dates return zero. Nonnumeric words and lists cause normal Logo input errors. The rich interpreter and C99 reject fractional dates with zero. Compact C89 accepts integer expressions and diagnoses fractional literals when compiling.
 
 ```logo
+print crispdatevalid 1900 2 29
+print crispdatevalid 2000 2 29
 print crispdaysinmonth 1900 2
 print crispdaysinmonth 2000 2
 print crispdaysinmonth 2025 4

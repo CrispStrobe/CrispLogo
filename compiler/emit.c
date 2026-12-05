@@ -84,7 +84,7 @@ static void repeat_value(Emitter *e, int loop)
 static bool is_numeric_op(LcOp op)
 {
     return op == LC_ADD || op == LC_SUB || op == LC_MUL || op == LC_DIV ||
-           op == LC_LT || op == LC_GT || op == LC_NEG || op == LC_GCD || op == LC_POPCOUNT16;
+           op == LC_LT || op == LC_GT || op == LC_NEG || op == LC_DATE_VALID || op == LC_GCD || op == LC_POPCOUNT16;
 }
 
 static const char *operator_text(const LcNode *node)
@@ -330,6 +330,11 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     case LC_GCD:
         fprintf(e->out, "lg_num((float)crisp_gcd(cl_logo_gcd_arg(number%d), cl_logo_gcd_arg(number%d)))", a, b);
         break;
+    case LC_DATE_VALID:
+        fprintf(e->out, "lg_num((float)cl_date_valid(cl_logo_calendar_input(number%d), "
+                        "cl_logo_calendar_input(number%d), cl_logo_calendar_input(number%d)))",
+                a, b, e->program->nodes[b].next);
+        break;
     case LC_CALENDAR_DAYS:
         fprintf(e->out, "lg_num((float)cl_calendar_days("
                         "cl_logo_calendar_input(lg_numeric(run, \"crispdaysinmonth\", value%d)), "
@@ -573,7 +578,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (op == LC_SEARCH_MID || op == LC_SEARCH_STEP) search = true;
         if (op == LC_CRC16_HI || op == LC_CRC16_LO) crc16 = true;
         if (op == LC_GCD) gcd = true;
-        if (op == LC_CALENDAR_DAYS) calendar = true;
+        if (op == LC_CALENDAR_DAYS || op == LC_DATE_VALID) calendar = true;
         if (op == LC_READWORD) readword = true;
         if (op == LC_RERANDOM) seeded_random = true;
         if (program->nodes[i].stages_inputs) stages_inputs = true;
