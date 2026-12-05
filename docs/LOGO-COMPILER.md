@@ -75,7 +75,7 @@ include the PE architecture, imported DLLs and output from each replay.
 
 Build the native compiler for comparison, then build `logoc` with the
 Emscripten toolchain. This compiler runs separately from the interpreter and
-the C program it generates.
+its generated applications.
 
 ```sh
 cmake --preset host
@@ -90,7 +90,7 @@ The standalone browser qualification builds this compiler with the repository’
 pinned Emscripten 4.0.23. To check a browser locally with Playwright installed,
 run `node tests/test_browser_compiler.mjs --engine firefox` from the same
 directory as the build commands. The check serves the four compiler files from
-loopback, compares the compact console, square and seeded stars against native
+loopback, compares C89, C99 and JavaScript exports against native
 `logoc`, and verifies the
 source position of a bad edit. It also repeats compilation with WebAssembly
 explicitly denied by the response policy.
@@ -108,12 +108,12 @@ const generatedC = await compileLogo('print sum 40 2\n', {
 });
 ```
 
-`compileLogo` returns the generated C as text. It accepts `c89` or `c99`
-(the default), a Logo filename for diagnostics, a deadline and an optional
+`compileLogo` returns generated source as a string. It accepts `js`, `c89` or
+`c99` (the default), a Logo filename for diagnostics, a deadline and an optional
 `AbortSignal`. It creates a fresh worker and private in-memory filesystem per
 call. Cancellation or timeout terminates that worker. The compiler accepts
 up to 1 MiB of UTF-8 source and has 32 MiB of fixed linear memory. Build and
-run the returned C with the chosen target toolchain.
+run the returned C with the chosen target toolchain. A JavaScript export runs as an ES module.
 
 For an offline end-to-end check with a Brickwright checkout and its locked
 dependencies, run the console fixture through Brickwright's pinned ACK
@@ -133,6 +133,38 @@ The retro checks exercise Node workers and Brickwright’s execution modules.
 The browser test above checks the compiler worker’s content security policy.
 Brickwright Code and Controller integration and a redistributable compiler
 package with pinned build inputs and notices still require qualification.
+
+## Edit Logo and download JavaScript
+
+With the Emscripten build configured as above, stage the editor and start
+a local server from the repository root. The build copies the editor and
+its four compiler files into one directory.
+
+```sh
+cmake --build build-logoc-wasm --target logo-browser-export
+python3 -m http.server 8000 --bind 127.0.0.1 --directory build-logoc-wasm/browser-export
+```
+
+Open `http://127.0.0.1:8000/`, choose **Compile**, then **Download lesson.mjs**.
+The example defines `double` and calls it with `21`. Change the call to
+`print double 24` for `48`. Change the procedure body to `output sum 2 :n`
+for `26`. Compile after each edit to update the download. A rejected edit shows
+its position in `lesson.lgo`. The link labeled **Download last successful
+export** still supplies the preceding module.
+
+In the download directory, run the exported example with Node.
+
+```sh
+node --input-type=module -e 'import {runLogo} from "./lesson.mjs"; process.exitCode = runLogo({write: s => process.stdout.write(s), diagnostic: d => console.error(d)});'
+```
+
+The ES module contains the program and its Logo runtime. A browser host can
+import the same `runLogo` function and supply console or turtle callbacks.
+The [qualification record](qualification/2026-12-05-browser-js-export.md)
+includes independent compiler and interpreter comparisons and an offline
+page reload. To embed the compiler in an existing page, pass
+`{profile: 'js', filename: 'lesson.lgo'}` to `compileLogo` and save the
+returned text as a UTF-8 `.mjs` file.
 
 ## Language accepted by the native pilot
 
