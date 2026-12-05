@@ -128,6 +128,19 @@ typedef struct {
 } Builtin;
 
 static const Builtin builtins[] = {
+#ifdef CRISPLIB_LOGO_INI
+    {"clinifield", LC_INI_FIELD, 2, false}, {"cliniput", LC_INI_PUT, 2, false},
+#endif
+#ifdef CRISPLIB_LOGO_JSON
+    {"cljsonfield", LC_JSON_FIELD, 2, false},
+    {"cljsonput", LC_JSON_PUT, 2, false}, {"cljsontokens", LC_JSON_TOKENS, 2, false},
+#endif
+#ifdef CRISPLIB_LOGO_HEX
+    {"clhexpair", LC_HEX_PAIR, 2, false}, {"clhexcount", LC_HEX_COUNT, 1, false},
+#endif
+#ifdef CRISPLIB_LOGO_PRNG
+    {"clprngnext", LC_PRNG_NEXT, 1, false},
+#endif
 #ifdef CRISPLIB_LOGO_SORT
     {"clsortindex", LC_SORT_INDEX, 1, false}, {"clsortafter", LC_SORT_AFTER, 4, false},
 #endif
@@ -252,6 +265,16 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         *next = input;
         next = &p->program->nodes[input].next;
     }
+    if ((op == LC_INI_FIELD || op == LC_INI_PUT) && i != arity)
+        fail_at(p, token, "CrispLib INI reporter expects two inputs");
+    if ((op == LC_JSON_FIELD || op == LC_JSON_PUT || op == LC_JSON_TOKENS) && i != arity)
+        fail_at(p, token, "CrispLib JSON reporter expects two inputs");
+    if (op == LC_HEX_COUNT && i != arity)
+        fail_at(p, token, "clhexcount expects one input");
+    if (op == LC_HEX_PAIR && i != arity)
+        fail_at(p, token, "clhexpair expects two inputs");
+    if (op == LC_PRNG_NEXT && i != arity)
+        fail_at(p, token, "clprngnext expects one input");
     if ((op == LC_SORT_INDEX || op == LC_SORT_AFTER) && i != arity)
         fail_at(p, token, "wrong number of inputs for the sort reporter");
     if ((op == LC_SEARCH_MID || op == LC_SEARCH_STEP) && i != arity)
@@ -332,7 +355,9 @@ static int primary(Parser *p, unsigned depth, bool tail)
                             builtin->op == LC_RANDOM || builtin->op == LC_CRC16_HI ||
                             builtin->op == LC_CRC16_LO || builtin->op == LC_SEARCH_MID ||
                             builtin->op == LC_SEARCH_STEP || builtin->op == LC_SORT_INDEX ||
-                            builtin->op == LC_SORT_AFTER))
+                            builtin->op == LC_SORT_AFTER || builtin->op == LC_PRNG_NEXT || builtin->op == LC_HEX_PAIR || builtin->op == LC_HEX_COUNT ||
+                            builtin->op == LC_INI_PUT || builtin->op == LC_INI_FIELD ||
+                            builtin->op == LC_JSON_PUT || builtin->op == LC_JSON_TOKENS || builtin->op == LC_JSON_FIELD))
                 inner = call(p, PAREN_REPORTER, depth + 1, false);
             else if (prim && (prim->default_args != 0 ||
                               !infix(lexer_peek_token(&p->lexer).type, &op)))

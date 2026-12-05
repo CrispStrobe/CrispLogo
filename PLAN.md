@@ -67,6 +67,12 @@ input limit. PRs [#50](https://github.com/CrispStrobe/CrispLogo/pull/50) and
 [#51](https://github.com/CrispStrobe/CrispLogo/pull/51) track the
 deferred-reporter and numeric-boundary changes independently.
 
+[PR #58](https://github.com/CrispStrobe/CrispLogo/pull/58) builds on #52 to fix
+B124. Native text reads now report a NUL at the read, advance through the bad
+line and leave the next line available after a catch. The
+[regression record](docs/qualification/2026-12-05-native-text-nul.md) covers
+redirected files, stdin, the prompt, file commands and the counted Wasm ABI.
+
 ## Working sequence
 
 1. Merge this scope and the corresponding Brickwright plan links before code.

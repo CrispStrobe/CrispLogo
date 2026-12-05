@@ -42,6 +42,11 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
             fprintf(errors, "%s:%u:%u: compact C89 requires an exact integer from -32767 to 32767\n",
                     filename, node->line, node->column);
             return false;
+        case LC_INI_FIELD: case LC_INI_PUT:
+        case LC_JSON_FIELD: case LC_JSON_PUT: case LC_JSON_TOKENS:
+        case LC_HEX_COUNT:
+        case LC_HEX_PAIR:
+        case LC_PRNG_NEXT:
         case LC_SORT_INDEX: case LC_SORT_AFTER:
         case LC_SEARCH_MID: case LC_SEARCH_STEP:
         case LC_CRC16_HI: case LC_CRC16_LO:
@@ -116,6 +121,24 @@ static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs
         fputs("c_num(", e->out);
         repeat_value(e->out, loop);
         fputc(')', e->out);
+        break;
+    case LC_INI_FIELD: case LC_INI_PUT:
+        fprintf(e->out, "c_num(%s(c_integer(v[%d]), c_integer(v[%d])))",
+                node->op == LC_INI_PUT ? "cl_front_ini_put" : "cl_front_ini_field", slot, slot + 1);
+        break;
+    case LC_JSON_FIELD: case LC_JSON_PUT: case LC_JSON_TOKENS:
+        fprintf(e->out, "c_num(%s(c_integer(v[%d]), c_integer(v[%d])))",
+                node->op == LC_JSON_PUT ? "cl_front_json_put" :
+                node->op == LC_JSON_FIELD ? "cl_front_json_field" : "cl_front_json_tokens", slot, slot + 1);
+        break;
+    case LC_HEX_COUNT:
+        fprintf(e->out, "c_num(cl_logo_hex_count(c_integer(v[%d])))", slot);
+        break;
+    case LC_HEX_PAIR:
+        fprintf(e->out, "c_num(cl_logo_hex_pair(c_integer(v[%d]), c_integer(v[%d])))", slot, slot + 1);
+        break;
+    case LC_PRNG_NEXT:
+        fprintf(e->out, "c_num(cl_prng_next((int)c_integer(v[%d])))", slot);
         break;
     case LC_SORT_INDEX: case LC_SORT_AFTER:
         fprintf(e->out, "cl_logo_sort_call(v + %d, %d)", slot, node->op == LC_SORT_INDEX ? 1 : 4);
@@ -235,6 +258,30 @@ bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, 
     for (int i = 1; i <= program->node_count; ++i) {
         if (program->nodes[i].op == LC_SORT_INDEX || program->nodes[i].op == LC_SORT_AFTER) {
             fputs("\n#include \"bindings/logo/sort-compact.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_PRNG_NEXT) {
+            fputs("\n#include <crisp/prng.h>\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_HEX_PAIR || program->nodes[i].op == LC_HEX_COUNT) {
+            fputs("\n#include \"bindings/logo/hex-compact.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_JSON_FIELD || program->nodes[i].op == LC_JSON_PUT || program->nodes[i].op == LC_JSON_TOKENS) {
+            fputs("\n#include \"bindings/shared/json-stage.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_INI_FIELD || program->nodes[i].op == LC_INI_PUT) {
+            fputs("\n#include \"bindings/shared/ini-stage.h\"\n", out);
             break;
         }
     }

@@ -84,6 +84,22 @@ void primitives_init(void)
     primitives_exceptions_init();
     primitives_logical_init();
     primitives_bitwise_init();
+#ifdef CRISPLIB_LOGO_INI
+    extern void cl_logo_register_ini(void);
+    cl_logo_register_ini();
+#endif
+#ifdef CRISPLIB_LOGO_JSON
+    extern void cl_logo_register_json(void);
+    cl_logo_register_json();
+#endif
+#ifdef CRISPLIB_LOGO_HEX
+    extern void cl_logo_register_hex(void);
+    cl_logo_register_hex();
+#endif
+#ifdef CRISPLIB_LOGO_PRNG
+    extern void cl_logo_register_prng(void);
+    cl_logo_register_prng();
+#endif
 #ifdef CRISPLIB_LOGO_SORT
     extern void cl_logo_register_sort(void);
     cl_logo_register_sort();

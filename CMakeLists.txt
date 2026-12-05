@@ -776,3 +776,31 @@ if(BUILD_FOR_HOST AND CRISPLIB_SORT_ROOT)
     target_include_directories(logo_core PRIVATE "${CRISPLIB_SORT_ROOT}/include")
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_SORT=1)
 endif()
+
+if(BUILD_FOR_HOST AND CRISPLIB_PRNG_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_PRNG_ROOT}/bindings/logo/prng-interpreter.c" "${CRISPLIB_PRNG_ROOT}/c/core/prng.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_PRNG_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_PRNG=1)
+endif()
+
+if(BUILD_FOR_HOST AND CRISPLIB_HEX_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_HEX_ROOT}/bindings/logo/hex-interpreter.c" "${CRISPLIB_HEX_ROOT}/c/core/hex.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_HEX_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_HEX=1)
+endif()
+
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_JSON_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_JSON_ROOT}/bindings/logo/json-interpreter.c" "${CRISPLIB_JSON_ROOT}/c/core/json.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_JSON_ROOT}" "${CRISPLIB_JSON_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_JSON=1)
+endif()
+
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_INI_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_INI_ROOT}/bindings/logo/ini-interpreter.c" "${CRISPLIB_INI_ROOT}/c/core/ini.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_INI_ROOT}" "${CRISPLIB_INI_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_INI=1)
+endif()

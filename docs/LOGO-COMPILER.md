@@ -495,3 +495,98 @@ The list routine places its result in `clsorted`. Generated C links the
 SDK's `c/core/sort.c` with `-I"$SDK" -I"$SDK/include"`.
 
 [Supplier revision](https://github.com/CrispStrobe/CrispLib/tree/08c26a51778de3a2a2a24c6f5822eb4b8474a530).
+
+## Explicit PRNG state
+
+Build the host interpreter and compiler with `-DCRISPLIB_PRNG_ROOT="$SDK"`
+to enable the unary reporter `clprngnext`. For example,
+`print clprngnext (clprngnext 1)` prints 29241. Each call accepts an
+integer state from 1 through 30268 and returns the next state. Out-of-range
+numeric states return 0. In the rich profile, fractional states return 0.
+The compact profile retains its signed integer input limits.
+
+Link generated C89 or C99 with `c/core/prng.c` and
+`-I"$SDK" -I"$SDK/include"`. For the browser interpreter, stage the supplier
+inputs in `core/crisplib` and pass `--with-crisplib-prng` to the Wasm builder.
+Those inputs are `prng.c`, `prng-interpreter.c`, `prng-number.h`, and
+`include/crisp/prng.h`.
+
+[Supplier adapters](https://github.com/CrispStrobe/CrispLib/tree/f7b42383265c24af9b7f8d49d561cd743e910f9f/bindings/logo)
+
+## Bounded hexadecimal decoding
+
+Configure the host interpreter and compiler with `-DCRISPLIB_HEX_ROOT="$SDK"`.
+`clhexpair 70 102` reports 255. It takes the ASCII codes of two hexadecimal
+digits and reports −1 for an invalid pair. The SDK's `bindings/logo/hex.lgo`
+validates a complete input before writing to caller-owned storage through
+`clhexread` and `clhexwrite`. The browser Wasm builder accepts
+`--with-crisplib-hex` when the SDK's input files are present under
+`core/crisplib`. Generated applications link `c/core/hex.c`.
+
+## Bounded JSON tokenization
+
+Configure with `-DCRISPLIB_JSON_ROOT=/path/to/CrispLib`. The native interpreter
+and both compiler profiles accept the same reporters. Compile generated C with
+the SDK root and its `include` directory on the include path and link
+`c/core/json.c`.
+
+```logo
+make "r cljsonput 0 91
+make "r cljsonput 1 55
+make "r cljsonput 2 93
+print cljsontokens 3 2
+print cljsonfield 1 1
+print cljsonfield 1 2
+```
+
+This stages the ASCII bytes of `[7]`, prints a token count of 2, then prints
+the value's start and end offsets, 1 and 2. Stage bytes in consecutive order
+from index zero, up to 127 bytes. The second input to `cljsontokens` is the
+token capacity (0–12). After success, `cljsonfield index field` reports kind
+(0), byte start (1), end-exclusive byte offset (2) or child count (3).
+Each new put or count invalidates the previous inspection. Tokenizer semantics
+and status codes are in the supplier's JSON guide.
+
+For a browser build, stage the SDK's `c/core/json.c`, `include/crisp` headers,
+`bindings/logo/json-interpreter.c`, `bindings/logo/json-number.h`,
+`bindings/shared/json-stage.h`, `vendor/jsmn/jsmn.h`, `vendor/jsmn/LICENSE`
+and `LICENSE` with the same relative paths under `core/crisplib`. Pass
+`--with-crisplib-json` to `scripts/build_wasm.py`. Ship the two generated MIT
+notice files with the runtime and with other applications that link this parser.
+
+## Bounded INI lookup
+
+Configure with `-DCRISPLIB_INI_ROOT=/path/to/CrispLib`. The interpreter and
+both compiled profiles accept `cliniput index byte` and `clinifield capacity
+field`. Compile generated C with the SDK root and its `include` on the include
+path, and link `c/core/ini.c`.
+
+```logo
+make "r cliniput 0 10
+make "r cliniput 1 120
+make "r cliniput 2 10
+make "r cliniput 3 120
+make "r cliniput 4 61
+make "r cliniput 5 55
+print clinifield 1 (0 - 1)
+print clinifield 1 0
+```
+
+This stages the global key `x` and the document `x=7`. The length is 1 and
+the value byte is 55. The full request is section, LF, key, LF, document, up
+to 127 ASCII bytes. A new write at zero begins a new request. Supply subsequent
+indices consecutively and check each put result. Field −1 returns length.
+Nonnegative fields select bytes. A malformed request returns −1, a missing
+key −2, insufficient capacity −3, and an invalid argument or field −4.
+
+For the browser runtime, copy the following SDK files into `core/crisplib`
+with their relative paths, then run `scripts/build_wasm.py --with-crisplib-ini`.
+Include both licenses when distributing linked applications.
+
+- `include/crisp/ini.h`, `c/core/ini.c` and `bindings/shared/ini-stage.h`
+- `bindings/logo/ini-interpreter.c` and `bindings/logo/ini-number.h`
+- `vendor/inih/ini.c`, `vendor/inih/ini.h`, `vendor/inih/LICENSE.txt` and `LICENSE`
+
+The browser package includes `licenses/INIH-LICENSE.txt` and
+`licenses/CRISPLIB-LICENSE.txt`. The packager checks the BSD and MIT texts for
+the selected feature set before creating the archive.
