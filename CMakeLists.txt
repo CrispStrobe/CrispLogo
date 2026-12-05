@@ -9,6 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Option to build tests instead of Pico target
 option(BUILD_TESTING "Build native host tests instead of Pico target" OFF)
 option(BUILD_FOR_HOST "Build for native host instead of Pico target" OFF)
+option(LOGO_BUILD_SDL_HOST "Build the optional Linux SDL2 interpreter" OFF)
 option(LOGO_BUILD_WASM_COMPILER "Build the worker-compatible logoc module with Emscripten" OFF)
 
 # If building tests or building for host, skip all Pico SDK setup
@@ -731,6 +732,13 @@ if(BUILD_FOR_HOST OR BUILD_TESTING)
     )
     target_include_directories(logo_session PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
     target_link_libraries(logo_session PUBLIC logo_core logo_devices m)
+endif()
+
+if(LOGO_BUILD_SDL_HOST)
+    if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT (BUILD_FOR_HOST OR BUILD_TESTING))
+        message(FATAL_ERROR "LOGO_BUILD_SDL_HOST requires a native Linux host or tests build")
+    endif()
+    add_subdirectory(devices/sdl)
 endif()
 
 # The Emscripten compiler uses its in-memory filesystem when enabled.
