@@ -21,12 +21,14 @@ const fixture = relative => readFile(new URL(relative, import.meta.url), 'utf8')
 const geometry = JSON.parse(await fixture('./fixtures/compiler/squares-trace.json'));
 const archive = fileURLToPath(new URL(
   '../docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip', import.meta.url));
+const parcelTranscripts = JSON.parse(await fixture('./fixtures/compiler/parcel-transcripts.json'));
 const archived = name => execFileSync('python3', ['-c',
   'import sys, zipfile; sys.stdout.buffer.write(zipfile.ZipFile(sys.argv[1]).read(sys.argv[2]))',
-  archive, 'samples/' + name]);
+  archive, name]);
 const sources = {
-  hello: archived('hello'),
-  square: archived('square'),
+  hello: archived('samples/hello'),
+  square: archived('samples/square'),
+  parcel: archived('games/parcel'),
   semantics: await fixture('./fixtures/compiler/semantics.lgo'),
   predicates: await fixture('./fixtures/compiler/predicates.lgo'),
   item: await fixture('./fixtures/compiler/item.lgo'),
@@ -34,7 +36,7 @@ const sources = {
   'item-failure': 'to probe\n  print ItEm 3 [blue gold]\nend\nprobe\n',
   squares: await fixture('../examples/compiler/squares.lgo'),
   failure: 'print "007\nprint 1 / 0\nprint "after\n',
-  occupied: 'repeat 2000000000 [if repcount = 1 [print "occupied] repeat 2000000000 []]\n'
+  occupied: 'print readword\nrepeat 2000000000 [repeat 2000000000 []]\n'
 };
 const assets = new Map();
 const hashes = {};
@@ -52,6 +54,8 @@ for (const name of ['js-application', 'js-application-worker']) {
   assets.set('/' + name + '.mjs', await fixture('../compiler/' + name + '.mjs'));
 }
 assets.set('/page.mjs', await fixture('./javascript_browser_page.mjs'));
+const parcelInputs = Object.fromEntries(parcelTranscripts.map(({name, stdin}) => [name, stdin]));
+assets.set('/parcel-inputs.mjs', 'export default ' + JSON.stringify(parcelInputs));
 assets.set('/', '<!doctype html><meta charset="utf-8"><body><script>globalThis.inlineScriptRan=true</script>' +
   '<script type="module" src="/page.mjs"></script></body>');
 const csp = "default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'";
@@ -86,7 +90,10 @@ try {
   assert.deepEqual(result.itemDiagnostics, [
     {file: 'item-failure.lgo', line: 2, column: 9, message: 'Too few items in [] in probe'}
   ]);
-  assert.deepEqual(result.replacement, expected);
+  for (const {name, stdout} of parcelTranscripts) {
+    assert.deepEqual(result.parcel[name], {status: 0, text: stdout}, 'Parcel ' + name);
+  }
+  assert.equal(result.badInput, 'TypeError');
   assert.equal(result.stopped, 'AbortError');
   assert.equal(result.marker, 'occupied\n');
   assert.equal(result.failure, 1);
@@ -120,7 +127,8 @@ try {
   assert.equal(pose.visible, true);
   assert.ok([...requests].every(url => new URL(url).origin === origin), 'Unexpected external request');
   const report = {engine: values.engine, version: browser.version(), policy: csp, moduleSHA256: hashes,
-    archivedExamples: {hello: result.hello.text, square: result.square.text, squareSegments: archivedLines.length},
+    archivedExamples: {hello: result.hello.text, square: result.square.text, squareSegments: archivedLines.length,
+      parcel: Object.keys(result.parcel)},
     predicates: result.predicates.text, item: result.item.text, itemDiagnostic: result.itemDiagnostics[0],
     computedLists: result.computedLists.text,
     console: expected.text, diagnostic: result.diagnostics[0], turtleEvents: events.length, segments: lines.length,

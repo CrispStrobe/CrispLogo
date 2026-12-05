@@ -1,6 +1,7 @@
 // Copyright 2026 CrispStrobe contributors. MIT; see LICENSE.
 import {LogoApplicationRunner} from './js-application.mjs';
 import {runLogo as draw} from './squares.mjs';
+import parcelInputs from './parcel-inputs.mjs';
 
 async function replay() {
   if (globalThis.inlineScriptRan) throw new Error('CSP permitted the inline control script');
@@ -11,16 +12,16 @@ async function replay() {
     terminate() { this.terminated = true; super.terminate(); }
   };
 
-  function run(name, handlers) {
+  function run(name, handlers, stdin) {
     return runner.run('./' + name + '.mjs', event => {
       if (!Object.hasOwn(handlers, event.type)) throw new Error('Unexpected ' + event.type + ' from ' + name);
       handlers[event.type](event.value);
-    });
+    }, {stdin});
   }
 
-  const consoleRun = name => {
+  const consoleRun = (name, stdin) => {
     let text = '';
-    return run(name, {write: part => { text += part; }})
+    return run(name, {write: part => { text += part; }}, stdin)
       .then(status => ({status, text}));
   };
   const consoleResult = await consoleRun('semantics');
@@ -53,22 +54,29 @@ async function replay() {
 
   let marker = '', markOccupied;
   const occupied = new Promise(resolve => { markOccupied = resolve; });
+  const encode = text => new TextEncoder().encode(text);
   const busy = run('occupied', {write: text => {
     marker += text;
     if (marker === 'occupied\n') markOccupied();
-  }}).then(status => status, error => error.name);
+  }}, encode('occupied\nleft over\n')).then(status => status, error => error.name);
   await Promise.race([occupied, busy.then(status => { throw new Error('Loop exited before Stop: ' + status); })]);
   const retired = workers.at(-1), lateMessage = retired.onmessage, lateError = retired.onerror;
   if (!runner.stop() || !retired.terminated) throw new Error('Stop did not terminate the occupied worker');
-  const fresh = consoleRun('semantics');
+  // Read only the supplied subview. Edits by the caller after run() must have no effect.
+  const padded = encode('ignore\n' + parcelInputs.balanced + 'extra reply\n');
+  const fresh = consoleRun('parcel', padded.subarray(7));
+  padded.fill(0);
   if (workers.at(-1) === retired) throw new Error('Restart reused the retired worker');
   // Force deliveries captured before Stop through the real retired handlers.
   for (const data of [{type: 'write', value: 'STALE'}, {type: 'done', status: -1}]) {
     lateMessage.call(retired, new MessageEvent('message', {data}));
   }
   lateError.call(retired, new ErrorEvent('error', {message: 'retired worker error'}));
-  const stopped = await busy, replacement = await fresh;
-  return {consoleResult, predicates, item, computedLists, itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics, stopped, marker, replacement};
+  const stopped = await busy;
+  const parcel = {balanced: await fresh, eof: await consoleRun('parcel')};
+  for (const name of ['invalid', 'uneven']) parcel[name] = await consoleRun('parcel', encode(parcelInputs[name]));
+  const badInput = await consoleRun('parcel', 'blue').then(() => '', e => e.name);
+  return {consoleResult, predicates, item, computedLists, itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics, stopped, marker, parcel, badInput};
 }
 
 try {
