@@ -39,11 +39,6 @@ compilers reproduced the Linux x86-64 reference C byte for byte and executed
 hello, a fractional drawing, a positioned failure and all four parcel replays.
 The remaining desktop targets are macOS Intel and Windows x64/ARM64.
 
-The [B119 qualification](docs/qualification/2026-12-05-deferred-negation.md)
-covers unary minus on user-defined reporters. Stored procedures now preserve
-the sign across calls, and both the C99 and compact C89 profiles accept the
-same source. The evaluator reuses the saved expression state.
-
 ## Delivery order
 
 | ID | Scoped item | Status / next acceptance |
@@ -56,7 +51,7 @@ same source. The evaluator reuses the saved expression state.
 | CL05 | Source stepper/debugger | Planned. Procedure/source locations, step/continue/breakpoints and variable inspection, with cancellation and Code-tab acceptance. |
 | CL06 | Native graphics and application bundles | Planned. SDL-based turtle/input/audio adapter and relocatable packages; qualify each OS/architecture separately. |
 | CL07 | GPIO, sensors and robots | Planned. Capability-based host operations, simulator tests, then separately measured firmware/device paths. |
-| CL08 | Dialect compatibility and corpus curation | [Upstream program review](docs/EXAMPLE-PROVENANCE.md) covers games, demos and samples. [PR #7](https://github.com/CrispStrobe/pico-logo/pull/7) repairs B110 title-line handling across the REPL, loader, editor, batch host and WASM. [PR #8](https://github.com/CrispStrobe/pico-logo/pull/8) admits three unchanged MIT PLE fixtures and repairs word-valued `FOR` bounds (B117). Two programs match their output oracles. The third has a documented `IFELSE` dialect exclusion. The [B90 repair](docs/qualification/2026-12-04-grouped-infix.md) preserves grouped arithmetic across deferred procedure calls. |
+| CL08 | Dialect compatibility and corpus curation | [Upstream program review](docs/EXAMPLE-PROVENANCE.md) covers games, demos and samples. [PR #7](https://github.com/CrispStrobe/pico-logo/pull/7) repairs B110 title-line handling across the REPL, loader, editor, batch host and WASM. [PR #8](https://github.com/CrispStrobe/pico-logo/pull/8) admits three unchanged MIT PLE fixtures and repairs word-valued `FOR` bounds (B117). Two programs match their output oracles. The third has a documented `IFELSE` dialect exclusion. The [B90 repair](docs/qualification/2026-12-04-grouped-infix.md) preserves grouped arithmetic across deferred procedure calls. The [B119 repair](docs/qualification/2026-12-05-deferred-negation.md) preserves unary minus on returning reporters in stored procedures. Both C compiler profiles now accept this form. |
 | CL09 | Standalone executable bundling | Planned. Package source plus interpreter with reproducible identity; distinguish bundling from Logo compilation. |
 | CL10 | Logo-to-JavaScript compiler experiment | The [compiler pilot design](docs/LOGO-COMPILER.md) specifies a shared frontend, a static ES module and interpreter comparison fixtures. The C compiler now supplies the first shared, source-positioned tree. JavaScript emission and Node/browser comparisons remain open. |
 | CL11 | Logo-to-C compiler experiment | `logoc` emits standalone C99. Four of eleven reviewed programs now compile unchanged: hello, square, stars and the complete [parcel game](docs/qualification/2026-12-04-compiled-parcel-game.md). The same application Wasm runs under Node/WASI and Linux Chromium, Firefox and WebKit workers. Four parcel transcripts cover balanced, uneven, invalid and EOF outcomes. Previous milestones cover [turtle drawing](docs/qualification/2026-12-04-compiler-square.md), [multiline blocks and ITEM](docs/qualification/2026-12-04-compiler-parcel.md) and [computed lists](docs/qualification/2026-12-04-compiler-computed-lists.md). The [stars replay](docs/qualification/2026-12-05-compiled-stars.md) checks 250 coloured edges and 50 pen-up moves. The [viewport replay](docs/qualification/2026-12-05-compiled-wrap.md) matches the 320 × 320 PicoCalc canvas and checks wrapped SVG strokes in three browser engines. |
