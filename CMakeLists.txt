@@ -843,7 +843,6 @@ if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_INI_ROOT)
     target_include_directories(logo_core PRIVATE "${CRISPLIB_INI_ROOT}" "${CRISPLIB_INI_ROOT}/include")
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_INI=1)
 endif()
-
 if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_Q8_ROOT)
     target_sources(logo_core PRIVATE
         "${CRISPLIB_Q8_ROOT}/bindings/logo/q8-interpreter.c" "${CRISPLIB_Q8_ROOT}/c/core/q8.c")
@@ -857,4 +856,11 @@ if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_GCD_ROOT)
         "${CRISPLIB_GCD_ROOT}/c/core/gcd.c")
     target_include_directories(logo_core PRIVATE "${CRISPLIB_GCD_ROOT}/include")
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_GCD=1)
+endif()
+
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_HEX_ENCODE_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_HEX_ENCODE_ROOT}/bindings/logo/hex_encode-interpreter.c" "${CRISPLIB_HEX_ENCODE_ROOT}/c/core/hex_encode.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_HEX_ENCODE_ROOT}" "${CRISPLIB_HEX_ENCODE_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_HEX_ENCODE=1)
 endif()
