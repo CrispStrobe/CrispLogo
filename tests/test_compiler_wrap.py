@@ -32,8 +32,8 @@ class WrapTests(unittest.TestCase):
         run = self.run_host(app, 20, 8)
         self.assertEqual((run.returncode, run.stderr), (0, ""))
         self.assertEqual(run.stdout.splitlines(), [
-            "wrap", "line 0 0 11 -5", "pose -9 3 0", "pose 7.5 -1.75 0",
-            "line 7.5 -1.75 7.5 -3.75", "pose 7.5 -3.75 0"])
+            "wrap 0 0 0", "line 0 0 11 -5 254", "pose -9 3 0", "pose 7.5 -1.75 0",
+            "line 7.5 -1.75 7.5 -3.75 254", "pose 7.5 -3.75 0"])
 
     def test_mode_transition_uses_asymmetric_screen_edges_and_integer_center(self):
         app = self.app("pu window rt 30 setpos [-2 1] wrap\n"
@@ -43,9 +43,18 @@ class WrapTests(unittest.TestCase):
         run = self.run_host(app, 5, 3)
         self.assertEqual((run.returncode, run.stderr), (0, ""))
         self.assertEqual(run.stdout.splitlines(), [
-            "window", "pose 0 0 30", "pose -2 1 30", "wrap",
-            "window", "pose 3 0 30", "wrap", "pose 0 0 0", "pose 0 0 45",
-            "window", "pose 0 -2 45", "wrap", "pose 0 0 0", "pose -2 1 0"])
+            "window", "pose 0 0 30", "pose -2 1 30", "wrap -2 1 30",
+            "window", "pose 3 0 30", "wrap 0 0 0", "pose 0 0 0", "pose 0 0 45",
+            "window", "pose 0 -2 45", "wrap 0 0 0", "pose 0 0 0", "pose -2 1 0"])
+
+    def test_large_pen_up_moves_preserve_the_center_of_an_odd_viewport(self):
+        app = self.app("wrap pu setpos [1000000000 -1000000000]\n"
+                       "setpos [-1000000000 1000000000]\n")
+        run = self.run_host(app, 13, 7)
+        self.assertEqual((run.returncode, run.stderr), (0, ""))
+        poses = [list(map(float, row.split()[1:])) for row in run.stdout.splitlines()
+                 if row.startswith("pose ")]
+        self.assertEqual(poses, [[-1, 1, 0], [1, -1, 0]])
 
     def test_unknown_viewport_fails_at_move_before_drawing(self):
         app = self.app('wrap window fd 2 wrap\n  fd 10\nprint "after\n')
@@ -54,7 +63,7 @@ class WrapTests(unittest.TestCase):
                 run = self.run_host(app, width, height)
                 self.assertEqual(run.returncode, 1)
                 self.assertEqual(run.stdout.splitlines(), [
-                    "wrap", "window", "line 0 0 0 2", "pose 0 2 0", "wrap"])
+                    "wrap 0 0 0", "window", "line 0 0 0 2 254", "pose 0 2 0", "wrap 0 2 0"])
                 self.assertEqual(run.stderr, "wrap.lgo:2:3: WRAP movement requires a turtle viewport\n")
 
 

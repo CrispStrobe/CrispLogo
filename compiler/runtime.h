@@ -766,12 +766,14 @@ LG_INLINE void lg_turtle_event(LgRun *run, LogoTurtleKind kind, float x2, float 
 // integer pixel (width/2, height/2), including for odd dimensions.
 LG_INLINE float lg_fold_axis(float coordinate, uint16_t span)
 {
-    float center = (float)(span / 2);
-    float pixel = fmodf(coordinate + center, (float)span);
-    if (pixel < 0.0f) pixel += (float)span;
-    // Rounding a tiny negative remainder up by span can land on the far seam.
-    if (pixel == (float)span) pixel = 0.0f;
-    return pixel - center;
+    // Reduce before applying the origin. Adding half a viewport to a large
+    // binary32 coordinate can discard the origin entirely.
+    float folded = fmodf(coordinate, (float)span);
+    float minimum = -(float)(span / 2);
+    float limit = minimum + (float)span;
+    if (folded < minimum) folded += (float)span;
+    if (folded >= limit) folded -= (float)span;
+    return folded == 0.0f ? 0.0f : folded;
 }
 
 LG_INLINE void lg_position(LgRun *run, float x, float y)
@@ -837,9 +839,9 @@ LG_INLINE void lg_mode(LgRun *run, LogoTurtleKind mode)
     if (mode == LOGO_WRAP) {
         uint16_t width = run->host->viewport_width, height = run->host->viewport_height;
         if (!run->wrap && width && height) {
-            float sx = run->x + (float)(width / 2);
-            float sy = -run->y + (float)(height / 2);
-            if (sx < 0.0f || sx >= width || sy < 0.0f || sy >= height) {
+            float left = -(float)(width / 2), top = (float)(height / 2);
+            if (run->x < left || run->x >= left + width ||
+                run->y > top || run->y <= top - height) {
                 run->x = run->y = run->heading = 0.0f;
                 homed = true;
             }

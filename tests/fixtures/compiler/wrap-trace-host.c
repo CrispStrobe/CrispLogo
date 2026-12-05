@@ -18,13 +18,16 @@ static bool trace(void *context, const LogoTurtleEvent *event)
     (void)context;
     switch (event->kind) {
     case LOGO_LINE:
-        printf("line %.9g %.9g %.9g %.9g\n", event->x1, event->y1, event->x2, event->y2);
+        printf("line %.9g %.9g %.9g %.9g %u\n", event->x1, event->y1, event->x2, event->y2,
+               (unsigned)event->pen_colour);
         break;
     case LOGO_POSE:
         printf("pose %.9g %.9g %.9g\n", event->x2, event->y2, event->heading);
         break;
     case LOGO_WINDOW: puts("window"); break;
-    case LOGO_WRAP: puts("wrap"); break;
+    case LOGO_WRAP:
+        printf("wrap %.9g %.9g %.9g\n", event->x2, event->y2, event->heading);
+        break;
     default: break;
     }
     return true;
