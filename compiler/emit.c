@@ -12,6 +12,7 @@ typedef struct {
     const LcProgram *program;
     unsigned indent;
     bool uses_heap;
+    bool uses_forever;
 } Emitter;
 
 static void indent(Emitter *e)
@@ -141,6 +142,14 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         n->op == LC_EQ || n->op == LC_NE || is_numeric_op(n->op))
         location(e, n);
     if (n->op == LC_CALL) line(e, "lg_poll(run);");
+    if (n->op == LC_REPCOUNT && e->uses_forever &&
+        (!loop || e->program->nodes[loop].op == LC_FOREVER)) {
+        location(e, n);
+        indent(e);
+        fputs("if (", e->out);
+        repeat_value(e, loop);
+        fputs(" == 0) lg_fail(run, \"REPCOUNT outside compiled integer range\");\n", e->out);
+    }
     if (is_numeric_op(n->op)) {
         for (int child = a; child; child = e->program->nodes[child].next) {
             indent(e);
@@ -367,9 +376,10 @@ static void statements(Emitter *e, int first, int loop)
                     line(e, "for (int iteration%d = 0; iteration%d < count%d; iteration%d++) {",
                          id, id, id, id);
                 } else {
-                    // FOREVER keeps a one-based count without overflowing signed C arithmetic.
-                    line(e, "for (int iteration%d = 1; ; iteration%d = iteration%d == INT_MAX ?"
-                            " INT_MIN : iteration%d + 1) {", id, id, id, id);
+                    // Zero marks exhaustion. Calls can inherit it; only a REPCOUNT read fails.
+                    line(e, "for (int iteration%d = 1; ; iteration%d ="
+                            " iteration%d > 0 && iteration%d < INT_MAX ? iteration%d + 1 : 0) {",
+                         id, id, id, id, id);
                 }
                 e->indent++;
                 location(e, n);
@@ -448,6 +458,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
     bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false;
     for (int i = 1; i <= program->node_count; i++) {
         LcOp op = program->nodes[i].op;
+        if (op == LC_FOREVER) e.uses_forever = true;
         if (op == LC_LIST) {
             lists = true;
             if (!program->nodes[i].first) empty_list = true;

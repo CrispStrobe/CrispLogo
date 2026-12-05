@@ -66,6 +66,9 @@ In the rich C99 profile, `FOREVER [instructions]` repeats its body until a
 procedure return, run failure or cancellation. `REPCOUNT` starts at 1 and
 reports the innermost active loop's counter, including in called procedures.
 Leaving that loop restores the enclosing counter, or −1 outside any loop.
+After the target's `INT_MAX` iterations, `FOREVER` continues to execute.
+Reading its exhausted counter raises a runtime error at the authored
+`REPCOUNT` position. New inner loops still start at 1.
 `STOP` and `OUTPUT` leave the current procedure. Each iteration polls the
 host's cancellation callback even for `FOREVER []`. The compact C89 profile
 rejects `FOREVER` at compile time.
