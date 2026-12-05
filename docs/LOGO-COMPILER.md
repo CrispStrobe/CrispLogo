@@ -66,9 +66,12 @@ programs. A turtle command requires a drawing callback.
 `SETPOS` consumes the first two numbers in a list and draws from the previous
 position if the pen is down. `SETBACKGROUND/SETBG` and `SETPENCOLOR/SETPC`
 select palette indices. Window motion uses unbounded screen coordinates
-within the runtime's numeric limits. After `WRAP`, a move reports an error at
-its Logo instruction until `WINDOW` is selected again. Crossing an edge in wrap
-mode needs a viewport and a renderer that can split the stroke at the boundary.
+within the runtime's numeric limits. In `WRAP`, movement continues from the
+opposite edge of the host's viewport. A pen-down move sends the original line
+endpoint so the renderer can carry the stroke across every edge it traverses.
+The following pose gives the wrapped position. A pen-up move sends only the
+pose. Switching from `WINDOW` to `WRAP` while offscreen homes the turtle
+facing north. The mode event carries that home position and a pose follows.
 
 A procedure has a `TO` title, a body and a separate `END` line. An open
 square bracket in the body continues the instruction across physical lines.
@@ -177,6 +180,7 @@ using designated fields. Each call starts with fresh variable and turtle state.
 | `diagnostic` | Receive file, line, byte column and message for execution failures and cancellation. |
 | `read_byte` | Optional synchronous input callback. Return a byte (0–255), `LOGO_INPUT_EOF`, `LOGO_INPUT_ERROR` or `LOGO_INPUT_STOP`. Omitting the callback supplies EOF. |
 | `random_u32` | Optional source of a 32-bit device draw for unseeded `RANDOM`. Without it, an unseeded draw reports a positioned error. |
+| `viewport_width`, `viewport_height` | Optional unsigned 16-bit dimensions. To support movement in explicit `WRAP` mode, set both to positive values. Zero in either field leaves the viewport unknown and the first wrapped move reports its Logo source position. The initial mode is `WINDOW`. |
 | `turtle` | Receive lines, poses, clears, fullscreen/window/wrap transitions and pen/background selections. Events carry coordinates, accumulated heading, visibility, pen state and both palette indices. A clear discards previous strokes. Two following poses home the turtle, first its position, then its heading. Return false to reject a drawing event. |
 
 `logo_run` returns 0 on completion, 1 on execution or host failure and 2 on
@@ -413,14 +417,20 @@ the same origin and tolerance as the browser harness. Console and turtle
 capabilities should remain independently selectable. A useful subsequent
 fixture prompts for a length and draws multiple squares from that input.
 
-## Next drawing acceptance
+## Drawing across viewport edges
 
-The [seeded stars replay](qualification/2026-12-05-compiled-stars.md) covers motion in window mode
-and the final switch to wrap. The next drawing task is movement across a
-viewport boundary. Specify its dimensions in the host contract, then compare
-horizontal, vertical and corner crossings with the interpreter on a device
-that implements wrapping. Check that pen-up moves leave no line, pen-down
-crossings split at the edges, and the final pose has the wrapped coordinates.
+The origin is the pixel at integer (width/2, height/2) counting from the
+top left. In Logo coordinates, x increases right and y increases up.
+For a 320 × 320 canvas, the wrapped interval is −160 ≤ x < 160 and
+−160 < y ≤ 160. The host receives one continuous line for a pen-down move.
+Drawing directly to its final folded pose would lose full turns around the
+viewport and can draw a spurious diagonal through the middle.
+
+The [PicoCalc comparison and browser replay](qualification/2026-12-05-compiled-wrap.md)
+cover horizontal, vertical, corner and repeated crossings. The example SVG
+host declares 640 × 480 and emits a separate line for each visible piece.
+For one pen-down move it accepts |Δx|/640 + |Δy|/480 up to 1,024. A longer
+stroke fails at the authored instruction before any of its pieces are added.
 
 Use the same [predicate fixture](../tests/fixtures/compiler/predicates.lgo),
 [dynamic-scope fixture](../tests/fixtures/compiler/semantics.lgo) and
