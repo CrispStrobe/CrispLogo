@@ -1,5 +1,17 @@
 # Worker-hosted Logo compiler and retro execution
 
+## Worker and Windows compiler integration
+
+The [combined source](https://github.com/CrispStrobe/CrispLogo/commit/f829b054b233befe0178ba4b28034e5b5f91d5fe)
+reconciles the optional Emscripten build in #32 with the native Windows
+driver and portable binary32 literal generation in #44. On Linux,
+Chromium 151, Firefox 153 and WebKit 26.5 each generated exactly the native
+compiler's C for compact console, rich square and seeded stars. All three
+reported the invalid edit at line 2, column 1 and rejected compilation when
+the page policy denied WebAssembly. All 12 Node worker and retro checks
+passed, including the i386 program booted under QEMU.
+[Module, output hashes and browser records](receipts/2026-12-05-worker-compiler/windows-integration.json)
+
 ## Browser and retro qualification with the stars compiler
 
 [Worker revision `74a2229`](https://github.com/CrispStrobe/pico-logo/commit/74a222901eef4aec5337b0b449fb54be9d1d203e)
