@@ -112,6 +112,8 @@ def main():
                         help="compile the reviewed indexed search under core/crisplib")
     parser.add_argument("--with-crisplib-crc16", action="store_true",
                         help="compile the reviewed CrispLib sources staged under core/crisplib")
+    parser.add_argument("--with-crisplib-gcd", action="store_true",
+                        help="compile crispgcd from the SDK sources staged under core/crisplib")
     parser.add_argument("--work-dir", type=Path,
                         help="Keep linker map and symbol map in this build-only directory.")
     args = parser.parse_args()
@@ -148,6 +150,11 @@ def main():
     if args.with_crisplib_sort:
         sources.extend(("core/crisplib/sort-interpreter.c", "core/crisplib/sort.c"))
         feature_flags.append("-DCRISPLIB_LOGO_SORT=1")
+        if "-Icore/crisplib/include" not in feature_flags:
+            feature_flags.append("-Icore/crisplib/include")
+    if args.with_crisplib_gcd:
+        sources.extend(("core/crisplib/bindings/logo/gcd-interpreter.c", "core/crisplib/c/core/gcd.c"))
+        feature_flags.append("-DCRISPLIB_LOGO_GCD=1")
         if "-Icore/crisplib/include" not in feature_flags:
             feature_flags.append("-Icore/crisplib/include")
     if not sources or len(set(sources)) != len(sources):
