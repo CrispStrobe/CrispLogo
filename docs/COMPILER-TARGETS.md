@@ -197,15 +197,23 @@ above uses the Pico SDK. [CrispBASIC C89 precedent](https://github.com/CrispStro
 
 ## Browser execution and export
 
+The [worker-hosted compiler](qualification/2026-12-04-wasm-compiler.md)
+already generates C89 and C99 locally in Chromium, Firefox and WebKit under
+a same-origin content security policy. CL10.1–2 below cover the JavaScript
+backend and learner-facing export.
+
 - [ ] **CL11.6 — Qualify the compiled application's worker lifecycle.** Reuse
   the pinned parcel and square Wasm and the current WASI import allowlist,
-  byte and memory bounds. Add a deliberately nonterminating compiled fixture.
-  **Done when** its parent terminates the occupied worker in a real browser,
-  starts a fresh worker immediately and rejects output
-  and completion from its retired generation. Verify the application hash,
-  bounded output and fresh stdin/state. Keep pre-supplied byte input as the
-  replay mode. For a live terminal claim, show the prompt before accepting
-  a newly typed reply, prove Stop during a pending read, then restart.
+  byte and memory bounds. Track evidence by input mode.
+  - [x] **Pre-supplied input.** The parent stops an occupied worker after
+    observing a Logo write and starts Parcel immediately with fresh input.
+    Chromium, Firefox and WebKit discard late output, completion and errors
+    from the retired worker. The [execution record](qualification/2026-12-05-compiled-worker.md)
+    identifies the application hashes, output limits, fixed Wasm memory and
+    negative controls.
+  - [ ] **Live terminal input.** For this additional capability, display a
+    Parcel prompt, accept a newly typed reply after that prompt, stop during
+    a pending read, then start a fresh run and replay EOF.
 - [ ] **CL10.1 — Emit static JavaScript.** Generate an ES module from the
   shared frontend with explicit host calls. **Done when** the console and
   fractional turtle fixtures match the interpreter in Node and a real

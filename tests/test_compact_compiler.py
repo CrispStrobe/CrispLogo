@@ -132,7 +132,7 @@ class CompactCompilerTests(unittest.TestCase):
         previous = self.generated.read_bytes()
         files = set(self.cwd.iterdir())
         for instruction, column in (('  forward 5', 3), ('print [label]', 7),
-                                    ('print 32768', 7), ('print 1.5', 7)):
+                                    ('print 32768', 7), ('print 1.5', 7), ('forever []', 1)):
             with self.subTest(instruction=instruction):
                 rejected = self.generate('print "before\n' + instruction + '\n')
                 self.positioned_failure(rejected, 2, column)

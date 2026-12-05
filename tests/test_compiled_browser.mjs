@@ -6,6 +6,7 @@ import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {dirname, join} from 'node:path';
 import {parseArgs} from 'node:util';
+import {exerciseCompiledWorker} from './compiled_worker_lifecycle.mjs';
 
 const {values} = parseArgs({options: {
   modules: {type: 'string'}, engine: {type: 'string', default: 'chromium'},
@@ -80,11 +81,13 @@ async function workerMessage({data}) {
 
 const assets = new Map([
   ['/', ['text/html', '<!doctype html><title>Compiled Logo browser test</title>']],
-  ['/run.mjs', ['text/javascript', 'self.onmessage = ' + workerMessage.toString()]],
-  ['/browser_wasi.mjs', ['text/javascript', await readFile(new URL('../examples/compiler/browser_wasi.mjs', import.meta.url))]]
+  ['/run.mjs', ['text/javascript', 'self.onmessage = ' + workerMessage.toString()]]
 ]);
+for (const name of ['browser_wasi.mjs', 'compiled_runner.mjs', 'compiled_worker.mjs']) {
+  assets.set('/' + name, ['text/javascript', await readFile(new URL('../examples/compiler/' + name, import.meta.url))]);
+}
 const report = {engine: values.engine, modules: {}, drawings: {}, parcel: {}};
-for (const name of [...Object.keys(consoleCases), ...Object.keys(drawings), 'archived-stars', 'archived-parcel']) {
+for (const name of [...Object.keys(consoleCases), ...Object.keys(drawings), 'archived-stars', 'archived-parcel', 'occupied-loop']) {
   const bytes = await readFile(join(values.modules, name + '.wasm'));
   assets.set('/' + name + '.wasm', ['application/wasm', bytes]);
   report.modules[name] = {bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex')};
@@ -130,6 +133,7 @@ try {
   for (const name of ['predicates', 'computed-lists']) {
     assert.deepEqual(await run(name, 'repeat'), {value: [consoleCases[name], consoleCases[name]]}, name);
   }
+  let squareSVG;
   for (const [name, expected] of Object.entries(drawings)) {
     const response = await run(name);
     assert.ok(!response.error, response.error);
@@ -167,6 +171,7 @@ try {
     }));
     assert.ok(display.ink.every(a => a > 0) && display.blank.every(a => a === 0), name + ' pixels');
     report.drawings[name] = display;
+    if (name === 'archived-square') squareSVG = svg;
   }
   const stars = await run('archived-stars');
   assert.deepEqual(stars, {value: [0, starsSVG, '']}, 'seeded stars SVG matches Node/WASI');
@@ -198,6 +203,8 @@ try {
   assert.match((await run('archived-hello', 'imports')).error || '', /import|namespace/i);
   assert.deepEqual(await run('archived-hello'), {value: consoleCases['archived-hello']});
   await page.evaluate(() => globalThis.logoWorker.terminate());
+  report.workerLifecycle = await page.evaluate(exerciseCompiledWorker, {modules: report.modules, squareSVG,
+    balanced: parcelScenarios.find(s => s.name === 'balanced'), eof: parcelScenarios.find(s => s.name === 'eof')});
 } finally {
   server.close();
   await browser.close();

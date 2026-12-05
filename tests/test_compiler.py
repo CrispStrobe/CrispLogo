@@ -795,6 +795,8 @@ int main(void) {
                      'output 1 + count.p (:n - 1)\nend\n')
         programs = {
             "loop": 'print "start\nrepeat 300 []\nprint "done\n',
+            "forever": ('to spin\nforever [if repcount = 20 [stop]]\nend\n'
+                        'print "start\nspin\nprint "done\n'),
             "recursion": recursion + 'print "start\nmake "result count.p 12\nprint "done\n',
         }
         for name, program in programs.items():
@@ -809,6 +811,37 @@ int main(void) {
     def test_item_accepts_list_word_and_numeric_inputs(self):
         self.differential((FIXTURE.parent / "item.lgo").read_bytes(),
                           "2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n")
+
+    def test_forever_preserves_nested_and_caller_repeat_counts(self):
+        source = ('to show.count\nprint repcount\nend\n'
+                  'to count.twice\nforever [\n  show.count\n  repeat 2 [show.count]\n'
+                  '  if repcount = 2 [stop]\n]\nend\n'
+                  'repeat 2 [count.twice show.count]\nprint repcount\n')
+        self.differential(source, "1\n1\n2\n2\n1\n2\n1\n1\n1\n2\n2\n1\n2\n2\n-1\n")
+        self.refusal('forever "body\n', 1, 9)
+
+    def test_forever_reports_an_exhausted_counter_only_when_read(self):
+        # Exercise the generated C's target-int check after three iterations.
+        # The small REPEAT counts and the Logo arithmetic are in range throughout.
+        limits = self.moved / "small-count-limit.h"
+        limits.write_text('#include <limits.h>\n#undef INT_MAX\n#define INT_MAX 3\n')
+        for reporter in ('print repcount', 'show.count'):
+            with self.subTest(reporter=reporter):
+                self.source.write_text('to show.count\n  print repcount\nend\n'
+                                       'to spin\nforever [\n  make "steps :steps + 1\n'
+                                       '  if :steps < 4 [show.count]\n'
+                                       '  if :steps = 5 [repeat 2 [show.count]]\n'
+                                       f'  if :steps = 6 [{reporter}]\n'
+                                       '  if :steps = 7 [stop]\n]\nend\nmake "steps 0\nspin\n')
+                program = self.generate()
+                exe = self.moved / "spin"
+                self.build(program, exe, "-include", limits)
+                result = execute([exe], self.moved)
+                self.assertEqual((result.returncode, result.stdout), (1, b"1\n2\n3\n1\n2\n"))
+                where = "9:24" if reporter == "print repcount" else "2:9"
+                proc = "spin" if reporter == "print repcount" else "show.count"
+                self.assertEqual(result.stderr, f"{self.source}:{where}: REPCOUNT outside "
+                                 f"compiled integer range in {proc}\n".encode())
 
     def test_item_input_and_boundary_errors(self):
         cases = (

@@ -24,7 +24,9 @@ linked-input inventory. The [compact C89 qualification](docs/qualification/2026-
 covers Linux, full ACK EM44/EM22, Linux i386 under QEMU and two CP/M-80
 applications. The [CP/M stack measurements](docs/qualification/2026-12-04-cpm-stack.md)
 cover six console, recursion and expression programs at a 2,048-byte reservation. CL00.1 tracks the linked inputs and notices of a distributable
-build. CL10.1–2 cover static JavaScript and local browser compilation.
+build. The [worker compiler](docs/qualification/2026-12-04-wasm-compiler.md)
+now emits C89 and C99 locally in Chromium, Firefox and WebKit. CL10.1–2
+track static JavaScript generation and browser export of the resulting ES module.
 
 [#24](https://github.com/CrispStrobe/pico-logo/pull/24) and
 [#25](https://github.com/CrispStrobe/pico-logo/pull/25) are merged. The
@@ -43,6 +45,12 @@ LLVM-MinGW cross-built the compiler and four C99 applications. The native
 Windows job compares generated C with Linux and replays the compiler and
 applications on Windows. The other open desktop cells are macOS Intel and
 Windows ARM64.
+
+[CL11.6](docs/qualification/2026-12-05-compiled-worker.md) qualifies Stop
+and immediate restart for compiled Wasm applications in Chromium, Firefox
+and WebKit. The page can observe output before a program finishes and supply
+a fresh byte stream to its replacement. Live keyboard input during a pending
+read is a separate terminal milestone.
 
 ## Delivery order
 

@@ -71,6 +71,69 @@ Windows file driver, runs the applications from paths containing spaces, and
 compares the Windows-generated C with the Linux reference. Its reports
 include the PE architecture, imported DLLs and output from each replay.
 
+## Compile from a WebAssembly worker
+
+Build the native compiler for comparison, then build `logoc` with the
+Emscripten toolchain. This compiler runs separately from the interpreter and
+the C program it generates.
+
+```sh
+cmake --preset host
+cmake --build --preset host --target logoc
+emcmake cmake -S . -B build-logoc-wasm -G Ninja \
+  -DBUILD_FOR_HOST=ON -DLOGO_BUILD_WASM_COMPILER=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build-logoc-wasm --target logoc
+node --test tests/test_wasm_compiler.mjs
+```
+
+The standalone browser qualification builds this compiler with the repository’s
+pinned Emscripten 4.0.23. To check a browser locally with Playwright installed,
+run `node tests/test_browser_compiler.mjs --engine firefox` from the same
+directory as the build commands. The check serves the four compiler files from
+loopback, compares the compact console, square and seeded stars against native
+`logoc`, and verifies the
+source position of a bad edit. It also repeats compilation with WebAssembly
+explicitly denied by the response policy.
+
+Keep `compile-logo.mjs`, `compiler-worker.mjs`, `logoc.mjs` and `logoc.wasm`
+together. Serve them from the application origin for web use. A caller in
+Node can import the same module directly from the build directory.
+
+```js
+import {compileLogo} from './build-logoc-wasm/compile-logo.mjs';
+
+const generatedC = await compileLogo('print sum 40 2\n', {
+    profile: 'c89',
+    filename: 'lesson.lgo'
+});
+```
+
+`compileLogo` returns the generated C as text. It accepts `c89` or `c99`
+(the default), a Logo filename for diagnostics, a deadline and an optional
+`AbortSignal`. It creates a fresh worker and private in-memory filesystem per
+call. Cancellation or timeout terminates that worker. The compiler accepts
+up to 1 MiB of UTF-8 source and has 32 MiB of fixed linear memory. Build and
+run the returned C with the chosen target toolchain.
+
+For an offline end-to-end check with a Brickwright checkout and its locked
+dependencies, run the console fixture through Brickwright's pinned ACK
+WebAssembly compiler and guest runtimes:
+
+```sh
+BRICKWRIGHT_TREE=/path/to/brickwright node --test tests/test_retro_wasm_pipeline.mjs
+```
+
+This qualification checks exact output under 8080 and Z80 CP/M, the 8086
+DOS bench, a BIOS-booted 8086 floppy, and EM22 and EM44. The DOS negative
+case checks the preceding output, authored source location and status.
+Set `LOGOC_LINUX386_KERNEL` to the verified Debian kernel listed in the
+[qualification record](qualification/2026-12-04-wasm-compiler.md) to also
+boot and check the Linux/i386 ELF in `qemu-system-i386`.
+The retro checks exercise Node workers and Brickwright’s execution modules.
+The browser test above checks the compiler worker’s content security policy.
+Brickwright Code and Controller integration and a redistributable compiler
+package with pinned build inputs and notices still require qualification.
+
 ## Language accepted by the native pilot
 
 | Area | Admitted behavior |
@@ -85,8 +148,19 @@ include the PE architecture, imported DLLs and output from each replay.
 | Predicates and counts | `EQUAL?`, `NOTEQUAL?`, `EMPTY?`, `LIST?`, `WORD?` and `NUMBER?` also accept the corresponding names ending in `P`. `COUNT` counts immediate list elements or the characters of a word. A number is counted using its printed Logo spelling. |
 | Indexing | `ITEM index object` selects a one-based list element or one character of a word. Nested lists and the spelling of words such as `003` survive selection. A numeric object supplies its printed spelling. The interpreter truncates a representable fractional index toward zero. |
 | Input and words | `READWORD/RW` reads one line. A blank line returns an empty word, while EOF before any input returns an empty list. `LOWERCASE` folds ASCII capitals. `MEMBER?/MEMBERP` tests list elements or a case-insensitive substring of a word. `NOT` negates a Logo boolean. |
-| Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, `IF`, `IFELSE` and `REPEAT` with literal instruction blocks. Only the selected arm of `IFELSE` executes. Nested loops and calls preserve the current repeat counter. |
+| Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, and literal instruction blocks for `IF`, `IFELSE`, `REPEAT` and `FOREVER`. Only the selected arm of `IFELSE` executes. |
 | Turtle | `FORWARD/FD`, `BACK/BK`, `RIGHT/RT`, `LEFT/LT`, `PENUP/PU`, `PENDOWN/PD`, `CLEARSCREEN/CS`, `HIDETURTLE/HT` and `SHOWTURTLE/ST`. The turtle starts visible at the origin, heading north, pen down. Clearing removes strokes, homes the turtle and preserves pen and visibility. |
+
+In the rich C99 profile, `FOREVER [instructions]` repeats its body until a
+procedure return, run failure or cancellation. `REPCOUNT` starts at 1 and
+reports the innermost active loop's counter, including in called procedures.
+Leaving that loop restores the enclosing counter, or −1 outside any loop.
+After the target's `INT_MAX` iterations, `FOREVER` continues to execute.
+Reading its exhausted counter raises a runtime error at the authored
+`REPCOUNT` position. New inner loops still start at 1.
+`STOP` and `OUTPUT` leave the current procedure. Each iteration polls the
+host's cancellation callback even for `FOREVER []`. The compact C89 profile
+rejects `FOREVER` at compile time.
 
 `FULLSCREEN/FS`, `WINDOW` and `WRAP` report mode changes to the host.
 `SETPOS` consumes the first two numbers in a list and draws from the previous
@@ -234,36 +308,59 @@ emcc -std=c99 -O2 -sSTANDALONE_WASM=1 -sSUPPORT_LONGJMP=wasm \
   -DLOGO_NO_MAIN -include square.c examples/compiler/svg_host.c -o square.wasm
 ```
 
-Serve the module and the [browser host](../examples/compiler/browser_wasi.mjs)
-beside your ES module worker. Inside that worker:
+Serve the compiled application with the [runner](../examples/compiler/compiled_runner.mjs),
+[module worker](../examples/compiler/compiled_worker.mjs) and [WASI adapter](../examples/compiler/browser_wasi.mjs).
+Keep the three JavaScript files together. Use HTTPS or localhost so the worker
+can check the application with Web Crypto. Record the lowercase SHA-256 hex
+digest when building or admitting each Wasm file. The page takes that expected
+value from its trusted build manifest so it can detect a substituted or
+outdated application before the program runs.
 
 ```js
-import {runCompiledLogo} from './browser_wasi.mjs';
+import {CompiledLogoRunner} from './compiled_runner.mjs';
 
-const response = await fetch('./square.wasm');
-if (!response.ok) throw new Error(`square.wasm: HTTP ${response.status}`);
-const {status, stdout, stderr} = await runCompiledLogo(await response.arrayBuffer());
-const decoder = new TextDecoder();
-postMessage({status, svg: decoder.decode(stdout), console: decoder.decode(stderr)});
+const runner = new CompiledLogoRunner();
+document.querySelector('#stop').addEventListener('click', () => runner.stop());
+
+export async function runSquare(expectedSha256) {
+    const response = await fetch('./square.wasm');
+    if (!response.ok) throw new Error(`square.wasm: HTTP ${response.status}`);
+    const result = await runner.run(await response.arrayBuffer(), {sha256: expectedSha256});
+    const decoder = new TextDecoder();
+    return {status: result.status, svg: decoder.decode(result.stdout), console: decoder.decode(result.stderr)};
+}
 ```
 
-The host accepts Wasm bytes or a compiled `WebAssembly.Module`. Each call
-creates a fresh instance. For an ordinary console program, stdout carries
-Logo output. For the SVG adapter above, stdout carries the SVG and stderr
-carries both Logo console text and any diagnostics. The two byte streams
-share a default 1 MiB output limit. Pass `{maxOutputBytes: n}` to set it.
-The module executes synchronously inside the worker once instantiated.
-The calling page owns worker termination for an immediate Stop. This host
-provides WASI Preview 1 console writes, close, seek and process exit. Input
-programs additionally use `fd_read` on descriptor zero. To run the complete
-parcel game with scripted replies in a worker:
+The runner accepts an `ArrayBuffer` or `Uint8Array` and starts a fresh worker
+and instance for each run. One runner owns one active application. Calling
+`stop()` synchronously retires that worker, returns `true` and rejects the
+pending promise with `AbortError`. The page can immediately start another run.
+Output already delivered to the page stays visible. Queued output, errors and
+completion from the retired worker are discarded. Calling `stop()` when idle
+returns `false`.
+
+An ordinary console program writes Logo output to stdout. The square's SVG
+adapter writes its drawing to stdout and Logo text and diagnostics to stderr.
+Pass `onOutput(fd, bytes)` to observe each nonempty WASI write in order, with
+descriptor 1 for stdout and 2 for stderr. A successful run also returns the
+complete streams. Both streams share a 1 MiB default output limit. Set
+`maxOutputBytes` in the run options to change it. A write that would exceed
+the remaining budget rejects the run before that write reaches the callback.
+The build above fixes Wasm linear memory at 2 MiB and the stack at 256 KiB.
+
+The WASI adapter supplies Preview 1 writes, close, seek, process exit and
+optional reads from stdin. Pass the complete input as a byte array when
+starting the parcel game. The worker reads EOF after the supplied bytes.
 
 ```js
 const stdin = new TextEncoder().encode("bLuE\ngold\ngold\nBLUE\n");
-const {status, stdout} = await runCompiledLogo(parcelModule, {stdin});
+const {status, stdout} = await runner.run(parcelBytes, {sha256: parcelSha256, stdin});
 ```
 
-Each invocation starts at the beginning of its supplied bytes. Omission supplies EOF.
+Omitting stdin supplies immediate EOF. For an existing worker with its own
+lifecycle, the lower-level `runCompiledLogo(bytesOrModule, options)` adapter
+also accepts a precompiled `WebAssembly.Module`. It executes the application's
+entry point synchronously.
 The [parcel qualification](qualification/2026-12-04-compiled-parcel-game.md)
 records the runtime and module identities.
 
