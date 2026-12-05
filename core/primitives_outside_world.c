@@ -295,6 +295,7 @@ static Result prim_readword(Evaluator *eval, int argc, Value *args)
     {
         while (io->reader->line_continues)
         {
+            if (logo_io_check_user_interrupt(io)) return result_error(ERR_STOPPED);
             int next = logo_io_read_line(io, buffer, sizeof(buffer));
             if (next == LOGO_STREAM_INTERRUPTED) return result_error(ERR_STOPPED);
             if (next < 0) break;

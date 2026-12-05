@@ -1936,8 +1936,9 @@ Read an input line and parse its contents into a Logo list.
 
 `operation`
 
-Read an input line as one word. An empty line gives the empty word and end of
-file gives an empty list.
+Read an input line as one word, up to 255 bytes excluding the line ending.
+A longer word raises an error. An empty line gives the empty word. End of
+file before any input gives an empty list.
 
 ## print (pr)
 

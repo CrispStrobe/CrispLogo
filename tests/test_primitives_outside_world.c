@@ -558,19 +558,55 @@ void test_readword_refuses_an_oversized_word_and_can_read_the_next_line(void)
 void test_readword_reports_atom_allocation_failure_for_an_in_range_word(void)
 {
     char word[256];
-    memset(word, 'x', 255);
-    word[255] = '\0';
     // Leave less than one 255-byte atom in the workspace.
-    for (int i = 0; ; i++)
+    for (unsigned i = 0; ; i++)
     {
-        snprintf(word, 8, "%07d", i);
-        word[7] = 'x';
+        snprintf(word, sizeof(word), "%0255u", i);
         if (mem_is_nil(mem_atom(word, 255))) break;
     }
     set_mock_input(word);
     Result r = eval_string("rw");
     TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
     TEST_ASSERT_EQUAL(ERR_OUT_OF_SPACE, result_get_error_code(r));
+}
+
+typedef struct
+{
+    unsigned reads;
+    bool request_stop;
+} InterruptedLine;
+
+static int read_full_chunk_then_interrupt(LogoStream *stream, char *buffer, size_t size)
+{
+    InterruptedLine *line = stream->context;
+    if (++line->reads > 1) return LOGO_STREAM_INTERRUPTED;
+
+    memset(buffer, 'x', size - 1);
+    buffer[size - 1] = '\0';
+    stream->line_continues = true;
+    mock_user_interrupt = line->request_stop;
+    return (int)(size - 1);
+}
+
+static void check_readword_interrupt(bool request_stop, unsigned expected_reads)
+{
+    InterruptedLine line = {.request_stop = request_stop};
+    const LogoStreamOps ops = {.read_line = read_full_chunk_then_interrupt};
+    LogoStream reader = {.ops = &ops, .context = &line, .is_open = true};
+    LogoStream *saved_reader = mock_io.reader;
+    mock_io.reader = &reader;
+    Result r = eval_string("readword");
+    mock_io.reader = saved_reader;
+
+    TEST_ASSERT_EQUAL_UINT(expected_reads, line.reads);
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_STOPPED, result_get_error_code(r));
+}
+
+void test_readword_can_be_interrupted_while_discarding_an_oversized_line(void)
+{
+    check_readword_interrupt(false, 2); // The second read reports interruption.
+    check_readword_interrupt(true, 1);  // The hardware reports Stop between reads.
 }
 
 void test_readword_empty_line_returns_empty_word(void)
@@ -804,6 +840,7 @@ int main(void)
     RUN_TEST(test_readword_accepts_255_bytes_before_crlf);
     RUN_TEST(test_readword_refuses_an_oversized_word_and_can_read_the_next_line);
     RUN_TEST(test_readword_reports_atom_allocation_failure_for_an_in_range_word);
+    RUN_TEST(test_readword_can_be_interrupted_while_discarding_an_oversized_line);
     RUN_TEST(test_readword_empty_line_returns_empty_word);
     RUN_TEST(test_readword_eof_returns_empty_list);
     
