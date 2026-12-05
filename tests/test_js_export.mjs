@@ -131,3 +131,45 @@ test('a failed export preserves the last good file and removes temporary output'
   assert.deepEqual(readFileSync(join(cwd, 'app.mjs')), initial);
   assert.deepEqual(readdirSync(cwd).sort(), ['app.mjs', 'program.lgo']);
 });
+
+test('the shipped Hello and Square sources run unchanged', async t => {
+  await compareConsole(t, fixture('examples/portable/hello.lgo'), 'Hello from Pico Logo\n');
+  const run = observe(await application(t, fixture('web/examples/square.lgo')));
+  assert.deepEqual([run.status, run.diagnostics, run.output], [0, [], 'Square complete\n']);
+  const edges = run.events.filter(e => e.kind === 'line');
+  assert.equal(edges.length, 4);
+  const expected = [[0, 0, 0, 80], [0, 80, 80, 80], [80, 80, 80, 0], [80, 0, 0, 0]];
+  edges.forEach(({x1, y1, x2, y2}, i) => [x1, y1, x2, y2].forEach((v, j) => {
+    assert.ok(Math.abs(v - expected[i][j]) < 0.0001);
+  }));
+  assert.equal(run.events.at(-1).visible, false);
+});
+
+test('literal lists retain nested words and compare structurally', async t => {
+  await compareConsole(t, [
+    'to echo.data :x', '  output :x', 'end',
+    'make "kept echo.data [007 :name ["Word []] 1n2147483648]', 'print :kept',
+    'print equalp [a [007]] [A [007]]', 'print equalp [a [007]] [A [7]]',
+  ].join('\n') + '\n', '007 :name ["Word []] 1n2147483648\ntrue\nfalse\n');
+});
+
+test('quoted numbers use the interpreter conversion at binary32 rounding boundaries', async t => {
+  await compareConsole(t, [
+    'print equalp sum "1.000000059604644775390625 0 1',
+    'print equalp sum "1.0000000596046447753906250001 0 1',
+    'print equalp sum "1n45 0 0',
+    'print sum "10000000000000000000000000000000000000n60 0',
+  ].join('\n') + '\n');
+});
+
+test('host cancellation, refusal and callback errors each leave the module reusable', async t => {
+  const runLogo = await application(t, 'repeat 3 [print repcount]\n');
+  let polls = 0;
+  const stopped = observe(runLogo, {cancelled: () => ++polls === 3});
+  assert.deepEqual([stopped.status, stopped.output, stopped.diagnostics[0].line], [2, '1\n', 1]);
+  const rejected = observe(runLogo, {write: () => false});
+  assert.deepEqual([rejected.status, rejected.diagnostics[0].message], [1, 'Output failed']);
+  const sentinel = new Error('host failed');
+  assert.throws(() => observe(runLogo, {write() { throw sentinel; }}), error => error === sentinel);
+  assert.deepEqual(observe(runLogo), {output: '1\n2\n3\n', diagnostics: [], events: [], status: 0});
+});

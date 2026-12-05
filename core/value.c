@@ -202,11 +202,11 @@ bool value_to_number(Value v, float *out)
         return true;
     }
     if (v.type == VALUE_WORD)
-        return word_to_number(mem_word_ptr(v.as.node), out);
+        return logo_word_to_number(mem_word_ptr(v.as.node), out);
     return false;
 }
 
-bool word_to_number(const char *str, float *out)
+bool logo_word_to_number(const char *str, float *out)
 {
     if (str != NULL)
     {
