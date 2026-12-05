@@ -95,8 +95,11 @@ def edit_and_download(browser, origin, work, compiler, oracle):
     original = field.input_value()
     changed_literal = original.replace("print double 21", "print double 24")
     changed_body = changed_literal.replace("output product 2 :n", "output sum 2 :n")
+    fixture = ROOT / "tests/fixtures/compiler/computed-lists.lgo"
+    list_program = fixture.read_text(encoding="utf-8")
     examples = (("original", original, "42\n"), ("literal", changed_literal, "48\n"),
-                ("procedure", changed_body, "26\n"))
+                ("procedure", changed_body, "26\n"),
+                ("computed-lists", list_program, fixture.with_suffix(".stdout").read_text(encoding="utf-8")))
     records = {}
     for name, source, expected in examples:
         if name != "original":
@@ -117,7 +120,7 @@ def edit_and_download(browser, origin, work, compiler, oracle):
         assert code == (work / "native.mjs").read_bytes(), f"{name}: browser and native exports differ"
         records[name] = {"sha256": hashlib.sha256(code).hexdigest(), "stdout": expected}
     assert len({r["sha256"] for r in records.values()}) == len(examples)
-    invalid = changed_body.replace("output sum 2 :n", "unknown.operation :n")
+    invalid = list_program.replace('make "visits sentence', "unknown.operation", 1)
     native_error = compile_native(invalid, work, compiler)
     assert native_error.returncode != 0 and "lesson.lgo:2:3:" in native_error.stderr
     field.fill(invalid)
@@ -126,7 +129,7 @@ def edit_and_download(browser, origin, work, compiler, oracle):
     expect(status).to_have_text(diagnostic, timeout=30000)
     expect(link).to_have_text("Download last successful export")
     download_module(page, work / "after-error.mjs")
-    assert (work / "after-error.mjs").read_bytes() == (work / "procedure/lesson.mjs").read_bytes()
+    assert (work / "after-error.mjs").read_bytes() == (work / "computed-lists/lesson.mjs").read_bytes()
     assert not outside and not page_errors, (outside, page_errors)
     context.close()
     return records, diagnostic
