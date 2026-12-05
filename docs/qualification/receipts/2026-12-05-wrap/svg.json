@@ -1,0 +1,125 @@
+{
+  "logo_source": {
+    "bytes": 460,
+    "sha256": "cfac27a489d55bd9193437653f50a34ba4ea29b861ad75bd67b02efd072dbcbc"
+  },
+  "expected_vectors_and_pixel_samples": {
+    "bytes": 655,
+    "sha256": "eeda4a6d46a30785e50b34e4d678470a2fa8e13af52830bcd5797fba20a3c4f6"
+  },
+  "generated_c": {
+    "bytes": 47466,
+    "sha256": "2b0f1b7014953aa646d4fd5b8257764e277494e40fe35ee8eed1fca8191301d9"
+  },
+  "module": {
+    "bytes": 47216,
+    "sha256": "7600a0595d829985ad1deb20a7f5ffb5b9a5ecee2cf25bdfc779eb264b3377e7"
+  },
+  "svg_native_and_node": {
+    "bytes": 1053,
+    "sha256": "1b694d3b761fe295ca2ca320779ddad77376f2cd0fb31e627d9f92766eb4d4d1"
+  },
+  "toolchain": {
+    "emcc": "4.0.23",
+    "clang": "19.1.7",
+    "node": "24.22.3",
+    "playwright": "1.62.1"
+  },
+  "builds": {
+    "reproduced_application_modules": 17,
+    "reproduced_probe_modules": 1,
+    "module_linear_memory_bytes": 2097152,
+    "stack_bytes": 262144
+  },
+  "oracle": {
+    "visible_ordered_segments": 20,
+    "max_abs_error_logo_units": 0.0001
+  },
+  "browsers": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "validated_modules": 17,
+      "ink_alpha": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        255,
+        255,
+        192,
+        128
+      ],
+      "blank_alpha": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "firefox": {
+      "version": "153.0",
+      "validated_modules": 17,
+      "ink_alpha": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        255,
+        255,
+        192,
+        128
+      ],
+      "blank_alpha": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "webkit": {
+      "version": "26.5",
+      "validated_modules": 17,
+      "ink_alpha": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        255,
+        255,
+        192,
+        128
+      ],
+      "blank_alpha": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "svg_span_limit": {
+    "admitted_spans": 1024,
+    "visible_segments": 1025,
+    "rejected_horizontal_displacement": 655361,
+    "diagnostic": "program.lgo:3:1: Turtle host rejected event",
+    "exit": 1
+  }
+}

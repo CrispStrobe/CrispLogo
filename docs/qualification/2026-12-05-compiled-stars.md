@@ -39,7 +39,8 @@ The same tests cover a rejected callback followed by a fresh run, missing host
 capabilities, source-positioned errors, argument evaluation order, fractional
 palette inputs and the complete PCG notice in seeded C. An unseeded draw uses
 the host's `random_u32` callback. The final `WRAP` in the example selects the
-mode. Moving while it is selected currently gives a positioned diagnostic.
+mode. The compiler at this checkpoint reported a positioned diagnostic on
+further movement. The later [viewport qualification](2026-12-05-compiled-wrap.md) covers those moves.
 The regression also exercises returning to `WINDOW` and moving successfully.
 
 ## Native and WebAssembly rendering

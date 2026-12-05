@@ -36,6 +36,7 @@ const drawings = {
     segments: [[0,0,0,80],[0,80,80,80],[80,80,80,0],[80,0,0,0]], console: 'Square complete\n',
     ink: [[320,200],[360,160],[400,200],[360,240]], blank: [[360,200],[420,200]]
   },
+  'wrap-viewport': {...await fixture('svg-wrap-viewport.json'), console: ''},
   'turtle-reset': {segments: (await fixture('turtle-reset.json')).visible_segments, console: '',
     ink: [[320,236]], blank: [[325,235]]},
   'turtle-svg': {segments: (await fixture('squares-trace.json')).segments, console: '',

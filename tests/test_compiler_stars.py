@@ -131,12 +131,12 @@ class StarsTests(unittest.TestCase):
         for result in (self.execute(ORACLE, data=source), self.execute(self.build(source))):
             self.compare_trace(self.success(result, b"7\n13\n"), expected)
 
-    def test_movement_after_wrap_reports_its_source_position(self):
+    def test_movement_after_wrap_without_a_viewport_reports_its_source_position(self):
         source = b'setbg 0 wrap\n  fd 1\nprint "after\n'
         result = self.execute(self.build(source))
         self.assertEqual(result.returncode, 1)
         self.assertEqual(result.stderr,
-                         b"stars.lgo:2:3: Movement in WRAP mode is outside the compiled turtle profile\n")
+                         b"stars.lgo:2:3: WRAP movement requires a turtle viewport\n")
         self.compare_trace(events(result.stdout), [
             ("background", [0]), ("wrap", [0, 0, 0, 254, 0, 1, 1])])
 
