@@ -174,8 +174,17 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         for (int arg = n->first; arg; arg = e->program->nodes[arg].next)
             expression(e, arg, loop, true);
     }
+    if (builds_list(n->op)) {
+        location(e, n);
+        indent(e);
+        fprintf(e->out, "const v%d = r.buildList(%s", id, n->op == LC_SENTENCE ? "true" : "false");
+        arguments(e, n->first);
+        fputs(");\n", e->out);
+        if (n->stages_inputs) line(e, "r.endStagedInputs();");
+        return;
+    }
     const char *inspection = inspection_op(n->op);
-    if (n->op == LC_VAR || n->op == LC_CALL || builds_list(n->op) || math_op(n->op) || inspection)
+    if (n->op == LC_VAR || n->op == LC_CALL || math_op(n->op) || inspection)
         location(e, n);
     if (n->op == LC_CALL) line(e, "r.poll();");
 
@@ -202,11 +211,6 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         arguments(e, n->first);
         fputc(')', e->out);
         break;
-    case LC_MAKE_LIST: case LC_SENTENCE:
-        fprintf(e->out, "r.buildList(%s", n->op == LC_SENTENCE ? "true" : "false");
-        arguments(e, n->first);
-        fputc(')', e->out);
-        break;
     case LC_REPCOUNT:
         fputs("Math.fround(", e->out);
         repeat_counter(e->out, loop);
@@ -226,7 +230,6 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         break;
     }
     fputs(";\n", e->out);
-    if (n->stages_inputs) line(e, "r.endStagedInputs();");
     if (n->op == LC_CALL) {
         location(e, n);
         if (needs_value) {
