@@ -173,5 +173,21 @@
     "The guest captured the fractional SVG and the host ran the repository geometry checker against those exact bytes. The custom SVG host emitted eleven CRLF newlines. The capture is byte-identical to the Linux reference after newline normalization."
   ],
   "source_build_inputs_commit": "688db30f0e040206a377d74ee43bf2e718fb8ec1",
-  "driver_source_local": "3618874ac5f73eb56c2d69ef52434024d9975127"
+  "driver_source_local": "3618874ac5f73eb56c2d69ef52434024d9975127",
+  "unicode_paths": {
+    "path_creation": "Win32 wide-character APIs (CreateDirectoryW, CopyFileW, CreateProcessW) in the C.UTF-8 guest",
+    "compiler": "relocated compiler \ud83d\udc22\\logoc.exe",
+    "source": "Logo \u6559\u5ba4\\my \u7a0b\u5f0f.lgo",
+    "output": "Logo \u6559\u5ba4\\\u751f\u6210 \ud83d\udc22.c",
+    "compiled_bytes": 40040,
+    "success_status": 0,
+    "success_stdout": "",
+    "success_stderr": "",
+    "invalid_status": 1,
+    "invalid_stdout": "",
+    "invalid_stderr": "Logo \u6559\u5ba4\\broken \ud83d\udc22.lgo:2:3: unsupported or unknown procedure (run)\r\n",
+    "prior_output_bytes_compared": 40040,
+    "prior_output_preserved": true,
+    "temporary_files": []
+  }
 }
