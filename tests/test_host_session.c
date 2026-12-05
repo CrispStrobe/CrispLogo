@@ -319,6 +319,21 @@ void test_successive_runs_reset_workspace_random_and_caught_error(void)
     TEST_ASSERT_EQUAL_UINT64(b.run_id, first.ended.run_id);
 }
 
+#ifdef CRISPLIB_LOGO_JSON
+void test_json_staging_and_tokens_are_scoped_to_one_program(void)
+{
+    create(&first);
+    TEST_ASSERT_EQUAL(LOGO_SESSION_OK, run(&first, "print cljsonput 0 91\n").status);
+    TEST_ASSERT_EQUAL(LOGO_SESSION_OK, run(&first, "print cljsonput 1 93\n").status);
+    TEST_ASSERT_EQUAL_STRING("-4\n", first.output);
+    TEST_ASSERT_EQUAL(LOGO_SESSION_OK, run(&first,
+        "print cljsonput 0 91\nprint cljsonput 1 93\nprint cljsontokens 2 1\nprint cljsonfield 0 2\n").status);
+    TEST_ASSERT_EQUAL_STRING("0\n0\n1\n2\n", first.output);
+    TEST_ASSERT_EQUAL(LOGO_SESSION_OK, run(&first, "print cljsonfield 0 2\n").status);
+    TEST_ASSERT_EQUAL_STRING("-4\n", first.output);
+}
+#endif
+
 void test_error_then_success_unwinds_procedure_and_is_fail_fast(void)
 {
     create(&first);
@@ -564,6 +579,9 @@ void test_incomplete_source_and_interactive_debug_do_not_poison_next_run(void)
 int main(void)
 {
     UNITY_BEGIN();
+#ifdef CRISPLIB_LOGO_JSON
+    RUN_TEST(test_json_staging_and_tokens_are_scoped_to_one_program);
+#endif
     RUN_TEST(test_successive_runs_reset_workspace_random_and_caught_error);
     RUN_TEST(test_error_then_success_unwinds_procedure_and_is_fail_fast);
     RUN_TEST(test_two_sessions_route_callbacks_and_retire_old_output);

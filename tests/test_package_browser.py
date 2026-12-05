@@ -89,8 +89,16 @@ class BrowserPackageTests(unittest.TestCase):
     def test_exact_inventory_hashes_modes_notices_and_build_binding(self):
         manifest = self.invoke("verify", self.archive)
         with tarfile.open(self.archive, "r:gz") as archive:
-            self.assertEqual(set(archive.getnames()), EXPECTED)
-            self.assertEqual(len(archive.getnames()), len(EXPECTED))
+            expected = set(EXPECTED)
+            runtime_receipt = json.loads((RUNTIME / "build.json").read_text())
+            if "-DCRISPLIB_LOGO_JSON=1" in runtime_receipt["flags"]:
+                for name, source in (("CRISPLIB-LICENSE.txt", "LICENSE"),
+                                     ("JSMN-LICENSE.txt", "vendor/jsmn/LICENSE")):
+                    expected.add("licenses/" + name)
+                    self.assertEqual(archive.extractfile("licenses/" + name).read(),
+                                     (ROOT / "core/crisplib" / source).read_bytes())
+            self.assertEqual(set(archive.getnames()), expected)
+            self.assertEqual(len(archive.getnames()), len(expected))
             for name, path in (("pico-logo-MIT.txt", "LICENSE"),
                                ("tailwindcss-MIT.txt", "third_party/tailwindcss/LICENSE"),
                                ("pcg-MIT.txt", "third_party/pcg/LICENSE-MIT.txt")):
@@ -200,6 +208,35 @@ class BrowserPackageTests(unittest.TestCase):
     def test_notice_rewrite_cannot_be_authorized_by_manifest(self):
         package = self.extract()
         self.write_member(package, "licenses/musl-MIT.txt", b"unreviewed replacement\n")
+        self.invoke("verify", package, succeeds=False)
+
+    def test_optional_notices_match_selected_compilation_profile(self):
+        package = self.extract()
+        path = "runtime/build.json"
+        original = json.loads((package / path).read_bytes())
+        if "-DCRISPLIB_LOGO_JSON=1" not in original["flags"]:
+            original["notices"] = [{"path": "JSMN-LICENSE.txt", "size": 0, "sha256": "0" * 64}]
+            self.write_member(package, path, json.dumps(original).encode())
+            self.invoke("verify", package, succeeds=False)
+            return
+        for kind in ("missing", "duplicate", "rehash", "missing-source", "missing-flag"):
+            with self.subTest(kind=kind):
+                receipt = copy.deepcopy(original)
+                if kind == "missing":
+                    receipt.pop("notices")
+                elif kind == "duplicate":
+                    receipt["notices"][1] = receipt["notices"][0]
+                elif kind == "rehash":
+                    receipt["notices"][0]["sha256"] = "0" * 64
+                elif kind == "missing-source":
+                    receipt["inputs"] = [row for row in receipt["inputs"]
+                                         if row["path"] != "core/crisplib/vendor/jsmn/jsmn.h"]
+                else:
+                    receipt["flags"].remove("-DCRISPLIB_LOGO_JSON=1")
+                self.write_member(package, path, json.dumps(receipt).encode())
+                self.invoke("verify", package, succeeds=False)
+        self.write_member(package, path, json.dumps(original).encode())
+        self.write_member(package, "licenses/JSMN-LICENSE.txt", b"rewritten notice")
         self.invoke("verify", package, succeeds=False)
 
     def test_manifest_cannot_add_inventory_or_claim_authentication(self):
