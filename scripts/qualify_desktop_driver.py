@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the POSIX logoc file driver and write its observations as JSON."""
+"""Exercise the native logoc file driver and write its observations as JSON."""
 
 import argparse
 import hashlib
@@ -7,9 +7,7 @@ import json
 import os
 from pathlib import Path
 import platform
-import resource
 import shutil
-import signal
 import subprocess
 import tempfile
 
@@ -25,12 +23,14 @@ def require(condition, message):
 
 def limit_output_size():
     # Let stdio report EFBIG to the driver so its real failed-write cleanup runs.
+    import resource
+    import signal
     signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
     resource.setrlimit(resource.RLIMIT_FSIZE, (1024, 1024))
 
 
 def qualify(compiler, work, report):
-    binary = work / "relocated compiler" / "logoc"
+    binary = work / "relocated compiler" / compiler.name
     binary.parent.mkdir()
     shutil.copy2(compiler, binary)
     require(sha256(binary) == report["compiler_sha256"], "relocated compiler differs")
@@ -38,18 +38,21 @@ def qualify(compiler, work, report):
     generated = work / "my program.c"
 
     def run(name, source, destination, status, diagnostic="", *, limited=False):
-        argv = [str(binary.relative_to(work)), source.name, "-o", destination.name]
-        observation = {"case": name, "argv": argv, "source_sha256": sha256(source)}
+        args = [source.name, "-o", destination.name]
+        before = set(p.name for p in work.iterdir())
+        observation = {"case": name, "argv": [str(binary.relative_to(work)), *args],
+                       "source_sha256": sha256(source)}
         report["runs"].append(observation)
         if limited:
             observation["file_size_limit_bytes"] = 1024
-        result = subprocess.run(argv, cwd=work, stdin=subprocess.DEVNULL,
+        result = subprocess.run([binary, *args], cwd=work, stdin=subprocess.DEVNULL,
                                 capture_output=True, timeout=30,
                                 preexec_fn=limit_output_size if limited else None)
         stderr = result.stderr.decode("utf-8", errors="replace")
         observation.update(status=result.returncode, stderr=stderr,
                            stdout=result.stdout.decode("utf-8", errors="replace"),
-                           temporary_files=sorted(p.name for p in work.glob("*.tmp.*")))
+                           temporary_files=sorted(p.name for p in work.iterdir()
+                                                  if p.name not in before and p != destination))
         if destination.is_file():
             observation["destination_sha256"] = sha256(destination)
         require(result.returncode == status, f"{name}: unexpected status {result.returncode}: {stderr}")
@@ -73,16 +76,25 @@ def qualify(compiler, work, report):
     os.link(original, hard)
     symbolic.symlink_to(original.name)
     source_hash = sha256(original)
-    for name, alias in (("same-file", original), ("hard-link", hard), ("symbolic-link", symbolic)):
+    aliases = [("same-file", original), ("hard-link", hard), ("symbolic-link", symbolic)]
+    if os.name == "nt":
+        aliases.append(("case-only-alias", original.with_name(original.name.upper())))
+    for name, alias in aliases:
         run(name, original, alias, 1, f"{alias.name}: output names the input file")
         require(alias.samefile(original) and sha256(original) == source_hash,
                 f"{name}: input or alias changed")
     require(symbolic.is_symlink(), "symbolic link was replaced")
 
     original.write_bytes(b"print 43\n")
-    run("failed-write", original, generated, 1,
-        f"{generated.name}: unable to write generated C", limited=True)
-    require(sha256(generated) == previous, "failed write replaced the prior C output")
+    if os.name == "nt":
+        # A normal Windows read handle denies delete sharing. Temporary output
+        # can be written beside it, but replacing this open destination fails.
+        with generated.open("rb"):
+            run("locked-replacement", original, generated, 1, generated.name)
+    else:
+        run("failed-write", original, generated, 1,
+            f"{generated.name}: unable to write generated C", limited=True)
+    require(sha256(generated) == previous, "failed compilation replaced the prior C output")
     run("successful-replacement", original, generated, 0)
     require(sha256(generated) != previous, "fresh program did not replace the prior C output")
 

@@ -893,8 +893,6 @@ LG_INLINE void lg_pen(LgRun *run, bool down)
 static int lg_console_read(void *ctx)
 {
     (void)ctx;
-    // A pipe reader must see the complete prompt before it sends an answer.
-    if (fflush(stdout) != 0) return LOGO_INPUT_ERROR;
     int ch = fgetc(stdin);
     if (ch == EOF) return ferror(stdin) ? LOGO_INPUT_ERROR : LOGO_INPUT_EOF;
     return ch;
@@ -904,7 +902,12 @@ static int lg_console_read(void *ctx)
 static bool lg_console_write(void *ctx, const char *data, size_t size)
 {
     (void)ctx;
-    return fwrite(data, 1, size, stdout) == size;
+    if (fwrite(data, 1, size, stdout) != size) return false;
+#ifdef LOGO_READWORD
+    // Flush complete PRINT lines even when stdout is a Windows byte pipe.
+    if (memchr(data, '\n', size)) return fflush(stdout) == 0;
+#endif
+    return true;
 }
 
 static void lg_console_error(void *ctx, const char *file, unsigned line, unsigned column, const char *message)
