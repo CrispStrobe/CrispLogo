@@ -39,6 +39,11 @@ compilers reproduced the Linux x86-64 reference C byte for byte and executed
 hello, a fractional drawing, a positioned failure and all four parcel replays.
 The remaining desktop targets are macOS Intel and Windows x64/ARM64.
 
+The [B119 qualification](docs/qualification/2026-12-05-deferred-negation.md)
+covers unary minus on user-defined reporters. Stored procedures now preserve
+the sign across calls, and both the C99 and compact C89 profiles accept the
+same source. The evaluator reuses the saved expression state.
+
 ## Delivery order
 
 | ID | Scoped item | Status / next acceptance |
