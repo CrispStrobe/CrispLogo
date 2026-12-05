@@ -174,6 +174,11 @@ static const Builtin builtins[] = {
     {"left", LC_LEFT, 1, true}, {"lt", LC_LEFT, 1, true},
     {"penup", LC_PENUP, 0, true}, {"pu", LC_PENUP, 0, true},
     {"pendown", LC_PENDOWN, 0, true}, {"pd", LC_PENDOWN, 0, true},
+    {"setpos", LC_SETPOS, 1, true},
+    {"setpencolor", LC_SETPC, 1, true}, {"setpc", LC_SETPC, 1, true},
+    {"setbackground", LC_SETBG, 1, true}, {"setbg", LC_SETBG, 1, true},
+    {"fullscreen", LC_FULLSCREEN, 0, true}, {"fs", LC_FULLSCREEN, 0, true},
+    {"window", LC_WINDOW, 0, true}, {"wrap", LC_WRAP, 0, true},
     {"clearscreen", LC_CLEARSCREEN, 0, true}, {"cs", LC_CLEARSCREEN, 0, true},
     {"hideturtle", LC_HIDETURTLE, 0, true}, {"ht", LC_HIDETURTLE, 0, true},
     {"showturtle", LC_SHOWTURTLE, 0, true}, {"st", LC_SHOWTURTLE, 0, true}
@@ -228,7 +233,8 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
     bool diagnostic_spelling = op == LC_COUNT || op == LC_EMPTY_P || op == LC_ITEM ||
                                op == LC_IF || op == LC_IFELSE || op == LC_NOT ||
                                op == LC_LOWERCASE || op == LC_MEMBER_P ||
-                               op == LC_RANDOM || op == LC_RERANDOM;
+                               op == LC_RANDOM || op == LC_RERANDOM || op == LC_SETPOS ||
+                               op == LC_SETPC || op == LC_SETBG;
     copy_text(p, token, 0, !diagnostic_spelling, node->text);
     advance(p);
     if ((op == LC_STOP || op == LC_OUTPUT) && p->proc < 0)

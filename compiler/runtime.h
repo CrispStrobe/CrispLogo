@@ -28,12 +28,17 @@
 #endif
 
 #define LOGO_TURTLE_HAS_CLEAR 1
+#define LOGO_TURTLE_HAS_PALETTE 1
 
-typedef enum { LOGO_LINE, LOGO_POSE, LOGO_CLEAR } LogoTurtleKind;
+typedef enum {
+    LOGO_LINE, LOGO_POSE, LOGO_CLEAR, LOGO_FULLSCREEN, LOGO_WINDOW,
+    LOGO_WRAP, LOGO_PEN_COLOUR, LOGO_BACKGROUND
+} LogoTurtleKind;
 typedef struct {
     LogoTurtleKind kind;
     float x1, y1, x2, y2, heading;
     bool pen_down, visible;
+    uint8_t pen_colour, bg_colour;
 } LogoTurtleEvent;
 
 enum { LOGO_INPUT_EOF = -1, LOGO_INPUT_ERROR = -2, LOGO_INPUT_STOP = -3 };
@@ -104,7 +109,8 @@ typedef struct {
     const char *procedure;
     unsigned line, column;
     float x, y, heading;
-    bool pen_down, visible;
+    bool pen_down, visible, wrap;
+    uint8_t pen_colour, bg_colour;
 #ifdef LOGO_COMPUTED_LISTS
     LgHeapBlock *heap;
     size_t heap_bytes;
@@ -749,22 +755,68 @@ LG_INLINE void lg_require_turtle(LgRun *run)
 
 LG_INLINE void lg_turtle_event(LgRun *run, LogoTurtleKind kind, float x2, float y2)
 {
-    LogoTurtleEvent event = { kind, run->x, run->y, x2, y2, run->heading, run->pen_down, run->visible };
+    LogoTurtleEvent event = { kind, run->x, run->y, x2, y2, run->heading,
+                              run->pen_down, run->visible, run->pen_colour, run->bg_colour };
     if (!run->host->turtle(run->host->context, &event)) lg_fail(run, "Turtle host rejected event");
 }
 
-LG_INLINE void lg_move(LgRun *run, float distance)
+LG_INLINE void lg_position(LgRun *run, float x, float y)
 {
     lg_require_turtle(run);
-    float radians = run->heading * (3.14159265358979323846f / 180.0f);
-    float x = run->x + sinf(radians) * distance;
-    float y = run->y + cosf(radians) * distance;
+    if (run->wrap) lg_fail(run, "Movement in WRAP mode is outside the compiled turtle profile");
     if (!isfinite(x) || !isfinite(y) || fabsf(x) > 1e9f || fabsf(y) > 1e9f)
         lg_fail(run, "Turtle out of bounds");
     if (run->pen_down) lg_turtle_event(run, LOGO_LINE, x, y);
     run->x = x;
     run->y = y;
     lg_turtle_event(run, LOGO_POSE, x, y);
+}
+
+LG_INLINE void lg_move(LgRun *run, float distance)
+{
+    // Keep the unwrapped heading in pose callbacks. Reducing the bearing
+    // before its radians conversion avoids drift on many successive turns.
+    float radians = fmodf(run->heading, 360.0f) * (3.14159265358979323846f / 180.0f);
+    lg_position(run, run->x + sinf(radians) * distance, run->y + cosf(radians) * distance);
+}
+
+LG_INLINE void lg_setpos(LgRun *run, const char *op, LgValue value)
+{
+    char buf[LG_TEXT_CAPACITY];
+    if (value.kind != LG_LIST)
+        lg_fail(run, "%s doesn't like %s as input", op, lg_text(value, buf));
+    // The interpreter consumes the first two coordinates and ignores a tail.
+    float coord[2];
+    for (int i = 0; i < 2; ++i) {
+        LgValue item = value.as.list[i];
+        if (item.kind == LG_NO_OUTPUT) lg_fail(run, "Too few items in %s", lg_text(value, buf));
+        if (!lg_as_number(run, item, &coord[i]))
+            lg_fail(run, "%s doesn't like %s as input", op, lg_text(value, buf));
+    }
+    lg_position(run, coord[0], coord[1]);
+}
+
+LG_INLINE void lg_colour(LgRun *run, const char *op, LgValue value, bool background)
+{
+    float n = lg_numeric(run, op, value);
+    // SETBG checks before casting. SETPC narrows via uint16_t then uint8_t.
+    if (!isfinite(n) || (background ? n < 0.0f || n > 254.0f : n <= -1.0f || n >= 65536.0f)) {
+        char buf[LG_TEXT_CAPACITY];
+        lg_fail(run, "%s doesn't like %s as input", op, lg_text(value, buf));
+    }
+    lg_require_turtle(run);
+    uint8_t index = (uint8_t)(uint16_t)n;
+    if (background) run->bg_colour = index;
+    else run->pen_colour = index;
+    lg_turtle_event(run, background ? LOGO_BACKGROUND : LOGO_PEN_COLOUR, run->x, run->y);
+}
+
+LG_INLINE void lg_mode(LgRun *run, LogoTurtleKind mode)
+{
+    lg_require_turtle(run);
+    if (mode == LOGO_WINDOW) run->wrap = false;
+    if (mode == LOGO_WRAP) run->wrap = true;
+    lg_turtle_event(run, mode, run->x, run->y);
 }
 
 LG_INLINE void lg_turn(LgRun *run, float angle)

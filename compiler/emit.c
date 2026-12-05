@@ -311,6 +311,16 @@ static void statements(Emitter *e, int first, int loop)
                 fprintf(e->out, ", value%d));\n", a);
                 break;
             }
+            case LC_SETPOS: case LC_SETPC: case LC_SETBG:
+                indent(e);
+                fputs(n->op == LC_SETPOS ? "lg_setpos(run, " : "lg_colour(run, ", e->out);
+                string_literal(e->out, n->text);
+                if (n->op == LC_SETPOS) fprintf(e->out, ", value%d);\n", a);
+                else fprintf(e->out, ", value%d, %s);\n", a, n->op == LC_SETBG ? "true" : "false");
+                break;
+            case LC_FULLSCREEN: line(e, "lg_mode(run, LOGO_FULLSCREEN);"); break;
+            case LC_WINDOW: line(e, "lg_mode(run, LOGO_WINDOW);"); break;
+            case LC_WRAP: line(e, "lg_mode(run, LOGO_WRAP);"); break;
             case LC_PENDOWN: line(e, "lg_pen(run, true);"); break;
             case LC_PENUP: line(e, "lg_pen(run, false);"); break;
             case LC_CLEARSCREEN: line(e, "lg_clearscreen(run);"); break;
@@ -448,7 +458,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
     indent(&e);
     fputs("LgRun state = { .host = host, .file = ", out);
     string_literal(out, filename);
-    fputs(", .line = 1, .column = 1, .pen_down = true, .visible = true };\n", out);
+    fputs(", .line = 1, .column = 1, .pen_down = true, .visible = true, .pen_colour = 254, .bg_colour = 255 };\n", out);
     line(&e, "LgRun *run = &state;");
     // Every global cell originates at a literal MAKE or LOCAL site. The
     // static site count bounds the workspace even across repeated calls.
