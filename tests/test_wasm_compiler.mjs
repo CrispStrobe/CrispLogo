@@ -13,16 +13,18 @@ const {compileLogo} = await import(pathToFileURL(join(wasmDir, 'compile-logo.mjs
 
 for (const [profile, filename, fixture] of [
     ['c89', 'compact-console.lgo', 'fixtures/compiler/compact-console.lgo'],
-    ['c99', 'square.lgo', '../web/examples/square.lgo']
+    ['c99', 'square.lgo', '../web/examples/square.lgo'],
+    ['js', 'semantics.lgo', 'fixtures/compiler/semantics.lgo']
 ]) {
-    test(`${profile} worker and native compiler emit identical C`, async t => {
+    test(`${profile} worker and native compiler emit identical source`, async t => {
         const work = await mkdtemp(join(tmpdir(), 'logo-compiler-test-'));
         t.after(() => rm(work, {recursive: true, force: true}));
         const source = new URL(fixture, import.meta.url);
         await copyFile(source, join(work, filename));
-        execFileSync(nativeCompiler, ['--target', profile, filename, '-o', 'program.c'], {cwd: work});
-        const generatedC = await compileLogo(await readFile(source, 'utf8'), {profile, filename});
-        assert.equal(generatedC, await readFile(join(work, 'program.c'), 'utf8'));
+        const output = profile === 'js' ? 'program.mjs' : 'program.c';
+        execFileSync(nativeCompiler, ['--target', profile, filename, '-o', output], {cwd: work});
+        const generated = await compileLogo(await readFile(source, 'utf8'), {profile, filename});
+        assert.equal(generated, await readFile(join(work, output), 'utf8'));
     });
 }
 

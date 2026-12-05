@@ -3,7 +3,7 @@
 const MAX_SOURCE_BYTES = 1024 * 1024;
 const WORKER_URL = new URL('./compiler-worker.mjs', import.meta.url);
 
-/** Compile one Logo file in an isolated worker and return its generated C. */
+/** Compile one Logo file in an isolated worker and return the standalone source for the requested profile. */
 export async function compileLogo(source, {
     profile = 'c99', filename = 'editor.lgo', signal, timeoutMs = 10000
 } = {}) {
@@ -11,7 +11,7 @@ export async function compileLogo(source, {
     if (source.length > MAX_SOURCE_BYTES || new TextEncoder().encode(source).length > MAX_SOURCE_BYTES) {
         throw new RangeError('Logo source exceeds 1 MiB');
     }
-    if (profile !== 'c89' && profile !== 'c99') throw new RangeError('Choose c89 or c99');
+    if (!['c89', 'c99', 'js'].includes(profile)) throw new RangeError('Choose c89, c99 or js');
     if (typeof filename !== 'string' || !/^[a-z0-9_-][a-z0-9_.-]{0,119}\.lgo$/i.test(filename)) {
         throw new TypeError('Provide a Logo filename ending in .lgo');
     }
@@ -43,7 +43,7 @@ export async function compileLogo(source, {
         };
         const abort = () => finish(abortError());
         const receive = result => {
-            if (typeof result?.generatedC === 'string') finish(null, result.generatedC);
+            if (typeof result?.source === 'string') finish(null, result.source);
             else finish(new Error(result?.error || 'Invalid Logo compiler response'));
         };
         const fail = error => finish(new Error(error?.message || 'Logo compiler worker failed'));
