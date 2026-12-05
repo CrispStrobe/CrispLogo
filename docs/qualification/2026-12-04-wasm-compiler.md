@@ -1,5 +1,24 @@
 # Worker-hosted Logo compiler and retro execution
 
+## Browser and retro qualification with the stars compiler
+
+[Worker revision `74a2229`](https://github.com/CrispStrobe/pico-logo/commit/74a222901eef4aec5337b0b449fb54be9d1d203e)
+includes the merged [stars implementation and drawing qualification](2026-12-05-compiled-stars.md).
+A Linux build with pinned Emscripten 4.0.23 produced a 460,900-byte compiler
+Wasm module with SHA-256 `38d199c4ca60f5d794457fc482f9de05ab4042b9cc6da44727bae304aa65d314`.
+
+The browser test now compiles the reviewed `samples/stars` with
+`(rerandom 42)` and `stars` appended. Chromium, Firefox and WebKit each
+produced the exact C99 bytes of the native compiler, SHA-256
+`3d968e8531fd4b32fd57f51b3a58b52e189f963b4218ff97feac6644dc0d600b`.
+The compact console and C99 square comparisons, authored diagnostic and
+CSP denial checks also passed in each engine. The 12-case Node worker and
+retro replay passed again on the updated compiler, including Linux/i386
+boot and execution under QEMU with the pinned kernel.
+
+[Three browser records](receipts/2026-12-05-worker-compiler/post-stars-browsers.json) ·
+[Worker and retro transcript](receipts/2026-12-05-worker-compiler/post-stars-retro.txt)
+
 ## Browser and retro qualification after the compact runtime change
 
 [Revision `9bca14a`](https://github.com/CrispStrobe/pico-logo/commit/9bca14ab8fea27301e09a4e4e455c93ce3eecfeb)
