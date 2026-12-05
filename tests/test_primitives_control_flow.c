@@ -28,6 +28,35 @@ void test_repeat(void)
     TEST_ASSERT_EQUAL_STRING("1\n1\n1\n", output_buffer);
 }
 
+// B93: each top-level command reparses its literal body. Once its words
+// are interned, repeating the same command must not consume an arena cell.
+void test_top_level_repeat_reuses_body_cells(void)
+{
+    const char *line = "repeat 3 [ignore 42]";
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string(line).status);
+    size_t before = mem_free_nodes();
+    for (int i = 0; i < 64; i++)
+    {
+        TEST_ASSERT_EQUAL(RESULT_NONE, run_string(line).status);
+    }
+    TEST_ASSERT_EQUAL(before, mem_free_nodes());
+}
+
+void test_top_level_repeat_preserves_shared_lists(void)
+{
+    TEST_ASSERT_EQUAL(RESULT_NONE,
+        run_string("repeat 1 [make \"saved [alpha [beta gamma]]]").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE,
+        run_string("make \"body [print first :saved]").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("repeat 1 :body").status);
+    // Reuse temporary cells, then read both the escaped nested list and
+    // the caller-owned instruction list again from the same workspace.
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("repeat 3 [ignore 42]").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("repeat 1 :body").status);
+    TEST_ASSERT_EQUAL(RESULT_NONE, run_string("show :saved").status);
+    TEST_ASSERT_EQUAL_STRING("alpha\nalpha\n[alpha [beta gamma]]\n", output_buffer);
+}
+
 void test_repcount_basic(void)
 {
     // repcount should output current repeat iteration (1-based)
@@ -773,6 +802,8 @@ int main(void)
     UNITY_BEGIN();
 
     RUN_TEST(test_repeat);
+    RUN_TEST(test_top_level_repeat_reuses_body_cells);
+    RUN_TEST(test_top_level_repeat_preserves_shared_lists);
     RUN_TEST(test_repcount_basic);
     RUN_TEST(test_repcount_no_repeat);
     RUN_TEST(test_repcount_nested);
