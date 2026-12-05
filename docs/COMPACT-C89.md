@@ -54,6 +54,24 @@ memory layout. For a new program, allow for its deepest call path, expression
 temporaries and errors, then measure the exact image on the intended target.
 [ACK SDK, stack measurements and replay](qualification/2026-12-04-cpm-stack.md).
 
+## Build for 16-bit DOS
+
+Set `LOGOC` to the absolute path of the native compiler and `ACKDIR` to
+the unpacked ACK SDK. From a directory containing a copy of the
+[console example](../tests/fixtures/compiler/compact-console.lgo), run the
+two commands below. For your own program, substitute its Logo filename.
+The compiler embeds that filename in runtime diagnostics.
+
+```sh
+"$LOGOC" --target c89 compact-console.lgo -o lesson.c
+"$ACKDIR/bin/ack" -mmsdos86 -o lesson.com lesson.c
+```
+
+Copy `lesson.com` to your DOS drive and run `LESSON`. It prints the five
+lines shown above. Both this fixture and the range-error fixture ran with the
+8086, 80186 and 286 CPU settings of DOSBox-X. [Pinned SDK, image sizes,
+exact output and replay](qualification/2026-12-05-compact-dos.md).
+
 ## Values and operations
 
 | Logo source | Compact behavior |

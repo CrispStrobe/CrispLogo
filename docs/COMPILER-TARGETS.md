@@ -171,8 +171,8 @@ and target section map.
   the success and failure fixtures. Capture the expected CRLF bytes,
   distinct application result markers and a return to the command processor
   or verified guest termination within a timeout. CP/M has no guest process
-  exit code. Record the image hash, map, loaded size and headroom. DOS
-  `msdos86` needs its own guest termination word. A `pc86` boot image needs
+  exit code. Record the image hash, map, loaded size and headroom. CL12.6 records
+  the DOS `msdos86` guest termination word below. A `pc86` boot image needs
   its boot/halt framing. Each is a separate follow-up.
 
 - [x] **CL12.5 — Bound the CP/M stack for more demanding programs.** A
@@ -184,17 +184,16 @@ and target section map.
   is specific to those programs and inputs.
   [Measurements, maps and replay](qualification/2026-12-04-cpm-stack.md).
 
-- [ ] **CL12.6 — Run compact Logo programs under MS-DOS.** Compile the
-  existing console and range-error fixtures to C89 and ACK EM22. Link each
-  module with the explicit C startup for `msdos86`. **Done when** an
-  independently flattened section map reproduces each raw DOS COM image
-  and both images run in a pinned DOS emulator. Require the guest's normal
-  termination word (exit codes 0 and 1) and compare stdout and stderr
-  separately, including CRLF and the Logo error at line 4, column 7.
-  [PR #32](https://github.com/CrispStrobe/CrispLogo/pull/32) already checks
-  the Brickwright DOS screen and exit code for browser-generated programs.
-  Record the compiler, launcher, emulator, image hashes and section sizes,
-  and give a command for building a learner's own console program.
+- [x] **CL12.6 — Run compact Logo programs under MS-DOS.** The native
+  compiler and pinned ACK SDK produce two raw COM programs. The documented
+  direct build and the explicit EM22 link produced identical image hashes,
+  which also matched the flattened section maps. DOSBox-X ran both images
+  with its 8086, 80186 and 286 settings. All six runs matched separate
+  stdout/stderr bytes, CRLF and the normal guest exit code (0 or 1).
+  [DOS qualification and replay](qualification/2026-12-05-compact-dos.md)
+  · [Build your own console program](COMPACT-C89.md#build-for-16-bit-dos).
+  [PR #32](https://github.com/CrispStrobe/CrispLogo/pull/32) covers the
+  browser compiler and Brickwright DOS screen separately.
 
 Open a direct Logo-to-EM pilot only if the C89 results identify a specific
 size, stack, speed or diagnostic shortfall. Write down the budget and compare
