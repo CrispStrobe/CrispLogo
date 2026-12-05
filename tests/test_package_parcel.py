@@ -76,6 +76,8 @@ class ParcelPackageTests(unittest.TestCase):
             self.assertEqual(set(files), expected - {"manifest.json"})
             for name, record in files.items():
                 data = bundle.read(name)
+                mode = stat.S_IMODE(bundle.getinfo(name).external_attr >> 16)
+                self.assertEqual(record["mode"], format(mode, "04o"), name)
                 self.assertEqual(record["size"], len(data), name)
                 self.assertEqual(record["sha256"], hashlib.sha256(data).hexdigest(), name)
 
@@ -121,6 +123,19 @@ class ParcelPackageTests(unittest.TestCase):
                     if mutation == "extra":
                         dst.writestr("unlisted.lgo", b"print 42\n")
                 self.invoke("verify", changed, succeeds=False)
+
+    def test_valid_build_preserves_existing_output_including_its_runtime(self):
+        runtime = self.directory / "qualified-host.tar.gz"
+        copy = RUNTIME.read_bytes()
+        runtime.write_bytes(copy)
+        existing = self.directory / "notes.zip"
+        existing.write_bytes(b"keep this file")
+        for output in (existing, runtime):
+            with self.subTest(output=output.name):
+                original = output.read_bytes()
+                self.invoke("build", "--runtime", runtime, "--output", output, succeeds=False)
+                self.assertEqual(output.read_bytes(), original)
+                self.assertEqual(runtime.read_bytes(), copy)
 
     def test_rejects_tampered_runtime_and_preserves_existing_output(self):
         changed = self.directory / "modified-runtime.tar.gz"

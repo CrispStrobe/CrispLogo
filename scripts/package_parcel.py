@@ -70,7 +70,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     build = commands.add_parser("build")
     build.add_argument("--runtime", type=Path, required=True, help="qualified Linux host .tar.gz")
-    build.add_argument("--output", type=Path, required=True)
+    build.add_argument("--output", type=Path, required=True, help="new ZIP path")
     verify = commands.add_parser("verify")
     verify.add_argument("archive", type=Path)
     args = parser.parse_args()
@@ -85,7 +85,7 @@ def main():
                 staged = Path(temporary) / "parcel.zip"
                 staged.write_bytes(data)
                 staged.chmod(0o644)
-                os.replace(staged, args.output)
+                os.link(staged, args.output)
     except (OSError, ValueError, tarfile.TarError, zipfile.BadZipFile, KeyError) as error:
         parser.exit(1, f"package_parcel: {error}\n")
     print(f"Parcel Linux x86-64 ZIP sha256 {BUNDLE_SHA}")
