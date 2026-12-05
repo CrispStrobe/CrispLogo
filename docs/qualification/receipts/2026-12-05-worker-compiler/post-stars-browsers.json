@@ -1,0 +1,29 @@
+[
+  {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "c89Sha256": "44bc8912de5436142e13e244407b0f4c618911dd2662180699042c9707d30b08",
+    "c99Sha256": "caab48e20cfb0e40fb57bd825a35ec5f18c5e1dc73a0d3688a26213c8f2256f6",
+    "starsC99Sha256": "3d968e8531fd4b32fd57f51b3a58b52e189f963b4218ff97feac6644dc0d600b",
+    "authoredDiagnostic": "edit.lgo:2:1: unsupported or unknown procedure (unknown_command)",
+    "blockedWithoutWasmPermission": true
+  },
+  {
+    "engine": "firefox",
+    "version": "153.0",
+    "c89Sha256": "44bc8912de5436142e13e244407b0f4c618911dd2662180699042c9707d30b08",
+    "c99Sha256": "caab48e20cfb0e40fb57bd825a35ec5f18c5e1dc73a0d3688a26213c8f2256f6",
+    "starsC99Sha256": "3d968e8531fd4b32fd57f51b3a58b52e189f963b4218ff97feac6644dc0d600b",
+    "authoredDiagnostic": "edit.lgo:2:1: unsupported or unknown procedure (unknown_command)",
+    "blockedWithoutWasmPermission": true
+  },
+  {
+    "engine": "webkit",
+    "version": "26.5",
+    "c89Sha256": "44bc8912de5436142e13e244407b0f4c618911dd2662180699042c9707d30b08",
+    "c99Sha256": "caab48e20cfb0e40fb57bd825a35ec5f18c5e1dc73a0d3688a26213c8f2256f6",
+    "starsC99Sha256": "3d968e8531fd4b32fd57f51b3a58b52e189f963b4218ff97feac6644dc0d600b",
+    "authoredDiagnostic": "edit.lgo:2:1: unsupported or unknown procedure (unknown_command)",
+    "blockedWithoutWasmPermission": true
+  }
+]

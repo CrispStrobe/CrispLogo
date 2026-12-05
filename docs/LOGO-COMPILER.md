@@ -71,6 +71,69 @@ Windows file driver, runs the applications from paths containing spaces, and
 compares the Windows-generated C with the Linux reference. Its reports
 include the PE architecture, imported DLLs and output from each replay.
 
+## Compile from a WebAssembly worker
+
+Build the native compiler for comparison, then build `logoc` with the
+Emscripten toolchain. This compiler runs separately from the interpreter and
+the C program it generates.
+
+```sh
+cmake --preset host
+cmake --build --preset host --target logoc
+emcmake cmake -S . -B build-logoc-wasm -G Ninja \
+  -DBUILD_FOR_HOST=ON -DLOGO_BUILD_WASM_COMPILER=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build-logoc-wasm --target logoc
+node --test tests/test_wasm_compiler.mjs
+```
+
+The standalone browser qualification builds this compiler with the repository’s
+pinned Emscripten 4.0.23. To check a browser locally with Playwright installed,
+run `node tests/test_browser_compiler.mjs --engine firefox` from the same
+directory as the build commands. The check serves the four compiler files from
+loopback, compares the compact console, square and seeded stars against native
+`logoc`, and verifies the
+source position of a bad edit. It also repeats compilation with WebAssembly
+explicitly denied by the response policy.
+
+Keep `compile-logo.mjs`, `compiler-worker.mjs`, `logoc.mjs` and `logoc.wasm`
+together. Serve them from the application origin for web use. A caller in
+Node can import the same module directly from the build directory.
+
+```js
+import {compileLogo} from './build-logoc-wasm/compile-logo.mjs';
+
+const generatedC = await compileLogo('print sum 40 2\n', {
+    profile: 'c89',
+    filename: 'lesson.lgo'
+});
+```
+
+`compileLogo` returns the generated C as text. It accepts `c89` or `c99`
+(the default), a Logo filename for diagnostics, a deadline and an optional
+`AbortSignal`. It creates a fresh worker and private in-memory filesystem per
+call. Cancellation or timeout terminates that worker. The compiler accepts
+up to 1 MiB of UTF-8 source and has 32 MiB of fixed linear memory. Build and
+run the returned C with the chosen target toolchain.
+
+For an offline end-to-end check with a Brickwright checkout and its locked
+dependencies, run the console fixture through Brickwright's pinned ACK
+WebAssembly compiler and guest runtimes:
+
+```sh
+BRICKWRIGHT_TREE=/path/to/brickwright node --test tests/test_retro_wasm_pipeline.mjs
+```
+
+This qualification checks exact output under 8080 and Z80 CP/M, the 8086
+DOS bench, a BIOS-booted 8086 floppy, and EM22 and EM44. The DOS negative
+case checks the preceding output, authored source location and status.
+Set `LOGOC_LINUX386_KERNEL` to the verified Debian kernel listed in the
+[qualification record](qualification/2026-12-04-wasm-compiler.md) to also
+boot and check the Linux/i386 ELF in `qemu-system-i386`.
+The retro checks exercise Node workers and Brickwright’s execution modules.
+The browser test above checks the compiler worker’s content security policy.
+Brickwright Code and Controller integration and a redistributable compiler
+package with pinned build inputs and notices still require qualification.
+
 ## Language accepted by the native pilot
 
 | Area | Admitted behavior |

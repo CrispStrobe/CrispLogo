@@ -30,7 +30,9 @@ CL11.4 next requires physical Pico 2 runs of Parcel and Square. The [compact C89
 covers Linux, full ACK EM44/EM22, Linux i386 under QEMU and two CP/M-80
 applications. The [CP/M stack measurements](docs/qualification/2026-12-04-cpm-stack.md)
 cover six console, recursion and expression programs at a 2,048-byte reservation. CL00.1 tracks the linked inputs and notices of a distributable
-build. CL10.1–2 cover static JavaScript and local browser compilation.
+build. The [worker compiler](docs/qualification/2026-12-04-wasm-compiler.md)
+now emits C89 and C99 locally in Chromium, Firefox and WebKit. CL10.1–2
+track static JavaScript generation and browser export of the resulting ES module.
 
 [#24](https://github.com/CrispStrobe/pico-logo/pull/24) and
 [#25](https://github.com/CrispStrobe/pico-logo/pull/25) are merged. The

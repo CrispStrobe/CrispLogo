@@ -1,0 +1,42 @@
+{
+  "source_commit": "f829b054b233befe0178ba4b28034e5b5f91d5fe",
+  "source_tree": "66e4137f8d8770bbcc79671a96bffe6000edc7cf",
+  "emscripten": "4.0.23",
+  "compiler_wasm_bytes": 464850,
+  "compiler_wasm_sha256": "94f303395b89de4a510a3f6432adbe0624eac90d99c231d7c121c81036f746a0",
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "c89Sha256": "44bc8912de5436142e13e244407b0f4c618911dd2662180699042c9707d30b08",
+      "c99Sha256": "ee1822f74ae75988103b09647d879aa0fd9b7fa17527423e96857d212fea4a0d",
+      "starsC99Sha256": "7e925a3d127dee0aa1ac8b1a236c603de38724fbf4343a33a1bc78caaad6d00b",
+      "authoredDiagnostic": "edit.lgo:2:1: unsupported or unknown procedure (unknown_command)",
+      "blockedWithoutWasmPermission": true
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "c89Sha256": "44bc8912de5436142e13e244407b0f4c618911dd2662180699042c9707d30b08",
+      "c99Sha256": "ee1822f74ae75988103b09647d879aa0fd9b7fa17527423e96857d212fea4a0d",
+      "starsC99Sha256": "7e925a3d127dee0aa1ac8b1a236c603de38724fbf4343a33a1bc78caaad6d00b",
+      "authoredDiagnostic": "edit.lgo:2:1: unsupported or unknown procedure (unknown_command)",
+      "blockedWithoutWasmPermission": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "c89Sha256": "44bc8912de5436142e13e244407b0f4c618911dd2662180699042c9707d30b08",
+      "c99Sha256": "ee1822f74ae75988103b09647d879aa0fd9b7fa17527423e96857d212fea4a0d",
+      "starsC99Sha256": "7e925a3d127dee0aa1ac8b1a236c603de38724fbf4343a33a1bc78caaad6d00b",
+      "authoredDiagnostic": "edit.lgo:2:1: unsupported or unknown procedure (unknown_command)",
+      "blockedWithoutWasmPermission": true
+    }
+  ],
+  "worker_and_retro_tests": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  "linux_i386_elf_sha256": "ca34a80a0bf4d962c9fec7d9733c40ad236b1d384eea6e15d3d650acb454add8"
+}
