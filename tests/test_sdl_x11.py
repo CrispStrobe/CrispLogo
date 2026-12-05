@@ -39,7 +39,8 @@ def verify(prefix):
             directory = Path(work)
             source = directory / "drawing.lgo"
             source.write_text(square + 'rt 90 pu fd 100 pd fd 10\nmake "remember 17\n'
-                              'print "reply\nprint rw\nprint "again\nprint rw\nprint "stale\n')
+                              'print "reply\nprint rw\nsetpalette 1 [0 0 255]\nsetbg 1\n'
+                              'print "again\nprint rw\nprint "stale\n')
             out, err = directory / "output", directory / "errors"
             with out.open("wb") as stdout, err.open("wb") as stderr:
                 app = subprocess.Popen([binary, source.name], cwd=directory, stdin=subprocess.DEVNULL,
@@ -88,6 +89,17 @@ def verify(prefix):
                     key(name)
                 wait_for(lambda: b"blue\nagain\n" in out.read_bytes(), "typed reply")
 
+                # Widen the window without changing its height. The square must keep
+                # 80-pixel sides and both margins must follow the selected background.
+                window.configure(width=800, height=480)
+                server.sync()
+                geometry = window.get_geometry()
+                assert (geometry.width, geometry.height) == (800, 480)
+                blue = server.screen().default_colormap.alloc_named_color("blue").pixel
+                wait_for(lambda: all(pixel(*p) == white for p in ink)
+                         and all(pixel(*p) == blue for p in [(-365, 0), (365, 0), (40, 40)]),
+                         "undistorted square and background after resize")
+
                 # Reload while the first program is waiting for another answer.
                 source.write_text('ht\nprint name? "remember\nprint "running\nforever []\nprint "stale\n')
                 key("F5")
@@ -103,7 +115,7 @@ def verify(prefix):
                 app.wait()
     finally:
         server.close()
-    print("Relocated logo-sdl passed X11 window pixels, XTEST keyboard input, F5 and busy quit.")
+    print("Relocated logo-sdl passed X11 drawing and resize, XTEST keyboard input, F5 and busy quit.")
 
 
 if __name__ == "__main__":

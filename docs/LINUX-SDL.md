@@ -28,7 +28,7 @@ An uncaught Logo error goes to the terminal with the source filename and line. Y
 
 ## Drawing profile
 
-The Linux adapter draws a single turtle. Coordinates are centered, positive Y points up, and heading zero points north. The default pen is white on black. `WINDOW` clips the visible stroke while keeping the off-screen position. The window can be resized to scale the original drawing. Movement, turns, arcs, pen modes and width, indexed colours, mutable palette entries, clear, and turtle visibility use interpreter commands. Turtle operations outside this profile, including `WRAP`, `FENCE` and `STAMP`, give a source-positioned device diagnostic. Mouse interaction and audio are future desktop work.
+The Linux adapter draws a single turtle. Coordinates are centered, positive Y points up, and heading zero points north. The default pen is white on black. `WINDOW` clips the visible stroke while keeping the off-screen position. Resizing scales the drawing equally along both axes and centers it. The margins take the current background colour. Movement, turns, arcs, pen modes and width, indexed colours, mutable palette entries, clear, and turtle visibility use interpreter commands. Turtle operations outside this profile, including `WRAP`, `FENCE` and `STAMP`, give a source-positioned device diagnostic. Mouse interaction and audio are future desktop work.
 
 The Linux host CI job publishes the tested installation as `crisplogo-sdl-linux-x86_64.tar.gz`. Extract it and run `bin/logo-sdl share/crisplogo-sdl/examples/square.lgo` from the extracted directory. The installation contains the executable, the editable square and five notices. They cover Pico Logo, the Tailwind palette, PCG, littlefs and SDL2. The system supplies the SDL2 shared library (2.0.5 or later) and its display backend. The SDL notice is from the [SDL 2.32.4 source release](https://github.com/libsdl-org/SDL/blob/release-2.32.4/LICENSE.txt).
 
@@ -42,7 +42,7 @@ cmake --build --preset=tests
 ctest --preset=tests --output-on-failure
 ```
 
-The separate X11 replay launches the installed executable by path, inspects its X11 pixels and sends keys through XTEST. It checks each edge of the installed square, a separate stroke and the blank pen-up gap. It types a reply, reloads during the second pending read, verifies the old drawing and variables were cleared, and quits the edited program inside `FOREVER []`.
+The separate X11 replay launches the installed executable by path, inspects its X11 pixels and sends keys through XTEST. It checks each edge of the installed square, a separate stroke and the blank pen-up gap. It types a reply, widens the window to 800 × 480 and checks the square and background margins. It reloads during the second pending read, verifies the old drawing and variables were cleared, and quits the edited program inside `FOREVER []`.
 
 On Debian or Ubuntu with `xvfb`, `xauth` and `python3-xlib` installed, run from the repository root:
 
@@ -53,4 +53,4 @@ mv "$stage/original" "$stage/moved desktop"
 xvfb-run -a /usr/bin/python3 tests/test_sdl_x11.py "$stage/moved desktop"
 ```
 
-On Linux x86-64, the [implementation checkpoint](https://github.com/CrispStrobe/CrispLogo/commit/1736587b769cc1cbb724308cd0ce2e853c57d5aa) passed all 86 CTest targets, 61 text-host CLI tests and four REPL golden fixtures. The eight SDL regression cases passed on 20 consecutive runs. The relocated executable passed the X11 replay three times with GCC 14.2.0, SDL 2.32.4 and a 24-bit Xorg 1.21.1.16 virtual display. [SDL regressions](../tests/test_sdl_host.py) · [Installed executable replay](../tests/test_sdl_x11.py)
+On Linux x86-64, all 86 CTest targets, 61 text-host CLI tests and four REPL golden fixtures passed. The eight SDL regression cases passed on 20 consecutive runs. The freshly extracted executable passed the X11 replay, including the 800 × 480 resize, three times with GCC 14.2.0, SDL 2.32.4 and a 24-bit Xorg 1.21.1.16 virtual display. [SDL regressions](../tests/test_sdl_host.py) · [Installed executable replay](../tests/test_sdl_x11.py)

@@ -197,13 +197,34 @@ static bool draw_cursor(void)
     return true;
 }
 
+static bool blit_frame(SDL_Surface *output)
+{
+    SDL_Rect view = {0, 0, output->w, output->h};
+    int64_t scaled_height = (int64_t)output->w * frame->h;
+    int64_t scaled_width = (int64_t)output->h * frame->w;
+    if (scaled_height > scaled_width)
+        view.w = (int)SDL_max(1, (scaled_width + frame->h / 2) / frame->h);
+    else if (scaled_height < scaled_width)
+        view.h = (int)SDL_max(1, (scaled_height + frame->w / 2) / frame->w);
+
+    if (view.w != output->w || view.h != output->h)
+    {
+        view.x = (output->w - view.w) / 2;
+        view.y = (output->h - view.h) / 2;
+        SDL_Color bg = canvas->format->palette->colors[255];
+        if (SDL_FillRect(output, NULL, SDL_MapRGB(output->format, bg.r, bg.g, bg.b)) < 0)
+            return false;
+    }
+    return SDL_BlitScaled(frame, NULL, output, &view) == 0;
+}
+
 bool logo_sdl_turtle_present(void)
 {
     if (!dirty)
         return true;
     SDL_Surface *output = SDL_GetWindowSurface(window);
     if (!output || SDL_BlitSurface(canvas, NULL, frame, NULL) < 0 || !draw_cursor() ||
-        SDL_BlitScaled(frame, NULL, output, NULL) < 0 || SDL_UpdateWindowSurface(window) < 0)
+        !blit_frame(output) || SDL_UpdateWindowSurface(window) < 0)
         return false;
     dirty = false;
     return true;
