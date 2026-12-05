@@ -84,3 +84,25 @@ try {
 - GCC 14.2 native release host. All 85 CTest targets passed serially, including all 76 control-flow cases. The [focused regressions](../../tests/test_primitives_control_flow.c) cover zero iterations, parenthesized calls, errors and throws, a computed body, saved nested data and an explicit collection during execution. All 50 CLI tests, four golden REPL scripts, 11 native package tests, three PLE fixtures and 91 compiler tests passed. The memory, evaluator and control-flow suites also passed with AddressSanitizer and UndefinedBehaviorSanitizer. LeakSanitizer was disabled.
 - Emscripten 4.0.23. Two clean builds of the implementation reproduced the Wasm, loader and build manifest byte for byte. The 287,339-byte Wasm has SHA-256 `3e22e384274c1125056d1ec95bebf846570cb9883456b09829c0391bd0ad888a`. The verified 23-file archive has 177,598 bytes and SHA-256 `e820e6746e2fa37004860edae33c1ff29501977c94a19d948e10391cfb0f80e5`.
 - The pressure and saved-list replays used an extracted package at a relocated path in Linux Chromium 151.0.7922.34, Firefox 153.0 and WebKit 26.5. Each printed `alpha`, `alpha` and `[alpha [beta gamma]]` on three successive lines in the saved-list replay. The standard 13-scenario suite passed in Chromium. All 66 Node worker/session checks and 18 browser-package tests passed.
+
+## Combined evaluator and input fixes
+
+The [integration code](https://github.com/CrispStrobe/CrispLogo/commit/ccb860dd34027862d585ded40956debe0cf7545f)
+includes the four branches below. The combined bug tracker retains B124 as
+open and records B93, B119, B120, B121 and B123 under Fixed.
+
+| Pull request | Change | Tested code commit |
+| --- | --- | --- |
+| [#50](https://github.com/CrispStrobe/CrispLogo/pull/50) | Deferred reporter negation | `04d534d` |
+| [#51](https://github.com/CrispStrobe/CrispLogo/pull/51) | Numeric boundaries and generated C99 word indexing | `9e8e10a` |
+| [#52](https://github.com/CrispStrobe/CrispLogo/pull/52) | Oversized READWORD input and recovery | `da5e7d8` |
+| [#54](https://github.com/CrispStrobe/CrispLogo/pull/54) | Direct REPEAT literal cell reclamation | `6d24fdc` |
+
+Fresh builds of the combined tree passed 85/85 native CTest targets and
+53/53 CLI cases. Both GCC 14.2 and Clang 22 passed 58/58 C99 and 19/19
+compact C89 cases. In a single batch run, top-level loops exercised deferred
+negation, numeric conversion, caught ITEM errors and READWORD recovery.
+Standard output was `-2\n-2\n0\n0\nindex.caught\nindex.caught\nfollowing\n9\n`,
+standard error was empty and the process exited 0. The 5,000-command pressure
+replay on this same build retained all 25,000 elements and finished with
+7,726 free nodes and 30,884 free atom bytes.
