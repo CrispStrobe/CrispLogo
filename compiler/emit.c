@@ -107,19 +107,24 @@ static void list_literal(Emitter *e, int id)
     line(e, "};");
 }
 
+static void begin_staged_inputs(Emitter *e, const LcNode *n)
+{
+    // Stored procedures stage explicit-arity primitive operands in a shared
+    // spill area. The slot stays occupied even across calls to other procedures.
+    if (n->stages_inputs) {
+        location(e, n);
+        line(e, "if (run->staged_call_depth >= %d) lg_fail(run, \"Too many nested operations\");",
+             MAX_PRIM_ARG_SPILL_CALLS);
+        line(e, "run->staged_call_depth++;");
+    }
+}
+
 // A child is always evaluated into its own temporary before its sibling.
 // The generated C therefore has no dependency on C argument evaluation order.
 static void expression(Emitter *e, int id, int loop, bool needs_value)
 {
     const LcNode *n = &e->program->nodes[id];
-    // Stored procedures stage explicit-arity primitive operands in a shared
-    // spill area. The slot stays occupied even across calls to other procedures.
-    if (n->stages_list_inputs) {
-        location(e, n);
-        line(e, "if (run->list_call_depth >= %d) lg_fail(run, \"Too many nested operations\");",
-             MAX_PRIM_ARG_SPILL_CALLS);
-        line(e, "run->list_call_depth++;");
-    }
+    begin_staged_inputs(e, n);
     if (n->op == LC_LIST) {
         list_literal(e, id);
     } else {
@@ -131,7 +136,7 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
         n->op == LC_COUNT || n->op == LC_ITEM || n->op == LC_NUMBER_P ||
         n->op == LC_MAKE_LIST || n->op == LC_SENTENCE ||
-        n->op == LC_READWORD || n->op == LC_LOWERCASE || n->op == LC_NOT || n->op == LC_MEMBER_P ||
+        n->op == LC_RANDOM || n->op == LC_READWORD || n->op == LC_LOWERCASE || n->op == LC_NOT || n->op == LC_MEMBER_P ||
         n->op == LC_EQ || n->op == LC_NE || is_numeric_op(n->op))
         location(e, n);
     if (n->op == LC_CALL) line(e, "lg_poll(run);");
@@ -221,6 +226,11 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         string_literal(e->out, n->text);
         fprintf(e->out, ", value%d, value%d)", a, b);
         break;
+    case LC_RANDOM:
+        fputs("lg_random(run, ", e->out);
+        string_literal(e->out, n->text);
+        fprintf(e->out, ", value%d)", a);
+        break;
     case LC_READWORD: fputs("lg_readword(run)", e->out); break;
     case LC_LOWERCASE: case LC_NOT: case LC_MEMBER_P:
         if (n->op == LC_LOWERCASE) fputs("lg_lowercase(run, ", e->out);
@@ -239,7 +249,7 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     default: break;  // only expression operations reach this emitter
     }
     fputs(";\n", e->out);
-    if (n->stages_list_inputs) line(e, "run->list_call_depth--;");
+    if (n->stages_inputs) line(e, "run->staged_call_depth--;");
     if (n->op == LC_CALL) {
         // Calls can report a value on one path and STOP on another.
         location(e, n);
@@ -265,9 +275,18 @@ static void statements(Emitter *e, int first, int loop)
             expression(e, id, loop, false);
             line(e, "lg_unused(run, value%d);", id);
         } else {
+            begin_staged_inputs(e, n);
             if (a) expression(e, a, loop, true);
+            if (n->stages_inputs) line(e, "run->staged_call_depth--;");
             location(e, n);
             switch (n->op) {
+            case LC_RERANDOM:
+                indent(e);
+                fputs("lg_rerandom(run, ", e->out);
+                string_literal(e->out, n->text);
+                if (a) fprintf(e->out, ", value%d);\n", a);
+                else fputs(", lg_num(0.0f));\n", e->out);
+                break;
             case LC_PRINT: line(e, "lg_print(run, value%d);", a); break;
             case LC_LOCALMAKE:
                 indent(e);
@@ -393,6 +412,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
 {
     Emitter e = { .out = out, .program = program };
     bool lists = false, empty_list = false, readword = false;
+    bool seeded_random = false, stages_inputs = false;
     for (int i = 1; i <= program->node_count; i++) {
         LcOp op = program->nodes[i].op;
         if (op == LC_LIST) {
@@ -400,12 +420,18 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
             if (!program->nodes[i].first) empty_list = true;
         }
         if (op == LC_READWORD) readword = true;
+        if (op == LC_RERANDOM) seeded_random = true;
+        if (program->nodes[i].stages_inputs) stages_inputs = true;
         if (op == LC_MAKE_LIST || op == LC_SENTENCE || op == LC_READWORD || op == LC_LOWERCASE)
             e.uses_heap = true;
     }
     if (lists || e.uses_heap) fputs("#define LOGO_LITERAL_LISTS 1\n", out);
     if (e.uses_heap) fputs("#define LOGO_COMPUTED_LISTS 1\n", out);
     if (readword) fputs("#define LOGO_READWORD 1\n", out);
+    if (stages_inputs) fputs("#define LOGO_STAGED_CALLS 1\n", out);
+    if (seeded_random) {
+        if (fwrite(lc_pcg_runtime, 1, sizeof lc_pcg_runtime, out) != sizeof lc_pcg_runtime) return false;
+    }
     if (fwrite(lc_runtime, 1, sizeof lc_runtime, out) != sizeof lc_runtime) return false;
     if (empty_list) fputs("\nstatic const LgValue lg_nil[] = { { .kind = LG_NO_OUTPUT } };\n", out);
     fputs("\n/* Logo program */\n", out);

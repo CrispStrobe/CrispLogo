@@ -10,6 +10,7 @@
 #include <stdarg.h>
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -44,6 +45,7 @@ typedef struct {
     void (*diagnostic)(void *, const char *, unsigned, unsigned, const char *);
     bool (*turtle)(void *, const LogoTurtleEvent *);
     int (*read_byte)(void *);  // 0..255 or LOGO_INPUT_*; NULL denotes EOF
+    uint32_t (*random_u32)(void *);  // unseeded device draws, until RERANDOM
 } LogoHost;
 
 int logo_run(const LogoHost *host);
@@ -107,7 +109,13 @@ typedef struct {
     LgHeapBlock *heap;
     size_t heap_bytes;
     unsigned traversal_steps;
-    unsigned list_call_depth;
+#endif
+#ifdef LOGO_STAGED_CALLS
+    unsigned staged_call_depth;
+#endif
+#ifdef PICO_LOGO_PCG32_IMPL_H
+    struct pcg_state_64 pcg;
+    bool seeded;
 #endif
     jmp_buf escape;
 } LgRun;
@@ -529,6 +537,39 @@ LG_INLINE float lg_numeric(LgRun *run, const char *op, LgValue v)
         lg_fail(run, "%s doesn't like %s as input", op, text);
     }
     return n;
+}
+
+#ifdef PICO_LOGO_PCG32_IMPL_H
+LG_INLINE void lg_rerandom(LgRun *run, const char *op, LgValue seed)
+{
+    float n = lg_numeric(run, op, seed);
+    if (!isfinite(n)) {
+        char buf[LG_TEXT_CAPACITY];
+        lg_fail(run, "%s doesn't like %s as input", op, lg_text(seed, buf));
+    }
+    uint32_t bits = (uint32_t)(int64_t)fmodf(n, 4294967296.0f);
+    pcg_oneseq_64_srandom_r(&run->pcg, bits);
+    run->seeded = true;
+}
+#endif
+
+LG_INLINE LgValue lg_random(LgRun *run, const char *op, LgValue bound)
+{
+    float n = lg_numeric(run, op, bound);
+    if (!isfinite(n) || n < 1.0f || (double)n > (double)INT_MAX) {
+        char buf[LG_TEXT_CAPACITY];
+        lg_fail(run, "%s doesn't like %s as input", op, lg_text(bound, buf));
+    }
+    uint32_t draw;
+#ifdef PICO_LOGO_PCG32_IMPL_H
+    if (run->seeded) draw = pcg_oneseq_64_xsh_rr_32_random_r(&run->pcg);
+    else
+#endif
+    {
+        if (!run->host->random_u32) lg_fail(run, "Random host unavailable");
+        draw = run->host->random_u32(run->host->context);
+    }
+    return lg_num((float)(draw % (uint32_t)n));
 }
 
 LG_INLINE bool lg_truth(LgRun *run, const char *op, LgValue v)
