@@ -37,6 +37,7 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
             fprintf(errors, "%s:%u:%u: compact C89 requires an exact integer from -32767 to 32767\n",
                     filename, node->line, node->column);
             return false;
+        case LC_CRC16_HI: case LC_CRC16_LO:
         case LC_WORD: case LC_VAR: case LC_CALL: case LC_NEG: case LC_REPCOUNT:
         case LC_PRINT: case LC_MAKE: case LC_LOCAL: case LC_LOCALMAKE:
         case LC_OUTPUT: case LC_STOP: case LC_IF: case LC_REPEAT:
@@ -108,6 +109,10 @@ static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs
         fputs("c_num(", e->out);
         repeat_value(e->out, loop);
         fputc(')', e->out);
+        break;
+    case LC_CRC16_HI: case LC_CRC16_LO:
+        fprintf(e->out, "cl_logo_report(v[%d], v[%d], v[%d], %d)",
+                slot, slot + 1, slot + 2, node->op == LC_CRC16_HI);
         break;
     case LC_CALL:
         fprintf(e->out, "procedure%d(", node->proc);
@@ -202,6 +207,12 @@ bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, 
     if (!validate(program, filename, errors)) return false;
     if (fwrite(lc_compact_runtime, 1, sizeof lc_compact_runtime, out) != sizeof lc_compact_runtime)
         return false;
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_CRC16_HI || program->nodes[i].op == LC_CRC16_LO) {
+            fputs("\n#include \"bindings/logo/compact.h\"\n", out);
+            break;
+        }
+    }
     CompactEmitter e = { out, program, 1 };
     fputs("\n/* Compiled Logo procedures */\n", out);
     for (int i = 0; i < program->proc_count; ++i) {

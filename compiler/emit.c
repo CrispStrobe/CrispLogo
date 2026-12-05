@@ -133,7 +133,7 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     }
 
     int a = n->first, b = e->program->nodes[a].next;
-    if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
+    if (n->op == LC_CRC16_HI || n->op == LC_CRC16_LO || n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
         n->op == LC_COUNT || n->op == LC_ITEM || n->op == LC_NUMBER_P ||
         n->op == LC_MAKE_LIST || n->op == LC_SENTENCE ||
         n->op == LC_RANDOM || n->op == LC_READWORD || n->op == LC_LOWERCASE || n->op == LC_NOT || n->op == LC_MEMBER_P ||
@@ -220,6 +220,10 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         fputs(n->op == LC_EMPTY_P ? "lg_bool(lg_empty_p(run, " : "lg_num((float)lg_length(run, ", e->out);
         string_literal(e->out, n->text);
         fprintf(e->out, ", value%d))", a);
+        break;
+    case LC_CRC16_HI: case LC_CRC16_LO:
+        fprintf(e->out, "cl_logo_report(run, value%d, value%d, value%d, %d)",
+                a, b, e->program->nodes[b].next, n->op == LC_CRC16_HI);
         break;
     case LC_ITEM:
         fputs("lg_item(run, ", e->out);
@@ -422,13 +426,14 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
 {
     Emitter e = { .out = out, .program = program };
     bool lists = false, empty_list = false, readword = false;
-    bool seeded_random = false, stages_inputs = false;
+    bool seeded_random = false, stages_inputs = false, crc16 = false;
     for (int i = 1; i <= program->node_count; i++) {
         LcOp op = program->nodes[i].op;
         if (op == LC_LIST) {
             lists = true;
             if (!program->nodes[i].first) empty_list = true;
         }
+        if (op == LC_CRC16_HI || op == LC_CRC16_LO) crc16 = true;
         if (op == LC_READWORD) readword = true;
         if (op == LC_RERANDOM) seeded_random = true;
         if (program->nodes[i].stages_inputs) stages_inputs = true;
@@ -443,6 +448,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (fwrite(lc_pcg_runtime, 1, sizeof lc_pcg_runtime, out) != sizeof lc_pcg_runtime) return false;
     }
     if (fwrite(lc_runtime, 1, sizeof lc_runtime, out) != sizeof lc_runtime) return false;
+    if (crc16) fputs("\n#include \"bindings/logo/rich.h\"\n", out);
     if (empty_list) fputs("\nstatic const LgValue lg_nil[] = { { .kind = LG_NO_OUTPUT } };\n", out);
     fputs("\n/* Logo program */\n", out);
     for (int i = 0; i < program->proc_count; i++) {
