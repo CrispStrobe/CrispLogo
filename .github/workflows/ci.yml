@@ -48,6 +48,17 @@ jobs:
       - name: Run unit tests
         run: ctest --preset=tests
 
+      - name: Check out the CrispLib integer square-root provider
+        uses: actions/checkout@v7
+        with:
+          repository: CrispStrobe/CrispLib
+          ref: a279b2f86c4a05dee4a5251c2d9fde16ddc32c91
+          path: build-tools/crisplib-isqrt
+          persist-credentials: false
+
+      - name: Replay integer square root in the interpreter and both C profiles
+        run: python3 build-tools/crisplib-isqrt/tools/test-isqrt-logo.py --logo "$PWD"
+
       - name: Check the generated Pico 2 image and linker inventory verifiers
         run: |
           python3 tests/test_pico2_hello_image.py
