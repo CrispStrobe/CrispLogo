@@ -51,51 +51,46 @@ function formatLogoNumber(n) {
     return sign + digits.slice(0, before) + "." + digits.slice(before);
 }
 
-// A decimal immediately above a binary32 midpoint can round to that midpoint
-// in binary64. Convert the bounded source word as an exact decimal ratio and
-// perform the single round-to-nearest, ties-to-even required by strtof.
-function decimalFloat(mantissa, exponent) {
-    const dot = mantissa.indexOf(".");
-    if (dot >= 0) exponent -= mantissa.length - dot - 1;
-    const digits = mantissa.replace(".", "").replace(/^0+/, "");
-    if (!digits || digits.length + exponent < -45) return 0;
-    if (digits.length + exponent > 39) return Infinity;
-    let num = BigInt(digits), den = 1n;
-    if (exponent > 0) num *= 10n ** BigInt(exponent);
-    if (exponent < 0) den = 10n ** BigInt(-exponent);
-    let binaryExponent = num.toString(2).length - den.toString(2).length;
-    if (binaryExponent >= 0 ? num < (den << BigInt(binaryExponent))
-                            : (num << BigInt(-binaryExponent)) < den) binaryExponent--;
-    const unit = Math.max(-149, binaryExponent - 23);
-    if (unit > 0) den <<= BigInt(unit);
-    if (unit < 0) num <<= BigInt(-unit);
-    let rounded = num / den;
-    const twiceRemainder = (num % den) * 2n;
-    if (twiceRemainder > den || (twiceRemainder === den && (rounded & 1n))) rounded++;
-    return f32(Number(rounded) * 2 ** unit);
+// Every word in this profile is source data or a generated boolean. The
+// compiler records numeric spellings using the interpreter's own conversion.
+function asLogoNumber(value) {
+    return typeof value === "number" ? value : numericWords.get(value);
 }
 
-const numericWord = /^([+-]?)(\d+\.?\d*|\.\d+)(?:[eE]([+-]?\d+)|[nN](\d+))?$/;
-function asLogoNumber(value) {
-    if (typeof value === "number") return value;
-    if (typeof value !== "string") return undefined;
-    const match = numericWord.exec(value);
-    if (!match) return undefined;
-    let number = decimalFloat(match[2], Number(match[3] || 0));
-    if (match[4]) {
-        // The largest binary32 mantissa reaches zero within 84 divisions.
-        const divisions = Math.min(84, Number(match[4]));
-        for (let i = 0; i < divisions && number !== 0; i++) number = f32(number / 10);
+// PRINT omits the outer brackets and preserves every item. Diagnostics
+// retain brackets and use the same 128-byte display buffer as the native
+// interpreter. The shared frontend admits printable ASCII list atoms.
+function printList(items) {
+    return items.map(item => Array.isArray(item) ? "[" + printList(item) + "]" : item).join(" ");
+}
+
+function describeList(items) {
+    let result = "";
+    function append(list) {
+        if (result.length === 127) return;
+        result += "[";
+        for (let i = 0; i < list.length && result.length < 126; i++) {
+            if (i) result += " ";
+            if (Array.isArray(list[i])) append(list[i]);
+            else result += list[i].slice(0, 126 - result.length);
+        }
+        if (result.length < 127) result += "]";
     }
-    return match[1] === "-" ? -number : number;
+    append(items);
+    return result;
 }
 
 function logoText(value) {
     if (typeof value === "number") return formatLogoNumber(value);
+    if (Array.isArray(value)) return describeList(value);
     return value === emptyLocal ? "" : value;
 }
 
 function equalLogoValues(left, right) {
+    if (Array.isArray(left) && Array.isArray(right)) {
+        return left.length === right.length &&
+               left.every((item, index) => equalLogoValues(item, right[index]));
+    }
     if (typeof left === "string" && typeof right === "string") {
         // Only ASCII letters fold in the Pico dialect.
         const fold = word => word.replace(/[A-Z]/g, letter => letter.toLowerCase());
@@ -197,7 +192,8 @@ function createRuntime(host, file) {
             if (result !== undefined) fail("I don't know what to do with " + logoText(result));
         },
         print(value) {
-            if (!host.write || host.write(logoText(value) + "\n") === false) fail("Output failed");
+            const text = Array.isArray(value) ? printList(value) : logoText(value);
+            if (!host.write || host.write(text + "\n") === false) fail("Output failed");
         },
         truth(spelling, value) {
             if (typeof value === "string") {

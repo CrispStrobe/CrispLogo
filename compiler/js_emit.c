@@ -1,6 +1,7 @@
 // Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
 #include "compiler.h"
 #include "embedded_js_runtime.h"
+#include "core/value.h"
 
 #include <math.h>
 #include <stdarg.h>
@@ -39,6 +40,37 @@ static void js_string(FILE *out, const char *text)
     fputc('"', out);
 }
 
+static void js_float(FILE *out, float value)
+{
+    if (isinf(value)) fputs(signbit(value) ? "-Infinity" : "Infinity", out);
+    else fprintf(out, "Math.fround(%.9g)", (double)value);
+}
+
+// Only scalar words can reach a numeric operation in this profile. Use the
+// production interpreter's conversion at compile time, so JS need not parse
+// Logo numbers or approximate binary32 decimal conversion. A list atom can
+// contain arbitrary spelling and remains data even when it looks numeric.
+static void numeric_words(JsEmitter *e, int first)
+{
+    for (int id = first; id; id = e->program->nodes[id].next) {
+        const LcNode *n = &e->program->nodes[id];
+        if (n->op == LC_LIST) continue;
+        if (n->op == LC_WORD) {
+            float number;
+            if (logo_word_to_number(n->text, &number)) {
+                fputs("    [", e->out);
+                js_string(e->out, n->text);
+                fputs(", ", e->out);
+                js_float(e->out, number);
+                fputs("],\n", e->out);
+            }
+        }
+        if (n->first) numeric_words(e, n->first);
+        if (n->body) numeric_words(e, n->body);
+        if (n->else_body) numeric_words(e, n->else_body);
+    }
+}
+
 static char math_op(LcOp op)
 {
     switch (op) {
@@ -74,7 +106,7 @@ static const char *turtle_op(LcOp op)
 static bool supported(LcOp op)
 {
     switch (op) {
-    case LC_NUMBER: case LC_WORD: case LC_VAR: case LC_CALL: case LC_REPCOUNT:
+    case LC_NUMBER: case LC_WORD: case LC_LIST: case LC_VAR: case LC_CALL: case LC_REPCOUNT:
     case LC_PRINT: case LC_MAKE: case LC_LOCAL: case LC_LOCALMAKE: case LC_OUTPUT:
     case LC_STOP: case LC_IF: case LC_IFELSE: case LC_REPEAT:
         return true;
@@ -100,13 +132,33 @@ static void arguments(JsEmitter *e, int first)
         fprintf(e->out, ", v%d", arg);
 }
 
+// The parser allocates each literal before its children. Define immutable
+// sublists first so each reference resolves during module initialization.
+static void literal_lists(JsEmitter *e)
+{
+    for (int id = e->program->node_count; id > 0; --id) {
+        const LcNode *n = &e->program->nodes[id];
+        if (n->op != LC_LIST) continue;
+        fprintf(e->out, "\nconst list%d = Object.freeze([", id);
+        for (int child = n->first; child; child = e->program->nodes[child].next) {
+            const LcNode *item = &e->program->nodes[child];
+            if (child != n->first) fputs(", ", e->out);
+            if (item->op == LC_LIST) fprintf(e->out, "list%d", child);
+            else js_string(e->out, item->text);
+        }
+        fputs("]);\n", e->out);
+    }
+}
+
 // Finish each input before starting its sibling. An effectful reporter can
 // change a looked-up binding or move the current source location.
 static void expression(JsEmitter *e, int id, int loop, bool needs_value)
 {
     const LcNode *n = &e->program->nodes[id];
-    for (int arg = n->first; arg; arg = e->program->nodes[arg].next)
-        expression(e, arg, loop, true);
+    if (n->op != LC_LIST) {
+        for (int arg = n->first; arg; arg = e->program->nodes[arg].next)
+            expression(e, arg, loop, true);
+    }
     if (n->op == LC_VAR || n->op == LC_CALL || math_op(n->op)) location(e, n);
     if (n->op == LC_CALL) line(e, "r.poll();");
 
@@ -114,11 +166,13 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
     fprintf(e->out, "const v%d = ", id);
     switch (n->op) {
     case LC_NUMBER:
-        if (isinf(n->number)) fputs(signbit(n->number) ? "-Infinity" : "Infinity", e->out);
-        else fprintf(e->out, "Math.fround(%.9g)", (double)n->number);
+        js_float(e->out, n->number);
         break;
     case LC_WORD:
         js_string(e->out, n->text);
+        break;
+    case LC_LIST:
+        fprintf(e->out, "list%d", id);
         break;
     case LC_VAR:
         fputs("r.get(frame, ", e->out);
@@ -249,15 +303,20 @@ bool lc_emit_js(FILE *out, const LcProgram *program, const char *filename, FILE 
     for (int i = 1; i <= program->node_count; ++i) {
         const LcNode *n = &program->nodes[i];
         if (!supported(n->op) || n->stages_inputs) {
-            const char *name = n->op == LC_LIST ? "data list" : n->text;
             fprintf(errors, "%s:%u:%u: %s is outside the JavaScript profile\n",
-                    filename, n->line, n->column, name);
+                    filename, n->line, n->column, n->text);
             return false;
         }
     }
     if (fwrite(logo_js_runtime, 1, sizeof logo_js_runtime, out) != sizeof logo_js_runtime)
         return false;
     JsEmitter e = { .out = out, .program = program };
+    fputs("\nconst numericWords = new Map([\n", out);
+    numeric_words(&e, program->main_body);
+    for (int i = 0; i < program->proc_count; ++i)
+        numeric_words(&e, program->procs[i].body);
+    fputs("]);\n", out);
+    literal_lists(&e);
     for (int i = 0; i < program->proc_count; ++i) procedure(&e, i);
     fputs("\nexport function runLogo(host = {}) {\n    const r = createRuntime(host, ", out);
     js_string(out, filename);

@@ -133,6 +133,9 @@ extern "C"
 
     bool value_to_number(Value v, float *out);
 
+    // Apply the interpreter's numeric-word conversion to a NUL-terminated word.
+    bool logo_word_to_number(const char *str, float *out);
+
     // Get the node from a word or list value
     Node value_to_node(Value v);
 
