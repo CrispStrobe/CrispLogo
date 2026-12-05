@@ -1,0 +1,88 @@
+name: Compact Linux application package
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/compact-linux-package.yml'
+      - 'scripts/qualify_compact_musl.py'
+      - 'scripts/package_compact_linux.py'
+      - 'tests/test_compact_linux_package.py'
+      - 'tests/fixtures/compiler/compact-console.lgo'
+      - 'examples/compiler/compact-linux-notices/**'
+      - 'docs/qualification/receipts/2026-12-04-compact/musl/**'
+      - 'docs/qualification/receipts/2026-12-05-compact-linux/**'
+      - 'compiler/**'
+      - 'core/**'
+      - 'devices/**'
+      - 'CMakeLists.txt'
+      - 'CMakePresets.json'
+      - 'LICENSE'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compact-linux-package-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    container: debian:trixie-slim
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install host build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates cmake curl gcc git jq libc6-dev libllvm19 ninja-build python3
+
+      - uses: actions/checkout@v7
+
+      - name: Extract the pinned amd64 build inputs
+        run: |
+          mkdir -p provider
+          pins=docs/qualification/receipts/2026-12-04-compact/musl/receipt.json
+          jq -r '.providerPackages[] | [.package, .version, .architecture, .sha256] | @tsv' \
+            "$pins" > provider/packages.tsv
+          # The original receipt pins the readelf binary. Use the corresponding
+          # package even if the host's binutils has advanced.
+          echo 'binutils-x86-64-linux-gnu 2.44-3 amd64 e6741ce95ff0f7a131c8d9faa3528ccbbc453078bbc62a97da81340ed7462c53' >> provider/packages.tsv
+          while read -r package version architecture digest; do
+            case "$package" in
+              musl*) pool=m/musl ;;
+              binutils-*) pool=b/binutils ;;
+              *) pool=l/llvm-toolchain-19 ;;
+            esac
+            file="${package}_${version#*:}_${architecture}.deb"
+            path="pool/main/$pool/$file"
+            curl -fsSL --retry 2 "https://deb.debian.org/debian/$path" -o "provider/$file" ||
+              curl -fsSL --retry 2 "https://snapshot.debian.org/archive/debian/20260601T000000Z/$path" -o "provider/$file"
+            echo "$digest  provider/$file" | sha256sum --check
+            dpkg-deb --extract "provider/$file" provider
+          done < provider/packages.tsv
+
+      - name: Rebuild and run the static application twice
+        run: |
+          cmake --preset host
+          cmake --build --preset host --target logo logoc
+          provider="$PWD/provider/usr"
+          python3 scripts/qualify_compact_musl.py --check-provider \
+            --logoc build-host/logoc --oracle build-host/logo \
+            --clang "$provider/lib/llvm-19/bin/clang" --lld "$provider/lib/llvm-19/bin/ld.lld" \
+            --musl-root "$provider" \
+            --builtins "$provider/lib/llvm-19/lib/clang/19/lib/linux/libclang_rt.builtins-x86_64.a" \
+            --readelf "$provider/bin/x86_64-linux-gnu-readelf" --output replay
+
+      - name: Test admission and reproduce the checked-in package
+        env:
+          COMPACT_MUSL_REPLAY: replay
+        run: |
+          python3 tests/test_compact_linux_package.py -v
+          python3 scripts/package_compact_linux.py build --replay replay --output rebuilt.zip
+          python3 scripts/package_compact_linux.py verify rebuilt.zip
+          cmp rebuilt.zip docs/qualification/receipts/2026-12-05-compact-linux/compact-console-linux-x86_64.zip
