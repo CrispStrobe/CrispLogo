@@ -240,3 +240,99 @@ test('a reporter argument executes exactly once before COUNT inspects it', async
   await compareConsole(t, 'to packet\nmake "calls :calls + 1\noutput [One [two three]]\nend\n' +
     'make "calls 0\nprint count packet\nprint :calls\n', '2\n1\n');
 });
+
+test('computed LIST and SENTENCE run the same fixture in the interpreter, rich C99 and JavaScript', async t => {
+  const source = fixture('tests/fixtures/compiler/computed-lists.lgo');
+  const expected = fixture('tests/fixtures/compiler/computed-lists.stdout');
+  await compareConsole(t, source, expected);
+
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'computed.lgo'), source);
+  const generated = processResult(compiler, ['computed.lgo', '-o', 'computed.c'], {cwd});
+  assert.equal(generated.status, 0, generated.stderr);
+  const executable = join(cwd, 'computed');
+  const linked = processResult(process.env.CC || 'cc', ['-std=c99', 'computed.c', '-lm', '-o', executable], {cwd});
+  assert.equal(linked.status, 0, linked.stderr);
+  const native = processResult(executable, [], {cwd});
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+});
+
+test('LIST and SE omit unassigned locals and preserve aliases after rebinding their source', async t => {
+  await compareConsole(t, [
+    'to inspect.local', '  local "blank', '  print (LiSt "before :blank "after)',
+    '  print (Se "before :blank "after)', '  print count (list " :blank)', 'end', 'inspect.local',
+    'make "parts (list "007 [red [blue]])', 'make "wrapped list :parts :parts',
+    'make "joined sentence :parts :parts', 'make "parts []',
+    'print :wrapped', 'print :joined', 'print item 1 item 2 :wrapped', 'print :parts',
+  ].join('\n') + '\n', 'before after\nbefore after\n1\n' +
+    '[007 [red [blue]]] [007 [red [blue]]]\n007 [red [blue]] 007 [red [blue]]\n007\n\n');
+});
+
+test('numeric list items retain their formatted spelling and convert back through ITEM', async t => {
+  await compareConsole(t, [
+    'make "values (list quotient 1 8 quotient 1 100000 1.234567)',
+    'print :values', 'print sum item 1 :values item 1 :values',
+    'make "tiny item 2 :values', 'print sum :tiny :tiny',
+    'print equalp item 3 :values 1.234567',
+    'make "big product 1e35 1e35', 'make "special (se :big difference :big :big)',
+    'print :special', 'print numberp item 1 :special', 'print numberp item 2 :special',
+  ].join('\n') + '\n');
+});
+
+test('both list reporters accept sixteen explicit inputs and reject the seventeenth without replacing output', async t => {
+  const words = Array.from({length: 16}, (_, i) => String(i + 1)).join(' ');
+  for (const primitive of ['list', 'sEntence']) {
+    const good = 'print (' + primitive + ' ' + words + ')\n';
+    await compareConsole(t, good, words + '\n');
+    const cwd = workspace(t);
+    writeFileSync(join(cwd, 'program.lgo'), good);
+    assert.equal(compile(cwd).status, 0);
+    const previous = readFileSync(join(cwd, 'app.mjs'));
+    const invalid = good.replace(')', ' 17)');
+    writeFileSync(join(cwd, 'program.lgo'), invalid);
+    const rejected = compile(cwd);
+    assert.equal(rejected.status, 1);
+    assert.ok(rejected.stderr.includes('program.lgo:1:' + (invalid.indexOf('17') + 1) + ':'), rejected.stderr);
+    assert.match(rejected.stderr, /too many inputs/i);
+    assert.deepEqual(readFileSync(join(cwd, 'app.mjs')), previous);
+  }
+});
+
+test('explicit list calls share eight pending input frames across procedures', async t => {
+  const nested = (count, expr) => '(se '.repeat(count) + expr + ')'.repeat(count);
+  const program = count => [
+    'to inside', '  output ' + nested(count, '"done'), 'end',
+    'to outside', '  output ' + nested(4, 'inside'), 'end',
+    'print (list outside)', 'print ' + nested(10, '"top'),
+  ].join('\n') + '\n';
+  await compareConsole(t, program(4), 'done\ntop\n');
+  const source = program(5);
+  const native = processResult(oracle, ['--batch'], {input: source});
+  const run = observe(await application(t, source));
+  assert.deepEqual([native.status, native.stdout, run.status, run.output], [1, '', 1, '']);
+  assert.match(native.stderr, /Too many nested operations in inside/);
+  assert.deepEqual(run.diagnostics, [{
+    file: 'program.lgo', line: 2, column: source.split('\n')[1].lastIndexOf('se ') + 1,
+    message: 'Too many nested operations in inside',
+  }]);
+});
+
+test('computed list depth, flat length and repeated sublists fail at the authored constructor', async t => {
+  for (const [source, output, line, primitive, message] of [
+    ['make "v []\nrepeat 63 [make "v (list :v)]\nprint count :v\nmake "v (list :v)\n',
+      '1\n', 4, 'list', 'Compiled list nesting limit exceeded'],
+    ['make "v [x]\nrepeat 15 [make "v se :v :v]\nprint count :v\nmake "v se :v :v\n',
+      '32768\n', 4, 'se', 'Out of space'],
+    ['make "v [x]\nrepeat 20 [make "v list :v :v]\nprint "unreachable\n',
+      '', 2, 'list', 'Out of space'],
+  ]) {
+    const runLogo = await application(t, source);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const run = observe(runLogo);
+      assert.deepEqual([run.status, run.output], [1, output]);
+      assert.deepEqual(run.diagnostics, [{
+        file: 'program.lgo', line, column: source.split('\n')[line - 1].indexOf(primitive) + 1, message,
+      }]);
+    }
+  }
+});
