@@ -45,6 +45,32 @@ the seven drawn segments to stdout and Logo console output to stderr. Open
 `squares.svg` in any SVG viewer. The default executable host supports console
 programs. A turtle command requires a drawing callback.
 
+### Windows x64 source build
+
+Use Git Bash with CMake, Ninja, and the x86-64 UCRT LLVM-MinGW archive on
+`PATH`. The desktop workflow pins release `20251104` and verifies the
+archive's SHA-256 before building. Run these commands from the checkout.
+
+```sh
+cmake --preset host -DCMAKE_C_COMPILER=x86_64-w64-mingw32-clang
+cmake --build --preset host --target logoc
+./build-host/logoc.exe tests/fixtures/compiler/semantics.lgo -o program.c
+x86_64-w64-mingw32-clang -std=c99 -O2 program.c -lm -o program.exe
+./program.exe
+```
+
+`logoc.exe` accepts Unicode paths, including names outside the active Windows
+code page. A direct path, case variant, hard link or symbolic link to the
+input is rejected. The compiler stages generated C beside the destination.
+A syntax error or a locked destination preserves the previous output.
+The default C99 console host accepts LF and CRLF through byte pipes and
+emits LF. Each Parcel weight prompt can be read before sending its reply.
+
+The [desktop workflow](../.github/workflows/compiler-desktop.yml) checks the
+Windows file driver, runs the applications from paths containing spaces, and
+compares the Windows-generated C with the Linux reference. Its reports
+include the PE architecture, imported DLLs and output from each replay.
+
 ## Language accepted by the native pilot
 
 | Area | Admitted behavior |

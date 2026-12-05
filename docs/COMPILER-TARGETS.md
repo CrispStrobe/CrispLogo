@@ -64,9 +64,11 @@ application cases. [Execution and ABI records](qualification/2026-12-04-desktop-
 
 - [ ] **CL11.2 — Extend the desktop matrix one ABI at a time.** The remaining
   cells are macOS x86-64, Windows x64 and Windows ARM64. Keep Linux
-  x86-64 as the comparison. LLVM-MinGW is the initial Windows application
-  candidate. Port the compiler driver's file identity, temporary output and
-  atomic replacement for Windows. **Done per cell when** the generated
+  x86-64 as the comparison. The [Windows x64 implementation](LOGO-COMPILER.md#windows-x64-source-build)
+  uses LLVM-MinGW UCRT, Unicode paths, handle-based file identity and
+  same-directory output replacement. The desktop workflow compares the four
+  transferred Linux C files with locally generated Windows C and inspects
+  the compiler and all eight application builds. **Done per cell when** the generated
   application and local compiler each have an execution record, with input
   alias protection, preserved prior output and removal of failed temporary
   files tested through the real CLI. On Windows, send LF and CRLF input
