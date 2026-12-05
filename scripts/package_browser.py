@@ -208,11 +208,13 @@ def check_feature_profile(receipt, input_paths):
     if sources:
         if not sources.intersection({"c/core/json.c", "c/core/ini.c"}):
             raise ValueError("unreviewed CrispLib browser package profile")
-        required = {"include/crisp/types.h"} if sources - set(CRISPLIB_MODULE_INPUTS["CRISPLIB_LOGO_INI"]) else set()
+        required = set()
         for feature, inputs in CRISPLIB_MODULE_INPUTS.items():
             if inputs[0] not in sources:
                 continue
             required.update(inputs)
+            if feature != "CRISPLIB_LOGO_INI":
+                required.add("include/crisp/types.h")
             flags.append(f"-D{feature}=1")
             if feature in ("CRISPLIB_LOGO_JSON", "CRISPLIB_LOGO_INI"):
                 flags.extend(("-Icore/crisplib", "-Icore/crisplib/include"))

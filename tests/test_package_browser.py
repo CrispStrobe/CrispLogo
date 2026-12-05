@@ -91,12 +91,17 @@ class BrowserPackageTests(unittest.TestCase):
         with tarfile.open(self.archive, "r:gz") as archive:
             expected = set(EXPECTED)
             runtime_receipt = json.loads((RUNTIME / "build.json").read_text())
+            selected = []
             if "-DCRISPLIB_LOGO_JSON=1" in runtime_receipt["flags"]:
-                for name, source in (("CRISPLIB-LICENSE.txt", "LICENSE"),
-                                     ("JSMN-LICENSE.txt", "vendor/jsmn/LICENSE")):
-                    expected.add("licenses/" + name)
-                    self.assertEqual(archive.extractfile("licenses/" + name).read(),
-                                     (ROOT / "core/crisplib" / source).read_bytes())
+                selected.append(("JSMN-LICENSE.txt", "vendor/jsmn/LICENSE"))
+            if "-DCRISPLIB_LOGO_INI=1" in runtime_receipt["flags"]:
+                selected.append(("INIH-LICENSE.txt", "vendor/inih/LICENSE.txt"))
+            if selected:
+                selected.append(("CRISPLIB-LICENSE.txt", "LICENSE"))
+            for name, source in selected:
+                expected.add("licenses/" + name)
+                self.assertEqual(archive.extractfile("licenses/" + name).read(),
+                                 (ROOT / "core/crisplib" / source).read_bytes())
             self.assertEqual(set(archive.getnames()), expected)
             self.assertEqual(len(archive.getnames()), len(expected))
             for name, path in (("pico-logo-MIT.txt", "LICENSE"),
@@ -214,7 +219,11 @@ class BrowserPackageTests(unittest.TestCase):
         package = self.extract()
         path = "runtime/build.json"
         original = json.loads((package / path).read_bytes())
-        if "-DCRISPLIB_LOGO_JSON=1" not in original["flags"]:
+        if "-DCRISPLIB_LOGO_INI=1" in original["flags"]:
+            flag, source, notice = "-DCRISPLIB_LOGO_INI=1", "vendor/inih/ini.c", "INIH-LICENSE.txt"
+        elif "-DCRISPLIB_LOGO_JSON=1" in original["flags"]:
+            flag, source, notice = "-DCRISPLIB_LOGO_JSON=1", "vendor/jsmn/jsmn.h", "JSMN-LICENSE.txt"
+        else:
             original["notices"] = [{"path": "JSMN-LICENSE.txt", "size": 0, "sha256": "0" * 64}]
             self.write_member(package, path, json.dumps(original).encode())
             self.invoke("verify", package, succeeds=False)
@@ -230,13 +239,13 @@ class BrowserPackageTests(unittest.TestCase):
                     receipt["notices"][0]["sha256"] = "0" * 64
                 elif kind == "missing-source":
                     receipt["inputs"] = [row for row in receipt["inputs"]
-                                         if row["path"] != "core/crisplib/vendor/jsmn/jsmn.h"]
+                                         if row["path"] != "core/crisplib/" + source]
                 else:
-                    receipt["flags"].remove("-DCRISPLIB_LOGO_JSON=1")
+                    receipt["flags"].remove(flag)
                 self.write_member(package, path, json.dumps(receipt).encode())
                 self.invoke("verify", package, succeeds=False)
         self.write_member(package, path, json.dumps(original).encode())
-        self.write_member(package, "licenses/JSMN-LICENSE.txt", b"rewritten notice")
+        self.write_member(package, "licenses/" + notice, b"rewritten notice")
         self.invoke("verify", package, succeeds=False)
 
     def test_manifest_cannot_add_inventory_or_claim_authentication(self):

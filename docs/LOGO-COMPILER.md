@@ -547,3 +547,40 @@ For a browser build, stage the SDK's `c/core/json.c`, `include/crisp` headers,
 and `LICENSE` with the same relative paths under `core/crisplib`. Pass
 `--with-crisplib-json` to `scripts/build_wasm.py`. Ship the two generated MIT
 notice files with the runtime and with other applications that link this parser.
+
+## Bounded INI lookup
+
+Configure with `-DCRISPLIB_INI_ROOT=/path/to/CrispLib`. The interpreter and
+both compiled profiles accept `cliniput index byte` and `clinifield capacity
+field`. Compile generated C with the SDK root and its `include` on the include
+path, and link `c/core/ini.c`.
+
+```logo
+make "r cliniput 0 10
+make "r cliniput 1 120
+make "r cliniput 2 10
+make "r cliniput 3 120
+make "r cliniput 4 61
+make "r cliniput 5 55
+print clinifield 1 (0 - 1)
+print clinifield 1 0
+```
+
+This stages the global key `x` and the document `x=7`. The length is 1 and
+the value byte is 55. The full request is section, LF, key, LF, document, up
+to 127 ASCII bytes. A new write at zero begins a new request. Supply subsequent
+indices consecutively and check each put result. Field −1 returns length.
+Nonnegative fields select bytes. A malformed request returns −1, a missing
+key −2, insufficient capacity −3, and an invalid argument or field −4.
+
+For the browser runtime, copy the following SDK files into `core/crisplib`
+with their relative paths, then run `scripts/build_wasm.py --with-crisplib-ini`.
+Include both licenses when distributing linked applications.
+
+- `include/crisp/ini.h`, `c/core/ini.c` and `bindings/shared/ini-stage.h`
+- `bindings/logo/ini-interpreter.c` and `bindings/logo/ini-number.h`
+- `vendor/inih/ini.c`, `vendor/inih/ini.h`, `vendor/inih/LICENSE.txt` and `LICENSE`
+
+The browser package includes `licenses/INIH-LICENSE.txt` and
+`licenses/CRISPLIB-LICENSE.txt`. The packager checks the BSD and MIT texts for
+the selected feature set before creating the archive.
