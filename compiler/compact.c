@@ -45,6 +45,7 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
         case LC_Q8_MUL:
         case LC_INI_FIELD: case LC_INI_PUT:
         case LC_BASE64_READ: case LC_BASE64_PUT:
+        case LC_BASE64_ENCODE_READ: case LC_BASE64_ENCODE_PUT:
         case LC_JSON_FIELD: case LC_JSON_PUT: case LC_JSON_TOKENS:
         case LC_HEX_COUNT:
         case LC_HEX_PAIR:
@@ -139,6 +140,10 @@ static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs
     case LC_BASE64_READ: case LC_BASE64_PUT:
         fprintf(e->out, "c_num(%s(c_integer(v[%d]), c_integer(v[%d])))",
                 node->op == LC_BASE64_PUT ? "cl_front_base64_put" : "cl_front_base64_read", slot, slot + 1);
+        break;
+    case LC_BASE64_ENCODE_READ: case LC_BASE64_ENCODE_PUT:
+        fprintf(e->out, "c_num(%s(c_integer(v[%d]), c_integer(v[%d])))",
+                node->op == LC_BASE64_ENCODE_PUT ? "cl_front_base64_encode_put" : "cl_front_base64_encode_read", slot, slot + 1);
         break;
     case LC_JSON_FIELD: case LC_JSON_PUT: case LC_JSON_TOKENS:
         fprintf(e->out, "c_num(%s(c_integer(v[%d]), c_integer(v[%d])))",
@@ -306,6 +311,12 @@ bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, 
     for (int i = 1; i <= program->node_count; ++i) {
         if (program->nodes[i].op == LC_BASE64_READ || program->nodes[i].op == LC_BASE64_PUT) {
             fputs("\n#include \"bindings/shared/base64-stage.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_BASE64_ENCODE_READ || program->nodes[i].op == LC_BASE64_ENCODE_PUT) {
+            fputs("\n#include \"bindings/shared/base64_encode-stage.h\"\n", out);
             break;
         }
     }

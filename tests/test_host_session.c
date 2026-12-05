@@ -339,6 +339,16 @@ void test_base64_request_is_scoped_to_one_program(void)
     TEST_ASSERT_EQUAL_STRING("-4\n", first.output);
 }
 #endif
+#ifdef CRISPLIB_LOGO_BASE64_ENCODE
+void test_base64_encode_request_is_scoped_to_one_program(void)
+{
+    create(&first);
+    TEST_ASSERT_EQUAL(LOGO_SESSION_OK, run(&first, "print clb64eput 0 10\n").status);
+    TEST_ASSERT_EQUAL_STRING("0\n", first.output);
+    TEST_ASSERT_EQUAL(LOGO_SESSION_OK, run(&first, "print clb64eput 1 107\n").status);
+    TEST_ASSERT_EQUAL_STRING("-4\n", first.output);
+}
+#endif
 
 #ifdef CRISPLIB_LOGO_JSON
 void test_json_staging_and_tokens_are_scoped_to_one_program(void)
@@ -605,6 +615,9 @@ int main(void)
 #endif
 #ifdef CRISPLIB_LOGO_BASE64
     RUN_TEST(test_base64_request_is_scoped_to_one_program);
+#endif
+#ifdef CRISPLIB_LOGO_BASE64_ENCODE
+    RUN_TEST(test_base64_encode_request_is_scoped_to_one_program);
 #endif
 #ifdef CRISPLIB_LOGO_JSON
     RUN_TEST(test_json_staging_and_tokens_are_scoped_to_one_program);
