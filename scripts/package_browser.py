@@ -46,6 +46,9 @@ GCD_SOURCES = {"core/crisplib/" + path for path in (
     "bindings/logo/gcd-interpreter.c", "bindings/logo/gcd-number.h",
     "c/core/gcd.c", "include/crisp/gcd.h",
 )}
+CRC16_SOURCES = {"core/crisplib/" + path for path in (
+    "interpreter.c", "parts.h", "crc16.c", "include/crisp/crc16.h", "include/crisp/types.h",
+)}
 GCD_GUIDE = b"\nCrispLib supplies crispgcd a b for integers 0 through 32767.\n\n"
 CRISPLIB_LICENSE_SHA256 = "bddd7c54c915cd4bf69a13658cc866ae8c913178ce2d807acb53fa1538835e14"
 PROFILE = {"memoryBytes": 33554432, "stackBytes": 1048576,
@@ -201,10 +204,12 @@ def check_build(payload):
     # Exact equality also rejects duplicate or later overriding settings.
     optional_sources = {name for name in seen if name.startswith("core/crisplib/")}
     expected_flags = BUILD_FLAGS
-    if optional_sources:
-        if optional_sources != GCD_SOURCES:
-            raise ValueError("unexpected CrispLib source inventory")
+    if optional_sources == GCD_SOURCES:
         expected_flags = BUILD_FLAGS + [GCD_FLAG, "-Icore/crisplib/include"]
+    elif optional_sources == GCD_SOURCES | CRC16_SOURCES:
+        expected_flags = BUILD_FLAGS + ["-DCRISPLIB_LOGO=1", "-Icore/crisplib/include", GCD_FLAG]
+    elif optional_sources:
+        raise ValueError("unexpected CrispLib source inventory")
     if receipt.get("flags") != expected_flags:
         raise ValueError("compiler flags differ from the admitted finite-memory browser profile")
     profile = receipt.get("profile")
