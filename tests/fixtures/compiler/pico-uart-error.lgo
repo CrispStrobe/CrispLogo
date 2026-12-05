@@ -1,0 +1,4 @@
+; SPDX-License-Identifier: MIT
+print "before
+print quotient 1 0
+print "after
