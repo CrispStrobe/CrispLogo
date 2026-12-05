@@ -46,6 +46,12 @@ Windows job compares generated C with Linux and replays the compiler and
 applications on Windows. The other open desktop cells are macOS Intel and
 Windows ARM64.
 
+[CL11.6](docs/qualification/2026-12-05-compiled-worker.md) qualifies Stop
+and immediate restart for compiled Wasm applications in Chromium, Firefox
+and WebKit. The page can observe output before a program finishes and supply
+a fresh byte stream to its replacement. Live keyboard input during a pending
+read is a separate terminal milestone.
+
 ## Delivery order
 
 | ID | Scoped item | Status / next acceptance |

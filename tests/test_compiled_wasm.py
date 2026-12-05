@@ -21,19 +21,26 @@ FLAGS = ["-std=c99", "-O2", "-sSTANDALONE_WASM=1", "-sSUPPORT_LONGJMP=wasm",
          "-sALLOW_MEMORY_GROWTH=0", "-sINITIAL_MEMORY=2097152", "-sSTACK_SIZE=262144"]
 
 RUNNER = """
+import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { WASI } from 'node:wasi';
 const wasi = new WASI({ version: 'preview1', returnOnExit: true });
 const module = await WebAssembly.compile(readFileSync(process.argv[1]));
 const allowed = new Set(['proc_exit', 'fd_close', 'fd_write', 'fd_seek']);
-if (process.argv[2] === 'stdin') allowed.add('fd_read');
+const inspect = process.argv[2] === 'inspect';
+if (inspect || process.argv[2] === 'stdin') allowed.add('fd_read');
 for (const imp of WebAssembly.Module.imports(module)) {
     if (imp.module !== 'wasi_snapshot_preview1' || !allowed.has(imp.name))
         throw Error('unexpected import: ' + imp.module + '.' + imp.name);
 }
 const instance = await WebAssembly.instantiate(module, wasi.getImportObject());
 if (instance.exports.memory.buffer.byteLength !== 2097152) throw Error('unexpected memory size');
-process.exitCode = wasi.start(instance);
+if (inspect) {
+    assert.equal(typeof instance.exports._start, 'function');
+    assert.throws(() => instance.exports.memory.grow(1), RangeError);
+} else {
+    process.exitCode = wasi.start(instance);
+}
 """
 
 # Both logo_run calls execute in one module instance. Cancellation must unwind
@@ -305,6 +312,14 @@ def main():
             work = Path(directory)
             (work / "probe.c").write_text(READ_PROBE, encoding="ascii")
             require_success([emcc, *FLAGS, "probe.c", "-o", probes / "fd-read.wasm"], work)
+            # The parent browser worker test stops this generated application.
+            # It cannot be executed as a normal terminating Node/WASI case.
+            shutil.copyfile(fixtures / "occupied-loop.lgo", work / "program.lgo")
+            require_success([compiler, "program.lgo", "-o", "program.c"], work)
+            module = args.keep_modules.resolve() / "occupied-loop.wasm"
+            require_success([emcc, *FLAGS, "program.c", "-o", module], work)
+            require_success([node, "--no-warnings", "--input-type=module", "-e", RUNNER,
+                             module, "inspect"], work)
 
 
 if __name__ == "__main__":
