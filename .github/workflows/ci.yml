@@ -61,8 +61,19 @@ jobs:
       - name: Run the relocated SDL desktop interpreter on X11
         run: |
           cmake --install build-host --prefix "$RUNNER_TEMP/logo-sdl-stage"
-          mv "$RUNNER_TEMP/logo-sdl-stage" "$RUNNER_TEMP/relocated logo"
+          archive="$RUNNER_TEMP/crisplogo-sdl-linux-x86_64.tar.gz"
+          tar -C "$RUNNER_TEMP/logo-sdl-stage" -czf "$archive" bin share
+          mkdir "$RUNNER_TEMP/relocated logo"
+          tar -C "$RUNNER_TEMP/relocated logo" -xzf "$archive"
           xvfb-run -a /usr/bin/python3 tests/test_sdl_x11.py "$RUNNER_TEMP/relocated logo"
+
+      - name: Upload the tested SDL desktop interpreter
+        uses: actions/upload-artifact@v7
+        with:
+          name: crisplogo-sdl-linux-x86_64-${{ github.sha }}
+          path: ${{ runner.temp }}/crisplogo-sdl-linux-x86_64.tar.gz
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Run standalone JavaScript exports in Node and Chromium
         run: |

@@ -21,6 +21,10 @@ def check_install(prefix):
         "littlefs-BSD-3-Clause.txt": "third_party/littlefs/LICENSE.md",
         "SDL2-zlib.txt": "third_party/sdl2/LICENSE.txt",
     }
+    members = {p.relative_to(prefix).as_posix() for p in prefix.rglob("*") if p.is_file()}
+    allowed = {"bin/logo-sdl", "share/crisplogo-sdl/examples/square.lgo"}
+    allowed.update(f"share/crisplogo-sdl/licenses/{name}" for name in expected)
+    assert members == allowed, f"unexpected or missing install members: {members ^ allowed}"
     for name, original in expected.items():
         assert (data / "licenses" / name).read_bytes() == (root / original).read_bytes(), name
     assert (data / "examples/square.lgo").read_bytes() == (root / "web/examples/square.lgo").read_bytes()

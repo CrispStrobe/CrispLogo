@@ -40,6 +40,18 @@ cmake --build --preset=host --target logo logoc
 
 The expression prints `42`. The example file prints `Hello from Pico Logo`. Run `./build-host/logo` on its own for the interactive prompt. The native CLI is text-only. File and batch runs send uncaught errors to stderr and return a nonzero exit status. Applications embedding the C11 interpreter can use `logo_session` for input, output, cancellation and optional turtle callbacks. [CLI guide](docs/HOST-CLI.md) · [Embedding guide](docs/HOST-SESSIONS.md)
 
+## Draw in a Linux window
+
+Build the optional SDL2 interpreter and run the editable square from the repository root:
+
+```sh
+cmake --preset=host -DLOGO_BUILD_SDL_HOST=ON
+cmake --build --preset=host --target logo-sdl
+build-host/devices/sdl/logo-sdl web/examples/square.lgo
+```
+
+Type program input in the graphics window and read printed output in the terminal. Edit the file and press **F5** to start a fresh drawing. **Escape** closes the window, including during an input prompt. [Linux dependencies, installation and controls](docs/LINUX-SDL.md)
+
 ## Compile a Logo program
 
 Compile the same hello file and run it as a native executable.
