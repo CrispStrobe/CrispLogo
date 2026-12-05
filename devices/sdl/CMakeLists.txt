@@ -5,6 +5,9 @@ add_library(logo_sdl_app STATIC
     sdl_app.c sdl_turtle.c
     ../host/host_hardware.c ../host/host_storage.c)
 target_link_libraries(logo_sdl_app PUBLIC logo_session PkgConfig::SDL2)
+# Supply the SDL registration unit directly to each SDL executable so that the
+# linker's normal archive search leaves logo_core's default turtle unit unused.
+target_sources(logo_sdl_app INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/sdl_primitives.c")
 
 add_executable(logo-sdl sdl_main.c)
 target_link_libraries(logo-sdl PRIVATE logo_sdl_app)

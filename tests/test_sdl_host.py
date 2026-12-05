@@ -82,8 +82,13 @@ class SdlHostTests(unittest.TestCase):
         self.finish()
         self.assertEqual(self.out.read_bytes(), b"first\nfalse\nreply\nGold\ndrawn\n")
 
-        # The final surface has four white edges and a separate white segment.
-        # Sample midpoints to avoid shared endpoints and rasterization ambiguity.
+        self.assert_pixels({
+            (255, 255, 255): [(0, 10), (10, 20), (20, 10), (10, 0), (35, 0)],
+            (0, 0, 0): [(10, 10), (25, 0), (-10, 0)],
+        })
+
+    def assert_pixels(self, samples):
+        # The driver saves the actual window as a bottom-up, 24-bit BGR BMP.
         bmp = self.frame.read_bytes()
         self.assertEqual(bmp[:2], b"BM")
         offset, = struct.unpack_from("<I", bmp, 10)
@@ -91,16 +96,33 @@ class SdlHostTests(unittest.TestCase):
         bits, = struct.unpack_from("<H", bmp, 28)
         self.assertEqual((width, height, bits), (320, 240, 24))
         stride = (width * 3 + 3) & ~3
+        for rgb, points in samples.items():
+            for x, y in points:
+                row = height - 1 - (height // 2 - y)
+                i = offset + row * stride + (width // 2 + x) * 3
+                self.assertEqual(tuple(reversed(bmp[i:i + 3])), rgb, (x, y))
 
-        def pixel(x, y):
-            row = height - 1 - (height // 2 - y)
-            i = offset + row * stride + (width // 2 + x) * 3
-            return bmp[i:i + 3]
+    def test_window_clips_diagonal_from_beyond_both_edges(self):
+        self.start('ht window pu setpos [-100000 -100000]\n'
+                   'pd setpos [100000 100000]\nprint "drawn\n', capture_frame=True)
+        self.wait_for(b"drawn\n")
+        self.finish()
+        self.assert_pixels({
+            (255, 255, 255): [(-119, -119), (0, 0), (120, 120)],
+            (0, 0, 0): [(-119, -118), (0, 1), (119, 120)],
+        })
 
-        for point in [(0, 10), (10, 20), (20, 10), (10, 0), (35, 0)]:
-            self.assertEqual(pixel(*point), b"\xff" * 3, point)
-        for point in [(10, 10), (25, 0), (-10, 0)]:
-            self.assertEqual(pixel(*point), b"\x00" * 3, point)
+    def test_palette_edits_recolour_ink_and_restore_the_selected_background(self):
+        drawing = 'ht setpalette 248 [1 2 3] setbg 248\nsetpc 248 fd 30\nsetpalette 248 [4 5 6]\n'
+        for command, samples in [
+            ("", {(4, 5, 6): [(0, 15)], (1, 2, 3): [(10, 15)]}),
+            ("restorepalette", {(255, 0, 0): [(0, 15), (10, 15)]}),
+        ]:
+            with self.subTest(command=command):
+                self.start(drawing + command + '\nprint "drawn\n', capture_frame=True)
+                self.wait_for(b"drawn\n")
+                self.finish()
+                self.assert_pixels(samples)
 
     def test_eof_applies_to_one_run(self):
         self.start('print "eof\nprint list? rw\nprint list? rw\nprint "done\n')
@@ -134,6 +156,16 @@ class SdlHostTests(unittest.TestCase):
                 self.wait_for(b"waiting\n")
                 self.finish()
                 self.assertEqual(self.out.read_bytes(), b"waiting\n")
+
+    def test_unsupported_turtle_command_reports_its_name_and_line(self):
+        for command in ["wrap", "stamp"]:
+            with self.subTest(command=command):
+                self.start(f'print "start\n{command}\nprint "stale\n')
+                self.wait_for(b"edited project.lgo:2:", error=True)
+                self.finish(status=1)
+                self.assertIn(f"i can't run {command} on this device".encode(),
+                              self.err.read_bytes().lower())
+                self.assertEqual(self.out.read_bytes(), b"start\n")
 
     def test_logo_error_keeps_authored_line_and_failure_status(self):
         self.start('print "start\nunknown.sdl.command\nprint "stale\n')
