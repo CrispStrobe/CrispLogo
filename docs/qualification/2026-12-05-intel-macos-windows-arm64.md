@@ -1,6 +1,6 @@
 # Desktop qualification on Intel macOS and Windows ARM64
 
-[PR #71](https://github.com/CrispStrobe/CrispLogo/pull/71) adds the two desktop targets to the [native compiler workflow](../../.github/workflows/compiler-desktop.yml). Its [execution run](https://github.com/CrispStrobe/CrispLogo/actions/runs/47542001058) uses [source `3e503ed`](https://github.com/CrispStrobe/CrispLogo/commit/3e503ed9cf535775479696ea78b0961a95299c9b). Each platform has its own artifact. Native execution on a platform remains open until its job produces that artifact.
+[PR #71](https://github.com/CrispStrobe/CrispLogo/pull/71) adds the two desktop targets to the [native compiler workflow](../../.github/workflows/compiler-desktop.yml). The local runs below used [source `3e503ed`](https://github.com/CrispStrobe/CrispLogo/commit/3e503ed9cf535775479696ea78b0961a95299c9b). The [PR checks](https://github.com/CrispStrobe/CrispLogo/pull/71/checks) track the hosted runs. Each platform has its own artifact. Native execution on a platform remains open until its job produces that artifact.
 
 ## Linux execution and Windows cross-build
 
@@ -13,6 +13,8 @@
 The Linux applications printed Hello, drew seven ordered edges and reported division by zero at `runtime-error.lgo:2:9` after printing `before`. Parcel matched the balanced, uneven, invalid and EOF transcripts. A live process accepted four CRLF replies after their prompts appeared. A Ctrl-Z byte exercised invalid input. The driver reported an unsupported instruction at line 2, column 3. A forced output write failure preserved the existing generated file, removed temporary output and allowed the next compile to succeed.
 
 The [build and replay ZIP](receipts/2026-12-05-desktop-intel-windows-arm64/linux-build-and-replay.zip) contains the original Linux ABI, driver, application and manifest JSON files and the Windows ARM64 cross-build inspection. Its SHA-256 is `0e6d88b89096966abe3d9e2e48971792f522c3332eee84fa2fdf3dffc8552f14`. The Linux-hosted LLVM-MinGW archive SHA-256 is `3aed6fa47be909884cb3e5634d6b7254604d7104832d6312f8435fb23d5a9bab`.
+
+The local regression runs also passed 64 rich and 19 compact compiler tests, 20 turtle, Stars and Wrap cases, 61 host CLI cases and 11 host package cases. The eleven-source audit admitted Hello, Square, Stars and Parcel. Standalone JavaScript exports ran in Chromium, Firefox and WebKit. Each engine checked seven fractional drawing segments, the positioned error and Stop/restart.
 
 ## Native execution criteria
 
