@@ -53,6 +53,7 @@ typedef struct {
 bool lc_parse(LcProgram *program, const char *source, const char *filename, FILE *errors);
 bool lc_emit(FILE *out, const LcProgram *program, const char *filename);
 bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, FILE *errors);
+bool lc_emit_js(FILE *out, const LcProgram *program, const char *filename, FILE *errors);
 void string_literal(FILE *out, const char *text);
 
 #endif

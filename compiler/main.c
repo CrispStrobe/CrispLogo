@@ -169,8 +169,10 @@ static FILE *open_temp(const char *output, char **temp)
 }
 #endif
 
+typedef enum { TARGET_C99, TARGET_C89, TARGET_JS } Target;
+
 static bool publish(const LcProgram *program, const char *filename,
-                    const PathChar *output, const char *output_label, bool compact)
+                    const PathChar *output, const char *output_label, Target target)
 {
     PathChar *temp;
     FILE *stream = open_temp(output, &temp);
@@ -179,12 +181,14 @@ static bool publish(const LcProgram *program, const char *filename,
         free(temp);
         return false;
     }
-    bool ok = compact ? lc_emit_compact(stream, program, filename, stderr)
-                      : lc_emit(stream, program, filename);
+    bool ok;
+    if (target == TARGET_JS) ok = lc_emit_js(stream, program, filename, stderr);
+    else if (target == TARGET_C89) ok = lc_emit_compact(stream, program, filename, stderr);
+    else ok = lc_emit(stream, program, filename);
     bool write_error = ferror(stream) != 0;
     if (fclose(stream) != 0) write_error = true;
     if (write_error) {
-        fprintf(stderr, "%s: unable to write generated C\n", output_label);
+        fprintf(stderr, "%s: unable to write generated program\n", output_label);
         ok = false;
     }
 #ifdef _WIN32
@@ -205,7 +209,7 @@ static bool publish(const LcProgram *program, const char *filename,
 }
 
 static int compile_file(const PathChar *source_path, const char *source_label,
-                        const PathChar *output_path, const char *output_label, bool compact)
+                        const PathChar *output_path, const char *output_label, Target target)
 {
 #ifdef _WIN32
     FILE *input = _wfopen(source_path, L"rb");
@@ -224,7 +228,7 @@ static int compile_file(const PathChar *source_path, const char *source_label,
                  output_allowed(input, output_path, output_label);
     fclose(input);
     if (ok) ok = lc_parse(program, source, source_label, stderr) &&
-                 publish(program, source_label, output_path, output_label, compact);
+                 publish(program, source_label, output_path, output_label, target);
     free(source);
     free(program);
     return ok ? 0 : 1;
@@ -236,15 +240,16 @@ int wmain(int argc, wchar_t **argv)
 int main(int argc, char **argv)
 #endif
 {
-    const char *usage = "usage: logoc [--target c99|c89] SOURCE.lgo -o PROGRAM.c\n";
+    const char *usage = "usage: logoc [--target c99|c89|js] SOURCE.lgo -o OUTPUT\n";
     if (argc == 2 && path_compare(argv[1], PATH_LITERAL("--help")) == 0) {
         fputs(usage, stdout);
         return 0;
     }
-    bool compact = false;
+    Target target = TARGET_C99;
     if (argc == 6 && path_compare(argv[1], PATH_LITERAL("--target")) == 0) {
-        compact = path_compare(argv[2], PATH_LITERAL("c89")) == 0;
-        if (!compact && path_compare(argv[2], PATH_LITERAL("c99")) != 0) {
+        if (path_compare(argv[2], PATH_LITERAL("c89")) == 0) target = TARGET_C89;
+        else if (path_compare(argv[2], PATH_LITERAL("js")) == 0) target = TARGET_JS;
+        else if (path_compare(argv[2], PATH_LITERAL("c99")) != 0) {
             fputs(usage, stderr);
             return 2;
         }
@@ -260,13 +265,13 @@ int main(int argc, char **argv)
     char *output_label = utf8_label(argv[3]);
     int status = 1;
     if (source_label && output_label)
-        status = compile_file(argv[1], source_label, argv[3], output_label, compact);
+        status = compile_file(argv[1], source_label, argv[3], output_label, target);
     else
         fputs("logoc: unable to convert a file name to UTF-8\n", stderr);
     free(source_label);
     free(output_label);
     return status;
 #else
-    return compile_file(argv[1], argv[1], argv[3], argv[3], compact);
+    return compile_file(argv[1], argv[1], argv[3], argv[3], target);
 #endif
 }

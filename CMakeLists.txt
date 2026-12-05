@@ -751,8 +751,16 @@ if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND NOT EMSCRIPTEN)
         DEPENDS LICENSE compiler/compact_runtime.h compiler/embed_runtime.cmake
         VERBATIM
     )
+    set(embedded_js_runtime "${CMAKE_CURRENT_BINARY_DIR}/embedded_js_runtime.h")
+    add_custom_command(
+        OUTPUT "${embedded_js_runtime}"
+        COMMAND ${CMAKE_COMMAND} "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}" -DJS=ON
+                "-DOUTPUT=${embedded_js_runtime}" -P "${CMAKE_CURRENT_SOURCE_DIR}/compiler/embed_runtime.cmake"
+        DEPENDS LICENSE compiler/js_runtime.mjs compiler/embed_runtime.cmake
+        VERBATIM
+    )
     add_executable(logoc compiler/main.c compiler/frontend.c compiler/emit.c compiler/compact.c
-                   "${embedded_runtime}" "${embedded_compact_runtime}")
+                   compiler/js_emit.c "${embedded_runtime}" "${embedded_compact_runtime}" "${embedded_js_runtime}")
     target_include_directories(logoc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
     target_link_libraries(logoc PRIVATE logo_core logo_devices m)
     if(MINGW)
