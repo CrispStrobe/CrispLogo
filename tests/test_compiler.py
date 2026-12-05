@@ -33,6 +33,16 @@ class CompilerTests(unittest.TestCase):
         self.moved = self.cwd / "relocated C99"
         self.moved.mkdir()
 
+    def test_binary32_literal_spelling_is_independent_of_host_stdio(self):
+        numbers = ["0", "-0", "1", "-13.25", "0.1", "1.00000011920928955078125",
+                   "1.40129846e-45", "1.17549435e-38", "3.40282347e38"]
+        self.source.write_bytes("".join(f"print {n}\n" for n in numbers).encode("ascii"))
+        generated = self.generate().read_bytes()
+        literals = re.findall(rb"LgValue value[0-9]+ = lg_num\(([^)]*)\)", generated)
+        self.assertEqual(literals, [b"0x0p+0f", b"-0x0p+0f", b"0x1p+0f", b"-0x1.a8p+3f",
+                                    b"0x1.99999ap-4f", b"0x1.000002p+0f", b"0x1p-149f",
+                                    b"0x1p-126f", b"0x1.fffffep+127f"])
+
     def test_unused_crisplib_does_not_add_sdk_headers(self):
         self.source.write_text('print 42\n')
         for target in ("c89", "c99"):

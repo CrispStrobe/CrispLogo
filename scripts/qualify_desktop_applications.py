@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -104,6 +105,42 @@ def replay(executable, label, stdin, status, stdout, stderr):
             'stdout': result.stdout.decode('ascii'), 'stderr': result.stderr.decode('ascii')}
 
 
+def replay_live_parcel(executable, case):
+    replies = [word + '\r\n' for word in case['stdin'].splitlines()]
+    exchanges = []
+    with subprocess.Popen([executable], cwd=executable.parent, stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE) as child:
+        # Blocking pipe reads work on Windows too. Reap a child that waits for
+        # input before flushing its prompt, including on a failed comparison.
+        timeout = threading.Timer(10, child.kill)
+        timeout.start()
+        try:
+            for line in case['stdout'].splitlines(keepends=True):
+                actual = child.stdout.readline()
+                if actual != line.encode('ascii'):
+                    raise ValueError(f'live parcel: expected {line!r}, received {actual!r}')
+                if line.startswith('Parcel weight '):
+                    if len(exchanges) >= len(replies):
+                        raise ValueError('live parcel: unexpected extra prompt')
+                    reply = replies[len(exchanges)]
+                    child.stdin.write(reply.encode('ascii'))
+                    child.stdin.flush()
+                    exchanges.append({'prompt': line, 'reply': reply})
+                    if len(exchanges) == len(replies):
+                        child.stdin.close()
+            extra, error = child.stdout.read(), child.stderr.read()
+            status = child.wait()
+            if len(exchanges) != len(replies) or extra or error or status:
+                raise ValueError(f'live parcel: status {status}, extra stdout {extra!r}, stderr {error!r}')
+        finally:
+            timeout.cancel()
+            timeout.join()
+            if child.poll() is None:
+                child.kill()
+    return {'case': 'parcel-live-crlf', 'exchanges': exchanges, 'status': status,
+            'stdout': case['stdout'], 'stderr': ''}
+
+
 def run_applications(inputs, cc, output, expected_digest):
     manifest, manifest_sha = verify_inputs(inputs, expected_digest)
     version = subprocess.check_output([cc, '--version'], text=True, timeout=10)
@@ -117,29 +154,35 @@ def run_applications(inputs, cc, output, expected_digest):
     destination = output / 'relocated applications'
     destination.mkdir()
     programs = {}
+    suffix = '.exe' if sys.platform == 'win32' else ''
     with tempfile.TemporaryDirectory(prefix='desktop Logo compilation ') as directory:
         for name in manifest['programs']:
             generated = inputs / (name + '.c')
             units = [generated]
             if name == 'squares':
                 units = ['-DLOGO_NO_MAIN', '-include', generated, SVG_HOST]
-            binary = Path(directory) / name
+            binary = Path(directory) / (name + suffix)
             subprocess.run([cc, *flags, *units, '-lm', '-o', binary], cwd=directory,
                            check=True, timeout=90)
-            installed = destination / name
+            installed = destination / binary.name
             shutil.move(binary, installed)
             programs[name] = {'binary': str(installed.relative_to(output)),
                               'binary_sha256': digest(installed.read_bytes()),
                               **manifest['programs'][name]}
     observations = [
-        replay(destination / 'hello', 'hello', '', 0, 'Hello from Pico Logo\n', ''),
-        replay(destination / 'runtime-error', 'runtime-error', '', 1, 'before\n',
+        replay(destination / ('hello' + suffix), 'hello', '', 0, 'Hello from Pico Logo\n', ''),
+        replay(destination / ('runtime-error' + suffix), 'runtime-error', '', 1, 'before\n',
                "runtime-error.lgo:2:9: Can't divide by zero\n"),
-        replay(destination / 'squares', 'squares', '', 0, None, ''),
+        replay(destination / ('squares' + suffix), 'squares', '', 0, None, ''),
     ]
+    parcel = destination / ('parcel' + suffix)
     for case in json.loads((FIXTURES / 'parcel-transcripts.json').read_bytes()):
-        observations.append(replay(destination / 'parcel', 'parcel-' + case['name'], case['stdin'],
-                                   0, case['stdout'], ''))
+        observations.append(replay(parcel, 'parcel-' + case['name'], case['stdin'], 0, case['stdout'], ''))
+        if case['name'] == 'balanced':
+            observations.append(replay_live_parcel(parcel, case))
+        if case['name'] == 'invalid':
+            # Text-mode stdin on the Windows CRT treats this byte as EOF.
+            observations.append(replay(parcel, 'parcel-control-z', '\x1a\n', 0, case['stdout'], ''))
     write_report(output / 'report.json', {
         'cc': cc, 'cc_version': version.splitlines()[0], 'cflags': flags,
         'manifest_sha256': manifest_sha, 'compiler_sha256': manifest['compiler_sha256'],

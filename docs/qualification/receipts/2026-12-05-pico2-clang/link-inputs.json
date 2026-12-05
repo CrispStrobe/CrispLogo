@@ -1,0 +1,997 @@
+{
+  "build/CMakeFiles/logo_pico.dir/main.c.o": {
+    "sha256": "2c9dd26f51a9fec53a3050fd17a8d9419abd8fcec293bbeab1cc3d13b17a2c13",
+    "source": "project/examples/compiler/pico_uart/main.c",
+    "mapped_section_bytes": 3780
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/common/hardware_claim/claim.c.o": {
+    "sha256": "61e233a4ba5bf49e0a36962a46289a2d2e0310831d1d84a54198bae600086412",
+    "source": "sdk/src/common/hardware_claim/claim.c",
+    "mapped_section_bytes": 94
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_sync/critical_section.c.o": {
+    "sha256": "13fcbec0d8967b68c7df8aafad9ce4cdb1a48633abaa496563b41efeb82f42f5",
+    "source": "sdk/src/common/pico_sync/critical_section.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_sync/lock_core.c.o": {
+    "sha256": "70b98dc7d333fcbc35bafb845ac528f454ca9b3cdb5d3dfbf7f29124ae77e334",
+    "source": "sdk/src/common/pico_sync/lock_core.c",
+    "mapped_section_bytes": 14
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_sync/mutex.c.o": {
+    "sha256": "8280832f3e380a0788e643d85ff5f0a26f6e5075f285198e95b32bba90ad9266",
+    "source": "sdk/src/common/pico_sync/mutex.c",
+    "mapped_section_bytes": 376
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_sync/sem.c.o": {
+    "sha256": "fcd77a772aee7bce69876aee9613d45abcd61299e508a3de56f4b13dbc486a84",
+    "source": "sdk/src/common/pico_sync/sem.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_time/time.c.o": {
+    "sha256": "1a62bc03bfa4e889916514372486f385fa6b5b96f52b5865506cdc6d5c4ab48e",
+    "source": "sdk/src/common/pico_time/time.c",
+    "mapped_section_bytes": 2290
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_time/timeout_helper.c.o": {
+    "sha256": "75c0262f20ee4f6a8289d8a75f2c29bcc8f47afcfada6d0708ff1ad0dd84a082",
+    "source": "sdk/src/common/pico_time/timeout_helper.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_util/datetime.c.o": {
+    "sha256": "50b2fdbb66bdd87e540549f64e29bd279124a25c6d74417f4981e4908e45f213",
+    "source": "sdk/src/common/pico_util/datetime.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_util/pheap.c.o": {
+    "sha256": "005223e975c0c4ddbfe7dcc245af47eb1ec556f6cab31c56e032f6c9f0ea538d",
+    "source": "sdk/src/common/pico_util/pheap.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_util/queue.c.o": {
+    "sha256": "179ab843687d42faf6e77d2d579e07b2d1d8e2d769c4516b6e6bcf791e67370d",
+    "source": "sdk/src/common/pico_util/queue.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2350/pico_platform/platform.c.o": {
+    "sha256": "743a7dd65a4971f966f1a437c77b0c2b275e42958c34de6897e09dcf9a015b73",
+    "source": "sdk/src/rp2350/pico_platform/platform.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_boot_lock/boot_lock.c.o": {
+    "sha256": "bc88caab68badfec3bc99215ce9b158aa49e2d0c19f53b67485359dc9653dd4e",
+    "source": "sdk/src/rp2_common/hardware_boot_lock/boot_lock.c",
+    "mapped_section_bytes": 64
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_clocks/clocks.c.o": {
+    "sha256": "2c8c252df0d1d5c8475350bf1028c3c5334f2a24895d5fbe816a10f1e6f208ce",
+    "source": "sdk/src/rp2_common/hardware_clocks/clocks.c",
+    "mapped_section_bytes": 314
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_divider/divider.c.o": {
+    "sha256": "392a5ceda5c7497ee787be0a6e27bc650a7bc73f3b5de27792b04c783d4f0728",
+    "source": "sdk/src/rp2_common/hardware_divider/divider.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_gpio/gpio.c.o": {
+    "sha256": "41d6ddda9d0135daac5ba29f0ff98d670a5316497d56c3683da035d9d20c6af3",
+    "source": "sdk/src/rp2_common/hardware_gpio/gpio.c",
+    "mapped_section_bytes": 62
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_irq/irq.c.o": {
+    "sha256": "d9163fe83ebc677a541ed6eee7188231279aaf1097be7603cc01da2ede342097",
+    "source": "sdk/src/rp2_common/hardware_irq/irq.c",
+    "mapped_section_bytes": 208
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_irq/irq_handler_chain.S.o": {
+    "sha256": "265716684c383595b7f51ae6f781218df0cab74eab06c2eae21cf8b53083be2d",
+    "source": "sdk/src/rp2_common/hardware_irq/irq_handler_chain.S",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_pll/pll.c.o": {
+    "sha256": "1c8ab8d72c1caf10a2065d60362ad582ecf6bd3f2ad76ff971dd5cf83c9d65a7",
+    "source": "sdk/src/rp2_common/hardware_pll/pll.c",
+    "mapped_section_bytes": 192
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_sync/sync.c.o": {
+    "sha256": "7b3015de05eb4f651021374c72497e9b686fefe01c998e5de226376d21ee739c",
+    "source": "sdk/src/rp2_common/hardware_sync/sync.c",
+    "mapped_section_bytes": 25
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_sync_spin_lock/sync_spin_lock.c.o": {
+    "sha256": "7ccb13fab10d82f706f28b4e327a8b92b37542b759209230f04db800c1b6634e",
+    "source": "sdk/src/rp2_common/hardware_sync_spin_lock/sync_spin_lock.c",
+    "mapped_section_bytes": 302
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_ticks/ticks.c.o": {
+    "sha256": "601e927fb2c85219cf3da667fa6450243cb8bf065f5d82f7a37fcdd11a19023c",
+    "source": "sdk/src/rp2_common/hardware_ticks/ticks.c",
+    "mapped_section_bytes": 26
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_timer/timer.c.o": {
+    "sha256": "bf832b071ddaab6cdee585b9445159545114f3d19e30c3172beb21bb1c78cf67",
+    "source": "sdk/src/rp2_common/hardware_timer/timer.c",
+    "mapped_section_bytes": 370
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_uart/uart.c.o": {
+    "sha256": "de0d919f6dc89f0d72382c58e111a6e2c11a389ffae4f6c0db3289aac0794be4",
+    "source": "sdk/src/rp2_common/hardware_uart/uart.c",
+    "mapped_section_bytes": 332
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_vreg/vreg.c.o": {
+    "sha256": "15c454e47c2d13162e102715ef3835af8d8da810247cffe4ac2d5a52612c17e9",
+    "source": "sdk/src/rp2_common/hardware_vreg/vreg.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_watchdog/watchdog.c.o": {
+    "sha256": "3de7b37a80b2a7c6e9aa018467dbd43ed6a3d0e10831021d6510398d490eb119",
+    "source": "sdk/src/rp2_common/hardware_watchdog/watchdog.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/hardware_xosc/xosc.c.o": {
+    "sha256": "34b2d0df259e248148ff3353e75859a7fe06afe0b5b540c97f7b621bbb81018e",
+    "source": "sdk/src/rp2_common/hardware_xosc/xosc.c",
+    "mapped_section_bytes": 74
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_atomic/atomic.c.o": {
+    "sha256": "01b6de328c6c30c48e831fd00f7147b2b55aa5131b20f7bace75b0545e32090f",
+    "source": "sdk/src/rp2_common/pico_atomic/atomic.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_bit_ops/bit_ops_aeabi.S.o": {
+    "sha256": "f36c54eb698f387d2493061bbe7ba30bab32e6f0315e09db609b5e7d67b0f9e2",
+    "source": "sdk/src/rp2_common/pico_bit_ops/bit_ops_aeabi.S",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_bootrom/bootrom.c.o": {
+    "sha256": "ab4eef6318ea020d779338320860d8bdacf096d7f7257b0d49c3a26925381aa5",
+    "source": "sdk/src/rp2_common/pico_bootrom/bootrom.c",
+    "mapped_section_bytes": 22
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_bootrom/bootrom_lock.c.o": {
+    "sha256": "96a4f4f9aa99f915b49cdf81d5fac8eb3a9b7409c0275f27f27809c6a64fdb7c",
+    "source": "sdk/src/rp2_common/pico_bootrom/bootrom_lock.c",
+    "mapped_section_bytes": 36
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_clib_interface/picolibc_interface.c.o": {
+    "sha256": "6c9e6188298b7b2e04a3cc30bfb14f3adbb2f810d96fac789b59e8bcc510a238",
+    "source": "sdk/src/rp2_common/pico_clib_interface/picolibc_interface.c",
+    "mapped_section_bytes": 74
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_crt0/crt0.S.o": {
+    "sha256": "4e30718d63ce5cbf94253cab64d8379589ffc7ba60a76204a1805b2bcdd84af7",
+    "source": "sdk/src/rp2_common/pico_crt0/crt0.S",
+    "mapped_section_bytes": 6648
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_cxx_options/new_delete.cpp.o": {
+    "sha256": "83c6c9da92416810858c76fc63e72b0e9079f222f4adbb0adc23bcc3cf229cdf",
+    "source": "sdk/src/rp2_common/pico_cxx_options/new_delete.cpp",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_divider/divider_compiler.c.o": {
+    "sha256": "d7f7c29468978400f5eecc6b933e6e31a62c82886b29845ec4bee4658a32704c",
+    "source": "sdk/src/rp2_common/pico_divider/divider_compiler.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_aeabi_dcp.S.o": {
+    "sha256": "9b9ef02eb733c6ce00d19398bcdda6bdb19626c3dd1fbbb5ab52c8f2d141cd19",
+    "source": "sdk/src/rp2_common/pico_double/double_aeabi_dcp.S",
+    "mapped_section_bytes": 738
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_conv_m33.S.o": {
+    "sha256": "42e6ba7f35537c32d57a44b10a78c74f63eeb5946b031310da1971257433a6a3",
+    "source": "sdk/src/rp2_common/pico_double/double_conv_m33.S",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_fma_dcp.S.o": {
+    "sha256": "c7c496dae96e5707a6d360147fe0e93b2159ab88357b0f0c88b2741e5f3509e1",
+    "source": "sdk/src/rp2_common/pico_double/double_fma_dcp.S",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o": {
+    "sha256": "0eefc244f394d3eaf3ce497c28141eed4003ec5ac876beebca1b1b1569e4847b",
+    "source": "sdk/src/rp2_common/pico_double/double_math.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_sci_m33.S.o": {
+    "sha256": "73610693b4801d8c9b23eca6eff2d67f59fd31d708267901f864498a2b7cce5e",
+    "source": "sdk/src/rp2_common/pico_double/double_sci_m33.S",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_flash/flash.c.o": {
+    "sha256": "d4b4bf7858922b5c1f83c06099c72c1836937e302ea02868eaefa06dfdceddbd",
+    "source": "sdk/src/rp2_common/pico_flash/flash.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_float/float_common_m33.S.o": {
+    "sha256": "89297432f36244f8ab8ed041c8f92134b0afacaddf8db7a7b24f58da5c612674",
+    "source": "sdk/src/rp2_common/pico_float/float_common_m33.S",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_float/float_conv32_vfp.S.o": {
+    "sha256": "412204bf0c5f78f369bc7aa9c9e7cccc1abfdf4e513aa9ea5a940dc577578eec",
+    "source": "sdk/src/rp2_common/pico_float/float_conv32_vfp.S",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_float/float_math.c.o": {
+    "sha256": "a7f04354c83569d020463ac036bf5568ebbd4a64ea349e37e671b19e5957fef4",
+    "source": "sdk/src/rp2_common/pico_float/float_math.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_float/float_sci_m33_vfp.S.o": {
+    "sha256": "27a5181e472505766bd4d73b79b30ad3238a2c03be528411cff7a447b38629ca",
+    "source": "sdk/src/rp2_common/pico_float/float_sci_m33_vfp.S",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_malloc/malloc.c.o": {
+    "sha256": "5751904e28a1ab4f3968d43d05d4dfdc8bcdba645dea8710860ae745c10c9032",
+    "source": "sdk/src/rp2_common/pico_malloc/malloc.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_platform_common/common.c.o": {
+    "sha256": "6960d9d2e4d312d4480c1a40feaa6fa67ffab1551041d07333e42cc9dafa7ae0",
+    "source": "sdk/src/rp2_common/pico_platform_common/common.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_platform_panic/panic.c.o": {
+    "sha256": "7b50082034fb463265da8032f9eb53cb0b00446dea94b02119b06f53b00e458e",
+    "source": "sdk/src/rp2_common/pico_platform_panic/panic.c",
+    "mapped_section_bytes": 60
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_printf/printf.c.o": {
+    "sha256": "597216c09f1f45c01cd318830eb82f74c229f1df65977128f3b31aac04a5f7d4",
+    "source": "sdk/src/rp2_common/pico_printf/printf.c",
+    "mapped_section_bytes": 7436
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_runtime/runtime.c.o": {
+    "sha256": "32f17fd411d2bb4bf52eee97910851f6baae3ddc8004749d44ad2f30c782975e",
+    "source": "sdk/src/rp2_common/pico_runtime/runtime.c",
+    "mapped_section_bytes": 22
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_runtime_init/runtime_init.c.o": {
+    "sha256": "598b37a084300f7b7f1a644da598d060499e85f19d9456f7f73d8d4f7a59adf7",
+    "source": "sdk/src/rp2_common/pico_runtime_init/runtime_init.c",
+    "mapped_section_bytes": 718
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_runtime_init/runtime_init_clocks.c.o": {
+    "sha256": "12bfbe8145fc7508282b6c0c399a96c1409d4e88e5177c11453911aaafa1070f",
+    "source": "sdk/src/rp2_common/pico_runtime_init/runtime_init_clocks.c",
+    "mapped_section_bytes": 304
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_runtime_init/runtime_init_stack_guard.c.o": {
+    "sha256": "ebbb7a19d3cd6dbe75b655d1a835603609d4ed668ad86c062c29fb237c1aefe8",
+    "source": "sdk/src/rp2_common/pico_runtime_init/runtime_init_stack_guard.c",
+    "mapped_section_bytes": 0
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_standard_binary_info/standard_binary_info.c.o": {
+    "sha256": "140c126a05b29b23ed36e9166d038f12b3717be70fdac682dee144466b1a1baa",
+    "source": "sdk/src/rp2_common/pico_standard_binary_info/standard_binary_info.c",
+    "mapped_section_bytes": 112
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_stdio/stdio.c.o": {
+    "sha256": "8a642948349d8739d295c915a395c977d050ccbb35101412e80b8cf9ec88f6f6",
+    "source": "sdk/src/rp2_common/pico_stdio/stdio.c",
+    "mapped_section_bytes": 808
+  },
+  "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_stdlib/stdlib.c.o": {
+    "sha256": "e70561668d24d4f1aae6985eb9110713e6b735590e91de205dec554f343e1bf6",
+    "source": "sdk/src/rp2_common/pico_stdlib/stdlib.c",
+    "mapped_section_bytes": 0
+  },
+  "build/pico-sdk/src/rp2350/boot_stage2/CMakeFiles/bs2_default_library.dir/bs2_default_padded_checksummed.S.o": {
+    "sha256": "09e425f326e09d74596dbc184319bde0fa3753fbf2acb485ec7aec121e084d4d",
+    "source": "build/pico-sdk/src/rp2350/boot_stage2/bs2_default_padded_checksummed.S",
+    "mapped_section_bytes": 0
+  },
+  "build/pico_flash_region.ld": {
+    "sha256": "e86d0a7f5ab9ab3144985e747cfc6b89efde3804bbe252a10360ae5c69ea3414"
+  },
+  "sdk/src/rp2_common/pico_crt0/rp2350/memmap_default.ld": {
+    "sha256": "2349d98352370fc22d84d482e53313300e8a52ea42529eced235fa99c109234f"
+  },
+  "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc++.a": {
+    "sha256": "f17cbbcd5b5cc1af712ccd6ed931374c173af0c0655286b5fedcfbfde571df8e",
+    "extracted": []
+  },
+  "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc++abi.a": {
+    "sha256": "54be3511f334e31d9bcd4853de9b0e186070bca6e2c7baa500df805047a781f7",
+    "extracted": []
+  },
+  "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a": {
+    "sha256": "b0571cd9c0bb5c052c7c12564de8ba632e223dc887af630da18b85db3eaddb8d",
+    "extracted": [
+      {
+        "member": "aeabi_memset.c.o",
+        "symbol": "__aeabi_memset",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_printf/printf.c.o",
+        "mapped_section_bytes": 10
+      },
+      {
+        "member": "bzero.c.o",
+        "symbol": "__aeabi_memclr8",
+        "reference": "build/CMakeFiles/logo_pico.dir/main.c.o",
+        "mapped_section_bytes": 8
+      },
+      {
+        "member": "libc_ctype_ctype_.c.o",
+        "symbol": "_ctype_",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_strtoul.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_errno_errno.c.o",
+        "symbol": "errno",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_strtoul.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_misc_fini.c.o",
+        "symbol": "__libc_fini_array",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_stdlib_pico-exit.c.o)",
+        "mapped_section_bytes": 58
+      },
+      {
+        "member": "libc_misc_init.c.o",
+        "symbol": "__libc_init_array",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_clib_interface/picolibc_interface.c.o",
+        "mapped_section_bytes": 106
+      },
+      {
+        "member": "libc_misc_lock.c.o",
+        "symbol": "__lock___libc_recursive_mutex",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_time_lcltime_r.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_picolib_machine_arm_read_tp.S.o",
+        "symbol": "__tls",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_picolib_machine_arm_tls.c.o)",
+        "mapped_section_bytes": 4
+      },
+      {
+        "member": "libc_picolib_machine_arm_tls.c.o",
+        "symbol": "_set_tls",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_clib_interface/picolibc_interface.c.o",
+        "mapped_section_bytes": 22
+      },
+      {
+        "member": "libc_picolib_picosbrk.c.o",
+        "symbol": "sbrk",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(malloc-free.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_stdlib_div.c.o",
+        "symbol": "div",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_time_mktime.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_stdlib_environ.c.o",
+        "symbol": "environ",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_stdlib_getenv_r.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_stdlib_getenv.c.o",
+        "symbol": "getenv",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_time_tzset.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_stdlib_getenv_r.c.o",
+        "symbol": "_findenv",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_stdlib_getenv.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_stdlib_pico-exit.c.o",
+        "symbol": "exit",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_crt0/crt0.S.o",
+        "mapped_section_bytes": 34
+      },
+      {
+        "member": "libc_string_memcmp.c.o",
+        "symbol": "memcmp",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_atomic/atomic.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_string_strncmp.c.o",
+        "symbol": "strncmp",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_stdlib_getenv_r.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_string_strnlen.c.o",
+        "symbol": "strnlen",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_vfprintf.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_time_gettzinfo.c.o",
+        "symbol": "__gettzinfo",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_time_lcltime_r.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_time_gmtime_r.c.o",
+        "symbol": "gmtime_r",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_time_lcltime_r.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_time_lcltime_r.c.o",
+        "symbol": "localtime_r",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_util/datetime.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_time_mktime.c.o",
+        "symbol": "mktime",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_util/datetime.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_time_month_lengths.c.o",
+        "symbol": "__month_lengths",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_time_lcltime_r.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_time_tzcalc_limits.c.o",
+        "symbol": "__tzcalc_limits",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_time_lcltime_r.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_time_tzset.c.o",
+        "symbol": "_tzset_unlocked",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_time_lcltime_r.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_time_tzvars.c.o",
+        "symbol": "tzname",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_time_tzset.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_atod_ryu.c.o",
+        "symbol": "__atod_engine",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_vfscanf.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_atof_ryu.c.o",
+        "symbol": "__atof_engine",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_vfscanf.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_dtoa_ryu.c.o",
+        "symbol": "__dtoa_engine",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_vfprintf.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_dtox_engine.c.o",
+        "symbol": "__dtox_engine",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_vfprintf.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_fgetc.c.o",
+        "symbol": "fgetc",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_vfscanf.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_filestrget.c.o",
+        "symbol": "__file_str_get",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_sscanf.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_filestrput.c.o",
+        "symbol": "__file_str_put",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_snprintf.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_fputc.c.o",
+        "symbol": "fputc",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_util/pheap.c.o",
+        "mapped_section_bytes": 46
+      },
+      {
+        "member": "libc_tinystdio_printf.c.o",
+        "symbol": "printf",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_util/pheap.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_putchar.c.o",
+        "symbol": "putchar",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_util/pheap.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_puts.c.o",
+        "symbol": "puts",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_platform_panic/panic.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_ryu_divpow2.c.o",
+        "symbol": "__mulPow5InvDivPow2",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_atof_ryu.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_ryu_log10.c.o",
+        "symbol": "__log10Pow2",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_dtoa_ryu.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_ryu_log2pow5.c.o",
+        "symbol": "__log2pow5",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_atod_ryu.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_ryu_pow5bits.c.o",
+        "symbol": "__pow5bits",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_dtoa_ryu.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_ryu_table.c.o",
+        "symbol": "__pow5Factor",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_atod_ryu.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_ryu_umul128.c.o",
+        "symbol": "__umul128",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_atod_ryu.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_snprintf.c.o",
+        "symbol": "snprintf",
+        "reference": "build/CMakeFiles/logo_pico.dir/main.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_sscanf.c.o",
+        "symbol": "sscanf",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_time_tzset.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_strtoul.c.o",
+        "symbol": "strtoul",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_time_tzset.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_ungetc.c.o",
+        "symbol": "ungetc",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_vfscanf.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_vfprintf.c.o",
+        "symbol": "vfprintf",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_printf.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_vfscanf.c.o",
+        "symbol": "vfscanf",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_sscanf.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_vprintf.c.o",
+        "symbol": "vprintf",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_stdio/stdio.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libc_tinystdio_vsnprintf.c.o",
+        "symbol": "vsnprintf",
+        "reference": "build/CMakeFiles/logo_pico.dir/main.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_math_err_divzero.c.o",
+        "symbol": "__math_divzero",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_s_log.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_math_err_invalid.c.o",
+        "symbol": "__math_invalid",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_machine_arm_s_sqrt.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_math_err_oflow.c.o",
+        "symbol": "__math_oflow",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_s_exp.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_math_err_uflow.c.o",
+        "symbol": "__math_uflow",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_s_exp.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_math_errf_divzerof.c.o",
+        "symbol": "__math_divzerof",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_sf_log.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_math_errf_invalidf.c.o",
+        "symbol": "__math_invalidf",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_sf_log.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_math_errf_oflowf.c.o",
+        "symbol": "__math_oflowf",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_sf_exp.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_math_errf_uflowf.c.o",
+        "symbol": "__math_uflowf",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_sf_exp.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_s_cbrt.c.o",
+        "symbol": "cbrt",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_s_fpclassify.c.o",
+        "symbol": "__fpclassifyd",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_machine_arm_s_sqrt.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_s_remquo.c.o",
+        "symbol": "remquo",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_s_scalbn.c.o",
+        "symbol": "scalbn",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_s_pow.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_sf_cbrt.c.o",
+        "symbol": "cbrtf",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_float/float_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_sf_fpclassify.c.o",
+        "symbol": "__fpclassifyf",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_common_math_errf_invalidf.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_common_sf_remquo.c.o",
+        "symbol": "remquof",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_float/float_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_machine_arm_s_round.c.o",
+        "symbol": "round",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_machine_arm_s_sqrt.c.o",
+        "symbol": "sqrt",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_math_s_atan.c.o",
+        "symbol": "atan",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_s_atan2.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_math_s_atan2.c.o",
+        "symbol": "atan2",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_math_s_exp.c.o",
+        "symbol": "exp",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_math_s_exp2.c.o",
+        "symbol": "exp2",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_math_s_log.c.o",
+        "symbol": "log",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_math_s_pow.c.o",
+        "symbol": "pow",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_math_sf_atan.c.o",
+        "symbol": "atanf",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_sf_atan2.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_math_sf_atan2.c.o",
+        "symbol": "atan2f",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_float/float_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_math_sf_exp.c.o",
+        "symbol": "expf",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_float/float_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "libm_math_sf_log.c.o",
+        "symbol": "logf",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_float/float_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "malloc-calloc.c.o",
+        "symbol": "calloc",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_time/time.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "malloc-free.c.o",
+        "symbol": "free",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_time/time.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "malloc-malloc.c.o",
+        "symbol": "malloc",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_time/time.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "malloc-realloc.c.o",
+        "symbol": "realloc",
+        "reference": "<internal>",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "memchr.c.o",
+        "symbol": "memchr",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libc_tinystdio_vfscanf.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "memcpy.S.o",
+        "symbol": "__aeabi_memcpy",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_util/queue.c.o",
+        "mapped_section_bytes": 260
+      },
+      {
+        "member": "memmove.c.o",
+        "symbol": "__aeabi_memmove",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(malloc-realloc.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "memset.c.o",
+        "symbol": "memset",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(aeabi_memset.c.o)",
+        "mapped_section_bytes": 398
+      },
+      {
+        "member": "setjmp.S.o",
+        "symbol": "setjmp",
+        "reference": "build/CMakeFiles/logo_pico.dir/main.c.o",
+        "mapped_section_bytes": 86
+      },
+      {
+        "member": "strlen.c.o",
+        "symbol": "strlen",
+        "reference": "build/CMakeFiles/logo_pico.dir/main.c.o",
+        "mapped_section_bytes": 92
+      }
+    ]
+  },
+  "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libclang_rt.builtins.a": {
+    "sha256": "d92fbe3ffd7a7de193b44fb8621d1d9f6c5cda1f4e2d86da9fba7787a6e191ce",
+    "extracted": [
+      {
+        "member": "adddf3.c.obj",
+        "symbol": "__aeabi_dadd",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "addsf3.c.obj",
+        "symbol": "__aeabi_fadd",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_sf_atan2.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "aeabi_dcmp.S.obj",
+        "symbol": "__aeabi_dcmpeq",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "aeabi_fcmp.S.obj",
+        "symbol": "__aeabi_fcmpeq",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_sf_log.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "aeabi_ldivmod.S.obj",
+        "symbol": "__aeabi_ldivmod",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_util/datetime.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "aeabi_uldivmod.S.obj",
+        "symbol": "__aeabi_uldivmod",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/common/pico_time/time.c.o",
+        "mapped_section_bytes": 20
+      },
+      {
+        "member": "comparedf2.c.obj",
+        "symbol": "__aeabi_dcmpun",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "comparesf2.S.obj",
+        "symbol": "__eqsf2",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libclang_rt.builtins.a(aeabi_fcmp.S.obj)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "divdf3.c.obj",
+        "symbol": "__aeabi_ddiv",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "divmoddi4.c.obj",
+        "symbol": "__divmoddi4",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libclang_rt.builtins.a(aeabi_ldivmod.S.obj)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "divsf3.c.obj",
+        "symbol": "__aeabi_fdiv",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_sf_atan.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "extendsfdf2.c.obj",
+        "symbol": "__aeabi_f2d",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_float/float_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "fixdfsi.c.obj",
+        "symbol": "__aeabi_d2iz",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "fixsfsi.c.obj",
+        "symbol": "__aeabi_f2iz",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_sf_exp.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "fixunsdfsi.c.obj",
+        "symbol": "__aeabi_d2uiz",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_printf/printf.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "floatsidf.c.obj",
+        "symbol": "__aeabi_i2d",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "floatsisf.c.obj",
+        "symbol": "__aeabi_i2f",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_sf_exp.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "floatunsidf.c.obj",
+        "symbol": "__aeabi_ui2d",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_printf/printf.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "fp_mode.c.obj",
+        "symbol": "__fe_getround",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libclang_rt.builtins.a(adddf3.c.obj)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "muldf3.c.obj",
+        "symbol": "__aeabi_dmul",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "mulsf3.c.obj",
+        "symbol": "__aeabi_fmul",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_sf_atan.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "subdf3.c.obj",
+        "symbol": "__aeabi_dsub",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_double/double_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "subsf3.c.obj",
+        "symbol": "__aeabi_fsub",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libc.a(libm_math_sf_atan.c.o)",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "truncdfsf2.c.obj",
+        "symbol": "__aeabi_d2f",
+        "reference": "build/CMakeFiles/logo_pico.dir/sdk/src/rp2_common/pico_float/float_math.c.o",
+        "mapped_section_bytes": 0
+      },
+      {
+        "member": "udivmoddi4.c.obj",
+        "symbol": "__udivmoddi4",
+        "reference": "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libclang_rt.builtins.a(divmoddi4.c.obj)",
+        "mapped_section_bytes": 660
+      }
+    ]
+  },
+  "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libm.a": {
+    "sha256": "60642d9e25131a4f6ad8562d6f681bac631304240bf35f592935bd56eda21e2b",
+    "extracted": []
+  },
+  "toolchain/lib/clang-runtimes/arm-none-eabi/armv8m.main_soft_nofp/lib/libunwind.a": {
+    "sha256": "eb32990e094deb2ec0cf404993e682ae4f6f57c0e732b0cac2e8fb44dddf022e",
+    "extracted": []
+  }
+}
