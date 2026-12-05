@@ -24,6 +24,7 @@ async function replay() {
       .then(status => ({status, text}));
   };
   const consoleResult = await consoleRun('semantics');
+  const predicates = await consoleRun('predicates');
   const hello = await consoleRun('hello');
   let squareText = '';
   const squareEvents = [];
@@ -63,7 +64,7 @@ async function replay() {
   }
   lateError.call(retired, new ErrorEvent('error', {message: 'retired worker error'}));
   const stopped = await busy, replacement = await fresh;
-  return {consoleResult, hello, square, drawing, events, failure, prefix, diagnostics, stopped, marker, replacement};
+  return {consoleResult, predicates, hello, square, drawing, events, failure, prefix, diagnostics, stopped, marker, replacement};
 }
 
 try {

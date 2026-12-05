@@ -173,3 +173,27 @@ test('host cancellation, refusal and callback errors each leave the module reusa
   assert.throws(() => observe(runLogo, {write() { throw sentinel; }}), error => error === sentinel);
   assert.deepEqual(observe(runLogo), {output: '1\n2\n3\n', diagnostics: [], events: [], status: 0});
 });
+
+test('COUNT and type predicates agree with the interpreter for numbers, words and nested lists', async t => {
+  await compareConsole(t, fixture('tests/fixtures/compiler/predicates.lgo'),
+    '3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n');
+});
+
+test('an unassigned local retains its distinct Logo type and authored diagnostic', async t => {
+  const prefix = 'to inspect.value\n  local "x\n  print word? :x\n  print list? :x\n  print number? :x\n';
+  for (const name of ['CoUnT', 'EmPtYp']) {
+    const source = prefix + '  print ' + name + ' :x\nend\ninspect.value\n';
+    const native = processResult(oracle, ['--batch'], {input: source});
+    const result = observe(await application(t, source));
+    assert.deepEqual([native.status, result.status, result.output], [1, 1, native.stdout]);
+    assert.equal(result.output, 'false\nfalse\nfalse\n');
+    const message = name + " doesn't like  as input in inspect.value";
+    assert.ok(native.stderr.includes(message), native.stderr);
+    assert.deepEqual(result.diagnostics, [{file: 'program.lgo', line: 6, column: 9, message}]);
+  }
+});
+
+test('a reporter argument executes exactly once before COUNT inspects it', async t => {
+  await compareConsole(t, 'to packet\nmake "calls :calls + 1\noutput [One [two three]]\nend\n' +
+    'make "calls 0\nprint count packet\nprint :calls\n', '2\n1\n');
+});

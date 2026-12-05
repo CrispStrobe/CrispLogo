@@ -202,6 +202,26 @@ function createRuntime(host, file) {
             }
             fail(spelling + " is not true or false");
         },
+        inspect(op, spelling, value) {
+            const word = typeof value === "string" || typeof value === "number";
+            const list = Array.isArray(value);
+            switch (op) {
+            case "word?": return String(word);
+            case "list?": return String(list);
+            case "number?": return String(asLogoNumber(value) !== undefined);
+            case "empty?":
+                if (typeof value === "number") return "false";
+                if (word || list) return String(value.length === 0);
+                break;
+            case "count":
+                if (list) return value.length;
+                if (word) return logoText(value).length;
+                break;
+            default: throw new Error("Unknown compiled Logo reporter " + op);
+            }
+            // An unassigned procedure local has neither a length nor contents.
+            fail(spelling + " doesn't like  as input");
+        },
         count(value) {
             const n = numeric(value, "repeat");
             if (!Number.isFinite(n) || n > 2147483647 || n < -2147483648)

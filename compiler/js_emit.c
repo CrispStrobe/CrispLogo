@@ -87,6 +87,18 @@ static char math_op(LcOp op)
     }
 }
 
+static const char *inspection_op(LcOp op)
+{
+    switch (op) {
+    case LC_COUNT: return "count";
+    case LC_EMPTY_P: return "empty?";
+    case LC_WORD_P: return "word?";
+    case LC_NUMBER_P: return "number?";
+    case LC_LIST_P: return "list?";
+    default: return NULL;
+    }
+}
+
 static const char *turtle_op(LcOp op)
 {
     switch (op) {
@@ -111,7 +123,7 @@ static bool supported(LcOp op)
     case LC_STOP: case LC_IF: case LC_IFELSE: case LC_REPEAT:
         return true;
     default:
-        return math_op(op) || turtle_op(op);
+        return math_op(op) || turtle_op(op) || inspection_op(op);
     }
 }
 
@@ -159,7 +171,9 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         for (int arg = n->first; arg; arg = e->program->nodes[arg].next)
             expression(e, arg, loop, true);
     }
-    if (n->op == LC_VAR || n->op == LC_CALL || math_op(n->op)) location(e, n);
+    const char *inspection = inspection_op(n->op);
+    if (n->op == LC_VAR || n->op == LC_CALL || math_op(n->op) || inspection)
+        location(e, n);
     if (n->op == LC_CALL) line(e, "r.poll();");
 
     indent(e);
@@ -188,6 +202,12 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
     case LC_REPCOUNT:
         fputs("Math.fround(", e->out);
         repeat_counter(e->out, loop);
+        fputc(')', e->out);
+        break;
+    case LC_COUNT: case LC_EMPTY_P: case LC_WORD_P: case LC_NUMBER_P: case LC_LIST_P:
+        fprintf(e->out, "r.inspect(\"%s\", ", inspection);
+        js_string(e->out, n->text);
+        arguments(e, n->first);
         fputc(')', e->out);
         break;
     default:

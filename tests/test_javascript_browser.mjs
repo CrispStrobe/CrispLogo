@@ -28,6 +28,7 @@ const sources = {
   hello: archived('hello'),
   square: archived('square'),
   semantics: await fixture('./fixtures/compiler/semantics.lgo'),
+  predicates: await fixture('./fixtures/compiler/predicates.lgo'),
   squares: await fixture('../examples/compiler/squares.lgo'),
   failure: 'print "007\nprint 1 / 0\nprint "after\n',
   occupied: 'repeat 2000000000 [if repcount = 1 [print "occupied] repeat 2000000000 []]\n'
@@ -73,6 +74,8 @@ try {
   assert.ok(!error, error);
   const expected = {status: 0, text: '5\n90\n0\n-1\n120\n9\n3\ndone\n'};
   assert.deepEqual(result.consoleResult, expected);
+  assert.deepEqual(result.predicates, {status: 0,
+    text: '3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n'});
   assert.deepEqual(result.replacement, expected);
   assert.equal(result.stopped, 'AbortError');
   assert.equal(result.marker, 'occupied\n');
@@ -108,7 +111,7 @@ try {
   assert.ok([...requests].every(url => new URL(url).origin === origin), 'Unexpected external request');
   const report = {engine: values.engine, version: browser.version(), policy: csp, moduleSHA256: hashes,
     archivedExamples: {hello: result.hello.text, square: result.square.text, squareSegments: archivedLines.length},
-    console: expected.text, diagnostic: result.diagnostics[0], turtleEvents: events.length, segments: lines.length,
+    predicates: result.predicates.text, console: expected.text, diagnostic: result.diagnostics[0], turtleEvents: events.length, segments: lines.length,
     stopped: result.stopped, staleDeliveries: 3, sameModuleDrawingReplays: 2};
   if (values.report) await writeFile(values.report, JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report));
