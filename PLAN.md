@@ -8,6 +8,7 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 - [ ] **CrispLib bindings.** Land the [open integration PRs](https://github.com/CrispStrobe/CrispLogo/pulls?q=is%3Apr+is%3Aopen+head%3Awork%2F) against their pinned suppliers. Verify each reporter in the host interpreter, browser package and both C compiler profiles.
 - [ ] **CL10/CL11 · JavaScript `ITEM`.** Land [#78](https://github.com/CrispStrobe/CrispLogo/pull/78) after the host and browser checks pass. Replay the shared `item.lgo` fixture on the integrated compiler.
 - [ ] **CL10/CL11 · JavaScript computed lists.** Land [#81](https://github.com/CrispStrobe/CrispLogo/pull/81) after [#78](https://github.com/CrispStrobe/CrispLogo/pull/78). Replay the [computed-list fixture](tests/fixtures/compiler/computed-lists.lgo) with the integrated compiler and compare its downloaded module with native output.
+- [ ] **CL10/CL11 · JavaScript Parcel.** Land [#82](https://github.com/CrispStrobe/CrispLogo/pull/82) after [#81](https://github.com/CrispStrobe/CrispLogo/pull/81). Replay the [four transcripts](tests/fixtures/compiler/parcel-transcripts.json) and verify the editor download with the integrated compiler. [Qualification](docs/qualification/2026-12-05-javascript-parcel.md)
 
 ## Next in Brickwright
 
@@ -19,7 +20,7 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 - [ ] **CL00.1 · Package Linux x86-64 `logoc`.** Adapt the [compact application packaging script](scripts/qualify_compact_musl.py) to the compiler. Match linked inputs to notices, reproduce the archive twice and compile Hello after relocation. Verify the package check rejects an extra file. [Distribution criteria](docs/COMPILER-TARGETS.md#desktop-and-distribution)
 - [ ] **CL08/CL11 · Extend example coverage by one program.** Run the [compiler audit](scripts/audit_compiler_examples.py), select one rejected source from the reviewed archive and reduce its first failure to a fixture. Match interpreter output or drawing for the unchanged program and rerun the eleven-source audit. [Language contract](docs/LOGO-COMPILER.md)
 - [ ] **CL11.2 · Qualify Intel macOS and Windows ARM64 independently.** On each native runner, build `logoc`, regenerate the four reference applications, compare C output and run both sets. Record the ABI, failure location and preservation of existing output. [Desktop replay criteria](docs/COMPILER-TARGETS.md#desktop-and-distribution)
-- [ ] **CL10/CL11 · JavaScript Parcel input.** After [#81](https://github.com/CrispStrobe/CrispLogo/pull/81), add `READWORD` to the JavaScript host contract. Replay the first archived Parcel prompt with a scripted reply, a blank line and EOF. Check their Logo types, overflow handling and the authored diagnostic. The next game instructions use `LOWERCASE`, `NOT` and `MEMBER?`.
+- [ ] **CL10/CL11 · JavaScript Stars display mode.** Run `python3 scripts/audit_compiler_examples.py --target js`. Reduce the first failure in `samples/stars` (`FS`, line 2) to a fixture. Compare the fullscreen event and its order after `CS` with the C99 turtle host, then rerun the audit and record the next diagnostic.
 
 ## Tasks with prerequisites
 
