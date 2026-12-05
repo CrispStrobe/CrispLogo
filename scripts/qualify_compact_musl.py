@@ -11,7 +11,9 @@ import re
 import shutil
 import subprocess
 
-FIXTURE = Path(__file__).resolve().parents[1] / "tests/fixtures/compiler/compact-console.lgo"
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURE = ROOT / "tests/fixtures/compiler/compact-console.lgo"
+PROVIDER_RECEIPT = ROOT / "docs/qualification/receipts/2026-12-04-compact/musl/receipt.json"
 EXPECTED = b"5\n40\n007\n9\ndone\n"
 
 
@@ -25,13 +27,32 @@ def run(args, cwd):
                           check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
 
 
+def link_inputs(args):
+    musl_lib = args.musl_root / "lib/x86_64-linux-musl"
+    return {**{name: musl_lib / name for name in ("crt1.o", "crti.o", "libc.a", "crtn.o")},
+            "builtins.a": args.builtins}
+
+
+def check_provider(args):
+    reviewed = json.loads(PROVIDER_RECEIPT.read_text())
+    inputs = link_inputs(args)
+    for name, digest in reviewed["inputs"].items():
+        if sha(inputs[name]) != digest:
+            raise ValueError(f"unreviewed linker input: {name}")
+    for name in ("clang", "lld", "readelf"):
+        if sha(getattr(args, name)) != reviewed["tools"][name]:
+            raise ValueError(f"unreviewed build tool: {name}")
+    for name, digest in reviewed["headers"].items():
+        path = args.musl_root / "include/x86_64-linux-musl" / Path(name).relative_to("musl-include")
+        if sha(path) != digest:
+            raise ValueError(f"unreviewed header: {name}")
+
+
 def build(root, args):
     root.mkdir()
     shutil.copyfile(FIXTURE, root / FIXTURE.name)
     (root / "musl-include").symlink_to(args.musl_root / "include/x86_64-linux-musl")
-    musl_lib = args.musl_root / "lib/x86_64-linux-musl"
-    inputs = {name: musl_lib / name for name in ("crt1.o", "crti.o", "libc.a", "crtn.o")}
-    inputs["builtins.a"] = args.builtins
+    inputs = link_inputs(args)
     for name, path in inputs.items():
         (root / name).symlink_to(path)
 
@@ -101,10 +122,15 @@ def main():
     parser.add_argument("--musl-root", required=True, type=Path,
                         help="Debian musl-dev usr directory containing include/ and lib/")
     parser.add_argument("--output", required=True, type=Path, help="new directory for both builds and receipts")
+    parser.add_argument("--check-provider", action="store_true",
+                        help="require the reviewed runtime, headers and LLVM/readelf tools before building")
     args = parser.parse_args()
     for key, path in vars(args).items():
         # Preserve ld.lld's basename: LLD selects its frontend by argv[0].
-        setattr(args, key, path.absolute())
+        if isinstance(path, Path):
+            setattr(args, key, path.absolute())
+    if args.check_provider:
+        check_provider(args)
     args.output.mkdir()
     first = build(args.output / "first", args)
     second = build(args.output / "second", args)
