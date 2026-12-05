@@ -4,10 +4,19 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct { float x1, y1, x2, y2; } Segment;
+#ifdef LOGO_TURTLE_HAS_PALETTE
+#include "../../devices/palette.h"
+#endif
+
+typedef struct {
+    float x1, y1, x2, y2;
+    uint8_t pen_colour;
+} Segment;
 typedef struct {
     Segment *segments;
     size_t count, capacity;
+    bool use_palette;
+    uint8_t bg_colour;
 } Drawing;
 
 static bool write_console(void *ctx, const char *bytes, size_t size)
@@ -29,6 +38,12 @@ static bool draw(void *ctx, const LogoTurtleEvent *event)
 #ifdef LOGO_TURTLE_HAS_CLEAR
     if (event->kind == LOGO_CLEAR) drawing->count = 0;
 #endif
+#ifdef LOGO_TURTLE_HAS_PALETTE
+    if (event->kind == LOGO_PEN_COLOUR || event->kind == LOGO_BACKGROUND) {
+        drawing->use_palette = true;
+        drawing->bg_colour = event->bg_colour;
+    }
+#endif
     if (event->kind != LOGO_LINE) return true;
     if (drawing->count == drawing->capacity) {
         if (drawing->capacity > SIZE_MAX / sizeof(Segment) / 2) return false;
@@ -38,21 +53,38 @@ static bool draw(void *ctx, const LogoTurtleEvent *event)
         drawing->segments = segments;
         drawing->capacity = capacity;
     }
-    drawing->segments[drawing->count++] = (Segment){event->x1, event->y1, event->x2, event->y2};
+    Segment segment = {event->x1, event->y1, event->x2, event->y2, 0};
+#ifdef LOGO_TURTLE_HAS_PALETTE
+    segment.pen_colour = event->pen_colour;
+#endif
+    drawing->segments[drawing->count++] = segment;
     return true;
 }
 
 static bool write_svg(const Drawing *drawing)
 {
-    if (fputs("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\">\n"
-              "<g stroke=\"black\" fill=\"none\" transform=\"translate(320 240) scale(1 -1)\">\n",
+    if (fputs("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\">\n", stdout) == EOF)
+        return false;
+#ifdef LOGO_TURTLE_HAS_PALETTE
+    if (drawing->use_palette &&
+        printf("<rect width=\"640\" height=\"480\" fill=\"#%06lx\"/>\n",
+               (unsigned long)palette_24bit[drawing->bg_colour]) < 0)
+        return false;
+#endif
+    if (fputs("<g stroke=\"black\" fill=\"none\" transform=\"translate(320 240) scale(1 -1)\">\n",
               stdout) == EOF)
         return false;
     for (size_t i = 0; i < drawing->count; i++) {
         const Segment *s = &drawing->segments[i];
-        if (printf("<line x1=\"%.9g\" y1=\"%.9g\" x2=\"%.9g\" y2=\"%.9g\"/>\n",
+        if (printf("<line x1=\"%.9g\" y1=\"%.9g\" x2=\"%.9g\" y2=\"%.9g\"",
                    s->x1, s->y1, s->x2, s->y2) < 0)
             return false;
+#ifdef LOGO_TURTLE_HAS_PALETTE
+        if (drawing->use_palette &&
+            printf(" stroke=\"#%06lx\"", (unsigned long)palette_24bit[s->pen_colour]) < 0)
+            return false;
+#endif
+        if (fputs("/>\n", stdout) == EOF) return false;
     }
     return fputs("</g>\n</svg>\n", stdout) != EOF && fflush(stdout) == 0;
 }
