@@ -116,6 +116,10 @@ void primitives_init(void)
     extern void cl_logo_register_base64(void);
     cl_logo_register_base64();
 #endif
+#ifdef CRISPLIB_LOGO_BASE64_ENCODE
+    extern void cl_logo_register_base64_encode(void);
+    cl_logo_register_base64_encode();
+#endif
 #ifdef CRISPLIB_LOGO_JSON
     extern void cl_logo_register_json(void);
     cl_logo_register_json();

@@ -856,6 +856,12 @@ if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_BASE64_ROOT)
     target_include_directories(logo_core PRIVATE "${CRISPLIB_BASE64_ROOT}" "${CRISPLIB_BASE64_ROOT}/include")
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_BASE64=1)
 endif()
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_BASE64_ENCODE_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_BASE64_ENCODE_ROOT}/bindings/logo/base64_encode-interpreter.c" "${CRISPLIB_BASE64_ENCODE_ROOT}/c/core/base64_encode.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_BASE64_ENCODE_ROOT}" "${CRISPLIB_BASE64_ENCODE_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_BASE64_ENCODE=1)
+endif()
 
 if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_POPCOUNT16_ROOT)
     target_sources(logo_core PRIVATE

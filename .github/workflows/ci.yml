@@ -100,6 +100,24 @@ jobs:
           python3 tests/test_compiler_wrap.py --compiler build-host/logoc --oracle build-tests/tests/wrap_oracle --cc clang
           python3 scripts/audit_compiler_examples.py --compiler build-host/logoc
 
+      - name: Check out the qualified Base64 encoder provider and vectors
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: CrispStrobe/CrispLib
+          ref: f133c3a42a11b3b842c02f140a96178932be84e6
+          path: checkouts/crisplib-base64-encode
+          persist-credentials: false
+      - name: Run standalone and combined Base64 encoder vectors
+        run: |
+          python3 checkouts/crisplib-base64-encode/tools/test-base64_encode-basic-logo.py --installed --logo .
+          python3 checkouts/crisplib-base64-encode/tools/test-base64_encode-basic-logo.py --installed --logo . --combined
+      - name: Check per-program encoder and decoder staging in a reused Logo session
+        run: |
+          provider="$GITHUB_WORKSPACE/checkouts/crisplib-base64-encode"
+          cmake -S . -B build-base64-encode-session -DBUILD_TESTING=ON -DCRISPLIB_BASE64_ROOT="$provider" -DCRISPLIB_BASE64_ENCODE_ROOT="$provider"
+          cmake --build build-base64-encode-session --target test_host_session --parallel 2
+          ctest --test-dir build-base64-encode-session --output-on-failure -R '^test_host_session$'
+
       - name: Compile and run compact Logo programs as strict C89
         run: python3 tests/test_compact_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc clang
 
