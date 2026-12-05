@@ -807,7 +807,7 @@ if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_BASE64_ROOT)
     target_sources(logo_core PRIVATE
         "${CRISPLIB_BASE64_ROOT}/bindings/logo/base64-interpreter.c" "${CRISPLIB_BASE64_ROOT}/c/core/base64.c")
     target_include_directories(logo_core PRIVATE "${CRISPLIB_BASE64_ROOT}" "${CRISPLIB_BASE64_ROOT}/include")
-    target_compile_defbase64tions(logo_core PUBLIC CRISPLIB_LOGO_BASE64=1)
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_BASE64=1)
 endif()
 
 if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_Q8_ROOT)

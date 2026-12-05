@@ -48,6 +48,21 @@ jobs:
       - name: Run unit tests
         run: ctest --preset=tests
 
+      - name: Check out the qualified Base64 provider and vectors
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: CrispStrobe/CrispLib
+          ref: 9eb8111a7a8173adcbbf8cb10f37995d3da757e1
+          path: checkouts/crisplib
+          persist-credentials: false
+      - name: Run Base64 vectors through the installed CrispLogo frontend
+        run: python3 checkouts/crisplib/tools/test-base64-basic-logo.py --installed --logo .
+      - name: Check per-program Base64 staging in a reused Logo session
+        run: |
+          cmake -S . -B build-base64-session -DBUILD_TESTING=ON -DCRISPLIB_BASE64_ROOT="$GITHUB_WORKSPACE/checkouts/crisplib"
+          cmake --build build-base64-session --target test_host_session --parallel 2
+          ctest --test-dir build-base64-session --output-on-failure -R '^test_host_session$'
+
       - name: Build host REPL
         run: |
           cmake --preset=host
