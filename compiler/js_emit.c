@@ -85,6 +85,9 @@ static const char *inspection_op(LcOp op)
     switch (op) {
     case LC_COUNT: return "count";
     case LC_ITEM: return "item";
+    case LC_LOWERCASE: return "lowercase";
+    case LC_MEMBER_P: return "member?";
+    case LC_NOT: return "not";
     case LC_EMPTY_P: return "empty?";
     case LC_WORD_P: return "word?";
     case LC_NUMBER_P: return "number?";
@@ -117,7 +120,7 @@ static bool builds_list(LcOp op)
 static bool supported(LcOp op)
 {
     switch (op) {
-    case LC_NUMBER: case LC_WORD: case LC_LIST: case LC_VAR: case LC_CALL: case LC_REPCOUNT:
+    case LC_NUMBER: case LC_WORD: case LC_LIST: case LC_VAR: case LC_CALL: case LC_REPCOUNT: case LC_READWORD:
     case LC_PRINT: case LC_MAKE: case LC_LOCAL: case LC_LOCALMAKE: case LC_OUTPUT:
     case LC_STOP: case LC_IF: case LC_IFELSE: case LC_REPEAT:
         return true;
@@ -184,7 +187,7 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         return;
     }
     const char *inspection = inspection_op(n->op);
-    if (n->op == LC_VAR || n->op == LC_CALL || math_op(n->op) || inspection)
+    if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_READWORD || math_op(n->op) || inspection)
         location(e, n);
     if (n->op == LC_CALL) line(e, "r.poll();");
 
@@ -199,6 +202,9 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         break;
     case LC_LIST:
         fprintf(e->out, "list%d", id);
+        break;
+    case LC_READWORD:
+        fputs("r.readWord()", e->out);
         break;
     case LC_VAR:
         fputs("r.get(frame, ", e->out);
@@ -217,6 +223,7 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         fputc(')', e->out);
         break;
     case LC_ITEM: case LC_COUNT: case LC_EMPTY_P: case LC_WORD_P: case LC_NUMBER_P: case LC_LIST_P:
+    case LC_LOWERCASE: case LC_MEMBER_P: case LC_NOT:
         fprintf(e->out, "r.inspect(\"%s\", ", inspection);
         js_string(e->out, n->text);
         arguments(e, n->first);
