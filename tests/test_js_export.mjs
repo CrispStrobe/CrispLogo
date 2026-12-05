@@ -256,6 +256,32 @@ function byteReader(bytes) {
   return () => index < bytes.length ? bytes[index++] : -1;
 }
 
+test('MEMBER?, LOWERCASE and NOT preserve word, number and nested list semantics', async t => {
+  await compareConsole(t, [
+    'print member? "BLu "aBlueParcel', 'print memberp " "blue', 'print member? [b] "blue',
+    'print member? [a [b]] [[A [B]] c]', 'print member? "001 [1 2]',
+    'print member? 1 [001 2]', 'print member? 23 1234', 'print member? "01 1234',
+    'print lowercase "AbC.123', 'print lowercase 1.25', 'print not "FaLsE',
+    'print not member? lowercase "BLUE [gold blue]',
+  ].join('\n') + '\n', 'true\nfalse\nfalse\ntrue\nfalse\ntrue\ntrue\nfalse\nabc.123\n1.25\ntrue\nfalse\n');
+});
+
+test('bad Parcel reporter inputs retain the authored spelling and location', async t => {
+  for (const [expression, cause] of [
+    ['NoT []', 'NoT is not true or false'],
+    ['LoWeRcAsE [a]', "LoWeRcAsE doesn't like [a] as input"],
+    ['MeMbErP "x :unset', "MeMbErP doesn't like  as input"],
+  ]) {
+    const source = 'to probe\n  local "unset\n  print ' + expression + '\nend\nprobe\n';
+    const native = processResult(oracle, ['--batch'], {input: source});
+    const run = observe(await application(t, source));
+    const message = cause + ' in probe';
+    assert.deepEqual([native.status, native.stdout, native.stderr], [1, '', '<stdin>:5: ' + message + '\n']);
+    assert.deepEqual([run.status, run.output], [1, '']);
+    assert.deepEqual(run.diagnostics, [{file: 'program.lgo', line: 3, column: 9, message}]);
+  }
+});
+
 test('the unchanged archived Parcel game matches the interpreter in all four transcripts', async t => {
   const archive = join(root, 'docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip');
   const shipped = processResult('unzip', ['-p', archive, 'games/parcel']);
@@ -409,30 +435,4 @@ test('an unassigned local retains its distinct Logo type and authored diagnostic
 test('a reporter argument executes exactly once before COUNT inspects it', async t => {
   await compareConsole(t, 'to packet\nmake "calls :calls + 1\noutput [One [two three]]\nend\n' +
     'make "calls 0\nprint count packet\nprint :calls\n', '2\n1\n');
-});
-
-test('MEMBER?, LOWERCASE and NOT preserve word, number and nested list semantics', async t => {
-  await compareConsole(t, [
-    'print member? "BLu "aBlueParcel', 'print memberp " "blue', 'print member? [b] "blue',
-    'print member? [a [b]] [[A [B]] c]', 'print member? "001 [1 2]',
-    'print member? 1 [001 2]', 'print member? 23 1234', 'print member? "01 1234',
-    'print lowercase "AbC.123', 'print lowercase 1.25', 'print not "FaLsE',
-    'print not member? lowercase "BLUE [gold blue]',
-  ].join('\n') + '\n', 'true\nfalse\nfalse\ntrue\nfalse\ntrue\ntrue\nfalse\nabc.123\n1.25\ntrue\nfalse\n');
-});
-
-test('bad Parcel reporter inputs retain the authored spelling and location', async t => {
-  for (const [expression, cause] of [
-    ['NoT []', 'NoT is not true or false'],
-    ['LoWeRcAsE [a]', "LoWeRcAsE doesn't like [a] as input"],
-    ['MeMbErP "x :unset', "MeMbErP doesn't like  as input"],
-  ]) {
-    const source = 'to probe\n  local "unset\n  print ' + expression + '\nend\nprobe\n';
-    const native = processResult(oracle, ['--batch'], {input: source});
-    const run = observe(await application(t, source));
-    const message = cause + ' in probe';
-    assert.deepEqual([native.status, native.stdout, native.stderr], [1, '', '<stdin>:5: ' + message + '\n']);
-    assert.deepEqual([run.status, run.output], [1, '']);
-    assert.deepEqual(run.diagnostics, [{file: 'program.lgo', line: 3, column: 9, message}]);
-  }
 });

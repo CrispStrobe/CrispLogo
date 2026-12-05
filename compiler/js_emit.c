@@ -169,6 +169,11 @@ static void literal_lists(JsEmitter *e)
 static void expression(JsEmitter *e, int id, int loop, bool needs_value)
 {
     const LcNode *n = &e->program->nodes[id];
+    if (n->op == LC_READWORD) {
+        location(e, n);
+        line(e, "const v%d = r.readWord();", id);
+        return;
+    }
     if (n->stages_inputs) {
         location(e, n);
         line(e, "r.beginStagedInputs(%d);", MAX_PRIM_ARG_SPILL_CALLS);
@@ -187,7 +192,7 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         return;
     }
     const char *inspection = inspection_op(n->op);
-    if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_READWORD || math_op(n->op) || inspection)
+    if (n->op == LC_VAR || n->op == LC_CALL || math_op(n->op) || inspection)
         location(e, n);
     if (n->op == LC_CALL) line(e, "r.poll();");
 
@@ -202,9 +207,6 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         break;
     case LC_LIST:
         fprintf(e->out, "list%d", id);
-        break;
-    case LC_READWORD:
-        fputs("r.readWord()", e->out);
         break;
     case LC_VAR:
         fputs("r.get(frame, ", e->out);

@@ -71,9 +71,9 @@ async function replay() {
         const stopped = await occupied, restarted = await restart;
         const badModule = await capture('missing').then(() => false, () => true);
         const afterFailure = await capture('semantics');
-        return {semantics, squares, hello, square, parcel, spelling, failure, stoppedEvents, busy, didStop, stopped, freshWorker,
+        return {semantics, squares, hello, square, spelling, failure, stoppedEvents, busy, didStop, stopped, freshWorker,
                 restarted, badModule, afterFailure, idleStop:runner.stop(),
-                allTerminated:workers.every(worker => worker.terminations === 1)};
+                parcel, allTerminated:workers.every(worker => worker.terminations === 1)};
     } finally {
         runner.stop();
         window.Worker = BrowserWorker;
