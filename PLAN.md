@@ -26,7 +26,6 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 | CL05 · Code-tab stepping | CL04 runs edited source | Step into, over and out of a nested call, inspect a dynamic variable, then Stop and restart on the authored lines. |
 | CL06 · Linux SDL host | A Linux graphics runner is available | Render a square, accept keyboard input and verify quit and restart after relocation. |
 | CL07 · Simulated GPIO | A Brickwright board adapter is selected | A Logo program writes and reads a simulated pin. Unsupported access gives a diagnostic and Stop resets pin ownership. |
-| CL09 · Bundle an interpreted program | A runtime is qualified for the chosen profile | Build the program bundle twice, verify notices and matching hashes, then run it outside the checkout. |
 | CL11.4 · Physical Pico 2 | Board and serial capture are available | Capture four Parcel transcripts, Square’s four edges, a positioned failure and stack/heap headroom. [Board procedure](docs/COMPILER-TARGETS.md#generated-firmware) |
 | CL11.5 · Original Pico | CL11.4 supplies the board host | Build for RP2040, flash it and record its own output, trace and memory measurements. |
 | CL13 · First Academy lesson | CL04 save/reopen works | Ship an attributed turtle lesson a learner can edit, run, save and reopen on its named profile. |
