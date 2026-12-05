@@ -9,6 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Option to build tests instead of Pico target
 option(BUILD_TESTING "Build native host tests instead of Pico target" OFF)
 option(BUILD_FOR_HOST "Build for native host instead of Pico target" OFF)
+option(LOGO_BUILD_WASM_COMPILER "Build the worker-compatible logoc module with Emscripten" OFF)
 
 # If building tests or building for host, skip all Pico SDK setup
 if(NOT BUILD_TESTING AND NOT BUILD_FOR_HOST)
@@ -732,8 +733,8 @@ if(BUILD_FOR_HOST OR BUILD_TESTING)
     target_link_libraries(logo_session PUBLIC logo_core logo_devices m)
 endif()
 
-# Native POSIX and MinGW file drivers emit the same portable C source.
-if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND NOT EMSCRIPTEN)
+# The Emscripten compiler uses its in-memory filesystem when enabled.
+if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND (NOT EMSCRIPTEN OR LOGO_BUILD_WASM_COMPILER))
     set(embedded_runtime "${CMAKE_CURRENT_BINARY_DIR}/embedded_runtime.h")
     add_custom_command(
         OUTPUT "${embedded_runtime}"
@@ -752,12 +753,44 @@ if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND NOT EMSCRIPTEN)
         DEPENDS LICENSE compiler/compact_runtime.h compiler/embed_runtime.cmake
         VERBATIM
     )
+    set(embedded_js_runtime "${CMAKE_CURRENT_BINARY_DIR}/embedded_js_runtime.h")
+    add_custom_command(
+        OUTPUT "${embedded_js_runtime}"
+        COMMAND ${CMAKE_COMMAND} "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}" -DJS=ON
+                "-DOUTPUT=${embedded_js_runtime}" -P "${CMAKE_CURRENT_SOURCE_DIR}/compiler/embed_runtime.cmake"
+        DEPENDS LICENSE compiler/js_runtime.mjs compiler/embed_runtime.cmake
+        VERBATIM
+    )
     add_executable(logoc compiler/main.c compiler/frontend.c compiler/emit.c compiler/compact.c
-                   "${embedded_runtime}" "${embedded_compact_runtime}")
+                   compiler/js_emit.c "${embedded_runtime}" "${embedded_compact_runtime}" "${embedded_js_runtime}")
     target_include_directories(logoc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
     target_link_libraries(logoc PRIVATE logo_core logo_devices m)
     if(MINGW)
         target_link_options(logoc PRIVATE -municode)
+    endif()
+    if(EMSCRIPTEN)
+        set_target_properties(logoc PROPERTIES SUFFIX ".mjs")
+        configure_file(compiler/compiler-worker.mjs compiler-worker.mjs COPYONLY)
+        configure_file(compiler/compile-logo.mjs compile-logo.mjs COPYONLY)
+        set(export_page "${CMAKE_CURRENT_BINARY_DIR}/browser-export")
+        set(export_sources "${CMAKE_CURRENT_SOURCE_DIR}/examples/compiler/browser-export")
+        add_custom_target(logo-browser-export
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${export_page}/runtime"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    "${export_sources}/index.html" "${export_sources}/app.mjs" "${export_sources}/styles.css"
+                    "${export_page}"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    "${CMAKE_CURRENT_BINARY_DIR}/compile-logo.mjs" "${CMAKE_CURRENT_BINARY_DIR}/compiler-worker.mjs"
+                    "$<TARGET_FILE:logoc>" "$<TARGET_FILE_DIR:logoc>/logoc.wasm" "${export_page}/runtime"
+            DEPENDS logoc
+            COMMENT "Stage the Logo editor and its local compiler in browser-export"
+            VERBATIM
+        )
+        target_link_options(logoc PRIVATE
+            "-sMODULARIZE=1" "-sEXPORT_ES6=1" "-sEXPORT_NAME=createLogoc"
+            "-sENVIRONMENT=web,worker,node" "-sDYNAMIC_EXECUTION=0"
+            "-sALLOW_MEMORY_GROWTH=0" "-sINITIAL_MEMORY=33554432" "-sSTACK_SIZE=1048576"
+            "-sEXPORTED_RUNTIME_METHODS=callMain,FS")
     endif()
 endif()
 

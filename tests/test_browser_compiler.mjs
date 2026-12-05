@@ -1,0 +1,103 @@
+// Copyright 2026 CrispStrobe contributors. MIT; see LICENSE.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
+import {createServer} from 'node:http';
+import {tmpdir} from 'node:os';
+import {join, resolve} from 'node:path';
+import {parseArgs} from 'node:util';
+
+const {values} = parseArgs({options: {
+    engine: {type: 'string', default: 'chromium'}, browser: {type: 'string'}
+}});
+assert.ok(['chromium', 'firefox', 'webkit'].includes(values.engine), 'Choose a supported browser engine');
+const playwright = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const wasmDir = resolve(process.env.LOGOC_WASM_DIR || 'build-logoc-wasm');
+const compiler = resolve(process.env.LOGOC_NATIVE || 'build-host/logoc');
+const cases = [
+    {profile: 'c89', filename: 'compact-console.lgo', path: './fixtures/compiler/compact-console.lgo'},
+    {profile: 'c99', filename: 'square.lgo', path: '../web/examples/square.lgo'},
+    {profile: 'c99', filename: 'stars.lgo', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
+    {profile: 'js', filename: 'semantics.lgo', path: './fixtures/compiler/semantics.lgo'},
+    {profile: 'js', filename: 'squares.lgo', path: '../examples/compiler/squares.lgo'}
+];
+const expected = [];
+const work = await mkdtemp(join(tmpdir(), 'logo-browser-compiler-'));
+try {
+    for (const testCase of cases) {
+        const path = new URL(testCase.path, import.meta.url);
+        testCase.source = await readFile(path, 'utf8') + (testCase.invocation || '');
+        // Use the same authored filename on both hosts.
+        await writeFile(join(work, testCase.filename), testCase.source);
+        execFileSync(compiler, ['--target', testCase.profile, testCase.filename, '-o', 'program.c'], {cwd: work});
+        expected.push(createHash('sha256').update(await readFile(join(work, 'program.c'))).digest('hex'));
+    }
+} finally {
+    await rm(work, {recursive: true, force: true});
+}
+
+// Load the test as an ordinary module, so page and worker scripts both obey the response policy.
+async function exercise(cases) {
+    const {compileLogo} = await import('./compile-logo.mjs');
+    if (location.pathname.startsWith('/denied/')) {
+        await compileLogo('print 42');
+        return 'compiled despite policy';
+    }
+    const hashes = [];
+    const compilerError = await compileLogo('print 1\nunknown_command\n', {filename: 'edit.lgo'})
+        .then(() => '', error => error.message);
+    for (const {source, profile, filename} of cases) {
+        const generated = await compileLogo(source, {profile, filename});
+        const bytes = new TextEncoder().encode(generated);
+        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+        hashes.push(Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join(''));
+    }
+    return {compilerError, hashes};
+}
+
+const assets = new Map([
+    ['', ['text/html', '<!doctype html><title>Compiler check</title><output></output><script type="module" src="./exercise.mjs"></script>']],
+    ['exercise.mjs', ['text/javascript',
+        '(' + exercise.toString() + ')(' + JSON.stringify(cases) + ').then(value => ({value}), ' +
+        'error => ({error: error.message})).then(result => document.querySelector("output").textContent = JSON.stringify(result));']]
+]);
+for (const file of ['compile-logo.mjs', 'compiler-worker.mjs', 'logoc.mjs', 'logoc.wasm']) {
+    assets.set(file, [file.endsWith('.wasm') ? 'application/wasm' : 'text/javascript', await readFile(join(wasmDir, file))]);
+}
+const server = createServer((request, response) => {
+    const [, mode, file] = request.url.split('/');
+    const asset = ['allowed', 'denied'].includes(mode) && assets.get(file);
+    const wasm = mode === 'allowed' ? " 'wasm-unsafe-eval'" : '';
+    response.writeHead(asset ? 200 : 404, {
+        'Content-Type': asset?.[0] || 'text/plain',
+        'Content-Security-Policy': "default-src 'none'; script-src 'self'" + wasm + "; worker-src 'self'; connect-src 'self'",
+        'Cache-Control': 'no-store'
+    });
+    response.end(asset?.[1]);
+});
+const browser = await playwright[values.engine].launch({headless: true, executablePath: values.browser});
+try {
+    await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
+    const page = await browser.newPage();
+    const origin = 'http://127.0.0.1:' + server.address().port;
+    async function run(mode) {
+        await page.goto(origin + '/' + mode + '/');
+        const output = page.locator('output:not(:empty)');
+        await output.waitFor({state: 'attached', timeout: 30000});
+        return JSON.parse(await output.textContent());
+    }
+    const allowed = await run('allowed');
+    assert.ok(allowed.value, allowed.error);
+    assert.deepEqual(allowed.value.hashes, expected, 'browser exports must match native output byte for byte');
+    assert.match(allowed.value.compilerError, /edit\.lgo:2:1:/);
+    const denied = await run('denied');
+    assert.match(denied.error || '', /wasm|webassembly|content security policy/i, 'removing wasm-unsafe-eval must block compilation');
+    process.stdout.write(JSON.stringify({engine: values.engine, version: browser.version(),
+        c89Sha256: expected[0], c99Sha256: expected[1], starsC99Sha256: expected[2], jsSha256: expected[3], squaresJsSha256: expected[4],
+        authoredDiagnostic: allowed.value.compilerError,
+        blockedWithoutWasmPermission: true}) + '\n');
+} finally {
+    await browser.close();
+    server.close();
+}

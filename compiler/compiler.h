@@ -15,7 +15,7 @@ enum {
 typedef enum {
     LC_NUMBER, LC_WORD, LC_VAR, LC_CALL, LC_ADD, LC_SUB, LC_MUL, LC_DIV,
     LC_NEG, LC_LT, LC_GT, LC_EQ, LC_PRINT, LC_MAKE, LC_LOCAL, LC_OUTPUT,
-    LC_STOP, LC_IF, LC_REPEAT, LC_REPCOUNT,
+    LC_STOP, LC_IF, LC_REPEAT, LC_FOREVER, LC_REPCOUNT,
     LC_FORWARD, LC_BACK, LC_RIGHT, LC_LEFT, LC_PENUP, LC_PENDOWN, LC_LIST,
     LC_CLEARSCREEN, LC_HIDETURTLE, LC_SHOWTURTLE, LC_LOCALMAKE,
     LC_NE, LC_EMPTY_P, LC_LIST_P, LC_WORD_P, LC_NUMBER_P, LC_COUNT, LC_ITEM,
@@ -55,6 +55,7 @@ typedef struct {
 bool lc_parse(LcProgram *program, const char *source, const char *filename, FILE *errors);
 bool lc_emit(FILE *out, const LcProgram *program, const char *filename);
 bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, FILE *errors);
+bool lc_emit_js(FILE *out, const LcProgram *program, const char *filename, FILE *errors);
 void string_literal(FILE *out, const char *text);
 
 #endif
