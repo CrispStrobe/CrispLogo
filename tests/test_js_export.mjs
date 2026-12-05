@@ -126,7 +126,7 @@ test('a failed export preserves the last good file and removes temporary output'
   writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n');
   assert.equal(compile(cwd).status, 0);
   const initial = readFileSync(join(cwd, 'app.mjs'));
-  writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n  print readword\n');
+  writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n  print random 6\n');
   const rejected = compile(cwd);
   assert.equal(rejected.status, 1);
   assert.match(rejected.stderr, /program\.lgo:2:9:/);
@@ -251,23 +251,62 @@ test('computed list depth, flat length and repeated sublists fail at the authore
   }
 });
 
-test('the archived Parcel loop prints four prompts and the full game identifies READWORD', async t => {
+function byteReader(bytes) {
+  let index = 0;
+  return () => index < bytes.length ? bytes[index++] : -1;
+}
+
+test('the unchanged archived Parcel game matches the interpreter in all four transcripts', async t => {
   const archive = join(root, 'docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip');
   const shipped = processResult('unzip', ['-p', archive, 'games/parcel']);
   assert.equal(shipped.status, 0, shipped.stderr);
-  const excerpt = shipped.stdout.split('\n', 10).join('\n') + '\n  ]\nend\nparcel\n';
-  const transcripts = JSON.parse(fixture('tests/fixtures/compiler/parcel-transcripts.json'));
-  const balanced = transcripts.find(entry => entry.name === 'balanced');
-  const prompts = balanced.stdout.split('\n').filter(line => line.startsWith('Four parcels') || line.startsWith('Parcel weight'));
-  assert.equal(prompts.length, 5);
-  await compareConsole(t, excerpt, prompts.join('\n') + '\n');
-
   const cwd = workspace(t);
   writeFileSync(join(cwd, 'parcel.lgo'), shipped.stdout);
-  const rejected = compile(cwd, 'parcel.lgo');
-  assert.deepEqual([rejected.status, rejected.stderr],
-    [1, 'parcel.lgo:11:22: readword is outside the JavaScript profile\n']);
-  assert.deepEqual(readdirSync(cwd), ['parcel.lgo']);
+  const runLogo = await application(t, shipped.stdout, 'parcel.lgo');
+  const transcripts = JSON.parse(fixture('tests/fixtures/compiler/parcel-transcripts.json'));
+  for (const {name, stdin, stdout} of transcripts) {
+    const native = processResult(oracle, ['parcel.lgo'], {cwd, input: stdin});
+    assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', stdout], name);
+    const result = observe(runLogo, {readByte: byteReader(Buffer.from(stdin))});
+    assert.deepEqual([result.status, result.diagnostics, result.output], [0, [], stdout], name);
+  }
+});
+
+test('READWORD distinguishes blank lines, byte words, and EOF on a reused module', async t => {
+  const runLogo = await application(t, 'repeat 4 [make "v rw print word? :v print count :v print :v]\n');
+  const raw = Buffer.from([13, 10, 128, 9, 255, 10, 65]);
+  const run = observe(runLogo, {readByte: byteReader(raw)});
+  assert.deepEqual([run.status, run.diagnostics], [0, []]);
+  assert.deepEqual(Buffer.from(run.output, 'latin1'),
+    Buffer.concat([Buffer.from('true\n0\n\ntrue\n3\n'), raw.subarray(2, 5),
+      Buffer.from('\ntrue\n1\nA\nfalse\n0\n\n')]));
+  assert.deepEqual(observe(runLogo), {status: 0, diagnostics: [], events: [], output: 'false\n0\n\n'.repeat(4)});
+});
+
+test('READWORD checks the input limit, invalid bytes and Stop at the authored reporter', async t => {
+  const runLogo = await application(t, 'to receive\n  print ReAdWoRd\nend\nreceive\n');
+  const max = 'a'.repeat(255);
+  for (const input of [max, max + '\r\n']) {
+    const result = observe(runLogo, {readByte: byteReader(Buffer.from(input))});
+    assert.deepEqual([result.status, result.output, result.diagnostics], [0, max + '\n', []]);
+  }
+  for (const [bytes, message] of [
+    [Buffer.from(max + 'b'), 'READWORD input exceeds 255 bytes'],
+    [[65, 0], 'READWORD input contains a NUL byte'],
+    [[-2], 'Input failed'], [[256], 'Input failed'], [[0.5], 'Input failed'],
+  ]) {
+    const result = observe(runLogo, {readByte: byteReader(bytes)});
+    assert.deepEqual([result.status, result.output, result.diagnostics], [1, '', [{
+      file: 'program.lgo', line: 2, column: 9, message: message + ' in receive',
+    }]]);
+  }
+  const stopped = observe(runLogo, {readByte: () => -3});
+  assert.deepEqual([stopped.status, stopped.output, stopped.diagnostics], [2, '', [{
+    file: 'program.lgo', line: 2, column: 9, message: 'Stopped!',
+  }]]);
+  let interrupted = false;
+  const duringRead = observe(runLogo, {readByte() { interrupted = true; return 65; }, cancelled: () => interrupted});
+  assert.deepEqual(duringRead, stopped);
 });
 
 test('ITEM selects words and sublists and preserves the interpreter’s numeric conversions', async t => {
@@ -354,4 +393,30 @@ test('an unassigned local retains its distinct Logo type and authored diagnostic
 test('a reporter argument executes exactly once before COUNT inspects it', async t => {
   await compareConsole(t, 'to packet\nmake "calls :calls + 1\noutput [One [two three]]\nend\n' +
     'make "calls 0\nprint count packet\nprint :calls\n', '2\n1\n');
+});
+
+test('MEMBER?, LOWERCASE and NOT preserve word, number and nested list semantics', async t => {
+  await compareConsole(t, [
+    'print member? "BLu "aBlueParcel', 'print memberp " "blue', 'print member? [b] "blue',
+    'print member? [a [b]] [[A [B]] c]', 'print member? "001 [1 2]',
+    'print member? 1 [001 2]', 'print member? 23 1234', 'print member? "01 1234',
+    'print lowercase "AbC.123', 'print lowercase 1.25', 'print not "FaLsE',
+    'print not member? lowercase "BLUE [gold blue]',
+  ].join('\n') + '\n', 'true\nfalse\nfalse\ntrue\nfalse\ntrue\ntrue\nfalse\nabc.123\n1.25\ntrue\nfalse\n');
+});
+
+test('bad Parcel reporter inputs retain the authored spelling and location', async t => {
+  for (const [expression, cause] of [
+    ['NoT []', 'NoT is not true or false'],
+    ['LoWeRcAsE [a]', "LoWeRcAsE doesn't like [a] as input"],
+    ['MeMbErP "x :unset', "MeMbErP doesn't like  as input"],
+  ]) {
+    const source = 'to probe\n  local "unset\n  print ' + expression + '\nend\nprobe\n';
+    const native = processResult(oracle, ['--batch'], {input: source});
+    const run = observe(await application(t, source));
+    const message = cause + ' in probe';
+    assert.deepEqual([native.status, native.stdout, native.stderr], [1, '', '<stdin>:5: ' + message + '\n']);
+    assert.deepEqual([run.status, run.output], [1, '']);
+    assert.deepEqual(run.diagnostics, [{file: 'program.lgo', line: 3, column: 9, message}]);
+  }
 });
