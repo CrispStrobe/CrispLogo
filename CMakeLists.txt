@@ -790,7 +790,7 @@ if(BUILD_FOR_HOST AND CRISPLIB_HEX_ROOT)
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_HEX=1)
 endif()
 
-if(BUILD_FOR_HOST AND CRISPLIB_JSON_ROOT)
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_JSON_ROOT)
     target_sources(logo_core PRIVATE
         "${CRISPLIB_JSON_ROOT}/bindings/logo/json-interpreter.c" "${CRISPLIB_JSON_ROOT}/c/core/json.c")
     target_include_directories(logo_core PRIVATE "${CRISPLIB_JSON_ROOT}" "${CRISPLIB_JSON_ROOT}/include")
