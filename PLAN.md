@@ -16,6 +16,10 @@ text interpreter, not a desktop graphics runtime or a Logo compiler.
 
 ## Compiler target priorities
 
+CL00.1 now has a [downloadable compact-console application for Linux x86-64](docs/qualification/receipts/2026-12-05-compact-linux/README.md).
+Two builds reproduced its static ELF and four-file ZIP. The host compiler
+and other generated applications still need their own linked-input reviews.
+
 Use the [compiler target roadmap](docs/COMPILER-TARGETS.md) for the scoped
 tasks and their definitions of done. [PR #34](https://github.com/CrispStrobe/CrispLogo/pull/34) cross-built
 generated Hello for the offline Pico 2 using Arm GNU and ran Hello and Parcel

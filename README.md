@@ -27,6 +27,8 @@ repeat 220 [forward repcount right 88]
 
 ## Run Logo from a shell
 
+On Linux x86-64, you can [download and run a compiled Logo example](docs/qualification/receipts/2026-12-05-compact-linux/README.md) with no compiler or Logo installation.
+
 The Linux host build uses Clang, CMake, Ninja and Python 3. Run these commands from the repository root.
 
 ```sh

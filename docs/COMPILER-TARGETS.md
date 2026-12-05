@@ -31,6 +31,12 @@ Doing this per target lets another maintainer reproduce exactly one cell.
 
 ## Desktop and distribution
 
+**CL00.1, compact-console application on Linux x86-64.** The
+[package and rebuild record](qualification/receipts/2026-12-05-compact-linux/README.md)
+covers the linked startup objects, all 32 extracted musl members, tool roles
+and the shipped notices. Two clean builds and a relocated run reproduced
+the archive. The host `logoc` executable remains an open distribution target.
+
 - [ ] **CL00.1 — Qualify a Linux x86-64 distribution toolchain.** Start with
   Clang, LLD, compiler-rt and a pinned musl sysroot as a candidate. Inventory
   build-only tools, CRT/startup objects, extracted archive members, linked
