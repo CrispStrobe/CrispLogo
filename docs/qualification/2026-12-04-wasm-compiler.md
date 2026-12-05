@@ -1,5 +1,44 @@
 # Worker-hosted Logo compiler and retro execution
 
+## Browser and retro qualification after the compact runtime change
+
+[Revision `9bca14a`](https://github.com/CrispStrobe/pico-logo/commit/9bca14ab8fea27301e09a4e4e455c93ce3eecfeb)
+includes the smaller compact value representation from PR #31.
+The browser CI job built the worker with pinned Emscripten 4.0.23 and
+checked the same sources against native `logoc`. All three Linux browser
+engines produced identical C89 for the compact console and identical C99 for
+the square. Each reported the invalid procedure at `edit.lgo:2:1`, then
+compiled the next valid file in a fresh worker. Removing
+`'wasm-unsafe-eval'` from the otherwise identical policy blocked compilation
+in each engine. Both policies limited scripts, worker creation and connections
+to the same origin and had `default-src 'none'`.
+
+| Hosted browser | Execution record |
+| --- | --- |
+| Chromium 151.0.7922.34 | [Generated-C hashes and diagnostics](receipts/2026-12-05-worker-compiler/compiler-chromium.json) |
+| Firefox 153.0 | [Generated-C hashes and diagnostics](receipts/2026-12-05-worker-compiler/compiler-firefox.json) |
+| WebKit 26.5 | [Generated-C hashes and diagnostics](receipts/2026-12-05-worker-compiler/compiler-webkit.json) |
+
+These records are the original members of artifact `15916802871`, ZIP SHA-256
+`f4718cf83e4305499d7baf1389310c2b87fb823de80d7de2ad875d966bd93d6e`.
+[Hosted browser qualification](https://github.com/CrispStrobe/pico-logo/actions/runs/47482362526)
+
+An independent local Linux x86-64 build replayed all three browser checks
+and [all 12 worker and retro cases](receipts/2026-12-05-worker-compiler/worker-retro.txt).
+The compact fixture again ran on 8080 and Z80 CP/M, 8086 DOS,
+the BIOS-booted 8086 floppy, EM22, EM44 and Linux/i386. The DOS failure
+still reported the authored position and exited 1. The replay used the
+Brickwright, ACK and board pins listed below, Node 24.22.3, Emscripten
+4.0.23 and Debian QEMU 10.0.13. The Linux boot used the kernel digest
+listed below and verified PID 1's exit status. The local compiler Wasm
+had SHA-256 `234e08e5bfec1484feb3c0b925c49875ec8409f1485d2b44b0724892b07cac47`.
+
+These runs qualify C89 and C99 generation in real browsers. Distribution
+of a reviewed compiler package, static JavaScript export and the rendered
+Brickwright Code/Controller journey remain open.
+
+## Initial Node worker and retro measurements
+
 The measurements below apply to [compiler revision `cd5df59`](https://github.com/CrispStrobe/pico-logo/commit/cd5df5938e767594be5acbb9efc5f527aa05ae54), before the compact integer storage change in [PR #31](https://github.com/CrispStrobe/pico-logo/pull/31).
 
 The Emscripten build uses the same Logo compiler sources as the native
