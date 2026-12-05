@@ -57,6 +57,22 @@ class CompilerTests(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertIn(f'bindings/logo/search-{header}.h', self.generated.read_text())
 
+    def test_sort_reporters_follow_interpreter_configuration(self):
+        self.source.write_text("print clsortindex 2\nprint clsortafter 127 255 -128 0\n")
+        oracle = execute([ORACLE, self.source], self.cwd)
+        if oracle.returncode == 0:
+            self.assertEqual(oracle.stdout, b"2\n1\n")
+        else:
+            self.assertIn(b"clsortindex", oracle.stderr.lower())
+        for target, header in (("c99", "rich"), ("c89", "compact")):
+            result = execute([COMPILER, "--target", target, self.source, "-o", self.generated], self.cwd)
+            with self.subTest(target=target):
+                if oracle.returncode:
+                    self.assertNotEqual(result.returncode, 0)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn(f'bindings/logo/sort-{header}.h', self.generated.read_text())
+
     def compile_logo(self):
         return execute([COMPILER, self.source, "-o", self.generated], self.cwd)
 
