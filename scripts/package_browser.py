@@ -78,6 +78,8 @@ CRISPLIB_MODULE_INPUTS = {
                            "bindings/logo/json-number.h", "bindings/shared/json-stage.h",
                            "include/crisp/json.h", "vendor/jsmn/jsmn.h"),
     "CRISPLIB_LOGO_HEX": ("hex.c", "hex-interpreter.c", "hex-number.h", "include/crisp/hex.h"),
+    "CRISPLIB_LOGO_BCD_DECODE": ("c/core/bcd_decode.c", "bindings/logo/bcd_decode-interpreter.c",
+                            "bindings/logo/bcd_decode-number.h", "include/crisp/bcd_decode.h"),
     "CRISPLIB_LOGO_PRNG": ("prng.c", "prng-interpreter.c", "prng-number.h", "include/crisp/prng.h"),
 }
 FILES = {name: 0o644 for name in (
@@ -159,6 +161,8 @@ def package_guide(receipt):
         guide += JSON_GUIDE
     if "INIH-LICENSE.txt" in notices:
         guide += b"\nThis runtime includes the bounded CrispLib INI reader. Stage the section, key and document with cliniput, then read the value length or bytes with clinifield. See licenses/INIH-LICENSE.txt.\n"
+    if "-DCRISPLIB_LOGO_BCD_DECODE=1" in receipt["flags"]:
+        guide += b"\nUse clbcddecode value to decode a packed BCD byte to decimal (0..99), or -1 for an invalid byte.\n"
     if "-DCRISPLIB_LOGO_Q8=1" in receipt["flags"]:
         guide += b"\nUse clq8mul a b for saturating Q8.8 multiplication. Both inputs and the result are signed integer counts of 1/256.\n"
     return guide
@@ -210,14 +214,14 @@ def check_feature_profile(receipt, input_paths):
     flags = BUILD_FLAGS.copy()
     expected = []
     if sources:
-        if not sources.intersection({"c/core/json.c", "c/core/ini.c", "c/core/q8.c"}):
+        if not sources.intersection({"c/core/json.c", "c/core/ini.c", "c/core/q8.c", "c/core/bcd_decode.c"}):
             raise ValueError("unreviewed CrispLib browser package profile")
         required = set()
         for feature, inputs in CRISPLIB_MODULE_INPUTS.items():
             if inputs[0] not in sources:
                 continue
             required.update(inputs)
-            if feature != "CRISPLIB_LOGO_INI":
+            if feature not in ("CRISPLIB_LOGO_INI", "CRISPLIB_LOGO_BCD_DECODE"):
                 required.add("include/crisp/types.h")
             flags.append(f"-D{feature}=1")
             if feature in ("CRISPLIB_LOGO_JSON", "CRISPLIB_LOGO_INI", "CRISPLIB_LOGO_Q8"):

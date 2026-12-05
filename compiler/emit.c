@@ -83,7 +83,7 @@ static void repeat_value(Emitter *e, int loop)
 
 static bool is_numeric_op(LcOp op)
 {
-    return op == LC_ADD || op == LC_SUB || op == LC_MUL || op == LC_DIV ||
+    return op == LC_BCD_DECODE || op == LC_ADD || op == LC_SUB || op == LC_MUL || op == LC_DIV ||
            op == LC_LT || op == LC_GT || op == LC_NEG;
 }
 
@@ -282,6 +282,9 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     case LC_HEX_PAIR:
         fprintf(e->out, "lg_num((float)cl_logo_hex_pair(lg_numeric(run, \"clhexpair\", value%d), "
                         "lg_numeric(run, \"clhexpair\", value%d)))", a, b);
+        break;
+    case LC_BCD_DECODE:
+        fprintf(e->out, "lg_num((float)cl_logo_bcd_decode_number(number%d))", a);
         break;
     case LC_PRNG_NEXT:
         fprintf(e->out, "lg_num((float)cl_logo_prng_number(lg_numeric(run, \"clprngnext\", value%d)))", a);
@@ -510,6 +513,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
 {
     Emitter e = { .out = out, .program = program };
     bool lists = false, empty_list = false, readword = false;
+    bool bcd_decode = false;
     bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false, prng = false, hex = false, json = false, ini = false, q8 = false;
     for (int i = 1; i <= program->node_count; i++) {
         LcOp op = program->nodes[i].op;
@@ -522,6 +526,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (op == LC_INI_FIELD || op == LC_INI_PUT) ini = true;
         if (op == LC_JSON_FIELD || op == LC_JSON_PUT || op == LC_JSON_TOKENS) json = true;
         if (op == LC_HEX_PAIR || op == LC_HEX_COUNT) hex = true;
+        if (op == LC_BCD_DECODE) bcd_decode = true;
         if (op == LC_PRNG_NEXT) prng = true;
         if (op == LC_SORT_INDEX || op == LC_SORT_AFTER) sort = true;
         if (op == LC_SEARCH_MID || op == LC_SEARCH_STEP) search = true;
@@ -544,6 +549,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
     if (ini) fputs("\n#include \"bindings/logo/ini-number.h\"\n", out);
     if (json) fputs("\n#include \"bindings/logo/json-number.h\"\n", out);
     if (hex) fputs("\n#include \"bindings/logo/hex-number.h\"\n", out);
+    if (bcd_decode) fputs("\n#include \"bindings/logo/bcd_decode-number.h\"\n", out);
     if (prng) fputs("\n#include \"bindings/logo/prng-number.h\"\n", out);
     if (sort) fputs("\n#include \"bindings/logo/sort-rich.h\"\n", out);
     if (search) fputs("\n#include \"bindings/logo/search-rich.h\"\n", out);

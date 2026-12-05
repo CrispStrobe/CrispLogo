@@ -799,3 +799,16 @@ under `core/crisplib/` before building. The package carries the MIT notice.
 
 - `include/crisp/{q8,search,types}.h` and `c/core/q8.c`
 - `bindings/logo/q8-interpreter.c`, `bindings/logo/q8-number.h` and `LICENSE`
+
+
+### Decoding packed BCD bytes
+
+Build the host with `-DCRISPLIB_BCD_DECODE_ROOT=/path/to/CrispLib` to
+enable the unary reporter `clbcddecode` in Logo and logoc. For example,
+`print clbcddecode 66` prints `42` because the input byte is 0x42.
+Each nibble must be 0 through 9. Invalid digits, fractions and numbers outside
+0 through 255 report −1. A nonnumeric word produces a Logo input error.
+Link generated C89 or C99 with `c/core/bcd_decode.c` and include the SDK
+root and `include/`. The JavaScript export is self-contained. The optional
+browser interpreter profile uses `--with-crisplib-bcd-decode` with sources
+staged under `core/crisplib`.
