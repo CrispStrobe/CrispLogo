@@ -39,6 +39,12 @@ compilers reproduced the Linux x86-64 reference C byte for byte and executed
 hello, a fractional drawing, a positioned failure and all four parcel replays.
 The remaining desktop targets are macOS Intel and Windows x64/ARM64.
 
+[CL11.6](docs/qualification/2026-12-05-compiled-worker.md) qualifies Stop
+and immediate restart for compiled Wasm applications in Chromium, Firefox
+and WebKit. The page can observe output before a program finishes and supply
+a fresh byte stream to its replacement. Live keyboard input during a pending
+read is a separate terminal milestone.
+
 ## Delivery order
 
 | ID | Scoped item | Status / next acceptance |
