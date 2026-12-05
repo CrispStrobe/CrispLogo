@@ -215,12 +215,6 @@ function createRuntime(host, file) {
     return {
         root,
         poll,
-        buildList,
-        beginStagedInputs(limit) {
-            if (stagedCalls >= limit) fail("Too many nested operations");
-            ++stagedCalls;
-        },
-        endStagedInputs() { --stagedCalls; },
         execute(body) {
             try {
                 body();
@@ -264,6 +258,12 @@ function createRuntime(host, file) {
         unused(result) {
             if (result !== undefined) fail("I don't know what to do with " + logoText(result));
         },
+        buildList,
+        beginStagedInputs(limit) {
+            if (stagedCalls >= limit) fail("Too many nested operations");
+            ++stagedCalls;
+        },
+        endStagedInputs() { --stagedCalls; },
         print(value) {
             const text = Array.isArray(value) ? printList(value) : logoText(value);
             if (!host.write || host.write(text + "\n") === false) fail("Output failed");
