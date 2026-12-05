@@ -346,6 +346,7 @@ bool lc_emit_js(FILE *out, const LcProgram *program, const char *filename, FILE 
     line(&e, "const repcount = -1;");
     line(&e, "r.poll();");
     statements(&e, program->main_body, 0);
-    fputs("    });\n}\n", out);
+    // Earlier browser downloads and their workers import the short entry point.
+    fputs("    });\n}\nexport { runLogo as run };\n", out);
     return !ferror(out);
 }
