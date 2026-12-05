@@ -262,6 +262,20 @@ print :x
                         source += 'print list? readword\n'
                         self.success(self.run_with_reader(source, data, file_input), expected + "true\n")
 
+    def test_readlist_limit_counts_payload_and_consumes_the_whole_line(self):
+        exact = b" ".join([b"example"] * 127 + [b"lastone"])
+        self.assertEqual(len(exact), 1023)
+        for file_input in (False, True):
+            for ending in (b"\n", b"\r\n", b""):
+                with self.subTest(file_input=file_input, ending=ending):
+                    source = 'make "fields rl\nprint count :fields\nprint last :fields\nprint word? rl\n'
+                    self.success(self.run_with_reader(source, exact + ending, file_input), "128\nlastone\ntrue\n")
+            for tail, code in ((b"x", 76), (b"\x00suffix", 75)):
+                with self.subTest(file_input=file_input, code=code):
+                    source = 'catch "error [print readlist]\nprint first error\nprint rw\nprint word? rl\n'
+                    data = exact + tail + b"\r\nnext\n"
+                    self.success(self.run_with_reader(source, data, file_input), f"{code}\nnext\ntrue\n")
+
     def test_character_readers_can_consume_nul_at_the_file_cursor(self):
         source = 'print count readchar\nprint readpos\nprint count readchars 2\nprint readpos\nprint readword\n'
         self.success(self.run_with_reader(source, b"\x00a\x00next\n", True), "1\n1\n2\n3\nnext\n")
@@ -275,6 +289,13 @@ print :x
                           'print first error\nopen "bad.logo\nclose "bad.logo\nprint 7\n')
                 self.success(self.run_logo("--eval", source), f"{first_line}\n75\n7\n")
 
+    def test_nul_in_loaded_definition_keeps_old_procedure_and_skips_startup(self):
+        self.write_source(b'make "startup [print 99]\nto p\nprint 42\nend\x00ignored\n', "bad.logo")
+        self.write_source("print 7\n", "good.logo")
+        source = ('to p\nprint 21\nend\ncatch "error [load "bad.logo]\n'
+                  'print first error\np\nload "good.logo\n')
+        self.success(self.run_logo("--eval", source), "75\n21\n7\n")
+
     def test_repl_nul_abandons_the_current_input_and_resumes(self):
         for start, bad_line in ((b"", b"print 99"), (b"to p\n", b"print 99"),
                                 (b"repeat 1 [\n", b"print 99]")):
@@ -287,6 +308,15 @@ print :x
                 self.assertEqual(result.stderr, b"")
                 self.assertTrue(result.stdout.endswith(b"p defined\nNUL byte in text input\n21\n7\n"),
                                 result.stdout)
+
+    def test_repl_line_limit_applies_before_evaluation(self):
+        exact = b"print 42".ljust(255, b" ")
+        for ending in (b"\n", b"\r\n", b""):
+            with self.subTest(ending=ending):
+                self.success(self.run_logo(source=exact + ending), "42\n")
+        for tail, diagnostic in ((b" ", "Source line too long"), (b" " * 256 + b"\x00", "NUL byte in text input")):
+            with self.subTest(diagnostic=diagnostic):
+                self.success(self.run_logo(source=exact + tail + b"\r\nprint 7\n"), diagnostic + "\n7\n")
 
     def test_stdin_batch_never_uses_source_as_program_input(self):
         result = self.run_logo("--batch", source="print readword\nprint 17\n")

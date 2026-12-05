@@ -254,6 +254,22 @@ test('READWORD enforces the atom limit in bytes and preserves the next line', as
   assert.equal(caught.stderr, '');
 });
 
+test('length-counted Wasm input rejects NUL and resumes after the malformed line', async t => {
+  const h = await host(t);
+  for (const reader of ['readword', 'readlist']) {
+    const input = 'a\0b\r\nnext value\n';
+    const failed = h.run('print "before\nprint ' + reader + '\nprint "after\n', input);
+    assert.equal(failed.result.status, 1);
+    assert.equal(failed.stdout, 'before\n');
+    assert.equal(failed.stderr, '<browser>:2: NUL byte in text input\n');
+
+    const caught = h.run('catch "error [print ' + reader + ']\nprint first error\nprint readword\n', input);
+    assert.equal(caught.result.status, 0);
+    assert.equal(caught.stdout, '75\nnext value\n');
+    assert.equal(caught.stderr, '');
+  }
+});
+
 test('console-byte budget is independent of turtle delivery', async t => {
   const h = await host(t, {outputBytes: 10, maxPolls: 0, maxElapsedMs: 0});
   const result = h.run('forever [type "abcdefghij]\n');
