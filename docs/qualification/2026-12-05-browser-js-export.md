@@ -8,6 +8,26 @@ Qualification used [2be19e1](https://github.com/CrispStrobe/CrispLogo/commit/2be
 supplies the local compiler worker. The [integration base](https://github.com/CrispStrobe/CrispLogo/commit/b1a67c6cebb3d8f3df1c8ff06ecb798a322d7fe4)
 also includes the Windows driver and compiled application worker from #44 and #42.
 
+## Integrated compiler replay on 5 December
+
+[PR #63](https://github.com/CrispStrobe/CrispLogo/pull/63) brings the worker
+compiler and both JavaScript changes together with the current interpreter.
+At [`2d7fe609`](https://github.com/CrispStrobe/CrispLogo/commit/2d7fe60933bd13a6b81fceac3480dc76cdccbed2)
+all 85 serial CTest targets and all 18 Node compiler and JavaScript tests
+passed. Chromium 151.0.7922.34, Firefox 153.0 and WebKit 26.5 each compiled
+five exports byte for byte against native `logoc`. Each engine executed seven
+JavaScript applications, including the occupied-loop Stop and restart.
+
+Chromium downloaded the three edited programs again. Each file ran twice
+after removal of the compiler and produced `42`, `48` or `26` as expected.
+On this Chromium version a local file could report `navigator.onLine` while
+the browser was disconnected. Each replay context therefore first loaded a
+text file from a listening loopback server, switched offline and verified
+that Chromium rejected another request with `ERR_INTERNET_DISCONNECTED`.
+The server saw no offline probe. The subsequent application loads requested
+only three local files. Leaving Chromium online caused the transport check
+to fail. [Source tree, compiler binaries, engine results and download hashes](receipts/2026-12-05-browser-js-export/integrated-main.json)
+
 ## Downloads and execution
 
 The test opened the staged editor from a loopback HTTP server, typed into its
