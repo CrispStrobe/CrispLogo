@@ -80,9 +80,12 @@ static bool write_svg(const Drawing *drawing)
                    s->x1, s->y1, s->x2, s->y2) < 0)
             return false;
 #ifdef LOGO_TURTLE_HAS_PALETTE
-        if (drawing->use_palette &&
-            printf(" stroke=\"#%06lx\"", (unsigned long)palette_24bit[s->pen_colour]) < 0)
-            return false;
+        if (drawing->use_palette) {
+            // Framebuffer slot 255 follows the current graphics background.
+            uint8_t slot = s->pen_colour == 255 ? drawing->bg_colour : s->pen_colour;
+            if (printf(" stroke=\"#%06lx\"", (unsigned long)palette_24bit[slot]) < 0)
+                return false;
+        }
 #endif
         if (fputs("/>\n", stdout) == EOF) return false;
     }

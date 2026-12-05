@@ -6,15 +6,20 @@
 static const LogoConsoleTurtle *original;
 static const LogoConsoleScreen *screen;
 
-static bool move(float distance)
+static void emit_new_line(int before)
 {
-    int before = mock_device_line_count();
-    bool ok = original->move(distance);
     if (mock_device_line_count() > before) {
         const MockLine *line = mock_device_get_line(before);
         printf("line %.9g %.9g %.9g %.9g %u\n", line->x1, line->y1, line->x2,
                line->y2, (unsigned)line->colour);
     }
+}
+
+static bool move(float distance)
+{
+    int before = mock_device_line_count();
+    bool ok = original->move(distance);
+    emit_new_line(before);
     return ok;
 }
 
@@ -22,7 +27,10 @@ static bool position(float x, float y)
 {
     if (original->get_pen_state() == LOGO_PEN_UP)
         printf("up %.9g %.9g\n", x, y);
-    return original->set_position(x, y);
+    int before = mock_device_line_count();
+    bool ok = original->set_position(x, y);
+    emit_new_line(before);
+    return ok;
 }
 
 static void pen_colour(uint8_t colour)

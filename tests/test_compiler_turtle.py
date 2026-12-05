@@ -94,6 +94,14 @@ int main(void) {
                         b"Square complete\n")
         self.assert_last_pose([0, 0, 360], True, False, b"Square complete\n")
 
+    def test_palette_strokes_and_mutable_background_slot(self):
+        self.generate("setbg 248 setpc 255 fd 2 setpc 249 fd 2 setbg 250\n")
+        result = self.application(ROOT / "examples/compiler/svg_host.c")
+        self.assertEqual((result.returncode, result.stderr), (0, b""))
+        background, group = ET.fromstring(result.stdout)
+        self.assertEqual(background.get("fill"), "#0000ff")
+        self.assertEqual([line.get("stroke") for line in group], ["#0000ff", "#00ff00"])
+
     def test_clear_visibility_and_pen_state(self):
         self.generate("\n".join(RESET["instructions"]) + "\n")
         self.assert_svg(RESET["visible_segments"])

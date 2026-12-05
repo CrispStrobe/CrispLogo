@@ -737,6 +737,7 @@ if(BUILD_FOR_HOST AND UNIX AND NOT EMSCRIPTEN)
         COMMAND ${CMAKE_COMMAND} "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}"
                 "-DOUTPUT=${embedded_runtime}" -P "${CMAKE_CURRENT_SOURCE_DIR}/compiler/embed_runtime.cmake"
         DEPENDS LICENSE core/format_number_impl.h compiler/runtime.h compiler/embed_runtime.cmake
+                third_party/pcg/pcg32_impl.h third_party/pcg/LICENSE-MIT.txt
         VERBATIM
     )
     set(embedded_compact_runtime "${CMAKE_CURRENT_BINARY_DIR}/embedded_compact_runtime.h")
