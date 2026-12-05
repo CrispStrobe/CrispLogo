@@ -91,3 +91,21 @@ the extracted harness. [Browser replay](../../.github/workflows/browser.yml).
 ```sh
 python3 tests/test_compiled_wasm.py --compiler build-host/logoc --oracle build-host/logo --cc clang --keep-modules build-numeric-wasm
 ```
+
+## Empty-word ITEM with GCC 14
+
+GCC 14.2 rejected the generated C for `ItEm 1 "` at `555c2c4` under
+the compiler suite's `-O2 -Werror=array-bounds`. The runtime now computes
+the zero-based byte offset once, checks it against the length of the word
+and uses that same offset for the access. The existing empty-word regression
+builds and runs, preserving preceding output before the positioned Logo error.
+[Compiler correction](https://github.com/CrispStrobe/CrispLogo/commit/9e8e10afb866703caf08f7531676d1cfcae59020).
+
+At that commit all 56 C99 process cases passed with both GCC 14.2 and
+Clang 22, along with 85 native CTest targets, 50 CLI cases and 17 compact
+C89 cases. The 19 standalone Wasm fixtures and an additional empty-word
+application ran in Node/WASI and in Chromium 151, Firefox 153 and WebKit 26.5
+on Linux. The two published boundary modules retained their sizes and hashes
+in the table above. The additional 15,775-byte application printed `before`,
+reported the Logo error at line 2, column 7 and exited 1. Its SHA-256 was
+`9076eb95068c7b13ef9afa3a95988c35d0c35888150e876553395215e83a578d`.
