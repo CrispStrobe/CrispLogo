@@ -63,6 +63,18 @@ jobs:
           cmake --build build-base64-session --target test_host_session --parallel 2
           ctest --test-dir build-base64-session --output-on-failure -R '^test_host_session$'
 
+      - name: Check out the CRC-8/SMBUS provider and shared vectors
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: CrispStrobe/CrispLib
+          ref: 6853a00c06262bc176011669f12f6dbfca8ca506
+          path: checkouts/crisplib-crc8
+          persist-credentials: false
+      - name: Exercise CRC-8/SMBUS in the interpreter and both C compilers
+        run: |
+          python3 checkouts/crisplib-crc8/tools/test-crc8-basic-logo.py --installed --logo .
+          python3 checkouts/crisplib-crc8/tools/test-crc8-basic-logo.py --installed --logo . --combined
+
       - name: Build host REPL
         run: |
           cmake --preset=host
