@@ -7,6 +7,7 @@ import {createServer} from 'node:http';
 import {dirname, join} from 'node:path';
 import {parseArgs} from 'node:util';
 import {exerciseCompiledWorker} from './compiled_worker_lifecycle.mjs';
+import {checkInputIsolation, replayLiveTerminal, exerciseLiveInput} from './compiled_terminal.mjs';
 
 const {values} = parseArgs({options: {
   modules: {type: 'string'}, engine: {type: 'string', default: 'chromium'},
@@ -85,9 +86,13 @@ const assets = new Map([
   ['/', ['text/html', '<!doctype html><title>Compiled Logo browser test</title>']],
   ['/run.mjs', ['text/javascript', 'self.onmessage = ' + workerMessage.toString()]]
 ]);
-for (const name of ['browser_wasi.mjs', 'compiled_runner.mjs', 'compiled_worker.mjs']) {
+for (const name of ['browser_wasi.mjs', 'compiled_runner.mjs', 'compiled_worker.mjs', 'terminal.mjs']) {
   assets.set('/' + name, ['text/javascript', await readFile(new URL('../examples/compiler/' + name, import.meta.url))]);
 }
+for (const [name, mime] of [['terminal.html', 'text/html'], ['terminal.css', 'text/css']]) {
+  assets.set('/' + name, [mime, await readFile(new URL('../examples/compiler/' + name, import.meta.url))]);
+}
+assets.set('/isolated', assets.get('/'));
 const report = {engine: values.engine, modules: {}, drawings: {}, parcel: {}};
 for (const name of [...Object.keys(consoleCases), ...Object.keys(drawings), 'archived-stars', 'archived-parcel', 'occupied-loop']) {
   const bytes = await readFile(join(values.modules, name + '.wasm'));
@@ -96,10 +101,19 @@ for (const name of [...Object.keys(consoleCases), ...Object.keys(drawings), 'arc
 }
 assets.set('/fd-read-probe.wasm', ['application/wasm',
   await readFile(join(values.modules, 'browser-probes', 'fd-read.wasm'))]);
+const liveProbe = await readFile(join(values.modules, 'browser-probes', 'live-input.wasm'));
+assets.set('/live-input.wasm', ['application/wasm', liveProbe]);
+const liveProbeHash = createHash('sha256').update(liveProbe).digest('hex');
 const playwright = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browser = await playwright[values.engine].launch({headless: true, executablePath: values.browser});
 const server = createServer((request, response) => {
   const asset = assets.get(request.url);
+  // Keep the original scripted-input page unisolated. The terminal and its
+  // worker receive the same cross-origin isolation headers as the example server.
+  if (request.url !== '/') {
+    response.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+    response.setHeader('Cross-Origin-Embedder-Policy', 'require-corp');
+  }
   response.writeHead(asset ? 200 : 404, {'Content-Type': asset?.[0] || 'text/plain'});
   response.end(asset?.[1]);
 });
@@ -207,6 +221,14 @@ try {
   await page.evaluate(() => globalThis.logoWorker.terminate());
   report.workerLifecycle = await page.evaluate(exerciseCompiledWorker, {modules: report.modules, squareSVG,
     balanced: parcelScenarios.find(s => s.name === 'balanced'), eof: parcelScenarios.find(s => s.name === 'eof')});
+  const sha256 = report.modules['archived-parcel'].sha256;
+  report.inputIsolation = await page.evaluate(checkInputIsolation, sha256);
+  await page.goto(new URL('/terminal.html', page.url()).href);
+  report.terminal = await replayLiveTerminal(page, join(values.modules, 'archived-parcel.wasm'), sha256, parcelScenarios);
+  await page.goto(new URL('/isolated', page.url()).href);
+  report.liveInput = await page.evaluate(exerciseLiveInput, {
+    sha256, liveProbeHash, eof: parcelScenarios.find(s => s.name === 'eof').stdout
+  });
 } finally {
   server.close();
   await browser.close();
