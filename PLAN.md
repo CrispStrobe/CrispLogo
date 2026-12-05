@@ -24,7 +24,13 @@ linked-input inventory. The [compact C89 qualification](docs/qualification/2026-
 covers Linux, full ACK EM44/EM22, Linux i386 under QEMU and two CP/M-80
 applications. The [CP/M stack measurements](docs/qualification/2026-12-04-cpm-stack.md)
 cover six console, recursion and expression programs at a 2,048-byte reservation. CL00.1 tracks the linked inputs and notices of a distributable
-build. CL10.1–2 cover static JavaScript and local browser compilation.
+build. The [worker compiler](docs/qualification/2026-12-04-wasm-compiler.md)
+emits C89, C99 and JavaScript locally in Chromium, Firefox and WebKit.
+[PR #55](https://github.com/CrispStrobe/CrispLogo/pull/55) supplies the static ES module.
+The [CL10.2 editor and replay](docs/qualification/2026-12-05-browser-js-export.md)
+in [PR #56](https://github.com/CrispStrobe/CrispLogo/pull/56) compile edits and download
+a module that runs after the compiler has been removed. The remaining CL04
+journey is Brickwright’s Code tab, Controller and saved project.
 
 [#24](https://github.com/CrispStrobe/pico-logo/pull/24) and
 [#25](https://github.com/CrispStrobe/pico-logo/pull/25) are merged. The
@@ -37,7 +43,18 @@ The [desktop qualification](docs/qualification/2026-12-04-desktop-arm64.md)
 closes macOS ARM64 (CL11.1) and the Linux ARM64 cell of CL11.2. Both native
 compilers reproduced the Linux x86-64 reference C byte for byte and executed
 hello, a fractional drawing, a positioned failure and all four parcel replays.
-The remaining desktop targets are macOS Intel and Windows x64/ARM64.
+[PR #44](https://github.com/CrispStrobe/CrispLogo/pull/44) adds the
+[Windows x64 source build](docs/LOGO-COMPILER.md#windows-x64-source-build).
+LLVM-MinGW cross-built the compiler and four C99 applications. The native
+Windows job compares generated C with Linux and replays the compiler and
+applications on Windows. The other open desktop cells are macOS Intel and
+Windows ARM64.
+
+[CL11.6](docs/qualification/2026-12-05-compiled-worker.md) qualifies Stop
+and immediate restart for compiled Wasm applications in Chromium, Firefox
+and WebKit. The page can observe output before a program finishes and supply
+a fresh byte stream to its replacement. Live keyboard input during a pending
+read is a separate terminal milestone.
 
 ## Delivery order
 
@@ -53,7 +70,7 @@ The remaining desktop targets are macOS Intel and Windows x64/ARM64.
 | CL07 | GPIO, sensors and robots | Planned. Capability-based host operations, simulator tests, then separately measured firmware/device paths. |
 | CL08 | Dialect compatibility and corpus curation | [Upstream program review](docs/EXAMPLE-PROVENANCE.md) covers games, demos and samples. [PR #7](https://github.com/CrispStrobe/pico-logo/pull/7) repairs B110 title-line handling across the REPL, loader, editor, batch host and WASM. [PR #8](https://github.com/CrispStrobe/pico-logo/pull/8) admits three unchanged MIT PLE fixtures and repairs word-valued `FOR` bounds (B117). Two programs match their output oracles. The third has a documented `IFELSE` dialect exclusion. The [B90 repair](docs/qualification/2026-12-04-grouped-infix.md) preserves grouped arithmetic across deferred procedure calls. |
 | CL09 | Standalone executable bundling | Planned. Package source plus interpreter with reproducible identity; distinguish bundling from Logo compilation. |
-| CL10 | Logo-to-JavaScript compiler experiment | The [compiler pilot design](docs/LOGO-COMPILER.md) specifies a shared frontend, a static ES module and interpreter comparison fixtures. The C compiler now supplies the first shared, source-positioned tree. JavaScript emission and Node/browser comparisons remain open. |
+| CL10 | Logo-to-JavaScript compiler | The [static compiler](docs/qualification/2026-12-05-static-javascript.md) runs the original Hello and Square in Node and three browser engines and covers five word/list reporters. The [browser editor](docs/LOGO-COMPILER.md#edit-logo-and-download-javascript) compiles with the local worker. The [offline replay](docs/qualification/2026-12-05-browser-js-export.md) executes three downloads after changes to a literal and a procedure. |
 | CL11 | Logo-to-C compiler experiment | `logoc` emits standalone C99. Four of eleven reviewed programs now compile unchanged: hello, square, stars and the complete [parcel game](docs/qualification/2026-12-04-compiled-parcel-game.md). The same application Wasm runs under Node/WASI and Linux Chromium, Firefox and WebKit workers. Four parcel transcripts cover balanced, uneven, invalid and EOF outcomes. Previous milestones cover [turtle drawing](docs/qualification/2026-12-04-compiler-square.md), [multiline blocks and ITEM](docs/qualification/2026-12-04-compiler-parcel.md) and [computed lists](docs/qualification/2026-12-04-compiler-computed-lists.md). The [stars replay](docs/qualification/2026-12-05-compiled-stars.md) checks 250 coloured edges and 50 pen-up moves. The [viewport replay](docs/qualification/2026-12-05-compiled-wrap.md) matches the 320 × 320 PicoCalc canvas and checks wrapped SVG strokes in three browser engines. |
 | CL12 | Compact C89 and smaller targets | [PR #27](https://github.com/CrispStrobe/pico-logo/pull/27) implements CL12.1–4. The [executed profiles](docs/qualification/2026-12-04-compact.md) cover bounded integer and word programs. The console now peaks at 270 bytes. CL12.5 qualifies a per-image 2,048-byte reservation for [six CP/M programs](docs/qualification/2026-12-04-cpm-stack.md), including the depth error on a 17th call. |
 | CL13 | Academy lessons and examples | Planned in Brickwright. Original or reviewed permissive material, executable examples and a progression from turtle geometry to recursion and robotics. |

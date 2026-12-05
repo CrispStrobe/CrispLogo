@@ -1,0 +1,3 @@
+; READWORD selects the normal line-buffered console and consumes this run's input.
+make "reply readword
+forever [print "occupied forever []]

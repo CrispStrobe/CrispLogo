@@ -1,0 +1,407 @@
+{
+  "source_commit": "a7b8acfebbc86fe03fe638cb5d34b3579a2bbec4",
+  "source_tree": "cf8645498a9548d9e60aeb93a9a738719d30f0e7",
+  "engines": [
+    [
+      "chromium",
+      "151.0.7922.34"
+    ],
+    [
+      "firefox",
+      "153.0"
+    ],
+    [
+      "webkit",
+      "26.5"
+    ]
+  ],
+  "modules": {
+    "archived-hello": {
+      "bytes": 12703,
+      "sha256": "97c094e9af920f9adc58782701d96ab8123686d83684a86dbfd56ac2bc680b08"
+    },
+    "literal-lists": {
+      "bytes": 16159,
+      "sha256": "7b93d31e798fb5a1271c5528af7afc51c5346098ac6b0b34e0ff5699ae25db82"
+    },
+    "computed-lists": {
+      "bytes": 57821,
+      "sha256": "678907dcdd2ba4858fc8eaee8f2d11d3b38c7f51d6daf73e5a87b8e48ae879a3"
+    },
+    "archived-parcel-prompts": {
+      "bytes": 43062,
+      "sha256": "d86dcf27ddb70473b7a74a7c42c7191f234fc6ebfa7e4d0e5d2a6b71536bec0a"
+    },
+    "semantics": {
+      "bytes": 38497,
+      "sha256": "2ec67b9d80c2aa9da9070563d35d8912626f39ba48bc38e70e2b1c61916f2c16"
+    },
+    "predicates": {
+      "bytes": 38490,
+      "sha256": "338762b7637fc28306626bdac3b1283bdfb838e0702459cced75852df30b5649"
+    },
+    "parcel-block": {
+      "bytes": 33491,
+      "sha256": "7f823156e23d48d30dd42dc2f7f5d736304da0e44772f03d0e5eb3c48cb4c7cd"
+    },
+    "item": {
+      "bytes": 39145,
+      "sha256": "c9359f9221d27dfd0526896d27af44a1062b6b7313fc6505710b14b5e8468c62"
+    },
+    "block-runtime-error": {
+      "bytes": 31935,
+      "sha256": "8ce3b231ceb596d73ad93e6e97434bac80bb938169d7463bbb84c5dad1840a7c"
+    },
+    "runtime-error": {
+      "bytes": 30909,
+      "sha256": "ae42fa3955018df7bc2a9fc1a18adfa09735fb1899cf14ea572f7734146a8dd0"
+    },
+    "cancel-restart": {
+      "bytes": 22981,
+      "sha256": "cf2c80fe68f553b7c333f6d22e735e5ac152293b857d4001c0278b45374651f3"
+    },
+    "archived-square": {
+      "bytes": 51184,
+      "sha256": "ef0ad9ee848a5f7c3eef11f0fca9eb153ccbea3d6c123cfb6f96a3c2892efb10"
+    },
+    "wrap-viewport": {
+      "bytes": 47216,
+      "sha256": "7600a0595d829985ad1deb20a7f5ffb5b9a5ecee2cf25bdfc779eb264b3377e7"
+    },
+    "turtle-reset": {
+      "bytes": 48869,
+      "sha256": "08276314fef76299717172de440bbe5691826236f045a44a31958fb261fdff74"
+    },
+    "turtle-svg": {
+      "bytes": 52547,
+      "sha256": "fb7683144f88196e651044353159e35be3d30a576e5bc5a7fcc495ce82ff87b1"
+    },
+    "archived-stars": {
+      "bytes": 60567,
+      "sha256": "39fdb26b73f6b76c17ee653fb70122c97507f014920c7242479cb8e12940a3df"
+    },
+    "archived-parcel": {
+      "bytes": 57419,
+      "sha256": "876ae5bd411065cad2bedc7da7cc27bb2f57ccbfbc4c9d3283c8624b129d6a5d"
+    },
+    "occupied-loop": {
+      "bytes": 22696,
+      "sha256": "c1d2e67996e4d8173c1c437f23369634c7e5058ec89a5470af8dc031a8897142"
+    }
+  },
+  "drawings": {
+    "archived-square": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          80
+        ],
+        [
+          0,
+          80,
+          80,
+          80
+        ],
+        [
+          80,
+          80,
+          79.9999924,
+          0
+        ],
+        [
+          79.9999924,
+          0,
+          -7.62939453e-06,
+          9.5399048e-07
+        ]
+      ],
+      "ink": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "blank": [
+        0,
+        0
+      ]
+    },
+    "wrap-viewport": {
+      "segments": [
+        [
+          310,
+          40,
+          320,
+          40
+        ],
+        [
+          -320,
+          40,
+          -310,
+          40
+        ],
+        [
+          -310,
+          60,
+          -320,
+          60
+        ],
+        [
+          320,
+          60,
+          310,
+          60
+        ],
+        [
+          100,
+          230,
+          100,
+          240
+        ],
+        [
+          100,
+          -240,
+          100,
+          -230
+        ],
+        [
+          120,
+          -230,
+          120,
+          -240
+        ],
+        [
+          120,
+          240,
+          120,
+          230
+        ],
+        [
+          310,
+          230,
+          320,
+          240
+        ],
+        [
+          -320,
+          -240,
+          -310,
+          -230
+        ],
+        [
+          310,
+          200,
+          320,
+          215
+        ],
+        [
+          -320,
+          215,
+          -303.333344,
+          240
+        ],
+        [
+          -303.333344,
+          -240,
+          -290,
+          -220
+        ],
+        [
+          300,
+          100,
+          320,
+          100
+        ],
+        [
+          -320,
+          100,
+          320,
+          100
+        ],
+        [
+          -320,
+          100,
+          320,
+          100
+        ],
+        [
+          -320,
+          100,
+          -300,
+          100
+        ],
+        [
+          300,
+          80,
+          320,
+          80
+        ],
+        [
+          320,
+          80,
+          310,
+          80
+        ],
+        [
+          305,
+          -85,
+          335,
+          -85
+        ]
+      ],
+      "ink": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        255,
+        255,
+        192,
+        128
+      ],
+      "blank": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "turtle-reset": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          4,
+          0,
+          7
+        ]
+      ],
+      "ink": [
+        128
+      ],
+      "blank": [
+        0
+      ]
+    },
+    "turtle-svg": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          40
+        ],
+        [
+          0,
+          40,
+          40,
+          40
+        ],
+        [
+          40,
+          40,
+          39.9999962,
+          0
+        ],
+        [
+          39.9999962,
+          0,
+          -3.81469727e-06,
+          4.7699524e-07
+        ],
+        [
+          59.9999962,
+          -2.14568809e-06,
+          59.9999962,
+          20.4999981
+        ],
+        [
+          80.5,
+          20.4999981,
+          80.5,
+          -1.90734863e-06
+        ],
+        [
+          80.5,
+          -1.90734863e-06,
+          60,
+          -1.66288862e-06
+        ]
+      ],
+      "ink": [
+        128,
+        255
+      ],
+      "blank": [
+        0
+      ]
+    },
+    "archived-stars": {
+      "edges": 250,
+      "pixels": [
+        [
+          128,
+          128,
+          128,
+          255
+        ],
+        [
+          97,
+          32,
+          6,
+          255
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "svgSha256": "17a8e02a8135fb835bfda7eb306fbde65c29d94754ef2c8e38d9bbd6d567d4f0"
+    }
+  },
+  "parcel": {
+    "balanced": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n",
+      "status": 0
+    },
+    "uneven": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 5 Gold 0\nParcel weight 4 Choose blue or gold.\nBlue 9 Gold 0\nParcel weight 5 Choose blue or gold.\nBlue 14 Gold 0\nUneven delivery.\n",
+      "status": 0
+    },
+    "invalid": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended. Enter parcel to start again.\n",
+      "status": 0
+    },
+    "eof": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended.\n",
+      "status": 0
+    }
+  },
+  "workerLifecycle": {
+    "occupiedOutput": "occupied\n",
+    "stopped": "AbortError",
+    "retiredDeliveries": 4,
+    "parcel": [
+      "balanced with unused reply",
+      "fresh EOF"
+    ],
+    "hashError": "Compiled Logo application SHA-256 mismatch",
+    "budgetError": "Compiled Logo output limit exceeded",
+    "squareOutputBytes": 359
+  }
+}

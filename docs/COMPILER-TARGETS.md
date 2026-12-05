@@ -64,9 +64,11 @@ application cases. [Execution and ABI records](qualification/2026-12-04-desktop-
 
 - [ ] **CL11.2 — Extend the desktop matrix one ABI at a time.** The remaining
   cells are macOS x86-64, Windows x64 and Windows ARM64. Keep Linux
-  x86-64 as the comparison. LLVM-MinGW is the initial Windows application
-  candidate. Port the compiler driver's file identity, temporary output and
-  atomic replacement for Windows. **Done per cell when** the generated
+  x86-64 as the comparison. The [Windows x64 implementation](LOGO-COMPILER.md#windows-x64-source-build)
+  uses LLVM-MinGW UCRT, Unicode paths, handle-based file identity and
+  same-directory output replacement. The desktop workflow compares the four
+  transferred Linux C files with locally generated Windows C and inspects
+  the compiler and all eight application builds. **Done per cell when** the generated
   application and local compiler each have an execution record, with input
   alias protection, preserved prior output and removal of failed temporary
   files tested through the real CLI. On Windows, send LF and CRLF input
@@ -195,16 +197,24 @@ above uses the Pico SDK. [CrispBASIC C89 precedent](https://github.com/CrispStro
 
 ## Browser execution and export
 
+The [worker-hosted compiler](qualification/2026-12-04-wasm-compiler.md)
+already generates C89 and C99 locally in Chromium, Firefox and WebKit under
+a same-origin content security policy. CL10.1–2 below cover the JavaScript
+backend and learner-facing export.
+
 - [ ] **CL11.6 — Qualify the compiled application's worker lifecycle.** Reuse
   the pinned parcel and square Wasm and the current WASI import allowlist,
-  byte and memory bounds. Add a deliberately nonterminating compiled fixture.
-  **Done when** its parent terminates the occupied worker in a real browser,
-  starts a fresh worker immediately and rejects output
-  and completion from its retired generation. Verify the application hash,
-  bounded output and fresh stdin/state. Keep pre-supplied byte input as the
-  replay mode. For a live terminal claim, show the prompt before accepting
-  a newly typed reply, prove Stop during a pending read, then restart.
-- [ ] **CL10.1 — Emit static JavaScript.** Generate an ES module from the
+  byte and memory bounds. Track evidence by input mode.
+  - [x] **Pre-supplied input.** The parent stops an occupied worker after
+    observing a Logo write and starts Parcel immediately with fresh input.
+    Chromium, Firefox and WebKit discard late output, completion and errors
+    from the retired worker. The [execution record](qualification/2026-12-05-compiled-worker.md)
+    identifies the application hashes, output limits, fixed Wasm memory and
+    negative controls.
+  - [ ] **Live terminal input.** For this additional capability, display a
+    Parcel prompt, accept a newly typed reply after that prompt, stop during
+    a pending read, then start a fresh run and replay EOF.
+- [x] **CL10.1 — Emit static JavaScript.** The [execution record](qualification/2026-12-05-static-javascript.md) covers the Node and three-browser acceptance cases, including the occupied worker, the archived Hello and Square programs, and five word/list reporters. Generate an ES module from the
   shared frontend with explicit host calls. **Done when** the console and
   fractional turtle fixtures match the interpreter in Node and a real
   browser, including left-to-right effects, binary32 operation rounding,
@@ -212,7 +222,10 @@ above uses the Pico SDK. [CrispBASIC C89 precedent](https://github.com/CrispStro
   and ordered drawing events. In a real worker, stop an occupied generated
   JavaScript loop from the parent, restart and verify that stale events are
   discarded. Run under a strict CSP without dynamic source evaluation. [Language and embedding contract](LOGO-COMPILER.md)
-- [ ] **CL10.2 — Compile edited Logo and export in the browser.** After
+- [x] **CL10.2 — Compile edited Logo and export in the browser.**
+  [Chromium editor, download and disconnected replay](qualification/2026-12-05-browser-js-export.md)
+  · [Build and open the editor](LOGO-COMPILER.md#edit-logo-and-download-javascript).
+  After
   CL10.1, run the shared compiler frontend locally in the browser and export
   the generated ES module with its admitted support files. **Done when** a
   learner edits a literal and a procedure, sees both changes in the exported

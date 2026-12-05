@@ -1,10 +1,13 @@
 // Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
 // Supply a Wasm BufferSource or compiled module. Each call creates a fresh instance.
 // _start runs synchronously. Use a caller-owned worker that can be terminated for Stop.
-export async function runCompiledLogo(input, {maxOutputBytes = 1024 * 1024, stdin = new Uint8Array()} = {}) {
+export async function runCompiledLogo(input, {
+    maxOutputBytes = 1024 * 1024, stdin = new Uint8Array(), onOutput
+} = {}) {
     if (!Number.isSafeInteger(maxOutputBytes) || maxOutputBytes < 0)
         throw new RangeError('maxOutputBytes must be a nonnegative safe integer');
     if (!(stdin instanceof Uint8Array)) throw new TypeError('stdin must be a Uint8Array');
+    if (onOutput !== undefined && typeof onOutput !== 'function') throw new TypeError('onOutput must be a function');
     const inputBytes = new Uint8Array(stdin);
     let inputOffset = 0, inputClosed = false;
     const module = input instanceof WebAssembly.Module ? input : await WebAssembly.compile(input);
@@ -84,6 +87,7 @@ export async function runCompiledLogo(input, {maxOutputBytes = 1024 * 1024, stdi
             }
             view.setUint32(written, size, true);
             total += size;
+            if (onOutput && size) onOutput(fd, stream.data.slice(stream.used - size, stream.used));
             return 0;
         },
         fd_close(fd) {
