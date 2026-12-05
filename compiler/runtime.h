@@ -698,12 +698,13 @@ LG_INLINE LgValue lg_item(LgRun *run, const char *op, LgValue position, LgValue 
     if (object.kind != LG_WORD && object.kind != LG_NUMBER)
         lg_fail(run, "%s doesn't like %s as input", op, lg_text(object, buf));
     const char *word = lg_text(object, buf);
-    if ((size_t)index > strlen(word)) lg_fail(run, "Too few items in %s", word);
+    size_t offset = (size_t)index - 1u;
+    if (offset >= strlen(word)) lg_fail(run, "Too few items in %s", word);
     // READWORD can supply tabs and bytes outside printable ASCII. A selected
     // byte must outlive the current call, including after its source is freed.
 #ifdef LOGO_READWORD
-    unsigned char ch = (unsigned char)word[index - 1];
-    if (ch < ' ' || ch > '~') return lg_owned_word(run, word + index - 1, 1);
+    unsigned char ch = (unsigned char)word[offset];
+    if (ch < ' ' || ch > '~') return lg_owned_word(run, word + offset, 1);
 #endif
     static const char letters[][2] = {
         " ", "!", "\"", "#", "$", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/",
@@ -713,7 +714,7 @@ LG_INLINE LgValue lg_item(LgRun *run, const char *op, LgValue position, LgValue 
         "`", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o",
         "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "{", "|", "}", "~",
     };
-    return lg_word(letters[(unsigned char)word[index - 1] - ' ']);
+    return lg_word(letters[(unsigned char)word[offset] - ' ']);
 }
 
 LG_INLINE LgValue lg_divide(LgRun *run, float a, float b)
