@@ -10,14 +10,15 @@ async function compile({source, profile, filename}) {
     fs.mkdir('/job');
     fs.chdir('/job');
     fs.writeFile(filename, source);
-    const status = compiler.callMain(['--target', profile, filename, '-o', 'program.c']);
+    const output = profile === 'js' ? 'program.mjs' : 'program.c';
+    const status = compiler.callMain(['--target', profile, filename, '-o', output]);
     if (status !== 0) throw new Error(diagnostic.trim() || `Logo compilation failed with status ${status}`);
-    return fs.readFile('program.c', {encoding: 'utf8'});
+    return fs.readFile(output, {encoding: 'utf8'});
 }
 
 async function run(request, reply) {
     try {
-        reply({generatedC: await compile(request)});
+        reply({source: await compile(request)});
     } catch (error) {
         reply({error: error.message});
     }

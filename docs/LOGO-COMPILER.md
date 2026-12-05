@@ -1,12 +1,49 @@
 # Compiling Pico Logo programs
 
 The host build produces `logoc`, a compiler for a console and single-turtle
-subset of Pico Logo. It generates a self-contained C99 translation unit.
+subset of Pico Logo. Its default target generates a self-contained C99 translation unit.
 Each Logo procedure becomes a C function. Arithmetic operands are evaluated
 left to right into temporaries, and `IF`, `IFELSE` and `REPEAT` become C branches
 and loops. A small runtime implements Logo values, dynamic bindings, console
 output, drawing and cancellation. The generated program carries the MIT
 notice and the same number formatter as the interpreter.
+
+## Export a standalone JavaScript module
+
+From the repository root, compile Hello and give its output to Node.
+
+```sh
+cmake --preset host
+cmake --build --preset host --target logoc
+build-host/logoc --target js examples/portable/hello.lgo -o hello.mjs
+node --input-type=module -e 'import {runLogo} from "./hello.mjs"; process.exitCode = runLogo({write: text => process.stdout.write(text)})'
+```
+
+This prints `Hello from Pico Logo` and a newline. Move `hello.mjs` to run it elsewhere. The module includes the compiled procedures, runtime and MIT notice. Each call to `runLogo(host)` starts a fresh workspace and turtle. Earlier download hosts may import the same function as `run`.
+
+| Optional host method | Behavior |
+| --- | --- |
+| `write(text)` | Receives each printed line including its newline. Returning `false` rejects it. |
+| `turtle(event)` | Receives ordered `line`, `pose` and `clear` events. Coordinates are in Logo units. Returning `false` rejects the event. |
+| `diagnostic({file, line, column, message})` | Receives the authored filename, one-based line and byte column, and Logo error text. |
+| `cancelled()` | Returning a truthy value at a poll stops execution. |
+
+The result is `0` for success, `1` for a Logo error and `2` for cooperative cancellation. Supply the callbacks the program needs. A drawing requires `turtle`, and a `PRINT` requires `write`. A JavaScript exception thrown by a synchronous host callback propagates to its caller.
+
+For a browser UI, use [the worker runner](../compiler/js-application.mjs). Serve the runner, its neighboring `js-application-worker.mjs`, and the generated application as local static modules. `runner.stop()` terminates an occupied worker and rejects the pending run with `AbortError`. A subsequent run gets a fresh worker. The event envelope provides `type` and `value`.
+
+```js
+import {LogoApplicationRunner} from "./js-application.mjs";
+
+const runner = new LogoApplicationRunner();
+const status = await runner.run("./hello.mjs", event => {
+    if (event.type === "write") console.log(event.value.trimEnd());
+});
+```
+
+The target accepts procedures, dynamic bindings, `OUTPUT`, procedure `STOP`, `IF`, `IFELSE`, `REPEAT`, binary32 arithmetic and comparisons, literal words and lists, and basic single-turtle movement. `COUNT` measures immediate list items or the characters in a word's Logo spelling. For example, `count "007` gives 3. `EMPTY?`, `WORD?`, `NUMBER?` and `LIST?` also accept their names ending in `P`. Both `word? "007` and `number? "007` report true. The interpreter supplies numeric word conversion during compilation.
+
+Programs using computed lists, `ITEM`, `READWORD`, random numbers, viewport modes, palette changes or optional CrispLib bindings currently receive a compile-time error at the source position. A failed export preserves the previous output file. The [qualification record](qualification/2026-12-05-static-javascript.md) covers execution of the exported module. The browser editor and download journey are tracked in [PR #56](https://github.com/CrispStrobe/CrispLogo/pull/56).
 
 ## Build and run a native program
 
@@ -75,7 +112,7 @@ include the PE architecture, imported DLLs and output from each replay.
 
 Build the native compiler for comparison, then build `logoc` with the
 Emscripten toolchain. This compiler runs separately from the interpreter and
-the C program it generates.
+its generated applications.
 
 ```sh
 cmake --preset host
@@ -90,7 +127,7 @@ The standalone browser qualification builds this compiler with the repository’
 pinned Emscripten 4.0.23. To check a browser locally with Playwright installed,
 run `node tests/test_browser_compiler.mjs --engine firefox` from the same
 directory as the build commands. The check serves the four compiler files from
-loopback, compares the compact console, square and seeded stars against native
+loopback, compares C89, C99 and JavaScript exports against native
 `logoc`, and verifies the
 source position of a bad edit. It also repeats compilation with WebAssembly
 explicitly denied by the response policy.
@@ -108,12 +145,12 @@ const generatedC = await compileLogo('print sum 40 2\n', {
 });
 ```
 
-`compileLogo` returns the generated C as text. It accepts `c89` or `c99`
-(the default), a Logo filename for diagnostics, a deadline and an optional
+`compileLogo` returns generated source as a string. It accepts `js`, `c89` or
+`c99` (the default), a Logo filename for diagnostics, a deadline and an optional
 `AbortSignal`. It creates a fresh worker and private in-memory filesystem per
 call. Cancellation or timeout terminates that worker. The compiler accepts
 up to 1 MiB of UTF-8 source and has 32 MiB of fixed linear memory. Build and
-run the returned C with the chosen target toolchain.
+run the returned C with the chosen target toolchain. A JavaScript export runs as an ES module.
 
 For an offline end-to-end check with a Brickwright checkout and its locked
 dependencies, run the console fixture through Brickwright's pinned ACK
@@ -133,6 +170,38 @@ The retro checks exercise Node workers and Brickwright’s execution modules.
 The browser test above checks the compiler worker’s content security policy.
 Brickwright Code and Controller integration and a redistributable compiler
 package with pinned build inputs and notices still require qualification.
+
+## Edit Logo and download JavaScript
+
+With the Emscripten build configured as above, stage the editor and start
+a local server from the repository root. The build copies the editor and
+its four compiler files into one directory.
+
+```sh
+cmake --build build-logoc-wasm --target logo-browser-export
+python3 -m http.server 8000 --bind 127.0.0.1 --directory build-logoc-wasm/browser-export
+```
+
+Open `http://127.0.0.1:8000/`, choose **Compile**, then **Download lesson.mjs**.
+The example defines `double` and calls it with `21`. Change the call to
+`print double 24` for `48`. Change the procedure body to `output sum 2 :n`
+for `26`. Compile after each edit to update the download. A rejected edit shows
+its position in `lesson.lgo`. The link labeled **Download last successful
+export** still supplies the preceding module.
+
+In the download directory, run the exported example with Node.
+
+```sh
+node --input-type=module -e 'import {runLogo} from "./lesson.mjs"; process.exitCode = runLogo({write: s => process.stdout.write(s), diagnostic: d => console.error(d)});'
+```
+
+The ES module contains the program and its Logo runtime. A browser host can
+import the same `runLogo` function and supply console or turtle callbacks.
+The [qualification record](qualification/2026-12-05-browser-js-export.md)
+includes independent compiler and interpreter comparisons and an offline
+page reload. To embed the compiler in an existing page, pass
+`{profile: 'js', filename: 'lesson.lgo'}` to `compileLogo` and save the
+returned text as a UTF-8 `.mjs` file.
 
 ## Language accepted by the native pilot
 
@@ -372,8 +441,7 @@ records the runtime and module identities.
 
 The [execution receipt](qualification/2026-12-04-compiler-square.md) ties
 the browser observations to the same nine module hashes as the Node replay.
-Generating a static JavaScript application directly from the Logo frontend
-remains the separate CL10 milestone.
+For an ES module emitted directly from the same frontend, use the [JavaScript target](#export-a-standalone-javascript-module).
 
 ## What to borrow
 

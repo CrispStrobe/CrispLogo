@@ -234,7 +234,7 @@ backend and learner-facing export.
   - [ ] **Live terminal input.** For this additional capability, display a
     Parcel prompt, accept a newly typed reply after that prompt, stop during
     a pending read, then start a fresh run and replay EOF.
-- [ ] **CL10.1 — Emit static JavaScript.** Generate an ES module from the
+- [x] **CL10.1 — Emit static JavaScript.** The [execution record](qualification/2026-12-05-static-javascript.md) covers the Node and three-browser acceptance cases, including the occupied worker, the archived Hello and Square programs, and five word/list reporters. Generate an ES module from the
   shared frontend with explicit host calls. **Done when** the console and
   fractional turtle fixtures match the interpreter in Node and a real
   browser, including left-to-right effects, binary32 operation rounding,
@@ -242,7 +242,10 @@ backend and learner-facing export.
   and ordered drawing events. In a real worker, stop an occupied generated
   JavaScript loop from the parent, restart and verify that stale events are
   discarded. Run under a strict CSP without dynamic source evaluation. [Language and embedding contract](LOGO-COMPILER.md)
-- [ ] **CL10.2 — Compile edited Logo and export in the browser.** After
+- [x] **CL10.2 — Compile edited Logo and export in the browser.**
+  [Chromium editor, download and disconnected replay](qualification/2026-12-05-browser-js-export.md)
+  · [Build and open the editor](LOGO-COMPILER.md#edit-logo-and-download-javascript).
+  After
   CL10.1, run the shared compiler frontend locally in the browser and export
   the generated ES module with its admitted support files. **Done when** a
   learner edits a literal and a procedure, sees both changes in the exported

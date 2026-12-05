@@ -18,7 +18,9 @@ const compiler = resolve(process.env.LOGOC_NATIVE || 'build-host/logoc');
 const cases = [
     {profile: 'c89', filename: 'compact-console.lgo', path: './fixtures/compiler/compact-console.lgo'},
     {profile: 'c99', filename: 'square.lgo', path: '../web/examples/square.lgo'},
-    {profile: 'c99', filename: 'stars.lgo', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'}
+    {profile: 'c99', filename: 'stars.lgo', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
+    {profile: 'js', filename: 'semantics.lgo', path: './fixtures/compiler/semantics.lgo'},
+    {profile: 'js', filename: 'squares.lgo', path: '../examples/compiler/squares.lgo'}
 ];
 const expected = [];
 const work = await mkdtemp(join(tmpdir(), 'logo-browser-compiler-'));
@@ -46,8 +48,8 @@ async function exercise(cases) {
     const compilerError = await compileLogo('print 1\nunknown_command\n', {filename: 'edit.lgo'})
         .then(() => '', error => error.message);
     for (const {source, profile, filename} of cases) {
-        const c = await compileLogo(source, {profile, filename});
-        const bytes = new TextEncoder().encode(c);
+        const generated = await compileLogo(source, {profile, filename});
+        const bytes = new TextEncoder().encode(generated);
         const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
         hashes.push(Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join(''));
     }
@@ -87,12 +89,12 @@ try {
     }
     const allowed = await run('allowed');
     assert.ok(allowed.value, allowed.error);
-    assert.deepEqual(allowed.value.hashes, expected, 'browser C89 and C99 must match native output byte for byte');
+    assert.deepEqual(allowed.value.hashes, expected, 'browser exports must match native output byte for byte');
     assert.match(allowed.value.compilerError, /edit\.lgo:2:1:/);
     const denied = await run('denied');
     assert.match(denied.error || '', /wasm|webassembly|content security policy/i, 'removing wasm-unsafe-eval must block compilation');
     process.stdout.write(JSON.stringify({engine: values.engine, version: browser.version(),
-        c89Sha256: expected[0], c99Sha256: expected[1], starsC99Sha256: expected[2],
+        c89Sha256: expected[0], c99Sha256: expected[1], starsC99Sha256: expected[2], jsSha256: expected[3], squaresJsSha256: expected[4],
         authoredDiagnostic: allowed.value.compilerError,
         blockedWithoutWasmPermission: true}) + '\n');
 } finally {

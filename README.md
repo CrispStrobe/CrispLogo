@@ -2,7 +2,7 @@
 
 CrispLogo is a portable Logo interpreter and compiler derived from [Blair Leduc’s Pico Logo](https://github.com/BlairLeduc/pico-logo) for the PicoCalc. You can draw with a turtle in a browser, run Logo files from a shell, or compile a program into a standalone application. The PicoCalc edition puts the editor, turtle graphics, sound and filesystem on the handheld itself.
 
-This fork lives at **`CrispStrobe/pico-logo`**. Its interpreter is `logo` and its compiler is `logoc`. The language follows the Pico Logo dialect, modeled on Apple Logo II. The [Pico Logo Reference](reference/Pico_Logo_Reference.md) documents the interpreter’s commands. Each compiler target supports a defined subset.
+This fork lives at **`CrispStrobe/CrispLogo`**. Its interpreter is `logo` and its compiler is `logoc`. The language follows the Pico Logo dialect, modeled on Apple Logo II. The [Pico Logo Reference](reference/Pico_Logo_Reference.md) documents the interpreter’s commands. Each compiler target supports a defined subset.
 
 ## Draw in a browser
 
@@ -50,11 +50,12 @@ clang -std=c99 -O2 hello.c -lm -o hello
 ./hello
 ```
 
-`logoc` translates each Logo procedure into a C function. The executable runs without a Logo interpreter. Choose a target according to the operations your program uses.
+For the C targets, `logoc` translates each Logo procedure into a C function. The executable runs without a Logo interpreter. Choose a target according to the operations your program uses.
 
 | Target | Language and execution |
 | --- | --- |
 | **C99** (default) | Procedures, dynamically scoped variables, words, lists and single-turtle drawing through host callbacks. The reviewed hello, square, [seeded stars drawing](docs/qualification/2026-12-05-compiled-stars.md) and interactive parcel game compile directly from their archived source. The compiler and its C99 applications run natively on [macOS ARM64, Linux ARM64 and Linux x86-64](docs/qualification/2026-12-04-desktop-arm64.md). Generated applications also run as standalone WebAssembly under Node/WASI and in Chromium, Firefox and WebKit workers. [Compiler guide and SVG example](docs/LOGO-COMPILER.md) · [Parcel transcripts](docs/qualification/2026-12-04-compiled-parcel-game.md) |
+| **JavaScript** (`--target js`) | A standalone ES module for Node and browsers. The shipped Hello and Square examples run unchanged. The profile covers dynamic scope, binary32 arithmetic, literal lists, word and list predicates, and single-turtle drawing. [Compile Hello and run it in Node](docs/LOGO-COMPILER.md#export-a-standalone-javascript-module) · [Browser results](docs/qualification/2026-12-05-static-javascript.md) |
 | **Compact C89** (`--target c89`) | A console subset with procedures, words and checked integers from −32767 through 32767. Through the Amsterdam Compiler Kit (ACK), the test programs ran on the full EM44 and EM22 interpreters, on Linux/i386 under QEMU, and as CP/M-80 executables in an 8080 emulator. Two programs also ran as [16-bit DOS COM files](docs/qualification/2026-12-05-compact-dos.md) under the 8086, 80186 and 286 settings of DOSBox-X. The CP/M console example occupies 13,738 bytes on disk and uses 270 bytes of stack. A per-program stack reservation of 2,048 bytes also covers the tested 16-call recursion and its depth-error path. [Build the compact example](docs/COMPACT-C89.md) · [CP/M measurements](docs/qualification/2026-12-04-cpm-stack.md) |
 
 ## Use a PicoCalc

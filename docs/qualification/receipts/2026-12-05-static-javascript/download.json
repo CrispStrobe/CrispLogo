@@ -1,0 +1,22 @@
+{
+  "browser": "156.0.8078.79",
+  "exports": {
+    "original": {
+      "sha256": "c77fb054cb999ff5356fbec0218d456f104af36348d46fd42cfa364c9945d4de",
+      "stdout": "42\n"
+    },
+    "literal": {
+      "sha256": "9ec68b3a3c4f26862d06747f1e5c93913280dc99625fe9e234ed76920c67a795",
+      "stdout": "48\n"
+    },
+    "procedure": {
+      "sha256": "63fb08f390c0493f62fa50d1657dedb50b1856172d8d9d008a0ffae3b6510250",
+      "stdout": "26\n"
+    }
+  },
+  "diagnostic": "lesson.lgo:2:3: unsupported or unknown procedure (unknown.operation)",
+  "retainedAfterFailedEdit": true,
+  "compilerWasmRequests": 4,
+  "offlineLoadsPerExport": 2,
+  "offlineNetworkRequests": 0
+}
