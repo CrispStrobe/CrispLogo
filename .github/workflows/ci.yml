@@ -52,7 +52,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: CrispStrobe/CrispLib
-          ref: 9eb8111a7a8173adcbbf8cb10f37995d3da757e1
+          ref: e3b8c33f41c8e4bcd49cbebf56c888c02f59c1d2
           path: checkouts/crisplib
           persist-credentials: false
       - name: Run Base64 vectors through the installed CrispLogo frontend
