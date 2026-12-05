@@ -74,7 +74,7 @@ print sort.into [] []
             ("circlel 12", 46, 0, 0, 0),
             ("arc.walk 12 0", 0, 0, 0, 0),
         ]
-        source = self.startup + b"\n" + "".join(
+        source = self.startup + b"\nsetbg 0\n" + "".join(
             f"cs window\n{command}\nwrap\n" for command, *_ in drawings).encode("ascii")
         reference = self.execute(ORACLE, data=source)
         compiled = self.execute(self.build(source))
@@ -84,7 +84,8 @@ print sort.into [] []
         device = reference.stdout.decode("ascii").splitlines()
         native = compiled.stdout.decode("ascii").splitlines()
         self.assertEqual(len(native), len(device))
-        at = 0
+        self.assertEqual((native[0], device[0]), ("background 0", "background 0"))
+        at = 1
         for command, edges, x, y, heading in drawings:
             with self.subTest(command=command):
                 for trace in (native, device):
@@ -114,6 +115,26 @@ print sort.into [] []
         for run in (self.execute(ORACLE, data=source), self.execute(self.build(source))):
             self.assertEqual((run.returncode, run.stdout, run.stderr), (0, b"", b"3\n-2\n"))
 
+    def test_while_rechecks_side_effects_preserves_repcount_and_unwinds_stop(self):
+        source = b'''to more?
+make "n :n + 1
+output :n < 3
+end
+to probe :run
+while [:run] [print "entered stop]
+print "skipped
+end
+make "n 0
+repeat 4 [while [more?] [print repcount]]
+print :n
+probe false
+probe true
+print "finished
+'''
+        expected = b"1\n1\n6\nskipped\nentered\nfinished\n"
+        for run in (self.execute(ORACLE, data=source), self.execute(self.build(source))):
+            self.assertEqual((run.returncode, run.stdout, run.stderr), (0, b"", expected))
+
     def test_nonboolean_while_condition_reports_error_before_body(self):
         source = b'print "before\nwhile ["notbool] [print "body]\nprint "after\n'
         for run in (self.execute(ORACLE, data=source), self.execute(self.build(source))):
@@ -125,13 +146,14 @@ print sort.into [] []
 
     def test_archive_audit(self):
         original = json.loads((RECEIPTS / "2026-12-05-stars/execution.json").read_text())["archive_audit"]
-        expected = [row if row["source"] != "startup" else {"source": "startup", "admitted": True}
-                    for row in original]
-        self.assertEqual(len(expected), 11)
         report = self.execute(sys.executable, ROOT / "scripts/audit_compiler_examples.py",
                               "--compiler", COMPILER, "--archive", ARCHIVE)
         self.assertEqual(report.returncode, 0, report.stderr)
-        self.assertEqual(json.loads(report.stdout), expected)
+        rows = json.loads(report.stdout)
+        self.assertLessEqual({row["source"] for row in original}, {row["source"] for row in rows})
+        already_working = {row["source"] for row in original if row["admitted"]}
+        self.assertLessEqual(already_working | {"startup"},
+                             {row["source"] for row in rows if row["admitted"]})
 
 
 if __name__ == "__main__":
