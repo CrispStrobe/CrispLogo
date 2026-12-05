@@ -145,6 +145,9 @@ typedef struct {
 } Builtin;
 
 static const Builtin builtins[] = {
+#ifdef CRISPLIB_LOGO_GCD
+    {"crispgcd", LC_GCD, 2, false},
+#endif
 #ifdef CRISPLIB_LOGO_SORT
     {"clsortindex", LC_SORT_INDEX, 1, false}, {"clsortafter", LC_SORT_AFTER, 4, false},
 #endif
@@ -275,6 +278,8 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         fail_at(p, token, "wrong number of inputs for the search reporter");
     if ((op == LC_CRC16_HI || op == LC_CRC16_LO) && i != 3)
         fail_at(p, token, "CRC reporter needs three inputs");
+    if (op == LC_GCD && i != arity)
+        fail_at(p, token, "crispgcd expects two inputs");
     if (op == LC_RANDOM && i == 0)
         fail_at(p, token, "RANDOM needs one input");
     if (op == LC_IF || op == LC_IFELSE || op == LC_REPEAT) {
@@ -349,7 +354,7 @@ static int primary(Parser *p, unsigned depth, bool tail)
                             builtin->op == LC_RANDOM || builtin->op == LC_CRC16_HI ||
                             builtin->op == LC_CRC16_LO || builtin->op == LC_SEARCH_MID ||
                             builtin->op == LC_SEARCH_STEP || builtin->op == LC_SORT_INDEX ||
-                            builtin->op == LC_SORT_AFTER))
+                            builtin->op == LC_SORT_AFTER || builtin->op == LC_GCD))
                 inner = call(p, PAREN_REPORTER, depth + 1, false);
             else if (prim && (prim->default_args != 0 ||
                               !infix(lexer_peek_token(&p->lexer).type, &op)))

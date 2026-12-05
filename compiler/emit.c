@@ -56,7 +56,7 @@ static void repeat_value(FILE *out, int loop)
 static bool is_numeric_op(LcOp op)
 {
     return op == LC_ADD || op == LC_SUB || op == LC_MUL || op == LC_DIV ||
-           op == LC_LT || op == LC_GT || op == LC_NEG;
+           op == LC_LT || op == LC_GT || op == LC_NEG || op == LC_GCD;
 }
 
 static const char *operator_text(const LcNode *node)
@@ -232,6 +232,9 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         for (int input = a; input; input = e->program->nodes[input].next)
             fprintf(e->out, "%svalue%d", input == a ? "" : ", ", input);
         fprintf(e->out, "}, %d)", n->op == LC_SEARCH_MID ? 2 : 6);
+        break;
+    case LC_GCD:
+        fprintf(e->out, "lg_num((float)crisp_gcd(cl_logo_gcd_arg(number%d), cl_logo_gcd_arg(number%d)))", a, b);
         break;
     case LC_CRC16_HI: case LC_CRC16_LO:
         fprintf(e->out, "cl_logo_report(run, value%d, value%d, value%d, %d)",
@@ -437,6 +440,7 @@ static void procedure(Emitter *e, int index)
 bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
 {
     Emitter e = { .out = out, .program = program };
+    bool gcd = false;
     bool lists = false, empty_list = false, readword = false;
     bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false;
     for (int i = 1; i <= program->node_count; i++) {
@@ -448,6 +452,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (op == LC_SORT_INDEX || op == LC_SORT_AFTER) sort = true;
         if (op == LC_SEARCH_MID || op == LC_SEARCH_STEP) search = true;
         if (op == LC_CRC16_HI || op == LC_CRC16_LO) crc16 = true;
+        if (op == LC_GCD) gcd = true;
         if (op == LC_READWORD) readword = true;
         if (op == LC_RERANDOM) seeded_random = true;
         if (program->nodes[i].stages_inputs) stages_inputs = true;
@@ -462,6 +467,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (fwrite(lc_pcg_runtime, 1, sizeof lc_pcg_runtime, out) != sizeof lc_pcg_runtime) return false;
     }
     if (fwrite(lc_runtime, 1, sizeof lc_runtime, out) != sizeof lc_runtime) return false;
+    if (gcd) fputs("\n#include \"bindings/logo/gcd-number.h\"\n", out);
     if (sort) fputs("\n#include \"bindings/logo/sort-rich.h\"\n", out);
     if (search) fputs("\n#include \"bindings/logo/search-rich.h\"\n", out);
     if (crc16) fputs("\n#include \"bindings/logo/rich.h\"\n", out);

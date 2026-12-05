@@ -31,6 +31,7 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
     for (int i = 1; i <= program->node_count; ++i) {
         const LcNode *node = &program->nodes[i];
         switch (node->op) {
+        case LC_GCD: break;
         case LC_NUMBER:
             if (node->number >= -32767 && node->number <= 32767 &&
                 (long)node->number == node->number) break;
@@ -121,6 +122,10 @@ static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs
     case LC_CRC16_HI: case LC_CRC16_LO:
         fprintf(e->out, "cl_logo_report(v[%d], v[%d], v[%d], %d)",
                 slot, slot + 1, slot + 2, node->op == LC_CRC16_HI);
+        break;
+    case LC_GCD:
+        fprintf(e->out, "c_num(crisp_gcd((int)c_integer(v[%d]), (int)c_integer(v[%d])))",
+                slot, slot + 1);
         break;
     case LC_CALL:
         fprintf(e->out, "procedure%d(", node->proc);
@@ -230,6 +235,12 @@ bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, 
     for (int i = 1; i <= program->node_count; ++i) {
         if (program->nodes[i].op == LC_SORT_INDEX || program->nodes[i].op == LC_SORT_AFTER) {
             fputs("\n#include \"bindings/logo/sort-compact.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_GCD) {
+            fputs("\n#include <crisp/gcd.h>\n", out);
             break;
         }
     }
