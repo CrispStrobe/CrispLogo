@@ -19,6 +19,23 @@
 #include <ctype.h>
 #include "hot.h"
 
+// A bracket at the start of a raw-text argument constructs a fresh list.
+// If an infix follows, it can only turn that list into a scalar or an error.
+// Stored instructions already own their sublists; variables and reporters
+// can likewise return lists shared with the workspace.
+static Result call_parsed_primitive(Evaluator *eval, const Primitive *prim,
+                                    int argc, Value *args, bool literal_second_arg)
+{
+    bool owns_body = literal_second_arg && argc == 2 &&
+                     args[1].type == VALUE_LIST && primitive_is_repeat(prim) &&
+                     op_stack_is_empty(eval->op_stack);
+    Result r = eval_call_primitive(eval, prim, argc, args);
+    // With no enclosing operation, REPEAT has finished even on error or Stop.
+    if (owns_body)
+        mem_release_list_spine(args[1].as.node);
+    return r;
+}
+
 // Record a resolved binding on the atom, so the next lookup of this name is a
 // single read. An index that will not fit the memo field is simply not cached
 // (the tables are sized to fit, so this is belt and braces).
@@ -361,6 +378,7 @@ static Result LOGO_HOT(eval_primary_token)(Evaluator *eval, Token t)
                 // Greedily collect all arguments until )
                 Value args[MAX_PRIM_ARGS];
                 int argc = 0;
+                bool literal_second_arg = false;
 
                 // Speculative OP_PRIM_CALL for deferred expression handling
                 EvalOp *prim_staging_paren = NULL;
@@ -403,6 +421,8 @@ static Result LOGO_HOT(eval_primary_token)(Evaluator *eval, Token t)
                     if (t.type == TOKEN_RIGHT_PAREN || t.type == TOKEN_EOF)
                         break;
                     
+                    literal_second_arg = argc == 1 && t.type == TOKEN_LEFT_BRACKET &&
+                        eval->token_source.type == TOKEN_SOURCE_LEXER;
                     // Arguments to primitives are not in tail position
                     bool old_tail = eval->in_tail_position;
                     eval->in_tail_position = false;
@@ -458,7 +478,7 @@ static Result LOGO_HOT(eval_primary_token)(Evaluator *eval, Token t)
                 eval->paren_depth--;
                 
                 // Call primitive and set error_proc if needed
-                Result r = eval_call_primitive(eval, prim, argc, args);
+                Result r = call_parsed_primitive(eval, prim, argc, args, literal_second_arg);
                 return result_set_error_proc(r, user_name);
             }
         }
@@ -524,6 +544,7 @@ static Result LOGO_HOT(eval_primary_token)(Evaluator *eval, Token t)
             // Collect default number of arguments
             Value args[MAX_PRIM_ARGS];
             int argc = 0;
+            bool literal_second_arg = false;
             Node gc_roots[MAX_PRIM_ARGS + 1];
             size_t gc_root_count = 1;
             gc_roots[0] = user_name_atom;
@@ -574,6 +595,8 @@ static Result LOGO_HOT(eval_primary_token)(Evaluator *eval, Token t)
                     break;
                 }
 
+                literal_second_arg = i == 1 && next.type == TOKEN_LEFT_BRACKET &&
+                    eval->token_source.type == TOKEN_SOURCE_LEXER;
                 // Arguments to primitives are not in tail position.
                 // EXCEPTION: output/op ALWAYS puts its argument in tail
                 // position when inside a procedure, because output terminates
@@ -646,7 +669,7 @@ static Result LOGO_HOT(eval_primary_token)(Evaluator *eval, Token t)
             }
 
             // Call primitive and set error_proc if needed
-            Result r = eval_call_primitive(eval, prim, argc, args);
+            Result r = call_parsed_primitive(eval, prim, argc, args, literal_second_arg);
             mem_gc_roots_pop(&gc_scope);
             return result_set_error_proc(r, user_name);
         }

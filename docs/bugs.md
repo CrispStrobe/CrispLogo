@@ -23,7 +23,6 @@ edge case)
 | ID | Bug | Area | Severity | Found | Status |
 |---|---|---|---|---|---|
 | [B124](#b124--a-native-file-reader-stalls-at-an-embedded-nul) | A redirected native text reader can repeatedly return an empty word at an embedded NUL | host storage | medium | 2026-12-05 | open |
-| [B93](#b93--a-top-level-repeat-command-abandons-its-body-cells-which-reads-as-atom-loss-below-logo_atom_limit) | A top-level repeat-command abandons its body cells, which reads as atom loss below `LOGO_ATOM_LIMIT` | interpreter | low | 2026-09-04 | open |
 | [B92](#b92--several-nested-user-procedure-calls-in-one-expression-fail-while-primitives-nest-fine) | Several nested user-procedure calls in one expression fail, while primitives nest fine | interpreter | medium | 2026-09-04 | open |
 | [B65](#b65--the-internal-littlefs-walk-fails-on-a-board-so-free-writes-past-256-bytes-and-backup-all-fail) | The internal LittleFS walk fails on a board, so `free`, writes past 256 bytes and `backup` all fail | files | high | 2026-08-29 | open |
 | [B51](#b51--an-arithmetic-statement-got-23--slower-on-the-board-and-only-on-the-board) | An arithmetic statement got 23 % slower on the board, and only on the board | interpreter | medium | 2026-08-24 | open |
@@ -40,26 +39,6 @@ select the file via `open` and `setread`. The first `readword` returns
 the result of `fgets` to advance its logical cursor. A repair needs to
 account for consumed bytes, specify the diagnostic for a NUL in text input,
 and exercise recovery through the console and redirected native files.
-
-### B93 — A top-level repeat-command abandons its body cells, which reads as atom loss below `LOGO_ATOM_LIMIT`
-
-Found measuring [P17](roadmap.md#p17--dungeons-of-daggorath-design-first)
-M5's warm redraw, whose absolute-atoms assert started failing with no
-change to the redraw path. Bisected to the harness, not the game:
-`repeat 100 [dagg.redraw :dagg.norscl]` drops `node_bottom` by 8 (two
-cells) per command on M4 and M5 alike, `repeat 100 [dagg.draw.side "l 0]`
-by 12 (three cells), Generating the body list and abandoning it, one cell
-per element. `nodes` never sees it (both lengths of the two-length
-comparison carry the same fixed cost) and `atoms` never sees it either --
-until `node_bottom` falls below `LOGO_ATOM_LIMIT` (32K), where the clamp
-stops hiding the wobble and every abandoned cell reads as four lost atom
-bytes. M4 sits above the limit (41K) and M5 below it (30K), which is the
-whole of why a green M4 test went red with an innocent game file. The
-warm-redraw test now compares two lengths (the object test's own
-precedent) instead of asserting absolute zero. Pre-existing, tiny (two
-cells a top-level command -- a REPL session dies in sixteen thousand
-lines, and no game frame is a top-level command), and out of scope for
-P17; recorded so the tripwire change points here and not at the game.
 
 ### B92 — Several nested user-procedure calls in one expression fail, while primitives nest fine
 
@@ -280,6 +259,7 @@ pixels twice and speckle the line. Thick reverse drawing is therefore left at
 | 2026-12-05 | Oversized text input could become an empty word (B123) | interpreter input | Limit words to 255 bytes, raise a catchable error, and consume any remaining input chunks. | [Qualification](qualification/2026-12-05-readword.md) |
 | 2026-12-04 | A word used as a `FOR` start, limit or step fails before the body (B117) | control flow | Evaluate word and list bounds in the caller's scope. A reporter supplies one numeric result before iteration. The unchanged PLE triples program reproduces the defect with a nested loop limit. See the [fixtures](../tests/fixtures/ple/README.md) and [regressions](../tests/test_primitives_control_flow.c). | |
 | 2026-12-04 | `LOAD` splits a source line in the middle of a value or procedure name (B118) | file loader | Reject a physical source line longer than 255 bytes before executing it or installing its enclosing procedure. The earlier loader could silently print 234 for 2345 and report success. A legal 255-byte line works with LF, CRLF and EOF. | [#18](https://github.com/CrispStrobe/pico-logo/pull/18) |
+| 2026-12-05 | Direct top-level `REPEAT` bodies reduced free node and atom space (B93) | interpreter | Release the privately parsed outer list cells when the command finishes. Nested elements saved by Logo code and borrowed instruction lists retain their lifetime. | [Pressure test and replay](qualification/2026-12-05-repeat-literal-cells.md) |
 | 2026-12-04 | A bare `to` title takes its name from the next line (B110) | procedure parser | The shared title parser requires a word on the opening line. The REPL, editor, loader and batch reader check it before collecting a body. See [B110](#b110--a-bare-to-line-can-take-end-as-the-procedure-name). | |
 | 2026-12-03 | Strict-C11 WASM build fails on undeclared `strcasecmp` and nonstandard `M_PI` (B114) | portability | Include `<strings.h>` at the existing comparison uses and replace the extension constant with the identical rounded float value. Two real Emscripten builds fail before these fixes; the corrected module passes its actual execution suite. | [CL03 browser guide](BROWSER-HARNESS.md) |
 | 2026-12-03 | Browser callback failures can retain a failed worker or stop its replacement (B115) | browser ownership | Retire workers after a fatal result and apply callback exceptions only to their captured active run/worker. Independent regressions fail on both preceding implementations and pass after the ownership checks. | [Lifecycle tests](../tests/test_browser_session.mjs) |
@@ -461,6 +441,15 @@ preserve the surrounding arithmetic and its closing parenthesis across a
 deferred call. Parenthesized primitives with optional inputs still take
 their supplied arguments. The [reproducer and results](qualification/2026-12-04-grouped-infix.md)
 include arithmetic with two successive deferred calls.
+
+### B93 — A top-level repeat-command abandons its body cells, which reads as atom loss below `LOGO_ATOM_LIMIT`
+
+A Daggorath redraw revealed a loss of two cells for each typed
+`repeat 100 [dagg.redraw :dagg.norscl]` and three cells for
+`repeat 100 [dagg.draw.side "l 0]`. Each cell cost four bytes of atom
+space once both allocators shared the same frontier. Repeating a single
+command exposed the cost of parsing its body, independent of the number
+of loop iterations. See the [fix and measured replay](qualification/2026-12-05-repeat-literal-cells.md).
 
 ### B110 — A bare TO line can take END as the procedure name
 
