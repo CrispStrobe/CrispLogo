@@ -127,12 +127,19 @@ class CompactCompilerTests(unittest.TestCase):
         self.assertEqual(result.stdout, b"before\n")
         self.positioned_failure(result, 18, 14)
 
+    def test_n_words_remain_printable_and_refuse_compact_numeric_conversion(self):
+        self.differential('print "1n2147483648\n', b"1n2147483648\n")
+        result = self.application('print sum "1n2147483648 0\n')
+        self.positioned_failure(result, 1, 7)
+        self.assertIn(b"compact numeric word requires decimal integer spelling", result.stderr)
+
     def test_compact_refusal_preserves_previous_application(self):
         self.assertEqual(self.application('print "previous\n').stdout, b"previous\n")
         previous = self.generated.read_bytes()
         files = set(self.cwd.iterdir())
         for instruction, column in (('  forward 5', 3), ('print [label]', 7),
-                                    ('print 32768', 7), ('print 1.5', 7)):
+                                    ('print 32768', 7), ('print 1.5', 7),
+                                    ('print 2N1', 7), ('print 1n2147483648', 7)):
             with self.subTest(instruction=instruction):
                 rejected = self.generate('print "before\n' + instruction + '\n')
                 self.positioned_failure(rejected, 2, column)

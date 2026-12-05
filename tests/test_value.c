@@ -284,6 +284,27 @@ void test_value_to_number_from_word_n_notation_with_mantissa(void)
     TEST_ASSERT_FLOAT_WITHIN(0.0001f, 0.055f, out);
 }
 
+void test_n_word_underflows_to_signed_zero(void)
+{
+    const char word[] = "-1n2147483648";
+    float result;
+    TEST_ASSERT_TRUE(value_to_number(value_word(mem_atom(word, sizeof(word) - 1)), &result));
+    TEST_ASSERT_TRUE(result == 0.0f);
+    TEST_ASSERT_TRUE(signbit(result));
+}
+
+void test_n_word_scales_large_mantissa_beyond_45_divisions(void)
+{
+    const char word[] = "100000000000000000000000000000000000000N46";
+    float expected = 1e38f;
+    for (int i = 0; i < 46; ++i)
+        expected /= 10.0f;
+
+    float result;
+    TEST_ASSERT_TRUE(value_to_number(value_word(mem_atom(word, sizeof(word) - 1)), &result));
+    TEST_ASSERT_TRUE(result == expected);
+}
+
 void test_value_to_number_from_word_n_notation_rejects_sign(void)
 {
     // "1n-5" should be rejected - signs not allowed after n
@@ -1372,6 +1393,8 @@ int main(void)
     RUN_TEST(test_value_to_number_from_word_n_notation);
     RUN_TEST(test_value_to_number_from_word_n_notation_uppercase);
     RUN_TEST(test_value_to_number_from_word_n_notation_with_mantissa);
+    RUN_TEST(test_n_word_underflows_to_signed_zero);
+    RUN_TEST(test_n_word_scales_large_mantissa_beyond_45_divisions);
     RUN_TEST(test_value_to_number_from_word_n_notation_rejects_sign);
     RUN_TEST(test_value_to_number_from_word_n_notation_rejects_plus);
     RUN_TEST(test_value_to_number_from_word_n_notation_rejects_decimal);

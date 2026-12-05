@@ -178,6 +178,19 @@ void test_b10_valid_exponent_forms_still_numbers(void)
     TEST_ASSERT_EQUAL_FLOAT(0.01f, r.value.as.number);
 }
 
+void test_large_n_exponent_literal(void)
+{
+    Result r = eval_string("1N2147483648");
+    TEST_ASSERT_EQUAL(RESULT_OK, r.status);
+    TEST_ASSERT_EQUAL(VALUE_NUMBER, r.value.type);
+    TEST_ASSERT_TRUE(r.value.as.number == 0.0f);
+
+    // Consume significant exponent digits even after the old 63-byte cutoff.
+    r = eval_string("1n00000000000000000000000000000000000000000000000000000000000000002");
+    TEST_ASSERT_EQUAL(RESULT_OK, r.status);
+    TEST_ASSERT_EQUAL_FLOAT(0.01f, r.value.as.number);
+}
+
 void test_error_not_enough_inputs(void)
 {
     // Not enough inputs to sum
@@ -1013,6 +1026,7 @@ int main(void)
     RUN_TEST(test_b10_bare_n_exponent_word_is_not_a_number);
     RUN_TEST(test_b10_bare_exponent_in_list_path_is_not_a_number);
     RUN_TEST(test_b10_valid_exponent_forms_still_numbers);
+    RUN_TEST(test_large_n_exponent_literal);
 
     RUN_TEST(test_a_quoted_word_reports_a_full_workspace_instead_of_crashing);
     RUN_TEST(test_a_definition_reports_a_full_workspace_instead_of_crashing);

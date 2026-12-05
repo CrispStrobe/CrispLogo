@@ -669,8 +669,8 @@ int main(void) {
             ('print "first\n  run :body\n', 2, 3),
             ('to p\n  if 1 [run :body]\nend\n', 2, 9),
             ('print sum 1\n', 1, None),
-            ('print sum "1n2147483648 0\n', 1, 11),
-            ('print 1n3\n', 1, 7),
+            ('print ' + '1n' + '0' * 62 + '\n', 1, 7),
+            ('print ' + '9' * 40 + 'N3\n', 1, 7),
             ('repeat 3 [print 1\n', 1, None),
             ('to forward\nend\n', 1, None),
             ('print 1\n' + ' ' * 256 + '\n', 2, None),
@@ -820,35 +820,42 @@ int main(void) {
                 self.assertEqual(oracle.stderr, f"{self.source}:5: {cause} in probe\n".encode())
                 self.assertEqual(result.stderr, f"{self.source}:3:9: {cause} in probe\n".encode())
 
-    def test_item_preserves_large_n_words_until_numeric_conversion(self):
-        # ITEM may return data that would overflow the interpreter's signed
-        # exponent accumulator only if a later reporter coerces it to a number.
-        setup = 'make "label item 1 [1n2147483648]\n'
-        self.differential(setup + 'print :label\nprint equal? :label [x]\n',
-                          "1n2147483648\nfalse\n")
-        for expression in ("number? :label", "equal? :label 0", "sum :label 0"):
-            with self.subTest(expression=expression):
-                self.source.write_text(setup + f'  print {expression}\n')
-                generated = self.generate()
-                executable = self.moved / "program"
-                self.build(generated, executable)
-                result = execute([executable], self.moved)
-                self.assertEqual((result.returncode, result.stdout), (1, b""))
-                self.assertEqual(result.stderr,
-                                 f"{self.source}:2:9: N exponent outside native integer range\n".encode())
+    def test_n_notation_literals_and_numeric_words(self):
+        large = "1" + "0" * 38
+        padded = "4N" + "0" * 76 + "1"
+        # The old word converter stopped dividing at 45 even for a large mantissa.
+        # Use relational checks so the result cannot disappear in display rounding.
+        self.differential(
+            f'print 1N3\nprint -5.5n1\nprint 1n2147483648\n'
+            f'print sum "1n2147483648 0\nprint sum "{padded} 0\n'
+            f'print {large}n46 > 0\n'
+            f'print {large}n46 < {large}n45\n'
+            f'print {large}n46 = "{large}n46\n'
+            f'print {large}n2147483648 = 0\n'
+            f'print number? readword\n',
+            "0.001\n-0.55\n0\n0\n0.4\ntrue\ntrue\ntrue\ntrue\nfalse\n", stdin=b"1n+2\n")
 
-    def test_item_refuses_indices_outside_compiled_integer_range(self):
-        # The interpreter's direct float-to-int cast has no portable result here.
-        for index in ("2147483648", "product 1e35 1e35"):
+    def test_item_preserves_n_word_spelling_and_allows_numeric_conversion(self):
+        self.differential(
+            'make "label item 1 [1n2147483648]\n'
+            'print :label\nprint equal? :label [x]\n'
+            'print number? :label\nprint equal? :label 0\nprint sum :label 2\n',
+            "1n2147483648\nfalse\ntrue\ntrue\n2\n")
+
+    def test_item_refuses_unrepresentable_and_nonfinite_indices(self):
+        for index in ('"2147483648', '"-2147483904', 'product 1e35 1e35',
+                      'difference :huge :huge'):
             with self.subTest(index=index):
-                self.source.write_text(f'print item {index} "blue\n')
-                generated = self.generate()
-                executable = self.moved / "program"
-                self.build(generated, executable)
-                result = execute([executable], self.moved)
-                self.assertEqual((result.returncode, result.stdout), (1, b""))
-                self.assertEqual(result.stderr,
-                                 f"{self.source}:1:7: ITEM index outside compiled integer range\n".encode())
+                source = 'make "huge product 1e35 1e35\n' + f'  print ItEm {index} "blue\n'
+                result, oracle = self.differential(source, "", status=1)
+                prefix = f"{self.source}:2: ".encode()
+                self.assertTrue(oracle.stderr.startswith(prefix), oracle.stderr)
+                cause = oracle.stderr[len(prefix):]
+                self.assertTrue(cause.startswith(b"ItEm doesn't like "), cause)
+                self.assertTrue(cause.endswith(b" as input\n"), cause)
+                if index.startswith('"'):
+                    self.assertIn(index[1:].encode(), cause)
+                self.assertEqual(result.stderr, f"{self.source}:2:9: ".encode() + cause)
 
 
 if __name__ == "__main__":
