@@ -106,6 +106,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--emcc", default=os.environ.get("EMCC", "emcc"))
     parser.add_argument("--output", type=Path, default=ROOT / "web/runtime")
+    parser.add_argument("--with-crisplib-popcount16", action="store_true",
+                        help="compile the 16-bit population counter under core/crisplib")
     parser.add_argument("--with-crisplib-q8", action="store_true",
                         help="compile signed Q8.8 multiplication under core/crisplib")
     parser.add_argument("--with-crisplib-hex-encode", action="store_true",
@@ -162,6 +164,11 @@ def main():
     if args.with_crisplib_sort:
         sources.extend(("core/crisplib/sort-interpreter.c", "core/crisplib/sort.c"))
         feature_flags.append("-DCRISPLIB_LOGO_SORT=1")
+        if "-Icore/crisplib/include" not in feature_flags:
+            feature_flags.append("-Icore/crisplib/include")
+    if args.with_crisplib_popcount16:
+        sources.extend(("core/crisplib/bindings/logo/popcount16-interpreter.c", "core/crisplib/c/core/popcount16.c"))
+        feature_flags.append("-DCRISPLIB_LOGO_POPCOUNT16=1")
         if "-Icore/crisplib/include" not in feature_flags:
             feature_flags.append("-Icore/crisplib/include")
     if args.with_crisplib_q8:
@@ -222,7 +229,7 @@ def main():
         notice_files.append(("vendor/jsmn/LICENSE", "JSMN-LICENSE.txt"))
     if args.with_crisplib_ini:
         notice_files.append(("vendor/inih/LICENSE.txt", "INIH-LICENSE.txt"))
-    if args.with_crisplib_q8 or args.with_crisplib_gcd or args.with_crisplib_hex_encode or notice_files:
+    if args.with_crisplib_popcount16 or args.with_crisplib_q8 or args.with_crisplib_gcd or args.with_crisplib_hex_encode or notice_files:
         notice_files.append(("LICENSE", "CRISPLIB-LICENSE.txt"))
     for source, dest in notice_files:
         shutil.copyfile(regular(ROOT / "core/crisplib" / source), work / dest)

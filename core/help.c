@@ -59,6 +59,12 @@ const char *help_lookup(const char *name)
                "Read lowercase hex as ASCII. Field -1 gives the length.\n"
                "If capacity is too small, retry after the -2 result.\n";
 #endif
+#ifdef CRISPLIB_LOGO_POPCOUNT16
+    if (strcasecmp(name, "clpopcount16") == 0)
+        return "clpopcount16 :high :low\n"
+               "Count the set bits in two integer bytes (0 through 255).\n"
+               "Invalid numeric inputs report -1.\n";
+#endif
     int lo = 0;
     int hi = help_entry_count - 1;
 

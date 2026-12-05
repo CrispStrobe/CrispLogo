@@ -69,6 +69,8 @@ CRISPLIB_MODULE_INPUTS = {
                              "search-number.h", "include/crisp/search.h"),
     "CRISPLIB_LOGO_SORT": ("sort.c", "sort-interpreter.c", "sort-arguments.h", "search-number.h",
                            "include/crisp/sort.h", "include/crisp/search.h"),
+    "CRISPLIB_LOGO_POPCOUNT16": ("c/core/popcount16.c", "bindings/logo/popcount16-interpreter.c",
+                                 "bindings/logo/popcount16-number.h", "include/crisp/popcount16.h"),
     "CRISPLIB_LOGO_Q8": ("c/core/q8.c", "bindings/logo/q8-interpreter.c",
                          "bindings/logo/q8-number.h", "include/crisp/q8.h", "include/crisp/search.h"),
     "CRISPLIB_LOGO_HEX_ENCODE": ("c/core/hex_encode.c", "bindings/logo/hex_encode-interpreter.c",
@@ -166,6 +168,8 @@ def package_guide(receipt, payload):
         guide += b"\nThis runtime includes the bounded CrispLib INI reader. Stage the section, key and document with cliniput, then read the value length or bytes with clinifield. See licenses/INIH-LICENSE.txt.\n"
     if "-DCRISPLIB_LOGO_Q8=1" in receipt["flags"]:
         guide += b"\nUse clq8mul a b for saturating Q8.8 multiplication. Both inputs and the result are signed integer counts of 1/256.\n"
+    if "-DCRISPLIB_LOGO_POPCOUNT16=1" in receipt["flags"]:
+        guide += b"\nUse clpopcount16 high low to count set bits in two integer bytes.\n"
     if "-DCRISPLIB_LOGO_HEX_ENCODE=1" in receipt["flags"]:
         guide += b"\nStage up to 63 bytes with clhexeput index byte. Use clhexeread capacity (-1) for the lowercase hex length and clhexeread capacity index for each ASCII code.\n"
     if "-DCRISPLIB_LOGO_GCD=1" in receipt["flags"]:
@@ -220,14 +224,14 @@ def check_feature_profile(receipt, input_paths):
     flags = BUILD_FLAGS.copy()
     expected = []
     if sources:
-        if not sources.intersection({"c/core/json.c", "c/core/ini.c", "c/core/q8.c", "c/core/gcd.c", "c/core/hex_encode.c"}):
+        if not sources.intersection({"c/core/json.c", "c/core/ini.c", "c/core/q8.c", "c/core/gcd.c", "c/core/hex_encode.c", "c/core/popcount16.c"}):
             raise ValueError("unreviewed CrispLib browser package profile")
         required = set()
         for feature, inputs in CRISPLIB_MODULE_INPUTS.items():
             if inputs[0] not in sources:
                 continue
             required.update(inputs)
-            if feature not in ("CRISPLIB_LOGO_INI", "CRISPLIB_LOGO_GCD"):
+            if feature not in ("CRISPLIB_LOGO_INI", "CRISPLIB_LOGO_GCD", "CRISPLIB_LOGO_POPCOUNT16"):
                 required.add("include/crisp/types.h")
             flags.append(f"-D{feature}=1")
             if feature in ("CRISPLIB_LOGO_JSON", "CRISPLIB_LOGO_INI", "CRISPLIB_LOGO_Q8", "CRISPLIB_LOGO_HEX_ENCODE"):

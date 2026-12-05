@@ -84,7 +84,7 @@ static void repeat_value(Emitter *e, int loop)
 static bool is_numeric_op(LcOp op)
 {
     return op == LC_ADD || op == LC_SUB || op == LC_MUL || op == LC_DIV ||
-           op == LC_LT || op == LC_GT || op == LC_NEG || op == LC_GCD;
+           op == LC_LT || op == LC_GT || op == LC_NEG || op == LC_GCD || op == LC_POPCOUNT16;
 }
 
 static const char *operator_text(const LcNode *node)
@@ -258,6 +258,9 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         fputs(n->op == LC_EMPTY_P ? "lg_bool(lg_empty_p(run, " : "lg_num((float)lg_length(run, ", e->out);
         string_literal(e->out, n->text);
         fprintf(e->out, ", value%d))", a);
+        break;
+    case LC_POPCOUNT16:
+        fprintf(e->out, "lg_num((float)crisp_popcount16(cl_logo_popcount16_arg(number%d), cl_logo_popcount16_arg(number%d)))", a, b);
         break;
     case LC_Q8_MUL:
         fprintf(e->out, "lg_num((float)cl_logo_q8_mul(run, value%d, value%d))", a, b);
@@ -521,6 +524,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
 {
     Emitter e = { .out = out, .program = program };
     bool gcd = false;
+    bool popcount16 = false;
     bool lists = false, empty_list = false, readword = false;
     bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false, prng = false, hex = false, json = false, ini = false, q8 = false;
     bool hex_encode = false;
@@ -531,6 +535,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
             lists = true;
             if (!program->nodes[i].first) empty_list = true;
         }
+        if (op == LC_POPCOUNT16) popcount16 = true;
         if (op == LC_Q8_MUL) q8 = true;
         if (op == LC_INI_FIELD || op == LC_INI_PUT) ini = true;
         if (op == LC_HEX_ENCODE_READ || op == LC_HEX_ENCODE_PUT) hex_encode = true;
@@ -555,6 +560,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (fwrite(lc_pcg_runtime, 1, sizeof lc_pcg_runtime, out) != sizeof lc_pcg_runtime) return false;
     }
     if (fwrite(lc_runtime, 1, sizeof lc_runtime, out) != sizeof lc_runtime) return false;
+    if (popcount16) fputs("\n#include \"bindings/logo/popcount16-number.h\"\n", out);
     if (q8) fputs("\n#include \"bindings/logo/q8-rich.h\"\n", out);
     if (ini) fputs("\n#include \"bindings/logo/ini-number.h\"\n", out);
     if (hex_encode) fputs("\n#include \"bindings/logo/hex_encode-number.h\"\n", out);
