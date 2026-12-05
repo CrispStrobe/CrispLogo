@@ -87,6 +87,10 @@ void primitives_init(void)
     extern void cl_logo_register_gcd(void);
     cl_logo_register_gcd();
 #endif
+#ifdef CRISPLIB_LOGO_CALENDAR
+    extern void cl_logo_register_calendar(void);
+    cl_logo_register_calendar();
+#endif
     primitives_bitwise_init();
 #ifdef CRISPLIB_LOGO_POPCOUNT16
     extern void cl_logo_register_popcount16(void);

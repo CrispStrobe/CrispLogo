@@ -6,6 +6,8 @@ The fork also has a [native Logo compiler](LOGO-COMPILER.md) and a [milestone ta
 
 The [CRC-8/SMBUS reporter](LOGO-COMPILER.md#crc-8smbus) adds an optional byte-at-a-time checksum to the host and browser interpreters and both C compiler profiles.
 
+[Gregorian month lengths](CRISPLIB-CALENDAR.md) are available with the optional CrispLib calendar provider in the host interpreter, both C emitters and the standalone browser worker.
+
 Tracks **features** — past, present and future. Defects live in
 [`bugs.md`](bugs.md); if an item adds capability it belongs here, if it means
 "this doesn't work as documented" it belongs there.

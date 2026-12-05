@@ -91,6 +91,8 @@ CRISPLIB_MODULE_INPUTS = {
     "CRISPLIB_LOGO_PRNG": ("prng.c", "prng-interpreter.c", "prng-number.h", "include/crisp/prng.h"),
     "CRISPLIB_LOGO_GCD": ("c/core/gcd.c", "bindings/logo/gcd-interpreter.c",
                           "bindings/logo/gcd-number.h", "include/crisp/gcd.h"),
+    "CRISPLIB_LOGO_CALENDAR": ("c/core/calendar.c", "bindings/logo/calendar-interpreter.c",
+                               "bindings/logo/calendar-number.h", "include/crisp/calendar.h"),
 }
 FILES = {name: 0o644 for name in (
     *WEB_FILES, *("runtime/" + name for name in RUNTIME_FILES),
@@ -184,6 +186,9 @@ def package_guide(receipt, payload):
         guide += payload["licenses/CRISPLIB-LICENSE.txt"]
     if "-DCRISPLIB_LOGO_BASE64=1" in receipt["flags"]:
         guide += b"\nUse clb64put index byte to stage padded Base64. clb64read capacity (-1) returns its decoded length, and clb64read capacity index reads a decoded byte.\n"
+    if "-DCRISPLIB_LOGO_CALENDAR=1" in receipt["flags"]:
+        guide += b"\nUse crispdaysinmonth year month for Gregorian month lengths.\n\n"
+        guide += payload["licenses/CRISPLIB-LICENSE.txt"]
     return guide
 
 
@@ -233,7 +238,7 @@ def check_feature_profile(receipt, input_paths):
     flags = BUILD_FLAGS.copy()
     expected = []
     if sources:
-        if not sources.intersection({"c/core/json.c", "c/core/ini.c", "c/core/q8.c", "c/core/gcd.c", "c/core/hex_encode.c", "c/core/popcount16.c", "c/core/base64.c", "c/core/crc8.c"}):
+        if not sources.intersection({"c/core/json.c", "c/core/ini.c", "c/core/q8.c", "c/core/gcd.c", "c/core/hex_encode.c", "c/core/popcount16.c", "c/core/base64.c", "c/core/crc8.c", "c/core/calendar.c"}):
             raise ValueError("unreviewed CrispLib browser package profile")
         required = set()
         for feature, inputs in CRISPLIB_MODULE_INPUTS.items():
