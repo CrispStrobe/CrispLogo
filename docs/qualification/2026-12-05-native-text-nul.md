@@ -75,3 +75,5 @@ A separate Linux build merged `main` at `6f1cf93`, the existing
 [four-fix integration](https://github.com/CrispStrobe/CrispLogo/commit/696e6d5be7c2e95c24ca12c28c487c98ddf98769)
 and the #58 implementation. With the CLI test file from `08810be`, all
 85 CTest targets and 61 process tests passed on that combined source.
+
+The [merged browser replay](2026-12-05-merged-interpreter-browser.md) records the three-engine run and the raw Wasm adapter tests after all five interpreter fixes landed together in #62.
