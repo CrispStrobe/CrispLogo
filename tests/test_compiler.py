@@ -849,6 +849,16 @@ int main(void) {
                 self.assertEqual(self.source.read_bytes(), original)
                 self.assertEqual(target.read_bytes(), original)
 
+    def test_refuses_invalid_startup_reporter_calls_and_while_blocks(self):
+        for command, column in (
+            ('print (abs)', 8), ('print (first [a] [b])', 8),
+            ('print (remainder 4)', 8), ('while :condition []', 7),
+            ('while [] []', 8), ('while [true false] []', 13),
+            ('while [true] :body', 14),
+        ):
+            with self.subTest(command=command):
+                self.refusal(command + '\n', 1, column)
+
     def test_host_cancellation_and_same_process_restart(self):
         # Empty loop iterations must poll even when there are no turtle or
         # console callbacks in the body. A cancelled run may be restarted.
