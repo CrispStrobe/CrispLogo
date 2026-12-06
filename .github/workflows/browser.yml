@@ -93,6 +93,14 @@ jobs:
             -DLOGO_BUILD_WASM_COMPILER=ON -DCMAKE_BUILD_TYPE=Release
           cmake --build build-logoc-wasm --target logo-browser-export
           node --test tests/test_wasm_compiler.mjs
+          python3 scripts/package_logoc_browser.py build --build-dir build-logoc-wasm --output dist/logoc-browser.tar.gz
+          python3 scripts/package_logoc_browser.py verify dist/logoc-browser.tar.gz
+          python3 tests/test_package_logoc_browser.py --package dist/logoc-browser.tar.gz -v
+          mkdir -p 'dist/relocated logoc λ'
+          tar -xzf dist/logoc-browser.tar.gz -C 'dist/relocated logoc λ'
+          grep -q '"emccVersion": "emcc .* 4.0.23 ' 'dist/relocated logoc λ/compiler/build.json'
+          LOGOC_WASM_DIR='dist/relocated logoc λ/compiler' node --test tests/test_wasm_compiler.mjs
+          sha256sum dist/logoc-browser.tar.gz
           mkdir -p dist/browser-evidence
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs"
           for engine in chromium firefox webkit; do
@@ -152,6 +160,7 @@ jobs:
           name: pico-logo-browser-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
             dist/pico-logo-browser.tar.gz
+            dist/logoc-browser.tar.gz
             dist/browser-evidence/
             web/runtime/build.json
           if-no-files-found: warn
