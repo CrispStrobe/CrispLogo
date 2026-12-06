@@ -103,6 +103,11 @@ compiles only; building and running the C is the consumer's job.
 link options and the output hashes. `manifest.json` lists every file.
 Authenticate the archive by its SHA-256 against a trusted record before use.
 
+Brickwright pins this package to run Logo in its Code tab. The Compact
+Logo profiles compile with `logoc --target c89`, build the C with ACK and
+run the result on the EM44 or EM22 console
+([Brickwright #2436](https://github.com/CrispStrobe/brickwright/pull/2436)).
+
 ## Values and operations
 
 | Logo source | Compact behavior |
