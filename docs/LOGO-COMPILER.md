@@ -108,6 +108,20 @@ Windows file driver, runs the applications from paths containing spaces, and
 compares the Windows-generated C with the Linux reference. Its reports
 include the PE architecture, imported DLLs and output from each replay.
 
+### Windows ARM64 source build
+
+Use the AArch64 UCRT archive from LLVM-MinGW release `20251104`. Extract it and add its `bin` directory to `PATH` in Git Bash. From a clean checkout on Windows ARM64, build the compiler and run the same console fixture with the AArch64 driver.
+
+```sh
+cmake --preset host -DCMAKE_C_COMPILER=aarch64-w64-mingw32-clang
+cmake --build --preset host --target logoc
+./build-host/logoc.exe tests/fixtures/compiler/semantics.lgo -o program.c
+aarch64-w64-mingw32-clang -std=c99 -O2 program.c -lm -o program.exe
+./program.exe
+```
+
+The [desktop qualification](qualification/2026-12-05-intel-macos-windows-arm64.md) records the cross-build and links the native execution jobs. The workflow pins the Windows-hosted archive by SHA-256.
+
 ## Compile from a WebAssembly worker
 
 Build the native compiler for comparison, then build `logoc` with the
