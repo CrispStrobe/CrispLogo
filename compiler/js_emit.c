@@ -46,28 +46,20 @@ static void js_float(FILE *out, float value)
     else fprintf(out, "Math.fround(%.9g)", (double)value);
 }
 
-// Only scalar words can reach a numeric operation in this profile. Use the
-// production interpreter's conversion at compile time, so JS need not parse
-// Logo numbers or approximate binary32 decimal conversion. A list atom can
-// contain arbitrary spelling and remains data even when it looks numeric.
-static void numeric_words(JsEmitter *e, int first)
+// ITEM can expose any leaf of a literal list as a scalar word. Record the
+// interpreter's numeric conversion without altering the stored spelling.
+static void numeric_words(JsEmitter *e)
 {
-    for (int id = first; id; id = e->program->nodes[id].next) {
+    for (int id = 1; id <= e->program->node_count; ++id) {
         const LcNode *n = &e->program->nodes[id];
-        if (n->op == LC_LIST) continue;
-        if (n->op == LC_WORD) {
-            float number;
-            if (logo_word_to_number(n->text, &number)) {
-                fputs("    [", e->out);
-                js_string(e->out, n->text);
-                fputs(", ", e->out);
-                js_float(e->out, number);
-                fputs("],\n", e->out);
-            }
+        float number;
+        if (n->op == LC_WORD && logo_word_to_number(n->text, &number)) {
+            fputs("    [", e->out);
+            js_string(e->out, n->text);
+            fputs(", ", e->out);
+            js_float(e->out, number);
+            fputs("],\n", e->out);
         }
-        if (n->first) numeric_words(e, n->first);
-        if (n->body) numeric_words(e, n->body);
-        if (n->else_body) numeric_words(e, n->else_body);
     }
 }
 
@@ -91,6 +83,7 @@ static const char *inspection_op(LcOp op)
 {
     switch (op) {
     case LC_COUNT: return "count";
+    case LC_ITEM: return "item";
     case LC_EMPTY_P: return "empty?";
     case LC_WORD_P: return "word?";
     case LC_NUMBER_P: return "number?";
@@ -205,7 +198,7 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         repeat_counter(e->out, loop);
         fputc(')', e->out);
         break;
-    case LC_COUNT: case LC_EMPTY_P: case LC_WORD_P: case LC_NUMBER_P: case LC_LIST_P:
+    case LC_ITEM: case LC_COUNT: case LC_EMPTY_P: case LC_WORD_P: case LC_NUMBER_P: case LC_LIST_P:
         fprintf(e->out, "r.inspect(\"%s\", ", inspection);
         js_string(e->out, n->text);
         arguments(e, n->first);
@@ -333,9 +326,7 @@ bool lc_emit_js(FILE *out, const LcProgram *program, const char *filename, FILE 
         return false;
     JsEmitter e = { .out = out, .program = program };
     fputs("\nconst numericWords = new Map([\n", out);
-    numeric_words(&e, program->main_body);
-    for (int i = 0; i < program->proc_count; ++i)
-        numeric_words(&e, program->procs[i].body);
+    numeric_words(&e);
     fputs("]);\n", out);
     literal_lists(&e);
     for (int i = 0; i < program->proc_count; ++i) procedure(&e, i);
