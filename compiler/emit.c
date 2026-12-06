@@ -85,7 +85,7 @@ static void repeat_value(Emitter *e, int loop)
 static bool is_numeric_op(LcOp op)
 {
     if (op == LC_INT || op == LC_ABS || op == LC_SIN || op == LC_REMAINDER) return true;
-    return op == LC_CEILDIV || op == LC_ADD || op == LC_SUB || op == LC_MUL || op == LC_DIV ||
+    return op == LC_ISQRT || op == LC_CEILDIV || op == LC_ADD || op == LC_SUB || op == LC_MUL || op == LC_DIV ||
            op == LC_LT || op == LC_GT || op == LC_NEG || op == LC_DATE_VALID || op == LC_GCD || op == LC_POPCOUNT16;
 }
 
@@ -351,6 +351,9 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     case LC_HEX_PAIR:
         fprintf(e->out, "lg_num((float)cl_logo_hex_pair(lg_numeric(run, \"clhexpair\", value%d), "
                         "lg_numeric(run, \"clhexpair\", value%d)))", a, b);
+        break;
+    case LC_ISQRT:
+        fprintf(e->out, "lg_num((float)cl_logo_isqrt_number(number%d))", a);
         break;
     case LC_CEILDIV:
         fprintf(e->out, "lg_num((float)cl_ceildiv(cl_logo_ceildiv_arg(number%d), cl_logo_ceildiv_arg(number%d)))", a, b);
@@ -618,6 +621,7 @@ static void procedure(Emitter *e, int index)
 bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
 {
     Emitter e = { .out = out, .program = program };
+    bool isqrt = false;
     bool ceildiv = false;
     bool gcd = false;
     bool popcount16 = false;
@@ -641,6 +645,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (op == LC_BASE64_ENCODE_READ || op == LC_BASE64_ENCODE_PUT) base64_encode = true;
         if (op == LC_JSON_FIELD || op == LC_JSON_PUT || op == LC_JSON_TOKENS) json = true;
         if (op == LC_HEX_PAIR || op == LC_HEX_COUNT) hex = true;
+        if (op == LC_ISQRT) isqrt = true;
         if (op == LC_CEILDIV) ceildiv = true;
         if (op == LC_PRNG_NEXT) prng = true;
         if (op == LC_SORT_INDEX || op == LC_SORT_AFTER) sort = true;
@@ -680,6 +685,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
     if (base64_encode) fputs("\n#include \"bindings/logo/base64_encode-number.h\"\n", out);
     if (json) fputs("\n#include \"bindings/logo/json-number.h\"\n", out);
     if (hex) fputs("\n#include \"bindings/logo/hex-number.h\"\n", out);
+    if (isqrt) fputs("\n#include \"bindings/logo/isqrt-number.h\"\n", out);
     if (ceildiv) fputs("\n#include \"bindings/logo/ceildiv-number.h\"\n", out);
     if (prng) fputs("\n#include \"bindings/logo/prng-number.h\"\n", out);
     if (gcd) fputs("\n#include \"bindings/logo/gcd-number.h\"\n", out);
