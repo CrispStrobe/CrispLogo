@@ -126,6 +126,8 @@ def main():
                         help="compile the bounded jsmn tokenizer staged under core/crisplib")
     parser.add_argument("--with-crisplib-hex", action="store_true",
                         help="compile the hexadecimal decoder under core/crisplib")
+    parser.add_argument("--with-crisplib-isqrt", action="store_true",
+                        help="compile the integer square-root reporter under core/crisplib")
     parser.add_argument("--with-crisplib-prng", action="store_true",
                         help="compile the explicit-state PRNG under core/crisplib")
     parser.add_argument("--with-crisplib-sort", action="store_true",
@@ -205,6 +207,11 @@ def main():
         feature_flags.append("-DCRISPLIB_LOGO_HEX=1")
         if "-Icore/crisplib/include" not in feature_flags:
             feature_flags.append("-Icore/crisplib/include")
+    if args.with_crisplib_isqrt:
+        sources.extend(("core/crisplib/bindings/logo/isqrt-interpreter.c", "core/crisplib/c/core/isqrt.c"))
+        feature_flags.append("-DCRISPLIB_LOGO_ISQRT=1")
+        if "-Icore/crisplib/include" not in feature_flags:
+            feature_flags.append("-Icore/crisplib/include")
     if args.with_crisplib_prng:
         sources.extend(("core/crisplib/prng-interpreter.c", "core/crisplib/prng.c"))
         feature_flags.append("-DCRISPLIB_LOGO_PRNG=1")
@@ -252,7 +259,7 @@ def main():
         notice_files.append(("vendor/jsmn/LICENSE", "JSMN-LICENSE.txt"))
     if args.with_crisplib_ini:
         notice_files.append(("vendor/inih/LICENSE.txt", "INIH-LICENSE.txt"))
-    if args.with_crisplib_popcount16 or args.with_crisplib_crc8 or args.with_crisplib_q8 or args.with_crisplib_gcd or args.with_crisplib_hex_encode or args.with_crisplib_base64 or args.with_crisplib_calendar or args.with_crisplib_base64_encode or notice_files:
+    if args.with_crisplib_isqrt or args.with_crisplib_popcount16 or args.with_crisplib_crc8 or args.with_crisplib_q8 or args.with_crisplib_gcd or args.with_crisplib_hex_encode or args.with_crisplib_base64 or args.with_crisplib_calendar or args.with_crisplib_base64_encode or notice_files:
         notice_files.append(("LICENSE", "CRISPLIB-LICENSE.txt"))
     for source, dest in notice_files:
         shutil.copyfile(regular(ROOT / "core/crisplib" / source), work / dest)
