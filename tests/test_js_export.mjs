@@ -240,3 +240,53 @@ test('a reporter argument executes exactly once before COUNT inspects it', async
   await compareConsole(t, 'to packet\nmake "calls :calls + 1\noutput [One [two three]]\nend\n' +
     'make "calls 0\nprint count packet\nprint :calls\n', '2\n1\n');
 });
+
+test('FOREVER restores the enclosing REPCOUNT and forwards it into called procedures', async t => {
+  const source = [
+    'to show.count', 'print repcount', 'end',
+    'to count.twice', 'forever [', '  show.count', '  repeat 2 [show.count]',
+    '  if repcount = 2 [stop]', ']', 'end',
+    'to third.count', 'forever [if repcount = 3 [output repcount]]', 'end',
+    'repeat 2 [count.twice show.count]', 'print third.count', 'print repcount',
+  ].join('\n') + '\n';
+  await compareConsole(t, source, '1\n1\n2\n2\n1\n2\n1\n1\n1\n2\n2\n1\n2\n2\n3\n-1\n');
+});
+
+test('empty FOREVER polls for cancellation and each invocation starts afresh', async t => {
+  const runLogo = await application(t, 'print "start\nforever []\nprint "unreachable\n');
+  for (let attempt = 0; attempt < 2; ++attempt) {
+    let polls = 0;
+    const run = observe(runLogo, {cancelled: () => ++polls === 5});
+    assert.equal(polls, 5);
+    assert.deepEqual([run.status, run.output, run.diagnostics], [2, 'start\n',
+      [{file: 'program.lgo', line: 2, column: 1, message: 'Stopped!'}]]);
+  }
+});
+
+test('FOREVER counter exhaustion is diagnosed only at the REPCOUNT read', async t => {
+  // Lower only the emitted counter bound to exercise exhaustion without
+  // executing two billion iterations. The nested loop must still start at 1.
+  for (const reporter of ['print repcount', 'show.count']) {
+    const cwd = workspace(t);
+    const source = [
+      'to show.count', '  print repcount', 'end',
+      'to spin', 'forever [', '  make "steps :steps + 1',
+      '  if :steps < 4 [show.count]', '  if :steps = 5 [repeat 2 [show.count]]',
+      '  if :steps = 6 [' + reporter + ']', '  if :steps = 7 [stop]', ']', 'end',
+      'make "steps 0', 'spin',
+    ].join('\n') + '\n';
+    writeFileSync(join(cwd, 'program.lgo'), source);
+    const built = compile(cwd);
+    assert.equal(built.status, 0, built.stderr);
+    const path = join(cwd, 'app.mjs');
+    const original = readFileSync(path, 'utf8');
+    assert.equal(original.split(' < 2147483647 ?').length, 2);
+    writeFileSync(path, original.replace(' < 2147483647 ?', ' < 3 ?'));
+    const {runLogo} = await import(pathToFileURL(path));
+    const result = observe(runLogo);
+    const direct = reporter === 'print repcount';
+    assert.deepEqual([result.status, result.output, result.diagnostics], [1, '1\n2\n3\n1\n2\n',
+      [{file: 'program.lgo', line: direct ? 9 : 2, column: direct ? 24 : 9,
+        message: 'REPCOUNT outside compiled integer range in ' + (direct ? 'spin' : 'show.count')}]]);
+  }
+});

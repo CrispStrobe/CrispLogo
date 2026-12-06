@@ -41,7 +41,7 @@ const status = await runner.run("./hello.mjs", event => {
 });
 ```
 
-The target accepts procedures, dynamic bindings, `OUTPUT`, procedure `STOP`, `IF`, `IFELSE`, `REPEAT`, binary32 arithmetic and comparisons, literal words and lists, and basic single-turtle movement. `COUNT` measures immediate list items or the characters in a word's Logo spelling. For example, `count "007` gives 3. `EMPTY?`, `WORD?`, `NUMBER?` and `LIST?` also accept their names ending in `P`. Both `word? "007` and `number? "007` report true. The interpreter supplies numeric word conversion during compilation.
+The target accepts procedures, dynamic bindings, `OUTPUT`, procedure `STOP`, `IF`, `IFELSE`, `REPEAT`, `FOREVER`, binary32 arithmetic and comparisons, literal words and lists, and basic single-turtle movement. `COUNT` measures immediate list items or the characters in a word's Logo spelling. For example, `count "007` gives 3. `EMPTY?`, `WORD?`, `NUMBER?` and `LIST?` also accept their names ending in `P`. Both `word? "007` and `number? "007` report true. The interpreter supplies numeric word conversion during compilation.
 
 `ITEM` uses a one-based index. For example, `print item 2 [red 003]` prints `003`,
 while `print sum item 2 [red 003] 4` prints `7`. Selecting a nested list preserves
@@ -242,15 +242,18 @@ returned text as a UTF-8 `.mjs` file.
 | Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, and literal instruction blocks for `IF`, `IFELSE`, `REPEAT` and `FOREVER`. Only the selected arm of `IFELSE` executes. |
 | Turtle | `FORWARD/FD`, `BACK/BK`, `RIGHT/RT`, `LEFT/LT`, `PENUP/PU`, `PENDOWN/PD`, `CLEARSCREEN/CS`, `HIDETURTLE/HT` and `SHOWTURTLE/ST`. The turtle starts visible at the origin, heading north, pen down. Clearing removes strokes, homes the turtle and preserves pen and visibility. |
 
-In the rich C99 profile, `FOREVER [instructions]` repeats its body until a
+In the rich C99 and standalone JavaScript profiles, `FOREVER [instructions]` repeats its body until a
 procedure return, run failure or cancellation. `REPCOUNT` starts at 1 and
 reports the innermost active `REPEAT` or `FOREVER` counter, including in called procedures.
 Leaving that loop restores the enclosing counter, or −1 outside any loop.
-After the target's `INT_MAX` iterations, `FOREVER` continues to execute.
+After the target's `INT_MAX` iterations (2,147,483,647 for JavaScript),
+`FOREVER` continues to execute.
 Reading its exhausted counter raises a runtime error at the authored
 `REPCOUNT` position. New inner loops still start at 1.
 `STOP` and `OUTPUT` leave the current procedure. Each iteration polls the
-host's cancellation callback even for `FOREVER []`. The compact C89 profile
+host's cancellation callback even for `FOREVER []`. The JavaScript worker
+runner can also terminate an occupied worker and start a fresh run.
+The compact C89 profile
 rejects `FOREVER` at compile time.
 
 `WHILE [predicate] [instructions]` evaluates one reporter expression before
