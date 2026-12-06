@@ -6,6 +6,9 @@
 //
 
 #include "help.h"
+#ifdef CRISPLIB_LOGO_CALENDAR
+#include <crisp/calendar.h>
+#endif
 #include <stddef.h>
 #include <strings.h>
 
@@ -79,6 +82,11 @@ const char *help_lookup(const char *name)
                "Invalid numeric inputs report -1.\n";
 #endif
 #ifdef CRISPLIB_LOGO_CALENDAR
+#ifdef CL_CALENDAR_HAS_DATE_VALID
+    if (strcasecmp(name, "crispdatevalid") == 0)
+        return "crispdatevalid :year :month :day\n"
+               "Reports 1 for a valid Gregorian date in years 1..9999, otherwise 0.\n";
+#endif
     if (strcasecmp(name, "crispdaysinmonth") == 0)
         return "crispdaysinmonth :year :month\n"
                "Days in a Gregorian month. Use integer years 1..9999 and months 1..12.\n"
