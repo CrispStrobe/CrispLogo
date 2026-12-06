@@ -87,6 +87,10 @@ def make_zip(executable, release):
         notice = (NOTICES / filename).read_bytes()
         require_equal(hashlib.sha256(notice).hexdigest(), release["notices"][member], member)
         payload[member] = notice
+    return executable_zip(payload, "compact-console")
+
+
+def executable_zip(payload, executable_name):
     result = io.BytesIO()
     with zipfile.ZipFile(result, "w") as archive:
         for name, data in sorted(payload.items()):
@@ -94,7 +98,7 @@ def make_zip(executable, release):
             # this ZIP identical across compression-library versions and umasks.
             info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
             info.create_system = 3
-            mode = 0o755 if name == "compact-console" else 0o644
+            mode = 0o755 if name == executable_name else 0o644
             info.external_attr = (stat.S_IFREG | mode) << 16
             archive.writestr(info, data)
     return result.getvalue()
@@ -103,9 +107,13 @@ def make_zip(executable, release):
 def build(replay, output, release):
     data = make_zip(read_replay(replay, release), release)
     require_equal(hashlib.sha256(data).hexdigest(), release["zip"], "complete ZIP")
+    write_verified_zip(output, data)
+
+
+def write_verified_zip(output, data):
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
-        path = Path(temporary) / "compact-console.zip"
+        path = Path(temporary) / "package.zip"
         path.write_bytes(data)
         path.chmod(0o644)
         os.replace(path, output)

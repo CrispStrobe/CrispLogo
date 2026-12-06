@@ -240,6 +240,7 @@ pixels twice and speckle the line. Thick reverse drawing is therefore left at
 
 | Date | Bug | Area | Fix | Ref |
 |---|---|---|---|---|
+| 2026-12-05 | `REMAINDER` could give the wrong sign for inputs outside the host integer range or trap on `-2147483648 -1` (B125) | arithmetic | Truncate finite binary32 inputs and compute the signed remainder with `fmodf`. A divisor that truncates to zero retains the divide-by-zero diagnostic. | [Arithmetic regressions](../tests/test_primitives_arithmetic.c) |
 | 2026-12-05 | Unary minus disappears when a reporter returns inside a stored procedure (B119) | evaluator and compiler | Resume the pending sign before the infix expression continues. Both C compiler profiles accept the repaired form. | [Reproduction and execution results](qualification/2026-12-05-deferred-negation.md) |
 | 2026-12-04 | Compiler procedure capacity differed from the file host by one byte at `END`, and empty body lines could use phantom capacity (B122) | compiler frontend | Count stored newlines per physical line and reserve the five bytes required by the file host at `END`. The process test executes the last legal size and checks preservation of generated C on refusal. | [Compiler tests](../tests/test_compiler.py) |
 | 2026-12-05 | Large N exponents overflow signed integer conversion (B120) | numeric input | Use one bounded binary32 conversion for bare literals and numeric words, including list elements. | [#51](https://github.com/CrispStrobe/CrispLogo/pull/51) |
