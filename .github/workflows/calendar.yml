@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: CrispStrobe/CrispLib
-          ref: 5906b650edbe5d9e909283172a5dfd6a9977167a
+          ref: 13ed607e66e30c3e70f2c8bc98ae0201849d1754
           path: build-tools/calendar-sdk
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

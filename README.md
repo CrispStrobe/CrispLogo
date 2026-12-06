@@ -44,7 +44,7 @@ cmake --build --preset=host --target logo logoc
 
 The expression prints `42`. The example file prints `Hello from Pico Logo`. Run `./build-host/logo` on its own for the interactive prompt. The native CLI is text-only. File and batch runs send uncaught errors to stderr and return a nonzero exit status. Applications embedding the C11 interpreter can use `logo_session` for input, output, cancellation and optional turtle callbacks. [CLI guide](docs/HOST-CLI.md) · [Embedding guide](docs/HOST-SESSIONS.md)
 
-The optional CrispLib calendar reporter gives the length of a Gregorian month. For example, `print crispdaysinmonth 2000 2` prints `29`. [Build and language guide](docs/CRISPLIB-CALENDAR.md)
+The optional CrispLib calendar reporters give Gregorian month lengths and validate complete dates. For example, `print crispdatevalid 2000 2 29` prints `1`. [Build and language guide](docs/CRISPLIB-CALENDAR.md)
 
 ## Draw in a Linux window
 
