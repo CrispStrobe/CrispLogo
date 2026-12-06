@@ -176,6 +176,12 @@ static const Builtin builtins[] = {
 #endif
     {"sum", LC_ADD, 2, false}, {"difference", LC_SUB, 2, false},
     {"product", LC_MUL, 2, false}, {"quotient", LC_DIV, 2, false},
+    {"int", LC_INT, 1, false}, {"abs", LC_ABS, 1, false},
+    {"sin", LC_SIN, 1, false}, {"remainder", LC_REMAINDER, 2, false},
+    {"first", LC_FIRST, 1, false}, {"butfirst", LC_BUTFIRST, 1, false},
+    {"bf", LC_BUTFIRST, 1, false}, {"reverse", LC_REVERSE, 1, false},
+    {"fput", LC_FPUT, 2, false}, {"before?", LC_BEFORE_P, 2, false},
+    {"beforep", LC_BEFORE_P, 2, false},
     {"repcount", LC_REPCOUNT, 0, false},
     {"random", LC_RANDOM, 1, false}, {"rerandom", LC_RERANDOM, 0, true},
     {"equalp", LC_EQ, 2, false}, {"equal?", LC_EQ, 2, false},
@@ -197,7 +203,7 @@ static const Builtin builtins[] = {
     {"output", LC_OUTPUT, 1, true}, {"op", LC_OUTPUT, 1, true},
     {"stop", LC_STOP, 0, true}, {"if", LC_IF, 1, true},
     {"ifelse", LC_IFELSE, 1, true}, {"repeat", LC_REPEAT, 1, true},
-    {"forever", LC_FOREVER, 0, true},
+    {"forever", LC_FOREVER, 0, true}, {"while", LC_WHILE, 0, true},
     {"forward", LC_FORWARD, 1, true}, {"fd", LC_FORWARD, 1, true},
     {"back", LC_BACK, 1, true}, {"bk", LC_BACK, 1, true},
     {"right", LC_RIGHT, 1, true}, {"rt", LC_RIGHT, 1, true},
@@ -224,6 +230,18 @@ static const Builtin *lookup(Token token)
 
 static int expression(Parser *p, int min_precedence, unsigned depth, bool tail);
 static int statements(Parser *p, bool in_block, unsigned depth);
+
+// These reporters also accept their ordinary arity in parentheses.
+static bool fixed_parenthesized_reporter(LcOp op)
+{
+    switch (op) {
+    case LC_INT: case LC_ABS: case LC_SIN: case LC_REMAINDER:
+    case LC_FIRST: case LC_BUTFIRST: case LC_REVERSE: case LC_FPUT: case LC_BEFORE_P:
+        return true;
+    default:
+        return false;
+    }
+}
 
 typedef enum { COMMAND, REPORTER, PAREN_COMMAND, PAREN_REPORTER } CallForm;
 
@@ -260,7 +278,8 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
     bool explicit_arity = form == PAREN_REPORTER || form == PAREN_COMMAND;
     node->stages_inputs = explicit_arity && p->proc >= 0;
     // These reporters include the authored spelling in their type diagnostics.
-    bool diagnostic_spelling = op == LC_COUNT || op == LC_EMPTY_P || op == LC_ITEM ||
+    bool diagnostic_spelling = fixed_parenthesized_reporter(op) ||
+                               op == LC_COUNT || op == LC_EMPTY_P || op == LC_ITEM ||
                                op == LC_IF || op == LC_IFELSE || op == LC_NOT ||
                                op == LC_LOWERCASE || op == LC_MEMBER_P ||
                                op == LC_RANDOM || op == LC_RERANDOM || op == LC_SETPOS ||
@@ -279,6 +298,8 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
     int i = 0;
     for (; explicit_arity ? p->token.type != TOKEN_RIGHT_PAREN : i < arity; ++i) {
         if (explicit_arity) {
+            if (fixed_parenthesized_reporter(op) && i == arity)
+                fail_at(p, token, "too many inputs to parenthesized reporter");
             if (p->token.type == TOKEN_EOF || p->token.type == TOKEN_RIGHT_BRACKET)
                 fail_at(p, p->token, "expected closing parenthesis on this line");
             if ((op == LC_RANDOM || op == LC_RERANDOM) && i == 1)
@@ -324,7 +345,18 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         fail_at(p, token, "crispgcd expects two inputs");
     if (op == LC_RANDOM && i == 0)
         fail_at(p, token, "RANDOM needs one input");
-    if (op == LC_IF || op == LC_IFELSE || op == LC_REPEAT || op == LC_FOREVER) {
+    if (fixed_parenthesized_reporter(op) && i < arity)
+        fail_at(p, token, "too few inputs to parenthesized reporter");
+    if (op == LC_WHILE) {
+        if (p->token.type != TOKEN_LEFT_BRACKET)
+            fail_at(p, p->token, "expected a literal WHILE predicate");
+        advance(p);
+        node->first = expression(p, 1, depth + 1, false);
+        if (p->token.type != TOKEN_RIGHT_BRACKET)
+            fail_at(p, p->token, "expected a single expression in the WHILE predicate");
+        advance(p);
+    }
+    if (op == LC_IF || op == LC_IFELSE || op == LC_REPEAT || op == LC_FOREVER || op == LC_WHILE) {
         if (p->token.type != TOKEN_LEFT_BRACKET)
             fail_at(p, p->token, "expected a literal instruction block");
         advance(p);
@@ -395,6 +427,7 @@ static int primary(Parser *p, unsigned depth, bool tail)
             if (builtin && (builtin->op == LC_CALENDAR_DAYS || builtin->op == LC_MAKE_LIST || builtin->op == LC_SENTENCE ||
                             builtin->op == LC_RANDOM || builtin->op == LC_CRC16_HI ||
                             builtin->op == LC_CRC16_LO || builtin->op == LC_SEARCH_MID ||
+                            fixed_parenthesized_reporter(builtin->op) ||
                             builtin->op == LC_SEARCH_STEP || builtin->op == LC_SORT_INDEX ||
                             builtin->op == LC_GCD || builtin->op == LC_SORT_AFTER || builtin->op == LC_PRNG_NEXT || builtin->op == LC_HEX_PAIR || builtin->op == LC_HEX_COUNT ||
                             builtin->op == LC_POPCOUNT16 || builtin->op == LC_CRC8_UPDATE ||
