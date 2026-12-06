@@ -43,6 +43,39 @@ class CompilerTests(unittest.TestCase):
                                     b"0x1.99999ap-4f", b"0x1.000002p+0f", b"0x1p-149f",
                                     b"0x1p-126f", b"0x1.fffffep+127f"])
 
+    def test_archived_migrate_pathcat(self):
+        archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+        with zipfile.ZipFile(archive) as reviewed:
+            original = reviewed.read("tools/migrate")
+        self.assertEqual(original, (ROOT / "logo/tools/migrate").read_bytes())
+        helper, end, _ = original.partition(b"\nend\n")
+        self.assertTrue(helper.startswith(b"to pathcat ") and end)
+        self.differential(helper + end + b'print pathcat "/ "hello\nprint pathcat "/sd "hello\n',
+                          b'/hello\n/sd/hello\n')
+
+    def test_word_arities_numeric_spelling_and_order(self):
+        self.differential(
+            'to seen :x\nprint :x\noutput :x\nend\n'
+            'print (word)\nprint (word "003)\nprint word 1.25 -2\n'
+            'print (word seen "a seen "b seen "c)\n'
+            'print (word 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)\n'
+            'print (word 1e10 1e-10 "003 true)\n',
+            '\n003\n1.25-2\na\nb\nc\nabc\n0123456789101112131415\n1e101n10003true\n')
+
+    def test_word_result_size_and_type_errors(self):
+        # The native host stores words up to the 255-byte atom limit.
+        source = ('make "piece "' + 'x' * 51 + '\n'
+                  'make "full (word :piece :piece :piece :piece :piece)\n'
+                  'print count :full\n')
+        for expression, message in (
+            ('word :full "x', 'Out of space'),
+            ('(WoRd :full "x [later])', "WoRd doesn't like [later] as input"),
+        ):
+            with self.subTest(expression=expression):
+                result, oracle = self.differential(source + 'print ' + expression + '\n', '255\n', status=1)
+                self.assertIn(message.encode(), oracle.stderr)
+                self.assertIn(message.encode(), result.stderr)
+
     def test_startup_numeric_reporters(self):
         self.differential(
             'print int -3.75\nprint abs "-7.25\nprint sin 30\nprint (SiN -90)\n'
