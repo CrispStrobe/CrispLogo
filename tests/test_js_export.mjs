@@ -109,6 +109,40 @@ test('the fractional square produces the interpreter framebuffer and seven order
   assert.deepEqual(ink(rendered.stdout), ink(reference.stdout));
 });
 
+test('CS FS and FULLSCREEN emit the same ordered turtle state as generated C99', async t => {
+  const cwd = workspace(t);
+  const source = fixture('tests/fixtures/compiler/stars-fullscreen.lgo') +
+    'pu ht fd 11 rt 90 fullscreen\n';
+  writeFileSync(join(cwd, 'stars.lgo'), source);
+  const generated = processResult(compiler, ['stars.lgo', '-o', 'stars.c'], {cwd});
+  assert.equal(generated.status, 0, generated.stderr);
+  const binary = join(cwd, 'stars');
+  const linked = processResult(process.env.CC || 'cc', ['-std=c99', '-DLOGO_NO_MAIN',
+    '-include', 'stars.c', join(root, 'tests/fixtures/compiler/stars-trace-host.c'),
+    '-lm', '-o', binary], {cwd});
+  assert.equal(linked.status, 0, linked.stderr);
+  const reference = processResult(binary, ['full-trace'], {cwd});
+  assert.equal(reference.status, 0, reference.stderr);
+  const events = reference.stdout.trimEnd().split('\n').map(row => JSON.parse(row));
+  assert.deepEqual(events.map(e => e.kind),
+    ['clear', 'pose', 'pose', 'fullscreen', 'pose', 'pose', 'pose', 'fullscreen']);
+
+  const runLogo = await application(t, source, 'stars.lgo');
+  const rejected = observe(runLogo, {turtle: e => e.kind !== 'fullscreen'});
+  assert.equal(rejected.status, 1);
+  assert.deepEqual(rejected.diagnostics, [{file: 'stars.lgo', line: 2, column: 6,
+    message: 'Turtle host rejected event in stars.display'}]);
+  assert.deepEqual(observe(runLogo), {output: '', diagnostics: [], events, status: 0});
+});
+
+test('FULLSCREEN without a turtle host reports its source position', async t => {
+  const runLogo = await application(t, 'print "before\n  fullscreen\nprint "after\n');
+  assert.deepEqual(observe(runLogo, {turtle: undefined}), {
+    output: 'before\n', events: [], status: 1,
+    diagnostics: [{file: 'program.lgo', line: 2, column: 3, message: 'Turtle host unavailable'}],
+  });
+});
+
 test('a runtime failure retains the authored Unicode filename and byte column', async t => {
   const filename = 'dessin été.lgo';
   const source = 'print "before\n  print quotient 2 0\nprint "after\n';
