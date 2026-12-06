@@ -75,7 +75,7 @@ def download_module(page, destination):
     assert download.failure() is None
 
 
-def edit_and_download(browser, origin, work, compiler, oracle):
+def edit_and_download(browser, origin, work, compiler, oracle, bcd_fixture):
     context = browser.new_context(accept_downloads=True, service_workers="block")
     outside = []
     def restrict(route):
@@ -97,6 +97,8 @@ def edit_and_download(browser, origin, work, compiler, oracle):
     changed_body = changed_literal.replace("output product 2 :n", "output sum 2 :n")
     examples = (("original", original, "42\n"), ("literal", changed_literal, "48\n"),
                 ("procedure", changed_body, "26\n"))
+    if bcd_fixture:
+        examples += (("bcd_decode", bcd_fixture.read_text(), "1439\n"),)
     records = {}
     for name, source, expected in examples:
         if name != "original":
@@ -126,7 +128,7 @@ def edit_and_download(browser, origin, work, compiler, oracle):
     expect(status).to_have_text(diagnostic, timeout=30000)
     expect(link).to_have_text("Download last successful export")
     download_module(page, work / "after-error.mjs")
-    assert (work / "after-error.mjs").read_bytes() == (work / "procedure/lesson.mjs").read_bytes()
+    assert (work / "after-error.mjs").read_bytes() == (work / examples[-1][0] / "lesson.mjs").read_bytes()
     assert not outside and not page_errors, (outside, page_errors)
     context.close()
     return records, diagnostic
@@ -179,6 +181,7 @@ def main():
     parser.add_argument("--oracle", type=Path, default=ROOT / "build-host/logo")
     parser.add_argument("--site", type=Path, default=ROOT / "build-logoc-wasm/browser-export",
                         help="directory staged by the logo-browser-export target")
+    parser.add_argument("--bcd-fixture", type=Path, help="clock fixture for a CrispLib-enabled compiler")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="CrispLogo edited exports ü ") as tmp, sync_playwright() as pw:
         work = Path(tmp)
@@ -191,7 +194,7 @@ def main():
             browser = pw.chromium.launch(executable_path=args.browser)
             version = browser.version
             records, diagnostic = edit_and_download(browser, origin, work, args.compiler.resolve(),
-                                                     args.oracle.resolve())
+                                                     args.oracle.resolve(), args.bcd_fixture)
             browser.close()
         successful = {path for path, status in requests if status == 200}
         assert successful.issuperset("/runtime/" + file for file in RUNTIME_FILES), requests

@@ -43,6 +43,12 @@ bool help_contains_nocase(const char *haystack, const char *needle)
 
 const char *help_lookup(const char *name)
 {
+#ifdef CRISPLIB_LOGO_BCD_DECODE
+    if (strcasecmp(name, "clbcddecode") == 0)
+        return "clbcddecode :value\n"
+               "  Decodes a packed BCD byte with two decimal digits (0 through 99).\n"
+               "  Numbers outside 0..255 and invalid digits report -1.\n";
+#endif
 #ifdef CRISPLIB_LOGO_GCD
     if (strcasecmp(name, "crispgcd") == 0)
         return "crispgcd :a :b\n"

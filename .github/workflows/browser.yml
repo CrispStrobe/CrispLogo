@@ -37,6 +37,14 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
+      - name: Check out the packed BCD provider and replay
+        uses: actions/checkout@v7
+        with:
+          repository: CrispStrobe/CrispLib
+          ref: 504dbbd69b1f0a4dc94400414e5323ede0fb11c8
+          path: build-tools/crisplib-bcd-decode
+          persist-credentials: false
+
       - name: Check out the pinned build-only SDK
         uses: actions/checkout@v7
         with:
@@ -51,7 +59,7 @@ jobs:
 
       - name: Execute generated C99 applications as standalone Wasm in Node
         run: |
-          cmake --preset=host
+          cmake --preset=host -DCRISPLIB_BCD_DECODE_ROOT="$PWD/build-tools/crisplib-bcd-decode"
           cmake --build --preset=host --target logoc logo
           source build-tools/emsdk/emsdk_env.sh
           python3 tests/test_compiled_wasm.py --compiler build-host/logoc --oracle build-host/logo --keep-modules "$RUNNER_TEMP/logo-apps"
@@ -90,7 +98,8 @@ jobs:
         run: |
           source build-tools/emsdk/emsdk_env.sh
           emcmake cmake -S . -B build-logoc-wasm -G Ninja -DBUILD_FOR_HOST=ON \
-            -DLOGO_BUILD_WASM_COMPILER=ON -DCMAKE_BUILD_TYPE=Release
+            -DLOGO_BUILD_WASM_COMPILER=ON -DCMAKE_BUILD_TYPE=Release \
+            -DCRISPLIB_BCD_DECODE_ROOT="$PWD/build-tools/crisplib-bcd-decode"
           cmake --build build-logoc-wasm --target logo-browser-export
           node --test tests/test_wasm_compiler.mjs
           mkdir -p dist/browser-evidence
@@ -105,7 +114,11 @@ jobs:
           "$RUNNER_TEMP/logo-export-tests/bin/pip" install playwright==1.62.0
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs"
           browser=$(node --input-type=module -e 'const {chromium} = await import(process.env.PLAYWRIGHT_MODULE); console.log(chromium.executablePath())')
-          "$RUNNER_TEMP/logo-export-tests/bin/python" tests/test_browser_js_export.py --browser "$browser"
+          "$RUNNER_TEMP/logo-export-tests/bin/python" tests/test_browser_js_export.py --browser "$browser" \
+            --bcd-fixture build-tools/crisplib-bcd-decode/tests/bcd_decode-logo/combined.lgo
+          source build-tools/emsdk/emsdk_env.sh
+          "$RUNNER_TEMP/logo-export-tests/bin/python" build-tools/crisplib-bcd-decode/tools/test-bcd_decode-logo.py \
+            --logo "$PWD" --emcc "$(command -v emcc)" --browser --chromium "$browser"
 
       - name: Run the same compiled applications in all three browser engines
         run: |
