@@ -24,6 +24,7 @@ This prints `Hello from Pico Logo` and a newline. Move `hello.mjs` to run it els
 | Optional host method | Behavior |
 | --- | --- |
 | `write(text)` | Receives each printed line including its newline. Returning `false` rejects it. |
+| `readByte()` | Returns the next byte (0–255), −1 for EOF, −2 for an input error, or −3 for Stop. Omitting the callback supplies EOF. |
 | `turtle(event)` | Receives ordered `line`, `pose` and `clear` events. Coordinates are in Logo units. Returning `false` rejects the event. |
 | `diagnostic({file, line, column, message})` | Receives the authored filename, one-based line and byte column, and Logo error text. |
 | `cancelled()` | Returning a truthy value at a poll stops execution. |
@@ -70,7 +71,28 @@ counting a nested list’s contents each time it appears. A stored procedure
 can have eight explicit list calls waiting for inputs across its call chain.
 Crossing a limit reports the position of the constructor in the Logo source.
 
-Programs using `READWORD`, random numbers, viewport modes, palette changes or optional CrispLib bindings currently receive a compile-time error at the source position. A failed export preserves the previous output file. The [qualification record](qualification/2026-12-05-static-javascript.md) covers execution of the exported module. The browser editor and download journey are tracked in [PR #56](https://github.com/CrispStrobe/CrispLogo/pull/56).
+Programs using random numbers, viewport modes, palette changes or optional CrispLib bindings currently receive a compile-time error at the source position. A failed export preserves the previous output file. The [qualification record](qualification/2026-12-05-static-javascript.md) covers execution of the exported module. The browser editor and download journey are tracked in [PR #56](https://github.com/CrispStrobe/CrispLogo/pull/56).
+
+### Run Parcel with byte input
+
+Compile the shipped game with `build-host/logoc --target js logo/games/parcel -o parcel.mjs`.
+In a browser, pass the replies as the third argument to the worker runner.
+
+```js
+import {LogoApplicationRunner} from "./js-application.mjs";
+
+const runner = new LogoApplicationRunner();
+const stdin = new TextEncoder().encode("bLuE\ngold\ngold\nBLUE\n");
+const status = await runner.run("./parcel.mjs", event => {
+    if (event.type === "write") console.log(event.value.trimEnd());
+}, {stdin});
+```
+
+The final two lines are `Blue 7 Gold 7` and `Balanced delivery!`. Each run copies the supplied byte range and reaches EOF at its end. A direct call to `runLogo(host)` can obtain each byte synchronously through `readByte()`.
+
+`READWORD` (also `RW`) reads up to 255 bytes. LF terminates a line, and a trailing CR is stripped on LF or EOF. A blank line yields an empty word. EOF before the next word yields an empty list. NUL and oversized input produce a diagnostic at the reporter. Logo preserves each input byte as one JavaScript string code unit. In Node, `Buffer.from(text, "latin1")` recovers the bytes from the output callback. Arithmetic on input words uses Logo's decimal grammar and binary32 rounding.
+
+Parcel uses `LOWERCASE` for ASCII case folding, `MEMBER?` (also `MEMBERP`) to look up the shelf, and `NOT` to negate the result. List membership compares elements. Word membership looks for a nonempty, ASCII-case-insensitive substring. The [Parcel qualification](qualification/2026-12-05-javascript-parcel.md) records the four transcripts, compiler comparisons and offline download.
 
 ## Build and run a native program
 
