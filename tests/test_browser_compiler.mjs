@@ -20,7 +20,8 @@ const cases = [
     {profile: 'c99', filename: 'square.lgo', path: '../web/examples/square.lgo'},
     {profile: 'c99', filename: 'stars.lgo', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
     {profile: 'js', filename: 'semantics.lgo', path: './fixtures/compiler/semantics.lgo'},
-    {profile: 'js', filename: 'squares.lgo', path: '../examples/compiler/squares.lgo'}
+    {profile: 'js', filename: 'squares.lgo', path: '../examples/compiler/squares.lgo'},
+    {profile: 'js', filename: 'stars-fullscreen.lgo', path: './fixtures/compiler/stars-fullscreen.lgo'}
 ];
 const expected = [];
 const work = await mkdtemp(join(tmpdir(), 'logo-browser-compiler-'));
@@ -96,6 +97,7 @@ try {
     process.stdout.write(JSON.stringify({engine: values.engine, version: browser.version(),
         c89Sha256: expected[0], c99Sha256: expected[1], starsC99Sha256: expected[2], jsSha256: expected[3], squaresJsSha256: expected[4],
         authoredDiagnostic: allowed.value.compilerError,
+        fullscreenJsSha256: expected[5],
         blockedWithoutWasmPermission: true}) + '\n');
 } finally {
     await browser.close();
