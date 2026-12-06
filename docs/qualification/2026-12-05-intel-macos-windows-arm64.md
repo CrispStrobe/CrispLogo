@@ -1,6 +1,6 @@
 # Desktop qualification on Intel macOS and Windows ARM64
 
-[PR #71](https://github.com/CrispStrobe/CrispLogo/pull/71) adds the two desktop targets to the [native compiler workflow](../../.github/workflows/compiler-desktop.yml). The local runs below used [source `3e503ed`](https://github.com/CrispStrobe/CrispLogo/commit/3e503ed9cf535775479696ea78b0961a95299c9b). The [PR checks](https://github.com/CrispStrobe/CrispLogo/pull/71/checks) track the hosted runs. Each platform has its own artifact. Native execution on a platform remains open until its job produces that artifact.
+[PR #71](https://github.com/CrispStrobe/CrispLogo/pull/71) adds the two desktop targets to the [native compiler workflow](../../.github/workflows/compiler-desktop.yml). The local runs below used [source `3e503ed`](https://github.com/CrispStrobe/CrispLogo/commit/3e503ed9cf535775479696ea78b0961a95299c9b). The [PR checks](https://github.com/CrispStrobe/CrispLogo/pull/71/checks) track the hosted runs. Each target records its own ABI, driver and application receipts.
 
 ## Linux execution and Windows cross-build
 
@@ -24,3 +24,15 @@ On each target, the workflow compiles the four Linux-generated files, runs them,
 | --- | --- | --- |
 | Intel macOS | Intel CPU vendor, x86-64 process, translation flag, macOS and SDK versions, thin x86-64 Mach-O executables and their linked libraries | `desktop-macos-x86_64-receipts` |
 | Windows ARM64 | Native ARM64 Python process and OS machine from `IsWow64Process2`, ARM64 PE32+ executables, console subsystem, entry point, hybrid metadata and imported DLLs | `desktop-windows-arm64-receipts` |
+
+## Native Intel macOS result
+
+[The Intel job at `5cbd4bd`](https://github.com/CrispStrobe/CrispLogo/actions/runs/47542555262/job/145825954287) ran on a GenuineIntel machine with macOS 15.7.9 (24G830), Apple Clang 17.0.0 and SDK 15.5. The native compiler regenerated Hello, Squares, Runtime Error and Parcel byte for byte. The ABI inspection found nine thin x86-64 Mach-O executables. Each application set passed nine cases after relocation, including seven ordered drawing segments, a failure at `runtime-error.lgo:2:9` and a live Parcel process that waited for each reply.
+
+All seven driver checks passed through the relocated `logoc`. The invalid program reported line 2, column 3. A forced write failure preserved the prior destination hash and left no temporary file. The next compile replaced the destination successfully. The [original seven-file job archive](receipts/2026-12-05-desktop-intel-windows-arm64/desktop-macos-x86_64-receipts.zip) has SHA-256 `e89818dd8bdc1389cda3da6d04a77468631d0ce1acc110f0605c5ebe1c0b90e4`.
+
+## Windows checkout correction
+
+[The native Windows ARM64 job at `5cbd4bd`](https://github.com/CrispStrobe/CrispLogo/actions/runs/47542555262/job/145825953994) passed the transferred application replay and the native compiler driver checks. The first regenerated file, `hello.c`, differed at byte 7,278 on line 247. Its checkout had converted the line endings in the embedded number parser, `core/n_number_impl.h`.
+
+Two Linux checkouts exercised that diagnosis with `core.autocrlf=true` and ordinary LF checkout. The old Windows-style checkout reproduced the hosted byte offset. After integrating [the LF attribute](https://github.com/CrispStrobe/CrispLogo/commit/1ac4fc7), the two rebuilt compilers emitted identical bytes for all four C files. The Windows ARM64 job must still execute both complete sets and inspect all nine native PE images on the corrected revision.

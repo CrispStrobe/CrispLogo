@@ -68,9 +68,10 @@ the compiler regenerated all four C99 files byte for byte and passed seven
 driver cases. Both the transferred and regenerated files passed the seven
 application cases. [Execution and ABI records](qualification/2026-12-04-desktop-arm64.md).
 
-- [ ] **CL11.2 — Extend the desktop matrix one ABI at a time.** The remaining
-  cells are macOS x86-64 and Windows ARM64. Linux x86-64 supplies the
-  comparison corpus. [The native Windows x64 job](https://github.com/CrispStrobe/CrispLogo/actions/runs/47504049963/job/145657170734)
+- [ ] **CL11.2 — Extend the desktop matrix one ABI at a time.** The [Intel macOS job](qualification/2026-12-05-intel-macos-windows-arm64.md#native-intel-macos-result)
+  passed both application sets, seven driver checks and nine x86-64 Mach-O
+  inspections on macOS 15.7.9. Windows ARM64 remains open. Linux x86-64
+  supplies the comparison corpus. [The native Windows x64 job](https://github.com/CrispStrobe/CrispLogo/actions/runs/47504049963/job/145657170734)
   passed on Windows Server 2022 at `688db30`. LLVM-MinGW UCRT (Clang
   21.1.5) regenerated Hello, Squares, Runtime Error and Parcel byte for
   byte, executed both sets of applications and inspected the nine PE files.
