@@ -16,15 +16,16 @@ const playwright = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const wasmDir = resolve(process.env.LOGOC_WASM_DIR || 'build-logoc-wasm');
 const compiler = resolve(process.env.LOGOC_NATIVE || 'build-host/logoc');
 const cases = [
-    {profile: 'c89', filename: 'compact-console.lgo', path: './fixtures/compiler/compact-console.lgo'},
-    {profile: 'c99', filename: 'square.lgo', path: '../web/examples/square.lgo'},
-    {profile: 'c99', filename: 'stars.lgo', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
-    {profile: 'js', filename: 'semantics.lgo', path: './fixtures/compiler/semantics.lgo'},
-    {profile: 'js', filename: 'squares.lgo', path: '../examples/compiler/squares.lgo'},
-    {profile: 'js', filename: 'fullscreen.lgo', path: './fixtures/compiler/stars-fullscreen.lgo'},
-    {profile: 'js', filename: 'window.lgo', path: './fixtures/compiler/stars-window.lgo'}
+    {profile: 'c89', filename: 'compact-console.lgo', result: 'c89Sha256', path: './fixtures/compiler/compact-console.lgo'},
+    {profile: 'c99', filename: 'square.lgo', result: 'c99Sha256', path: '../web/examples/square.lgo'},
+    {profile: 'c99', filename: 'stars.lgo', result: 'starsC99Sha256', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
+    {profile: 'js', filename: 'semantics.lgo', result: 'jsSha256', path: './fixtures/compiler/semantics.lgo'},
+    {profile: 'js', filename: 'squares.lgo', result: 'squaresJsSha256', path: '../examples/compiler/squares.lgo'},
+    {profile: 'c99', filename: 'startup.lgo', result: 'startupC99Sha256', path: '../logo/startup'},
+    {profile: 'js', filename: 'fullscreen.lgo', result: 'fullscreenJsSha256', path: './fixtures/compiler/stars-fullscreen.lgo'},
+    {profile: 'js', filename: 'window.lgo', result: 'windowJsSha256', path: './fixtures/compiler/stars-window.lgo'}
 ];
-const expected = [];
+const expected = {};
 const work = await mkdtemp(join(tmpdir(), 'logo-browser-compiler-'));
 try {
     for (const testCase of cases) {
@@ -33,7 +34,7 @@ try {
         // Use the same authored filename on both hosts.
         await writeFile(join(work, testCase.filename), testCase.source);
         execFileSync(compiler, ['--target', testCase.profile, testCase.filename, '-o', 'program.c'], {cwd: work});
-        expected.push(createHash('sha256').update(await readFile(join(work, 'program.c'))).digest('hex'));
+        expected[testCase.result] = createHash('sha256').update(await readFile(join(work, 'program.c'))).digest('hex');
     }
 } finally {
     await rm(work, {recursive: true, force: true});
@@ -46,14 +47,14 @@ async function exercise(cases) {
         await compileLogo('print 42');
         return 'compiled despite policy';
     }
-    const hashes = [];
+    const hashes = {};
     const compilerError = await compileLogo('print 1\nunknown_command\n', {filename: 'edit.lgo'})
         .then(() => '', error => error.message);
-    for (const {source, profile, filename} of cases) {
+    for (const {source, profile, filename, result} of cases) {
         const generated = await compileLogo(source, {profile, filename});
         const bytes = new TextEncoder().encode(generated);
         const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-        hashes.push(Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join(''));
+        hashes[result] = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
     }
     return {compilerError, hashes};
 }
@@ -96,9 +97,7 @@ try {
     const denied = await run('denied');
     assert.match(denied.error || '', /wasm|webassembly|content security policy/i, 'removing wasm-unsafe-eval must block compilation');
     process.stdout.write(JSON.stringify({engine: values.engine, version: browser.version(),
-        c89Sha256: expected[0], c99Sha256: expected[1], starsC99Sha256: expected[2], jsSha256: expected[3], squaresJsSha256: expected[4],
-        authoredDiagnostic: allowed.value.compilerError,
-        fullscreenJsSha256: expected[5], windowJsSha256: expected[6],
+        ...expected, authoredDiagnostic: allowed.value.compilerError,
         blockedWithoutWasmPermission: true}) + '\n');
 } finally {
     await browser.close();
