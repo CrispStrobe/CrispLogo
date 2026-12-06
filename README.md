@@ -27,6 +27,8 @@ repeat 220 [forward repcount right 88]
 
 `repcount` gives the current iteration, so the turtle moves one unit farther each time. The 88-degree turn rotates each new side slightly away from a right angle. In the browser, the interpreter runs in a WebAssembly worker. **Stop** can interrupt a busy loop, and the next run starts with a fresh workspace. [Browser guide](docs/BROWSER-HARNESS.md) · [Verified downloads and checksums](https://github.com/CrispStrobe/pico-logo/blob/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/README.md)
 
+The optional CrispLib reporter `clisqrt` computes integer square roots. For example, `print clisqrt 32767` prints `181`. [Enable it for interpreted and compiled Logo](docs/CRISPLIB-ISQRT.md)
+
 ## Run Logo from a shell
 
 To play **Parcel** on Linux x86-64, [download the interpreted game](docs/qualification/receipts/2026-12-05-interpreted-parcel/README.md), extract it and run `./play`. The ZIP includes its interpreter. Edit `parcel.lgo` in the extracted directory to change the next game.

@@ -115,6 +115,22 @@ jobs:
           browser=$(node --input-type=module -e 'const {chromium} = await import(process.env.PLAYWRIGHT_MODULE); console.log(chromium.executablePath())')
           "$RUNNER_TEMP/logo-export-tests/bin/python" tests/test_browser_js_export.py --browser "$browser"
 
+      - name: Check out the CrispLib integer square-root provider
+        uses: actions/checkout@v7
+        with:
+          repository: CrispStrobe/CrispLib
+          ref: a279b2f86c4a05dee4a5251c2d9fde16ddc32c91
+          path: build-tools/crisplib-isqrt
+          persist-credentials: false
+
+      - name: Run integer square root in WASI and the extracted interpreter packages
+        run: |
+          source build-tools/emsdk/emsdk_env.sh
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs"
+          browser=$(node --input-type=module -e 'const {chromium} = await import(process.env.PLAYWRIGHT_MODULE); console.log(chromium.executablePath())')
+          "$RUNNER_TEMP/logo-export-tests/bin/python" build-tools/crisplib-isqrt/tools/test-isqrt-logo.py \
+            --logo "$PWD" --emcc "$(command -v emcc)" --browser --chromium "$browser"
+
       - name: Run the same compiled applications in all three browser engines
         run: |
           source build-tools/emsdk/emsdk_env.sh

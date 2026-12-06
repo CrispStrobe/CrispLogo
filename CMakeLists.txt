@@ -835,6 +835,14 @@ if(BUILD_FOR_HOST AND CRISPLIB_SORT_ROOT)
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_SORT=1)
 endif()
 
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_ISQRT_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_ISQRT_ROOT}/bindings/logo/isqrt-interpreter.c"
+        "${CRISPLIB_ISQRT_ROOT}/c/core/isqrt.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_ISQRT_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_ISQRT=1)
+endif()
+
 if(BUILD_FOR_HOST AND CRISPLIB_PRNG_ROOT)
     target_sources(logo_core PRIVATE
         "${CRISPLIB_PRNG_ROOT}/bindings/logo/prng-interpreter.c" "${CRISPLIB_PRNG_ROOT}/c/core/prng.c")
