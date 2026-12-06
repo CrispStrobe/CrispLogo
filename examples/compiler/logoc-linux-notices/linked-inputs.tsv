@@ -1,0 +1,222 @@
+input	extraction_symbol	source	source_sha256	notice
+CMakeFiles/logoc.dir/compiler/compact.c.o		CrispLogo/compiler/compact.c	4b04235d97ff221399c8ec677253ab2f89dadcd0e0bd2423bd6d69a16977743f	Project MIT
+CMakeFiles/logoc.dir/compiler/emit.c.o		CrispLogo/compiler/emit.c	1d73cf5c137e33ff464971b94914ea3647e8010b0f02f937880f379ade6c3e2d	Project MIT / PCG MIT
+CMakeFiles/logoc.dir/compiler/frontend.c.o		CrispLogo/compiler/frontend.c	313afd45c13f3be4db831ba7dbf41050fbbbb538a4b831fc0c85cef63ce13aa9	Project MIT
+CMakeFiles/logoc.dir/compiler/js_emit.c.o		CrispLogo/compiler/js_emit.c	8a509f159f8e4dcad69f39302f1344001c4085f21926087f5daf89b7cec8ca49	Project MIT
+CMakeFiles/logoc.dir/compiler/main.c.o		CrispLogo/compiler/main.c	098f91947d1cbef81f42f729aff2e34dd9818d7691ce23aa80eb5d53b4edf6aa	Project MIT
+crt1.o		musl/crt/crt1.c	f6c08ffd3125bedd3f0ec0f3c5135e7d95f3e1e5c033c99081819ef37712e99d	musl MIT, startup grant
+crti.o		musl/crt/x86_64/crti.s	6adaa8a049cf1c5a743161832cabc36256e6ffd8f6a74dcd46a28b1568f42414	musl MIT, startup grant
+crtn.o		musl/crt/x86_64/crtn.s	0dfa9ac7ac5ebb5f2d3e81da34e72520ec4358f1d5c43d6d730c2d420b5f4f60	musl MIT, startup grant
+libc.a(_Exit.lo)	_Exit	musl/src/exit/_Exit.c	624597e4f70b5dd19e4a1458e6e2e6314c07ed016ac93e065c1d3de70d06fc6e	musl MIT
+libc.a(__cosdf.lo)	__cosdf	musl/src/math/__cosdf.c	0ba872cc7e26b93bb9784d19fee84b263e1fa3543a76ec3c0893aea47453a2a7	Sun math permission / musl MIT
+libc.a(__environ.lo)	__environ	musl/src/env/__environ.c	8b4c59369bc0ff1ceea35451349728052000977fa67bb0d94c6bc8d6a228d4b1	musl MIT
+libc.a(__errno_location.lo)	__errno_location	musl/src/errno/__errno_location.c	8ad0eaf7dc502eabbd68a6e1fb4303293f92d656b6ef9950278fb5d267ff4b60	musl MIT
+libc.a(__fdopen.lo)	fdopen	musl/src/stdio/__fdopen.c	709b39da1b9ef5a8b9bf7f1dba17355f9743300c7142069d7a5c9ebbd3f0e565	musl MIT
+libc.a(__fmodeflags.lo)	__fmodeflags	musl/src/stdio/__fmodeflags.c	33b0a1af60462e61663c20180ea0d375a7cd5fb6c1da6d41716ad0046ac03344	musl MIT
+libc.a(__fpclassifyl.lo)	__fpclassifyl	musl/src/math/__fpclassifyl.c	79a2f6d1f56dd3c3cc316d6fc5891ec0bd04b69a1b0f6688e028fb29c8f85a84	musl MIT
+libc.a(__init_tls.lo)	__init_tls	musl/src/env/__init_tls.c	6cb2c2f1ce53b87b9c7f2452010925ddf3356c4ae40d5e8a77f7bee3960febd6	musl MIT
+libc.a(__lctrans.lo)	__lctrans	musl/src/locale/__lctrans.c	8b0d0000e3c2d945365d57d2bb73f6ca6ce87f70708449186acac3166083345a	musl MIT
+libc.a(__libc_start_main.lo)	__libc_start_main	musl/src/env/__libc_start_main.c	5e5487e579a3c8f14fcb38bb54f2ede10a74f94130ebb9134dcba8d5f28c0cf4	musl MIT
+libc.a(__lock.lo)	__lock	musl/src/thread/__lock.c	6a0ff64f760ead915f4fea00cb4069052eb0753b86478bec642c435d4a38b551	musl MIT
+libc.a(__lockfile.lo)	__lockfile	musl/src/stdio/__lockfile.c	dc16d32a802123b549bd1e3ed4f473ff3ce8b5e38ad184229c398b3fd2e5cfe9	musl MIT
+libc.a(__math_divzerof.lo)	__math_divzerof	musl/src/math/__math_divzerof.c	194c95f6cd238ffa14e78087b9acffca3a064f2fe46320d67b090bb7a559b1ca	musl MIT
+libc.a(__math_invalidf.lo)	__math_invalidf	musl/src/math/__math_invalidf.c	d2af8360271109d77dfab3c538eb158e34633454707dea4efa9f2f1e7e2bd0c7	musl MIT
+libc.a(__math_oflowf.lo)	__math_oflowf	musl/src/math/__math_oflowf.c	69414934bb798f5261e2d80f4b878e2bbe4dfa6025adbd06586195ba5554b04a	musl MIT
+libc.a(__math_uflowf.lo)	__math_uflowf	musl/src/math/__math_uflowf.c	2371ed08fc95e48833a67122b5ef538ce7fc87f40fc7a4df451d71e1787d1d42	musl MIT
+libc.a(__math_xflowf.lo)	__math_xflowf	musl/src/math/__math_xflowf.c	38da031cfed0ba90e68a14dfbc57404ebcb827c9ac34648161c7d11cb212c9ba	musl MIT
+libc.a(__overflow.lo)	__overflow	musl/src/stdio/__overflow.c	1d4606389714e1ccd180cd411cac9d766e087e4efc9ded513c92050969366491	musl MIT
+libc.a(__randname.lo)	__randname	musl/src/temp/__randname.c	5f2a26373e0cfe254bf137d738ab93df967be0cb8ec274b24a16d124699cfcb4	musl MIT
+libc.a(__rem_pio2_large.lo)	__rem_pio2_large	musl/src/math/__rem_pio2_large.c	b97f19fb5951c83a0c10506fab35646caefde13bd03100ad2af55ef00af0b9fb	Sun math permission / musl MIT
+libc.a(__rem_pio2f.lo)	__rem_pio2f	musl/src/math/__rem_pio2f.c	b73a0219ba4a34e39ed904b5008126ff1b12dfa1a4a380941363c8db5088d756	Sun math permission / musl MIT
+libc.a(__set_thread_area.lo)	__set_thread_area	musl/src/thread/x86_64/__set_thread_area.s	9a6299228be5f8f467652263e8f98c1f9ab2e0937243589b8c5642f0ebe3236d	Nicholas J. Kain MIT / musl MIT
+libc.a(__signbitl.lo)	__signbitl	musl/src/math/__signbitl.c	53e77b86e2b7cf42a4a80c4b063d05519b50070c6b5c77b18d5a3e5d07812a3c	musl MIT
+libc.a(__sindf.lo)	__sindf	musl/src/math/__sindf.c	de7026bcd159b7d06a8cbcc162df722014f3b1a3cc4183116b6b7829eef1d118	Sun math permission / musl MIT
+libc.a(__stack_chk_fail.lo)	__stack_chk_fail	musl/src/env/__stack_chk_fail.c	2ea4d8cf6758daddecf8973913ac196ffa76fdb355cea391ca890aeafdc2ac6c	musl MIT
+libc.a(__stdio_close.lo)	__stdio_close	musl/src/stdio/__stdio_close.c	125f88ccbad7f1a6189dd20d862cd5baefb25531d9646689ac7c38564f995bcc	musl MIT
+libc.a(__stdio_exit.lo)	__stdio_exit_needed	musl/src/stdio/__stdio_exit.c	9862e7c37e38efca52e0174401c717afc49c327fcd6954e8a0d241252ff4ee56	musl MIT
+libc.a(__stdio_read.lo)	__stdio_read	musl/src/stdio/__stdio_read.c	22c7bf41ecc8427ef69a2aefe4aa5f19e5504ed377a47ea9c06b62866d8c2a5f	musl MIT
+libc.a(__stdio_seek.lo)	__stdio_seek	musl/src/stdio/__stdio_seek.c	02a6231c5ba3b012d097ea9646d6e85bfb396d6f49061363915a3277a25e57b6	musl MIT
+libc.a(__stdio_write.lo)	__stdio_write	musl/src/stdio/__stdio_write.c	8b98fa3fc0fd4d423111a9eebf4c634e71eb4ebe872565f5e0d40b3b78f409dc	musl MIT
+libc.a(__stdout_write.lo)	__stdout_write	musl/src/stdio/__stdout_write.c	14bd1a69cfcc4f1d5dd31776cac7a0f0027d8dd970331cc20f5280624a820331	musl MIT
+libc.a(__syscall_cp.lo)	__syscall_cp	musl/src/thread/__syscall_cp.c	9bf39f2e3d932dcee04e145bc7fce93f2f6908d08f3a0512a20d642450c437c2	musl MIT
+libc.a(__tandf.lo)	__tandf	musl/src/math/__tandf.c	60455f3cc0ac743f3eaf0017a3a4f0adbab37c0ee30d29397852d22904c40444	Sun math permission / musl MIT
+libc.a(__toread.lo)	__toread	musl/src/stdio/__toread.c	a48c3ea1a42ea1b2836d64ab97807e89a6adf5c5bf22c6094944510c8c17adca	musl MIT
+libc.a(__towrite.lo)	__towrite	musl/src/stdio/__towrite.c	b9cb9369502a6d10165bc4b959b4be6a11cfcd43af62d2132d521f860c9bfa4f	musl MIT
+libc.a(__uflow.lo)	__uflow	musl/src/stdio/__uflow.c	08938f226a4dd5246eaa7fd0bd93495763de8fc0d2f7f715a2907e3f4de5fc4f	musl MIT
+libc.a(atan2f.lo)	atan2f	musl/src/math/atan2f.c	31a61a0a4c7b00db625b708525f24673a83df868a3e363042c9cc9dcf0aaeec8	Sun math permission / musl MIT
+libc.a(atanf.lo)	atanf	musl/src/math/atanf.c	e0533d7b72aabce311a758a1f94fd15e5d4067be73b716cb1f425df5bc9039d6	Sun math permission / musl MIT
+libc.a(atoi.lo)	atoi	musl/src/stdlib/atoi.c	76cf48cf82b18f7f5350209e453e5ad003d7a75c60a64b9c5c5d6db0f4e9db27	musl MIT
+libc.a(atol.lo)	atol	musl/src/stdlib/atol.c	8262cd55bd64fc505a660ac5736be610fed712e0615553ae561878f3f15ca5e7	musl MIT
+libc.a(bcmp.lo)	bcmp	musl/src/string/bcmp.c	15cf97fb0fbba4f484ad6bbafdf7df0e6772658e83cb26668df793726f66a167	musl MIT
+libc.a(calloc.lo)	calloc	musl/src/malloc/calloc.c	df5ae020c1babce30975f16831eeafed47bc2e9e3e5a60799bf31f1054c18b1d	musl MIT
+libc.a(ceilf.lo)	ceilf	musl/src/math/ceilf.c	691d3a8e183ebe5f09a68120766877872e10f9267fe6e2bba0341b93d2863cc8	musl MIT
+libc.a(clock_gettime.lo)	__clock_gettime	musl/src/time/clock_gettime.c	b767ffab3299d29ecfff46807b3dd106ad99d503de7f853733ac592ebd51047c	musl MIT
+libc.a(close.lo)	close	musl/src/unistd/close.c	0a287fdef55394bdedfafc924efcec2d27e584a252cd2c71553fae0bb8ec9672	musl MIT
+libc.a(copysignl.lo)	copysignl	musl/src/math/copysignl.c	17851a8156e37d0c412e9347a48739b0c33b92ad7eb868a9825b865984b9534c	musl MIT
+libc.a(cosf.lo)	cosf	musl/src/math/cosf.c	33cf828e8e733da2b72c723b9ff20057b9a4f10df72a3923dadcb626c23d222c	Sun math permission / musl MIT
+libc.a(default_attr.lo)	__default_stacksize	musl/src/thread/default_attr.c	99be8ab4db8a5ca9278af138db6b3bb7132170c3715f82628acc1d772e3d2680	musl MIT
+libc.a(defsysinfo.lo)	__sysinfo	musl/src/internal/defsysinfo.c	0ce37dda6ec22a1c02cca74ca9e7df924377790e50a04d0b286c14031d269ba8	musl MIT
+libc.a(exit.lo)	exit	musl/src/exit/exit.c	49cf58aae139b0daa8900360b5cf99701f39a7e53c2f3e6197d0f9e7fed81cb8	musl MIT
+libc.a(exp2f.lo)	exp2f	musl/src/math/exp2f.c	1753e636d3b395160a03e9dd4a4ed4fba2abcd9ee12e4cf2d919f5a6bd7e2732	Arm MIT / musl MIT
+libc.a(exp2f_data.lo)	__exp2f_data	musl/src/math/exp2f_data.c	3da38c471cc5eb8dc1c2e283c6c00a36b1d353ba5c8ca1e82d95180948e26bd5	Arm MIT / musl MIT
+libc.a(expf.lo)	expf	musl/src/math/expf.c	225123b9b3a47a083c06f2580c6b73d5cadae5cec545f9e928f7041ff837b4b4	Arm MIT / musl MIT
+libc.a(fabsf.lo)	fabsf	musl/src/math/x86_64/fabsf.c	dfcb0d221b645ad4c16fb78a5e5e4727ed14bd59aa647ba2984fbe7e76988dfd	musl MIT
+libc.a(fabsl.lo)	fabsl	musl/src/math/x86_64/fabsl.c	0e7952c531008b7a4f26b68eb51557a89f3d107ec1aba88e3e328915ad507745	musl MIT
+libc.a(fclose.lo)	fclose	musl/src/stdio/fclose.c	e6988cb0307c03aedfd2748bbdb5a1d734df728e1db8fbb248a9ff6be1b27b98	musl MIT
+libc.a(ferror.lo)	ferror	musl/src/stdio/ferror.c	4c4c9ac34014d847c325823b7d2f0b2dd66e46fff3ec17e42d4d88043f88f322	musl MIT
+libc.a(fflush.lo)	fflush	musl/src/stdio/fflush.c	856ac1841cdeeeb3df3f47bfbea5fae0746b5c9ac67d9113588f8d1375f6eb55	musl MIT
+libc.a(fileno.lo)	fileno	musl/src/stdio/fileno.c	239efa861cffcc71a4d11691a8b7e367905ffca70e310180ece1db20d20203ff	musl MIT
+libc.a(floatscan.lo)	__floatscan	musl/src/internal/floatscan.c	13a007ee0be8682efa12c80e088a1758a425d8be1842980609f20c0f9d6d9ad5	musl MIT
+libc.a(floor.lo)	floor	musl/src/math/floor.c	b9ccb9363719a84be218d60c56717f4fb0234e170c305e36ce21c30e1f42f8e1	musl MIT
+libc.a(floorf.lo)	floorf	musl/src/math/floorf.c	55a62f12a4bcd151ca3a82e9ec98b1744c15017f1b6cdea56b33220ffdb166f3	musl MIT
+libc.a(fmodf.lo)	fmodf	musl/src/math/fmodf.c	eecc1cf499f143181880a33a95f1614be323aca704815a7b57d4969a7cacc2d4	musl MIT
+libc.a(fmodl.lo)	fmodl	musl/src/math/x86_64/fmodl.c	8e833e85a537369f5bfd718052bd3b37fed1fb7c74cba05e21b51a3893ae8b9d	musl MIT
+libc.a(fopen.lo)	fopen	musl/src/stdio/fopen.c	acc229d7ab6b99808b59615a860dcb023058737ed757aa74672c45cdafdef34e	musl MIT
+libc.a(fprintf.lo)	fprintf	musl/src/stdio/fprintf.c	5ffb5e485efbcaf6f6918375b08f0fc1592ade56dc6df620c99e471624f32877	musl MIT
+libc.a(fputc.lo)	fputc	musl/src/stdio/fputc.c	3f8178bfae26f9b6dec69cd13997a6316d43840db5e956eb4fadc0e74fb7a240	musl MIT
+libc.a(fputs.lo)	fputs	musl/src/stdio/fputs.c	accd1554f54b5be4537ceda6be283b021e381370b7efa10105b288ed74521886	musl MIT
+libc.a(fread.lo)	fread	musl/src/stdio/fread.c	d690a3072af0dd833d3cf94569ec0f8ac295b95deb1bfaeb80ca4e693d9c24cc	musl MIT
+libc.a(free.lo)	__libc_free	musl/src/malloc/mallocng/free.c	c8c06d9847b3cfce57fd1067e8c886370bdfb81c0d198573871721b20a7e817b	musl MIT
+libc.a(free.lo)	free	musl/src/malloc/free.c	c236260612a87f37a444fb91beac28ef742149e94dc657940b03187db226ff69	musl MIT
+libc.a(frexpf.lo)	frexpf	musl/src/math/frexpf.c	508dff44e12172d6f43002c8cddedcbaa0e327a9dcf16bfcaebdfda76a4696bc	musl MIT
+libc.a(frexpl.lo)	frexpl	musl/src/math/frexpl.c	69d438311e12c803275c68d12c541e255ed393fa8e7af3e6d1a6559ac198ac7e	musl MIT
+libc.a(fstat.lo)	fstat	musl/src/stat/fstat.c	1cacf94233df48ff4cbddb4050704ed91f07f7148fa333ae062161a2784a76b6	musl MIT
+libc.a(fstatat.lo)	__fstatat	musl/src/stat/fstatat.c	735486ee5c43ee405bc1d0b713d676ac66ef681572e2d93440c8125534df8fc3	musl MIT
+libc.a(fwrite.lo)	fwrite	musl/src/stdio/fwrite.c	91b1cbf23660e909dfe788f1c7cc46e19a937342dbaa357eda1946d2daf5c9c8	musl MIT
+libc.a(intscan.lo)	__intscan	musl/src/internal/intscan.c	ed96c758c94666f2557059bd8fca26db8340b9e6b417852f1599e7c30f67deca	musl MIT
+libc.a(isalnum.lo)	isalnum	musl/src/ctype/isalnum.c	2c82aaca8d3037dd57d432896d9b3771874230c763bbb1a790f216e2577bd8bf	musl MIT
+libc.a(libc.lo)	__progname_full	musl/src/internal/libc.c	d711bafee2e0ae88769f30835909455c50f16d039b73c6768f76da6ecb9395b0	musl MIT
+libc.a(lite_malloc.lo)	malloc	musl/src/malloc/lite_malloc.c	7ee902268de1c1d3542d61ead38ca56c002630a2890f150f5959edee8f8506d9	musl MIT
+libc.a(log10f.lo)	log10f	musl/src/math/log10f.c	b8de5c0f14be2c622eca1cb33e80e5b131576c7c229aeffb8ea9f1d61555f6b9	Sun math permission / musl MIT
+libc.a(logf.lo)	logf	musl/src/math/logf.c	eecf8e5dd0afd5f64f938ccae07c85b0a8e82919f5d4269936a3b8493fb64e47	Arm MIT / musl MIT
+libc.a(logf_data.lo)	__logf_data	musl/src/math/logf_data.c	60b08342fcef877b393a76fc36d92c576d6340ce153459aad03aad3d4716f9b5	Arm MIT / musl MIT
+libc.a(longjmp.lo)	longjmp	musl/src/setjmp/x86_64/longjmp.s	c505c42f1a48b1150f9b8ef5f8f13b224c65ee1a7c0765354dbdf66d9eb177e6	Nicholas J. Kain MIT / musl MIT
+libc.a(lseek.lo)	__lseek	musl/src/unistd/lseek.c	aa3e90b93e192921f7ef455e60ab9e9f68677978ab0c9617912af3cb19578771	musl MIT
+libc.a(malloc.lo)	__malloc_lock	musl/src/malloc/mallocng/malloc.c	ea50e97cccc60331d7306f6226949d2af94797ce2d39d474d226aa53cfb830d3	musl MIT
+libc.a(memchr.lo)	memchr	musl/src/string/memchr.c	9c641c12fbcc6acd2cc18f6d969d9ccdcf11b27fdfb1f47b8804206bbef05581	musl MIT
+libc.a(memcmp.lo)	memcmp	musl/src/string/memcmp.c	826b1b5e84d3c0fb68be827c051f6dc0d67da17ee3a444e94be0e5360586916f	musl MIT
+libc.a(memcpy.lo)	memcpy	musl/src/string/x86_64/memcpy.s	790bdd75f7736c83ed7a21f8813b20454ead1ccfc49e806a88692d2a471024eb	musl MIT
+libc.a(memmove.lo)	memmove	musl/src/string/x86_64/memmove.s	d954e18e94bf276f8117e3bf5d67089018ed20fce837c8f8ebb5bda2d18a8373	musl MIT
+libc.a(memrchr.lo)	__memrchr	musl/src/string/memrchr.c	3926a6c6ef783c440c65f762a1693cc83a53035abfe80059586b7bc7b1e8a97f	musl MIT
+libc.a(memset.lo)	memset	musl/src/string/x86_64/memset.s	aa843bcfb5b75e232df8d26dab6e5cec4f7123b33bebe655ce957f95f839f2e1	musl MIT
+libc.a(mkostemps.lo)	__mkostemps	musl/src/temp/mkostemps.c	cb459a4daab2956b14c4d980077206b0cd5616d1b46e61c9b3f17d6fee637e7d	musl MIT
+libc.a(mkstemp.lo)	mkstemp	musl/src/temp/mkstemp.c	1b60a1f2ead92823cb080a3d38d98e7758248095501e2c6405b07723bdc78e21	musl MIT
+libc.a(mmap.lo)	__mmap	musl/src/mman/mmap.c	f0acee38db856ed16a9dd647af69b8dce22cc950b38a1e65f16fa51c336ba37b	musl MIT
+libc.a(mprotect.lo)	mprotect	musl/src/mman/mprotect.c	6086bef900c10b86151f427c007329a6ca843dbd466f19fab432a13dfc4c1b58	musl MIT
+libc.a(mremap.lo)	__mremap	musl/src/mman/mremap.c	efdc69408cbf46c000089e482ad31be1ac65a95b3ecebb4a891d425b5712ae23	musl MIT
+libc.a(munmap.lo)	munmap	musl/src/mman/munmap.c	a5aaf66e9bd5444866791fa0175c85a7357719812495a67f20802a12a7880018	musl MIT
+libc.a(ofl.lo)	__ofl_lock	musl/src/stdio/ofl.c	0cc470e24f70349bc897db361266a6f0b59f64d29e1ccba5ff770e603242deb3	musl MIT
+libc.a(ofl_add.lo)	__ofl_add	musl/src/stdio/ofl_add.c	9ff596e40eefcd69205be5358e44d9c4e257f5484d9adcc63b67fa3b6f3e2e81	musl MIT
+libc.a(open.lo)	open	musl/src/fcntl/open.c	ada3215946a79da13834950cdacab667c0bffdbb6bd7fbbb348bd0bf82fe2c88	musl MIT
+libc.a(perror.lo)	perror	musl/src/stdio/perror.c	68870526f79a3638463309891a006acf6e84303c615ed5eeca1b35179eaab096	musl MIT
+libc.a(powf.lo)	powf	musl/src/math/powf.c	74069b3a380cf954361e0243b38de2094ae680e2ecfb3e50af61ab576f13babf	Arm MIT / musl MIT
+libc.a(powf_data.lo)	__powf_log2_data	musl/src/math/powf_data.c	136f491b0f904842b926784134d0adba7a9103d2ce8a226276dd6e9260457398	Arm MIT / musl MIT
+libc.a(procfdname.lo)	__procfdname	musl/src/internal/procfdname.c	87152d06fc7821873c5be9584dfa2180eba472ca195e1a77519825969688fc78	musl MIT
+libc.a(qsort.lo)	__qsort_r	musl/src/stdlib/qsort.c	9b559c6be71b6bc3514a10bb95fcc7147015ca953e815c11aab002cc0c332ecb	Valentin Ochs MIT / musl MIT
+libc.a(qsort_nr.lo)	qsort	musl/src/stdlib/qsort_nr.c	ba6ce7460e7b4b22d70c8d7acab2bdb5d3916f428d50b42bb29e4da5eec484d9	musl MIT
+libc.a(realloc.lo)	__libc_realloc	musl/src/malloc/mallocng/realloc.c	b8ef6d11c48a1c188b8ba888b6d857c46f151f615612c014a2195944fbcbc858	musl MIT
+libc.a(realloc.lo)	realloc	musl/src/malloc/realloc.c	a633ebe5dfe39273c7b160363be6a34636e8fe02818403c0b2fab80a9f5e9366	musl MIT
+libc.a(rename.lo)	rename	musl/src/stdio/rename.c	48087ba007f7736aef77a0382a30a7e059a29384be100d2fd8906cd95721d067	musl MIT
+libc.a(replaced.lo)	__malloc_replaced	musl/src/malloc/replaced.c	e4c5e946902653fe931b7869bba9ea4cd196928a6c5ab8e3e00f259351f01fc5	musl MIT
+libc.a(roundf.lo)	roundf	musl/src/math/roundf.c	3f8cc14771a866a06184a3d9d654f63de9a077316a4905aae19884cc9b292d2e	musl MIT
+libc.a(scalbn.lo)	scalbn	musl/src/math/scalbn.c	a2e766283ed30c2b30c71e01dbdabef58faf92cc9aa84a01c1ce1069b6625696	musl MIT
+libc.a(scalbnl.lo)	scalbnl	musl/src/math/scalbnl.c	f4da2cc8aa06122ce93867a80516abf3f4002abb9fdaf2da826c2c1986759345	musl MIT
+libc.a(setjmp.lo)	setjmp	musl/src/setjmp/x86_64/setjmp.s	7b74b13ad4bdacf019ff72dc55486119b6d8caa5ba1417f88d73d2b583223425	Nicholas J. Kain MIT / musl MIT
+libc.a(shgetc.lo)	__shlim	musl/src/internal/shgetc.c	0b076498bc7e64f0756692f431bf5d39ea3964a175b9eba4ce6cfe23d4c76dd2	musl MIT
+libc.a(sinf.lo)	sinf	musl/src/math/sinf.c	2583af55446f07da3225186c368a7aae5a0a0a0edab268967f4122b92e222b87	Sun math permission / musl MIT
+libc.a(snprintf.lo)	snprintf	musl/src/stdio/snprintf.c	be661cb258170863a1372b8e5998ef345bb8ef8e3f06d38a603dfda77eed4d4d	musl MIT
+libc.a(stat.lo)	stat	musl/src/stat/stat.c	64bb2371a4e7e97bfab49194d4715547149a4929e4327b5fbfcb6d4d7719917d	musl MIT
+libc.a(stderr.lo)	__stderr_FILE	musl/src/stdio/stderr.c	328cd28a186bec37f37df12aac17c68e08f6aa75bce3c08509b5982dbe66d14b	musl MIT
+libc.a(stdout.lo)	stdout	musl/src/stdio/stdout.c	b00b5913f6692417da978f38b4e505a6b1a0a05ff10de34e0b51de83546a1e74	musl MIT
+libc.a(stpcpy.lo)	__stpcpy	musl/src/string/stpcpy.c	05231b57f01b5d192d6ac50bf376e1adb987feda4ea79c22248b8bba3d64f04a	musl MIT
+libc.a(stpncpy.lo)	__stpncpy	musl/src/string/stpncpy.c	12f0e4fd1005104a6c1200af5b90e1694d75ad0fb2586305b560341be0ef6481	musl MIT
+libc.a(strcasecmp.lo)	strcasecmp	musl/src/string/strcasecmp.c	825849aa29c5844b47bc932041606189d9fee51fe17d78baaa4ae8e7c7257ed6	musl MIT
+libc.a(strchr.lo)	strchr	musl/src/string/strchr.c	629d401b95d07ddff9560eb5a9cfbda1652caaec273dc6a79013a56b1790af53	musl MIT
+libc.a(strchrnul.lo)	__strchrnul	musl/src/string/strchrnul.c	dbb7756732bb4241681ab2c8e0a1a7953ba5caf21851678ac9034a7f4a616c55	musl MIT
+libc.a(strcmp.lo)	strcmp	musl/src/string/strcmp.c	3e1793ea2dd358e5c884c4dd232083605d0f6775f7ebe19d03d64fe97068a78f	musl MIT
+libc.a(strcpy.lo)	strcpy	musl/src/string/strcpy.c	3785cd5bc3e08049617db754a3677f7485e5e7bc4a7901102af1604cee290b71	musl MIT
+libc.a(strcspn.lo)	strcspn	musl/src/string/strcspn.c	b66dc7ead73fadbae54dcf2d4a913bf13b5d05dc9ee49961994c2e185692868d	musl MIT
+libc.a(strerror.lo)	strerror	musl/src/errno/strerror.c	b8f04516efae18ed1d474523e0c019229a957c791012ffe9283a5e11315e2a8d	musl MIT
+libc.a(strlen.lo)	strlen	musl/src/string/strlen.c	cf9359c1bcee96df1f3a7ef0fb969339b7ed87b202d80dc7e7fcd6d1239b7484	musl MIT
+libc.a(strncasecmp.lo)	strncasecmp	musl/src/string/strncasecmp.c	eccc4ea3f7776772f6234eea193ccbf97040518372e317abe482c025639be195	musl MIT
+libc.a(strncmp.lo)	strncmp	musl/src/string/strncmp.c	df801c43304b27dcda67f219a7a3ca34a8fb06f4e63d21e8a6bcb36b03c3c012	musl MIT
+libc.a(strncpy.lo)	strncpy	musl/src/string/strncpy.c	88301f7a48004250e1833e9155c7d2fa607ffdddca3b1b1804774d93c82acb96	musl MIT
+libc.a(strnlen.lo)	strnlen	musl/src/string/strnlen.c	3a72ef5250b314ca0d8ff0fed2f6aa10c8b2b26605806c759faf0d1a9b835a9e	musl MIT
+libc.a(strpbrk.lo)	strpbrk	musl/src/string/strpbrk.c	4ad60f73e32e0b01b2829dbd734daaf59c7dcd190e1d14a6f4dc2159701c8dc7	musl MIT
+libc.a(strrchr.lo)	strrchr	musl/src/string/strrchr.c	a39143d07d79906d370d268bb7934a203918d7b7b54bae0a81da277a41bb9960	musl MIT
+libc.a(strstr.lo)	strstr	musl/src/string/strstr.c	11158e28318076b70bbaa40c04294b01d02cae475ff72385087c9b966aa14d44	musl MIT
+libc.a(strtod.lo)	strtof	musl/src/stdlib/strtod.c	4b1945084cb6bf53a6d5684ca3bfd0c824eab9cbdb2b2fdfc9811fb526dd67ab	musl MIT
+libc.a(strtol.lo)	strtol	musl/src/stdlib/strtol.c	2291cd02a25622bd31de831d7dfaff5c618ed7846b3123033a714188de78e61e	musl MIT
+libc.a(syscall_ret.lo)	__syscall_ret	musl/src/internal/syscall_ret.c	d7d4192a8265f4d5ade02b9666b9cb4e164a734c49fec3f5eca965e91404dd98	musl MIT
+libc.a(tanf.lo)	tanf	musl/src/math/tanf.c	38b39aaf03d33341e606b67b3743ee5fa436b7e8338af155994d4b794b366003	Sun math permission / musl MIT
+libc.a(tolower.lo)	tolower	musl/src/ctype/tolower.c	ecdd1dedb49853eab7a79381726c4bf3c70c08be6b8fc9b9ece270769355ff7a	musl MIT
+libc.a(toupper.lo)	toupper	musl/src/ctype/toupper.c	d63476d65fa366bd1e3fe2e0af1dd0b7b50327b8ade2e6c7820bbc1dc90c00da	musl MIT
+libc.a(truncf.lo)	truncf	musl/src/math/truncf.c	dd67c4d71894da6c93bc41ec6a141de45124d3d3f4d012bc95aac4fc792abccb	musl MIT
+libc.a(unlink.lo)	unlink	musl/src/unistd/unlink.c	0b8cee9833681811c2be980624f2a9e5bd8be6ee7884853acf36771b63ca6927	musl MIT
+libc.a(vdso.lo)	__vdsosym	musl/src/internal/vdso.c	1ff322ac4f6854aa55519530f1a0ce760781f5aceb30a3162d03805a870ac8a1	musl MIT
+libc.a(vfprintf.lo)	vfprintf	musl/src/stdio/vfprintf.c	5ae7748a197b3c334f2b6791f8613940f27d3bac6f27bcfa73706222fff4ffa8	musl MIT
+libc.a(vsnprintf.lo)	vsnprintf	musl/src/stdio/vsnprintf.c	999811bfd545bdd6f953b71893ad9b6075b1784d7debc53abda6f3d6129fb50b	musl MIT
+libc.a(wcrtomb.lo)	wcrtomb	musl/src/multibyte/wcrtomb.c	a8f5bfa624c88f1e3214bcd46d909fb9c5b172ac9b634fb32a101161ab680693	musl MIT
+libc.a(wctomb.lo)	wctomb	musl/src/multibyte/wctomb.c	046e38f206c7203d0b1295dcdcd3080e3b1c335ff2e1433f0626066a73e8befc	musl MIT
+liblogo_core.a(demons.c.o)	demons_frozen	CrispLogo/core/demons.c	1890305e34a75f581abbc9284aaef41d71c80876eac2ba9590030a2d0e85c115	Project MIT
+liblogo_core.a(error.c.o)	error_format	CrispLogo/core/error.c	f4885a44ce1d84ad70766d505a440e65041e4f949ceb9829121210c720668681	Project MIT
+liblogo_core.a(eval.c.o)	eval_init	CrispLogo/core/eval.c	cdfc4ec052162d7b56b3b6069fc55da9253ee26e5fab674e63a4b0bcb1992061	Project MIT
+liblogo_core.a(eval_expr.c.o)	eval_expression	CrispLogo/core/eval_expr.c	cec6473185a1c756abcc1f11c530b79e4cdd9aeb904d0c8c850d5456d7542952	Project MIT
+liblogo_core.a(eval_ops.c.o)	op_stack_is_empty	CrispLogo/core/eval_ops.c	9114c8f6b96a1c91e4c4c706bb531d8b20ed50c3ff056321c197daaf4bb89e03	Project MIT
+liblogo_core.a(eval_steps.c.o)	step_loop	CrispLogo/core/eval_steps.c	6a76a8855dfecff18f27f5a6b65ba103e4fb8ef48db2a18539e88a88b4aa880b	Project MIT
+liblogo_core.a(format.c.o)	format_buffer_init	CrispLogo/core/format.c	089747cb4147fe176940e12393d9a6aa2f502831707ef7578f04eea16da173dc	Project MIT
+liblogo_core.a(frame.c.o)	frame_stack_is_empty	CrispLogo/core/frame.c	d64c2673e24cfbac6197a65c11b82e5c0087d5e794e62b588c9ea03a123c2c7c	Project MIT
+liblogo_core.a(frame_arena.c.o)	arena_init	CrispLogo/core/frame_arena.c	808a417ae6a210ced342c9397d45aa51774a767c81c43663b7dc121509e8cfe6	Project MIT
+liblogo_core.a(frame_sync.c.o)	frame_sync_reset	CrispLogo/core/frame_sync.c	be460ea11e5b8be1a6bfb895281a910924da1bf5f1bb093a6ff40058aa3f9497	Project MIT
+liblogo_core.a(help.c.o)	help_contains_nocase	CrispLogo/core/help.c	3fcff4f8b2ef14ecd5de72a4835e781d40f9a8b37cd170c1647e3fbaad7f489b	Project MIT
+liblogo_core.a(help_data.c.o)	help_categories	generated/help_data.c	0dd8d6e64fbdcb97889db22d9ba8a0e13e7ad3e9d92c78ad50d9e941f10bf392	Project MIT
+liblogo_core.a(httpd.c.o)	httpd_maybe_poll	CrispLogo/core/httpd.c	8b86654a163ddbe60fffd87633faf95a10c5ce679890a6f91e5bb35d95f3d46e	Project MIT
+liblogo_core.a(lexer.c.o)	lexer_init	CrispLogo/core/lexer.c	64e2927e36dea5918dc43be867f0bf7cd3bd35109c7a7b84dad29234908887ef	Project MIT
+liblogo_core.a(memory.c.o)	mem_region_alloc	CrispLogo/core/memory.c	e261960a29061ff0b209ed6d4e770742e657712593fbd6a4187b2293734f2af2	Project MIT
+liblogo_core.a(notation.c.o)	notation_state_init	CrispLogo/core/notation.c	c091296c6431faf9dbc770edfafd2ddff8e2cd8031edf9be294f19d3951edb7c	Project MIT
+liblogo_core.a(parse_list.c.o)	parse_list_from_string	CrispLogo/core/parse_list.c	f48066e2378a7d2a46fc0c59e448fb85c574420a7e5ff4c25e8667a84d2dd2a3	Project MIT
+liblogo_core.a(phonemes.c.o)	phonemes_translate	CrispLogo/core/phonemes.c	2b9c46d36472a231c96b76c193d3523675c56da0fbca3e87840e6b9d9074edff	Project MIT / NRL Report 7948
+liblogo_core.a(primitives.c.o)	primitives_init	CrispLogo/core/primitives.c	788b40c047deb8ac349055da2f9b4bfd8d9c2cd0590ff9ad0ce43bab9deaebe9	Project MIT
+liblogo_core.a(primitives_arithmetic.c.o)	primitives_arithmetic_init	CrispLogo/core/primitives_arithmetic.c	b54c848f875eba5ce5e8c8f238c3831bc01777070e7bd14c0fd8a00b6c784d1e	Project MIT
+liblogo_core.a(primitives_bitwise.c.o)	primitives_bitwise_init	CrispLogo/core/primitives_bitwise.c	d4659b2bc3c079b0087e0d175c5c5e78195acac5a095215c98d5988860d28e23	Project MIT
+liblogo_core.a(primitives_conditionals.c.o)	primitives_conditionals_init	CrispLogo/core/primitives_conditionals.c	1eb80396df3d86e7f2e2601d1c5389a301b6b428dddce6b51be71ce4c90c4aa2	Project MIT
+liblogo_core.a(primitives_control_flow.c.o)	primitive_is_repeat	CrispLogo/core/primitives_control_flow.c	e079f7173573cf613e0102768f0b63f376f96c9b4ebbcab9bce39eacdd00e8a4	Project MIT
+liblogo_core.a(primitives_debug.c.o)	primitives_debug_init	CrispLogo/core/primitives_debug.c	16e0023aa04be533da6f5d002d314a979cae01a18ff63007fd7b79e5bd4c6698	Project MIT
+liblogo_core.a(primitives_debug_control.c.o)	primitives_debug_control_init	CrispLogo/core/primitives_debug_control.c	352e4c6dfb1e12a49e638b8174e3505218aafa19e332f156594b5e10a1121f04	Project MIT
+liblogo_core.a(primitives_editor.c.o)	primitives_editor_console_ready	CrispLogo/core/primitives_editor.c	71cbe9c72b8f58d0ff9929214fa18fbef4809f0a41db98c8172542562e7e8803	Project MIT
+liblogo_core.a(primitives_events.c.o)	primitives_events_init	CrispLogo/core/primitives_events.c	831d7e0910d2b392369352cb7eff0b4fcfee7f302fcbed2ad35351520c386f50	Project MIT
+liblogo_core.a(primitives_exceptions.c.o)	primitives_exceptions_init	CrispLogo/core/primitives_exceptions.c	3fcf0cefaae8acf199cbfa49e636875390a192aa20ba4078f2d7f8891c86e718	Project MIT
+liblogo_core.a(primitives_files.c.o)	primitives_files_init	CrispLogo/core/primitives_files.c	35574158a4c5056234847966a599773a277c41b33c4dcf69bb99db4372be4f59	Project MIT
+liblogo_core.a(primitives_files_directory.c.o)	primitives_files_directory_init	CrispLogo/core/primitives_files_directory.c	9e42bfe4b8e3f3ec21e59eae8b9e49b464292ab4edb0d4057cab823ae47d3c6d	Project MIT
+liblogo_core.a(primitives_files_load_save.c.o)	primitives_files_load_save_init	CrispLogo/core/primitives_files_load_save.c	c7970c1022e8b2ae26150a013da54142b554da31270d5e46fc106f2ca8c253cd	Project MIT
+liblogo_core.a(primitives_hardware.c.o)	primitives_hardware_init	CrispLogo/core/primitives_hardware.c	cda79d08cd4b598ce38604a113e074327a3a947add87a4058bfca19640c8d031	Project MIT
+liblogo_core.a(primitives_http.c.o)	primitives_http_init	CrispLogo/core/primitives_http.c	1502d949d029c6716c208f0fcdc92dfe26d25f53f3a0c3bebcdc098e1c80e891	Project MIT
+liblogo_core.a(primitives_httpd.c.o)	primitives_httpd_init	CrispLogo/core/primitives_httpd.c	ccd79b7b7916b15f1196e51434e2b0db1d1cc460c499bad0b3fec2a03271276a	Project MIT
+liblogo_core.a(primitives_json.c.o)	primitives_json_init	CrispLogo/core/primitives_json.c	04f01608c4b3a7ce6fd68fa48dc91584f98d5761fc03412b05649f99cafb8bb7	Project MIT
+liblogo_core.a(primitives_list_processing.c.o)	primitives_list_processing_init	CrispLogo/core/primitives_list_processing.c	a38c08b5efd5f58720895534077b82c53ff7f354cf26e01964d8b46cd3c44f2b	Project MIT
+liblogo_core.a(primitives_logical.c.o)	primitives_logical_init	CrispLogo/core/primitives_logical.c	2e96230fc7ccdb18053474bb992112b60b60b76c283e302c90eb0bd1ca8190d7	Project MIT
+liblogo_core.a(primitives_network.c.o)	primitives_network_init	CrispLogo/core/primitives_network.c	1ff118bbc6fe58f0bd7aac4b2791b4c2baa33b42830bc12267c84415b57e57bb	Project MIT
+liblogo_core.a(primitives_outside_world.c.o)	primitives_outside_world_init	CrispLogo/core/primitives_outside_world.c	b1ed616def384cf4d3df7451daeb17a5daf709a2ada49d15562ed4e121cd5019	Project MIT
+liblogo_core.a(primitives_procedures.c.o)	proc_validate_title	CrispLogo/core/primitives_procedures.c	7d993bd6703db40bcf3b735f5601f5e5dcc34c6ff25d1f2f70d403ece4f2c8c7	Project MIT
+liblogo_core.a(primitives_properties.c.o)	primitives_properties_init	CrispLogo/core/primitives_properties.c	2503281f7161e13e1b5209d1bfdba6fdbd78eafffec8d26b8c46dcb9f80ace6a	Project MIT
+liblogo_core.a(primitives_sound.c.o)	primitives_sound_init	CrispLogo/core/primitives_sound.c	8da4dc5bf38e1d4dc507ec6c06004add4118dfc223555c04b910f44cc045b15a	Project MIT
+liblogo_core.a(primitives_speech.c.o)	primitives_speech_init	CrispLogo/core/primitives_speech.c	9e823365eb38edf60889e7c51b6305147a6f444e5755c5992e68bf82cd749888	Project MIT
+liblogo_core.a(primitives_text.c.o)	primitives_text_init	CrispLogo/core/primitives_text.c	55eb4462208433bf1921a9d223fd4b30e1b8a1207ccac8a7c81010f176e96c42	Project MIT
+liblogo_core.a(primitives_time.c.o)	primitives_time_init	CrispLogo/core/primitives_time.c	2f1703201f3fc49c9123a8d5ff1032c9480120fdbb2b2da8b4077058e54beb02	Project MIT
+liblogo_core.a(primitives_turtle.c.o)	turtle_stop_motion	CrispLogo/core/primitives_turtle.c	f9281b4a717ec8caf74f459081bb119ce68a4fd9252272b22380658baef30813	Project MIT / Tailwind MIT
+liblogo_core.a(primitives_variables.c.o)	primitives_variables_init	CrispLogo/core/primitives_variables.c	c63deafe5e07797598972bd72c77479318afc5bf034c0368f9e983338b0a4253	Project MIT
+liblogo_core.a(primitives_wifi.c.o)	primitives_wifi_init	CrispLogo/core/primitives_wifi.c	5812cda85bcdb45157cb1a6ee7f069a36156ea5c17ddf2579e53d9c3246825cc	Project MIT
+liblogo_core.a(primitives_words_lists.c.o)	primitives_words_lists_init	CrispLogo/core/primitives_words_lists.c	cbfb51afc0337c038c1c4275730a865b73793547a84ed620e228d61d8a6c71cc	Project MIT
+liblogo_core.a(primitives_workspace.c.o)	primitives_workspace_init	CrispLogo/core/primitives_workspace.c	692d2b2e1511a0d4e9291965ef42420c84c2255b887f5a035a5de70b3289051f	Project MIT
+liblogo_core.a(procedures.c.o)	proc_clear_tail_call	CrispLogo/core/procedures.c	8fa21fdde263b6b380f9b2ce9182a1283505add8f3c2ea2278c09d0ca15fe90e	Project MIT
+liblogo_core.a(properties.c.o)	prop_put	CrispLogo/core/properties.c	a0964e435788ea65b5db8edd4b5a8feb113130ee12b9fc8bfb1ceb914e0b3eda	Project MIT
+liblogo_core.a(random.c.o)	logo_random_reset	CrispLogo/core/random.c	30226e051cfb8dcbaeeb6cbcc812eec3152f67bc5323dc94e2963589628e2a9d	Project MIT / PCG MIT
+liblogo_core.a(repl.c.o)	repl_line_starts_with_to	CrispLogo/core/repl.c	83e8d9aca6ee7ce24bfec870f212bb46b23502a9e82537a9fa2eff46d0514226	Project MIT
+liblogo_core.a(speech_synth.c.o)	speech_phoneme_from_name	CrispLogo/core/speech_synth.c	292664e0ada3abdfc9ed3685f1a2e8271aa7f71b6fe437c55b1ad930317cbd67	Project MIT
+liblogo_core.a(syntax_highlight.c.o)	syntax_highlight_text_depth	CrispLogo/core/syntax_highlight.c	aefcca54c78feda2f7eda6bb59ca49cac19fe7a18c644f99adaa69aced264ade	Project MIT
+liblogo_core.a(token_source.c.o)	token_source_init_lexer	CrispLogo/core/token_source.c	94073cdebfbf628c626bd03bc1b16234869f37c84d18277d321a7df17df0045e	Project MIT
+liblogo_core.a(value.c.o)	value_none	CrispLogo/core/value.c	a7685c8e116032408402097036e9c2285fbc3e6054dbac8ff638791b991fb980	Project MIT
+liblogo_core.a(variables.c.o)	var_declare_local	CrispLogo/core/variables.c	6e2ee369291d2e5f1a39bdb8bb71067388af9864931cb5e02390b88c31d38ae5	Project MIT
+liblogo_devices.a(console.c.o)	logo_console_has_editor	CrispLogo/devices/console.c	ef01ce4bf7daffbe88ee375b8490bbd39e851f85e21ef74d9bd4e561cce32d0c	Project MIT
+liblogo_devices.a(io.c.o)	logo_io_close_all	CrispLogo/devices/io.c	bb99c3d33c4300c9fabad9de8b47eadb864d0be9996ccae3f72952b7c66a4300	Project MIT
+liblogo_devices.a(stream.c.o)	logo_stream_init	CrispLogo/devices/stream.c	0d5dd8cc6d436a81ddc82b93d9968519315b260430f69d2d0337eb605674bebd	Project MIT

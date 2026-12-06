@@ -96,7 +96,7 @@ class BrowserPackageTests(unittest.TestCase):
                 selected.append(("JSMN-LICENSE.txt", "vendor/jsmn/LICENSE"))
             if "-DCRISPLIB_LOGO_INI=1" in runtime_receipt["flags"]:
                 selected.append(("INIH-LICENSE.txt", "vendor/inih/LICENSE.txt"))
-            if selected or {"-DCRISPLIB_LOGO_BCD_DECODE=1", "-DCRISPLIB_LOGO_Q8=1"}.intersection(runtime_receipt["flags"]):
+            if selected or {"-DCRISPLIB_LOGO_BCD_DECODE=1", "-DCRISPLIB_LOGO_Q8=1", "-DCRISPLIB_LOGO_GCD=1", "-DCRISPLIB_LOGO_HEX_ENCODE=1", "-DCRISPLIB_LOGO_POPCOUNT16=1", "-DCRISPLIB_LOGO_CRC8=1", "-DCRISPLIB_LOGO_BASE64=1", "-DCRISPLIB_LOGO_CALENDAR=1", "-DCRISPLIB_LOGO_BASE64_ENCODE=1"}.intersection(runtime_receipt["flags"]):
                 selected.append(("CRISPLIB-LICENSE.txt", "LICENSE"))
             for name, source in selected:
                 expected.add("licenses/" + name)
@@ -225,8 +225,22 @@ class BrowserPackageTests(unittest.TestCase):
             flag, source, notice = "-DCRISPLIB_LOGO_JSON=1", "vendor/jsmn/jsmn.h", "JSMN-LICENSE.txt"
         elif "-DCRISPLIB_LOGO_BCD_DECODE=1" in original["flags"]:
             flag, source, notice = "-DCRISPLIB_LOGO_BCD_DECODE=1", "c/core/bcd_decode.c", "CRISPLIB-LICENSE.txt"
+        elif "-DCRISPLIB_LOGO_GCD=1" in original["flags"]:
+            flag, source, notice = "-DCRISPLIB_LOGO_GCD=1", "c/core/gcd.c", "CRISPLIB-LICENSE.txt"
+        elif "-DCRISPLIB_LOGO_POPCOUNT16=1" in original["flags"]:
+            flag, source, notice = "-DCRISPLIB_LOGO_POPCOUNT16=1", "c/core/popcount16.c", "CRISPLIB-LICENSE.txt"
+        elif "-DCRISPLIB_LOGO_BASE64=1" in original["flags"]:
+            flag, source, notice = "-DCRISPLIB_LOGO_BASE64=1", "c/core/base64.c", "CRISPLIB-LICENSE.txt"
+        elif "-DCRISPLIB_LOGO_CRC8=1" in original["flags"]:
+            flag, source, notice = "-DCRISPLIB_LOGO_CRC8=1", "c/core/crc8.c", "CRISPLIB-LICENSE.txt"
+        elif "-DCRISPLIB_LOGO_CALENDAR=1" in original["flags"]:
+            flag, source, notice = "-DCRISPLIB_LOGO_CALENDAR=1", "c/core/calendar.c", "CRISPLIB-LICENSE.txt"
+        elif "-DCRISPLIB_LOGO_BASE64_ENCODE=1" in original["flags"]:
+            flag, source, notice = "-DCRISPLIB_LOGO_BASE64_ENCODE=1", "c/core/base64_encode.c", "CRISPLIB-LICENSE.txt"
         elif "-DCRISPLIB_LOGO_Q8=1" in original["flags"]:
             flag, source, notice = "-DCRISPLIB_LOGO_Q8=1", "c/core/q8.c", "CRISPLIB-LICENSE.txt"
+        elif "-DCRISPLIB_LOGO_HEX_ENCODE=1" in original["flags"]:
+            flag, source, notice = "-DCRISPLIB_LOGO_HEX_ENCODE=1", "c/core/hex_encode.c", "CRISPLIB-LICENSE.txt"
         else:
             original["notices"] = [{"path": "JSMN-LICENSE.txt", "size": 0, "sha256": "0" * 64}]
             self.write_member(package, path, json.dumps(original).encode())

@@ -49,6 +49,41 @@ const char *help_lookup(const char *name)
                "  Decodes a packed BCD byte with two decimal digits (0 through 99).\n"
                "  Numbers outside 0..255 and invalid digits report -1.\n";
 #endif
+#ifdef CRISPLIB_LOGO_GCD
+    if (strcasecmp(name, "crispgcd") == 0)
+        return "crispgcd :a :b\n"
+               "Greatest common divisor of two integers from 0 to 32767.\n"
+               "Two zeros report 0. Invalid numeric inputs report -1.\n";
+#endif
+#ifdef CRISPLIB_LOGO_HEX_ENCODE
+    if (strcasecmp(name, "clhexeput") == 0)
+        return "clhexeput :index :byte\n"
+               "Stage up to 63 bytes at consecutive indices. Zero starts a request.\n"
+               "Use index -1 and byte 0 for empty input. Success reports zero.\n";
+    if (strcasecmp(name, "clhexeread") == 0)
+        return "clhexeread :capacity :field\n"
+               "Read lowercase hex as ASCII. Field -1 gives the length.\n"
+               "If capacity is too small, retry after the -2 result.\n";
+#endif
+#ifdef CRISPLIB_LOGO_POPCOUNT16
+    if (strcasecmp(name, "clpopcount16") == 0)
+        return "clpopcount16 :high :low\n"
+               "Count the set bits in two integer bytes (0 through 255).\n"
+               "Invalid numeric inputs report -1.\n";
+#endif
+#ifdef CRISPLIB_LOGO_CRC8
+    if (strcasecmp(name, "crispcrc8") == 0)
+        return "crispcrc8 :state :octet\n"
+               "Update CRC-8/SMBUS with one byte. Start at zero.\n"
+               "Both inputs must be integers from 0 to 255.\n"
+               "Invalid numeric inputs report -1.\n";
+#endif
+#ifdef CRISPLIB_LOGO_CALENDAR
+    if (strcasecmp(name, "crispdaysinmonth") == 0)
+        return "crispdaysinmonth :year :month\n"
+               "Days in a Gregorian month. Use integer years 1..9999 and months 1..12.\n"
+               "An invalid numeric date reports 0.\n";
+#endif
     int lo = 0;
     int hi = help_entry_count - 1;
 

@@ -106,8 +106,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--emcc", default=os.environ.get("EMCC", "emcc"))
     parser.add_argument("--output", type=Path, default=ROOT / "web/runtime")
+    parser.add_argument("--with-crisplib-popcount16", action="store_true",
+                        help="compile the 16-bit population counter under core/crisplib")
+    parser.add_argument("--with-crisplib-crc8", action="store_true",
+                        help="compile the CrispLib CRC-8/SMBUS byte reporter under core/crisplib")
+    parser.add_argument("--with-crisplib-calendar", action="store_true",
+                        help="compile the Gregorian month reporter staged under core/crisplib")
     parser.add_argument("--with-crisplib-q8", action="store_true",
                         help="compile signed Q8.8 multiplication under core/crisplib")
+    parser.add_argument("--with-crisplib-hex-encode", action="store_true",
+                        help="compile bounded lowercase hex encoding under core/crisplib")
+    parser.add_argument("--with-crisplib-base64", action="store_true",
+                        help="compile bounded Base64 decoding under core/crisplib")
+    parser.add_argument("--with-crisplib-base64-encode", action="store_true",
+                        help="compile bounded Base64 encoding under core/crisplib")
     parser.add_argument("--with-crisplib-ini", action="store_true",
                         help="compile the bounded inih reader staged under core/crisplib")
     parser.add_argument("--with-crisplib-json", action="store_true",
@@ -124,6 +136,8 @@ def main():
                         help="compile the reviewed indexed search under core/crisplib")
     parser.add_argument("--with-crisplib-crc16", action="store_true",
                         help="compile the reviewed CrispLib sources staged under core/crisplib")
+    parser.add_argument("--with-crisplib-gcd", action="store_true",
+                        help="compile crispgcd from the SDK sources staged under core/crisplib")
     parser.add_argument("--work-dir", type=Path,
                         help="Keep linker map and symbol map in this build-only directory.")
     args = parser.parse_args()
@@ -162,9 +176,26 @@ def main():
         feature_flags.append("-DCRISPLIB_LOGO_SORT=1")
         if "-Icore/crisplib/include" not in feature_flags:
             feature_flags.append("-Icore/crisplib/include")
+    if args.with_crisplib_popcount16:
+        sources.extend(("core/crisplib/bindings/logo/popcount16-interpreter.c", "core/crisplib/c/core/popcount16.c"))
+        feature_flags.append("-DCRISPLIB_LOGO_POPCOUNT16=1")
+        if "-Icore/crisplib/include" not in feature_flags:
+            feature_flags.append("-Icore/crisplib/include")
+    if args.with_crisplib_crc8:
+        sources.extend(("core/crisplib/bindings/logo/crc8-interpreter.c", "core/crisplib/c/core/crc8.c"))
+        feature_flags.extend(("-DCRISPLIB_LOGO_CRC8=1", "-Icore/crisplib", "-Icore/crisplib/include"))
     if args.with_crisplib_q8:
         sources.extend(("core/crisplib/bindings/logo/q8-interpreter.c", "core/crisplib/c/core/q8.c"))
         feature_flags.extend(("-DCRISPLIB_LOGO_Q8=1", "-Icore/crisplib", "-Icore/crisplib/include"))
+    if args.with_crisplib_hex_encode:
+        sources.extend(("core/crisplib/bindings/logo/hex_encode-interpreter.c", "core/crisplib/c/core/hex_encode.c"))
+        feature_flags.extend(("-DCRISPLIB_LOGO_HEX_ENCODE=1", "-Icore/crisplib", "-Icore/crisplib/include"))
+    if args.with_crisplib_base64:
+        sources.extend(("core/crisplib/bindings/logo/base64-interpreter.c", "core/crisplib/c/core/base64.c"))
+        feature_flags.extend(("-DCRISPLIB_LOGO_BASE64=1", "-Icore/crisplib", "-Icore/crisplib/include"))
+    if args.with_crisplib_base64_encode:
+        sources.extend(("core/crisplib/bindings/logo/base64_encode-interpreter.c", "core/crisplib/c/core/base64_encode.c"))
+        feature_flags.extend(("-DCRISPLIB_LOGO_BASE64_ENCODE=1", "-Icore/crisplib", "-Icore/crisplib/include"))
     if args.with_crisplib_ini:
         sources.extend(("core/crisplib/bindings/logo/ini-interpreter.c", "core/crisplib/c/core/ini.c"))
         feature_flags.extend(("-DCRISPLIB_LOGO_INI=1", "-Icore/crisplib", "-Icore/crisplib/include"))
@@ -184,6 +215,17 @@ def main():
     if args.with_crisplib_prng:
         sources.extend(("core/crisplib/prng-interpreter.c", "core/crisplib/prng.c"))
         feature_flags.append("-DCRISPLIB_LOGO_PRNG=1")
+        if "-Icore/crisplib/include" not in feature_flags:
+            feature_flags.append("-Icore/crisplib/include")
+    if args.with_crisplib_gcd:
+        sources.extend(("core/crisplib/bindings/logo/gcd-interpreter.c", "core/crisplib/c/core/gcd.c"))
+        feature_flags.append("-DCRISPLIB_LOGO_GCD=1")
+        if "-Icore/crisplib/include" not in feature_flags:
+            feature_flags.append("-Icore/crisplib/include")
+    if args.with_crisplib_calendar:
+        sources.extend(("core/crisplib/bindings/logo/calendar-interpreter.c",
+                        "core/crisplib/c/core/calendar.c"))
+        feature_flags.append("-DCRISPLIB_LOGO_CALENDAR=1")
         if "-Icore/crisplib/include" not in feature_flags:
             feature_flags.append("-Icore/crisplib/include")
     if not sources or len(set(sources)) != len(sources):
@@ -217,7 +259,7 @@ def main():
         notice_files.append(("vendor/jsmn/LICENSE", "JSMN-LICENSE.txt"))
     if args.with_crisplib_ini:
         notice_files.append(("vendor/inih/LICENSE.txt", "INIH-LICENSE.txt"))
-    if args.with_crisplib_bcd_decode or args.with_crisplib_q8 or notice_files:
+    if args.with_crisplib_bcd_decode or args.with_crisplib_popcount16 or args.with_crisplib_crc8 or args.with_crisplib_q8 or args.with_crisplib_gcd or args.with_crisplib_hex_encode or args.with_crisplib_base64 or args.with_crisplib_calendar or args.with_crisplib_base64_encode or notice_files:
         notice_files.append(("LICENSE", "CRISPLIB-LICENSE.txt"))
     for source, dest in notice_files:
         shutil.copyfile(regular(ROOT / "core/crisplib" / source), work / dest)
