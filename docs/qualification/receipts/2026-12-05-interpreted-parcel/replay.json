@@ -1,0 +1,99 @@
+{
+  "source_sha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+  "fixture_sha256": "80121b5afc3d28088638e4fed6c27ba6aa9e7a17f1561f5f425ce3e8169d9d14",
+  "runtimes": {
+    "qualified": {
+      "runtime_sha256": "9d35ed1329c60fe3f902d9ac333e21f4da0effb9618472ca6113ae0752371347",
+      "cases": [
+        {
+          "name": "balanced",
+          "stdout_bytes": 276,
+          "stdout_sha256": "341043e30dfb864f09f64acfa453fe1050f9b4deaa9269c84ee6db133e43d857",
+          "stderr_bytes": 0,
+          "exit_code": 0
+        },
+        {
+          "name": "uneven",
+          "stdout_bytes": 275,
+          "stdout_sha256": "580c44eb516dfefa21c6f083cda22bdc62c64fd50aacb0baa0fc255020a9f204",
+          "stderr_bytes": 0,
+          "exit_code": 0
+        },
+        {
+          "name": "invalid",
+          "stdout_bytes": 135,
+          "stdout_sha256": "1b244b77fe3f1b6abf1378997ccb93797b59ebaa4f99fbf93f522c0ce7e9d53f",
+          "stderr_bytes": 0,
+          "exit_code": 0
+        },
+        {
+          "name": "eof",
+          "stdout_bytes": 106,
+          "stdout_sha256": "a5d2e995683f14c9b6778cbdddefe75e5e3b0214ee9acd4bd3f2851da9049e54",
+          "stderr_bytes": 0,
+          "exit_code": 0
+        }
+      ],
+      "source_revision": "b0ebf8ade54665fcd9b4d14275eba2c3fdcff0c4"
+    },
+    "main": {
+      "runtime_sha256": "3e1b1ed5e870e5306fedef2ace871d258ed22a065cede71573a7d90124007174",
+      "cases": [
+        {
+          "name": "balanced",
+          "stdout_bytes": 276,
+          "stdout_sha256": "341043e30dfb864f09f64acfa453fe1050f9b4deaa9269c84ee6db133e43d857",
+          "stderr_bytes": 0,
+          "exit_code": 0
+        },
+        {
+          "name": "uneven",
+          "stdout_bytes": 275,
+          "stdout_sha256": "580c44eb516dfefa21c6f083cda22bdc62c64fd50aacb0baa0fc255020a9f204",
+          "stderr_bytes": 0,
+          "exit_code": 0
+        },
+        {
+          "name": "invalid",
+          "stdout_bytes": 135,
+          "stdout_sha256": "1b244b77fe3f1b6abf1378997ccb93797b59ebaa4f99fbf93f522c0ce7e9d53f",
+          "stderr_bytes": 0,
+          "exit_code": 0
+        },
+        {
+          "name": "eof",
+          "stdout_bytes": 106,
+          "stdout_sha256": "a5d2e995683f14c9b6778cbdddefe75e5e3b0214ee9acd4bd3f2851da9049e54",
+          "stderr_bytes": 0,
+          "exit_code": 0
+        }
+      ],
+      "source_revision": "c9e996c8bcead7f13db3012e3ccb35320c9dcf24"
+    }
+  },
+  "bundle_sha256": "2ff065a17187b5de80d56e05f59660ecddeda15ea49e11de9442292b4093851b",
+  "relocated_launcher": {
+    "case": "parcel-live-crlf",
+    "exchanges": [
+      {
+        "prompt": "Parcel weight 2 Choose blue or gold.\n",
+        "reply": "bLuE\r\n"
+      },
+      {
+        "prompt": "Parcel weight 3 Choose blue or gold.\n",
+        "reply": "gold\r\n"
+      },
+      {
+        "prompt": "Parcel weight 4 Choose blue or gold.\n",
+        "reply": "gold\r\n"
+      },
+      {
+        "prompt": "Parcel weight 5 Choose blue or gold.\n",
+        "reply": "BLUE\r\n"
+      }
+    ],
+    "status": 0,
+    "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n",
+    "stderr": ""
+  }
+}
