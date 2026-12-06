@@ -4,6 +4,8 @@ CrispLogo is a portable Logo interpreter and compiler derived from [Blair Leduc�
 
 This fork lives at **`CrispStrobe/CrispLogo`**. Its interpreter is `logo` and its compiler is `logoc`. The language follows the Pico Logo dialect, modeled on Apple Logo II. The [Pico Logo Reference](reference/Pico_Logo_Reference.md) documents the interpreter’s commands. Each compiler target supports a defined subset.
 
+To count set bits in two bytes with `clpopcount16 high low`, see [the CrispLib reporter and build example](docs/CRISPLIB-POPCOUNT16.md).
+
 ## Draw in a browser
 
 [Download the browser interpreter](https://raw.githubusercontent.com/CrispStrobe/pico-logo/f5fa0f97c2a985d1ff8194f12e88bf17c5a650b4/docs/qualification/receipts/2026-12-04-distribution/pico-logo-browser.tar.gz). Extract it and start a local server from the directory containing the download.
@@ -42,6 +44,8 @@ cmake --build --preset=host --target logo logoc
 
 The expression prints `42`. The example file prints `Hello from Pico Logo`. Run `./build-host/logo` on its own for the interactive prompt. The native CLI is text-only. File and batch runs send uncaught errors to stderr and return a nonzero exit status. Applications embedding the C11 interpreter can use `logo_session` for input, output, cancellation and optional turtle callbacks. [CLI guide](docs/HOST-CLI.md) · [Embedding guide](docs/HOST-SESSIONS.md)
 
+The optional CrispLib calendar reporter gives the length of a Gregorian month. For example, `print crispdaysinmonth 2000 2` prints `29`. [Build and language guide](docs/CRISPLIB-CALENDAR.md)
+
 ## Compile a Logo program
 
 Compile the same hello file and run it as a native executable.
@@ -64,6 +68,8 @@ To play the compiled Parcel game in a browser, open the local terminal and enter
 each shelf choice when its parcel weight appears. The same terminal can run
 other compiled console Wasm applications from disk. [Build Parcel and start the terminal](docs/LOGO-COMPILER.md#play-parcel-with-live-keyboard-input)
 
+For a shared arithmetic example, enable the [CrispLib greatest common divisor reporter](docs/CRISPLIB-GCD.md). The same Logo source runs in the interpreter and compiles to C99 or compact C89.
+
 ## Use a PicoCalc
 
 The firmware interpreter runs on a PicoCalc fitted with a Raspberry Pi Pico 2, Raspberry Pi Pico 2 W or Pimoroni Pico Plus 2 W. From the board prompt you can edit procedures, draw with up to eight turtles, play sound and save your work. The wireless boards also support network commands.
@@ -77,3 +83,27 @@ To install the fork on a device, follow the [firmware build instructions](CONTRI
 - Blair Leduc created Pico Logo. CrispStrobe maintains this portable fork. The [MIT license](LICENSE) carries the upstream copyright and permission notice. Native, browser and board builds have additional component notices, including those for the wireless firmware. See the [runtime and board dependency inventory](docs/EXAMPLE-PROVENANCE.md#runtime-and-board-dependencies).
 
 Raspberry Pi is a trademark of Raspberry Pi Ltd.
+
+The optional [CrispLib hexadecimal encoder](docs/CRISPLIB-HEX-ENCODE.md) exposes
+`clhexeput` and `clhexeread` in the interpreter, browser worker and compiled Logo.
+
+### Bounded Base64 encoding
+
+Configure the host with `CRISPLIB_BASE64_ENCODE_ROOT` or select `--with-crisplib-base64-encode` for the browser build. The interpreter and C99/C89 compilers expose `clb64eput index byte` and `clb64eread capacity field`. Link generated programs with `c/core/base64_encode.c` and include the CrispLib root and its `include` directory.
+
+Stage 0–93 binary bytes in order. Index zero starts a new request. Use `clb64eput (0 - 1) 0` for empty input. Capacities run from 0 to 124. Field −1 returns the encoded length, and a zero-based field returns an ASCII code. A short capacity returns −2 and permits a retry. For example, `clb64eput 0 255` yields the four output bytes 47, 119, 61, 61 (`/w==`). An enabled decoder has its own buffer, so the program can pass those bytes to it directly.
+
+### Bounded Base64 decoding
+
+Set `CRISPLIB_BASE64_ROOT` to a matching CrispLib checkout when configuring the host CMake build. This enables `clb64put index byte` and `clb64read capacity field` in the interpreter and the C99/C89 compilers. Link generated programs with CrispLib's `c/core/base64.c`, with the SDK root and its `include` directory on the include path. The browser build accepts `--with-crisplib-base64` when the reviewed sources are installed under `core/crisplib`.
+
+Stage up to 124 ASCII codes at consecutive indices from zero. Read field −1 for the output length or a zero-based index for a decoded byte. A capacity of 0 through 93 is valid. Index zero starts a new input, and `clb64put (0 - 1) 0` starts an empty one. Each program begins with an empty buffer. For example, staging the four codes 81, 81, 61, 61 (`QQ==`) makes `clb64read 1 0` report 65. The [CrispLib guide](https://github.com/CrispStrobe/CrispLib/blob/work/base64-consumers/docs/base64-basic-logo.md) describes return codes and includes runnable programs for both languages.
+
+### CRC-8/SMBUS
+
+`crispcrc8 state octet` updates an eight-bit checksum with one byte.
+Initialize the state to zero and pass the result into the next call. For
+example, `print crispcrc8 0 65` prints 192 for the ASCII letter A. The
+host interpreter, both C compiler profiles and the optional browser
+runtime support this reporter. See the [build instructions and complete
+check string](docs/LOGO-COMPILER.md#crc-8smbus).
