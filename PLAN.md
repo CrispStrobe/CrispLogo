@@ -5,12 +5,8 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 ## Work in review
 
 - [ ] **CL11.6 · Live terminal.** Land [#67](https://github.com/CrispStrobe/CrispLogo/pull/67) after its applicable checks pass. On the integrated revision, verify a typed Parcel reply, Stop during a pending read, and EOF on a fresh run.
-- [ ] **CrispLib bindings.** Land the [six-reporter integration #49](https://github.com/CrispStrobe/CrispLogo/pull/49) and [integer square root #72](https://github.com/CrispStrobe/CrispLogo/pull/72) against their pinned suppliers. Verify each reporter in the host interpreter, browser package and both C compiler profiles.
-- [ ] **CL00.1 · Linux compiler package.** Review the two independent builds, relocated Hello compile and extra-file rejection in [#69](https://github.com/CrispStrobe/CrispLogo/pull/69).
-- [ ] **CL08/CL11 · Archived startup.** Replay the unchanged startup helpers and eleven-source compiler audit in [#70](https://github.com/CrispStrobe/CrispLogo/pull/70).
-- [ ] **CL11.2 · Intel macOS and Windows ARM64.** Verify the native results for each runner in [#71](https://github.com/CrispStrobe/CrispLogo/pull/71).
-- [ ] **CL09 · Interpreted Parcel bundle.** Verify the relocated, editable application against its pinned Linux runtime in [#73](https://github.com/CrispStrobe/CrispLogo/pull/73).
-- [ ] **CL06 · Linux SDL host.** Review the X11 replay of the relocated interpreter, including square pixels, typed input, F5 and busy quit, in [#74](https://github.com/CrispStrobe/CrispLogo/pull/74). [Build and replay](docs/LINUX-SDL.md)
+- [ ] **CL06 · Linux SDL host.** Land [#74](https://github.com/CrispStrobe/CrispLogo/pull/74) after the relocated graphics window passes the square, keyboard input, restart and quit checks. [Build and replay](docs/LINUX-SDL.md)
+- [ ] **CrispLib bindings.** Land the [open integration PRs](https://github.com/CrispStrobe/CrispLogo/pulls?q=is%3Apr+is%3Aopen+head%3Awork%2F) against their pinned suppliers. Verify each reporter in the host interpreter, browser package and both C compiler profiles.
 
 ## Next in Brickwright
 
@@ -19,7 +15,9 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 
 ## Next in this fork
 
-- [ ] **CL08/CL11 · Extend example coverage by one more program.** Start from the [startup audit in #70](https://github.com/CrispStrobe/CrispLogo/pull/70). Select a different rejected source, reduce its first failure to a fixture, compare the unchanged program with the interpreter, then rerun the [eleven-source audit](scripts/audit_compiler_examples.py).
+- [ ] **CL00.1 · Package Linux x86-64 `logoc`.** Adapt the [compact application packaging script](scripts/qualify_compact_musl.py) to the compiler. Match linked inputs to notices, reproduce the archive twice and compile Hello after relocation. Verify the package check rejects an extra file. [Distribution criteria](docs/COMPILER-TARGETS.md#desktop-and-distribution)
+- [ ] **CL08/CL11 · Extend example coverage by one program.** Run the [compiler audit](scripts/audit_compiler_examples.py), select one rejected source from the reviewed archive and reduce its first failure to a fixture. Match interpreter output or drawing for the unchanged program and rerun the eleven-source audit. [Language contract](docs/LOGO-COMPILER.md)
+- [ ] **CL11.2 · Qualify Intel macOS and Windows ARM64 independently.** On each native runner, build `logoc`, regenerate the four reference applications, compare C output and run both sets. Record the ABI, failure location and preservation of existing output. [Desktop replay criteria](docs/COMPILER-TARGETS.md#desktop-and-distribution)
 
 ## Tasks with prerequisites
 
