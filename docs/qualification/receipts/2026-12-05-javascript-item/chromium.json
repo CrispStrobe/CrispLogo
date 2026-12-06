@@ -1,0 +1,41 @@
+{
+  "engine": "chromium",
+  "version": "151.0.7922.34",
+  "policy": "default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'",
+  "moduleSHA256": {
+    "hello": "4c6a320a95df5a482cafe3822b71620bf3d5c21d756106bfa1fc6110cbfc315a",
+    "square": "32575989a8a335c0a89d60863896553e2163c82a7102fdaf8b51e7fb98b7cad6",
+    "semantics": "d3926f8321869b26fa7883268ddb56a3294d88e921c9ba82663c963466ce20ab",
+    "predicates": "b92f6094442cc89a7810d5c5b5206e2171a32e8bef983d09a16ae0cde867e636",
+    "item": "f60d7de268b291c93dea6f2a67a19acaa1dd6e05f20415fd4e53f345b6a29802",
+    "item-failure": "8fee54adcd735b5ef4582f00adc412284369c248aeb2d668830e5112700b62d4",
+    "squares": "62d737cef15f2a296f1088f575ef931ae6e07a7fe685ceaa5ce8061672e3a8dc",
+    "failure": "c8743f44defd7201c4f51b57a3b4512396c90bee656a00389814dab62c38544c",
+    "occupied": "392b866d716cc77cc6fe930ed2b436b0daf54b2b251f768022339fbc287d997f"
+  },
+  "archivedExamples": {
+    "hello": "Hello from Pico Logo\n",
+    "square": "Square complete\n",
+    "squareSegments": 4
+  },
+  "predicates": "3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n",
+  "item": "2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n",
+  "itemDiagnostic": {
+    "file": "item-failure.lgo",
+    "line": 2,
+    "column": 9,
+    "message": "Too few items in [] in probe"
+  },
+  "console": "5\n90\n0\n-1\n120\n9\n3\ndone\n",
+  "diagnostic": {
+    "file": "failure.lgo",
+    "line": 2,
+    "column": 9,
+    "message": "Can't divide by zero"
+  },
+  "turtleEvents": 26,
+  "segments": 7,
+  "stopped": "AbortError",
+  "staleDeliveries": 3,
+  "sameModuleDrawingReplays": 2
+}

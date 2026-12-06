@@ -1,0 +1,19 @@
+{
+  "version": "151.0.7922.34",
+  "records": {
+    "item": {
+      "bytes": 18303,
+      "sha256": "78e584383866b8d8a17c893fb47526cc594a33911d677fd4c2cfe3871a8b710c",
+      "stdout": "2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n"
+    },
+    "edited": {
+      "bytes": 18303,
+      "sha256": "bb285132ccbfeb4ecf8dc0c0d5da90a9830e586fe62569230b0dc541920b390b",
+      "stdout": "2\n003\nblue [gold]\n\nl\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n"
+    }
+  },
+  "nativeIdentical": true,
+  "wasmReads": 2,
+  "offlineExecutionsPerDownload": 2,
+  "externalRequestsWhileExecuting": 0
+}

@@ -92,6 +92,10 @@ jobs:
             runner: macos-15
             target: macos-arm64
             receipts: macos
+          - platform: Intel macOS
+            runner: macos-15-intel
+            target: macos-x86_64
+            receipts: macos-x86_64
           - platform: Linux ARM64
             runner: ubuntu-24.04-arm
             target: linux-arm64
@@ -102,6 +106,18 @@ jobs:
             receipts: windows-x64
             compiler: build-host/logoc.exe
             python: python
+            python_arch: x64
+            mingw_arch: x86_64
+            mingw_sha256: 171b298f46fa4b5653dc7b01cc5e709caca645991be8e1b0724466c4a282a1ac
+          - platform: Windows ARM64
+            runner: windows-11-arm
+            target: windows-arm64
+            receipts: windows-arm64
+            compiler: build-host/logoc.exe
+            python: python
+            python_arch: arm64
+            mingw_arch: aarch64
+            mingw_sha256: a71358c7302cfa55a7ec1b86c75ab3672d11c21399fc5d5fa039c0b335b090db
     runs-on: ${{ matrix.runner }}
     env:
       CC: clang
@@ -129,22 +145,24 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-          architecture: x64
+          architecture: ${{ matrix.python_arch }}
 
       - name: Select pinned native LLVM-MinGW with UCRT
         if: runner.os == 'Windows'
         shell: pwsh
+        env:
+          MINGW_ARCH: ${{ matrix.mingw_arch }}
+          MINGW_SHA256: ${{ matrix.mingw_sha256 }}
         run: |
-          $name = 'llvm-mingw-20251104-ucrt-x86_64'
+          $name = "llvm-mingw-20251104-ucrt-$env:MINGW_ARCH"
           $archive = Join-Path $env:RUNNER_TEMP "$name.zip"
           curl.exe -fsSL --retry 3 -o $archive "https://github.com/mstorsjo/llvm-mingw/releases/download/20251104/$name.zip"
           if ($LASTEXITCODE -ne 0) { throw "LLVM-MinGW download failed" }
-          $expected = '171b298f46fa4b5653dc7b01cc5e709caca645991be8e1b0724466c4a282a1ac'
-          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $expected) { throw "LLVM-MinGW archive differs" }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $env:MINGW_SHA256) { throw "LLVM-MinGW archive differs" }
           tar.exe -xf $archive -C $env:RUNNER_TEMP
           if ($LASTEXITCODE -ne 0) { throw "LLVM-MinGW extraction failed" }
           (Join-Path $env:RUNNER_TEMP "$name/bin") >> $env:GITHUB_PATH
-          'CC=x86_64-w64-mingw32-clang' >> $env:GITHUB_ENV
+          "CC=$env:MINGW_ARCH-w64-mingw32-clang" >> $env:GITHUB_ENV
 
       - name: Execute the Linux-generated C with native Clang
         env:
@@ -157,7 +175,7 @@ jobs:
         run: |
           options=(-DCMAKE_C_COMPILER="$CC")
           if [[ "$RUNNER_OS" == macOS ]]; then
-            options+=(-DCMAKE_OSX_ARCHITECTURES=arm64 "-DCMAKE_OSX_SYSROOT=$(xcrun --sdk macosx --show-sdk-path)")
+            options+=("-DCMAKE_OSX_ARCHITECTURES=${ABI_TARGET#macos-}" "-DCMAKE_OSX_SYSROOT=$(xcrun --sdk macosx --show-sdk-path)")
           fi
           cmake --preset host "${options[@]}"
           cmake --build --preset host --target logoc
