@@ -47,7 +47,7 @@ class CompilerTests(unittest.TestCase):
         archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
         with zipfile.ZipFile(archive) as reviewed:
             original = reviewed.read("tools/migrate")
-        self.assertEqual(original, (ROOT / "logo/tools/migrate").read_bytes())
+        self.assertEqual(original.decode("ascii"), (ROOT / "logo/tools/migrate").read_text(encoding="ascii"))
         helper, end, _ = original.partition(b"\nend\n")
         self.assertTrue(helper.startswith(b"to pathcat ") and end)
         self.differential(helper + end + b'print pathcat "/ "hello\nprint pathcat "/sd "hello\n',
