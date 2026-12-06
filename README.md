@@ -46,9 +46,21 @@ The expression prints `42`. The example file prints `Hello from Pico Logo`. Run 
 
 The optional CrispLib calendar reporter gives the length of a Gregorian month. For example, `print crispdaysinmonth 2000 2` prints `29`. [Build and language guide](docs/CRISPLIB-CALENDAR.md)
 
+## Draw in a Linux window
+
+Build the optional SDL2 interpreter and run the editable square from the repository root:
+
+```sh
+cmake --preset=host -DLOGO_BUILD_SDL_HOST=ON
+cmake --build --preset=host --target logo-sdl
+build-host/devices/sdl/logo-sdl web/examples/square.lgo
+```
+
+Type program input in the graphics window and read printed output in the terminal. Edit the file and press **F5** to start a fresh drawing. **Escape** closes the window, including during an input prompt. [Linux dependencies, installation and controls](docs/LINUX-SDL.md)
+
 ## Compile a Logo program
 
-Compile the same hello file and run it as a native executable.
+On Linux x86-64, [download the standalone `logoc` compiler](docs/qualification/receipts/2026-12-05-logoc-linux/README.md) and use the extracted `./logoc` in place of `./build-host/logoc` below. To run the generated C as a native application, compile it with Clang or GCC.
 
 ```sh
 ./build-host/logoc examples/portable/hello.lgo -o hello.c
