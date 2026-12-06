@@ -29,3 +29,7 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 - **CrispLib hexadecimal encoding.** The interpreter and both C compiler profiles encode up to 63 bytes as lowercase ASCII. [Contract and replay](docs/CRISPLIB-HEX-ENCODE.md)
 - **CrispLib population count.** `clpopcount16` counts the set bits in two input bytes across the interpreter and both C compiler profiles. [Contract and replay](docs/CRISPLIB-POPCOUNT16.md)
 - **Interpreted Parcel for Linux x86-64 (CL09).** The downloadable game includes the reviewed Logo source and the qualified native interpreter. Two builds produced the same 12-file ZIP. After relocation, all four game transcripts matched, prompts arrived before each reply, and the launcher ran an edit to the packaged source. [PR #73](https://github.com/CrispStrobe/CrispLogo/pull/73) · [Download, input contract and replay](docs/qualification/receipts/2026-12-05-interpreted-parcel/README.md)
+
+## 6 December 2026
+
+- **Linux SDL2 interpreter (CL06, Linux x86-64).** The extracted seven-file installation drew the four edges of the shipped square and left the pen-up gap clear. The X11 replay typed `blue`, resized the window to 800 × 480, reloaded edited source with F5 during a pending read, and closed an empty `FOREVER` loop with Escape. The SDL-enabled build passed all 86 CTest entries. [PR #74](https://github.com/CrispStrobe/CrispLogo/pull/74) · [Build, controls and replay](docs/LINUX-SDL.md)

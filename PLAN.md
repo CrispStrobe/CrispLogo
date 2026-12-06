@@ -5,7 +5,6 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 ## Work in review
 
 - [ ] **CL11.6 · Live terminal.** Land [#67](https://github.com/CrispStrobe/CrispLogo/pull/67) after its applicable checks pass. On the integrated revision, verify a typed Parcel reply, Stop during a pending read, and EOF on a fresh run.
-- [ ] **CL06 · Linux SDL host.** Land [#74](https://github.com/CrispStrobe/CrispLogo/pull/74) after the relocated graphics window passes the square, keyboard input, restart and quit checks. [Build and replay](docs/LINUX-SDL.md)
 - [ ] **CrispLib bindings.** Land the [open integration PRs](https://github.com/CrispStrobe/CrispLogo/pulls?q=is%3Apr+is%3Aopen+head%3Awork%2F) against their pinned suppliers. Verify each reporter in the host interpreter, browser package and both C compiler profiles.
 
 ## Next in Brickwright
