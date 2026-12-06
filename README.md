@@ -78,6 +78,8 @@ For the C targets, `logoc` translates each Logo procedure into a C function. The
 
 For a shared arithmetic example, enable the [CrispLib greatest common divisor reporter](docs/CRISPLIB-GCD.md). The same Logo source runs in the interpreter and compiles to C99 or compact C89.
 
+The optional CrispLib provider adds `clceildiv numerator denominator` to the interpreter and all three compiler profiles. Use it to calculate buffer, page or packet counts. [Example and build commands](docs/CRISPLIB-CEILDIV.md)
+
 ## Use a PicoCalc
 
 The firmware interpreter runs on a PicoCalc fitted with a Raspberry Pi Pico 2, Raspberry Pi Pico 2 W or Pimoroni Pico Plus 2 W. From the board prompt you can edit procedures, draw with up to eight turtles, play sound and save your work. The wireless boards also support network commands.

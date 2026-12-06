@@ -148,6 +148,12 @@ function createRuntime(host, file) {
     return {
         root,
         poll,
+        ceildiv(numerator, denominator) {
+            const n = numeric(numerator, "clceildiv"), d = numeric(denominator, "clceildiv");
+            if (!Number.isInteger(n) || n < 0 || n > 32767 ||
+                !Number.isInteger(d) || d < 1 || d > 32767) return -1;
+            return Math.ceil(n / d);
+        },
         execute(body) {
             try {
                 body();

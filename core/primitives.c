@@ -128,6 +128,10 @@ void primitives_init(void)
     extern void cl_logo_register_hex(void);
     cl_logo_register_hex();
 #endif
+#ifdef CRISPLIB_LOGO_CEILDIV
+    extern void cl_logo_register_ceildiv(void);
+    cl_logo_register_ceildiv();
+#endif
 #ifdef CRISPLIB_LOGO_PRNG
     extern void cl_logo_register_prng(void);
     cl_logo_register_prng();

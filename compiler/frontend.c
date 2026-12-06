@@ -159,6 +159,9 @@ static const Builtin builtins[] = {
 #ifdef CRISPLIB_LOGO_HEX
     {"clhexpair", LC_HEX_PAIR, 2, false}, {"clhexcount", LC_HEX_COUNT, 1, false},
 #endif
+#ifdef CRISPLIB_LOGO_CEILDIV
+    {"clceildiv", LC_CEILDIV, 2, false},
+#endif
 #ifdef CRISPLIB_LOGO_PRNG
     {"clprngnext", LC_PRNG_NEXT, 1, false},
 #endif
@@ -334,6 +337,8 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         fail_at(p, token, "clhexcount expects one input");
     if (op == LC_HEX_PAIR && i != arity)
         fail_at(p, token, "clhexpair expects two inputs");
+    if (op == LC_CEILDIV && i != arity)
+        fail_at(p, token, "clceildiv expects two inputs");
     if (op == LC_PRNG_NEXT && i != arity)
         fail_at(p, token, "clprngnext expects one input");
     if ((op == LC_SORT_INDEX || op == LC_SORT_AFTER) && i != arity)
@@ -427,6 +432,7 @@ static int primary(Parser *p, unsigned depth, bool tail)
             LcOp op;
             if (builtin && (builtin->op == LC_CALENDAR_DAYS || builtin->op == LC_MAKE_LIST || builtin->op == LC_SENTENCE ||
                             builtin->op == LC_MAKE_WORD || builtin->op == LC_RANDOM || builtin->op == LC_CRC16_HI ||
+                            builtin->op == LC_CEILDIV ||
                             builtin->op == LC_CRC16_LO || builtin->op == LC_SEARCH_MID ||
                             fixed_parenthesized_reporter(builtin->op) ||
                             builtin->op == LC_SEARCH_STEP || builtin->op == LC_SORT_INDEX ||
