@@ -75,6 +75,19 @@ Native checks passed all 85 CTest targets, 61 file-host CLI tests, 11
 package tests, four REPL goldens and four PLE checks. Compiler checks
 passed 64 C99, 19 compact C89, six turtle, nine Stars and five WRAP tests.
 
+## Integration replay on 6 December 2026
+
+After the Linux compiler package, C99 startup helpers and SDL host landed on
+`main`, the [integrated terminal revision](https://github.com/CrispStrobe/CrispLogo/commit/fd1abee170ffa8dd02022df57aaac3970a846bd9)
+rebuilt the 21 Wasm applications and two input probes with Emscripten 4.0.23.
+Chromium 151.0.7922.34, Firefox 153.0 and WebKit 26.5 each
+stopped Parcel while it was waiting at “Parcel weight 2 Choose blue or gold.”
+A late reply was ignored. Fresh runs accepted four typed choices for both the
+balanced and uneven games, one invalid choice, and EOF before the first reply.
+The blank-line and EOF probe printed `false` and `true` respectively. The tests
+also checked the complete output of every transcript. The rebuilt Parcel
+application's SHA-256 was `38fb6612404f07bd41fa724690ad64d555f69884e9ba63196eaa35bd4a855b4b`.
+
 ## Replay
 
 Build the host preset. With Emscripten 4.0.23, Node and the three Playwright
