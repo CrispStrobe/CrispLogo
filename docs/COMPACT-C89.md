@@ -72,6 +72,37 @@ lines shown above. Both this fixture and the range-error fixture ran with the
 8086, 80186 and 286 CPU settings of DOSBox-X. [Pinned SDK, image sizes,
 exact output and replay](qualification/2026-12-05-compact-dos.md).
 
+## Compile in a browser or Node worker
+
+The same `logoc` is built for WebAssembly and packaged with its worker as
+`logoc-browser.tar.gz`. The browser workflow builds it with Emscripten
+4.0.23, verifies it, unpacks it into a fresh directory, and checks that the
+unpacked compiler produces the same output as the native `logoc`. It then
+attaches the archive to the workflow run's evidence artifact. To build the
+package yourself, use an Emscripten build of the compiler:
+
+```sh
+emcmake cmake -S . -B build-logoc-wasm -G Ninja -DBUILD_FOR_HOST=ON \
+  -DLOGO_BUILD_WASM_COMPILER=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build-logoc-wasm --target logo-browser-export
+python3 scripts/package_logoc_browser.py build --output dist/logoc-browser.tar.gz
+python3 scripts/package_logoc_browser.py verify dist/logoc-browser.tar.gz
+```
+
+Import `compiler/compile-logo.mjs` from the unpacked package:
+
+```js
+const c = await compileLogo(source, {profile: 'c89', filename: 'lesson.lgo'});
+```
+
+Each call runs `logoc --target c89` in a new module worker and returns the
+generated file. On a diagnostic, the promise rejects with the same
+`FILE:LINE:COLUMN` message that the native compiler prints. The package
+compiles only; building and running the C is the consumer's job.
+`compiler/build.json` records the source revision, the `emcc` version, the
+link options and the output hashes. `manifest.json` lists every file.
+Authenticate the archive by its SHA-256 against a trusted record before use.
+
 ## Values and operations
 
 | Logo source | Compact behavior |
