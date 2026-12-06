@@ -6,6 +6,7 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 
 - [ ] **CL11.6 · Live terminal.** Land [#67](https://github.com/CrispStrobe/CrispLogo/pull/67) after its applicable checks pass. On the integrated revision, verify a typed Parcel reply, Stop during a pending read, and EOF on a fresh run.
 - [ ] **CrispLib bindings.** Land the [open integration PRs](https://github.com/CrispStrobe/CrispLogo/pulls?q=is%3Apr+is%3Aopen+head%3Awork%2F) against their pinned suppliers. Verify each reporter in the host interpreter, browser package and both C compiler profiles.
+- [ ] **CL10 · Integrate the JavaScript exporters.** Reconcile [FOREVER #77](https://github.com/CrispStrobe/CrispLogo/pull/77), [Parcel with ITEM, LIST and SENTENCE #82](https://github.com/CrispStrobe/CrispLogo/pull/82) and [fullscreen/WINDOW #84](https://github.com/CrispStrobe/CrispLogo/pull/84). Their browser reports reuse result positions. Verify separate named results for Startup C99, fullscreen JS and WINDOW JS, then align the documented reporters with the merged profile.
 
 ## Next in Brickwright
 
