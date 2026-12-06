@@ -9,6 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Option to build tests instead of Pico target
 option(BUILD_TESTING "Build native host tests instead of Pico target" OFF)
 option(BUILD_FOR_HOST "Build for native host instead of Pico target" OFF)
+option(LOGO_BUILD_SDL_HOST "Build the optional Linux SDL2 interpreter" OFF)
 option(LOGO_BUILD_WASM_COMPILER "Build the worker-compatible logoc module with Emscripten" OFF)
 
 # If building tests or building for host, skip all Pico SDK setup
@@ -733,6 +734,13 @@ if(BUILD_FOR_HOST OR BUILD_TESTING)
     target_link_libraries(logo_session PUBLIC logo_core logo_devices m)
 endif()
 
+if(LOGO_BUILD_SDL_HOST)
+    if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT (BUILD_FOR_HOST OR BUILD_TESTING))
+        message(FATAL_ERROR "LOGO_BUILD_SDL_HOST requires a native Linux host or tests build")
+    endif()
+    add_subdirectory(devices/sdl)
+endif()
+
 # The Emscripten compiler uses its in-memory filesystem when enabled.
 if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND (NOT EMSCRIPTEN OR LOGO_BUILD_WASM_COMPILER))
     set(embedded_runtime "${CMAKE_CURRENT_BINARY_DIR}/embedded_runtime.h")
@@ -741,7 +749,7 @@ if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND (NOT EMSCRIPTEN OR LOGO_BUILD_WASM_COM
         COMMAND ${CMAKE_COMMAND} "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}"
                 "-DOUTPUT=${embedded_runtime}" -P "${CMAKE_CURRENT_SOURCE_DIR}/compiler/embed_runtime.cmake"
         DEPENDS LICENSE core/format_number_impl.h core/n_number_impl.h
-                compiler/runtime.h compiler/embed_runtime.cmake
+                compiler/runtime.h compiler/sequence_runtime.h compiler/word_runtime.h compiler/embed_runtime.cmake
                 third_party/pcg/pcg32_impl.h third_party/pcg/LICENSE-MIT.txt
         VERBATIM
     )

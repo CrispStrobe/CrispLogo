@@ -46,9 +46,21 @@ The expression prints `42`. The example file prints `Hello from Pico Logo`. Run 
 
 The optional CrispLib calendar reporters give Gregorian month lengths and validate complete dates. For example, `print crispdatevalid 2000 2 29` prints `1`. [Build and language guide](docs/CRISPLIB-CALENDAR.md)
 
+## Draw in a Linux window
+
+Build the optional SDL2 interpreter and run the editable square from the repository root:
+
+```sh
+cmake --preset=host -DLOGO_BUILD_SDL_HOST=ON
+cmake --build --preset=host --target logo-sdl
+build-host/devices/sdl/logo-sdl web/examples/square.lgo
+```
+
+Type program input in the graphics window and read printed output in the terminal. Edit the file and press **F5** to start a fresh drawing. **Escape** closes the window, including during an input prompt. [Linux dependencies, installation and controls](docs/LINUX-SDL.md)
+
 ## Compile a Logo program
 
-Compile the same hello file and run it as a native executable.
+On Linux x86-64, [download the standalone `logoc` compiler](docs/qualification/receipts/2026-12-05-logoc-linux/README.md) and use the extracted `./logoc` in place of `./build-host/logoc` below. To run the generated C as a native application, compile it with Clang or GCC.
 
 ```sh
 ./build-host/logoc examples/portable/hello.lgo -o hello.c
@@ -60,7 +72,7 @@ For the C targets, `logoc` translates each Logo procedure into a C function. The
 
 | Target | Language and execution |
 | --- | --- |
-| **C99** (default) | Procedures, dynamically scoped variables, words, lists and single-turtle drawing through host callbacks. The reviewed hello, square, [seeded stars drawing](docs/qualification/2026-12-05-compiled-stars.md) and interactive parcel game compile directly from their archived source. The compiler and its C99 applications run natively on [macOS ARM64, Linux ARM64 and Linux x86-64](docs/qualification/2026-12-04-desktop-arm64.md). Generated applications also run as standalone WebAssembly under Node/WASI and in Chromium, Firefox and WebKit workers. [Compiler guide and SVG example](docs/LOGO-COMPILER.md) · [Parcel transcripts](docs/qualification/2026-12-04-compiled-parcel-game.md) |
+| **C99** (default) | Procedures, dynamically scoped variables, words, lists and single-turtle drawing through host callbacks. The reviewed hello, square, [seeded stars drawing](docs/qualification/2026-12-05-compiled-stars.md), the interactive parcel game and the [startup arc and sorting helpers](docs/qualification/2026-12-05-compiled-startup.md) compile directly from their archived source. The compiler and its C99 applications run natively on [macOS ARM64, Linux ARM64 and Linux x86-64](docs/qualification/2026-12-04-desktop-arm64.md). Generated applications also run as standalone WebAssembly under Node/WASI and in Chromium, Firefox and WebKit workers. [Compiler guide and SVG example](docs/LOGO-COMPILER.md) · [Parcel transcripts](docs/qualification/2026-12-04-compiled-parcel-game.md) |
 | **JavaScript** (`--target js`) | A standalone ES module for Node and browsers. The shipped Hello and Square examples run unchanged. The profile covers dynamic scope, binary32 arithmetic, literal lists, word and list predicates, and single-turtle drawing. [Compile Hello and run it in Node](docs/LOGO-COMPILER.md#export-a-standalone-javascript-module) · [Browser results](docs/qualification/2026-12-05-static-javascript.md) |
 | **Compact C89** (`--target c89`) | A console subset with procedures, words and checked integers from −32767 through 32767. Through the Amsterdam Compiler Kit (ACK), the test programs ran on the full EM44 and EM22 interpreters, on Linux/i386 under QEMU, and as CP/M-80 executables in an 8080 emulator. Two programs also ran as [16-bit DOS COM files](docs/qualification/2026-12-05-compact-dos.md) under the 8086, 80186 and 286 settings of DOSBox-X. The CP/M console example occupies 13,738 bytes on disk and uses 270 bytes of stack. A per-program stack reservation of 2,048 bytes also covers the tested 16-call recursion and its depth-error path. [Build the compact example](docs/COMPACT-C89.md) · [CP/M measurements](docs/qualification/2026-12-04-cpm-stack.md) |
 

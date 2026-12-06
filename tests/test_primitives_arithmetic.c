@@ -480,6 +480,26 @@ void test_remainder_divide_by_zero(void)
     TEST_ASSERT_EQUAL(ERR_DIVIDE_BY_ZERO, result_get_error_code(r));
 }
 
+void test_remainder_of_large_signed_integers(void)
+{
+    Result r = eval_string("remainder 2147483648 3");
+    TEST_ASSERT_EQUAL(RESULT_OK, r.status);
+    TEST_ASSERT_EQUAL_FLOAT(2.0f, r.value.as.number);
+    r = eval_string("remainder -2147483648 -1");
+    TEST_ASSERT_EQUAL(RESULT_OK, r.status);
+    TEST_ASSERT_EQUAL_FLOAT(0.0f, r.value.as.number);
+}
+
+void test_remainder_refuses_nonfinite_operands(void)
+{
+    Result r = eval_string("remainder 1e30 * 1e30 2");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_DOESNT_LIKE_INPUT, result_get_error_code(r));
+    r = eval_string("remainder 3 pwr -1 0.5");
+    TEST_ASSERT_EQUAL(RESULT_ERROR, r.status);
+    TEST_ASSERT_EQUAL(ERR_DOESNT_LIKE_INPUT, result_get_error_code(r));
+}
+
 void test_round(void)
 {
     // round 3.4 should be 3
@@ -1064,6 +1084,8 @@ int main(void)
     RUN_TEST(test_remainder);
     RUN_TEST(test_remainder_truncates_inputs);
     RUN_TEST(test_remainder_divide_by_zero);
+    RUN_TEST(test_remainder_of_large_signed_integers);
+    RUN_TEST(test_remainder_refuses_nonfinite_operands);
     RUN_TEST(test_modulo_positive);
     RUN_TEST(test_modulo_takes_sign_of_divisor);
     RUN_TEST(test_modulo_exact_division_is_zero);
