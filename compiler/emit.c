@@ -180,7 +180,7 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         n->op == LC_CRC8_UPDATE || n->op == LC_BASE64_READ || n->op == LC_BASE64_PUT || n->op == LC_CALENDAR_DAYS || n->op == LC_BASE64_ENCODE_READ || n->op == LC_BASE64_ENCODE_PUT || n->op == LC_Q8_MUL || n->op == LC_INI_FIELD || n->op == LC_INI_PUT || n->op == LC_JSON_FIELD || n->op == LC_JSON_PUT || n->op == LC_JSON_TOKENS || n->op == LC_HEX_COUNT || n->op == LC_HEX_PAIR || n->op == LC_PRNG_NEXT || n->op == LC_SORT_INDEX || n->op == LC_SORT_AFTER || n->op == LC_SEARCH_MID || n->op == LC_SEARCH_STEP || n->op == LC_CRC16_HI || n->op == LC_CRC16_LO || n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
         n->op == LC_COUNT || n->op == LC_ITEM || n->op == LC_NUMBER_P ||
         n->op == LC_FIRST || sequence_reporter(n->op) ||
-        n->op == LC_MAKE_LIST || n->op == LC_SENTENCE ||
+        n->op == LC_MAKE_LIST || n->op == LC_SENTENCE || n->op == LC_MAKE_WORD ||
         n->op == LC_RANDOM || n->op == LC_READWORD || n->op == LC_LOWERCASE || n->op == LC_NOT || n->op == LC_MEMBER_P ||
         n->op == LC_EQ || n->op == LC_NE || is_numeric_op(n->op))
         location(e, n);
@@ -235,11 +235,17 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         list_reference(e, id);
         fputc(')', e->out);
         break;
-    case LC_MAKE_LIST: case LC_SENTENCE: {
+    case LC_MAKE_LIST: case LC_SENTENCE: case LC_MAKE_WORD: {
         int count = 0;
         for (int arg = a; arg; arg = e->program->nodes[arg].next) count++;
-        fprintf(e->out, "lg_build_list(run, %s, %d, ",
-                n->op == LC_SENTENCE ? "true" : "false", count);
+        if (n->op == LC_MAKE_WORD) {
+            fputs("lg_build_word(run, ", e->out);
+            string_literal(e->out, n->text);
+            fprintf(e->out, ", %d, ", count);
+        } else {
+            fprintf(e->out, "lg_build_list(run, %s, %d, ",
+                    n->op == LC_SENTENCE ? "true" : "false", count);
+        }
         if (a) {
             fputs("(const LgValue[]){ ", e->out);
             for (int arg = a; arg; arg = e->program->nodes[arg].next)
@@ -607,7 +613,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
     bool gcd = false;
     bool popcount16 = false;
     bool calendar = false;
-    bool lists = false, empty_list = false, readword = false;
+    bool lists = false, empty_list = false, readword = false, make_word = false;
     bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false, prng = false, hex = false, json = false, ini = false, base64 = false, base64_encode = false, q8 = false, crc8 = false;
     bool hex_encode = false;
     for (int i = 1; i <= program->node_count; i++) {
@@ -633,6 +639,10 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (op == LC_GCD) gcd = true;
         if (op == LC_CALENDAR_DAYS) calendar = true;
         if (op == LC_READWORD) readword = true;
+        if (op == LC_MAKE_WORD) {
+            make_word = true;
+            e.uses_heap = true;
+        }
         if (sequence_reporter(op)) {
             e.uses_sequences = true;
             if (op != LC_BEFORE_P) e.uses_heap = true;
@@ -665,6 +675,8 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
     if (sort) fputs("\n#include \"bindings/logo/sort-rich.h\"\n", out);
     if (search) fputs("\n#include \"bindings/logo/search-rich.h\"\n", out);
     if (crc16) fputs("\n#include \"bindings/logo/rich.h\"\n", out);
+    if (make_word && fwrite(lc_word_runtime, 1, sizeof lc_word_runtime, out) != sizeof lc_word_runtime)
+        return false;
     if (e.uses_sequences && fwrite(lc_sequence_runtime, 1, sizeof lc_sequence_runtime, out) != sizeof lc_sequence_runtime)
         return false;
     if (empty_list) fputs("\nstatic const LgValue lg_nil[] = { { .kind = LG_NO_OUTPUT } };\n", out);
