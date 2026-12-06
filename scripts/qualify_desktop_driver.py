@@ -98,7 +98,7 @@ def qualify(compiler, work, report):
                 f"{generated.relative_to(work)}: cannot replace output")
     else:
         run("failed-write", original, generated, 1,
-            f"{generated.relative_to(work)}: unable to write generated C", limited=True)
+            f"{generated.relative_to(work)}: unable to write generated program", limited=True)
     require(sha256(generated) == previous, "failed compilation replaced the prior C output")
     run("successful-replacement", original, generated, 0)
     require(sha256(generated) != previous, "fresh program did not replace the prior C output")

@@ -9,6 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Option to build tests instead of Pico target
 option(BUILD_TESTING "Build native host tests instead of Pico target" OFF)
 option(BUILD_FOR_HOST "Build for native host instead of Pico target" OFF)
+option(LOGO_BUILD_SDL_HOST "Build the optional Linux SDL2 interpreter" OFF)
 option(LOGO_BUILD_WASM_COMPILER "Build the worker-compatible logoc module with Emscripten" OFF)
 
 # If building tests or building for host, skip all Pico SDK setup
@@ -733,6 +734,13 @@ if(BUILD_FOR_HOST OR BUILD_TESTING)
     target_link_libraries(logo_session PUBLIC logo_core logo_devices m)
 endif()
 
+if(LOGO_BUILD_SDL_HOST)
+    if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT (BUILD_FOR_HOST OR BUILD_TESTING))
+        message(FATAL_ERROR "LOGO_BUILD_SDL_HOST requires a native Linux host or tests build")
+    endif()
+    add_subdirectory(devices/sdl)
+endif()
+
 # The Emscripten compiler uses its in-memory filesystem when enabled.
 if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND (NOT EMSCRIPTEN OR LOGO_BUILD_WASM_COMPILER))
     set(embedded_runtime "${CMAKE_CURRENT_BINARY_DIR}/embedded_runtime.h")
@@ -741,7 +749,7 @@ if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND (NOT EMSCRIPTEN OR LOGO_BUILD_WASM_COM
         COMMAND ${CMAKE_COMMAND} "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}"
                 "-DOUTPUT=${embedded_runtime}" -P "${CMAKE_CURRENT_SOURCE_DIR}/compiler/embed_runtime.cmake"
         DEPENDS LICENSE core/format_number_impl.h core/n_number_impl.h
-                compiler/runtime.h compiler/embed_runtime.cmake
+                compiler/runtime.h compiler/sequence_runtime.h compiler/word_runtime.h compiler/embed_runtime.cmake
                 third_party/pcg/pcg32_impl.h third_party/pcg/LICENSE-MIT.txt
         VERBATIM
     )
@@ -795,6 +803,13 @@ if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND (NOT EMSCRIPTEN OR LOGO_BUILD_WASM_COM
 endif()
 
 # The optional CrispLib host integration uses sources from the caller's SDK checkout.
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_CALENDAR_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_CALENDAR_ROOT}/bindings/logo/calendar-interpreter.c" "${CRISPLIB_CALENDAR_ROOT}/c/core/calendar.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_CALENDAR_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_CALENDAR=1)
+endif()
+
 if(BUILD_FOR_HOST AND CRISPLIB_ROOT)
     target_sources(logo_core PRIVATE
         "${CRISPLIB_ROOT}/bindings/logo/interpreter.c" "${CRISPLIB_ROOT}/c/core/crc16.c")
@@ -851,10 +866,52 @@ if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_INI_ROOT)
     target_include_directories(logo_core PRIVATE "${CRISPLIB_INI_ROOT}" "${CRISPLIB_INI_ROOT}/include")
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_INI=1)
 endif()
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_BASE64_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_BASE64_ROOT}/bindings/logo/base64-interpreter.c" "${CRISPLIB_BASE64_ROOT}/c/core/base64.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_BASE64_ROOT}" "${CRISPLIB_BASE64_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_BASE64=1)
+endif()
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_BASE64_ENCODE_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_BASE64_ENCODE_ROOT}/bindings/logo/base64_encode-interpreter.c" "${CRISPLIB_BASE64_ENCODE_ROOT}/c/core/base64_encode.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_BASE64_ENCODE_ROOT}" "${CRISPLIB_BASE64_ENCODE_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_BASE64_ENCODE=1)
+endif()
+
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_POPCOUNT16_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_POPCOUNT16_ROOT}/bindings/logo/popcount16-interpreter.c"
+        "${CRISPLIB_POPCOUNT16_ROOT}/c/core/popcount16.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_POPCOUNT16_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_POPCOUNT16=1)
+endif()
 
 if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_Q8_ROOT)
     target_sources(logo_core PRIVATE
         "${CRISPLIB_Q8_ROOT}/bindings/logo/q8-interpreter.c" "${CRISPLIB_Q8_ROOT}/c/core/q8.c")
     target_include_directories(logo_core PRIVATE "${CRISPLIB_Q8_ROOT}/include")
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_Q8=1)
+endif()
+
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_GCD_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_GCD_ROOT}/bindings/logo/gcd-interpreter.c"
+        "${CRISPLIB_GCD_ROOT}/c/core/gcd.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_GCD_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_GCD=1)
+endif()
+
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_HEX_ENCODE_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_HEX_ENCODE_ROOT}/bindings/logo/hex_encode-interpreter.c" "${CRISPLIB_HEX_ENCODE_ROOT}/c/core/hex_encode.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_HEX_ENCODE_ROOT}" "${CRISPLIB_HEX_ENCODE_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_HEX_ENCODE=1)
+endif()
+
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_CRC8_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_CRC8_ROOT}/bindings/logo/crc8-interpreter.c" "${CRISPLIB_CRC8_ROOT}/c/core/crc8.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_CRC8_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_CRC8=1)
 endif()
