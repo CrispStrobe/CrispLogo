@@ -192,7 +192,7 @@ static const Builtin builtins[] = {
     {"numberp", LC_NUMBER_P, 1, false}, {"number?", LC_NUMBER_P, 1, false},
     {"count", LC_COUNT, 1, false}, {"item", LC_ITEM, 2, false},
     {"list", LC_MAKE_LIST, 2, false}, {"sentence", LC_SENTENCE, 2, false},
-    {"se", LC_SENTENCE, 2, false},
+    {"se", LC_SENTENCE, 2, false}, {"word", LC_MAKE_WORD, 2, false},
     {"readword", LC_READWORD, 0, false}, {"rw", LC_READWORD, 0, false},
     {"lowercase", LC_LOWERCASE, 1, false}, {"not", LC_NOT, 1, false},
     {"memberp", LC_MEMBER_P, 2, false}, {"member?", LC_MEMBER_P, 2, false},
@@ -279,7 +279,7 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
     node->stages_inputs = explicit_arity && p->proc >= 0;
     // These reporters include the authored spelling in their type diagnostics.
     bool diagnostic_spelling = fixed_parenthesized_reporter(op) ||
-                               op == LC_COUNT || op == LC_EMPTY_P || op == LC_ITEM ||
+                               op == LC_COUNT || op == LC_EMPTY_P || op == LC_ITEM || op == LC_MAKE_WORD ||
                                op == LC_IF || op == LC_IFELSE || op == LC_NOT ||
                                op == LC_LOWERCASE || op == LC_MEMBER_P ||
                                op == LC_RANDOM || op == LC_RERANDOM || op == LC_SETPOS ||
@@ -305,7 +305,8 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
             if ((op == LC_RANDOM || op == LC_RERANDOM) && i == 1)
                 fail_at(p, p->token, "too many inputs to parenthesized random primitive");
             if (i == MAX_PRIM_ARGS)
-                fail_at(p, p->token, "too many inputs to parenthesized list reporter");
+                fail_at(p, p->token, op == LC_MAKE_WORD ? "too many inputs to WORD" :
+                                          "too many inputs to parenthesized list reporter");
         }
         int input = expression(p, 1, depth + 1, op == LC_OUTPUT);
         *next = input;
@@ -425,7 +426,7 @@ static int primary(Parser *p, unsigned depth, bool tail)
             const Primitive *prim = primitive_find_n(p->token.start, p->token.length);
             LcOp op;
             if (builtin && (builtin->op == LC_CALENDAR_DAYS || builtin->op == LC_MAKE_LIST || builtin->op == LC_SENTENCE ||
-                            builtin->op == LC_RANDOM || builtin->op == LC_CRC16_HI ||
+                            builtin->op == LC_MAKE_WORD || builtin->op == LC_RANDOM || builtin->op == LC_CRC16_HI ||
                             builtin->op == LC_CRC16_LO || builtin->op == LC_SEARCH_MID ||
                             fixed_parenthesized_reporter(builtin->op) ||
                             builtin->op == LC_SEARCH_STEP || builtin->op == LC_SORT_INDEX ||

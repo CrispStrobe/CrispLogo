@@ -6,6 +6,7 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 
 - [ ] **CL11.6 · Live terminal.** Land [#67](https://github.com/CrispStrobe/CrispLogo/pull/67) after its applicable checks pass. On the integrated revision, verify a typed Parcel reply, Stop during a pending read, and EOF on a fresh run.
 - [ ] **CrispLib bindings.** Land the [open integration PRs](https://github.com/CrispStrobe/CrispLogo/pulls?q=is%3Apr+is%3Aopen+head%3Awork%2F) against their pinned suppliers. Verify each reporter in the host interpreter, browser package and both C compiler profiles.
+- [ ] **CL10 · Integrate the JavaScript exporters.** Reconcile [FOREVER #77](https://github.com/CrispStrobe/CrispLogo/pull/77), [Parcel with ITEM, LIST and SENTENCE #82](https://github.com/CrispStrobe/CrispLogo/pull/82) and [fullscreen/WINDOW #84](https://github.com/CrispStrobe/CrispLogo/pull/84). Their browser reports reuse result positions. Verify separate named results for Startup C99, fullscreen JS and WINDOW JS, then align the documented reporters with the merged profile.
 
 ## Next in Brickwright
 
@@ -14,7 +15,7 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 
 ## Next in this fork
 
-- [ ] **CL08/CL11 · Compile `pathcat` from `tools/migrate` as rich C99.** The [archived utility](logo/tools/migrate) first fails at `WORD` on line 4, column 29. Compile its unchanged `pathcat` definition with both the two-input and parenthesized three-input forms. Match the interpreter’s `/hello` and `/sd/hello` for root and nested paths. Rerun the [eleven-source audit](scripts/audit_compiler_examples.py), preserve the five admitted programs and record the next diagnostic for the full utility.
+- [ ] **CL08/CL11 · Compile the archived `pfs.trim` path helper as rich C99.** The [file server](logo/pfs) first fails at `LAST` (line 30, column 17). Implement the `LAST` and `BUTLAST` operations used by the unchanged helper. Compare its outputs for `/`, `/sd/` and `/sd` with the native interpreter, then rerun the [eleven-source audit](scripts/audit_compiler_examples.py) and record the next failure in the full server.
 - [ ] **CL11.2 · Qualify Intel macOS and Windows ARM64 independently.** On each native runner, build `logoc`, regenerate the four reference applications, compare C output and run both sets. Record the ABI, failure location and preservation of existing output. [Desktop replay criteria](docs/COMPILER-TARGETS.md#desktop-and-distribution)
 
 ## Tasks with prerequisites
