@@ -21,7 +21,7 @@ const cases = [
     {profile: 'c99', filename: 'stars.lgo', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
     {profile: 'js', filename: 'semantics.lgo', path: './fixtures/compiler/semantics.lgo'},
     {profile: 'js', filename: 'squares.lgo', path: '../examples/compiler/squares.lgo'},
-    {profile: 'js', filename: 'stars-fullscreen.lgo', path: './fixtures/compiler/stars-fullscreen.lgo'}
+    {profile: 'js', filename: 'fullscreen.lgo', path: './fixtures/compiler/stars-fullscreen.lgo'}
 ];
 const expected = [];
 const work = await mkdtemp(join(tmpdir(), 'logo-browser-compiler-'));
