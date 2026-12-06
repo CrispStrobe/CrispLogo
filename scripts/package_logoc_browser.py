@@ -176,6 +176,8 @@ def check_payload(payload, modes):
             or manifest.get("authenticity") != "external-sha256-required"
             or not source_identity(manifest.get("source"))):
         raise ValueError("unsupported or incomplete logoc package manifest")
+    if manifest["source"] != receipt["source"]:
+        raise ValueError("package source differs from the build receipt")
     files = manifest.get("files")
     if not isinstance(files, dict) or set(files) != set(FILES):
         raise ValueError("manifest files differ from the fixed allowlist")

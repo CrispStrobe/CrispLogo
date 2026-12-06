@@ -64,6 +64,15 @@ class LogocPackageTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "build receipt"):
             package.verify(self.tree)
 
+    def test_manifest_and_build_must_name_the_same_source(self):
+        manifest_path = self.tree / "manifest.json"
+        manifest = json.loads(manifest_path.read_text())
+        revision = manifest["source"]["revision"]
+        manifest["source"]["revision"] = ("1" if revision[0] == "0" else "0") + revision[1:]
+        manifest_path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "source differs from the build receipt"):
+            package.verify(self.tree)
+
     def test_worker_entry_point_edits_are_refused(self):
         worker = self.tree / "compiler/compiler-worker.mjs"
         worker.write_bytes(worker.read_bytes() + b"\n")
