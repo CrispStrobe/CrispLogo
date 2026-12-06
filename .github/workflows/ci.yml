@@ -37,14 +37,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install Ninja
+      - name: Install host build and desktop test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ninja-build
+          sudo apt-get install -y ninja-build libsdl2-dev xvfb xauth python3-xlib
 
       - name: Configure and build unit tests
         run: |
-          cmake --preset=tests
+          cmake --preset=tests -DLOGO_BUILD_SDL_HOST=ON
           cmake --build --preset=tests
 
       - name: Run unit tests
@@ -84,8 +84,25 @@ jobs:
 
       - name: Build host REPL
         run: |
-          cmake --preset=host
+          cmake --preset=host -DLOGO_BUILD_SDL_HOST=ON
           cmake --build --preset=host
+
+      - name: Run the relocated SDL desktop interpreter on X11
+        run: |
+          cmake --install build-host --prefix "$RUNNER_TEMP/logo-sdl-stage"
+          archive="$RUNNER_TEMP/crisplogo-sdl-linux-x86_64.tar.gz"
+          tar -C "$RUNNER_TEMP/logo-sdl-stage" -czf "$archive" bin share
+          mkdir "$RUNNER_TEMP/relocated logo"
+          tar -C "$RUNNER_TEMP/relocated logo" -xzf "$archive"
+          xvfb-run -a /usr/bin/python3 tests/test_sdl_x11.py "$RUNNER_TEMP/relocated logo"
+
+      - name: Upload the tested SDL desktop interpreter
+        uses: actions/upload-artifact@v7
+        with:
+          name: crisplogo-sdl-linux-x86_64-${{ github.sha }}
+          path: ${{ runner.temp }}/crisplogo-sdl-linux-x86_64.tar.gz
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Run standalone JavaScript exports in Node and Chromium
         run: |
@@ -99,6 +116,7 @@ jobs:
           python3 tests/test_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc cc
           python3 tests/test_compiler_turtle.py --compiler build-host/logoc --cc cc
           python3 tests/test_compiler_stars.py --compiler build-host/logoc --oracle build-tests/tests/stars_oracle --cc clang
+          python3 tests/test_compiler_startup.py --compiler build-host/logoc --oracle build-tests/tests/stars_oracle --cc clang
           python3 tests/test_compiler_wrap.py --compiler build-host/logoc --oracle build-tests/tests/wrap_oracle --cc clang
           python3 scripts/audit_compiler_examples.py --compiler build-host/logoc
 

@@ -43,6 +43,29 @@ class CompilerTests(unittest.TestCase):
                                     b"0x1.99999ap-4f", b"0x1.000002p+0f", b"0x1p-149f",
                                     b"0x1p-126f", b"0x1.fffffep+127f"])
 
+    def test_startup_numeric_reporters(self):
+        self.differential(
+            'print int -3.75\nprint abs "-7.25\nprint sin 30\nprint (SiN -90)\n'
+            'print (int (abs -4.875))\nprint remainder -17.9 -5.1\n'
+            'print remainder 17.9 -5.1\nprint (remainder "-6 3)\n'
+            'print remainder 2147483648 3\nprint remainder -2147483648 -1\n'
+            'print remainder 9 4294967296\n',
+            '-3\n7.25\n0.5\n-1\n4\n-2\n2\n0\n2\n0\n9\n')
+
+    def test_startup_numeric_reporters_preserve_type_and_zero_errors(self):
+        for expression, message in (
+                ('InT "hello', "InT doesn't like hello as input"),
+                ('AbS [a b]', "AbS doesn't like [a b] as input"),
+                ('SiN "nan', "SiN doesn't like nan as input"),
+                ('ReMaInDeR 3 "x', "ReMaInDeR doesn't like x as input"),
+                ('ReMaInDeR "1e999 2', "ReMaInDeR doesn't like 1e999 as input"),
+                ('ReMaInDeR 2 "1e999', "ReMaInDeR doesn't like 1e999 as input"),
+                ('ReMaInDeR 3 -0.75', "Can't divide by zero")):
+            with self.subTest(expression=expression):
+                result, oracle = self.differential(f'print 42\n  print {expression}\n', '42\n', status=1)
+                self.assertEqual(oracle.stderr, f"{self.source}:2: {message}\n".encode())
+                self.assertEqual(result.stderr, f"{self.source}:2:9: {message}\n".encode())
+
     def test_unused_crisplib_does_not_add_sdk_headers(self):
         self.source.write_text('print 42\n')
         for target in ("c89", "c99"):
@@ -226,6 +249,54 @@ class CompilerTests(unittest.TestCase):
             'values.p\nprint item 1 list 1.234567 9\nprint equal? list 7 "008 [7 008]\n'
             'print equal? item 1 list 7 "008 "007\n',
             "before after\nbefore after\n1\n1.23456\ntrue\nfalse\n")
+
+    def test_sequence_reporters_match_word_and_list_semantics(self):
+        self.differential(
+            'print first 120\nprint bf -123\nprint reverse 123\n'
+            'print empty? butfirst "x\nprint reverse "\nprint list reverse [] []\n'
+            'print first [[a b] c]\nprint butfirst [[a b] c [d e]]\n'
+            'print reverse [[a b] c [d e]]\nprint fput [a b] [c d]\n'
+            'print equal? (first (fput 7 [])) "007\n'
+            'print before? "Z "a\nprint beforep 10 2\nprint before? "a "a\n',
+            '1\n123\n321\ntrue\n\n[] []\na b\nc [d e]\n[d e] c [a b]\n'
+            '[a b] c d\nfalse\ntrue\ntrue\nfalse\n')
+
+    def test_sequence_results_survive_collection_and_preserve_their_inputs(self):
+        self.differential(
+            'make "x (list 9 (list 1 2) 3)\nmake "tail bf :x\n'
+            'make "flipped reverse :tail\nprint :x\nmake "x []\nmake "tail []\n'
+            'repeat 100 [make "trash fput repcount (list 4 5)]\n'
+            'print :flipped\nprint first bf :flipped\n',
+            '9 [1 2] 3\n3 [1 2]\n1 2\n', flags=("-DLOGO_LIST_HEAP_BYTES=2048",))
+
+    def test_sequence_reporters_preserve_readword_bytes_at_the_input_limit(self):
+        word = b'\x81\t' + b'x' * 252 + b'\xff'
+        self.differential(
+            'make "w readword\nprint first :w\nprint bf :w\nprint reverse :w\n'
+            'print first fput :w []\nprint empty? first fput readword []\n',
+            b'\x81\n' + word[1:] + b'\n' + word[::-1] + b'\n' + word + b'\ntrue\n',
+            stdin=word + b'\r\n\n')
+        result, oracle = self.differential('print reverse readword\n', '', status=1, stdin=b'x' * 256 + b'\n')
+        self.assertIn(b'READWORD input exceeds 255 bytes', oracle.stderr)
+        self.assertEqual(result.stderr, f'{self.source}:1:15: READWORD input exceeds 255 bytes\n'.encode())
+
+    def test_sequence_errors_keep_authored_spelling_and_location(self):
+        for expression, cause in (
+            ('FiRsT []', 'Too few items in []'),
+            ('first "', 'Too few items in '),
+            ('BF "', "BF doesn't like  as input"),
+            ('ButFirst []', "ButFirst doesn't like [] as input"),
+            ('ReVerSe :unset', "ReVerSe doesn't like  as input"),
+            ('FPUT :unset 42', "FPUT doesn't like 42 as input"),
+            ('fput :unset []', "fput doesn't like  as input"),
+            ('BeFoReP [x] [y]', "BeFoReP doesn't like [x] as input"),
+            ('Before? 1 [y]', "Before? doesn't like [y] as input"),
+        ):
+            with self.subTest(expression=expression):
+                source = f'to probe\nlocal "unset\n  print {expression}\nend\nprobe\n'
+                result, oracle = self.differential(source, "", status=1)
+                self.assertEqual(oracle.stderr, f"{self.source}:5: {cause} in probe\n".encode())
+                self.assertEqual(result.stderr, f"{self.source}:3:9: {cause} in probe\n".encode())
 
     def test_list_reporter_arities_and_malformed_group_locations(self):
         numbers = " ".join(str(i) for i in range(1, 17))
@@ -778,6 +849,16 @@ int main(void) {
                 self.assertEqual(self.source.read_bytes(), original)
                 self.assertEqual(target.read_bytes(), original)
 
+    def test_refuses_invalid_startup_reporter_calls_and_while_blocks(self):
+        for command, column in (
+            ('print (abs)', 8), ('print (first [a] [b])', 8),
+            ('print (remainder 4)', 8), ('while :condition []', 7),
+            ('while [] []', 8), ('while [true false] []', 13),
+            ('while [true] :body', 14),
+        ):
+            with self.subTest(command=command):
+                self.refusal(command + '\n', 1, column)
+
     def test_host_cancellation_and_same_process_restart(self):
         # Empty loop iterations must poll even when there are no turtle or
         # console callbacks in the body. A cancelled run may be restarted.
@@ -848,6 +929,8 @@ int main(void) {
                      'output 1 + count.p (:n - 1)\nend\n')
         programs = {
             "loop": 'print "start\nrepeat 300 []\nprint "done\n',
+            "while": ('print "start\nmake "i 0\n'
+                      'while [:i < 300] [make "i :i + 1]\nprint "done\n'),
             "forever": ('to spin\nforever [if repcount = 20 [stop]]\nend\n'
                         'print "start\nspin\nprint "done\n'),
             "recursion": recursion + 'print "start\nmake "result count.p 12\nprint "done\n',

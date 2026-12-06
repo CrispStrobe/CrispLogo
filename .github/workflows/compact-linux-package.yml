@@ -1,4 +1,4 @@
-name: Compact Linux application package
+name: Linux x86-64 distribution packages
 
 on:
   workflow_dispatch:
@@ -11,6 +11,11 @@ on:
       - 'examples/compiler/compact-linux-notices/**'
       - 'docs/qualification/receipts/2026-12-04-compact/musl/**'
       - 'docs/qualification/receipts/2026-12-05-compact-linux/**'
+      - 'scripts/qualify_logoc_musl.py'
+      - 'scripts/package_logoc_linux.py'
+      - 'tests/test_logoc_linux_package.py'
+      - 'examples/compiler/logoc-linux-notices/**'
+      - 'docs/qualification/receipts/2026-12-05-logoc-linux/**'
       - 'LICENSE'
 
 permissions:
@@ -49,6 +54,19 @@ jobs:
         with:
           ref: ${{ steps.release.outputs.revision }}
           path: release-compiler
+
+      - name: Read the source revision of the distributed logoc
+        id: logoc
+        run: |
+          pin=$(jq -er '.compilerRevision | select(test("^[0-9a-f]{40}$"))' \
+            docs/qualification/receipts/2026-12-05-logoc-linux/admission.json)
+          echo "revision=$pin" >> "$GITHUB_OUTPUT"
+
+      - name: Check out sources for the distributed compiler
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.logoc.outputs.revision }}
+          path: release-logoc
 
       - name: Extract the pinned amd64 build inputs
         run: |
@@ -93,3 +111,18 @@ jobs:
           python3 scripts/package_compact_linux.py build --replay replay --output rebuilt.zip
           python3 scripts/package_compact_linux.py verify rebuilt.zip
           cmp rebuilt.zip docs/qualification/receipts/2026-12-05-compact-linux/compact-console-linux-x86_64.zip
+
+      - name: Rebuild and test the distributed compiler
+        env:
+          LOGOC_MUSL_REPLAY: logoc-replay
+          LOGOC_REFERENCE: release-logoc/build-host/logoc
+        run: |
+          (cd release-logoc && cmake --preset host && cmake --build --preset host --target logoc)
+          provider="$PWD/provider/usr"
+          python3 scripts/qualify_logoc_musl.py \
+            --source release-logoc --output "$LOGOC_MUSL_REPLAY" \
+            --clang "$provider/lib/llvm-19/bin/clang" --lld "$provider/lib/llvm-19/bin/ld.lld" \
+            --musl-root "$provider" \
+            --builtins "$provider/lib/llvm-19/lib/clang/19/lib/linux/libclang_rt.builtins-x86_64.a" \
+            --readelf "$provider/bin/x86_64-linux-gnu-readelf"
+          python3 tests/test_logoc_linux_package.py -v
