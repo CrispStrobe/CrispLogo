@@ -30,6 +30,7 @@ const sources = {
   semantics: await fixture('./fixtures/compiler/semantics.lgo'),
   predicates: await fixture('./fixtures/compiler/predicates.lgo'),
   squares: await fixture('../examples/compiler/squares.lgo'),
+  fullscreen: await fixture('./fixtures/compiler/stars-fullscreen.lgo'),
   failure: 'print "007\nprint 1 / 0\nprint "after\n',
   occupied: 'repeat 2000000000 [if repcount = 1 [print "occupied] repeat 2000000000 []]\n'
 };
