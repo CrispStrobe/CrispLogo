@@ -24,13 +24,13 @@ This prints `Hello from Pico Logo` and a newline. Move `hello.mjs` to run it els
 | Optional host method | Behavior |
 | --- | --- |
 | `write(text)` | Receives each printed line including its newline. Returning `false` rejects it. |
-| `turtle(event)` | Receives ordered `line`, `pose` and `clear` events. Coordinates are in Logo units. Returning `false` rejects the event. |
+| `turtle(event)` | Receives ordered `line`, `pose`, `clear`, `fullscreen` and `window` events. Coordinates are in Logo units. Returning `false` rejects the event. |
 | `diagnostic({file, line, column, message})` | Receives the authored filename, one-based line and byte column, and Logo error text. |
 | `cancelled()` | Returning a truthy value at a poll stops execution. |
 
 The result is `0` for success, `1` for a Logo error and `2` for cooperative cancellation. Supply the callbacks the program needs. A drawing requires `turtle`, and a `PRINT` requires `write`. A JavaScript exception thrown by a synchronous host callback propagates to its caller.
 
-The `turtle` callback also receives a `fullscreen` event when Logo runs `FULLSCREEN` (or `FS`). It carries the current turtle pose, pen and palette. The host decides how to give its display to graphics. For example, `cs fs` sends `clear`, two `pose` events from `cs`, then `fullscreen`.
+`FULLSCREEN` (or `FS`) asks the host to give its display to graphics. `WINDOW` lets the turtle move beyond the display edges. Each command sends one event carrying the current position, heading, visibility, pen and palette. For example, `cs fs window` sends `clear`, two `pose` events from `cs`, then `fullscreen` and `window`. A subsequent stroke can start or end offscreen.
 
 For a browser UI, use [the worker runner](../compiler/js-application.mjs). Serve the runner, its neighboring `js-application-worker.mjs`, and the generated application as local static modules. `runner.stop()` terminates an occupied worker and rejects the pending run with `AbortError`. A subsequent run gets a fresh worker. The event envelope provides `type` and `value`.
 
@@ -45,7 +45,7 @@ const status = await runner.run("./hello.mjs", event => {
 
 The target accepts procedures, dynamic bindings, `OUTPUT`, procedure `STOP`, `IF`, `IFELSE`, `REPEAT`, binary32 arithmetic and comparisons, literal words and lists, and basic single-turtle movement. `COUNT` measures immediate list items or the characters in a word's Logo spelling. For example, `count "007` gives 3. `EMPTY?`, `WORD?`, `NUMBER?` and `LIST?` also accept their names ending in `P`. Both `word? "007` and `number? "007` report true. The interpreter supplies numeric word conversion during compilation.
 
-Programs using computed lists, `ITEM`, `READWORD`, random numbers, viewport modes, palette changes or optional CrispLib bindings currently receive a compile-time error at the source position. A failed export preserves the previous output file. The [qualification record](qualification/2026-12-05-static-javascript.md) covers execution of the exported module. The browser editor and download journey are tracked in [PR #56](https://github.com/CrispStrobe/CrispLogo/pull/56).
+Programs using computed lists, `ITEM`, `READWORD`, random numbers, `WRAP`, palette changes or optional CrispLib bindings currently receive a compile-time error at the source position. A failed export preserves the previous output file. The [qualification record](qualification/2026-12-05-static-javascript.md) covers execution of the exported module. The browser editor and download journey are tracked in [PR #56](https://github.com/CrispStrobe/CrispLogo/pull/56).
 
 ## Build and run a native program
 

@@ -5,6 +5,7 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 ## Work in review
 
 - [ ] **CL10/CL11 · JavaScript fullscreen.** Land [#83](https://github.com/CrispStrobe/CrispLogo/pull/83) after its checks pass. The [reduced Stars procedure](tests/fixtures/compiler/stars-fullscreen.lgo) must emit `clear`, two `pose` events and `fullscreen`, in that order.
+- [ ] **CL10/CL11 · JavaScript window mode.** Land [#84](https://github.com/CrispStrobe/CrispLogo/pull/84) after #83. Replay the [Stars display fixture](tests/fixtures/compiler/stars-window.lgo) and compare its offscreen movement test with C99.
 - [ ] **CL11.6 · Live terminal.** Land [#67](https://github.com/CrispStrobe/CrispLogo/pull/67) after its applicable checks pass. On the integrated revision, verify a typed Parcel reply, Stop during a pending read, and EOF on a fresh run.
 - [ ] **CrispLib bindings.** Land the [open integration PRs](https://github.com/CrispStrobe/CrispLogo/pulls?q=is%3Apr+is%3Aopen+head%3Awork%2F) against their pinned suppliers. Verify each reporter in the host interpreter, browser package and both C compiler profiles.
 
@@ -15,7 +16,7 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 
 ## Next in this fork
 
-- [ ] **CL10/CL11 · JavaScript `WINDOW`.** Once #83 lands, extend the Stars fixture to `cs fs window`. Compare the event order and turtle state with the C99 host, then rerun the eleven-source JavaScript audit from [#82](https://github.com/CrispStrobe/CrispLogo/pull/82) and record the next diagnostic for `samples/stars`.
+- [ ] **CL10/CL11 · JavaScript Stars palette commands.** The archive audit reaches `setbg 0` at 3:3. Implement `SETBG`/`SETBACKGROUND` and `SETPC`/`SETPENCOLOR`. Compare palette indices in subsequent stroke events and out-of-range diagnostics with the C99 host, then rerun the [eleven-source JavaScript audit](https://github.com/CrispStrobe/CrispLogo/pull/82).
 - [ ] **CL00.1 · Package Linux x86-64 `logoc`.** Adapt the [compact application packaging script](scripts/qualify_compact_musl.py) to the compiler. Match linked inputs to notices, reproduce the archive twice and compile Hello after relocation. Verify the package check rejects an extra file. [Distribution criteria](docs/COMPILER-TARGETS.md#desktop-and-distribution)
 - [ ] **CL08/CL11 · Extend example coverage by one program.** Run the [compiler audit](scripts/audit_compiler_examples.py), select one rejected source from the reviewed archive and reduce its first failure to a fixture. Match interpreter output or drawing for the unchanged program and rerun the eleven-source audit. [Language contract](docs/LOGO-COMPILER.md)
 - [ ] **CL11.2 · Qualify Intel macOS and Windows ARM64 independently.** On each native runner, build `logoc`, regenerate the four reference applications, compare C output and run both sets. Record the ABI, failure location and preservation of existing output. [Desktop replay criteria](docs/COMPILER-TARGETS.md#desktop-and-distribution)
