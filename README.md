@@ -44,7 +44,7 @@ cmake --build --preset=host --target logo logoc
 
 The expression prints `42`. The example file prints `Hello from Pico Logo`. Run `./build-host/logo` on its own for the interactive prompt. The native CLI is text-only. File and batch runs send uncaught errors to stderr and return a nonzero exit status. Applications embedding the C11 interpreter can use `logo_session` for input, output, cancellation and optional turtle callbacks. [CLI guide](docs/HOST-CLI.md) · [Embedding guide](docs/HOST-SESSIONS.md)
 
-The optional CrispLib calendar reporter gives the length of a Gregorian month. For example, `print crispdaysinmonth 2000 2` prints `29`. [Build and language guide](docs/CRISPLIB-CALENDAR.md)
+The optional CrispLib calendar reporters give Gregorian month lengths and validate complete dates. For example, `print crispdatevalid 2000 2 29` prints `1`. [Build and language guide](docs/CRISPLIB-CALENDAR.md)
 
 ## Draw in a Linux window
 
@@ -73,27 +73,12 @@ For the C targets, `logoc` translates each Logo procedure into a C function. The
 | Target | Language and execution |
 | --- | --- |
 | **C99** (default) | Procedures, dynamically scoped variables, words, lists and single-turtle drawing through host callbacks. The reviewed hello, square, [seeded stars drawing](docs/qualification/2026-12-05-compiled-stars.md), the interactive parcel game and the [startup arc and sorting helpers](docs/qualification/2026-12-05-compiled-startup.md) compile directly from their archived source. The compiler and its C99 applications run natively on [macOS ARM64, Linux ARM64 and Linux x86-64](docs/qualification/2026-12-04-desktop-arm64.md). Generated applications also run as standalone WebAssembly under Node/WASI and in Chromium, Firefox and WebKit workers. [Compiler guide and SVG example](docs/LOGO-COMPILER.md) · [Parcel transcripts](docs/qualification/2026-12-04-compiled-parcel-game.md) |
-| **JavaScript** (`--target js`) | A standalone ES module for Node and browsers. The shipped Hello and Square examples run unchanged. The profile covers dynamic scope, binary32 arithmetic, literal lists, word and list predicates, and single-turtle drawing. [Compile Hello and run it in Node](docs/LOGO-COMPILER.md#export-a-standalone-javascript-module) · [Browser results](docs/qualification/2026-12-05-static-javascript.md) |
+| **JavaScript** (`--target js`) | A standalone ES module for Node and browsers. The shipped Hello and Square examples run unchanged. The profile covers dynamic scope, binary32 arithmetic, literal lists, `ITEM` selection from lists and words, word and list predicates, and single-turtle drawing. [Compile Hello and run it in Node](docs/LOGO-COMPILER.md#export-a-standalone-javascript-module) · [Browser results](docs/qualification/2026-12-05-static-javascript.md) |
 | **Compact C89** (`--target c89`) | A console subset with procedures, words and checked integers from −32767 through 32767. Through the Amsterdam Compiler Kit (ACK), the test programs ran on the full EM44 and EM22 interpreters, on Linux/i386 under QEMU, and as CP/M-80 executables in an 8080 emulator. Two programs also ran as [16-bit DOS COM files](docs/qualification/2026-12-05-compact-dos.md) under the 8086, 80186 and 286 settings of DOSBox-X. The CP/M console example occupies 13,738 bytes on disk and uses 270 bytes of stack. A per-program stack reservation of 2,048 bytes also covers the tested 16-call recursion and its depth-error path. [Build the compact example](docs/COMPACT-C89.md) · [CP/M measurements](docs/qualification/2026-12-04-cpm-stack.md) |
 
+## CrispLib library functions
+
 For a shared arithmetic example, enable the [CrispLib greatest common divisor reporter](docs/CRISPLIB-GCD.md). The same Logo source runs in the interpreter and compiles to C99 or compact C89.
-
-## Use a PicoCalc
-
-The firmware interpreter runs on a PicoCalc fitted with a Raspberry Pi Pico 2, Raspberry Pi Pico 2 W or Pimoroni Pico Plus 2 W. From the board prompt you can edit procedures, draw with up to eight turtles, play sound and save your work. The wireless boards also support network commands.
-
-To install the fork on a device, follow the [firmware build instructions](CONTRIBUTING.md) and the [installation chapter](reference/Pico_Logo_Reference.md#installation). Choose the UF2 for the board inside your PicoCalc. The separate `logo.img` supplies the curated filesystem. Restoring it replaces the current internal filesystem, so save any programs you want to keep first.
-
-## Examples, development and licensing
-
-- [Download the example sources](docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip) for eleven reviewed Logo programs and their MIT notice. Run `./dist.sh` to reproduce the ZIP. The [example inventory](docs/EXAMPLE-PROVENANCE.md) describes the collection and the optional Turtle Trails game.
-- [Build and contribute](CONTRIBUTING.md) or read the [project plan](PLAN.md) and [compiler target roadmap](docs/COMPILER-TARGETS.md). Brickwright integration, Logo source stepping and generated Pico firmware have their own milestones. The existing PicoCalc firmware runs the interpreter.
-- Blair Leduc created Pico Logo. CrispStrobe maintains this portable fork. The [MIT license](LICENSE) carries the upstream copyright and permission notice. Native, browser and board builds have additional component notices, including those for the wireless firmware. See the [runtime and board dependency inventory](docs/EXAMPLE-PROVENANCE.md#runtime-and-board-dependencies).
-
-Raspberry Pi is a trademark of Raspberry Pi Ltd.
-
-The optional [CrispLib hexadecimal encoder](docs/CRISPLIB-HEX-ENCODE.md) exposes
-`clhexeput` and `clhexeread` in the interpreter, browser worker and compiled Logo.
 
 ### Bounded Base64 encoding
 
@@ -115,3 +100,20 @@ example, `print crispcrc8 0 65` prints 192 for the ASCII letter A. The
 host interpreter, both C compiler profiles and the optional browser
 runtime support this reporter. See the [build instructions and complete
 check string](docs/LOGO-COMPILER.md#crc-8smbus).
+
+## Use a PicoCalc
+
+The firmware interpreter runs on a PicoCalc fitted with a Raspberry Pi Pico 2, Raspberry Pi Pico 2 W or Pimoroni Pico Plus 2 W. From the board prompt you can edit procedures, draw with up to eight turtles, play sound and save your work. The wireless boards also support network commands.
+
+To install the fork on a device, follow the [firmware build instructions](CONTRIBUTING.md) and the [installation chapter](reference/Pico_Logo_Reference.md#installation). Choose the UF2 for the board inside your PicoCalc. The separate `logo.img` supplies the curated filesystem. Restoring it replaces the current internal filesystem, so save any programs you want to keep first.
+
+## Examples, development and licensing
+
+- [Download the example sources](docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip) for eleven reviewed Logo programs and their MIT notice. Run `./dist.sh` to reproduce the ZIP. The [example inventory](docs/EXAMPLE-PROVENANCE.md) describes the collection and the optional Turtle Trails game.
+- [Build and contribute](CONTRIBUTING.md) or read the [project plan](PLAN.md) and [compiler target roadmap](docs/COMPILER-TARGETS.md). Brickwright integration, Logo source stepping and generated Pico firmware have their own milestones. The existing PicoCalc firmware runs the interpreter.
+- Blair Leduc created Pico Logo. CrispStrobe maintains this portable fork. The [MIT license](LICENSE) carries the upstream copyright and permission notice. Native, browser and board builds have additional component notices, including those for the wireless firmware. See the [runtime and board dependency inventory](docs/EXAMPLE-PROVENANCE.md#runtime-and-board-dependencies).
+
+Raspberry Pi is a trademark of Raspberry Pi Ltd.
+
+The optional [CrispLib hexadecimal encoder](docs/CRISPLIB-HEX-ENCODE.md) exposes
+`clhexeput` and `clhexeread` in the interpreter, browser worker and compiled Logo.

@@ -155,6 +155,47 @@ test('literal lists retain nested words and compare structurally', async t => {
   ].join('\n') + '\n', '007 :name ["Word []] 1n2147483648\ntrue\nfalse\n');
 });
 
+test('ITEM selects words and sublists and preserves the interpreter’s numeric conversions', async t => {
+  await compareConsole(t, fixture('tests/fixtures/compiler/item.lgo'),
+    '2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n');
+  await compareConsole(t, [
+    'make "label item 1 item 1 [[1n2147483648]]',
+    'print :label', 'print numberp :label', 'print sum :label 2',
+    'print sum item 2 "x7 1', 'print numberp item 2 "A.',
+  ].join('\n') + '\n', '1n2147483648\ntrue\n2\n8\nfalse\n');
+});
+
+test('ITEM evaluates its index and collection once, from left to right', async t => {
+  await compareConsole(t, [
+    'to next.index', '  print "index', '  output 2', 'end',
+    'to parcel.words', '  print "payload', '  output [red blue]', 'end',
+    'print item next.index parcel.words',
+  ].join('\n') + '\n', 'index\npayload\nblue\n');
+});
+
+test('ITEM reports the offending input at the authored call inside a procedure', async t => {
+  for (const [inputs, cause] of [
+    ['[] "ab', "ItEm doesn't like [] as input"],
+    ['0.9 [a]', "ItEm doesn't like 0.9 as input"],
+    ['"2147483648 [a]', "ItEm doesn't like 2147483648 as input"],
+    ['product 1e35 1e35 "a', "ItEm doesn't like inf as input"],
+    ['difference product 1e35 1e35 product 1e35 1e35 "a', "ItEm doesn't like nan as input"],
+    ['2147483520 [a]', 'Too few items in []'],
+    ['1 []', 'Too few items in []'],
+    ['3 "AB', 'Too few items in AB'],
+    ['3 12', 'Too few items in 12'],
+    ['1 :unset', "ItEm doesn't like  as input"],
+  ]) {
+    const source = 'to probe\n  local "unset\n  print ItEm ' + inputs + '\nend\nprobe\n';
+    const native = processResult(oracle, ['--batch'], {input: source});
+    const result = observe(await application(t, source));
+    const message = cause + ' in probe';
+    assert.deepEqual([native.status, native.stdout, native.stderr], [1, '', '<stdin>:5: ' + message + '\n']);
+    assert.deepEqual([result.status, result.output], [1, '']);
+    assert.deepEqual(result.diagnostics, [{file: 'program.lgo', line: 3, column: 9, message}]);
+  }
+});
+
 test('quoted numbers use the interpreter conversion at binary32 rounding boundaries', async t => {
   await compareConsole(t, [
     'print equalp sum "1.000000059604644775390625 0 1',
