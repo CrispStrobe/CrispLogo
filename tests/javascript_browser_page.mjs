@@ -39,6 +39,14 @@ async function replay() {
   }
   const windowEvents = [];
   const windowStatus = await run('window', {turtle: event => windowEvents.push(event)});
+  const windowKinds = windowEvents.map(event => event.kind).join(' ');
+  if (windowStatus !== 0 || windowKinds !== 'clear pose pose fullscreen window') {
+    throw new Error('CS FS WINDOW returned ' + windowStatus + ' with events ' + windowKinds);
+  }
+  const expectedWindow = {...windowEvents.at(-2), kind: 'window'};
+  if (JSON.stringify(windowEvents.at(-1)) !== JSON.stringify(expectedWindow)) {
+    throw new Error('WINDOW changed the turtle state after FS');
+  }
   const events = [];
   const drawing = await run('squares', {turtle: event => events.push(event)});
   // Import once and call the same generated function twice without replacing the realm.
@@ -71,7 +79,7 @@ async function replay() {
   }
   lateError.call(retired, new ErrorEvent('error', {message: 'retired worker error'}));
   const stopped = await busy, replacement = await fresh;
-  return {window: {status: windowStatus, events: windowEvents}, consoleResult, predicates, hello, square, drawing, events, failure, prefix, diagnostics, stopped, marker, replacement};
+  return {consoleResult, predicates, hello, square, drawing, events, failure, prefix, diagnostics, stopped, marker, replacement};
 }
 
 try {
