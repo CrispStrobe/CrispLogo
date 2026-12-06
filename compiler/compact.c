@@ -36,6 +36,7 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
             return false;
         }
         switch (node->op) {
+        case LC_GCD: break;
         case LC_NUMBER:
             if (node->number >= (q8 ? -32768L : -32767L) && node->number <= 32767 &&
                 (long)node->number == node->number) break;
@@ -47,8 +48,12 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
             fprintf(errors, "%s:%u:%u: compact C89 requires an exact integer from %ld to 32767\n",
                     filename, node->line, node->column, q8 ? -32768L : -32767L);
             return false;
+        case LC_POPCOUNT16: case LC_CRC8_UPDATE:
         case LC_Q8_MUL:
         case LC_INI_FIELD: case LC_INI_PUT:
+        case LC_HEX_ENCODE_READ: case LC_HEX_ENCODE_PUT:
+        case LC_BASE64_READ: case LC_BASE64_PUT:
+        case LC_BASE64_ENCODE_READ: case LC_BASE64_ENCODE_PUT:
         case LC_JSON_FIELD: case LC_JSON_PUT: case LC_JSON_TOKENS:
         case LC_HEX_COUNT:
         case LC_HEX_PAIR:
@@ -56,6 +61,7 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
         case LC_SORT_INDEX: case LC_SORT_AFTER:
         case LC_SEARCH_MID: case LC_SEARCH_STEP:
         case LC_CRC16_HI: case LC_CRC16_LO:
+        case LC_CALENDAR_DAYS:
         case LC_WORD: case LC_VAR: case LC_CALL: case LC_NEG: case LC_REPCOUNT:
         case LC_PRINT: case LC_MAKE: case LC_LOCAL: case LC_LOCALMAKE:
         case LC_OUTPUT: case LC_STOP: case LC_IF: case LC_REPEAT:
@@ -128,10 +134,20 @@ static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs
         string_literal(e->out, node->text);
         fputc(')', e->out);
         break;
+    case LC_CALENDAR_DAYS:
+        fprintf(e->out, "c_num(cl_calendar_days((int)c_integer(v[%d]), (int)c_integer(v[%d])))",
+                slot, slot + 1);
+        break;
     case LC_REPCOUNT:
         fputs("c_num(", e->out);
         repeat_value(e->out, loop);
         fputc(')', e->out);
+        break;
+    case LC_POPCOUNT16:
+        fprintf(e->out, "c_num(crisp_popcount16((int)c_integer(v[%d]), (int)c_integer(v[%d])))", slot, slot + 1);
+        break;
+    case LC_CRC8_UPDATE:
+        fprintf(e->out, "c_num(crisp_crc8_update((int)c_integer(v[%d]), (int)c_integer(v[%d])))", slot, slot + 1);
         break;
     case LC_Q8_MUL:
         fprintf(e->out, "c_num(cl_q8_mul_sat((cl_i16)c_integer(v[%d]), (cl_i16)c_integer(v[%d])))", slot, slot + 1);
@@ -139,6 +155,18 @@ static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs
     case LC_INI_FIELD: case LC_INI_PUT:
         fprintf(e->out, "c_num(%s(c_integer(v[%d]), c_integer(v[%d])))",
                 node->op == LC_INI_PUT ? "cl_front_ini_put" : "cl_front_ini_field", slot, slot + 1);
+        break;
+    case LC_HEX_ENCODE_READ: case LC_HEX_ENCODE_PUT:
+        fprintf(e->out, "c_num(%s(c_integer(v[%d]), c_integer(v[%d])))",
+                node->op == LC_HEX_ENCODE_PUT ? "cl_front_hex_encode_put" : "cl_front_hex_encode_read", slot, slot + 1);
+        break;
+    case LC_BASE64_READ: case LC_BASE64_PUT:
+        fprintf(e->out, "c_num(%s(c_integer(v[%d]), c_integer(v[%d])))",
+                node->op == LC_BASE64_PUT ? "cl_front_base64_put" : "cl_front_base64_read", slot, slot + 1);
+        break;
+    case LC_BASE64_ENCODE_READ: case LC_BASE64_ENCODE_PUT:
+        fprintf(e->out, "c_num(%s(c_integer(v[%d]), c_integer(v[%d])))",
+                node->op == LC_BASE64_ENCODE_PUT ? "cl_front_base64_encode_put" : "cl_front_base64_encode_read", slot, slot + 1);
         break;
     case LC_JSON_FIELD: case LC_JSON_PUT: case LC_JSON_TOKENS:
         fprintf(e->out, "c_num(%s(c_integer(v[%d]), c_integer(v[%d])))",
@@ -166,6 +194,10 @@ static void expression(CompactEmitter *e, int id, int slot, int loop, bool needs
     case LC_CRC16_HI: case LC_CRC16_LO:
         fprintf(e->out, "cl_logo_report(v[%d], v[%d], v[%d], %d)",
                 slot, slot + 1, slot + 2, node->op == LC_CRC16_HI);
+        break;
+    case LC_GCD:
+        fprintf(e->out, "c_num(crisp_gcd((int)c_integer(v[%d]), (int)c_integer(v[%d])))",
+                slot, slot + 1);
         break;
     case LC_CALL:
         fprintf(e->out, "procedure%d(", node->proc);
@@ -257,10 +289,16 @@ static void signature(CompactEmitter *e, int index)
 
 bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, FILE *errors)
 {
-    bool q8 = false;
-    for (int i = 1; i <= program->node_count; ++i)
+    bool q8 = false, popcount16 = false, crc8 = false;
+    for (int i = 1; i <= program->node_count; ++i) { {
         if (program->nodes[i].op == LC_Q8_MUL) q8 = true;
+        if (program->nodes[i].op == LC_POPCOUNT16) popcount16 = true;
+    }
+        if (program->nodes[i].op == LC_CRC8_UPDATE) crc8 = true;
+    }
     if (!validate(program, filename, errors, q8)) return false;
+    if (popcount16) fputs("#include <crisp/popcount16.h>\n", out);
+    if (crc8) fputs("#include <crisp/crc8.h>\n", out);
     if (q8) fputs("#define C_Q8_PROFILE 1\n#include <crisp/q8.h>\n", out);
     if (fwrite(lc_compact_runtime, 1, sizeof lc_compact_runtime, out) != sizeof lc_compact_runtime)
         return false;
@@ -309,6 +347,36 @@ bool lc_emit_compact(FILE *out, const LcProgram *program, const char *filename, 
     for (int i = 1; i <= program->node_count; ++i) {
         if (program->nodes[i].op == LC_INI_FIELD || program->nodes[i].op == LC_INI_PUT) {
             fputs("\n#include \"bindings/shared/ini-stage.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_GCD) {
+            fputs("\n#include <crisp/gcd.h>\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_HEX_ENCODE_READ || program->nodes[i].op == LC_HEX_ENCODE_PUT) {
+            fputs("\n#include \"bindings/shared/hex_encode-stage.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_BASE64_READ || program->nodes[i].op == LC_BASE64_PUT) {
+            fputs("\n#include \"bindings/shared/base64-stage.h\"\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_CALENDAR_DAYS) {
+            fputs("\n#include <crisp/calendar.h>\n", out);
+            break;
+        }
+    }
+    for (int i = 1; i <= program->node_count; ++i) {
+        if (program->nodes[i].op == LC_BASE64_ENCODE_READ || program->nodes[i].op == LC_BASE64_ENCODE_PUT) {
+            fputs("\n#include \"bindings/shared/base64_encode-stage.h\"\n", out);
             break;
         }
     }

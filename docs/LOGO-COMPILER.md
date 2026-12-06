@@ -213,16 +213,19 @@ returned text as a UTF-8 `.mjs` file.
 | Literal lists | Empty and nested lists are immutable values. In a procedure, a literal list may span physical lines. They can be passed, returned, stored in variables, printed and compared structurally. Within a list, `007`, `:name` and `"word` retain their exact spelling. |
 | Computed lists | `LIST` retains each input as one element. `SENTENCE` (alias `SE`) splices each list input one level. Both take two inputs by default and zero through sixteen in parentheses. Inputs evaluate in order. Numeric inputs become words in their printed Logo spelling. |
 | Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus on literals, variables and reporter expressions, grouped expressions and `REPCOUNT`. |
+| Numeric reporters | `INT` truncates toward zero, `ABS` reports magnitude and `SIN` takes degrees. `REMAINDER` truncates two finite inputs, preserves the dividend’s sign for a nonzero result and reports division by zero if the truncated divisor is zero. |
+| Word and list operations | `FIRST`, `BUTFIRST/BF` and `REVERSE` work on words or lists. `FPUT` prepends one value to a list, preserving nested lists. `BEFORE?/BEFOREP` compares two words’ printed spellings in case-sensitive lexical order. |
 | Random values | One-input `RANDOM n` draws from the host until `RERANDOM` selects seed zero or `(rerandom seed)` selects an explicit seed. Each run owns its PCG32 state. The finite bound must be at least 1 and fit a signed integer before truncation. |
 | Predicates and counts | `EQUAL?`, `NOTEQUAL?`, `EMPTY?`, `LIST?`, `WORD?` and `NUMBER?` also accept the corresponding names ending in `P`. `COUNT` counts immediate list elements or the characters of a word. A number is counted using its printed Logo spelling. |
 | Indexing | `ITEM index object` selects a one-based list element or one character of a word. Nested lists and the spelling of words such as `003` survive selection. A numeric object supplies its printed spelling. The interpreter truncates a representable fractional index toward zero. |
+| Word construction | `WORD a b` concatenates the spelling of two words or numbers. `(WORD ...)` accepts zero to sixteen inputs. Quoted words keep leading zeros, while numbers use Logo’s printed spelling. The rich C99 host accepts results up to 255 bytes and reports `Out of space` above that limit. |
 | Input and words | `READWORD/RW` reads one line. A blank line returns an empty word, while EOF before any input returns an empty list. `LOWERCASE` folds ASCII capitals. `MEMBER?/MEMBERP` tests list elements or a case-insensitive substring of a word. `NOT` negates a Logo boolean. |
 | Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, and literal instruction blocks for `IF`, `IFELSE`, `REPEAT` and `FOREVER`. Only the selected arm of `IFELSE` executes. |
 | Turtle | `FORWARD/FD`, `BACK/BK`, `RIGHT/RT`, `LEFT/LT`, `PENUP/PU`, `PENDOWN/PD`, `CLEARSCREEN/CS`, `HIDETURTLE/HT` and `SHOWTURTLE/ST`. The turtle starts visible at the origin, heading north, pen down. Clearing removes strokes, homes the turtle and preserves pen and visibility. |
 
 In the rich C99 profile, `FOREVER [instructions]` repeats its body until a
 procedure return, run failure or cancellation. `REPCOUNT` starts at 1 and
-reports the innermost active loop's counter, including in called procedures.
+reports the innermost active `REPEAT` or `FOREVER` counter, including in called procedures.
 Leaving that loop restores the enclosing counter, or −1 outside any loop.
 After the target's `INT_MAX` iterations, `FOREVER` continues to execute.
 Reading its exhausted counter raises a runtime error at the authored
@@ -230,6 +233,11 @@ Reading its exhausted counter raises a runtime error at the authored
 `STOP` and `OUTPUT` leave the current procedure. Each iteration polls the
 host's cancellation callback even for `FOREVER []`. The compact C89 profile
 rejects `FOREVER` at compile time.
+
+`WHILE [predicate] [instructions]` evaluates one reporter expression before
+each iteration. An initially false predicate skips the body. A procedure can
+`STOP` or `OUTPUT` inside it, and `REPCOUNT` retains its enclosing value.
+The host can interrupt a loop with an empty body.
 
 `FULLSCREEN/FS`, `WINDOW` and `WRAP` report mode changes to the host.
 `SETPOS` consumes the first two numbers in a list and draws from the previous
@@ -284,7 +292,9 @@ end of the word or list still reports `Too few items`.
 
 ## Shipped example coverage
 
-Four of the eleven programs in the reviewed ZIP compile unchanged.
+Five of the eleven programs in the reviewed ZIP compile unchanged as C99.
+The [startup helpers](qualification/2026-12-05-compiled-startup.md) define arc,
+divisibility and insertion-sort procedures. Call them after the definitions.
 `games/parcel` prompts for four shelf assignments and reports the totals.
 `samples/hello` prints `Hello from Pico Logo`. `samples/square` draws four
 80-unit edges and prints `Square complete`. Compile the shipped drawing
@@ -302,7 +312,7 @@ The [square acceptance and example audit](qualification/2026-12-04-compiler-squa
 record the ordered strokes and final pose. The [parcel qualification](qualification/2026-12-04-compiler-parcel.md)
 runs the original weight-loop excerpt. The [whole-game receipt](qualification/2026-12-04-compiled-parcel-game.md)
 includes four complete input/output transcripts. The [stars receipt](qualification/2026-12-05-compiled-stars.md)
-includes the latest archive audit and the seeded drawing. The archived file
+records the seeded drawing. The archived file
 defines `stars` and sets the Logo variable `startup`. To render it, append an
 explicit seed and call after the archived bytes:
 
@@ -799,3 +809,34 @@ under `core/crisplib/` before building. The package carries the MIT notice.
 
 - `include/crisp/{q8,search,types}.h` and `c/core/q8.c`
 - `bindings/logo/q8-interpreter.c`, `bindings/logo/q8-number.h` and `LICENSE`
+
+### CRC-8/SMBUS
+
+Set `-DCRISPLIB_CRC8_ROOT=/path/to/CrispLib` when configuring the host
+interpreter and compiler. In a Logo file, the following program prints
+244 (hexadecimal F4), the checksum of the ASCII string `123456789`.
+
+```logo
+make "crc 0
+repeat 9 [make "crc crispcrc8 :crc (48 + repcount)]
+print :crc
+```
+
+`crispcrc8` requires two numeric inputs. Each whole number from 0 to 255
+represents one byte. Numeric inputs outside that domain report −1.
+The compact C89 profile accepts its usual integer expressions. The initial
+state is zero, the polynomial is 0x07, and the returned state is ready to use
+as the final checksum.
+
+When compiling generated programs, link `c/core/crc8.c` and add both the
+CrispLib checkout and its `include` directory to the include search path.
+For the browser interpreter, copy the following paths from the supplier
+into matching paths under `core/crisplib/`, then run
+`python3 scripts/build_wasm.py --with-crisplib-crc8`.
+
+- `bindings/logo/crc8-interpreter.c` and `bindings/logo/crc8-number.h`
+- `c/core/crc8.c` and `include/crisp/crc8.h`
+- `LICENSE` (included as `licenses/CRISPLIB-LICENSE.txt` in the package)
+
+The [supplier replay](https://github.com/CrispStrobe/CrispLib/blob/6853a00c06262bc176011669f12f6dbfca8ca506/tools/test-crc8-basic-logo.py)
+runs the same byte transitions against the interpreter and generated code.

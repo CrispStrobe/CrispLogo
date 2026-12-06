@@ -12,6 +12,7 @@ typedef struct {
     const LcProgram *program;
     unsigned indent;
     bool uses_heap;
+    bool uses_sequences;
     bool uses_forever;
 } Emitter;
 
@@ -83,8 +84,9 @@ static void repeat_value(Emitter *e, int loop)
 
 static bool is_numeric_op(LcOp op)
 {
+    if (op == LC_INT || op == LC_ABS || op == LC_SIN || op == LC_REMAINDER) return true;
     return op == LC_ISQRT || op == LC_ADD || op == LC_SUB || op == LC_MUL || op == LC_DIV ||
-           op == LC_LT || op == LC_GT || op == LC_NEG;
+           op == LC_LT || op == LC_GT || op == LC_NEG || op == LC_GCD || op == LC_POPCOUNT16;
 }
 
 static const char *operator_text(const LcNode *node)
@@ -135,6 +137,19 @@ static void list_literal(Emitter *e, int id)
     line(e, "};");
 }
 
+// FIRST is ITEM at index one. The remaining operations use the optional
+// sequence runtime, so earlier generated applications keep their exact bytes.
+static const char *sequence_reporter(LcOp op)
+{
+    switch (op) {
+    case LC_BUTFIRST: return "lg_butfirst";
+    case LC_FPUT: return "lg_fput";
+    case LC_REVERSE: return "lg_reverse";
+    case LC_BEFORE_P: return "lg_before";
+    default: return NULL;
+    }
+}
+
 static void begin_staged_inputs(Emitter *e, const LcNode *n)
 {
     // Stored procedures stage explicit-arity primitive operands in a shared
@@ -161,9 +176,11 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     }
 
     int a = n->first, b = e->program->nodes[a].next;
-    if (n->op == LC_Q8_MUL || n->op == LC_INI_FIELD || n->op == LC_INI_PUT || n->op == LC_JSON_FIELD || n->op == LC_JSON_PUT || n->op == LC_JSON_TOKENS || n->op == LC_HEX_COUNT || n->op == LC_HEX_PAIR || n->op == LC_PRNG_NEXT || n->op == LC_SORT_INDEX || n->op == LC_SORT_AFTER || n->op == LC_SEARCH_MID || n->op == LC_SEARCH_STEP || n->op == LC_CRC16_HI || n->op == LC_CRC16_LO || n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
+    if (n->op == LC_HEX_ENCODE_PUT || n->op == LC_HEX_ENCODE_READ ||
+        n->op == LC_CRC8_UPDATE || n->op == LC_BASE64_READ || n->op == LC_BASE64_PUT || n->op == LC_CALENDAR_DAYS || n->op == LC_BASE64_ENCODE_READ || n->op == LC_BASE64_ENCODE_PUT || n->op == LC_Q8_MUL || n->op == LC_INI_FIELD || n->op == LC_INI_PUT || n->op == LC_JSON_FIELD || n->op == LC_JSON_PUT || n->op == LC_JSON_TOKENS || n->op == LC_HEX_COUNT || n->op == LC_HEX_PAIR || n->op == LC_PRNG_NEXT || n->op == LC_SORT_INDEX || n->op == LC_SORT_AFTER || n->op == LC_SEARCH_MID || n->op == LC_SEARCH_STEP || n->op == LC_CRC16_HI || n->op == LC_CRC16_LO || n->op == LC_VAR || n->op == LC_CALL || n->op == LC_EMPTY_P ||
         n->op == LC_COUNT || n->op == LC_ITEM || n->op == LC_NUMBER_P ||
-        n->op == LC_MAKE_LIST || n->op == LC_SENTENCE ||
+        n->op == LC_FIRST || sequence_reporter(n->op) ||
+        n->op == LC_MAKE_LIST || n->op == LC_SENTENCE || n->op == LC_MAKE_WORD ||
         n->op == LC_RANDOM || n->op == LC_READWORD || n->op == LC_LOWERCASE || n->op == LC_NOT || n->op == LC_MEMBER_P ||
         n->op == LC_EQ || n->op == LC_NE || is_numeric_op(n->op))
         location(e, n);
@@ -183,6 +200,20 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
             if (n->op == LC_NEG) fputs("NULL", e->out);
             else string_literal(e->out, operator_text(n));
             fprintf(e->out, ", value%d);\n", child);
+            if (n->op == LC_REMAINDER) {
+                line(e, "if (!isfinite(number%d)) {", child);
+                e->indent++;
+                line(e, "char text[LG_TEXT_CAPACITY];");
+                line(e, "lg_fail(run, \"%s doesn't like %%s as input\", lg_text(value%d, text));",
+                     n->text, child);
+                e->indent--;
+                line(e, "}");
+                line(e, "number%d = truncf(number%d);", child, child);
+            }
+        }
+        if (n->op == LC_REMAINDER) {
+            line(e, "if (number%d == 0.0f) lg_fail(run, \"Can't divide by zero\");", b);
+            line(e, "float remainder%d = fmodf(number%d, number%d);", id, a, b);
         }
     }
 
@@ -204,11 +235,17 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         list_reference(e, id);
         fputc(')', e->out);
         break;
-    case LC_MAKE_LIST: case LC_SENTENCE: {
+    case LC_MAKE_LIST: case LC_SENTENCE: case LC_MAKE_WORD: {
         int count = 0;
         for (int arg = a; arg; arg = e->program->nodes[arg].next) count++;
-        fprintf(e->out, "lg_build_list(run, %s, %d, ",
-                n->op == LC_SENTENCE ? "true" : "false", count);
+        if (n->op == LC_MAKE_WORD) {
+            fputs("lg_build_word(run, ", e->out);
+            string_literal(e->out, n->text);
+            fprintf(e->out, ", %d, ", count);
+        } else {
+            fprintf(e->out, "lg_build_list(run, %s, %d, ",
+                    n->op == LC_SENTENCE ? "true" : "false", count);
+        }
         if (a) {
             fputs("(const LgValue[]){ ", e->out);
             for (int arg = a; arg; arg = e->program->nodes[arg].next)
@@ -247,6 +284,10 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
     case LC_SUB: fprintf(e->out, "lg_num(number%d - number%d)", a, b); break;
     case LC_MUL: fprintf(e->out, "lg_num(number%d * number%d)", a, b); break;
     case LC_DIV: fprintf(e->out, "lg_divide(run, number%d, number%d)", a, b); break;
+    case LC_INT: fprintf(e->out, "lg_num(truncf(number%d))", a); break;
+    case LC_ABS: fprintf(e->out, "lg_num(fabsf(number%d))", a); break;
+    case LC_SIN: fprintf(e->out, "lg_num(sinf(number%d * (3.14159265358979323846f / 180.0f)))", a); break;
+    case LC_REMAINDER: fprintf(e->out, "lg_num(remainder%d == 0.0f ? 0.0f : remainder%d)", id, id); break;
     case LC_NEG: fprintf(e->out, "lg_num(-number%d)", a); break;
     case LC_LT: fprintf(e->out, "lg_bool(number%d < number%d)", a, b); break;
     case LC_GT: fprintf(e->out, "lg_bool(number%d > number%d)", a, b); break;
@@ -258,6 +299,13 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         string_literal(e->out, n->text);
         fprintf(e->out, ", value%d))", a);
         break;
+    case LC_POPCOUNT16:
+        fprintf(e->out, "lg_num((float)crisp_popcount16(cl_logo_popcount16_arg(number%d), cl_logo_popcount16_arg(number%d)))", a, b);
+        break;
+    case LC_CRC8_UPDATE:
+        fprintf(e->out, "lg_num((float)crisp_crc8_update(cl_logo_crc8_byte(lg_numeric(run, \"crispcrc8\", value%d)), "
+                        "cl_logo_crc8_byte(lg_numeric(run, \"crispcrc8\", value%d))))", a, b);
+        break;
     case LC_Q8_MUL:
         fprintf(e->out, "lg_num((float)cl_logo_q8_mul(run, value%d, value%d))", a, b);
         break;
@@ -266,6 +314,27 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         fprintf(e->out, "lg_num((float)%s(cl_logo_ini_integer(lg_numeric(run, \"%s\", value%d)), "
                         "cl_logo_ini_integer(lg_numeric(run, \"%s\", value%d))))",
                 n->op == LC_INI_PUT ? "cl_front_ini_put" : "cl_front_ini_field", op, a, op, b);
+        break;
+    }
+    case LC_HEX_ENCODE_READ: case LC_HEX_ENCODE_PUT: {
+        const char *op = n->op == LC_HEX_ENCODE_PUT ? "clhexeput" : "clhexeread";
+        fprintf(e->out, "lg_num((float)%s(cl_logo_hex_encode_integer(lg_numeric(run, \"%s\", value%d)), "
+                        "cl_logo_hex_encode_integer(lg_numeric(run, \"%s\", value%d))))",
+                n->op == LC_HEX_ENCODE_PUT ? "cl_front_hex_encode_put" : "cl_front_hex_encode_read", op, a, op, b);
+        break;
+    }
+    case LC_BASE64_READ: case LC_BASE64_PUT: {
+        const char *op = n->op == LC_BASE64_PUT ? "clb64put" : "clb64read";
+        fprintf(e->out, "lg_num((float)%s(cl_logo_base64_integer(lg_numeric(run, \"%s\", value%d)), "
+                        "cl_logo_base64_integer(lg_numeric(run, \"%s\", value%d))))",
+                n->op == LC_BASE64_PUT ? "cl_front_base64_put" : "cl_front_base64_read", op, a, op, b);
+        break;
+    }
+    case LC_BASE64_ENCODE_READ: case LC_BASE64_ENCODE_PUT: {
+        const char *op = n->op == LC_BASE64_ENCODE_PUT ? "clb64eput" : "clb64eread";
+        fprintf(e->out, "lg_num((float)%s(cl_logo_base64_encode_integer(lg_numeric(run, \"%s\", value%d)), "
+                        "cl_logo_base64_encode_integer(lg_numeric(run, \"%s\", value%d))))",
+                n->op == LC_BASE64_ENCODE_PUT ? "cl_front_base64_encode_put" : "cl_front_base64_encode_read", op, a, op, b);
         break;
     }
     case LC_JSON_FIELD: case LC_JSON_PUT: case LC_JSON_TOKENS: {
@@ -301,6 +370,14 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
             fprintf(e->out, "%svalue%d", input == a ? "" : ", ", input);
         fprintf(e->out, "}, %d)", n->op == LC_SEARCH_MID ? 2 : 6);
         break;
+    case LC_GCD:
+        fprintf(e->out, "lg_num((float)crisp_gcd(cl_logo_gcd_arg(number%d), cl_logo_gcd_arg(number%d)))", a, b);
+        break;
+    case LC_CALENDAR_DAYS:
+        fprintf(e->out, "lg_num((float)cl_calendar_days("
+                        "cl_logo_calendar_input(lg_numeric(run, \"crispdaysinmonth\", value%d)), "
+                        "cl_logo_calendar_input(lg_numeric(run, \"crispdaysinmonth\", value%d))))", a, b);
+        break;
     case LC_CRC16_HI: case LC_CRC16_LO:
         fprintf(e->out, "cl_logo_report(run, value%d, value%d, value%d, %d)",
                 a, b, e->program->nodes[b].next, n->op == LC_CRC16_HI);
@@ -316,6 +393,18 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         fprintf(e->out, ", value%d)", a);
         break;
     case LC_READWORD: fputs("lg_readword(run)", e->out); break;
+    case LC_FIRST:
+        fputs("lg_item(run, ", e->out);
+        string_literal(e->out, n->text);
+        fprintf(e->out, ", lg_num(1.0f), value%d)", a);
+        break;
+    case LC_BUTFIRST: case LC_FPUT: case LC_REVERSE: case LC_BEFORE_P:
+        fprintf(e->out, "%s(run, ", sequence_reporter(n->op));
+        string_literal(e->out, n->text);
+        fprintf(e->out, ", value%d", a);
+        if (b) fprintf(e->out, ", value%d", b);
+        fputc(')', e->out);
+        break;
     case LC_LOWERCASE: case LC_NOT: case LC_MEMBER_P:
         if (n->op == LC_LOWERCASE) fputs("lg_lowercase(run, ", e->out);
         else if (n->op == LC_NOT) fputs("lg_bool(!lg_truth(run, ", e->out);
@@ -358,6 +447,18 @@ static void statements(Emitter *e, int first, int loop)
         if (n->op == LC_CALL) {
             expression(e, id, loop, false);
             line(e, "lg_unused(run, value%d);", id);
+        } else if (n->op == LC_WHILE) {
+            line(e, "for (;;) {");
+            e->indent++;
+            if (e->uses_heap) line(e, "lg_list_checkpoint(run, frame, list_floor);");
+            location(e, n);
+            line(e, "lg_poll(run);");
+            expression(e, a, loop, true);
+            location(e, n);
+            line(e, "if (!lg_truth(run, \"while\", value%d)) break;", a);
+            statements(e, n->body, loop);
+            e->indent--;
+            line(e, "}");
         } else {
             begin_staged_inputs(e, n);
             if (a) expression(e, a, loop, true);
@@ -512,9 +613,13 @@ static void procedure(Emitter *e, int index)
 bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
 {
     Emitter e = { .out = out, .program = program };
-    bool lists = false, empty_list = false, readword = false;
     bool isqrt = false;
-    bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false, prng = false, hex = false, json = false, ini = false, q8 = false;
+    bool gcd = false;
+    bool popcount16 = false;
+    bool calendar = false;
+    bool lists = false, empty_list = false, readword = false, make_word = false;
+    bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false, prng = false, hex = false, json = false, ini = false, base64 = false, base64_encode = false, q8 = false, crc8 = false;
+    bool hex_encode = false;
     for (int i = 1; i <= program->node_count; i++) {
         LcOp op = program->nodes[i].op;
         if (op == LC_FOREVER) e.uses_forever = true;
@@ -522,8 +627,13 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
             lists = true;
             if (!program->nodes[i].first) empty_list = true;
         }
+        if (op == LC_POPCOUNT16) popcount16 = true;
+        if (op == LC_CRC8_UPDATE) crc8 = true;
         if (op == LC_Q8_MUL) q8 = true;
         if (op == LC_INI_FIELD || op == LC_INI_PUT) ini = true;
+        if (op == LC_HEX_ENCODE_READ || op == LC_HEX_ENCODE_PUT) hex_encode = true;
+        if (op == LC_BASE64_READ || op == LC_BASE64_PUT) base64 = true;
+        if (op == LC_BASE64_ENCODE_READ || op == LC_BASE64_ENCODE_PUT) base64_encode = true;
         if (op == LC_JSON_FIELD || op == LC_JSON_PUT || op == LC_JSON_TOKENS) json = true;
         if (op == LC_HEX_PAIR || op == LC_HEX_COUNT) hex = true;
         if (op == LC_ISQRT) isqrt = true;
@@ -531,7 +641,17 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (op == LC_SORT_INDEX || op == LC_SORT_AFTER) sort = true;
         if (op == LC_SEARCH_MID || op == LC_SEARCH_STEP) search = true;
         if (op == LC_CRC16_HI || op == LC_CRC16_LO) crc16 = true;
+        if (op == LC_GCD) gcd = true;
+        if (op == LC_CALENDAR_DAYS) calendar = true;
         if (op == LC_READWORD) readword = true;
+        if (op == LC_MAKE_WORD) {
+            make_word = true;
+            e.uses_heap = true;
+        }
+        if (sequence_reporter(op)) {
+            e.uses_sequences = true;
+            if (op != LC_BEFORE_P) e.uses_heap = true;
+        }
         if (op == LC_RERANDOM) seeded_random = true;
         if (program->nodes[i].stages_inputs) stages_inputs = true;
         if (op == LC_MAKE_LIST || op == LC_SENTENCE || op == LC_READWORD || op == LC_LOWERCASE)
@@ -545,15 +665,26 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (fwrite(lc_pcg_runtime, 1, sizeof lc_pcg_runtime, out) != sizeof lc_pcg_runtime) return false;
     }
     if (fwrite(lc_runtime, 1, sizeof lc_runtime, out) != sizeof lc_runtime) return false;
+    if (popcount16) fputs("\n#include \"bindings/logo/popcount16-number.h\"\n", out);
+    if (crc8) fputs("\n#include \"bindings/logo/crc8-number.h\"\n", out);
+    if (calendar) fputs("\n#include \"bindings/logo/calendar-number.h\"\n", out);
     if (q8) fputs("\n#include \"bindings/logo/q8-rich.h\"\n", out);
     if (ini) fputs("\n#include \"bindings/logo/ini-number.h\"\n", out);
+    if (hex_encode) fputs("\n#include \"bindings/logo/hex_encode-number.h\"\n", out);
+    if (base64) fputs("\n#include \"bindings/logo/base64-number.h\"\n", out);
+    if (base64_encode) fputs("\n#include \"bindings/logo/base64_encode-number.h\"\n", out);
     if (json) fputs("\n#include \"bindings/logo/json-number.h\"\n", out);
     if (hex) fputs("\n#include \"bindings/logo/hex-number.h\"\n", out);
     if (isqrt) fputs("\n#include \"bindings/logo/isqrt-number.h\"\n", out);
     if (prng) fputs("\n#include \"bindings/logo/prng-number.h\"\n", out);
+    if (gcd) fputs("\n#include \"bindings/logo/gcd-number.h\"\n", out);
     if (sort) fputs("\n#include \"bindings/logo/sort-rich.h\"\n", out);
     if (search) fputs("\n#include \"bindings/logo/search-rich.h\"\n", out);
     if (crc16) fputs("\n#include \"bindings/logo/rich.h\"\n", out);
+    if (make_word && fwrite(lc_word_runtime, 1, sizeof lc_word_runtime, out) != sizeof lc_word_runtime)
+        return false;
+    if (e.uses_sequences && fwrite(lc_sequence_runtime, 1, sizeof lc_sequence_runtime, out) != sizeof lc_sequence_runtime)
+        return false;
     if (empty_list) fputs("\nstatic const LgValue lg_nil[] = { { .kind = LG_NO_OUTPUT } };\n", out);
     fputs("\n/* Logo program */\n", out);
     for (int i = 0; i < program->proc_count; i++) {
