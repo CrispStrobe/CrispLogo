@@ -37,6 +37,8 @@ async function replay() {
   if (fullscreenStatus !== 0 || fullscreenEvents.join(' ') !== 'clear pose pose fullscreen') {
     throw new Error('CS FS returned ' + fullscreenStatus + ' with events ' + fullscreenEvents.join(' '));
   }
+  const windowEvents = [];
+  const windowStatus = await run('window', {turtle: event => windowEvents.push(event)});
   const events = [];
   const drawing = await run('squares', {turtle: event => events.push(event)});
   // Import once and call the same generated function twice without replacing the realm.
@@ -69,7 +71,7 @@ async function replay() {
   }
   lateError.call(retired, new ErrorEvent('error', {message: 'retired worker error'}));
   const stopped = await busy, replacement = await fresh;
-  return {consoleResult, predicates, hello, square, drawing, events, failure, prefix, diagnostics, stopped, marker, replacement};
+  return {window: {status: windowStatus, events: windowEvents}, consoleResult, predicates, hello, square, drawing, events, failure, prefix, diagnostics, stopped, marker, replacement};
 }
 
 try {

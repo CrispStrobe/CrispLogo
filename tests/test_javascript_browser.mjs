@@ -31,6 +31,7 @@ const sources = {
   predicates: await fixture('./fixtures/compiler/predicates.lgo'),
   squares: await fixture('../examples/compiler/squares.lgo'),
   fullscreen: await fixture('./fixtures/compiler/stars-fullscreen.lgo'),
+  window: await fixture('./fixtures/compiler/stars-window.lgo'),
   failure: 'print "007\nprint 1 / 0\nprint "after\n',
   occupied: 'repeat 2000000000 [if repcount = 1 [print "occupied] repeat 2000000000 []]\n'
 };
@@ -84,6 +85,11 @@ try {
   assert.equal(result.prefix, '007\n');
   assert.deepEqual(result.diagnostics, [{file: 'failure.lgo', line: 2, column: 9, message: "Can't divide by zero"}]);
 
+  const displayEvents = result.window.events.map(event => event.kind);
+  assert.equal(result.window.status, 0);
+  assert.deepEqual(displayEvents, ['clear', 'pose', 'pose', 'fullscreen', 'window']);
+  assert.deepEqual(result.window.events.at(-1), {...result.window.events.at(-2), kind: 'window'});
+
   assert.deepEqual(result.hello, {status: 0, text: 'Hello from Pico Logo\n'});
   assert.equal(result.square.status, 0);
   assert.equal(result.square.text, 'Square complete\n');
@@ -111,6 +117,7 @@ try {
   assert.equal(pose.visible, true);
   assert.ok([...requests].every(url => new URL(url).origin === origin), 'Unexpected external request');
   const report = {engine: values.engine, version: browser.version(), policy: csp, moduleSHA256: hashes,
+    displayEvents,
     archivedExamples: {hello: result.hello.text, square: result.square.text, squareSegments: archivedLines.length},
     predicates: result.predicates.text, console: expected.text, diagnostic: result.diagnostics[0], turtleEvents: events.length, segments: lines.length,
     stopped: result.stopped, staleDeliveries: 3, sameModuleDrawingReplays: 2};
