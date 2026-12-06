@@ -51,13 +51,22 @@ function formatLogoNumber(n) {
     return sign + digits.slice(0, before) + "." + digits.slice(before);
 }
 
-// The compiler records numeric source words using Logo's own conversion.
-// ITEM on a word can also produce a new one-character word at run time.
+// Source words use the interpreter's exact conversion, even at binary32
+// rounding boundaries. The only new numeric spellings at run time are ITEM
+// digits and the at-most-six significant digits written by formatLogoNumber.
 function asLogoNumber(value) {
     if (typeof value === "number") return value;
-    if (typeof value === "string" && value.length === 1 && value >= "0" && value <= "9")
-        return value.charCodeAt(0) - 48;
-    return numericWords.get(value);
+    if (typeof value !== "string") return undefined;
+    const literal = numericWords.get(value);
+    if (literal !== undefined) return literal;
+    if (!/^-?\d+(?:\.\d+)?(?:[en]\d+)?$/.test(value)) return undefined;
+    const marker = value.indexOf("n");
+    if (marker < 0) return f32(Number(value));
+    // Logo's N notation rounds the mantissa and each division separately.
+    let number = f32(Number(value.slice(0, marker)));
+    const places = Number(value.slice(marker + 1));
+    for (let i = 0; i < places && number !== 0; ++i) number = f32(number / 10);
+    return number;
 }
 
 // PRINT omits the outer brackets and preserves every item. Diagnostics
@@ -120,6 +129,45 @@ function createRuntime(host, file) {
             host.diagnostic?.({file, line, column, message: "Stopped!"});
             throw stopped;
         }
+    }
+
+    let stagedCalls = 0;
+    const listShapes = new WeakMap();
+    const maxListCells = 65535;
+    const maxListDepth = 64;
+
+    // Count each occurrence of a shared sublist so both PRINT and structural
+    // equality stay bounded. Immutable arrays let us reuse their measurements.
+    function listShape(items) {
+        const cached = listShapes.get(items);
+        if (cached) return cached;
+        let cells = items.length, depth = 1;
+        for (const item of items) {
+            if (!Array.isArray(item)) continue;
+            const child = listShape(item);
+            cells += child.cells;
+            depth = Math.max(depth, child.depth + 1);
+        }
+        if (depth > maxListDepth) fail("Compiled list nesting limit exceeded");
+        if (cells > maxListCells) fail("Out of space");
+        const shape = {cells, depth};
+        listShapes.set(items, shape);
+        return shape;
+    }
+
+    function buildList(sentence, ...values) {
+        const items = [];
+        for (const value of values) {
+            if (value === emptyLocal) continue;
+            if (sentence && Array.isArray(value)) {
+                if (items.length + value.length > maxListCells) fail("Out of space");
+                for (const item of value) items.push(item);
+            } else {
+                items.push(typeof value === "number" ? formatLogoNumber(value) : value);
+            }
+        }
+        listShape(items);
+        return Object.freeze(items);
     }
 
     function numeric(value, spelling) {
@@ -210,6 +258,12 @@ function createRuntime(host, file) {
         unused(result) {
             if (result !== undefined) fail("I don't know what to do with " + logoText(result));
         },
+        buildList,
+        beginStagedInputs(limit) {
+            if (stagedCalls >= limit) fail("Too many nested operations");
+            ++stagedCalls;
+        },
+        endStagedInputs() { --stagedCalls; },
         print(value) {
             const text = Array.isArray(value) ? printList(value) : logoText(value);
             if (!host.write || host.write(text + "\n") === false) fail("Output failed");

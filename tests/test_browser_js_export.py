@@ -95,7 +95,10 @@ def edit_and_download(browser, origin, work, compiler, oracle):
     original = field.input_value()
     changed_literal = original.replace("print double 21", "print double 24")
     changed_body = changed_literal.replace("output product 2 :n", "output sum 2 :n")
+    fixture = ROOT / "tests/fixtures/compiler/computed-lists.lgo"
     examples = (("original", original, "42\n"), ("literal", changed_literal, "48\n"),
+                ("computed-lists", fixture.read_text(encoding="utf-8"),
+                 fixture.with_suffix(".stdout").read_text(encoding="utf-8")),
                 ("procedure", changed_body, "26\n"))
     records = {}
     for name, source, expected in examples:

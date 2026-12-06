@@ -30,6 +30,7 @@ const sources = {
   semantics: await fixture('./fixtures/compiler/semantics.lgo'),
   predicates: await fixture('./fixtures/compiler/predicates.lgo'),
   item: await fixture('./fixtures/compiler/item.lgo'),
+  'computed-lists': await fixture('./fixtures/compiler/computed-lists.lgo'),
   'item-failure': 'to probe\n  print ItEm 3 [blue gold]\nend\nprobe\n',
   squares: await fixture('../examples/compiler/squares.lgo'),
   failure: 'print "007\nprint 1 / 0\nprint "after\n',
@@ -80,6 +81,7 @@ try {
     text: '3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n'});
   assert.deepEqual(result.item, {status: 0,
     text: '2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n'});
+  assert.deepEqual(result.computedLists, {status: 0, text: await fixture('./fixtures/compiler/computed-lists.stdout')});
   assert.equal(result.itemFailure, 1);
   assert.deepEqual(result.itemDiagnostics, [
     {file: 'item-failure.lgo', line: 2, column: 9, message: 'Too few items in [] in probe'}
@@ -120,6 +122,7 @@ try {
   const report = {engine: values.engine, version: browser.version(), policy: csp, moduleSHA256: hashes,
     archivedExamples: {hello: result.hello.text, square: result.square.text, squareSegments: archivedLines.length},
     predicates: result.predicates.text, item: result.item.text, itemDiagnostic: result.itemDiagnostics[0],
+    computedLists: result.computedLists.text,
     console: expected.text, diagnostic: result.diagnostics[0], turtleEvents: events.length, segments: lines.length,
     stopped: result.stopped, staleDeliveries: 3, sameModuleDrawingReplays: 2};
   if (values.report) await writeFile(values.report, JSON.stringify(report, null, 2) + '\n');

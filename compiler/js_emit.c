@@ -1,6 +1,7 @@
 // Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
 #include "compiler.h"
 #include "embedded_js_runtime.h"
+#include "core/eval_ops.h"
 #include "core/value.h"
 
 #include <math.h>
@@ -108,6 +109,11 @@ static const char *turtle_op(LcOp op)
     }
 }
 
+static bool builds_list(LcOp op)
+{
+    return op == LC_MAKE_LIST || op == LC_SENTENCE;
+}
+
 static bool supported(LcOp op)
 {
     switch (op) {
@@ -116,7 +122,7 @@ static bool supported(LcOp op)
     case LC_STOP: case LC_IF: case LC_IFELSE: case LC_REPEAT:
         return true;
     default:
-        return math_op(op) || turtle_op(op) || inspection_op(op);
+        return builds_list(op) || math_op(op) || turtle_op(op) || inspection_op(op);
     }
 }
 
@@ -160,9 +166,22 @@ static void literal_lists(JsEmitter *e)
 static void expression(JsEmitter *e, int id, int loop, bool needs_value)
 {
     const LcNode *n = &e->program->nodes[id];
+    if (n->stages_inputs) {
+        location(e, n);
+        line(e, "r.beginStagedInputs(%d);", MAX_PRIM_ARG_SPILL_CALLS);
+    }
     if (n->op != LC_LIST) {
         for (int arg = n->first; arg; arg = e->program->nodes[arg].next)
             expression(e, arg, loop, true);
+    }
+    if (builds_list(n->op)) {
+        location(e, n);
+        indent(e);
+        fprintf(e->out, "const v%d = r.buildList(%s", id, n->op == LC_SENTENCE ? "true" : "false");
+        arguments(e, n->first);
+        fputs(");\n", e->out);
+        if (n->stages_inputs) line(e, "r.endStagedInputs();");
+        return;
     }
     const char *inspection = inspection_op(n->op);
     if (n->op == LC_VAR || n->op == LC_CALL || math_op(n->op) || inspection)
@@ -315,7 +334,7 @@ bool lc_emit_js(FILE *out, const LcProgram *program, const char *filename, FILE 
 {
     for (int i = 1; i <= program->node_count; ++i) {
         const LcNode *n = &program->nodes[i];
-        if (!supported(n->op) || n->stages_inputs) {
+        if (!supported(n->op) || (n->stages_inputs && !builds_list(n->op))) {
             fprintf(errors, "%s:%u:%u: %s is outside the JavaScript profile\n",
                     filename, n->line, n->column, n->text);
             return false;
