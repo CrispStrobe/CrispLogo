@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 0 ]; then
+    echo 'Usage: play (enter blue or gold on standard input)' >&2
+    exit 2
+fi
+
+launcher=$(readlink -f -- "$0")
+bundle=${launcher%/*}
+exec "$bundle/runtime/bin/logo" -- "$bundle/parcel.lgo"
