@@ -1,0 +1,102 @@
+{
+  "platform": "Linux x86_64",
+  "compilerRevision": "b6fb8173e48c9549c0ecc20d6b771766d1bf765c",
+  "sameGeneratedCAndWasmAt": "8ef540aeb03a359e6f856974d0c320f4759423a0",
+  "archiveMember": "startup",
+  "archiveMemberBytes": 1242,
+  "archiveMemberSha256": "97019a7bcac0f2d469ce3223b5c9de85443573639693ce3bf695a7bb54f344ff",
+  "appendedSource": "\nprint divisor? 4 20\nprint divisor? 4 22\nprint sort.into [apple Apple 2 Zebra 10 2] []\nsetbg 0\nwindow\narcr 12 90\narcl 12 90\narcr 12 -90\narcl 12 -90\ncircler 12\ncirclel 12\narc.walk 12 0\nwrap\n",
+  "completeSourceSha256": "9791335d3e5c6d2317ee0c6c167e59886c9fcade8ca79ded8c704110d1b5fc7d",
+  "generatedCSha256": "c0c4ea900f3eb8cbe8f1f6ef6bf7a2e93a987636a1b10ba51e39084b1bd741d1",
+  "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 4.0.23 (7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed)",
+  "compileFlags": [
+    "-std=c99",
+    "-O2",
+    "-sSTANDALONE_WASM=1",
+    "-sSUPPORT_LONGJMP=wasm",
+    "-sALLOW_MEMORY_GROWTH=0",
+    "-sINITIAL_MEMORY=2097152",
+    "-sSTACK_SIZE=262144"
+  ],
+  "nativeCC": "cc (Debian 14.2.0-19) 14.2.0",
+  "nodeWASI": "v24.22.3",
+  "reference": "tests/stars_oracle.c (interpreter); complete stroke order, numeric coordinates, pen state, final pose and console checked",
+  "traceHost": "tests/fixtures/compiler/stars-trace-host.c, invoked as trace_with_options(0, NULL) from int main(void) for WASI without argv imports",
+  "svgHost": "examples/compiler/svg_host.c",
+  "worker": "examples/compiler/compiled_runner.mjs",
+  "expectedConsole": "true\nfalse\n10 2 2 Apple Zebra apple\n",
+  "interpreterTraceSha256": "090299901cbf6e350f049584b3fc7137f35ad24cda4192322b2d68d46846cf6b",
+  "coordinateToleranceLogoUnits": 0.002,
+  "bearingToleranceDegrees": 0.002,
+  "nativeTraceVsInterpreter": {
+    "maxCoordinateError": 1.5300000001161607e-05,
+    "maxBearingErrorDegrees": 2.38418579e-06
+  },
+  "nodeTraceVsInterpreter": {
+    "maxCoordinateError": 1.5300000001161607e-05,
+    "maxBearingErrorDegrees": 2.38418579e-06
+  },
+  "nodeSVGvsInterpreter": {
+    "edges": 140,
+    "maxCoordinateError": 1.5300000001161607e-05
+  },
+  "nativeSVGvsInterpreter": {
+    "edges": 140,
+    "maxCoordinateError": 1.5300000001161607e-05
+  },
+  "modules": {
+    "trace": {
+      "sha256": "07178d299065494ab4714d30404ad6b049562e817ff5b617afa05214e84c3620",
+      "bytes": 81924,
+      "nodeOutputSha256": "e7f3907e7e69440784da241244b9421ba82a02805061e07999e2887d52586b4e"
+    },
+    "svg": {
+      "sha256": "334077ee79a9f138bf0834cbee597fbcfa498c90c42e7a7ff86d2f465e85b755",
+      "bytes": 86635,
+      "nodeOutputSha256": "50e08be18cecc56a41b8ef493fe086ff29f7a49504ee2b1282b3436aa22a5e04"
+    }
+  },
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "exitStatusTrace": 0,
+      "exitStatusSVG": 0,
+      "traceAndSVGByteIdenticalToNode": true,
+      "svgEdges": 140,
+      "canvasPixelsWithRedAndAlphaAboveZero": 347,
+      "compiledUnchangedStartupC99Sha256": "820567400ef496d966a497d6795d8abd04be7c03f34dee0079d4eaa16e8d4a31"
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "exitStatusTrace": 0,
+      "exitStatusSVG": 0,
+      "traceAndSVGByteIdenticalToNode": true,
+      "svgEdges": 140,
+      "canvasPixelsWithRedAndAlphaAboveZero": 107,
+      "compiledUnchangedStartupC99Sha256": "820567400ef496d966a497d6795d8abd04be7c03f34dee0079d4eaa16e8d4a31"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "exitStatusTrace": 0,
+      "exitStatusSVG": 0,
+      "traceAndSVGByteIdenticalToNode": true,
+      "svgEdges": 140,
+      "canvasPixelsWithRedAndAlphaAboveZero": 408,
+      "compiledUnchangedStartupC99Sha256": "820567400ef496d966a497d6795d8abd04be7c03f34dee0079d4eaa16e8d4a31"
+    }
+  ],
+  "canvasDimensions": [
+    640,
+    480
+  ],
+  "replay": [
+    "Concatenate the archived startup bytes with appendedSource and save as startup.lgo.",
+    "Run logoc --target c99 startup.lgo -o startup.c.",
+    "Build both hosts with emcc, compileFlags, -DLOGO_NO_MAIN -include startup.c, and -o trace.wasm or svg.wasm. For the trace host, rename its existing main via the preprocessor then call the renamed entry point with argc=0 and argv=NULL from int main(void).",
+    "Run each module as a Node/WASI preview1 command, then with CompiledLogoRunner.run(bytes, {sha256}) in each engine. The hosts send Logo PRINT to stderr. Parse ordered SVG line coordinates or trace fields in stdout. The final trace WRAP record contains the position and accumulated heading."
+  ],
+  "browserCompilerFilename": "startup.lgo"
+}

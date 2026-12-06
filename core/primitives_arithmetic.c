@@ -260,15 +260,19 @@ static Result prim_intquotient(Evaluator *eval, int argc, Value *args)
 static Result prim_remainder(Evaluator *eval, int argc, Value *args)
 {
     UNUSED(eval); UNUSED(argc);
-    REQUIRE_NUMBER(args[0], a);
-    REQUIRE_NUMBER(args[1], b);
-    
-    int ia = (int)a;
-    int ib = (int)b;
-    if (ib == 0)
+    float operands[2];
+    for (int i = 0; i < 2; ++i)
+    {
+        if (!value_to_number(args[i], &operands[i]) || !isfinite(operands[i]))
+            return result_error_arg(ERR_DOESNT_LIKE_INPUT, NULL, value_to_string(args[i]));
+        operands[i] = truncf(operands[i]);
+    }
+    if (operands[1] == 0.0f)
         return result_error_arg(ERR_DIVIDE_BY_ZERO, NULL, NULL);
-    
-    return result_ok(value_number((float)(ia % ib)));
+
+    // Logo numbers are binary32; neither operand needs to fit in a host int.
+    float remainder = fmodf(operands[0], operands[1]);
+    return result_ok(value_number(remainder == 0.0f ? 0.0f : remainder));
 }
 
 // modulo - outputs the remainder of integer1 / integer2 using floor division,

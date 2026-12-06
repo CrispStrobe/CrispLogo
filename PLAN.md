@@ -14,7 +14,7 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 
 ## Next in this fork
 
-- [ ] **CL08/CL11 · Extend example coverage by one program.** Run the [compiler audit](scripts/audit_compiler_examples.py), select one rejected source from the reviewed archive and reduce its first failure to a fixture. Match interpreter output or drawing for the unchanged program and rerun the eleven-source audit. [Language contract](docs/LOGO-COMPILER.md)
+- [ ] **CL08/CL11 · Compile `pathcat` from `tools/migrate` as rich C99.** The [archived utility](logo/tools/migrate) first fails at `WORD` on line 4, column 29. Compile its unchanged `pathcat` definition with both the two-input and parenthesized three-input forms. Match the interpreter’s `/hello` and `/sd/hello` for root and nested paths. Rerun the [eleven-source audit](scripts/audit_compiler_examples.py), preserve the five admitted programs and record the next diagnostic for the full utility.
 - [ ] **CL11.2 · Qualify Intel macOS and Windows ARM64 independently.** On each native runner, build `logoc`, regenerate the four reference applications, compare C output and run both sets. Record the ABI, failure location and preservation of existing output. [Desktop replay criteria](docs/COMPILER-TARGETS.md#desktop-and-distribution)
 
 ## Tasks with prerequisites

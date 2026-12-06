@@ -99,6 +99,7 @@ jobs:
           python3 tests/test_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc cc
           python3 tests/test_compiler_turtle.py --compiler build-host/logoc --cc cc
           python3 tests/test_compiler_stars.py --compiler build-host/logoc --oracle build-tests/tests/stars_oracle --cc clang
+          python3 tests/test_compiler_startup.py --compiler build-host/logoc --oracle build-tests/tests/stars_oracle --cc clang
           python3 tests/test_compiler_wrap.py --compiler build-host/logoc --oracle build-tests/tests/wrap_oracle --cc clang
           python3 scripts/audit_compiler_examples.py --compiler build-host/logoc
 
