@@ -741,7 +741,7 @@ if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND (NOT EMSCRIPTEN OR LOGO_BUILD_WASM_COM
         COMMAND ${CMAKE_COMMAND} "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}"
                 "-DOUTPUT=${embedded_runtime}" -P "${CMAKE_CURRENT_SOURCE_DIR}/compiler/embed_runtime.cmake"
         DEPENDS LICENSE core/format_number_impl.h core/n_number_impl.h
-                compiler/runtime.h compiler/sequence_runtime.h compiler/embed_runtime.cmake
+                compiler/runtime.h compiler/sequence_runtime.h compiler/word_runtime.h compiler/embed_runtime.cmake
                 third_party/pcg/pcg32_impl.h third_party/pcg/LICENSE-MIT.txt
         VERBATIM
     )
