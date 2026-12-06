@@ -131,6 +131,9 @@ typedef struct {
 } Builtin;
 
 static const Builtin builtins[] = {
+#ifdef LOGO_ENABLE_CIRCUIT
+    {"clcircuit", LC_CIRCUIT, 5, false},
+#endif
 #ifdef CRISPLIB_LOGO_POPCOUNT16
     {"clpopcount16", LC_POPCOUNT16, 2, false},
 #endif
@@ -242,7 +245,7 @@ static bool fixed_parenthesized_reporter(LcOp op)
 {
     switch (op) {
     case LC_INT: case LC_ABS: case LC_SIN: case LC_REMAINDER:
-    case LC_FIRST: case LC_BUTFIRST: case LC_REVERSE: case LC_FPUT: case LC_BEFORE_P:
+    case LC_CIRCUIT: case LC_FIRST: case LC_BUTFIRST: case LC_REVERSE: case LC_FPUT: case LC_BEFORE_P:
         return true;
     default:
         return false;

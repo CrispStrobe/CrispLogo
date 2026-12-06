@@ -174,6 +174,16 @@ typedef enum { TARGET_C99, TARGET_C89, TARGET_JS } Target;
 static bool publish(const LcProgram *program, const char *filename,
                     const PathChar *output, const char *output_label, Target target)
 {
+    if (target != TARGET_C89) {
+        for (int i = 1; i <= program->node_count; ++i) {
+            const LcNode *node = &program->nodes[i];
+            if (node->op == LC_CIRCUIT) {
+                fprintf(stderr, "%s:%u:%u: CLCIRCUIT requires the compact C89 profile\n",
+                        filename, node->line, node->column);
+                return false;
+            }
+        }
+    }
     PathChar *temp;
     FILE *stream = open_temp(output, &temp);
     if (!stream) {

@@ -117,3 +117,12 @@ Raspberry Pi is a trademark of Raspberry Pi Ltd.
 
 The optional [CrispLib hexadecimal encoder](docs/CRISPLIB-HEX-ENCODE.md) exposes
 `clhexeput` and `clhexeread` in the interpreter, browser worker and compiled Logo.
+
+### Circuit peripherals
+
+Brickwright's **Run in Circuit** action uses compact C89 compilation with
+`LOGO_ENABLE_CIRCUIT=ON`. Write `(clcircuit service a b c d)` to call the
+linked CrispLib Circuit provider. The reporter takes five integers and returns
+the provider result. Use zero for unused arguments. The ordinary Logo
+interpreter and other code generation profiles continue to use their existing
+primitive sets. See the [CrispLib circuit ABI](https://github.com/CrispStrobe/CrispLib/blob/main/include/crisp/circuit.h).
