@@ -128,11 +128,29 @@ typedef struct {
 } Builtin;
 
 static const Builtin builtins[] = {
+#ifdef CRISPLIB_LOGO_POPCOUNT16
+    {"clpopcount16", LC_POPCOUNT16, 2, false},
+#endif
+#ifdef CRISPLIB_LOGO_CRC8
+    {"crispcrc8", LC_CRC8_UPDATE, 2, false},
+#endif
+#ifdef CRISPLIB_LOGO_CALENDAR
+    {"crispdaysinmonth", LC_CALENDAR_DAYS, 2, false},
+#endif
 #ifdef CRISPLIB_LOGO_Q8
     {"clq8mul", LC_Q8_MUL, 2, false},
 #endif
 #ifdef CRISPLIB_LOGO_INI
     {"clinifield", LC_INI_FIELD, 2, false}, {"cliniput", LC_INI_PUT, 2, false},
+#endif
+#ifdef CRISPLIB_LOGO_HEX_ENCODE
+    {"clhexeread", LC_HEX_ENCODE_READ, 2, false}, {"clhexeput", LC_HEX_ENCODE_PUT, 2, false},
+#endif
+#ifdef CRISPLIB_LOGO_BASE64
+    {"clb64read", LC_BASE64_READ, 2, false}, {"clb64put", LC_BASE64_PUT, 2, false},
+#endif
+#ifdef CRISPLIB_LOGO_BASE64_ENCODE
+    {"clb64eread", LC_BASE64_ENCODE_READ, 2, false}, {"clb64eput", LC_BASE64_ENCODE_PUT, 2, false},
 #endif
 #ifdef CRISPLIB_LOGO_JSON
     {"cljsonfield", LC_JSON_FIELD, 2, false},
@@ -143,6 +161,9 @@ static const Builtin builtins[] = {
 #endif
 #ifdef CRISPLIB_LOGO_PRNG
     {"clprngnext", LC_PRNG_NEXT, 1, false},
+#endif
+#ifdef CRISPLIB_LOGO_GCD
+    {"crispgcd", LC_GCD, 2, false},
 #endif
 #ifdef CRISPLIB_LOGO_SORT
     {"clsortindex", LC_SORT_INDEX, 1, false}, {"clsortafter", LC_SORT_AFTER, 4, false},
@@ -155,6 +176,12 @@ static const Builtin builtins[] = {
 #endif
     {"sum", LC_ADD, 2, false}, {"difference", LC_SUB, 2, false},
     {"product", LC_MUL, 2, false}, {"quotient", LC_DIV, 2, false},
+    {"int", LC_INT, 1, false}, {"abs", LC_ABS, 1, false},
+    {"sin", LC_SIN, 1, false}, {"remainder", LC_REMAINDER, 2, false},
+    {"first", LC_FIRST, 1, false}, {"butfirst", LC_BUTFIRST, 1, false},
+    {"bf", LC_BUTFIRST, 1, false}, {"reverse", LC_REVERSE, 1, false},
+    {"fput", LC_FPUT, 2, false}, {"before?", LC_BEFORE_P, 2, false},
+    {"beforep", LC_BEFORE_P, 2, false},
     {"repcount", LC_REPCOUNT, 0, false},
     {"random", LC_RANDOM, 1, false}, {"rerandom", LC_RERANDOM, 0, true},
     {"equalp", LC_EQ, 2, false}, {"equal?", LC_EQ, 2, false},
@@ -165,7 +192,7 @@ static const Builtin builtins[] = {
     {"numberp", LC_NUMBER_P, 1, false}, {"number?", LC_NUMBER_P, 1, false},
     {"count", LC_COUNT, 1, false}, {"item", LC_ITEM, 2, false},
     {"list", LC_MAKE_LIST, 2, false}, {"sentence", LC_SENTENCE, 2, false},
-    {"se", LC_SENTENCE, 2, false},
+    {"se", LC_SENTENCE, 2, false}, {"word", LC_MAKE_WORD, 2, false},
     {"readword", LC_READWORD, 0, false}, {"rw", LC_READWORD, 0, false},
     {"lowercase", LC_LOWERCASE, 1, false}, {"not", LC_NOT, 1, false},
     {"memberp", LC_MEMBER_P, 2, false}, {"member?", LC_MEMBER_P, 2, false},
@@ -176,7 +203,7 @@ static const Builtin builtins[] = {
     {"output", LC_OUTPUT, 1, true}, {"op", LC_OUTPUT, 1, true},
     {"stop", LC_STOP, 0, true}, {"if", LC_IF, 1, true},
     {"ifelse", LC_IFELSE, 1, true}, {"repeat", LC_REPEAT, 1, true},
-    {"forever", LC_FOREVER, 0, true},
+    {"forever", LC_FOREVER, 0, true}, {"while", LC_WHILE, 0, true},
     {"forward", LC_FORWARD, 1, true}, {"fd", LC_FORWARD, 1, true},
     {"back", LC_BACK, 1, true}, {"bk", LC_BACK, 1, true},
     {"right", LC_RIGHT, 1, true}, {"rt", LC_RIGHT, 1, true},
@@ -203,6 +230,18 @@ static const Builtin *lookup(Token token)
 
 static int expression(Parser *p, int min_precedence, unsigned depth, bool tail);
 static int statements(Parser *p, bool in_block, unsigned depth);
+
+// These reporters also accept their ordinary arity in parentheses.
+static bool fixed_parenthesized_reporter(LcOp op)
+{
+    switch (op) {
+    case LC_INT: case LC_ABS: case LC_SIN: case LC_REMAINDER:
+    case LC_FIRST: case LC_BUTFIRST: case LC_REVERSE: case LC_FPUT: case LC_BEFORE_P:
+        return true;
+    default:
+        return false;
+    }
+}
 
 typedef enum { COMMAND, REPORTER, PAREN_COMMAND, PAREN_REPORTER } CallForm;
 
@@ -239,7 +278,8 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
     bool explicit_arity = form == PAREN_REPORTER || form == PAREN_COMMAND;
     node->stages_inputs = explicit_arity && p->proc >= 0;
     // These reporters include the authored spelling in their type diagnostics.
-    bool diagnostic_spelling = op == LC_COUNT || op == LC_EMPTY_P || op == LC_ITEM ||
+    bool diagnostic_spelling = fixed_parenthesized_reporter(op) ||
+                               op == LC_COUNT || op == LC_EMPTY_P || op == LC_ITEM || op == LC_MAKE_WORD ||
                                op == LC_IF || op == LC_IFELSE || op == LC_NOT ||
                                op == LC_LOWERCASE || op == LC_MEMBER_P ||
                                op == LC_RANDOM || op == LC_RERANDOM || op == LC_SETPOS ||
@@ -258,21 +298,36 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
     int i = 0;
     for (; explicit_arity ? p->token.type != TOKEN_RIGHT_PAREN : i < arity; ++i) {
         if (explicit_arity) {
+            if (fixed_parenthesized_reporter(op) && i == arity)
+                fail_at(p, token, "too many inputs to parenthesized reporter");
             if (p->token.type == TOKEN_EOF || p->token.type == TOKEN_RIGHT_BRACKET)
                 fail_at(p, p->token, "expected closing parenthesis on this line");
             if ((op == LC_RANDOM || op == LC_RERANDOM) && i == 1)
                 fail_at(p, p->token, "too many inputs to parenthesized random primitive");
             if (i == MAX_PRIM_ARGS)
-                fail_at(p, p->token, "too many inputs to parenthesized list reporter");
+                fail_at(p, p->token, op == LC_MAKE_WORD ? "too many inputs to WORD" :
+                                          "too many inputs to parenthesized list reporter");
         }
         int input = expression(p, 1, depth + 1, op == LC_OUTPUT);
         *next = input;
         next = &p->program->nodes[input].next;
     }
+    if (op == LC_POPCOUNT16 && i != arity)
+        fail_at(p, token, "clpopcount16 expects two inputs");
+    if (op == LC_CRC8_UPDATE && i != arity)
+        fail_at(p, token, "crispcrc8 expects two inputs");
+    if (op == LC_CALENDAR_DAYS && i != arity)
+        fail_at(p, token, "crispdaysinmonth expects two inputs");
     if (op == LC_Q8_MUL && i != arity)
         fail_at(p, token, "clq8mul expects two inputs");
     if ((op == LC_INI_FIELD || op == LC_INI_PUT) && i != arity)
         fail_at(p, token, "CrispLib INI reporter expects two inputs");
+    if ((op == LC_HEX_ENCODE_READ || op == LC_HEX_ENCODE_PUT) && i != arity)
+        fail_at(p, token, "CrispLib hexadecimal encoder expects two inputs");
+    if ((op == LC_BASE64_READ || op == LC_BASE64_PUT) && i != arity)
+        fail_at(p, token, "CrispLib Base64 reporter expects two inputs");
+    if ((op == LC_BASE64_ENCODE_READ || op == LC_BASE64_ENCODE_PUT) && i != arity)
+        fail_at(p, token, "CrispLib Base64 encoder expects two inputs");
     if ((op == LC_JSON_FIELD || op == LC_JSON_PUT || op == LC_JSON_TOKENS) && i != arity)
         fail_at(p, token, "CrispLib JSON reporter expects two inputs");
     if (op == LC_HEX_COUNT && i != arity)
@@ -287,9 +342,22 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         fail_at(p, token, "wrong number of inputs for the search reporter");
     if ((op == LC_CRC16_HI || op == LC_CRC16_LO) && i != 3)
         fail_at(p, token, "CRC reporter needs three inputs");
+    if (op == LC_GCD && i != arity)
+        fail_at(p, token, "crispgcd expects two inputs");
     if (op == LC_RANDOM && i == 0)
         fail_at(p, token, "RANDOM needs one input");
-    if (op == LC_IF || op == LC_IFELSE || op == LC_REPEAT || op == LC_FOREVER) {
+    if (fixed_parenthesized_reporter(op) && i < arity)
+        fail_at(p, token, "too few inputs to parenthesized reporter");
+    if (op == LC_WHILE) {
+        if (p->token.type != TOKEN_LEFT_BRACKET)
+            fail_at(p, p->token, "expected a literal WHILE predicate");
+        advance(p);
+        node->first = expression(p, 1, depth + 1, false);
+        if (p->token.type != TOKEN_RIGHT_BRACKET)
+            fail_at(p, p->token, "expected a single expression in the WHILE predicate");
+        advance(p);
+    }
+    if (op == LC_IF || op == LC_IFELSE || op == LC_REPEAT || op == LC_FOREVER || op == LC_WHILE) {
         if (p->token.type != TOKEN_LEFT_BRACKET)
             fail_at(p, p->token, "expected a literal instruction block");
         advance(p);
@@ -357,13 +425,18 @@ static int primary(Parser *p, unsigned depth, bool tail)
             const Builtin *builtin = lookup(p->token);
             const Primitive *prim = primitive_find_n(p->token.start, p->token.length);
             LcOp op;
-            if (builtin && (builtin->op == LC_MAKE_LIST || builtin->op == LC_SENTENCE ||
-                            builtin->op == LC_RANDOM || builtin->op == LC_CRC16_HI ||
+            if (builtin && (builtin->op == LC_CALENDAR_DAYS || builtin->op == LC_MAKE_LIST || builtin->op == LC_SENTENCE ||
+                            builtin->op == LC_MAKE_WORD || builtin->op == LC_RANDOM || builtin->op == LC_CRC16_HI ||
                             builtin->op == LC_CRC16_LO || builtin->op == LC_SEARCH_MID ||
+                            fixed_parenthesized_reporter(builtin->op) ||
                             builtin->op == LC_SEARCH_STEP || builtin->op == LC_SORT_INDEX ||
-                            builtin->op == LC_SORT_AFTER || builtin->op == LC_PRNG_NEXT || builtin->op == LC_HEX_PAIR || builtin->op == LC_HEX_COUNT ||
+                            builtin->op == LC_GCD || builtin->op == LC_SORT_AFTER || builtin->op == LC_PRNG_NEXT || builtin->op == LC_HEX_PAIR || builtin->op == LC_HEX_COUNT ||
+                            builtin->op == LC_POPCOUNT16 || builtin->op == LC_CRC8_UPDATE ||
                             builtin->op == LC_Q8_MUL ||
                             builtin->op == LC_INI_PUT || builtin->op == LC_INI_FIELD ||
+                            builtin->op == LC_HEX_ENCODE_PUT || builtin->op == LC_HEX_ENCODE_READ ||
+                            builtin->op == LC_BASE64_PUT || builtin->op == LC_BASE64_READ ||
+                            builtin->op == LC_BASE64_ENCODE_PUT || builtin->op == LC_BASE64_ENCODE_READ ||
                             builtin->op == LC_JSON_PUT || builtin->op == LC_JSON_TOKENS || builtin->op == LC_JSON_FIELD))
                 inner = call(p, PAREN_REPORTER, depth + 1, false);
             else if (prim && (prim->default_args != 0 ||

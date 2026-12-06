@@ -6,6 +6,7 @@
 compiler/*runtime.h text eol=lf
 compiler/js_runtime.mjs text eol=lf
 core/format_number_impl.h text eol=lf
+core/n_number_impl.h text eol=lf
 third_party/pcg/pcg32_impl.h text eol=lf
 third_party/pcg/LICENSE-MIT.txt text eol=lf
 
