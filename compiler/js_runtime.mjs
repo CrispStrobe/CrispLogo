@@ -51,10 +51,13 @@ function formatLogoNumber(n) {
     return sign + digits.slice(0, before) + "." + digits.slice(before);
 }
 
-// Every word in this profile is source data or a generated boolean. The
-// compiler records numeric spellings using the interpreter's own conversion.
+// The compiler records numeric source words using Logo's own conversion.
+// ITEM on a word can also produce a new one-character word at run time.
 function asLogoNumber(value) {
-    return typeof value === "number" ? value : numericWords.get(value);
+    if (typeof value === "number") return value;
+    if (typeof value === "string" && value.length === 1 && value >= "0" && value <= "9")
+        return value.charCodeAt(0) - 48;
+    return numericWords.get(value);
 }
 
 // PRINT omits the outer brackets and preserves every item. Diagnostics
@@ -124,6 +127,22 @@ function createRuntime(host, file) {
         if (n !== undefined) return n;
         if (!spelling) fail("I don't know what to do with " + logoText(value));
         fail(spelling + " doesn't like " + logoText(value) + " as input");
+    }
+
+    function item(spelling, position, object) {
+        const n = numeric(position, spelling);
+        if (!(n >= 1 && n < 2147483648))
+            fail(spelling + " doesn't like " + logoText(position) + " as input");
+        const offset = Math.trunc(n) - 1;
+        if (Array.isArray(object)) {
+            if (offset >= object.length) fail("Too few items in []");
+            return object[offset];
+        }
+        if (typeof object !== "string" && typeof object !== "number")
+            fail(spelling + " doesn't like " + logoText(object) + " as input");
+        const word = logoText(object);
+        if (offset >= word.length) fail("Too few items in " + word);
+        return word[offset];
     }
 
     function declare(frame, name) {
@@ -208,10 +227,11 @@ function createRuntime(host, file) {
             }
             fail(spelling + " is not true or false");
         },
-        inspect(op, spelling, value) {
+        inspect(op, spelling, value, object) {
             const word = typeof value === "string" || typeof value === "number";
             const list = Array.isArray(value);
             switch (op) {
+            case "item": return item(spelling, value, object);
             case "word?": return String(word);
             case "list?": return String(list);
             case "number?": return String(asLogoNumber(value) !== undefined);

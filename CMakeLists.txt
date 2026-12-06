@@ -806,7 +806,7 @@ endif()
 if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_CALENDAR_ROOT)
     target_sources(logo_core PRIVATE
         "${CRISPLIB_CALENDAR_ROOT}/bindings/logo/calendar-interpreter.c" "${CRISPLIB_CALENDAR_ROOT}/c/core/calendar.c")
-    target_include_directories(logo_core PRIVATE "${CRISPLIB_CALENDAR_ROOT}/include")
+    target_include_directories(logo_core PUBLIC "${CRISPLIB_CALENDAR_ROOT}/include")
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_CALENDAR=1)
 endif()
 

@@ -43,7 +43,12 @@ const status = await runner.run("./hello.mjs", event => {
 
 The target accepts procedures, dynamic bindings, `OUTPUT`, procedure `STOP`, `IF`, `IFELSE`, `REPEAT`, binary32 arithmetic and comparisons, literal words and lists, and basic single-turtle movement. `COUNT` measures immediate list items or the characters in a word's Logo spelling. For example, `count "007` gives 3. `EMPTY?`, `WORD?`, `NUMBER?` and `LIST?` also accept their names ending in `P`. Both `word? "007` and `number? "007` report true. The interpreter supplies numeric word conversion during compilation.
 
-Programs using computed lists, `ITEM`, `READWORD`, random numbers, viewport modes, palette changes or optional CrispLib bindings currently receive a compile-time error at the source position. A failed export preserves the previous output file. The [qualification record](qualification/2026-12-05-static-javascript.md) covers execution of the exported module. The browser editor and download journey are tracked in [PR #56](https://github.com/CrispStrobe/CrispLogo/pull/56).
+`ITEM` uses a one-based index. For example, `print item 2 [red 003]` prints `003`,
+while `print sum item 2 [red 003] 4` prints `7`. Selecting a nested list preserves
+its structure. On a word or the printed spelling of a number, `ITEM` returns one
+character. A fractional index such as `2.9` selects the second item.
+
+Programs using computed lists, `READWORD`, random numbers, viewport modes, palette changes or optional CrispLib bindings currently receive a compile-time error at the source position. A failed export preserves the previous output file. The [qualification record](qualification/2026-12-05-static-javascript.md) covers execution of the exported module. The browser editor and download journey are tracked in [PR #56](https://github.com/CrispStrobe/CrispLogo/pull/56).
 
 ## Build and run a native program
 
@@ -107,6 +112,20 @@ The [desktop workflow](../.github/workflows/compiler-desktop.yml) checks the
 Windows file driver, runs the applications from paths containing spaces, and
 compares the Windows-generated C with the Linux reference. Its reports
 include the PE architecture, imported DLLs and output from each replay.
+
+### Windows ARM64 source build
+
+Use the AArch64 UCRT archive from LLVM-MinGW release `20251104`. Extract it and add its `bin` directory to `PATH` in Git Bash. From a clean checkout on Windows ARM64, build the compiler and run the same console fixture with the AArch64 driver.
+
+```sh
+cmake --preset host -DCMAKE_C_COMPILER=aarch64-w64-mingw32-clang
+cmake --build --preset host --target logoc
+./build-host/logoc.exe tests/fixtures/compiler/semantics.lgo -o program.c
+aarch64-w64-mingw32-clang -std=c99 -O2 program.c -lm -o program.exe
+./program.exe
+```
+
+The [desktop qualification](qualification/2026-12-05-intel-macos-windows-arm64.md) records the cross-build and links the native execution jobs. The workflow pins the Windows-hosted archive by SHA-256.
 
 ## Compile from a WebAssembly worker
 
