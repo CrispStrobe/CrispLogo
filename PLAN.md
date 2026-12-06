@@ -5,6 +5,7 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 ## Work in review
 
 - [ ] **CL11.2 · Windows ARM64 native replay.** The [Intel macOS qualification](docs/qualification/2026-12-05-intel-macos-windows-arm64.md#native-intel-macos-result) passed. Verify the corrected [Windows ARM64 job in #71](https://github.com/CrispStrobe/CrispLogo/pull/71/checks), archive its driver, application and ABI receipts, and close the [desktop matrix](docs/COMPILER-TARGETS.md#desktop-and-distribution) once all four regenerated C files match and both application sets run.
+- [ ] **CL10/CL11 · JavaScript fullscreen.** Land [#83](https://github.com/CrispStrobe/CrispLogo/pull/83) after its checks pass. The [reduced Stars procedure](tests/fixtures/compiler/stars-fullscreen.lgo) must emit `clear`, two `pose` events and `fullscreen`, in that order.
 - [ ] **CL11.6 · Live terminal.** Land [#67](https://github.com/CrispStrobe/CrispLogo/pull/67) after its applicable checks pass. On the integrated revision, verify a typed Parcel reply, Stop during a pending read, and EOF on a fresh run.
 - [ ] **CrispLib bindings.** Land the [open integration PRs](https://github.com/CrispStrobe/CrispLogo/pulls?q=is%3Apr+is%3Aopen+head%3Awork%2F) against their pinned suppliers. Verify each reporter in the host interpreter, browser package and both C compiler profiles.
 - [ ] **CL10/CL11 · JavaScript `ITEM`.** Land [#78](https://github.com/CrispStrobe/CrispLogo/pull/78) after the host and browser checks pass. Replay the shared `item.lgo` fixture on the integrated compiler.
@@ -17,6 +18,7 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 
 ## Next in this fork
 
+- [ ] **CL10/CL11 · JavaScript `WINDOW`.** Once #83 lands, extend the Stars fixture to `cs fs window`. Compare the event order and turtle state with the C99 host, then rerun the eleven-source JavaScript audit from [#82](https://github.com/CrispStrobe/CrispLogo/pull/82) and record the next diagnostic for `samples/stars`.
 - [ ] **CL08/CL11 · Compile the archived `pfs.trim` path helper as rich C99.** The [file server](logo/pfs) first fails at `LAST` (line 30, column 17). Implement the `LAST` and `BUTLAST` operations used by the unchanged helper. Compare its outputs for `/`, `/sd/` and `/sd` with the native interpreter, then rerun the [eleven-source audit](scripts/audit_compiler_examples.py) and record the next failure in the full server.
 
 ## Tasks with prerequisites
