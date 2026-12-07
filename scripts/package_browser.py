@@ -95,6 +95,8 @@ CRISPLIB_MODULE_INPUTS = {
                             "bindings/logo/isqrt-number.h", "include/crisp/isqrt.h"),
     "CRISPLIB_LOGO_CEILDIV": ("c/core/ceildiv.c", "bindings/logo/ceildiv-interpreter.c",
                             "bindings/logo/ceildiv-number.h", "include/crisp/ceildiv.h"),
+    "CRISPLIB_LOGO_BCD_DECODE": ("c/core/bcd_decode.c", "bindings/logo/bcd_decode-interpreter.c",
+                            "bindings/logo/bcd_decode-number.h", "include/crisp/bcd_decode.h"),
     "CRISPLIB_LOGO_PRNG": ("prng.c", "prng-interpreter.c", "prng-number.h", "include/crisp/prng.h"),
     "CRISPLIB_LOGO_GCD": ("c/core/gcd.c", "bindings/logo/gcd-interpreter.c",
                           "bindings/logo/gcd-number.h", "include/crisp/gcd.h"),
@@ -184,6 +186,8 @@ def package_guide(receipt, payload):
         guide += b"\nUse clisqrt value for the integer square root of an integer from 0 to 32767.\n"
     if "-DCRISPLIB_LOGO_CEILDIV=1" in receipt["flags"]:
         guide += b"\nUse clceildiv numerator denominator to round a nonnegative integer quotient up. Inputs must be integers up to 32767, with a positive denominator. Other numbers report -1.\n"
+    if "-DCRISPLIB_LOGO_BCD_DECODE=1" in receipt["flags"]:
+        guide += b"\nUse clbcddecode value to decode a packed BCD byte to decimal (0..99), or -1 for an invalid byte.\n"
     if "-DCRISPLIB_LOGO_CRC8=1" in receipt["flags"]:
         guide += b"\nUse crispcrc8 state octet to update a CRC-8/SMBUS checksum. Start the state at zero.\n"
     if "-DCRISPLIB_LOGO_Q8=1" in receipt["flags"]:
@@ -251,14 +255,14 @@ def check_feature_profile(receipt, input_paths):
     flags = BUILD_FLAGS.copy()
     expected = []
     if sources:
-        if not sources.intersection({"c/core/json.c", "c/core/ini.c", "c/core/isqrt.c", "c/core/ceildiv.c", "c/core/q8.c", "c/core/gcd.c", "c/core/hex_encode.c", "c/core/popcount16.c", "c/core/base64.c", "c/core/crc8.c", "c/core/calendar.c", "c/core/base64_encode.c"}):
+        if not sources.intersection({"c/core/json.c", "c/core/ini.c", "c/core/isqrt.c", "c/core/ceildiv.c", "c/core/bcd_decode.c", "c/core/q8.c", "c/core/gcd.c", "c/core/hex_encode.c", "c/core/popcount16.c", "c/core/base64.c", "c/core/crc8.c", "c/core/calendar.c", "c/core/base64_encode.c"}):
             raise ValueError("unreviewed CrispLib browser package profile")
         required = set()
         for feature, inputs in CRISPLIB_MODULE_INPUTS.items():
             if inputs[0] not in sources:
                 continue
             required.update(inputs)
-            if feature not in ("CRISPLIB_LOGO_INI", "CRISPLIB_LOGO_ISQRT", "CRISPLIB_LOGO_CEILDIV", "CRISPLIB_LOGO_GCD", "CRISPLIB_LOGO_POPCOUNT16", "CRISPLIB_LOGO_CRC8"):
+            if feature not in ("CRISPLIB_LOGO_INI", "CRISPLIB_LOGO_ISQRT", "CRISPLIB_LOGO_CEILDIV", "CRISPLIB_LOGO_BCD_DECODE", "CRISPLIB_LOGO_GCD", "CRISPLIB_LOGO_POPCOUNT16", "CRISPLIB_LOGO_CRC8"):
                 required.add("include/crisp/types.h")
             flags.append(f"-D{feature}=1")
             if feature in ("CRISPLIB_LOGO_JSON", "CRISPLIB_LOGO_INI", "CRISPLIB_LOGO_Q8", "CRISPLIB_LOGO_HEX_ENCODE", "CRISPLIB_LOGO_CRC8", "CRISPLIB_LOGO_BASE64", "CRISPLIB_LOGO_BASE64_ENCODE"):

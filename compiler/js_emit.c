@@ -124,7 +124,7 @@ static bool supported(LcOp op)
     switch (op) {
     case LC_NUMBER: case LC_WORD: case LC_LIST: case LC_VAR: case LC_CALL: case LC_REPCOUNT: case LC_READWORD:
     case LC_PRINT: case LC_MAKE: case LC_LOCAL: case LC_LOCALMAKE: case LC_OUTPUT:
-    case LC_STOP: case LC_IF: case LC_IFELSE: case LC_REPEAT: case LC_CEILDIV:
+    case LC_STOP: case LC_IF: case LC_IFELSE: case LC_REPEAT: case LC_CEILDIV: case LC_BCD_DECODE:
         return true;
     default:
         return builds_list(op) || math_op(op) || turtle_op(op) || inspection_op(op);
@@ -194,7 +194,7 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         return;
     }
     const char *inspection = inspection_op(n->op);
-    if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_CEILDIV || math_op(n->op) || inspection)
+    if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_CEILDIV || n->op == LC_BCD_DECODE || math_op(n->op) || inspection)
         location(e, n);
     if (n->op == LC_CALL) line(e, "r.poll();");
 
@@ -223,6 +223,9 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         break;
     case LC_CEILDIV:
         fprintf(e->out, "r.ceildiv(v%d, v%d)", n->first, e->program->nodes[n->first].next);
+        break;
+    case LC_BCD_DECODE:
+        fprintf(e->out, "r.bcdDecode(v%d)", n->first);
         break;
     case LC_REPCOUNT:
         fputs("Math.fround(", e->out);

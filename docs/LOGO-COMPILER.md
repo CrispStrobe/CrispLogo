@@ -905,3 +905,16 @@ into matching paths under `core/crisplib/`, then run
 
 The [supplier replay](https://github.com/CrispStrobe/CrispLib/blob/6853a00c06262bc176011669f12f6dbfca8ca506/tools/test-crc8-basic-logo.py)
 runs the same byte transitions against the interpreter and generated code.
+
+
+### Decoding packed BCD bytes
+
+Build the host with `-DCRISPLIB_BCD_DECODE_ROOT=/path/to/CrispLib` to
+enable the unary reporter `clbcddecode` in Logo and logoc. For example,
+`print clbcddecode 66` prints `42` because the input byte is 0x42.
+Each nibble must be 0 through 9. Invalid digits, fractions and numbers outside
+0 through 255 report −1. A nonnumeric word produces a Logo input error.
+Link generated C89 or C99 with `c/core/bcd_decode.c` and include the SDK
+root and `include/`. The JavaScript export is self-contained. The optional
+browser interpreter profile uses `--with-crisplib-bcd-decode` with sources
+staged under `core/crisplib`.

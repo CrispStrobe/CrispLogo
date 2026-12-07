@@ -72,6 +72,17 @@ jobs:
       - name: Replay ceiling division through interpreted Logo, both C profiles and JavaScript
         run: python3 build-tools/crisplib-ceildiv/tools/test-ceildiv-logo.py --logo "$PWD"
 
+      - name: Check out the packed BCD provider and replay
+        uses: actions/checkout@v7
+        with:
+          repository: CrispStrobe/CrispLib
+          ref: 504dbbd69b1f0a4dc94400414e5323ede0fb11c8
+          path: build-tools/crisplib-bcd-decode
+          persist-credentials: false
+
+      - name: Replay packed BCD through interpreted Logo, both C profiles and JavaScript
+        run: python3 build-tools/crisplib-bcd-decode/tools/test-bcd_decode-logo.py --logo "$PWD"
+
       - name: Check the generated Pico 2 image and linker inventory verifiers
         run: |
           python3 tests/test_pico2_hello_image.py

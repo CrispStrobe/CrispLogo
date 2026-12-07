@@ -79,7 +79,7 @@ def download_module(page, destination):
     assert download.failure() is None
 
 
-def edit_and_download(browser, origin, work, compiler, oracle, ceildiv_fixture):
+def edit_and_download(browser, origin, work, compiler, oracle, ceildiv_fixture, bcd_fixture=None):
     context = browser.new_context(accept_downloads=True, service_workers="block")
     outside = []
     def restrict(route):
@@ -112,6 +112,8 @@ def edit_and_download(browser, origin, work, compiler, oracle, ceildiv_fixture):
                 ("procedure", changed_body, "", "26\n"))
     if ceildiv_fixture:
         examples += (("ceildiv", ceildiv_fixture.read_text(), "", "256\n16\n"),)
+    if bcd_fixture:
+        examples += (("bcd_decode", bcd_fixture.read_text(), "", "1439\n"),)
     records = {}
     for name, source, stdin, expected in examples:
         if name != "original":
@@ -196,6 +198,7 @@ def main():
     parser.add_argument("--site", type=Path, default=ROOT / "build-logoc-wasm/browser-export",
                         help="directory staged by the logo-browser-export target")
     parser.add_argument("--ceildiv-fixture", type=Path, help="batching fixture for a CrispLib-enabled compiler")
+    parser.add_argument("--bcd-fixture", type=Path, help="clock fixture for a CrispLib-enabled compiler")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="CrispLogo edited exports ü ") as tmp, sync_playwright() as pw:
         work = Path(tmp)
@@ -208,7 +211,8 @@ def main():
             browser = pw.chromium.launch(executable_path=args.browser)
             version = browser.version
             records, diagnostic = edit_and_download(browser, origin, work, args.compiler.resolve(),
-                                                     args.oracle.resolve(), args.ceildiv_fixture)
+                                                     args.oracle.resolve(), args.ceildiv_fixture,
+                                                     args.bcd_fixture)
             browser.close()
         successful = {path for path, status in requests if status == 200}
         assert successful.issuperset("/runtime/" + file for file in RUNTIME_FILES), requests

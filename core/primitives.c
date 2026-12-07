@@ -136,6 +136,10 @@ void primitives_init(void)
     extern void cl_logo_register_ceildiv(void);
     cl_logo_register_ceildiv();
 #endif
+#ifdef CRISPLIB_LOGO_BCD_DECODE
+    extern void cl_logo_register_bcd_decode(void);
+    cl_logo_register_bcd_decode();
+#endif
 #ifdef CRISPLIB_LOGO_PRNG
     extern void cl_logo_register_prng(void);
     cl_logo_register_prng();

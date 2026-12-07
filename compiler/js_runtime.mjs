@@ -267,6 +267,12 @@ function createRuntime(host, file) {
                 !Number.isInteger(d) || d < 1 || d > 32767) return -1;
             return Math.ceil(n / d);
         },
+        bcdDecode(value) {
+            const byte = numeric(value, "clbcddecode");
+            if (!Number.isInteger(byte) || byte < 0 || byte > 255) return -1;
+            const tens = byte >> 4, ones = byte & 15;
+            return tens <= 9 && ones <= 9 ? 10 * tens + ones : -1;
+        },
         execute(body) {
             try {
                 body();
