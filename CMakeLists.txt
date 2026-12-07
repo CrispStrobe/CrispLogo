@@ -771,6 +771,10 @@ if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND (NOT EMSCRIPTEN OR LOGO_BUILD_WASM_COM
     )
     add_executable(logoc compiler/main.c compiler/frontend.c compiler/emit.c compiler/compact.c
                    compiler/js_emit.c "${embedded_runtime}" "${embedded_compact_runtime}" "${embedded_js_runtime}")
+    option(LOGO_ENABLE_CIRCUIT "Admit the CrispLib Circuit reporter in compact logoc" OFF)
+    if(LOGO_ENABLE_CIRCUIT)
+        target_compile_definitions(logoc PRIVATE LOGO_ENABLE_CIRCUIT=1)
+    endif()
     target_include_directories(logoc PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
     target_link_libraries(logoc PRIVATE logo_core logo_devices m)
     if(MINGW)
