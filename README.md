@@ -82,6 +82,8 @@ For the C targets, `logoc` translates each Logo procedure into a C function. The
 
 For a shared arithmetic example, enable the [CrispLib greatest common divisor reporter](docs/CRISPLIB-GCD.md). The same Logo source runs in the interpreter and compiles to C99 or compact C89.
 
+The optional CrispLib provider adds `clceildiv numerator denominator` to the interpreter and all three compiler profiles. Use it to calculate buffer, page or packet counts. [Example and build commands](docs/CRISPLIB-CEILDIV.md)
+
 ### Bounded Base64 encoding
 
 Configure the host with `CRISPLIB_BASE64_ENCODE_ROOT` or select `--with-crisplib-base64-encode` for the browser build. The interpreter and C99/C89 compilers expose `clb64eput index byte` and `clb64eread capacity field`. Link generated programs with `c/core/base64_encode.c` and include the CrispLib root and its `include` directory.

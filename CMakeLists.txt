@@ -843,6 +843,14 @@ if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_ISQRT_ROOT)
     target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_ISQRT=1)
 endif()
 
+if((BUILD_FOR_HOST OR BUILD_TESTING) AND CRISPLIB_CEILDIV_ROOT)
+    target_sources(logo_core PRIVATE
+        "${CRISPLIB_CEILDIV_ROOT}/bindings/logo/ceildiv-interpreter.c"
+        "${CRISPLIB_CEILDIV_ROOT}/c/core/ceildiv.c")
+    target_include_directories(logo_core PRIVATE "${CRISPLIB_CEILDIV_ROOT}/include")
+    target_compile_definitions(logo_core PUBLIC CRISPLIB_LOGO_CEILDIV=1)
+endif()
+
 if(BUILD_FOR_HOST AND CRISPLIB_PRNG_ROOT)
     target_sources(logo_core PRIVATE
         "${CRISPLIB_PRNG_ROOT}/bindings/logo/prng-interpreter.c" "${CRISPLIB_PRNG_ROOT}/c/core/prng.c")
