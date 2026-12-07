@@ -409,8 +409,8 @@ function createRuntime(host, file) {
                 heading = 0;
                 turtleEvent("pose");
                 break;
-            case "fullscreen":
-                turtleEvent("fullscreen");
+            case "fullscreen": case "window":
+                turtleEvent(op);
                 break;
             case "right": case "left":
                 heading = f32(heading + (op === "right" ? angleOrDistance : -angleOrDistance));

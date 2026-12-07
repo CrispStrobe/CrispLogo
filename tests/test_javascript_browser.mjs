@@ -36,6 +36,7 @@ const sources = {
   'item-failure': 'to probe\n  print ItEm 3 [blue gold]\nend\nprobe\n',
   squares: await fixture('../examples/compiler/squares.lgo'),
   fullscreen: await fixture('./fixtures/compiler/stars-fullscreen.lgo'),
+  window: await fixture('./fixtures/compiler/stars-window.lgo'),
   failure: 'print "007\nprint 1 / 0\nprint "after\n',
   occupied: 'print readword\nrepeat 2000000000 [repeat 2000000000 []]\n'
 };

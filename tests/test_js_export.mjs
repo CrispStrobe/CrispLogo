@@ -109,10 +109,8 @@ test('the fractional square produces the interpreter framebuffer and seven order
   assert.deepEqual(ink(rendered.stdout), ink(reference.stdout));
 });
 
-test('CS FS and FULLSCREEN emit the same ordered turtle state as generated C99', async t => {
+function c99TurtleTrace(t, source) {
   const cwd = workspace(t);
-  const source = fixture('tests/fixtures/compiler/stars-fullscreen.lgo') +
-    'pu ht fd 11 rt 90 fullscreen\n';
   writeFileSync(join(cwd, 'stars.lgo'), source);
   const generated = processResult(compiler, ['stars.lgo', '-o', 'stars.c'], {cwd});
   assert.equal(generated.status, 0, generated.stderr);
@@ -123,7 +121,13 @@ test('CS FS and FULLSCREEN emit the same ordered turtle state as generated C99',
   assert.equal(linked.status, 0, linked.stderr);
   const reference = processResult(binary, ['full-trace'], {cwd});
   assert.equal(reference.status, 0, reference.stderr);
-  const events = reference.stdout.trimEnd().split('\n').map(row => JSON.parse(row));
+  return reference.stdout.trimEnd().split('\n').map(row => JSON.parse(row));
+}
+
+test('CS FS and FULLSCREEN emit the same ordered turtle state as generated C99', async t => {
+  const source = fixture('tests/fixtures/compiler/stars-fullscreen.lgo') +
+    'pu ht fd 11 rt 90 fullscreen\n';
+  const events = c99TurtleTrace(t, source);
   assert.deepEqual(events.map(e => e.kind),
     ['clear', 'pose', 'pose', 'fullscreen', 'pose', 'pose', 'pose', 'fullscreen']);
 
@@ -135,13 +139,35 @@ test('CS FS and FULLSCREEN emit the same ordered turtle state as generated C99',
   assert.deepEqual(observe(runLogo), {output: '', diagnostics: [], events, status: 0});
 });
 
-test('FULLSCREEN without a turtle host reports its source position', async t => {
-  const runLogo = await application(t, 'print "before\n  fullscreen\nprint "after\n');
-  assert.deepEqual(observe(runLogo, {turtle: undefined}), {
-    output: 'before\n', events: [], status: 1,
-    diagnostics: [{file: 'program.lgo', line: 2, column: 3, message: 'Turtle host unavailable'}],
-  });
+test('Stars WINDOW and an offscreen WINDOW preserve the complete C99 turtle trace', async t => {
+  const source = fixture('tests/fixtures/compiler/stars-window.lgo') +
+    'pu ht fd 640 rt 90 window lt 90 pd fd 25\n';
+  const events = c99TurtleTrace(t, source);
+  assert.deepEqual(events.map(e => e.kind),
+    ['clear', 'pose', 'pose', 'fullscreen', 'window', 'pose', 'pose', 'pose', 'window',
+      'pose', 'line', 'pose']);
+  assert.deepEqual(events[8], {kind: 'window', x1: 0, y1: 640, x2: 0, y2: 640,
+    heading: 90, pen_down: false, visible: false, pen_colour: 254, bg_colour: 255});
+  const line = events.find(e => e.kind === 'line');
+  assert.deepEqual([line.x1, line.y1, line.x2, line.y2], [0, 640, 0, 665]);
+
+  const runLogo = await application(t, source, 'stars.lgo');
+  const rejected = observe(runLogo, {turtle: e => e.kind !== 'window'});
+  assert.equal(rejected.status, 1);
+  assert.deepEqual(rejected.diagnostics, [{file: 'stars.lgo', line: 2, column: 9,
+    message: 'Turtle host rejected event in stars.display'}]);
+  assert.deepEqual(observe(runLogo), {output: '', diagnostics: [], events, status: 0});
 });
+
+for (const mode of ['fullscreen', 'window']) {
+  test(mode.toUpperCase() + ' without a turtle host reports its source position', async t => {
+    const runLogo = await application(t, 'print "before\n  ' + mode + '\nprint "after\n');
+    assert.deepEqual(observe(runLogo, {turtle: undefined}), {
+      output: 'before\n', events: [], status: 1,
+      diagnostics: [{file: 'program.lgo', line: 2, column: 3, message: 'Turtle host unavailable'}],
+    });
+  });
+}
 
 test('a runtime failure retains the authored Unicode filename and byte column', async t => {
   const filename = 'dessin été.lgo';
