@@ -1,0 +1,20 @@
+/* Copyright 2026 CrispLogo contributors. MIT; see LICENSE. */
+:root { color-scheme: light dark; font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; }
+main { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+label { display: block; font-weight: 600; }
+input { box-sizing: border-box; margin: .3rem 0 1rem; max-width: 100%; }
+input[type=text], pre { width: 100%; font: 1rem/1.45 "Courier Prime", ui-monospace, monospace; }
+input[type=text], button { padding: .45rem .7rem; }
+button { font: inherit; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+h2 { font-size: 1rem; margin: 1.5rem 0 .3rem; }
+pre {
+    box-sizing: border-box;
+    margin: 0 0 1rem;
+    padding: .85rem;
+    height: 12rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border: 1px solid GrayText;
+}

@@ -1,0 +1,146 @@
+{
+  "source_commit": "efc04ed7fb422fdaccd9fef57dd931d6f119d141",
+  "historical_compiler_commit": "1238f6419a15eab9c842dabb9b2b6a882303ebf7",
+  "host": "Linux x86-64",
+  "tools": {
+    "Emscripten": "4.0.23",
+    "Node": "24.22.3",
+    "Playwright": "1.62.1"
+  },
+  "transcripts_sha256": "80121b5afc3d28088638e4fed6c27ba6aa9e7a17f1561f5f425ce3e8169d9d14",
+  "runs": {
+    "current": {
+      "modules": {
+        "archived-parcel": {
+          "bytes": 57199,
+          "sha256": "38fb6612404f07bd41fa724690ad64d555f69884e9ba63196eaa35bd4a855b4b"
+        },
+        "archived-square": {
+          "bytes": 51031,
+          "sha256": "7be2d02a00ac1690603f7f23f942ec1530e64a8b90b8dad49adb9ce2c10489f5"
+        },
+        "occupied-loop": {
+          "bytes": 22696,
+          "sha256": "c1d2e67996e4d8173c1c437f23369634c7e5058ec89a5470af8dc031a8897142"
+        },
+        "terminal-readword": {
+          "bytes": 24248,
+          "sha256": "32334712cefe40c86b74ab9639dabf6428a64a9f21275323edcfa34753b61616"
+        }
+      },
+      "engines": {
+        "chromium": {
+          "version": "151.0.7922.34",
+          "application_count": 21
+        },
+        "firefox": {
+          "version": "153.0",
+          "application_count": 21
+        },
+        "webkit": {
+          "version": "26.5",
+          "application_count": 21
+        }
+      }
+    },
+    "historical": {
+      "modules": {
+        "archived-parcel": {
+          "bytes": 57362,
+          "sha256": "25ad4da1d917772052d812ab94c4de008333a6780a9aa3359716cb9cba948d43"
+        },
+        "archived-square": {
+          "bytes": 51184,
+          "sha256": "ef0ad9ee848a5f7c3eef11f0fca9eb153ccbea3d6c123cfb6f96a3c2892efb10"
+        },
+        "occupied-loop": {
+          "bytes": 22647,
+          "sha256": "09dccf86c0b57ba86fa10661800a50d0ff2cbbe6338bd1e608b9b018f0c5f1dd"
+        },
+        "terminal-readword": {
+          "bytes": 24248,
+          "sha256": "32334712cefe40c86b74ab9639dabf6428a64a9f21275323edcfa34753b61616"
+        }
+      },
+      "engines": {
+        "chromium": {
+          "version": "151.0.7922.34",
+          "application_count": 21
+        },
+        "firefox": {
+          "version": "153.0",
+          "application_count": 21
+        },
+        "webkit": {
+          "version": "26.5",
+          "application_count": 21
+        }
+      }
+    }
+  },
+  "observations_shared_by_all_six_runs": {
+    "workerLifecycle": {
+      "occupiedOutput": "occupied\n",
+      "stopped": "AbortError",
+      "retiredDeliveries": 4,
+      "parcel": [
+        "balanced with unused reply",
+        "fresh EOF"
+      ],
+      "hashError": "Compiled Logo application SHA-256 mismatch",
+      "budgetError": "Compiled Logo output limit exceeded",
+      "squareOutputBytes": 359
+    },
+    "terminal": {
+      "stoppedAt": "Parcel weight 2 Choose blue or gold.",
+      "replays": [
+        {
+          "name": "balanced",
+          "replies": 4,
+          "stdoutBytes": 276
+        },
+        {
+          "name": "uneven",
+          "replies": 4,
+          "stdoutBytes": 275
+        },
+        {
+          "name": "invalid",
+          "replies": 1,
+          "stdoutBytes": 135
+        },
+        {
+          "name": "eof",
+          "replies": 0,
+          "stdoutBytes": 106
+        },
+        {
+          "name": "blank",
+          "replies": 1,
+          "stdoutBytes": 106
+        }
+      ],
+      "listPredicatesForBlankAndEOF": "false\ntrue\n"
+    },
+    "liveInput": {
+      "stopped": "AbortError",
+      "lateReply": "ignored",
+      "recovered": true,
+      "errors": [
+        "Input chunk must contain 1 to 4096 bytes",
+        "Input chunk must contain 1 to 4096 bytes",
+        "onInput must return a Uint8Array or null",
+        "input disconnected"
+      ],
+      "binary": {
+        "sha256": "6f6612410a1e79d31e05eaee6401ed1e4ec67479649d9157360c4594a47909da",
+        "chunkBytes": [
+          4096,
+          3
+        ],
+        "requestsIncludingEOF": 3
+      }
+    },
+    "inputIsolation": "Live Logo input requires cross-origin isolation"
+  }
+}

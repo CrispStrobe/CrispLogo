@@ -2,13 +2,15 @@
 // Supply a Wasm BufferSource or compiled module. Each call creates a fresh instance.
 // _start runs synchronously. Use a caller-owned worker that can be terminated for Stop.
 export async function runCompiledLogo(input, {
-    maxOutputBytes = 1024 * 1024, stdin = new Uint8Array(), onOutput
+    maxOutputBytes = 1024 * 1024, stdin, readInput, onOutput
 } = {}) {
     if (!Number.isSafeInteger(maxOutputBytes) || maxOutputBytes < 0)
         throw new RangeError('maxOutputBytes must be a nonnegative safe integer');
-    if (!(stdin instanceof Uint8Array)) throw new TypeError('stdin must be a Uint8Array');
+    if (stdin !== undefined && !(stdin instanceof Uint8Array)) throw new TypeError('stdin must be a Uint8Array');
+    if (readInput !== undefined && typeof readInput !== 'function') throw new TypeError('readInput must be a function');
+    if (stdin !== undefined && readInput !== undefined) throw new TypeError('Supply either stdin or readInput');
     if (onOutput !== undefined && typeof onOutput !== 'function') throw new TypeError('onOutput must be a function');
-    const inputBytes = new Uint8Array(stdin);
+    let inputBytes = new Uint8Array(stdin);
     let inputOffset = 0, inputClosed = false;
     const module = input instanceof WebAssembly.Module ? input : await WebAssembly.compile(input);
     const streams = new Map([1, 2].map(fd =>
@@ -32,9 +34,20 @@ export async function runCompiledLogo(input, {
             // A destination may overlap the iovec table. Freeze its descriptors
             // and validate every range before consuming stdin or writing memory.
             const vectors = new DataView(bytes.slice(iov, iov + count * 8).buffer);
+            let hasDestination = false;
             for (let i = 0; i < count; i++) {
                 const start = vectors.getUint32(i * 8, true), length = vectors.getUint32(i * 8 + 4, true);
                 if (start + length > bytes.length) return EFAULT;
+                if (length) hasDestination = true;
+            }
+            // A live read returns as soon as one chunk is available. Keep any
+            // unread suffix for the next fd_read; an empty chunk signals EOF.
+            if (hasDestination && inputOffset === inputBytes.length && readInput) {
+                const chunk = readInput();
+                if (!(chunk instanceof Uint8Array)) throw new TypeError('readInput must return a Uint8Array');
+                inputBytes = new Uint8Array(chunk);
+                inputOffset = 0;
+                if (!inputBytes.length) readInput = undefined;
             }
             const remaining = Math.min(inputBytes.length - inputOffset, 0xffffffff);
             let copied = 0;

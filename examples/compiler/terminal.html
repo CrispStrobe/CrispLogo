@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Copyright 2026 CrispLogo contributors. MIT; see LICENSE. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Compiled Logo terminal · CrispLogo</title>
+    <link rel="stylesheet" href="./terminal.css">
+    <script type="module" src="./terminal.mjs"></script>
+</head>
+<body>
+    <main>
+        <h1>Compiled Logo terminal</h1>
+        <form id="program">
+            <label for="application">Compiled application (.wasm)</label>
+            <input id="application" type="file" accept=".wasm,application/wasm" required>
+            <label for="sha256">Expected SHA-256 from the application build</label>
+            <input id="sha256" type="text" pattern="[A-Fa-f0-9]{64}" title="64 hexadecimal digits"
+                   spellcheck="false" autocapitalize="off" autocomplete="off" required>
+            <div class="actions">
+                <button id="run" type="submit" disabled>Run</button>
+                <button id="stop" type="button" disabled>Stop</button>
+            </div>
+        </form>
+        <h2 id="output-title">Output</h2>
+        <pre id="output" role="region" aria-labelledby="output-title" tabindex="0"></pre>
+        <form id="keyboard">
+            <label for="reply">Reply</label>
+            <input id="reply" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" disabled>
+            <div class="actions">
+                <button id="send" type="submit" disabled>Send line</button>
+                <button id="eof" type="button" disabled>End input (EOF)</button>
+            </div>
+        </form>
+        <p id="status" role="status">Idle</p>
+        <noscript>The terminal requires JavaScript.</noscript>
+    </main>
+</body>
+</html>
