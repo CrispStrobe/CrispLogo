@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 import threading
 from urllib.parse import urlsplit
+from zipfile import ZipFile
 
 from playwright.sync_api import Error as PlaywrightError, expect, sync_playwright
 
@@ -21,9 +22,12 @@ COMPILER_CSP = ("default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; "
                 "worker-src 'self'; connect-src 'self'; style-src 'self'")
 APPLICATION_CSP = "default-src 'none'; script-src 'self'; worker-src 'none'; connect-src 'none'"
 HOST = """import {runLogo} from './lesson.mjs';
+const input = %s;
+let position = 0;
 let stdout = '';
 const diagnostics = [];
 const status = runLogo({
+    readByte() { return position < input.length ? input[position++] : -1; },
     write(text) { stdout += text; return true; },
     diagnostic(error) { diagnostics.push(error); }
 });
@@ -96,20 +100,26 @@ def edit_and_download(browser, origin, work, compiler, oracle, ceildiv_fixture):
     changed_literal = original.replace("print double 21", "print double 24")
     changed_body = changed_literal.replace("output product 2 :n", "output sum 2 :n")
     fixture = ROOT / "tests/fixtures/compiler/computed-lists.lgo"
-    examples = (("original", original, "42\n"), ("literal", changed_literal, "48\n"),
-                ("computed-lists", fixture.read_text(encoding="utf-8"),
+    archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+    with ZipFile(archive) as reviewed:
+        parcel = reviewed.read("games/parcel").decode("utf-8")
+    transcripts = json.loads(fixture.with_name("parcel-transcripts.json").read_text(encoding="utf-8"))
+    balanced = next(row for row in transcripts if row["name"] == "balanced")
+    examples = (("original", original, "", "42\n"), ("literal", changed_literal, "", "48\n"),
+                ("computed-lists", fixture.read_text(encoding="utf-8"), "",
                  fixture.with_suffix(".stdout").read_text(encoding="utf-8")),
-                ("procedure", changed_body, "26\n"))
+                ("parcel", parcel, balanced["stdin"], balanced["stdout"]),
+                ("procedure", changed_body, "", "26\n"))
     if ceildiv_fixture:
-        examples += (("ceildiv", ceildiv_fixture.read_text(), "256\n16\n"),)
+        examples += (("ceildiv", ceildiv_fixture.read_text(), "", "256\n16\n"),)
     records = {}
-    for name, source, expected in examples:
+    for name, source, stdin, expected in examples:
         if name != "original":
             field.fill(source)
             expect(link).to_have_text("Download last successful export")
         native = compile_native(source, work, compiler)
         assert native.returncode == 0, native.stderr
-        interpreted = subprocess.run([oracle, "lesson.lgo"], cwd=work, capture_output=True,
+        interpreted = subprocess.run([oracle, "lesson.lgo"], cwd=work, input=stdin, capture_output=True,
                                      text=True, check=True, timeout=15)
         assert (interpreted.stdout, interpreted.stderr) == (expected, "")
         compile_button.click()
@@ -120,7 +130,7 @@ def edit_and_download(browser, origin, work, compiler, oracle, ceildiv_fixture):
         download_module(page, dest)
         code = dest.read_bytes()
         assert code == (work / "native.mjs").read_bytes(), f"{name}: browser and native exports differ"
-        records[name] = {"sha256": hashlib.sha256(code).hexdigest(), "stdout": expected}
+        records[name] = {"sha256": hashlib.sha256(code).hexdigest(), "stdin": stdin, "stdout": expected}
     assert len({r["sha256"] for r in records.values()}) == len(examples)
     invalid = changed_body.replace("output sum 2 :n", "unknown.operation :n")
     native_error = compile_native(invalid, work, compiler)
@@ -145,7 +155,8 @@ def execute_disconnected(browser, work, records, probe_origin):
             '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" '
             f'content="{APPLICATION_CSP}"><output></output><script type="module" src="host.mjs"></script>',
             encoding="utf-8")
-        (directory / "host.mjs").write_text(HOST, encoding="utf-8")
+        (directory / "host.mjs").write_text(HOST % json.dumps(list(result["stdin"].encode("utf-8"))),
+                                            encoding="utf-8")
         local_files = {p.as_uri() for p in directory.iterdir()}
         assert {p.name for p in directory.iterdir()} == {"index.html", "host.mjs", "lesson.mjs"}
 

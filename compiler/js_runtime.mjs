@@ -51,20 +51,45 @@ function formatLogoNumber(n) {
     return sign + digits.slice(0, before) + "." + digits.slice(before);
 }
 
-// Source words use the interpreter's exact conversion, even at binary32
-// rounding boundaries. The only new numeric spellings at run time are ITEM
-// digits and the at-most-six significant digits written by formatLogoNumber.
+// Convert an unsigned decimal directly to binary32. Going through Number
+// first can round a value onto a binary32 midpoint from either side.
+function decimalFloat(digits, scale) {
+    digits = digits.replace(/^0+/, "");
+    if (!digits || digits.length + scale < -45) return 0;
+    if (digits.length + scale > 39) return Infinity;
+    let numerator = BigInt(digits), denominator = 1n;
+    if (scale >= 0) numerator *= 10n ** BigInt(scale);
+    else denominator = 10n ** BigInt(-scale);
+
+    // Locate the leading binary digit, then round to 24 significant bits.
+    // Subnormals keep the fixed spacing 2^-149.
+    let exponent = numerator.toString(2).length - denominator.toString(2).length;
+    const below = exponent >= 0 ? numerator < (denominator << BigInt(exponent)) :
+                  (numerator << BigInt(-exponent)) < denominator;
+    if (below) --exponent;
+    const unit = Math.max(exponent - 23, -149);
+    if (unit >= 0) denominator <<= BigInt(unit);
+    else numerator <<= BigInt(-unit);
+    let significand = numerator / denominator;
+    const twiceRemainder = 2n * (numerator % denominator);
+    if (twiceRemainder > denominator || (twiceRemainder === denominator && significand % 2n === 1n))
+        ++significand;
+    return f32(Number(significand) * 2 ** unit);
+}
+
 function asLogoNumber(value) {
     if (typeof value === "number") return value;
     if (typeof value !== "string") return undefined;
     const literal = numericWords.get(value);
     if (literal !== undefined) return literal;
-    if (!/^-?\d+(?:\.\d+)?(?:[en]\d+)?$/.test(value)) return undefined;
-    const marker = value.indexOf("n");
-    if (marker < 0) return f32(Number(value));
-    // Logo's N notation rounds the mantissa and each division separately.
-    let number = f32(Number(value.slice(0, marker)));
-    const places = Number(value.slice(marker + 1));
+    const match = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+)|[nN](\d+))?$/.exec(value);
+    if (!match) return undefined;
+    const [, sign, whole, fraction = "", exponent = "0", negativePlaces = "0"] = match;
+    if (!whole && !fraction) return undefined;
+    let number = decimalFloat(whole + fraction, Number(exponent) - fraction.length);
+    if (sign === "-") number = -number;
+    // core/n_number_impl.h rounds the mantissa and each division separately.
+    const places = Math.min(84, Number(negativePlaces));
     for (let i = 0; i < places && number !== 0; ++i) number = f32(number / 10);
     return number;
 }
@@ -98,16 +123,18 @@ function logoText(value) {
     return value === emptyLocal ? "" : value;
 }
 
+// The Pico dialect folds only ASCII letters, including in external input.
+function foldLogoWord(word) {
+    return word.replace(/[A-Z]/g, letter => letter.toLowerCase());
+}
+
 function equalLogoValues(left, right) {
     if (Array.isArray(left) && Array.isArray(right)) {
         return left.length === right.length &&
                left.every((item, index) => equalLogoValues(item, right[index]));
     }
-    if (typeof left === "string" && typeof right === "string") {
-        // Only ASCII letters fold in the Pico dialect.
-        const fold = word => word.replace(/[A-Z]/g, letter => letter.toLowerCase());
-        return fold(left) === fold(right);
-    }
+    if (typeof left === "string" && typeof right === "string")
+        return foldLogoWord(left) === foldLogoWord(right);
     if (typeof left !== "number" && typeof right !== "number") return false;
     return asLogoNumber(left) === asLogoNumber(right);
 }
@@ -124,11 +151,13 @@ function createRuntime(host, file) {
         throw failure;
     }
 
+    function stop() {
+        host.diagnostic?.({file, line, column, message: "Stopped!"});
+        throw stopped;
+    }
+
     function poll() {
-        if (host.cancelled?.()) {
-            host.diagnostic?.({file, line, column, message: "Stopped!"});
-            throw stopped;
-        }
+        if (host.cancelled?.()) stop();
     }
 
     let stagedCalls = 0;
@@ -191,6 +220,23 @@ function createRuntime(host, file) {
         const word = logoText(object);
         if (offset >= word.length) fail("Too few items in " + word);
         return word[offset];
+    }
+
+    function member(spelling, needle, group) {
+        if (Array.isArray(group)) return group.some(item => equalLogoValues(needle, item));
+        if (typeof group !== "string" && typeof group !== "number")
+            fail(spelling + " doesn't like " + logoText(group) + " as input");
+        if (typeof needle !== "string" && typeof needle !== "number") return false;
+        const part = logoText(needle);
+        return part.length > 0 && foldLogoWord(logoText(group)).includes(foldLogoWord(part));
+    }
+
+    function truth(spelling, value) {
+        if (typeof value === "string") {
+            if (/^true$/i.test(value)) return true;
+            if (/^false$/i.test(value)) return false;
+        }
+        fail(spelling + " is not true or false");
     }
 
     function declare(frame, name) {
@@ -270,22 +316,39 @@ function createRuntime(host, file) {
             ++stagedCalls;
         },
         endStagedInputs() { --stagedCalls; },
+        readWord() {
+            let word = "";
+            poll();
+            for (;;) {
+                const byte = host.readByte ? host.readByte() : -1;
+                poll();
+                if (byte === -3) stop();
+                if (byte === -1 && !word.length) return Object.freeze([]);
+                if (byte === -1 || byte === 10)
+                    return word.endsWith("\r") ? word.slice(0, -1) : word;
+                if (!Number.isInteger(byte) || byte < 0 || byte > 255) fail("Input failed");
+                if (byte === 0) fail("READWORD input contains a NUL byte");
+                // Reserve a 256th byte only for the CR of a line ending.
+                if (word.length > 255 || (word.length === 255 && byte !== 13))
+                    fail("READWORD input exceeds 255 bytes");
+                word += String.fromCharCode(byte);
+            }
+        },
         print(value) {
             const text = Array.isArray(value) ? printList(value) : logoText(value);
             if (!host.write || host.write(text + "\n") === false) fail("Output failed");
         },
-        truth(spelling, value) {
-            if (typeof value === "string") {
-                if (/^true$/i.test(value)) return true;
-                if (/^false$/i.test(value)) return false;
-            }
-            fail(spelling + " is not true or false");
-        },
+        truth,
         inspect(op, spelling, value, object) {
             const word = typeof value === "string" || typeof value === "number";
             const list = Array.isArray(value);
             switch (op) {
             case "item": return item(spelling, value, object);
+            case "not": return String(!truth(spelling, value));
+            case "member?": return String(member(spelling, value, object));
+            case "lowercase":
+                if (word) return foldLogoWord(logoText(value));
+                break;
             case "word?": return String(word);
             case "list?": return String(list);
             case "number?": return String(asLogoNumber(value) !== undefined);
@@ -299,8 +362,7 @@ function createRuntime(host, file) {
                 break;
             default: throw new Error("Unknown compiled Logo reporter " + op);
             }
-            // An unassigned procedure local has neither a length nor contents.
-            fail(spelling + " doesn't like  as input");
+            fail(spelling + " doesn't like " + logoText(value) + " as input");
         },
         count(value) {
             const n = numeric(value, "repeat");

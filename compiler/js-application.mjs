@@ -3,11 +3,14 @@
 export class LogoApplicationRunner {
     #active = null;
 
-    async run(moduleURL, onEvent) {
+    async run(moduleURL, onEvent, {stdin = new Uint8Array()} = {}) {
         if (this.#active) throw new Error('A Logo application is already running');
         if (onEvent !== undefined && typeof onEvent !== 'function')
             throw new TypeError('onEvent must be a function');
+        if (!(stdin instanceof Uint8Array)) throw new TypeError('stdin must be a Uint8Array');
         const url = new URL(moduleURL, location.href);
+        // Snapshot only the supplied view and leave the caller's buffer usable.
+        const input = new Uint8Array(stdin);
         const worker = new Worker(new URL('./js-application-worker.mjs', import.meta.url), {type: 'module'});
         return new Promise((resolve, reject) => {
             const run = {worker, reject};
@@ -33,7 +36,7 @@ export class LogoApplicationRunner {
                     fail(new Error(data.message || 'Unexpected Logo worker response'));
                 }
             };
-            try { worker.postMessage(url.href); }
+            try { worker.postMessage({url: url.href, stdin: input}, [input.buffer]); }
             catch (error) { fail(error); }
         });
     }

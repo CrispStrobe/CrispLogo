@@ -22,6 +22,7 @@ CSP = "default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'no
 # Load this as an external module so the qualification itself obeys the page policy.
 REPLAY = '''
 import {LogoApplicationRunner} from './js-application.mjs';
+import parcelInputs from './parcel-inputs.mjs';
 
 async function replay() {
     const workers = [];
@@ -32,15 +33,19 @@ async function replay() {
         terminate() { this.terminations++; super.terminate(); }
     };
     const runner = new LogoApplicationRunner();
-    async function capture(name) {
+    async function capture(name, stdin) {
         const events = [];
-        const status = await runner.run(name + '.mjs', e => events.push(e));
+        const status = await runner.run(name + '.mjs', e => events.push(e), {stdin});
         return {status, events};
     }
     try {
         const semantics = await capture('semantics');
         const squares = await capture('squares');
         const hello = await capture('hello'), square = await capture('square');
+        const parcel = {};
+        for (const [name, text] of Object.entries(parcelInputs)) {
+            parcel[name] = await capture('parcel', text ? new TextEncoder().encode(text) : undefined);
+        }
         const spelling = await capture('spelling');
         const failure = await capture('failure');
         const stoppedEvents = [];
@@ -68,7 +73,7 @@ async function replay() {
         const afterFailure = await capture('semantics');
         return {semantics, squares, hello, square, spelling, failure, stoppedEvents, busy, didStop, stopped, freshWorker,
                 restarted, badModule, afterFailure, idleStop:runner.stop(),
-                allTerminated:workers.every(worker => worker.terminations === 1)};
+                parcel, allTerminated:workers.every(worker => worker.terminations === 1)};
     } finally {
         runner.stop();
         window.Worker = BrowserWorker;
@@ -99,6 +104,7 @@ class StaticModuleBrowserTest(unittest.TestCase):
                         b'repeat 1000000 [make "x repcount]]\n'
             }
             with ZipFile(ARCHIVE) as reviewed:
+                sources['parcel'] = reviewed.read('games/parcel')
                 for name in ['hello', 'square']:
                     sources[name] = reviewed.read('samples/' + name)
             for name, source in sources.items():
@@ -112,6 +118,9 @@ class StaticModuleBrowserTest(unittest.TestCase):
                 shutil.copyfile(ROOT / 'compiler' / name, site / name)
             (site / 'index.html').write_text('<!doctype html><script type="module" src="replay.mjs"></script>')
             (site / 'replay.mjs').write_text(REPLAY)
+            transcripts = json.loads((FIXTURES / 'parcel-transcripts.json').read_text())
+            inputs = {case['name']: case['stdin'] for case in transcripts}
+            (site / 'parcel-inputs.mjs').write_text('export default ' + json.dumps(inputs))
             result = self.run_browser(site)
 
         console = '5\n90\n0\n-1\n120\n9\n3\ndone\n'
@@ -121,6 +130,12 @@ class StaticModuleBrowserTest(unittest.TestCase):
             self.assertEqual(result[key]['status'], 0)
             self.assertTrue(all(e['type'] == 'write' for e in result[key]['events']))
             self.assertEqual(''.join(e['value'] for e in result[key]['events']), expected)
+        for case in transcripts:
+            with self.subTest(parcel=case['name']):
+                run = result['parcel'][case['name']]
+                self.assertEqual(run['status'], 0)
+                self.assertTrue(all(e['type'] == 'write' for e in run['events']))
+                self.assertEqual(''.join(e['value'] for e in run['events']), case['stdout'])
         self.assertEqual(result['failure']['status'], 1)
         failure = result['failure']['events']
         self.assertTrue(all(e['type'] == 'write' for e in failure[:-1]))
