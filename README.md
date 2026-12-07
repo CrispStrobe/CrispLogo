@@ -80,6 +80,9 @@ For the C targets, `logoc` translates each Logo procedure into a C function. The
 
 ## CrispLib library functions
 
+JavaScript exports also support `LIST`, `SENTENCE` and `ITEM`. For example,
+`print item 2 sentence [red] [blue green]` prints `blue`. The [computed-list fixture](tests/fixtures/compiler/computed-lists.lgo) runs in the interpreter, as a compiled C99 program and as a JavaScript module.
+
 For a shared arithmetic example, enable the [CrispLib greatest common divisor reporter](docs/CRISPLIB-GCD.md). The same Logo source runs in the interpreter and compiles to C99 or compact C89.
 
 The optional CrispLib provider adds `clceildiv numerator denominator` to the interpreter and all three compiler profiles. Use it to calculate buffer, page or packet counts. [Example and build commands](docs/CRISPLIB-CEILDIV.md)
