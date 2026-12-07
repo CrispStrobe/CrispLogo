@@ -31,6 +31,8 @@ This prints `Hello from Pico Logo` and a newline. Move `hello.mjs` to run it els
 
 The result is `0` for success, `1` for a Logo error and `2` for cooperative cancellation. Supply the callbacks the program needs. A drawing requires `turtle`, and a `PRINT` requires `write`. A JavaScript exception thrown by a synchronous host callback propagates to its caller.
 
+The `turtle` callback also receives a `fullscreen` event when Logo runs `FULLSCREEN` (or `FS`). It carries the current turtle pose, pen and palette. The host decides how to give its display to graphics. For example, `cs fs` sends `clear`, two `pose` events from `cs`, then `fullscreen`.
+
 For a browser UI, use [the worker runner](../compiler/js-application.mjs). Serve the runner, its neighboring `js-application-worker.mjs`, and the generated application as local static modules. `runner.stop()` terminates an occupied worker and rejects the pending run with `AbortError`. A subsequent run gets a fresh worker. The event envelope provides `type` and `value`.
 
 ```js

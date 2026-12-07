@@ -37,6 +37,11 @@ async function replay() {
     turtle: event => squareEvents.push(event), write: text => { squareText += text; }
   });
   const square = {status: squareStatus, text: squareText, events: squareEvents};
+  const fullscreenEvents = [];
+  const fullscreenStatus = await run('fullscreen', {turtle: event => fullscreenEvents.push(event.kind)});
+  if (fullscreenStatus !== 0 || fullscreenEvents.join(' ') !== 'clear pose pose fullscreen') {
+    throw new Error('CS FS returned ' + fullscreenStatus + ' with events ' + fullscreenEvents.join(' '));
+  }
   const events = [];
   const drawing = await run('squares', {turtle: event => events.push(event)});
   // Import once and call the same generated function twice without replacing the realm.

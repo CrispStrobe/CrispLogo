@@ -106,6 +106,7 @@ static const char *turtle_op(LcOp op)
     case LC_PENUP: return "penup";
     case LC_PENDOWN: return "pendown";
     case LC_CLEARSCREEN: return "clearscreen";
+    case LC_FULLSCREEN: return "fullscreen";
     case LC_HIDETURTLE: return "hideturtle";
     case LC_SHOWTURTLE: return "showturtle";
     default: return NULL;
