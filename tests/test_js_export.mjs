@@ -109,6 +109,66 @@ test('the fractional square produces the interpreter framebuffer and seven order
   assert.deepEqual(ink(rendered.stdout), ink(reference.stdout));
 });
 
+function c99TurtleTrace(t, source) {
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'stars.lgo'), source);
+  const generated = processResult(compiler, ['stars.lgo', '-o', 'stars.c'], {cwd});
+  assert.equal(generated.status, 0, generated.stderr);
+  const binary = join(cwd, 'stars');
+  const linked = processResult(process.env.CC || 'cc', ['-std=c99', '-DLOGO_NO_MAIN',
+    '-include', 'stars.c', join(root, 'tests/fixtures/compiler/stars-trace-host.c'),
+    '-lm', '-o', binary], {cwd});
+  assert.equal(linked.status, 0, linked.stderr);
+  const reference = processResult(binary, ['full-trace'], {cwd});
+  assert.equal(reference.status, 0, reference.stderr);
+  return reference.stdout.trimEnd().split('\n').map(row => JSON.parse(row));
+}
+
+test('CS FS and FULLSCREEN emit the same ordered turtle state as generated C99', async t => {
+  const source = fixture('tests/fixtures/compiler/stars-fullscreen.lgo') +
+    'pu ht fd 11 rt 90 fullscreen\n';
+  const events = c99TurtleTrace(t, source);
+  assert.deepEqual(events.map(e => e.kind),
+    ['clear', 'pose', 'pose', 'fullscreen', 'pose', 'pose', 'pose', 'fullscreen']);
+
+  const runLogo = await application(t, source, 'stars.lgo');
+  const rejected = observe(runLogo, {turtle: e => e.kind !== 'fullscreen'});
+  assert.equal(rejected.status, 1);
+  assert.deepEqual(rejected.diagnostics, [{file: 'stars.lgo', line: 2, column: 6,
+    message: 'Turtle host rejected event in stars.display'}]);
+  assert.deepEqual(observe(runLogo), {output: '', diagnostics: [], events, status: 0});
+});
+
+test('Stars WINDOW and an offscreen WINDOW preserve the complete C99 turtle trace', async t => {
+  const source = fixture('tests/fixtures/compiler/stars-window.lgo') +
+    'pu ht fd 640 rt 90 window lt 90 pd fd 25\n';
+  const events = c99TurtleTrace(t, source);
+  assert.deepEqual(events.map(e => e.kind),
+    ['clear', 'pose', 'pose', 'fullscreen', 'window', 'pose', 'pose', 'pose', 'window',
+      'pose', 'line', 'pose']);
+  assert.deepEqual(events[8], {kind: 'window', x1: 0, y1: 640, x2: 0, y2: 640,
+    heading: 90, pen_down: false, visible: false, pen_colour: 254, bg_colour: 255});
+  const line = events.find(e => e.kind === 'line');
+  assert.deepEqual([line.x1, line.y1, line.x2, line.y2], [0, 640, 0, 665]);
+
+  const runLogo = await application(t, source, 'stars.lgo');
+  const rejected = observe(runLogo, {turtle: e => e.kind !== 'window'});
+  assert.equal(rejected.status, 1);
+  assert.deepEqual(rejected.diagnostics, [{file: 'stars.lgo', line: 2, column: 9,
+    message: 'Turtle host rejected event in stars.display'}]);
+  assert.deepEqual(observe(runLogo), {output: '', diagnostics: [], events, status: 0});
+});
+
+for (const mode of ['fullscreen', 'window']) {
+  test(mode.toUpperCase() + ' without a turtle host reports its source position', async t => {
+    const runLogo = await application(t, 'print "before\n  ' + mode + '\nprint "after\n');
+    assert.deepEqual(observe(runLogo, {turtle: undefined}), {
+      output: 'before\n', events: [], status: 1,
+      diagnostics: [{file: 'program.lgo', line: 2, column: 3, message: 'Turtle host unavailable'}],
+    });
+  });
+}
+
 test('a runtime failure retains the authored Unicode filename and byte column', async t => {
   const filename = 'dessin été.lgo';
   const source = 'print "before\n  print quotient 2 0\nprint "after\n';
@@ -126,7 +186,7 @@ test('a failed export preserves the last good file and removes temporary output'
   writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n');
   assert.equal(compile(cwd).status, 0);
   const initial = readFileSync(join(cwd, 'app.mjs'));
-  writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n  print readword\n');
+  writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n  print random 6\n');
   const rejected = compile(cwd);
   assert.equal(rejected.status, 1);
   assert.match(rejected.stderr, /program\.lgo:2:9:/);
@@ -153,6 +213,202 @@ test('literal lists retain nested words and compare structurally', async t => {
     'make "kept echo.data [007 :name ["Word []] 1n2147483648]', 'print :kept',
     'print equalp [a [007]] [A [007]]', 'print equalp [a [007]] [A [7]]',
   ].join('\n') + '\n', '007 :name ["Word []] 1n2147483648\ntrue\nfalse\n');
+});
+
+test('computed LIST and SENTENCE run the same fixture in the interpreter, rich C99 and JavaScript', async t => {
+  const source = fixture('tests/fixtures/compiler/computed-lists.lgo');
+  const expected = fixture('tests/fixtures/compiler/computed-lists.stdout');
+  await compareConsole(t, source, expected);
+
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'computed.lgo'), source);
+  const generated = processResult(compiler, ['computed.lgo', '-o', 'computed.c'], {cwd});
+  assert.equal(generated.status, 0, generated.stderr);
+  const executable = join(cwd, 'computed');
+  const linked = processResult(process.env.CC || 'cc', ['-std=c99', 'computed.c', '-lm', '-o', executable], {cwd});
+  assert.equal(linked.status, 0, linked.stderr);
+  const native = processResult(executable, [], {cwd});
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+});
+
+test('LIST and SE omit unassigned locals and preserve aliases after rebinding their source', async t => {
+  await compareConsole(t, [
+    'to inspect.local', '  local "blank', '  print (LiSt "before :blank "after)',
+    '  print (Se "before :blank "after)', '  print count (list " :blank)', 'end', 'inspect.local',
+    'make "parts (list "007 [red [blue]])', 'make "wrapped list :parts :parts',
+    'make "joined sentence :parts :parts', 'make "parts []',
+    'print :wrapped', 'print :joined', 'print item 1 item 2 :wrapped', 'print :parts',
+  ].join('\n') + '\n', 'before after\nbefore after\n1\n' +
+    '[007 [red [blue]]] [007 [red [blue]]]\n007 [red [blue]] 007 [red [blue]]\n007\n\n');
+});
+
+test('numeric list items retain their formatted spelling and convert back through ITEM', async t => {
+  await compareConsole(t, [
+    'make "values (list quotient 1 8 quotient 1 100000 1.234567)',
+    'print :values', 'print sum item 1 :values item 1 :values',
+    'make "tiny item 2 :values', 'print sum :tiny :tiny',
+    'print equalp item 3 :values 1.234567',
+    'make "big product 1e35 1e35', 'make "special (se :big difference :big :big)',
+    'print :special', 'print numberp item 1 :special', 'print numberp item 2 :special',
+  ].join('\n') + '\n', '0.125 1n5 1.23456\n0.25\n2n5\nfalse\ninf nan\nfalse\nfalse\n');
+});
+
+test('both list reporters accept sixteen explicit inputs and reject the seventeenth without replacing output', async t => {
+  const words = Array.from({length: 16}, (_, i) => String(i + 1)).join(' ');
+  for (const primitive of ['list', 'sEntence']) {
+    const good = 'print (' + primitive + ' ' + words + ')\n';
+    await compareConsole(t, good, words + '\n');
+    const cwd = workspace(t);
+    writeFileSync(join(cwd, 'program.lgo'), good);
+    assert.equal(compile(cwd).status, 0);
+    const previous = readFileSync(join(cwd, 'app.mjs'));
+    const invalid = good.replace(')', ' 17)');
+    writeFileSync(join(cwd, 'program.lgo'), invalid);
+    const rejected = compile(cwd);
+    assert.equal(rejected.status, 1);
+    assert.ok(rejected.stderr.includes('program.lgo:1:' + (invalid.indexOf('17') + 1) + ':'), rejected.stderr);
+    assert.match(rejected.stderr, /too many inputs/i);
+    assert.deepEqual(readFileSync(join(cwd, 'app.mjs')), previous);
+  }
+});
+
+test('explicit list calls share eight pending input frames across procedures', async t => {
+  const nested = (count, expr) => '(se '.repeat(count) + expr + ')'.repeat(count);
+  const program = count => [
+    'to inside', '  output ' + nested(count, '"done'), 'end',
+    'to outside', '  output ' + nested(4, 'inside'), 'end',
+    'print (list outside)', 'print ' + nested(10, '"top'),
+  ].join('\n') + '\n';
+  await compareConsole(t, program(4), '[done]\ntop\n');
+  const source = program(5);
+  const native = processResult(oracle, ['--batch'], {input: source});
+  const run = observe(await application(t, source));
+  assert.deepEqual([native.status, native.stdout, run.status, run.output], [1, '', 1, '']);
+  assert.match(native.stderr, /Too many nested operations in inside/);
+  assert.deepEqual(run.diagnostics, [{
+    file: 'program.lgo', line: 2, column: source.split('\n')[1].lastIndexOf('se ') + 1,
+    message: 'Too many nested operations in inside',
+  }]);
+});
+
+test('computed list depth, flat length and repeated sublists fail at the authored constructor', async t => {
+  for (const [source, output, line, primitive, message] of [
+    ['make "v []\nrepeat 63 [make "v (list :v)]\nprint count :v\nmake "v (list :v)\n',
+      '1\n', 4, 'list', 'Compiled list nesting limit exceeded'],
+    ['make "v [x]\nrepeat 15 [make "v se :v :v]\nprint count :v\nmake "v se :v :v\n',
+      '32768\n', 4, 'se', 'Out of space'],
+    ['make "v [x]\nrepeat 20 [make "v list :v :v]\nprint "unreachable\n',
+      '', 2, 'list', 'Out of space'],
+  ]) {
+    const runLogo = await application(t, source);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const run = observe(runLogo);
+      assert.deepEqual([run.status, run.output], [1, output]);
+      assert.deepEqual(run.diagnostics, [{
+        file: 'program.lgo', line, column: source.split('\n')[line - 1].indexOf(primitive) + 1, message,
+      }]);
+    }
+  }
+});
+
+function byteReader(bytes) {
+  let index = 0;
+  return () => index < bytes.length ? bytes[index++] : -1;
+}
+
+test('MEMBER?, LOWERCASE and NOT preserve word, number and nested list semantics', async t => {
+  await compareConsole(t, [
+    'print member? "BLu "aBlueParcel', 'print memberp " "blue', 'print member? [b] "blue',
+    'print member? [a [b]] [[A [B]] c]', 'print member? "001 [1 2]',
+    'print member? 1 [001 2]', 'print member? 23 1234', 'print member? "01 1234',
+    'print lowercase "AbC.123', 'print lowercase 1.25', 'print not "FaLsE',
+    'print not member? lowercase "BLUE [gold blue]',
+  ].join('\n') + '\n', 'true\nfalse\nfalse\ntrue\nfalse\ntrue\ntrue\nfalse\nabc.123\n1.25\ntrue\nfalse\n');
+});
+
+test('bad Parcel reporter inputs retain the authored spelling and location', async t => {
+  for (const [expression, cause] of [
+    ['NoT []', 'NoT is not true or false'],
+    ['LoWeRcAsE [a]', "LoWeRcAsE doesn't like [a] as input"],
+    ['MeMbErP "x :unset', "MeMbErP doesn't like  as input"],
+  ]) {
+    const source = 'to probe\n  local "unset\n  print ' + expression + '\nend\nprobe\n';
+    const native = processResult(oracle, ['--batch'], {input: source});
+    const run = observe(await application(t, source));
+    const message = cause + ' in probe';
+    assert.deepEqual([native.status, native.stdout, native.stderr], [1, '', '<stdin>:5: ' + message + '\n']);
+    assert.deepEqual([run.status, run.output], [1, '']);
+    assert.deepEqual(run.diagnostics, [{file: 'program.lgo', line: 3, column: 9, message}]);
+  }
+});
+
+test('the unchanged archived Parcel game matches the interpreter in all four transcripts', async t => {
+  const archive = join(root, 'docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip');
+  const shipped = processResult('unzip', ['-p', archive, 'games/parcel']);
+  assert.equal(shipped.status, 0, shipped.stderr);
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'parcel.lgo'), shipped.stdout);
+  const runLogo = await application(t, shipped.stdout, 'parcel.lgo');
+  const transcripts = JSON.parse(fixture('tests/fixtures/compiler/parcel-transcripts.json'));
+  for (const {name, stdin, stdout} of transcripts) {
+    const native = processResult(oracle, ['parcel.lgo'], {cwd, input: stdin});
+    assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', stdout], name);
+    const result = observe(runLogo, {readByte: byteReader(Buffer.from(stdin))});
+    assert.deepEqual([result.status, result.diagnostics, result.output], [0, [], stdout], name);
+  }
+});
+
+test('READWORD distinguishes blank lines, byte words, and EOF on a reused module', async t => {
+  const runLogo = await application(t, 'repeat 4 [make "v rw print word? :v print count :v print :v]\n');
+  const raw = Buffer.from([13, 10, 128, 9, 255, 10, 65]);
+  const run = observe(runLogo, {readByte: byteReader(raw)});
+  assert.deepEqual([run.status, run.diagnostics], [0, []]);
+  assert.deepEqual(Buffer.from(run.output, 'latin1'),
+    Buffer.concat([Buffer.from('true\n0\n\ntrue\n3\n'), raw.subarray(2, 5),
+      Buffer.from('\ntrue\n1\nA\nfalse\n0\n\n')]));
+  assert.deepEqual(observe(runLogo), {status: 0, diagnostics: [], events: [], output: 'false\n0\n\n'.repeat(4)});
+});
+
+test('numbers read at runtime follow the interpreter at binary32 rounding boundaries', async t => {
+  const inputs = ['1.000000059604644775390625', '1.0000000596046447753906250001',
+    '+1.E-2', '.5', '1N45', '1n2147483648', '1e', '+.', '1n-3'];
+  const source = 'repeat ' + inputs.length + ' [make "v rw print number? :v ' +
+    'if number? :v [print equal? sum :v 0 1 print sum :v 0]]\n';
+  const stdin = inputs.join('\n');
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'numeric.lgo'), source);
+  const native = processResult(oracle, ['numeric.lgo'], {cwd, input: stdin});
+  assert.deepEqual([native.status, native.stderr], [0, '']);
+  // The two nearby decimals print alike with six digits but compare differently.
+  assert.ok(native.stdout.startsWith('true\ntrue\n1\ntrue\nfalse\n1\n'));
+  const run = observe(await application(t, source), {readByte: byteReader(Buffer.from(stdin))});
+  assert.deepEqual([run.status, run.diagnostics, run.output], [0, [], native.stdout]);
+});
+
+test('READWORD checks the input limit, invalid bytes and Stop at the authored reporter', async t => {
+  const runLogo = await application(t, 'to receive\n  print ReAdWoRd\nend\nreceive\n');
+  const max = 'a'.repeat(255);
+  for (const input of [max, max + '\r\n']) {
+    const result = observe(runLogo, {readByte: byteReader(Buffer.from(input))});
+    assert.deepEqual([result.status, result.output, result.diagnostics], [0, max + '\n', []]);
+  }
+  for (const [bytes, message] of [
+    [Buffer.from(max + 'b'), 'READWORD input exceeds 255 bytes'],
+    [[65, 0], 'READWORD input contains a NUL byte'],
+    [[-2], 'Input failed'], [[256], 'Input failed'], [[0.5], 'Input failed'],
+  ]) {
+    const result = observe(runLogo, {readByte: byteReader(bytes)});
+    assert.deepEqual([result.status, result.output, result.diagnostics], [1, '', [{
+      file: 'program.lgo', line: 2, column: 9, message: message + ' in receive',
+    }]]);
+  }
+  const stopped = observe(runLogo, {readByte: () => -3});
+  assert.deepEqual([stopped.status, stopped.output, stopped.diagnostics], [2, '', [{
+    file: 'program.lgo', line: 2, column: 9, message: 'Stopped!',
+  }]]);
+  let interrupted = false;
+  const duringRead = observe(runLogo, {readByte() { interrupted = true; return 65; }, cancelled: () => interrupted});
+  assert.deepEqual(duringRead, stopped);
 });
 
 test('ITEM selects words and sublists and preserves the interpreter’s numeric conversions', async t => {
@@ -239,4 +495,54 @@ test('an unassigned local retains its distinct Logo type and authored diagnostic
 test('a reporter argument executes exactly once before COUNT inspects it', async t => {
   await compareConsole(t, 'to packet\nmake "calls :calls + 1\noutput [One [two three]]\nend\n' +
     'make "calls 0\nprint count packet\nprint :calls\n', '2\n1\n');
+});
+
+test('FOREVER restores the enclosing REPCOUNT and forwards it into called procedures', async t => {
+  const source = [
+    'to show.count', 'print repcount', 'end',
+    'to count.twice', 'forever [', '  show.count', '  repeat 2 [show.count]',
+    '  if repcount = 2 [stop]', ']', 'end',
+    'to third.count', 'forever [if repcount = 3 [output repcount]]', 'end',
+    'repeat 2 [count.twice show.count]', 'print third.count', 'print repcount',
+  ].join('\n') + '\n';
+  await compareConsole(t, source, '1\n1\n2\n2\n1\n2\n1\n1\n1\n2\n2\n1\n2\n2\n3\n-1\n');
+});
+
+test('empty FOREVER polls for cancellation and each invocation starts afresh', async t => {
+  const runLogo = await application(t, 'print "start\nforever []\nprint "unreachable\n');
+  for (let attempt = 0; attempt < 2; ++attempt) {
+    let polls = 0;
+    const run = observe(runLogo, {cancelled: () => ++polls === 5});
+    assert.equal(polls, 5);
+    assert.deepEqual([run.status, run.output, run.diagnostics], [2, 'start\n',
+      [{file: 'program.lgo', line: 2, column: 1, message: 'Stopped!'}]]);
+  }
+});
+
+test('FOREVER counter exhaustion is diagnosed only at the REPCOUNT read', async t => {
+  // Lower only the emitted counter bound to exercise exhaustion without
+  // executing two billion iterations. The nested loop must still start at 1.
+  for (const reporter of ['print repcount', 'show.count']) {
+    const cwd = workspace(t);
+    const source = [
+      'to show.count', '  print repcount', 'end',
+      'to spin', 'forever [', '  make "steps :steps + 1',
+      '  if :steps < 4 [show.count]', '  if :steps = 5 [repeat 2 [show.count]]',
+      '  if :steps = 6 [' + reporter + ']', '  if :steps = 7 [stop]', ']', 'end',
+      'make "steps 0', 'spin',
+    ].join('\n') + '\n';
+    writeFileSync(join(cwd, 'program.lgo'), source);
+    const built = compile(cwd);
+    assert.equal(built.status, 0, built.stderr);
+    const path = join(cwd, 'app.mjs');
+    const original = readFileSync(path, 'utf8');
+    assert.equal(original.split(' < 2147483647 ?').length, 2);
+    writeFileSync(path, original.replace(' < 2147483647 ?', ' < 3 ?'));
+    const {runLogo} = await import(pathToFileURL(path));
+    const result = observe(runLogo);
+    const direct = reporter === 'print repcount';
+    assert.deepEqual([result.status, result.output, result.diagnostics], [1, '1\n2\n3\n1\n2\n',
+      [{file: 'program.lgo', line: direct ? 9 : 2, column: direct ? 24 : 9,
+        message: 'REPCOUNT outside compiled integer range in ' + (direct ? 'spin' : 'show.count')}]]);
+  }
 });

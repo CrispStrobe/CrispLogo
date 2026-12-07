@@ -1,6 +1,7 @@
 // Copyright 2026 Pico Logo fork contributors. See LICENSE (MIT).
 #include "compiler.h"
 #include "embedded_js_runtime.h"
+#include "core/eval_ops.h"
 #include "core/value.h"
 
 #include <math.h>
@@ -84,6 +85,9 @@ static const char *inspection_op(LcOp op)
     switch (op) {
     case LC_COUNT: return "count";
     case LC_ITEM: return "item";
+    case LC_LOWERCASE: return "lowercase";
+    case LC_MEMBER_P: return "member?";
+    case LC_NOT: return "not";
     case LC_EMPTY_P: return "empty?";
     case LC_WORD_P: return "word?";
     case LC_NUMBER_P: return "number?";
@@ -102,21 +106,28 @@ static const char *turtle_op(LcOp op)
     case LC_PENUP: return "penup";
     case LC_PENDOWN: return "pendown";
     case LC_CLEARSCREEN: return "clearscreen";
+    case LC_FULLSCREEN: return "fullscreen";
+    case LC_WINDOW: return "window";
     case LC_HIDETURTLE: return "hideturtle";
     case LC_SHOWTURTLE: return "showturtle";
     default: return NULL;
     }
 }
 
+static bool builds_list(LcOp op)
+{
+    return op == LC_MAKE_LIST || op == LC_SENTENCE;
+}
+
 static bool supported(LcOp op)
 {
     switch (op) {
-    case LC_NUMBER: case LC_WORD: case LC_LIST: case LC_VAR: case LC_CALL: case LC_REPCOUNT:
+    case LC_NUMBER: case LC_WORD: case LC_LIST: case LC_VAR: case LC_CALL: case LC_REPCOUNT: case LC_READWORD:
     case LC_PRINT: case LC_MAKE: case LC_LOCAL: case LC_LOCALMAKE: case LC_OUTPUT:
-    case LC_STOP: case LC_IF: case LC_IFELSE: case LC_REPEAT: case LC_CEILDIV:
+    case LC_STOP: case LC_IF: case LC_IFELSE: case LC_REPEAT: case LC_CEILDIV: case LC_BCD_DECODE: case LC_FOREVER:
         return true;
     default:
-        return math_op(op) || turtle_op(op) || inspection_op(op);
+        return builds_list(op) || math_op(op) || turtle_op(op) || inspection_op(op);
     }
 }
 
@@ -160,12 +171,30 @@ static void literal_lists(JsEmitter *e)
 static void expression(JsEmitter *e, int id, int loop, bool needs_value)
 {
     const LcNode *n = &e->program->nodes[id];
+    if (n->op == LC_READWORD) {
+        location(e, n);
+        line(e, "const v%d = r.readWord();", id);
+        return;
+    }
+    if (n->stages_inputs) {
+        location(e, n);
+        line(e, "r.beginStagedInputs(%d);", MAX_PRIM_ARG_SPILL_CALLS);
+    }
     if (n->op != LC_LIST) {
         for (int arg = n->first; arg; arg = e->program->nodes[arg].next)
             expression(e, arg, loop, true);
     }
+    if (builds_list(n->op)) {
+        location(e, n);
+        indent(e);
+        fprintf(e->out, "const v%d = r.buildList(%s", id, n->op == LC_SENTENCE ? "true" : "false");
+        arguments(e, n->first);
+        fputs(");\n", e->out);
+        if (n->stages_inputs) line(e, "r.endStagedInputs();");
+        return;
+    }
     const char *inspection = inspection_op(n->op);
-    if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_CEILDIV || math_op(n->op) || inspection)
+    if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_CEILDIV || n->op == LC_BCD_DECODE || n->op == LC_REPCOUNT || math_op(n->op) || inspection)
         location(e, n);
     if (n->op == LC_CALL) line(e, "r.poll();");
 
@@ -195,12 +224,16 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
     case LC_CEILDIV:
         fprintf(e->out, "r.ceildiv(v%d, v%d)", n->first, e->program->nodes[n->first].next);
         break;
+    case LC_BCD_DECODE:
+        fprintf(e->out, "r.bcdDecode(v%d)", n->first);
+        break;
     case LC_REPCOUNT:
-        fputs("Math.fround(", e->out);
+        fputs("r.repcount(", e->out);
         repeat_counter(e->out, loop);
         fputc(')', e->out);
         break;
     case LC_ITEM: case LC_COUNT: case LC_EMPTY_P: case LC_WORD_P: case LC_NUMBER_P: case LC_LIST_P:
+    case LC_LOWERCASE: case LC_MEMBER_P: case LC_NOT:
         fprintf(e->out, "r.inspect(\"%s\", ", inspection);
         js_string(e->out, n->text);
         arguments(e, n->first);
@@ -272,10 +305,18 @@ static void statements(JsEmitter *e, int first, int loop)
             }
             line(e, "}");
             break;
-        case LC_REPEAT:
-            line(e, "const count%d = r.count(v%d);", id, input);
-            line(e, "for (let iteration%d = 1; iteration%d <= count%d; ++iteration%d) {",
-                 id, id, id, id);
+        case LC_REPEAT: case LC_FOREVER:
+            if (n->op == LC_REPEAT) {
+                line(e, "const count%d = r.count(v%d);", id, input);
+                line(e, "for (let iteration%d = 1; iteration%d <= count%d; ++iteration%d) {",
+                     id, id, id, id);
+            } else {
+                // Zero marks exhaustion, exactly as in the rich C99 profile.
+                // Keep polling and executing; only reading REPCOUNT fails.
+                line(e, "for (let iteration%d = 1; ; iteration%d ="
+                        " iteration%d > 0 && iteration%d < 2147483647 ? iteration%d + 1 : 0) {",
+                     id, id, id, id, id);
+            }
             ++e->depth;
             location(e, n);
             line(e, "r.poll();");
@@ -318,7 +359,7 @@ bool lc_emit_js(FILE *out, const LcProgram *program, const char *filename, FILE 
 {
     for (int i = 1; i <= program->node_count; ++i) {
         const LcNode *n = &program->nodes[i];
-        if (!supported(n->op) || n->stages_inputs) {
+        if (!supported(n->op) || (n->stages_inputs && !builds_list(n->op))) {
             fprintf(errors, "%s:%u:%u: %s is outside the JavaScript profile\n",
                     filename, n->line, n->column, n->text);
             return false;

@@ -1,8 +1,10 @@
 // Copyright 2026 CrispLogo contributors. See LICENSE (MIT).
-self.onmessage = async ({data: url}) => {
+self.onmessage = async ({data: {url, stdin}}) => {
     try {
         const {runLogo} = await import(url);
+        let offset = 0;
         const status = runLogo({
+            readByte: () => offset < stdin.length ? stdin[offset++] : -1,
             write: value => self.postMessage({type: 'write', value}),
             diagnostic: value => self.postMessage({type: 'diagnostic', value}),
             turtle: value => self.postMessage({type: 'turtle', value})

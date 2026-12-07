@@ -17,6 +17,23 @@ static void diagnostic(void *context, const char *file, unsigned line, unsigned 
 
 static uint32_t device_random(void *context) { (void)context; return 0x89abcdefu; }
 
+// Emit every field, including both poses that CLEARSCREEN reports.
+static bool full_trace(void *context, const LogoTurtleEvent *e)
+{
+    (void)context;
+    static const char *const names[] = {
+        [LOGO_LINE] = "line", [LOGO_POSE] = "pose", [LOGO_CLEAR] = "clear",
+        [LOGO_FULLSCREEN] = "fullscreen", [LOGO_WINDOW] = "window", [LOGO_WRAP] = "wrap",
+        [LOGO_PEN_COLOUR] = "pen", [LOGO_BACKGROUND] = "background"
+    };
+    printf("{\"kind\":\"%s\",\"x1\":%.9g,\"y1\":%.9g,\"x2\":%.9g,\"y2\":%.9g,"
+           "\"heading\":%.9g,\"pen_down\":%s,\"visible\":%s,\"pen_colour\":%u,\"bg_colour\":%u}\n",
+           names[e->kind], e->x1, e->y1, e->x2, e->y2, e->heading,
+           e->pen_down ? "true" : "false", e->visible ? "true" : "false",
+           (unsigned)e->pen_colour, (unsigned)e->bg_colour);
+    return true;
+}
+
 static bool trace(void *context, const LogoTurtleEvent *e)
 {
     if (context && e->kind == LOGO_PEN_COLOUR) return false;
@@ -48,6 +65,7 @@ int main(int argc, char **argv)
                      .random_u32 = device_random};
     if (argc == 2 && strcmp(argv[1], "no-random") == 0) host.random_u32 = NULL;
     if (argc == 2 && strcmp(argv[1], "no-turtle") == 0) host.turtle = NULL;
+    if (argc == 2 && strcmp(argv[1], "full-trace") == 0) host.turtle = full_trace;
     if (argc == 2 && strcmp(argv[1], "reject-pen") == 0) {
         host.context = &host;  // Reject just the first run's colour change.
         if (logo_run(&host) != 1) return 3;

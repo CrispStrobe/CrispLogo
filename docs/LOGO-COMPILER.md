@@ -24,11 +24,14 @@ This prints `Hello from Pico Logo` and a newline. Move `hello.mjs` to run it els
 | Optional host method | Behavior |
 | --- | --- |
 | `write(text)` | Receives each printed line including its newline. Returning `false` rejects it. |
-| `turtle(event)` | Receives ordered `line`, `pose` and `clear` events. Coordinates are in Logo units. Returning `false` rejects the event. |
+| `readByte()` | Returns the next byte (0–255), −1 for EOF, −2 for an input error, or −3 for Stop. Omitting the callback supplies EOF. |
+| `turtle(event)` | Receives ordered `line`, `pose`, `clear`, `fullscreen` and `window` events. Coordinates are in Logo units. Returning `false` rejects the event. |
 | `diagnostic({file, line, column, message})` | Receives the authored filename, one-based line and byte column, and Logo error text. |
 | `cancelled()` | Returning a truthy value at a poll stops execution. |
 
 The result is `0` for success, `1` for a Logo error and `2` for cooperative cancellation. Supply the callbacks the program needs. A drawing requires `turtle`, and a `PRINT` requires `write`. A JavaScript exception thrown by a synchronous host callback propagates to its caller.
+
+`FULLSCREEN` (or `FS`) asks the host to give its display to graphics. `WINDOW` lets the turtle move beyond the display edges. Each command sends one event carrying the current position, heading, visibility, pen and palette. For example, `cs fs window` sends `clear`, two `pose` events from `cs`, then `fullscreen` and `window`. A subsequent stroke can start or end offscreen.
 
 For a browser UI, use [the worker runner](../compiler/js-application.mjs). Serve the runner, its neighboring `js-application-worker.mjs`, and the generated application as local static modules. `runner.stop()` terminates an occupied worker and rejects the pending run with `AbortError`. A subsequent run gets a fresh worker. The event envelope provides `type` and `value`.
 
@@ -41,14 +44,57 @@ const status = await runner.run("./hello.mjs", event => {
 });
 ```
 
-The target accepts procedures, dynamic bindings, `OUTPUT`, procedure `STOP`, `IF`, `IFELSE`, `REPEAT`, binary32 arithmetic and comparisons, literal words and lists, and basic single-turtle movement. `COUNT` measures immediate list items or the characters in a word's Logo spelling. For example, `count "007` gives 3. `EMPTY?`, `WORD?`, `NUMBER?` and `LIST?` also accept their names ending in `P`. Both `word? "007` and `number? "007` report true. The interpreter supplies numeric word conversion during compilation.
+The target accepts procedures, dynamic bindings, `OUTPUT`, procedure `STOP`, `IF`, `IFELSE`, `REPEAT`, `FOREVER`, binary32 arithmetic and comparisons, literal words and lists, and basic single-turtle movement. `COUNT` measures immediate list items or the characters in a word's Logo spelling. For example, `count "007` gives 3. `EMPTY?`, `WORD?`, `NUMBER?` and `LIST?` also accept their names ending in `P`. Both `word? "007` and `number? "007` report true. The interpreter supplies numeric word conversion during compilation.
 
 `ITEM` uses a one-based index. For example, `print item 2 [red 003]` prints `003`,
 while `print sum item 2 [red 003] 4` prints `7`. Selecting a nested list preserves
 its structure. On a word or the printed spelling of a number, `ITEM` returns one
 character. A fractional index such as `2.9` selects the second item.
 
-Programs using computed lists, `READWORD`, random numbers, viewport modes, palette changes or optional CrispLib bindings currently receive a compile-time error at the source position. A failed export preserves the previous output file. The [qualification record](qualification/2026-12-05-static-javascript.md) covers execution of the exported module. The browser editor and download journey are tracked in [PR #56](https://github.com/CrispStrobe/CrispLogo/pull/56).
+`LIST` keeps each input as one item. `SENTENCE` (also `SE`) joins the inputs,
+splicing each list by one level. Both take two inputs by default. Parentheses
+allow zero to sixteen. For example, these two instructions print different results.
+
+```logo
+print list [red [blue]] [green]
+; [red [blue]] [green]
+print sentence [red [blue]] [green]
+; red [blue] green
+```
+
+Inputs run once, from left to right. An unassigned procedure local contributes
+no item. A numeric result becomes a word in Logo’s printed spelling, so
+`ITEM` can select it for later printing or arithmetic. A procedure used as
+an input must supply an `OUTPUT` value. The [shared fixture](../tests/fixtures/compiler/computed-lists.lgo)
+combines these reporters with dynamic variables, nesting and structural equality.
+
+The JavaScript profile allows 64 list levels and 65,535 elements per result,
+counting a nested list’s contents each time it appears. A stored procedure
+can have eight explicit list calls waiting for inputs across its call chain.
+Crossing a limit reports the position of the constructor in the Logo source.
+
+Programs using random numbers, `WRAP`, palette changes or optional CrispLib bindings currently receive a compile-time error at the source position. A failed export preserves the previous output file. The [qualification record](qualification/2026-12-05-static-javascript.md) covers execution of the exported module. The browser editor and download journey are tracked in [PR #56](https://github.com/CrispStrobe/CrispLogo/pull/56).
+
+### Run Parcel with byte input
+
+Compile the shipped game with `build-host/logoc --target js logo/games/parcel -o parcel.mjs`.
+In a browser, pass the replies as the third argument to the worker runner.
+
+```js
+import {LogoApplicationRunner} from "./js-application.mjs";
+
+const runner = new LogoApplicationRunner();
+const stdin = new TextEncoder().encode("bLuE\ngold\ngold\nBLUE\n");
+const status = await runner.run("./parcel.mjs", event => {
+    if (event.type === "write") console.log(event.value.trimEnd());
+}, {stdin});
+```
+
+The final two lines are `Blue 7 Gold 7` and `Balanced delivery!`. Each run copies the supplied byte range and reaches EOF at its end. A direct call to `runLogo(host)` can obtain each byte synchronously through `readByte()`.
+
+`READWORD` (also `RW`) reads up to 255 bytes. LF terminates a line, and a trailing CR is stripped on LF or EOF. A blank line yields an empty word. EOF before the next word yields an empty list. NUL and oversized input produce a diagnostic at the reporter. Logo preserves each input byte as one JavaScript string code unit. In Node, `Buffer.from(text, "latin1")` recovers the bytes from the output callback. Arithmetic on input words uses Logo's decimal grammar and binary32 rounding.
+
+Parcel uses `LOWERCASE` for ASCII case folding, `MEMBER?` (also `MEMBERP`) to look up the shelf, and `NOT` to negate the result. List membership compares elements. Word membership looks for a nonempty, ASCII-case-insensitive substring. The [Parcel qualification](qualification/2026-12-05-javascript-parcel.md) records the four transcripts, compiler comparisons and offline download.
 
 ## Build and run a native program
 
@@ -242,15 +288,18 @@ returned text as a UTF-8 `.mjs` file.
 | Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, and literal instruction blocks for `IF`, `IFELSE`, `REPEAT` and `FOREVER`. Only the selected arm of `IFELSE` executes. |
 | Turtle | `FORWARD/FD`, `BACK/BK`, `RIGHT/RT`, `LEFT/LT`, `PENUP/PU`, `PENDOWN/PD`, `CLEARSCREEN/CS`, `HIDETURTLE/HT` and `SHOWTURTLE/ST`. The turtle starts visible at the origin, heading north, pen down. Clearing removes strokes, homes the turtle and preserves pen and visibility. |
 
-In the rich C99 profile, `FOREVER [instructions]` repeats its body until a
+In the rich C99 and standalone JavaScript profiles, `FOREVER [instructions]` repeats its body until a
 procedure return, run failure or cancellation. `REPCOUNT` starts at 1 and
 reports the innermost active `REPEAT` or `FOREVER` counter, including in called procedures.
 Leaving that loop restores the enclosing counter, or −1 outside any loop.
-After the target's `INT_MAX` iterations, `FOREVER` continues to execute.
+After the target's `INT_MAX` iterations (2,147,483,647 for JavaScript),
+`FOREVER` continues to execute.
 Reading its exhausted counter raises a runtime error at the authored
 `REPCOUNT` position. New inner loops still start at 1.
 `STOP` and `OUTPUT` leave the current procedure. Each iteration polls the
-host's cancellation callback even for `FOREVER []`. The compact C89 profile
+host's cancellation callback even for `FOREVER []`. The JavaScript worker
+runner can also terminate an occupied worker and start a fresh run.
+The compact C89 profile
 rejects `FOREVER` at compile time.
 
 `WHILE [predicate] [instructions]` evaluates one reporter expression before
@@ -461,7 +510,7 @@ const stdin = new TextEncoder().encode("bLuE\ngold\ngold\nBLUE\n");
 const {status, stdout} = await runner.run(parcelBytes, {sha256: parcelSha256, stdin});
 ```
 
-Omitting stdin supplies immediate EOF. For an existing worker with its own
+Omitting both input options supplies immediate EOF. For an existing worker with its own
 lifecycle, the lower-level `runCompiledLogo(bytesOrModule, options)` adapter
 also accepts a precompiled `WebAssembly.Module`. It executes the application's
 entry point synchronously.
@@ -471,6 +520,48 @@ records the runtime and module identities.
 The [execution receipt](qualification/2026-12-04-compiler-square.md) ties
 the browser observations to the same nine module hashes as the Node replay.
 For an ES module emitted directly from the same frontend, use the [JavaScript target](#export-a-standalone-javascript-module).
+
+### Play Parcel with live keyboard input
+
+With the host compiler and Emscripten 4.0.23 available, run the following
+commands from the repository root. The Wasm test builds the reviewed games
+and prints their SHA-256 digests alongside the interpreter comparisons.
+
+```sh
+python3 tests/test_compiled_wasm.py --compiler build-host/logoc --oracle build-host/logo --keep-modules /tmp/logo-apps
+python3 examples/compiler/serve_terminal.py
+```
+
+Open the printed URL, select `/tmp/logo-apps/archived-parcel.wasm` and enter
+the digest printed for `archived-parcel`. Choose **Run**. After each weight
+appears, type `blue`, `gold`, `gold`, then `blue`, pressing Enter after
+each reply. The last score is `Blue 7 Gold 7`. **End input (EOF)** closes
+stdin for the current run. **Stop** interrupts a pending read or a running
+program. **Run** starts the selected application again with fresh input.
+
+The [terminal page](../examples/compiler/terminal.html) uses the runner's
+optional `onInput(signal)` callback. The runner invokes it when a WASI read
+needs more bytes. Return a `Uint8Array` of 1–4,096 bytes, `null` for permanent
+EOF, or a promise for either value. A one-byte LF submits an empty line.
+The worker retains any bytes the guest has yet to consume and can return a
+short read as soon as one reply arrives. Supply one input mode per run.
+The terminal encodes replies as UTF-8 and includes LF in the transport
+limit. Logo's `READWORD` accepts up to 255 bytes of word content.
+
+The callback receives an `AbortSignal` that fires when its run retires.
+Use it to release pending input listeners. A callback rejection ends the
+run, and a late reply from an earlier run is ignored. The runner creates a
+fresh shared buffer for each live run. Only the application's worker waits.
+For other deployments, serve the page and worker from the same origin over
+HTTPS or loopback, with these response headers. The example server supplies
+both. Pre-supplied `stdin` works on ordinary non-isolated hosting.
+
+```http
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+```
+
+[Keyboard, Stop and EOF qualification](qualification/2026-12-05-compiled-terminal.md)
 
 ## What to borrow
 
@@ -859,3 +950,16 @@ into matching paths under `core/crisplib/`, then run
 
 The [supplier replay](https://github.com/CrispStrobe/CrispLib/blob/6853a00c06262bc176011669f12f6dbfca8ca506/tools/test-crc8-basic-logo.py)
 runs the same byte transitions against the interpreter and generated code.
+
+
+### Decoding packed BCD bytes
+
+Build the host with `-DCRISPLIB_BCD_DECODE_ROOT=/path/to/CrispLib` to
+enable the unary reporter `clbcddecode` in Logo and logoc. For example,
+`print clbcddecode 66` prints `42` because the input byte is 0x42.
+Each nibble must be 0 through 9. Invalid digits, fractions and numbers outside
+0 through 255 report −1. A nonnumeric word produces a Logo input error.
+Link generated C89 or C99 with `c/core/bcd_decode.c` and include the SDK
+root and `include/`. The JavaScript export is self-contained. The optional
+browser interpreter profile uses `--with-crisplib-bcd-decode` with sources
+staged under `core/crisplib`.

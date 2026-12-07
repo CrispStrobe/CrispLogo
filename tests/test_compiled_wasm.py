@@ -208,6 +208,10 @@ def main():
     fixtures = ROOT / "tests/fixtures/compiler"
     parcel_scenarios = [(case["name"], case["stdin"].encode(), (0, case["stdout"].encode(), b""))
                         for case in json.loads((fixtures / "parcel-transcripts.json").read_text())]
+    input_scenarios = {
+        "archived-parcel": parcel_scenarios,
+        "terminal-readword": [("blank then EOF", b"\n", (0, b"false\ntrue\n", b""))],
+    }
     drawing = json.loads((ROOT / "tests/fixtures/compiler/squares-trace.json").read_text())
     reset = json.loads((ROOT / "tests/fixtures/compiler/turtle-reset.json").read_text())
     placements = json.loads((fixtures / "stars-seed42.json").read_text())["placements"]
@@ -229,6 +233,7 @@ def main():
          (0, (fixtures / "computed-lists.stdout").read_bytes(), b"")),
         ("archived-parcel-prompts", parcel_prompts, (0, prompt_output, b"")),
         ("archived-parcel", parcel_game, None),
+        ("terminal-readword", b'repeat 2 [print list? readword]\n', None),
         ("predicates", (ROOT / "tests/fixtures/compiler/predicates.lgo").read_bytes(),
          (0, b"3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n"
           b"3\n4\ntrue\nfalse\ntrue\nfalse\n", b"")),
@@ -260,7 +265,7 @@ def main():
         with tempfile.TemporaryDirectory(prefix="Logo application ") as directory:
             work = Path(directory)
             (work / "program.lgo").write_bytes(source)
-            scenarios = parcel_scenarios if name == "archived-parcel" else [(name, None, expected)]
+            scenarios = input_scenarios.get(name, [(name, None, expected)])
             for label, stdin, wanted in scenarios:
                 native = run([oracle, "program.lgo"], work, stdin=stdin)
                 expected_native = wanted
@@ -319,6 +324,7 @@ def main():
             work = Path(directory)
             (work / "probe.c").write_text(READ_PROBE, encoding="ascii")
             require_success([emcc, *FLAGS, "probe.c", "-o", probes / "fd-read.wasm"], work)
+            require_success([emcc, *FLAGS, fixtures / "live-input.c", "-o", probes / "live-input.wasm"], work)
             # The parent browser worker test stops this generated application.
             # It cannot be executed as a normal terminating Node/WASI case.
             shutil.copyfile(fixtures / "occupied-loop.lgo", work / "program.lgo")

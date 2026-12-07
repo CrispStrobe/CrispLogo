@@ -75,10 +75,17 @@ For the C targets, `logoc` translates each Logo procedure into a C function. The
 | Target | Language and execution |
 | --- | --- |
 | **C99** (default) | Procedures, dynamically scoped variables, words, lists and single-turtle drawing through host callbacks. The reviewed hello, square, [seeded stars drawing](docs/qualification/2026-12-05-compiled-stars.md), the interactive parcel game and the [startup arc and sorting helpers](docs/qualification/2026-12-05-compiled-startup.md) compile directly from their archived source. The compiler and its C99 applications run natively on [macOS ARM64, Linux ARM64 and Linux x86-64](docs/qualification/2026-12-04-desktop-arm64.md). Generated applications also run as standalone WebAssembly under Node/WASI and in Chromium, Firefox and WebKit workers. [Compiler guide and SVG example](docs/LOGO-COMPILER.md) · [Parcel transcripts](docs/qualification/2026-12-04-compiled-parcel-game.md) |
-| **JavaScript** (`--target js`) | A standalone ES module for Node and browsers. The shipped Hello and Square examples run unchanged. The profile covers dynamic scope, binary32 arithmetic, literal lists, `ITEM` selection from lists and words, word and list predicates, and single-turtle drawing. [Compile Hello and run it in Node](docs/LOGO-COMPILER.md#export-a-standalone-javascript-module) · [Browser results](docs/qualification/2026-12-05-static-javascript.md) |
+| **JavaScript** (`--target js`) | A standalone ES module for Node and browsers. The shipped Hello, Square and [Parcel](docs/LOGO-COMPILER.md#run-parcel-with-byte-input) examples run unchanged. The profile covers dynamic scope, binary32 arithmetic, word and list operations, byte input and single-turtle drawing. [Compile Hello and run it in Node](docs/LOGO-COMPILER.md#export-a-standalone-javascript-module) · [Browser results](docs/qualification/2026-12-05-static-javascript.md) |
 | **Compact C89** (`--target c89`) | A console subset with procedures, words and checked integers from −32767 through 32767. Through the Amsterdam Compiler Kit (ACK), the test programs ran on the full EM44 and EM22 interpreters, on Linux/i386 under QEMU, and as CP/M-80 executables in an 8080 emulator. Two programs also ran as [16-bit DOS COM files](docs/qualification/2026-12-05-compact-dos.md) under the 8086, 80186 and 286 settings of DOSBox-X. The CP/M console example occupies 13,738 bytes on disk and uses 270 bytes of stack. A per-program stack reservation of 2,048 bytes also covers the tested 16-call recursion and its depth-error path. [Build the compact example](docs/COMPACT-C89.md) · [CP/M measurements](docs/qualification/2026-12-04-cpm-stack.md) · [Run in Brickwright's Code tab on EM44/EM22](https://github.com/CrispStrobe/brickwright/pull/2436) |
 
+To play the compiled Parcel game in a browser, open the local terminal and enter
+each shelf choice when its parcel weight appears. The same terminal can run
+other compiled console Wasm applications from disk. [Build Parcel and start the terminal](docs/LOGO-COMPILER.md#play-parcel-with-live-keyboard-input)
+
 ## CrispLib library functions
+
+JavaScript exports also support `LIST`, `SENTENCE` and `ITEM`. For example,
+`print item 2 sentence [red] [blue green]` prints `blue`. The [computed-list fixture](tests/fixtures/compiler/computed-lists.lgo) runs in the interpreter, as a compiled C99 program and as a JavaScript module.
 
 For a shared arithmetic example, enable the [CrispLib greatest common divisor reporter](docs/CRISPLIB-GCD.md). The same Logo source runs in the interpreter and compiles to C99 or compact C89.
 

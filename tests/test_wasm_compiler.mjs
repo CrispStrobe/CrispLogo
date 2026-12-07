@@ -14,9 +14,10 @@ const {compileLogo} = await import(pathToFileURL(join(wasmDir, 'compile-logo.mjs
 for (const [profile, filename, fixture] of [
     ['c89', 'compact-console.lgo', 'fixtures/compiler/compact-console.lgo'],
     ['c99', 'square.lgo', '../web/examples/square.lgo'],
-    ['js', 'semantics.lgo', 'fixtures/compiler/semantics.lgo']
+    ['js', 'semantics.lgo', 'fixtures/compiler/semantics.lgo'],
+    ['js', 'parcel.lgo', '../logo/games/parcel']
 ]) {
-    test(`${profile} worker and native compiler emit identical source`, async t => {
+    test(`${profile} worker and native compiler emit identical source for ${filename}`, async t => {
         const work = await mkdtemp(join(tmpdir(), 'logo-compiler-test-'));
         t.after(() => rm(work, {recursive: true, force: true}));
         const source = new URL(fixture, import.meta.url);

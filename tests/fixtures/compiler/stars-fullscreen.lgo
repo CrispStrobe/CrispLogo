@@ -1,0 +1,4 @@
+to stars.display
+  cs fs
+end
+stars.display
