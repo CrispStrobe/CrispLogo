@@ -99,6 +99,7 @@ Parcel uses `LOWERCASE` for ASCII case folding, `MEMBER?` (also `MEMBERP`) to lo
 ## Build and run a native program
 
 For a bounded integer console application, see the [compact C89 build and example](COMPACT-C89.md#compile-the-example).
+Use the [MCS-51 integer profile](COMPACT-C89.md#mcs-51-firmware) for STC89 firmware.
 
 The [desktop qualification](qualification/2026-12-04-desktop-arm64.md) covers native
 macOS ARM64, Linux ARM64 and Linux x86-64, including the compiler and generated applications.

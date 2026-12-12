@@ -33,6 +33,27 @@ where `OUTPUT` returns from inside the loop. The global score still prints
 as 40. Later, `announce -1` returns at `STOP`, while `announce "007`
 prints the original word and then the result of adding two.
 
+## MCS-51 firmware
+
+Select `logoc --target mcs51 SOURCE.lgo -o PROGRAM.c` for the
+STC89C52RC. This emits freestanding C99 with integer values passed directly
+to C functions. Build the compiler with `LOGO_ENABLE_CIRCUIT=ON` to use
+CrispLib's named GPIO and motor functions. The [CrispLib STC89 build and
+replay](https://github.com/CrispStrobe/CrispLib/blob/main/docs/stc89-circuit.md)
+links that C with SDCC and the board's Port 1, timer, and serial provider.
+
+Use integer literals and values from −32767 through 32767. Declare a
+variable with `LOCALMAKE` at the outer level of the procedure or main
+program. `MAKE` updates a parameter or an existing local variable. Pass
+values explicitly between procedures. Reporter procedures must use
+`OUTPUT` on every path that returns, and command procedures may use
+`STOP`. The profile supports addition, subtraction, negation, integer
+`REMAINDER`, comparisons in `IF` and `IFELSE`, and `FOREVER` loops.
+`PRINT` accepts a literal word and sends it through the platform's
+`putchar`. An unsupported construct produces a source diagnostic during
+compilation. Arithmetic overflow and a zero remainder divisor halt the
+program on the target.
+
 ## Build for CP/M-80
 
 Set `ACKDIR` to the pinned ACK SDK and `ACK_SRC` to its matching source

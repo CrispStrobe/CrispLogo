@@ -186,6 +186,50 @@ class CompactCompilerTests(unittest.TestCase):
         self.assertEqual((explicit.returncode, explicit.stderr), (0, b""))
         self.assertEqual(self.generated.read_bytes(), legacy)
 
+    def test_mcs51_matches_integer_control_flow(self):
+        source = """to first.input
+  print "first
+  output -7
+end
+to second.input
+  print "second
+  output 3
+end
+to show.result :left :right
+  localmake "value (remainder (:left - :right) 3)
+  forever [
+    make "value (1 + :value)
+    ifelse :value = 1 [print "done stop] [print "next]
+  ]
+end
+show.result first.input second.input
+"""
+        self.source.write_text(source, encoding="ascii")
+        emitted = execute([COMPILER, "--target", "mcs51", self.source, "-o", self.generated], self.cwd)
+        self.assertEqual(emitted.returncode, 0, emitted.stderr)
+        built = execute([CC, "-std=c99", "-pedantic-errors", "-Wall", "-Wextra", "-Werror",
+                         self.generated, "-o", self.executable], self.cwd)
+        self.assertEqual(built.returncode, 0, built.stderr)
+        for command in ([ORACLE, self.source], [self.executable]):
+            run = execute(command, self.cwd)
+            self.assertEqual((run.returncode, run.stdout, run.stderr),
+                             (0, b"first\nsecond\nnext\ndone\n", b""))
+
+    def test_mcs51_rejects_dynamic_variables_and_missing_outputs(self):
+        cases = [
+            ('to report\noutput :outer\nend\n', b"parameter or an earlier LOCALMAKE"),
+            ('to report :n\nif :n = 1 [output 1]\nend\n', b"can finish without OUTPUT"),
+            ('to command\nif 1 = 1 [localmake "n 2]\nend\n', b"LOCALMAKE must be at the outer level"),
+        ]
+        for source, diagnostic in cases:
+            with self.subTest(source=source):
+                self.source.write_text(source, encoding="ascii")
+                self.generated.write_bytes(b"saved\n")
+                result = execute([COMPILER, "--target", "mcs51", self.source, "-o", self.generated], self.cwd)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(diagnostic, result.stderr)
+                self.assertEqual(self.generated.read_bytes(), b"saved\n")
+
     def test_invalid_and_missing_target_arguments(self):
         self.source.write_text('print 7\n', encoding="ascii")
         self.generated.write_bytes(b"saved\n")

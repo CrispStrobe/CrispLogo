@@ -770,8 +770,8 @@ if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND (NOT EMSCRIPTEN OR LOGO_BUILD_WASM_COM
         VERBATIM
     )
     add_executable(logoc compiler/main.c compiler/frontend.c compiler/emit.c compiler/compact.c
-                   compiler/js_emit.c "${embedded_runtime}" "${embedded_compact_runtime}" "${embedded_js_runtime}")
-    option(LOGO_ENABLE_CIRCUIT "Admit the CrispLib Circuit reporter in compact logoc" OFF)
+                   compiler/js_emit.c compiler/mcs51.c "${embedded_runtime}" "${embedded_compact_runtime}" "${embedded_js_runtime}")
+    option(LOGO_ENABLE_CIRCUIT "Admit the CrispLib Circuit reporter in the compact compiler profiles" OFF)
     if(LOGO_ENABLE_CIRCUIT)
         target_compile_definitions(logoc PRIVATE LOGO_ENABLE_CIRCUIT=1)
     endif()
