@@ -1,0 +1,25 @@
+; Copyright 2026 CrispLogo contributors. SPDX-License-Identifier: MIT.
+; Reduce startup's 1 + INT (... / 8) without its still-unsupported ABS/SIN.
+to pieces :sweep
+  output 1 + int (:sweep / 8)
+end
+to seen :x
+  print :x
+  output :x
+end
+print pieces 23
+print int 3.75
+print int -3.75
+print int 0.99999
+print int -0.99999
+print int "007.9
+print int "1.99999999
+print equal? int 16777217 16777216
+print equal? int 2147483648 2147483648
+print int 1n45
+print int -0
+print sum int seen 3.75 int seen -2.25
+make "big product 1e35 1e35
+print int :big
+print int (0 - :big)
+print int (:big - :big)

@@ -106,6 +106,8 @@ static const char *turtle_op(LcOp op)
     case LC_PENUP: return "penup";
     case LC_PENDOWN: return "pendown";
     case LC_CLEARSCREEN: return "clearscreen";
+    case LC_SETPC: return "setpencolor";
+    case LC_SETBG: return "setbackground";
     case LC_FULLSCREEN: return "fullscreen";
     case LC_WINDOW: return "window";
     case LC_HIDETURTLE: return "hideturtle";
@@ -124,7 +126,7 @@ static bool supported(LcOp op)
     switch (op) {
     case LC_NUMBER: case LC_WORD: case LC_LIST: case LC_VAR: case LC_CALL: case LC_REPCOUNT: case LC_READWORD:
     case LC_PRINT: case LC_MAKE: case LC_LOCAL: case LC_LOCALMAKE: case LC_OUTPUT:
-    case LC_STOP: case LC_IF: case LC_IFELSE: case LC_REPEAT: case LC_CEILDIV: case LC_BCD_DECODE: case LC_FOREVER:
+    case LC_STOP: case LC_IF: case LC_IFELSE: case LC_REPEAT: case LC_CEILDIV: case LC_BCD_DECODE: case LC_FOREVER: case LC_INT:
         return true;
     default:
         return builds_list(op) || math_op(op) || turtle_op(op) || inspection_op(op);
@@ -194,7 +196,7 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         return;
     }
     const char *inspection = inspection_op(n->op);
-    if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_CEILDIV || n->op == LC_BCD_DECODE || n->op == LC_REPCOUNT || math_op(n->op) || inspection)
+    if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_CEILDIV || n->op == LC_BCD_DECODE || n->op == LC_REPCOUNT || n->op == LC_INT || math_op(n->op) || inspection)
         location(e, n);
     if (n->op == LC_CALL) line(e, "r.poll();");
 
@@ -226,6 +228,11 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         break;
     case LC_BCD_DECODE:
         fprintf(e->out, "r.bcdDecode(v%d)", n->first);
+        break;
+    case LC_INT:
+        fputs("r.integer(", e->out);
+        js_string(e->out, n->text);
+        fprintf(e->out, ", v%d)", n->first);
         break;
     case LC_REPCOUNT:
         fputs("r.repcount(", e->out);

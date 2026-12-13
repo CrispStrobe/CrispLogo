@@ -143,6 +143,7 @@ function createRuntime(host, file) {
     const root = {parent: null, name: null, cells: new Map(), depth: 0};
     let current = root, line = 1, column = 1;
     let x = 0, y = 0, heading = 0, penDown = true, visible = true;
+    let penColour = 254, bgColour = 255;
     const failure = Symbol("Logo failure"), stopped = Symbol("Logo stopped");
 
     function fail(message) {
@@ -253,7 +254,7 @@ function createRuntime(host, file) {
 
     function turtleEvent(kind, x2 = x, y2 = y) {
         if (host.turtle({kind, x1: x, y1: y, x2, y2, heading, pen_down: penDown,
-                         visible, pen_colour: 254, bg_colour: 255}) === false) {
+                         visible, pen_colour: penColour, bg_colour: bgColour}) === false) {
             fail("Turtle host rejected event");
         }
     }
@@ -272,6 +273,9 @@ function createRuntime(host, file) {
             if (!Number.isInteger(byte) || byte < 0 || byte > 255) return -1;
             const tens = byte >> 4, ones = byte & 15;
             return tens <= 9 && ones <= 9 ? 10 * tens + ones : -1;
+        },
+        integer(spelling, value) {
+            return Math.trunc(numeric(value, spelling));
         },
         execute(body) {
             try {
@@ -403,6 +407,19 @@ function createRuntime(host, file) {
         },
         turtle(op, spelling, value) {
             const angleOrDistance = value === undefined ? 0 : numeric(value, spelling);
+            const background = op === "setbackground";
+            if (background || op === "setpencolor") {
+                // Match C99's defined range before truncating and narrowing.
+                const n = angleOrDistance;
+                if (!Number.isFinite(n) || (background ? n < 0 || n > 254 : n <= -1 || n >= 65536))
+                    fail(spelling + " doesn't like " + logoText(value) + " as input");
+                if (!host.turtle) fail("Turtle host unavailable");
+                const index = Math.trunc(n) & 255;
+                if (background) bgColour = index;
+                else penColour = index;
+                turtleEvent(background ? "background" : "pen");
+                return;
+            }
             if (!host.turtle) fail("Turtle host unavailable");
             switch (op) {
             case "penup": case "pendown":
