@@ -12,6 +12,15 @@ Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking 
 1. [ ] **CL04 · Refresh the runtime pin.** Update `pico-logo-browser.lock.json`, staged files and notices from the [23-file supplier archive](docs/qualification/2026-12-05-merged-interpreter-browser.md#build-identities). Rebuild in a clean directory, verify its digest against the lock, then run `node scripts/package-pico-logo.mjs --check` and `node --test test/pico-logo-package.test.mjs` in Brickwright. [Package guide](https://github.com/CrispStrobe/brickwright/blob/main/docs/LOGO-WASM.md)
 2. [ ] **CL04 · Run editable Logo from Code.** Use the pinned runtime for a distinct Pico Logo profile. In the assembled editor, draw a square and a pen-up gap, edit a length, then save and reopen the edited `.sb3` in fresh storage. Check Controller output, rendered edges, a source error, Stop/restart and the existing Berkeley Logo profile. [Consumer acceptance](https://github.com/CrispStrobe/brickwright/blob/main/docs/LOGO-LANGUAGE-PLAN.md)
 
+## Toolchain integration
+
+The [compatibility guide](docs/TOOLCHAIN-COMPATIBILITY.md) separates the
+supported ACK and CrispLLVM profiles and gives the automatic replay commands.
+
+- [ ] **CL11 · CrispLLVM live input.** Add prompt-by-prompt keyboard acceptance when the consumer runner provides it. The current released package replay covers buffered input, four Parcel transcripts and EOF.
+- [ ] **CL12 · Refresh retro execution.** Re-run the CP/M and DOS receipts against the next selected ACK SDK before extending their distribution claim.
+- [ ] **CL11 · Additional CrispLLVM targets.** Select one board host and qualify its generated program, runtime, image and execution together. The current console result does not qualify every backend target.
+
 ## Next in this fork
 
 - [ ] **CL10/CL11 · JavaScript Stars palette commands.** The archive audit reaches `setbg 0` at 3:3. Implement `SETBG`/`SETBACKGROUND` and `SETPC`/`SETPENCOLOR`. Compare palette indices in subsequent stroke events and out-of-range diagnostics with the C99 host, then rerun the [eleven-source JavaScript audit](https://github.com/CrispStrobe/CrispLogo/pull/82).

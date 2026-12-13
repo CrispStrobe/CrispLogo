@@ -82,6 +82,19 @@ To play the compiled Parcel game in a browser, open the local terminal and enter
 each shelf choice when its parcel weight appears. The same terminal can run
 other compiled console Wasm applications from disk. [Build Parcel and start the terminal](docs/LOGO-COMPILER.md#play-parcel-with-live-keyboard-input)
 
+### ACK and CrispLLVM
+
+Compile with `logoc --target c89` for ACK's compact integer profile, or use
+the default C99 output with CrispLLVM's `wasm32-wasi-console` target.
+The [compatibility guide](docs/TOOLCHAIN-COMPATIBILITY.md) gives reproducible
+commands, the pinned toolchains and the limits of each route. Automatic
+checks rebuild this checkout's compiler and cover ACK EM22/EM44/i386 plus
+CrispLLVM input, turtle callbacks, runtime errors and cancellation.
+
+The native compiler also provides `--target mcs51` for integer firmware
+built with SDCC. Its [restricted profile and calling convention](docs/COMPACT-C89.md#mcs-51-firmware)
+are separate from the compact ACK runtime.
+
 ## CrispLib library functions
 
 JavaScript exports also support `LIST`, `SENTENCE` and `ITEM`. For example,
@@ -89,7 +102,7 @@ JavaScript exports also support `LIST`, `SENTENCE` and `ITEM`. For example,
 
 For a shared arithmetic example, enable the [CrispLib greatest common divisor reporter](docs/CRISPLIB-GCD.md). The same Logo source runs in the interpreter and compiles to C99 or compact C89.
 
-The optional CrispLib provider adds `clceildiv numerator denominator` to the interpreter and all three compiler profiles. Use it to calculate buffer, page or packet counts. [Example and build commands](docs/CRISPLIB-CEILDIV.md)
+The optional CrispLib provider adds `clceildiv numerator denominator` to the interpreter and the C99, C89 and JavaScript compiler profiles. Use it to calculate buffer, page or packet counts. [Example and build commands](docs/CRISPLIB-CEILDIV.md)
 
 ### Bounded Base64 encoding
 

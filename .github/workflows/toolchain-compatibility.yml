@@ -1,0 +1,141 @@
+name: ACK and CrispLLVM compatibility
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'compiler/**'
+      - 'core/**'
+      - 'CMakeLists.txt'
+      - 'CMakePresets.json'
+      - 'tests/fixtures/compiler/**'
+      - 'examples/compiler/**'
+      - 'examples/portable/**'
+      - 'logo/games/parcel'
+      - 'web/examples/square.lgo'
+      - 'scripts/qualify_compact_ack.py'
+      - 'scripts/qualify_compact_em22.py'
+      - 'scripts/qualify_crispllvm.mjs'
+      - 'tests/test_qualify_compact_ack.py'
+      - 'tests/test_qualify_crispllvm.mjs'
+      - '.github/workflows/toolchain-compatibility.yml'
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'compiler/**'
+      - 'core/**'
+      - 'CMakeLists.txt'
+      - 'CMakePresets.json'
+      - 'tests/fixtures/compiler/**'
+      - 'examples/compiler/**'
+      - 'examples/portable/**'
+      - 'logo/games/parcel'
+      - 'web/examples/square.lgo'
+      - 'scripts/qualify_compact_ack.py'
+      - 'scripts/qualify_compact_em22.py'
+      - 'scripts/qualify_crispllvm.mjs'
+      - 'tests/test_qualify_compact_ack.py'
+      - 'tests/test_qualify_crispllvm.mjs'
+      - '.github/workflows/toolchain-compatibility.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toolchain-compatibility-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ack:
+    name: Compact C89 on ACK EM22, EM44 and i386
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: CrispStrobe/ack
+          ref: 9314c7160650612a94a2ef047fa7de18faf96174
+          path: suppliers/ack
+          persist-credentials: false
+      - name: Install build tools and the i386 runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build bison flex lua5.3 libconfig-dev pkg-config qemu-user
+      - name: Build this checkout's Logo compiler and the selected ACK targets
+        run: |
+          cmake --preset=host
+          cmake --build --preset=host --target logo logoc --parallel 2
+          make -C suppliers/ack NINJA='ninja -j2' \
+            PREFIX="$GITHUB_WORKSPACE/suppliers/ack/.obj/staging" \
+            +common plat/em22/+all plat/em44/+all plat/linux386/+all +em-interpreter
+      - name: Check isolated intermediates and execute compact Logo
+        run: |
+          python3 tests/test_qualify_compact_ack.py
+          mkdir -p evidence
+          python3 scripts/qualify_compact_ack.py --logoc build-host/logoc \
+            --sdk suppliers/ack/.obj/staging --external-em suppliers/ack/scripts/external-em.py \
+            --qemu "$(command -v qemu-i386)" --report evidence/ack-em44-i386.json
+          python3 scripts/qualify_compact_em22.py --logoc build-host/logoc \
+            --sdk suppliers/ack/.obj/staging --external-em suppliers/ack/scripts/external-em.py \
+            --report evidence/ack-em22.json
+          git -C suppliers/ack rev-parse HEAD > evidence/ack-revision.txt
+          git rev-parse HEAD > evidence/crisplogo-revision.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: crisplogo-ack-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
+
+  crispllvm:
+    name: C99 on released CrispLLVM with input and callbacks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PACK_VERSION: '0.6.1'
+      PACK_ARCHIVE_SHA256: 67b42b0f7b1151ef65936c572721d9c8b9358fe3ef4592053cbe106125a03966
+      PACK_MANIFEST_SHA256: 3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.12.0
+      - name: Check rejected packages and stale receipts
+        run: node --test tests/test_qualify_crispllvm.mjs
+      - name: Build this checkout's Logo compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build
+          cmake --preset=host
+          cmake --build --preset=host --target logo logoc --parallel 2
+      - name: Download and verify the released compiler package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p download package evidence
+          archive="crispllvm-wasm-minimal-$PACK_VERSION.tar.gz"
+          gh release download "v$PACK_VERSION" --repo CrispStrobe/CrispLLVM \
+            --dir download --pattern "$archive"
+          echo "$PACK_ARCHIVE_SHA256  download/$archive" | sha256sum --check -
+          tar -xzf "download/$archive" -C package
+          echo "$PACK_MANIFEST_SHA256  package/manifest.json" | sha256sum --check -
+      - name: Replay required Logo programs with the released compiler and runner
+        run: |
+          node scripts/qualify_crispllvm.mjs --compiler build-host/logoc \
+            --package package --manifest-sha256 "$PACK_MANIFEST_SHA256" \
+            --cc cc --report evidence/crispllvm.json
+          git rev-parse HEAD > evidence/crisplogo-revision.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: crisplogo-crispllvm-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
