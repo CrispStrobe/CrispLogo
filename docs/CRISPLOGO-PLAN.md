@@ -2,8 +2,15 @@
 
 Approved scope recorded 2026-12-03, before implementation. This document turns
 the proposed portable Logo runtime and later compiler work into independent,
-testable items. The implementation home is the owner's existing
-[`CrispStrobe/pico-logo`](https://github.com/CrispStrobe/pico-logo) fork.
+testable items. The implementation home is the owner's
+[`CrispStrobe/CrispLogo`](https://github.com/CrispStrobe/CrispLogo) fork.
+
+The original milestone criteria below remain the scope contract. Completed
+slices retain their dated receipts; the numbered follow-ups identify the
+remaining implementation, consumer acceptance and evidence work as of
+13 December 2026. [PLAN.md](../PLAN.md) is the execution queue, and the
+[compiler target roadmap](COMPILER-TARGETS.md) owns the detailed compiler,
+ACK, CrispLLVM and distribution tasks.
 
 ## 1. Baseline and licensing boundary
 
@@ -45,6 +52,11 @@ notices, and original reviewed examples. Acceptance: unpacked file inventory
 and hashes match the manifest; required notices are present; forbidden or
 unreviewed paths are absent; build-only tools are listed separately. A test
 which injects an unapproved path must fail the package check.
+
+The [compiler roadmap's CL00.2 and CL00.3](COMPILER-TARGETS.md) track
+current-source distributions and admission of a selected Pico 2 UF2 package.
+Rebuilding a compiler from source does not refresh an existing published
+archive or a consumer's pin.
 
 ### CL01 — Native CLI (P0; first implementation)
 
@@ -111,8 +123,23 @@ independent turtle/message bounds and rendered canvas are qualified for this
 standalone profile. See the [harness guide](BROWSER-HARNESS.md) and
 [hosted receipt](qualification/2026-12-04-browser.md). The earlier
 [blocked local attempt](qualification/2026-12-03-browser.md) remains historical
-evidence. Local-only HTTP serving is established; other browser engines,
-installed PWA caching and CL04 consumer availability retain their own gates.
+evidence. The [merged interpreter replay](qualification/2026-12-05-merged-interpreter-browser.md)
+subsequently passed the same 13 scenarios in Linux Chromium, Firefox and
+WebKit from a verified 23-file archive with no external requests. Native
+Safari/mobile, installed packages and the actual consumer route retain
+their own gates.
+
+### CL03.1 Browser and installed-package cells
+
+- **Prerequisite:** Select a named browser/OS or installed-package cell and
+  an admitted runtime/compiler archive; use CL00.2 if a replacement is needed.
+- **Deliverable:** Replay native Safari and selected mobile browsers, then
+  a selected PWA or Tauri platform, recording each cell independently.
+- **Done when:** Edited source, drawing, diagnostics, input, Stop/restart,
+  disposal and stale-message refusal pass on that cell. An installed package
+  also passes fresh installation, offline reload and its update/recovery path.
+- **Boundary:** Linux WebKit evidence remains valid but does not qualify
+  native Safari, iOS or every installed-package platform.
 
 ### CL04 — Brickwright Code and turtle integration (P0 consumer; depends CL03)
 
@@ -132,6 +159,36 @@ stages that exact archive and its notices. Reconcile Brickwright's live shared C
 example-selection lanes before editing their UI paths. Package staging alone
 does not close the authored-source, save/reopen or rendered-consumer criteria.
 
+### CL04.1 Reconcile and refresh consumer pins
+
+- **Prerequisite:** Inspect Brickwright's current merged pins and receipts;
+  select the required interpreter and compiler feature sets separately.
+- **Deliverable:** Adopt existing qualifying artifacts, or refresh the
+  interpreter runtime pin and `logoc-browser` compiler pin independently from
+  CL00.2, including staged files, notices and supplier identities.
+- **Done when:** Clean package checks agree with each selected archive's
+  digest and inventory, and each required profile/provider is available from
+  the extracted artifact. Record which existing pins were retained or changed.
+- **Boundary:** Do not replace a newer qualified pin with an older receipt.
+  The existing [ACK compact route](https://github.com/CrispStrobe/brickwright/pull/2436)
+  is an integration to reconcile, not evidence that every route is absent.
+
+### CL04.2 Qualify the edited-source consumer route
+
+- **Prerequisite:** CL04.1 and the live Code/Controller implementation;
+  choose the interpreter, ACK or CrispLLVM route being claimed.
+- **Deliverable:** Adopt a matching existing receipt or replay edited source
+  in the assembled consumer with its selected pins.
+- **Done when:** A changed literal and procedure affect output or independently
+  checked Square edges and a pen-up gap; save/reopen in fresh storage preserves
+  the edit; authored errors, Stop/restart and stale-run refusal pass. Recheck
+  the existing Berkeley Logo profile and record the actual route used.
+- **Boundary:** Supplier package checks alone do not close this journey.
+  CrispLLVM browser and live-input gates are CL11.8 and CL11.9, respectively.
+  For compact ACK, check console output and positioned refusals for
+  unsupported forms. Square/pen-gap checks apply to a drawing-capable route;
+  prompt-by-prompt Parcel input is outside compact ACK acceptance.
+
 ### CL05 — Source stepper and debugger (P1; depends CL02/CL04)
 
 Expose source locations and procedure frames; implement step, continue,
@@ -139,6 +196,18 @@ breakpoints and variable inspection inside the Code tab. Procedure/list
 evaluation and dynamic variables need clear source attribution. Acceptance:
 steps visibly correspond to authored lines, nested calls and errors identify
 their source, and Stop/restart never resumes a retired execution.
+
+### CL05.1 Authored-source stepping
+
+- **Prerequisite:** CL04.2 runs edited source through a selected execution
+  profile, with stable source locations and procedure identity.
+- **Deliverable:** Implement or complete the Code-tab stepping adapter,
+  breakpoints and frame/variable inspection for that profile.
+- **Done when:** Step into, over and out through a nested procedure and loop;
+  inspect a dynamically scoped variable; stop on an authored breakpoint and
+  error; Stop/restart never resumes the retired run.
+- **Boundary:** Positioned error messages alone are not a debugger, and a
+  qualified interpreter stepper does not qualify each compiler backend.
 
 ### CL06 — Native graphics and desktop packages (P1; depends CL00/CL02)
 
@@ -149,6 +218,24 @@ Acceptance: rendered geometry and input behavior, clean quit, restart,
 relocatable install, notice completeness and execution on each claimed host.
 Signing/notarization and installer polish follow working artifacts.
 
+The [Linux x86-64 SDL slice](LINUX-SDL.md) is complete: the relocated
+seven-file installation passed rendered Square/pen-gap checks, typed input,
+resize, F5 replacement during a pending read and Escape from an occupied loop.
+The SDL-enabled build passed all 86 CTest entries. Preserve this result.
+
+### CL06.1 macOS and Windows SDL packages
+
+- **Prerequisite:** Select one OS/architecture, SDL dependency and packaging
+  format, using the existing Linux adapter and CL00 admission rules.
+- **Deliverable:** Adapt and package the interpreter on that desktop cell;
+  record its runtime libraries and notices.
+- **Done when:** The extracted, relocated install draws the checked Square
+  and pen-up gap, accepts input, resizes, reloads edited source during a pending
+  read, reports an authored error and exits an occupied loop cleanly.
+- **Boundary:** Console compiler qualification does not qualify SDL graphics.
+  Mouse/audio, signing and additional drawing modes remain separately scoped;
+  do not reopen the completed Linux slice.
+
 ### CL07 — GPIO, sensors and robot host adapters (P1)
 
 Use explicit capabilities and the common device contract. Unsupported
@@ -156,6 +243,18 @@ operations produce useful diagnostics. Start with simulated GPIO/sensors and
 a deterministic robot/turtle adapter in Brickwright, then measured firmware
 and physical-board runs. Include pin ownership, reset/Stop state and resource
 limits; no blanket promise that every primitive fits every board.
+
+### CL07.1 Simulated GPIO
+
+- **Prerequisite:** Select a consumer board adapter, pin map and capability
+  contract; use CL04.2 if the controls live in the Code/Controller route.
+- **Deliverable:** Connect one write/read GPIO exercise to deterministic
+  simulated pin state and useful unsupported-pin diagnostics.
+- **Done when:** A learner writes and reads the selected pin, sees the expected
+  state, receives an authored error for an invalid pin, and Stop/reset releases
+  ownership before a fresh run.
+- **Boundary:** Simulation does not qualify electrical behavior, physical
+  sensors or another board's GPIO provider.
 
 ### CL08 — Compatibility and corpus curation (P0/P1)
 
@@ -187,6 +286,11 @@ coverage reports state both the selected denominator and execution mode.
 Fixing a discovered interpreter defect requires a focused failing regression
 and an entry in `docs/bugs.md`.
 
+[CL08.1 in the compiler roadmap](COMPILER-TARGETS.md) records the remaining
+optional-provider matrix work by reporter, supplier revision and execution
+profile. Existing bindings and their per-provider receipts remain completed;
+do not infer all combinations from a default no-provider toolchain run.
+
 ### CL09 — Standalone application bundling (P1; depends CL00/CL06)
 
 Bundle a program with a qualified native or offline WASM runtime and its
@@ -195,21 +299,51 @@ relocation and execution without a development checkout. Describe it as an
 interpreter bundle; an executable file alone is not evidence of Logo-to-native
 compilation.
 
+The [interpreted Parcel package for Linux x86-64](qualification/receipts/2026-12-05-interpreted-parcel/README.md)
+already satisfies that named slice: two builds produced the same 12-file ZIP,
+all four transcripts passed after relocation, prompts preceded replies, and
+the launcher executed an edit to the packaged Logo source.
+
+### CL09.1 Compiled Parcel standalone package
+
+- **Prerequisite:** Qualify current rich-C99 Parcel with the Linux x86-64
+  console host and selected distribution inputs; apply CL00 admission to
+  the generated application's actual link and package inputs.
+- **Deliverable:** Package the generated Parcel executable with the runtime
+  inputs, reviewed source, input contract and notices it actually needs.
+- **Done when:** Two clean builds reproduce the declared archive; its
+  extracted executable runs without the development checkout or compiler;
+  all four transcripts match after relocation; prompts precede replies;
+  explicit EOF and a fresh run work. Record hashes, dependencies and the
+  difference between editing source and rebuilding this compiled package.
+- **Boundary:** Preserve both the completed interpreted Parcel package and
+  the [compiled compact-console Linux package](qualification/receipts/2026-12-05-compact-linux/README.md).
+  This task adds the rich compiled game on one host. Graphics, other OS/ABI
+  packages and offline-Wasm distribution each need their own receipt.
+
 ### CL10 / CL11 — Shared Logo frontend and executable compiler targets
 
 The [compiler guide](LOGO-COMPILER.md) defines the admitted grammar, resource
-limits and host callbacks. CL11 now includes a positioned frontend, C99
-emitter and runtime for console and a single window-mode turtle. The
+limits and host callbacks. CL11 includes a positioned frontend, C99
+emitter and runtime for console and a single turtle. The
 [qualification record](qualification/2026-12-04-native-compiler.md) covers
 relocated execution, observable errors, dynamic scope, recursion and drawing.
 
-| Next item | Acceptance |
+The [13 December toolchain record](qualification/2026-12-13-toolchains.md)
+qualifies current-source compact C89 with the pinned ACK EM44, Linux/i386 and
+EM22 routes, and all 15 required rich-C99 cases through CrispLLVM v0.6.1.
+Native MCS51 emission is a fourth target with its own restricted integer
+profile; the browser compiler API still exposes C89, C99 and JavaScript.
+These are named profiles, not full interpreter or all-backend coverage.
+
+| Area | Completed baseline and remaining scope |
 | --- | --- |
-| CL11 dialect coverage | Shipped hello and square execute unchanged. The [square qualification](qualification/2026-12-04-compiler-square.md) covers `LOCALMAKE`, `COUNT`, predicates, clear and visibility. The [parcel receipt](qualification/2026-12-04-compiler-parcel.md) covers multiline procedure blocks and one-based `ITEM`. The [computed-list receipt](qualification/2026-12-04-compiler-computed-lists.md) covers variable-arity `SENTENCE`, bounded retained lists and all four parcel prompts. The [whole-game receipt](qualification/2026-12-04-compiled-parcel-game.md) covers scripted input and branching for all four outcomes. The [stars replay](qualification/2026-12-05-compiled-stars.md) covers seeded randomness, absolute position, palette state and the final switch to wrap. The [viewport qualification](qualification/2026-12-05-compiled-wrap.md) covers pen-up and pen-down crossings, including corners and repeated wraps. Tail-call and deferred unary behavior still need separate fixtures. |
-| CL05 compiler locations | Extend operation starts into authored ranges with stable statement and procedure IDs. Demonstrate step into, over and out through a nested call and loop. |
-| CL10 ES module | Emit a static module from the same frontend. Compare the console and fractional turtle fixtures in Node and a real browser. Exercise occupied-loop Stop, stale-run refusal and restart in a worker. |
-| CL11 portability | [CL11.1–2](COMPILER-TARGETS.md#desktop-and-distribution) qualify generated applications and hosted compilers by desktop ABI. [CL11.3–5](COMPILER-TARGETS.md#generated-firmware) cover generated Pico firmware. [CL11.6 and CL10.1–2](COMPILER-TARGETS.md#browser-execution-and-export) cover the application worker, static ES module and local compilation of edited source. |
-| CL12 compact targets | [CL12.1–4](COMPILER-TARGETS.md#compact-c89-and-ack) qualify a compact Logo profile through ACK C89, full EM44 and Linux/i386, then full EM22 and an 8080 CP/M program. Measurements determine whether to open a direct EM backend. |
+| CL11 dialect coverage | Shipped hello and square execute unchanged. The [square qualification](qualification/2026-12-04-compiler-square.md) covers `LOCALMAKE`, `COUNT`, predicates, clear and visibility. The [parcel receipt](qualification/2026-12-04-compiler-parcel.md) covers multiline procedure blocks and one-based `ITEM`. The [computed-list receipt](qualification/2026-12-04-compiler-computed-lists.md) covers variable-arity `SENTENCE`, bounded retained lists and all four parcel prompts. The [whole-game receipt](qualification/2026-12-04-compiled-parcel-game.md) covers scripted input and branching for all four outcomes. The [stars replay](qualification/2026-12-05-compiled-stars.md) covers seeded randomness, absolute position, palette state and the final switch to wrap. The [viewport qualification](qualification/2026-12-05-compiled-wrap.md) compares pen-up and pen-down crossings, including corners and repeated wraps. [Compiler regressions](../tests/test_compiler.py) cover deferred unary results and explicit refusal of self-tail calls whose dynamic scope cannot be preserved. CL11.11 scopes the next named C99 corpus gap. |
+| CL05 compiler locations | Positioned diagnostics already exist. [CL05.1](#cl051-authored-source-stepping) adds authored ranges, stable statements/frames and consumer stepping for the selected profile. |
+| CL10 ES module | [CL10.1–2](COMPILER-TARGETS.md#browser-execution-and-export) are complete: static modules, real-browser workers and edited-source export. FS/FULLSCREEN and WINDOW are implemented. [CL10.3](COMPILER-TARGETS.md#cl103-javascript-stars-palette-commands) tracks the Stars palette commands; [CL10.4](COMPILER-TARGETS.md#cl104-javascript-startup-integer-reporter) tracks `INT` in the separate startup source. |
+| CL11 portability | [CL11.1–2](COMPILER-TARGETS.md#desktop-and-distribution) cover desktop execution; CL11.2 still needs final archival of the successful matrix receipts. CL11.3 cross-build and CL11.6 application-worker/live-terminal slices remain complete. [CL11.4–5](COMPILER-TARGETS.md#generated-firmware) retain the separate physical Pico gates. |
+| CL11 toolchain consumers | [CL11.7–11](COMPILER-TARGETS.md) scope hosted receipt collection, the CrispLLVM browser route, live input, one additional board and the C99 `pfs.trim` language gap. The released-package replay supplies buffered input and C turtle callbacks. |
+| CL12 compact targets | [CL12.1–6](COMPILER-TARGETS.md#compact-c89-and-ack) retain their completed ACK/retro receipts. [CL12.7–11](COMPILER-TARGETS.md) scope CP/M and DOS refreshes, current MCS51 execution, optional browser MCS51 and a conditional compact-profile extension decision. |
 
 ### CL12 — Compact C89 and constrained targets
 
@@ -218,6 +352,14 @@ qualify the bounded profile on Linux, through ACK EM44/EM22 and for two
 8080 CP/M applications. [CL12.5](qualification/2026-12-04-cpm-stack.md)
 adds per-program stack sizing and measures six programs at a 2,048-byte
 reservation, including 16 simultaneous procedure calls and the error path.
+
+[CL12.6](qualification/2026-12-05-compact-dos.md) also qualified two compact
+programs on the DOS 8086/80186/286 routes. Fresh SDK replays preserve those
+historical results while qualifying the new supplier identity. The
+[MCS51 profile](COMPACT-C89.md#mcs-51-firmware) now emits native firmware C;
+its SDCC/provider replay and any browser API exposure have separate CL12.9–10
+gates. Default compact C89's integer and storage limits remain deliberate;
+CL12.11 opens an extension only for a named workload and measured target need.
 
 Measure a compact runtime and its admitted Logo operations before designing
 a bytecode VM. Generated C99 firmware on Pico 2 has its own CL11.3–4 tasks.
@@ -235,20 +377,41 @@ source/asset attribution independently from runtime licensing. Validate every
 shipped example on its named profile, keep import/edit/save flows, and reuse
 Brickwright's existing curriculum model.
 
+### CL13.1 First editable Academy lesson
+
+- **Prerequisite:** CL04.2 proves run/edit/save/reopen for the chosen profile,
+  with reviewed lesson/source attribution.
+- **Deliverable:** One turtle lesson in the existing curriculum flow that
+  changes a measurable drawing property and includes its expected result.
+- **Done when:** A learner opens, edits, runs, saves and reopens the lesson;
+  the rendered result reflects the edit, source errors are understandable,
+  and Stop/restart works with the actual admitted runtime/compiler pin.
+- **Boundary:** One qualified lesson does not establish a complete curriculum
+  or support for the same source on every language profile.
+
 ## 3. Platform qualification tiers
 
-| Platform | Initial status | Required work before a support claim |
+The [six desktop jobs on `4097e0f`](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136162044)
+succeeded; CL11.2 retains the final receipt-archival gate. In the 13 December
+main-workflow snapshot, the [ACK and CrispLLVM jobs](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136615819)
+had succeeded while the current browser replay was queued.
+CL11.7 owns completion and collection of those source-bound hosted receipts;
+earlier local and browser qualifications remain valid within their scope.
+
+| Platform | Recorded baseline | Remaining named gate |
 | --- | --- | --- |
 | Linux x64 CLI / serial sessions | Initial CL00/CL01/CL02 host slices implemented | Preserve [CLI](HOST-CLI.md) and [session](HOST-SESSIONS.md) qualification; broader system-library/portability admission remains separate |
 | Linux ARM64 / ARMv7 | [Native ARM64 compiler and four C99 applications qualified](qualification/2026-12-04-desktop-arm64.md) | Host-session qualification on ARM64 and native build/run on ARMv7 |
-| macOS ARM64 / x64 | [Native ARM64 compiler and four C99 applications qualified](qualification/2026-12-04-desktop-arm64.md) | Intel execution, desktop packaging and optional signing |
-| Windows x64 / ARM64 | Port work | Replace/adapt POSIX assumptions; real build/run and package |
-| Browser / WASM / Web Worker | Initial Linux Chromium CL03 qualified; subsequent CL08 build also verified in Linux Firefox | Preserve the [original CL03 receipt](qualification/2026-12-04-browser.md) and the [two-engine CL08 receipt](qualification/2026-12-04-ple.md). Safari, mobile, installed offline and consumer integration remain open |
-| PWA / Tauri | Consumer packaging planned | Qualified browser/native runtime, lifecycle and offline checks |
-| RP2350 Pico 2 / Pico 2 W / Pico Plus 2 W | Existing upstream board presets | Preserve builds; separately audit firmware dependencies and filesystem contents |
+| macOS ARM64 / x64 | Native compiler/application receipts and successful hosted desktop jobs on both architectures | CL11.2 final matrix archive; CL00.2 distributions and CL06.1 SDL packages are separate |
+| Windows x64 / ARM64 | Native compiler/application jobs succeeded in the named desktop run | CL11.2 final ABI/driver/application receipt archive; CL00.2 distribution and CL06.1 SDL gates |
+| Browser / WASM / Web Worker | [Merged interpreter qualified in Linux Chromium, Firefox and WebKit](qualification/2026-12-05-merged-interpreter-browser.md); compiler/application-worker receipts tracked separately under CL10.1–2 and CL11.6 | CL11.7 current-source hosted evidence; CL03.1 native/mobile/installed cells; CL04.1–2 consumer reconciliation and acceptance; CL11.8–9 CrispLLVM browser/live input |
+| PWA / Tauri | Desktop browser receipts are available as prerequisites | CL03.1 selects and qualifies each installed/offline platform |
+| RP2350 Pico 2 / Pico 2 W / Pico Plus 2 W | CL11.3 Pico 2 Hello cross-build and linked-input inventory complete; upstream presets also exist | CL11.4 physical execution; CL00.3 chosen UF2 distribution; wireless/other boards require their own features and receipts |
 | ESP32 / C3 / S3, STM32, micro:bit v2, PyBadge | Candidates | Device adapters, SDK/license review and measured RAM/flash; individual qualification |
-| RP2040 / ESP8266 | Constrained research | Current RP2350 memory use is not evidence of fit; reduce/measure profile first |
-| AVR Uno/Nano, STC89C52RC, Z80/8080 CP/M, 6502, DOS 8086/186/286 | Subset/VM research | CL12 with explicit memory/runtime contract, emitted image and real/emulated run |
+| RP2040 | Generated Hello and Parcel have [simulator receipts](qualification/2026-12-05-generated-pico-uart.md) | CL11.5 physical original-Pico image, execution and memory measurements |
+| STC89C52RC / MCS51 | Native restricted integer emitter and documented SDCC/provider calling convention | CL12.9 current image replay and budgets; CL12.10 browser exposure only if selected; physical-board evidence remains separate |
+| 8080 CP/M and DOS 8086/186/286 | CL12.4–6 qualified named compact applications and runners | CL12.7–8 selected-SDK refreshes; no general interpreter or all-program fit claim |
+| AVR Uno/Nano, 6502, ESP8266 and other constrained candidates | No general runtime-fit claim | Select a workload, profile, toolchain and resource budget before a scoped image/execution task |
 
 ## 4. First implementation and saving policy
 

@@ -132,10 +132,22 @@ CrispLLVM without claiming a particular browser renderer or board driver.
 
 ## Remaining integration work
 
-- Add a dedicated acceptance run for live keyboard input through a
-  CrispLLVM consumer UI when its runner exposes that contract.
-- Requalify CP/M and DOS after selecting a new ACK SDK for distribution.
-- Qualify additional CrispLLVM board targets with their concrete C host,
-  runtime libraries, image format and simulator or physical device.
-- Extend language profiles only with interpreter comparisons and explicit
-  diagnostics for the remaining unsupported forms.
+The [current plan](../PLAN.md) orders the work. Each linked roadmap task
+defines its prerequisite, deliverable, completion evidence and boundary.
+
+| Gap | Scoped task |
+| --- | --- |
+| Retain successful desktop, ACK and CrispLLVM evidence; collect the current browser result | [CL11.2](COMPILER-TARGETS.md#desktop-and-distribution) and [CL11.7](COMPILER-TARGETS.md#cl117-hosted-qualification-receipts) |
+| Ship current-source compiler packages and reconcile consumer pins | [CL00.2](COMPILER-TARGETS.md#cl002-current-source-compiler-distributions), [CL04.1](CRISPLOGO-PLAN.md#cl041-reconcile-and-refresh-consumer-pins) |
+| Actual CrispLLVM browser rendering/lifecycle and edited-source save/reopen | [CL11.8](COMPILER-TARGETS.md#cl118-crispllvm-browser-application-acceptance), [CL04.2](CRISPLOGO-PLAN.md#cl042-qualify-the-edited-source-consumer-route) |
+| Prompt-by-prompt CrispLLVM input when the runner exposes it | [CL11.9](COMPILER-TARGETS.md#cl119-crispllvm-live-terminal-input) |
+| Optional reporter combinations on their specific supplier/profile routes | [CL08.1](COMPILER-TARGETS.md#cl081-optional-crisplib-provider-matrix) |
+| CP/M and DOS replay after selecting the next ACK SDK | [CL12.7](COMPILER-TARGETS.md#cl127-refresh-ack-cpm-execution), [CL12.8](COMPILER-TARGETS.md#cl128-refresh-ack-dos-execution) |
+| Current SDCC/MCS-51 firmware evidence; conditional browser exposure | [CL12.9](COMPILER-TARGETS.md#cl129-current-source-mcs-51-firmware-replay), [CL12.10](COMPILER-TARGETS.md#cl1210-optional-browser-mcs-51-route) |
+| One additional board, with its host, image and executable runner | [CL11.10](COMPILER-TARGETS.md#cl1110-one-additional-crispllvm-board-target) |
+| Named C99/JS language gaps and conditional compact extensions | [Reviewed-source matrix](COMPILER-TARGETS.md#remaining-reviewed-source-coverage), [CL12.11](COMPILER-TARGETS.md#cl1211-conditional-compact-profile-extension) |
+
+The existing compiled-terminal and historical retro milestones remain
+complete for their named runners. Default compact limitations and the
+positioned refusal of dynamic `RUN :commands` stay explicit unless a
+separate measured workload justifies extending the profile.
