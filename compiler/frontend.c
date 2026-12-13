@@ -197,6 +197,8 @@ static const Builtin builtins[] = {
     {"int", LC_INT, 1, false}, {"abs", LC_ABS, 1, false},
     {"sin", LC_SIN, 1, false}, {"remainder", LC_REMAINDER, 2, false},
     {"first", LC_FIRST, 1, false}, {"butfirst", LC_BUTFIRST, 1, false},
+    {"last", LC_LAST, 1, false}, {"butlast", LC_BUTLAST, 1, false},
+    {"bl", LC_BUTLAST, 1, false},
     {"bf", LC_BUTFIRST, 1, false}, {"reverse", LC_REVERSE, 1, false},
     {"fput", LC_FPUT, 2, false}, {"before?", LC_BEFORE_P, 2, false},
     {"beforep", LC_BEFORE_P, 2, false},
@@ -254,6 +256,7 @@ static bool fixed_parenthesized_reporter(LcOp op)
 {
     switch (op) {
     case LC_INT: case LC_ABS: case LC_SIN: case LC_REMAINDER:
+    case LC_LAST: case LC_BUTLAST:
     case LC_CIRCUIT: case LC_FIRST: case LC_BUTFIRST: case LC_REVERSE: case LC_FPUT: case LC_BEFORE_P:
         return true;
     default:

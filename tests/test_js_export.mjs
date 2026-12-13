@@ -124,6 +124,145 @@ function c99TurtleTrace(t, source) {
   return reference.stdout.trimEnd().split('\n').map(row => JSON.parse(row));
 }
 
+function c99Console(t, source, input) {
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'program.lgo'), source);
+  const generated = processResult(compiler, ['program.lgo', '-o', 'program.c'], {cwd});
+  assert.equal(generated.status, 0, generated.stderr);
+  const executable = join(cwd, 'program');
+  const linked = processResult(process.env.CC || 'cc',
+    ['-std=c99', '-pedantic-errors', 'program.c', '-lm', '-o', executable], {cwd});
+  assert.equal(linked.status, 0, linked.stderr);
+  return processResult(executable, [], {cwd, input});
+}
+
+test('Stars palette state and event order match C99 and the interpreter framebuffer', async t => {
+  const source = fixture('tests/fixtures/compiler/stars-palette.lgo');
+  const events = c99TurtleTrace(t, source);
+  assert.deepEqual(events.filter(e => e.kind === 'line').map(e => [e.pen_colour, e.bg_colour]),
+    [[255, 248], [249, 248], [0, 250], [0, 250], [255, 250], [249, 250]]);
+  assert.deepEqual(events.filter(e => e.kind === 'pen' || e.kind === 'background')
+    .map(e => [e.kind, e.pen_colour, e.bg_colour]),
+    [['background', 254, 248], ['pen', 255, 248], ['pen', 249, 248],
+      ['background', 249, 250], ['pen', 0, 250], ['pen', 0, 250], ['pen', 255, 250],
+      ['pen', 249, 250]]);
+  const runLogo = await application(t, source, 'stars.lgo');
+  for (let i = 0; i < 2; i++)
+    assert.deepEqual(observe(runLogo), {output: '', diagnostics: [], events, status: 0});
+
+  // Use the board's independent rasterizer to compare the interpreter's
+  // pixels with emitted stroke indices, including CLEARSCREEN after SETPC.
+  const ink = text => text.split('\n').filter(row => row.startsWith('ink '));
+  const reference = processResult(board, [], {input: source});
+  const strokes = events.filter(e => e.kind === 'line' || e.kind === 'clear')
+    .map(e => e.kind === 'clear' ? 'clear' :
+      ['line', e.x1, e.y1, e.x2, e.y2, e.pen_colour].join(' '));
+  const rendered = processResult(board, ['--raster'], {input: strokes.join('\n') + '\n'});
+  assert.deepEqual([reference.status, rendered.status], [0, 0]);
+  assert.ok(ink(reference.stdout).length > 0);
+  assert.deepEqual(ink(rendered.stdout), ink(reference.stdout));
+});
+
+test('palette errors precede missing-host errors and retain the authored alias', async t => {
+  for (const [command, value, interpreterDefined] of [
+    ['SeTbG', '255', true], ['setbackground', '-0.5', true],
+    ['setbg', '254.5', true], ['SeTpC', '-1', false],
+    ['setpencolor', '65536', false], ['setpc', 'product 1e35 1e35', false],
+    ['setpc', 'difference product 1e35 1e35 product 1e35 1e35', false],
+    ['setbg', '[blue]', true], ['setpc', '"blue', true],
+  ]) {
+    const source = 'to probe\n  print "before\n  ' + command + ' ' + value +
+      '\n  print "after\nend\nprobe\n';
+    const native = c99Console(t, source);
+    assert.deepEqual([native.status, native.stdout], [1, 'before\n']);
+    const message = native.stderr.replace(/^program\.lgo:3:3: /, '').trimEnd();
+    assert.match(message, new RegExp('^' + command + " doesn't like .+ as input in probe$"));
+    if (interpreterDefined) {
+      const interpreted = processResult(oracle, ['--batch'], {input: source});
+      assert.deepEqual([interpreted.status, interpreted.stdout, interpreted.stderr],
+        [1, 'before\n', '<stdin>:6: ' + message + '\n']);
+    }
+    const runLogo = await application(t, source);
+    for (const extra of [{}, {turtle: undefined}]) {
+      assert.deepEqual(observe(runLogo, extra), {status: 1, output: 'before\n', events: [],
+        diagnostics: [{file: 'program.lgo', line: 3, column: 3, message}]});
+    }
+  }
+});
+
+test('palette inputs run once and a rejected event leaves the module reusable', async t => {
+  const source = 'to colour\n  print "input\n  output 249.9\nend\n' +
+    'to draw\n  setpencolor colour\n  fd 1\nend\ndraw\n';
+  const runLogo = await application(t, source);
+  const rejected = observe(runLogo, {turtle: () => false});
+  assert.deepEqual(rejected, {status: 1, output: 'input\n', events: [], diagnostics: [
+    {file: 'program.lgo', line: 6, column: 3, message: 'Turtle host rejected event in draw'}]});
+  const completed = observe(runLogo);
+  assert.deepEqual([completed.status, completed.output, completed.diagnostics], [0, 'input\n', []]);
+  assert.deepEqual(completed.events.map(e => [e.kind, e.pen_colour, e.bg_colour]),
+    [['pen', 249, 255], ['line', 249, 255], ['pose', 249, 255]]);
+  assert.deepEqual(observe(runLogo, {turtle: undefined}), {status: 1, output: 'input\n', events: [],
+    diagnostics: [{file: 'program.lgo', line: 6, column: 3, message: 'Turtle host unavailable in draw'}]});
+});
+
+test('startup INT matches binary32 truncation, nonfinite values and input effects in C99', async t => {
+  const source = fixture('tests/fixtures/compiler/startup-int.lgo');
+  const expected = fixture('tests/fixtures/compiler/startup-int.stdout');
+  await compareConsole(t, source, expected);
+  const native = c99Console(t, source);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+});
+
+test('INT truncates runtime words after binary32 rounding without integer-width narrowing', async t => {
+  const inputs = ['-3.75', '1.99999999', '16777217', '2147483648',
+    '-2147483649', '3.40282347e38', '-0.5', '1n45'];
+  const source = 'repeat ' + inputs.length + ' [print int readword]\n';
+  const input = inputs.join('\n');
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'program.lgo'), source);
+  const interpreted = processResult(oracle, ['program.lgo'], {cwd, input});
+  const native = c99Console(t, source, input);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', interpreted.stdout]);
+  assert.deepEqual([interpreted.status, interpreted.stderr], [0, '']);
+  const run = observe(await application(t, source), {readByte: byteReader(Buffer.from(input))});
+  assert.deepEqual([run.status, run.diagnostics, run.output], [0, [], interpreted.stdout]);
+});
+
+test('INT invalid inputs keep their authored location after one effectful reporter call', async t => {
+  for (const input of ['"hello', '"inf', '"nan', '"', '[]', ':unset']) {
+    const source = 'to seen :x\n  print "seen\n  output :x\nend\n' +
+      'to probe\n  local "unset\n  print sum int seen 3.75 InT seen ' + input +
+      '\nend\nprobe\n';
+    const interpreted = processResult(oracle, ['--batch'], {input: source});
+    const native = c99Console(t, source);
+    assert.deepEqual([native.status, native.stdout], [1, 'seen\nseen\n']);
+    const message = native.stderr.replace(/^program\.lgo:7:27: /, '').trimEnd();
+    assert.match(message, /^InT doesn't like .* as input in probe$/);
+    assert.deepEqual([interpreted.status, interpreted.stdout, interpreted.stderr],
+      [1, 'seen\nseen\n', '<stdin>:9: ' + message + '\n']);
+    assert.deepEqual(observe(await application(t, source)), {status: 1, output: 'seen\nseen\n', events: [],
+      diagnostics: [{file: 'program.lgo', line: 7, column: 27, message}]});
+  }
+});
+
+test('parenthesized INT shares the interpreter staging limit and releases completed inputs', async t => {
+  const nested = (count, expression) => '(int '.repeat(count) + expression + ')'.repeat(count);
+  const source = depth => 'to inside\n  output ' + nested(depth, '-3.75') + '\nend\n' +
+    'to outside\n  print ' + nested(4, 'inside') + '\nend\nrepeat 2 [outside]\n';
+  await compareConsole(t, source(4), '-3\n-3\n');
+  const native = c99Console(t, source(4));
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', '-3\n-3\n']);
+  const overflowing = source(5);
+  const interpreted = processResult(oracle, ['--batch'], {input: overflowing});
+  assert.equal(interpreted.status, 1);
+  assert.match(interpreted.stderr, /Too many nested operations in inside/);
+  const run = observe(await application(t, overflowing));
+  assert.deepEqual(run, {status: 1, output: '', events: [], diagnostics: [{
+    file: 'program.lgo', line: 2, column: overflowing.split('\n')[1].lastIndexOf('int ') + 1,
+    message: 'Too many nested operations in inside',
+  }]});
+});
+
 test('CS FS and FULLSCREEN emit the same ordered turtle state as generated C99', async t => {
   const source = fixture('tests/fixtures/compiler/stars-fullscreen.lgo') +
     'pu ht fd 11 rt 90 fullscreen\n';

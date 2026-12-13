@@ -25,7 +25,9 @@ const cases = [
     {profile: 'js', filename: 'computed-lists.lgo', result: 'computedListsJsSha256', path: './fixtures/compiler/computed-lists.lgo'},
     {profile: 'js', filename: 'parcel.lgo', result: 'parcelJsSha256', path: '../logo/games/parcel'},
     {profile: 'js', filename: 'fullscreen.lgo', result: 'fullscreenJsSha256', path: './fixtures/compiler/stars-fullscreen.lgo'},
-    {profile: 'js', filename: 'window.lgo', result: 'windowJsSha256', path: './fixtures/compiler/stars-window.lgo'}
+    {profile: 'js', filename: 'window.lgo', result: 'windowJsSha256', path: './fixtures/compiler/stars-window.lgo'},
+    {profile: 'js', filename: 'stars-palette.lgo', result: 'paletteJsSha256', path: './fixtures/compiler/stars-palette.lgo'},
+    {profile: 'js', filename: 'startup-int.lgo', result: 'intJsSha256', path: './fixtures/compiler/startup-int.lgo'}
 ];
 const expected = {};
 const work = await mkdtemp(join(tmpdir(), 'logo-browser-compiler-'));

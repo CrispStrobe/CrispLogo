@@ -53,6 +53,91 @@ class CompilerTests(unittest.TestCase):
         self.differential(helper + end + b'print pathcat "/ "hello\nprint pathcat "/sd "hello\n',
                           b'/hello\n/sd/hello\n')
 
+    def test_archived_pfs_trim(self):
+        archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+        with zipfile.ZipFile(archive) as reviewed:
+            original = reviewed.read("pfs")
+        self.assertEqual(original, (ROOT / "logo/pfs").read_bytes())
+        start = original.index(b"to pfs.trim ")
+        helper, end, _ = original[start:].partition(b"\nend\n")
+        self.assertTrue(end)
+        self.differential(helper + end +
+                          b'print pfs.trim "/\nprint pfs.trim "/sd/\nprint pfs.trim "/sd\n'
+                          b'print pfs.trim "\nprint pfs.trim "x\nprint pfs.trim "//\n'
+                          b'print pfs.trim "/sd//\n', b'/\n/sd\n/sd\n/\nx\n/\n/sd/\n')
+
+    def test_word_end_reporters_preserve_spelling_and_input_effects(self):
+        self.differential(
+            'to seen :x\nprint :x\noutput :x\nend\n'
+            'print last "abc\nprint butlast "abc\nprint (LaSt "/)\n'
+            'print (BL "x)\nprint last 120\nprint butlast -123\n'
+            'print last "003\nprint butlast "003\n'
+            'print word last seen "left butlast seen "right\n'
+            'print word butlast seen "left last seen "right\n'
+            'print last butlast "xyz\nprint butlast last "xyz\n'
+            'print butlast 1e10\nprint last 1e-10\n',
+            'c\nab\n/\n\n0\n-12\n3\n00\nleft\nright\ntrigh\n'
+            'left\nright\nleft\ny\n\n1e1\n0\n')
+
+    def test_word_end_results_survive_collection_and_preserve_input_bytes(self):
+        word = b'\x81\t' + b'x' * 252 + b'\xff'
+        self.differential(
+            'make "word readword\nmake "end last :word\nmake "prefix butlast :word\n'
+            'print :word\nmake "word "\n'
+            'repeat 100 [make "trash word "unused repcount]\n'
+            'print :end\nprint :prefix\n',
+            word + b'\n\xff\n' + word[:-1] + b'\n', stdin=word + b'\r\n',
+            flags=("-DLOGO_LIST_HEAP_BYTES=2048",))
+
+    def test_word_end_errors_keep_authored_spelling_location_and_input_effects(self):
+        for expression, cause, output in (
+            ('LaSt "', 'Too few items in ', ''),
+            ('ButLast "', "ButLast doesn't like  as input", ''),
+            ('BL "', "BL doesn't like  as input", ''),
+            ('last :unset', "last doesn't like  as input", ''),
+            ('butlast :unset', "butlast doesn't like  as input", ''),
+            ('LaSt seen "', 'Too few items in ', '\n'),
+            ('BL seen "', "BL doesn't like  as input", '\n'),
+        ):
+            with self.subTest(expression=expression):
+                source = ('to seen :x\nprint :x\noutput :x\nend\n'
+                          f'to probe\nlocal "unset\n  print {expression}\nend\nprobe\n')
+                result, oracle = self.differential(source, output, status=1)
+                self.assertEqual(oracle.stderr, f"{self.source}:9: {cause} in probe\n".encode())
+                self.assertEqual(result.stderr, f"{self.source}:7:9: {cause} in probe\n".encode())
+
+    def test_word_end_reporters_explicitly_refuse_lists(self):
+        for reporter in ("LaSt", "BuTLaSt", "BL"):
+            for value in ("[]", "[a b]", "list 1 2"):
+                with self.subTest(reporter=reporter, value=value):
+                    self.source.write_text(f'print 42\n  print {reporter} {value}\n')
+                    moved_c = self.generate()
+                    exe = self.moved / "program"
+                    self.build(moved_c, exe)
+                    result = execute([exe], self.moved)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertEqual(result.stdout, b"42\n")
+                    self.assertEqual(result.stderr,
+                        f"{self.source}:2:9: {reporter} on lists is outside the compiled word profile\n".encode())
+
+    def test_word_end_reporter_arities_and_other_profile_refusals(self):
+        for expression in ('(last)', '(butlast)', '(bl)', '(last "a "b)', '(butlast "a "b)'):
+            with self.subTest(expression=expression):
+                self.refusal('print ' + expression + '\n', 1)
+        for target in ("c89", "mcs51", "js"):
+            for reporter in ("last", "butlast", "bl"):
+                with self.subTest(target=target, reporter=reporter):
+                    # MCS-51 PRINT itself only admits literal words. A reporter
+                    # procedure reaches the unsupported operation on every profile.
+                    self.source.write_text(f'to probe :x\noutput {reporter} :x\nend\n')
+                    sentinel = b"previous successful build\n"
+                    self.generated.write_bytes(sentinel)
+                    result = execute([COMPILER, "--target", target, self.source,
+                                      "-o", self.generated], self.cwd)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn(b":2:8:", result.stderr)
+                    self.assertEqual(self.generated.read_bytes(), sentinel)
+
     def test_word_arities_numeric_spelling_and_order(self):
         self.differential(
             'to seen :x\nprint :x\noutput :x\nend\n'

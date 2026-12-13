@@ -108,6 +108,8 @@ def edit_and_download(browser, origin, work, compiler, oracle, ceildiv_fixture, 
     examples = (("original", original, "", "42\n"), ("literal", changed_literal, "", "48\n"),
                 ("computed-lists", fixture.read_text(encoding="utf-8"), "",
                  fixture.with_suffix(".stdout").read_text(encoding="utf-8")),
+                ("startup-int", fixture.with_name("startup-int.lgo").read_text(encoding="utf-8"), "",
+                 fixture.with_name("startup-int.stdout").read_text(encoding="utf-8")),
                 ("parcel", parcel, balanced["stdin"], balanced["stdout"]),
                 ("procedure", changed_body, "", "26\n"))
     if ceildiv_fixture:

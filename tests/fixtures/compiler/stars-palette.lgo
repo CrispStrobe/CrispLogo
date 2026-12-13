@@ -1,0 +1,18 @@
+; Copyright 2026 CrispLogo contributors. SPDX-License-Identifier: MIT.
+; Palette operations needed by the reviewed Stars program, plus boundaries.
+cs fs
+setbg 248
+setpc 255
+fd 2
+setpencolor 249.9
+fd 2
+setbackground 250
+setpc 256
+fd 2
+setpc -0.5
+fd 2
+setpc 65535
+fd 2
+setpc 249
+cs
+fd 1
