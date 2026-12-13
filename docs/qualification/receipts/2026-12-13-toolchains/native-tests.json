@@ -1,0 +1,39 @@
+{
+  "schema": "crisplogo-native-qualification/1",
+  "sourceRevision": "be3f96746ba2da15b1d380866d6e6c4205888cae",
+  "compilerSha256": "5c4df9633f6d07de66dc5de2b39bc70cbc6626b5b9a886ad1f52d4747d6c52a3",
+  "nativeCompiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "node": "v24.24.0",
+  "ctestConfiguration": "BUILD_TESTING=ON, LOGO_OP_STACK_DEPTH=512; optional SDL host disabled",
+  "checks": [
+    {
+      "name": "native-ctest",
+      "passed": 85,
+      "failed": 0,
+      "logSha256": "59d7175b3a1eab81083bba681254641386d3e4233bea21d05120fb9d6e36e4bb",
+      "summary": "      Start 85: test_wrap_viewport_oracle\n84/85 Test #85: test_wrap_viewport_oracle .........   Passed    0.05 sec\n85/85 Test #60: test_bench_throughput .............   Passed    4.38 sec\n\n100% tests passed, 0 tests failed out of 85\n\nTotal Test time (real) =   4.98 sec"
+    },
+    {
+      "name": "c99-compiler",
+      "passed": 74,
+      "failed": 0,
+      "logSha256": "cb2deaccb037c62ed63b32ef152c02a667fc0dc341d32e8cb5d8bf30a08bb9f9",
+      "summary": "test_word_result_size_and_type_errors (__main__.CompilerTests.test_word_result_size_and_type_errors) ... ok\ntest_word_spelling_coercion_and_number_format (__main__.CompilerTests.test_word_spelling_coercion_and_number_format) ... ok\n\n----------------------------------------------------------------------\nRan 74 tests in 34.489s\n\nOK"
+    },
+    {
+      "name": "compact-and-mcs51",
+      "passed": 22,
+      "failed": 0,
+      "logSha256": "387ab89c8414e344da5f76c7a1b88c6be67365f48d86b7829668f3dc77908a15",
+      "summary": "test_unary_minus_on_procedure_call (__main__.CompactCompilerTests.test_unary_minus_on_procedure_call) ... ok\ntest_uncalled_procedures_must_obey_compact_profile (__main__.CompactCompilerTests.test_uncalled_procedures_must_obey_compact_profile) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 5.572s\n\nOK"
+    },
+    {
+      "name": "javascript-export",
+      "passed": 34,
+      "failed": 0,
+      "logSha256": "a97a97e8da6ec68d9d17c21907d08dc61312d671eadce1a0104c6b51dc0ae88d",
+      "summary": "\u2139 suites 0\n\u2139 pass 34\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 1198.085201"
+    }
+  ],
+  "pass": true
+}

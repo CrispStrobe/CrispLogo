@@ -1,0 +1,39 @@
+{
+  "ack": {
+    "repository": "https://github.com/CrispStrobe/ack",
+    "revision": "9314c7160650612a94a2ef047fa7de18faf96174",
+    "trackedChanges": false
+  },
+  "crisplogo": {
+    "revision": "4097e0f3ba66d60b505e60ef51eb8d780523593d",
+    "compilerSourceChanges": "",
+    "logocSha256": "5c4df9633f6d07de66dc5de2b39bc70cbc6626b5b9a886ad1f52d4747d6c52a3"
+  },
+  "platforms": [
+    "em22",
+    "em44",
+    "linux386"
+  ],
+  "build": {
+    "exitCode": 0,
+    "makeTargets": [
+      "+common",
+      "plat/em22/+all",
+      "plat/em44/+all",
+      "plat/linux386/+all",
+      "+em-interpreter"
+    ],
+    "jobs": 2,
+    "originalMakefileSha256": "b1bc8135b4e4e444fedc4454e6a6a170dbb587d2ca6f161ee6769d29030d017e",
+    "generatedMakefileSha256": "9d5238a863ec20fe9ca22b53f5733373bd816775e266f44496b2f6f35d2463e4",
+    "generatedMakefileChange": "Replace the unique PLATS = all line with PLATS = em22 em44 linux386",
+    "logSha256": "f1e1c67881dd0f2b57df1ac53388f64999b7fe2f34cb7657646774516519c5b9",
+    "nativeCompiler": "gcc (Debian 14.2.0-19) 14.2.0"
+  },
+  "runner": "qemu-i386-static 7.2.22; recovered host does not execute i386 ELF directly",
+  "reports": {
+    "ack-source-9314c716-em22.json": "342d2e64fbe8ce810652bdcf96780ec91583dd88d5e500e440453bd091493e78",
+    "ack-source-9314c716-em44-i386.json": "6898bab64c4c4f4c41580a04bc9abfb9263b308bdb57af4294d17ff05ae7013a"
+  },
+  "pass": true
+}

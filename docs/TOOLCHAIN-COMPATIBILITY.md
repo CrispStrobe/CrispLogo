@@ -1,5 +1,8 @@
 # Compile CrispLogo with ACK and CrispLLVM
 
+The [13 December execution record](qualification/2026-12-13-toolchains.md)
+contains the completed source-build, runtime and native regression receipts.
+
 CrispLogo works with both toolchains through explicit compiler profiles.
 Choose compact C89 for ACK's small data models and rich C99 for CrispLLVM's
 WebAssembly console target. Each route accepts a documented subset of Logo;

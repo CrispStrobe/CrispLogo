@@ -91,8 +91,8 @@ commands, the pinned toolchains and the limits of each route. Automatic
 checks rebuild this checkout's compiler and cover ACK EM22/EM44/i386 plus
 CrispLLVM input, turtle callbacks, runtime errors and cancellation.
 
-The native compiler also provides `--target mcs51` for integer firmware
-built with SDCC. Its [restricted profile and calling convention](docs/COMPACT-C89.md#mcs-51-firmware)
+Build native `logoc` from current source for `--target mcs51` integer firmware
+compiled with SDCC. Its [restricted profile and calling convention](docs/COMPACT-C89.md#mcs-51-firmware)
 are separate from the compact ACK runtime.
 
 ## CrispLib library functions
