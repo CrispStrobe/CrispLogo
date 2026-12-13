@@ -1,0 +1,3 @@
+* -text
+# Timestamped original logs retain the runner's trailing spaces.
+*.log -whitespace
