@@ -19,6 +19,8 @@ const cases = [
     {profile: 'c89', filename: 'compact-console.lgo', result: 'c89Sha256', path: './fixtures/compiler/compact-console.lgo'},
     {profile: 'c99', filename: 'square.lgo', result: 'c99Sha256', path: '../web/examples/square.lgo'},
     {profile: 'c99', filename: 'stars.lgo', result: 'starsC99Sha256', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
+    {profile: 'js', filename: 'stars.lgo', result: 'starsJsSha256', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
+    {profile: 'js', filename: 'wrap-viewport.lgo', result: 'wrapJsSha256', path: './fixtures/compiler/wrap-viewport.lgo'},
     {profile: 'js', filename: 'semantics.lgo', result: 'jsSha256', path: './fixtures/compiler/semantics.lgo'},
     {profile: 'js', filename: 'squares.lgo', result: 'squaresJsSha256', path: '../examples/compiler/squares.lgo'},
     {profile: 'c99', filename: 'startup.lgo', result: 'startupC99Sha256', path: '../logo/startup'},

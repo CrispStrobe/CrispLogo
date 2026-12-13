@@ -3,7 +3,7 @@
 export class LogoApplicationRunner {
     #active = null;
 
-    async run(moduleURL, onEvent, {stdin = new Uint8Array()} = {}) {
+    async run(moduleURL, onEvent, {stdin = new Uint8Array(), viewport} = {}) {
         if (this.#active) throw new Error('A Logo application is already running');
         if (onEvent !== undefined && typeof onEvent !== 'function')
             throw new TypeError('onEvent must be a function');
@@ -11,6 +11,10 @@ export class LogoApplicationRunner {
         const url = new URL(moduleURL, location.href);
         // Snapshot only the supplied view and leave the caller's buffer usable.
         const input = new Uint8Array(stdin);
+        // Send only numeric dimensions. The module diagnoses an unknown
+        // viewport at the first wrapped move, even for uncloneable inputs.
+        const {width, height} = viewport ?? {};
+        const size = Number.isInteger(width) && Number.isInteger(height) ? {width, height} : undefined;
         const worker = new Worker(new URL('./js-application-worker.mjs', import.meta.url), {type: 'module'});
         return new Promise((resolve, reject) => {
             const run = {worker, reject};
@@ -36,7 +40,7 @@ export class LogoApplicationRunner {
                     fail(new Error(data.message || 'Unexpected Logo worker response'));
                 }
             };
-            try { worker.postMessage({url: url.href, stdin: input}, [input.buffer]); }
+            try { worker.postMessage({url: url.href, stdin: input, viewport: size}, [input.buffer]); }
             catch (error) { fail(error); }
         });
     }

@@ -142,7 +142,10 @@ function equalLogoValues(left, right) {
 function createRuntime(host, file) {
     const root = {parent: null, name: null, cells: new Map(), depth: 0};
     let current = root, line = 1, column = 1;
-    let x = 0, y = 0, heading = 0, penDown = true, visible = true;
+    let x = 0, y = 0, heading = 0, penDown = true, visible = true, wrap = false;
+    const {width, height} = host.viewport ?? {};
+    const hasViewport = Number.isInteger(width) && width > 0 && width <= 65535 &&
+                        Number.isInteger(height) && height > 0 && height <= 65535;
     let penColour = 254, bgColour = 255;
     let seeded = false, randomState = 0n;
     const failure = Symbol("Logo failure"), stopped = Symbol("Logo stopped");
@@ -272,11 +275,23 @@ function createRuntime(host, file) {
         }
     }
 
+    // Screen coordinates grow right and down from an integer pixel origin.
+    // Reduce first so a large binary32 coordinate cannot swallow the origin.
+    function foldAxis(coordinate, span) {
+        let folded = coordinate % span;
+        const minimum = -Math.floor(span / 2);
+        if (folded < minimum) folded = f32(folded + span);
+        if (folded >= minimum + span) folded = f32(folded - span);
+        return folded === 0 ? 0 : folded;
+    }
+
     function position(nextX, nextY) {
+        if (wrap && !hasViewport) fail("WRAP movement requires a turtle viewport");
         if (!(Math.abs(nextX) <= 1e9 && Math.abs(nextY) <= 1e9)) fail("Turtle out of bounds");
+        // The host needs the entire stroke to draw every crossing.
         if (penDown) turtleEvent("line", nextX, nextY);
-        x = nextX;
-        y = nextY;
+        x = wrap ? foldAxis(nextX, width) : nextX;
+        y = wrap ? -foldAxis(-nextY, height) : nextY;
         turtleEvent("pose");
     }
 
@@ -520,7 +535,25 @@ function createRuntime(host, file) {
                 heading = 0;
                 turtleEvent("pose");
                 break;
-            case "fullscreen": case "window":
+            case "window":
+                wrap = false;
+                turtleEvent(op);
+                break;
+            case "wrap": {
+                let homed = false;
+                if (!wrap && hasViewport) {
+                    const left = -Math.floor(width / 2), top = Math.floor(height / 2);
+                    if (x < left || x >= left + width || y > top || y <= top - height) {
+                        x = y = heading = 0;
+                        homed = true;
+                    }
+                }
+                wrap = true;
+                turtleEvent(op);
+                if (homed) turtleEvent("pose");
+                break;
+            }
+            case "fullscreen":
                 turtleEvent(op);
                 break;
             case "right": case "left":

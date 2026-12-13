@@ -1,11 +1,12 @@
 // Copyright 2026 CrispStrobe contributors. MIT; see LICENSE.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {copyFile, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
+import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {test} from 'node:test';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {assertTurtleTrace} from './wrap_checks.mjs';
 
 // Recover the native binary32 values printed with %.9g before measuring error.
 const sinTolerance = 2 ** -24;
@@ -29,7 +30,7 @@ const wasmDir = resolve(process.env.LOGOC_WASM_DIR ?? 'build-logoc-wasm');
 const nativeCompiler = resolve(process.env.LOGOC_NATIVE ?? 'build-host/logoc');
 const {compileLogo} = await import(pathToFileURL(join(wasmDir, 'compile-logo.mjs')));
 
-for (const [profile, filename, fixture] of [
+for (const [profile, filename, fixture, invocation = ''] of [
     ['c89', 'compact-console.lgo', 'fixtures/compiler/compact-console.lgo'],
     ['c99', 'square.lgo', '../web/examples/square.lgo'],
     ['js', 'semantics.lgo', 'fixtures/compiler/semantics.lgo'],
@@ -37,6 +38,8 @@ for (const [profile, filename, fixture] of [
     ['js', 'stars-palette.lgo', 'fixtures/compiler/stars-palette.lgo'],
     ['js', 'stars-setpos.lgo', 'fixtures/compiler/stars-setpos.lgo'],
     ['js', 'stars-random.lgo', 'fixtures/compiler/stars-random.lgo'],
+    ['js', 'wrap-viewport.lgo', 'fixtures/compiler/wrap-viewport.lgo'],
+    ['js', 'stars.lgo', '../logo/samples/stars', '\n(rerandom 42)\nstars\n'],
     ['js', 'startup-sin.lgo', 'fixtures/compiler/startup-sin.lgo'],
     ['js', 'startup-remainder.lgo', 'fixtures/compiler/startup-remainder.lgo'],
     ['js', 'startup-while.lgo', 'fixtures/compiler/startup-while.lgo'],
@@ -47,24 +50,26 @@ for (const [profile, filename, fixture] of [
     test(`${profile} worker and native compiler emit identical source for ${filename}`, async t => {
         const work = await mkdtemp(join(tmpdir(), 'logo-compiler-test-'));
         t.after(() => rm(work, {recursive: true, force: true}));
-        const source = new URL(fixture, import.meta.url);
-        await copyFile(source, join(work, filename));
+        const source = await readFile(new URL(fixture, import.meta.url), 'utf8') + invocation;
+        await writeFile(join(work, filename), source);
         const output = profile === 'js' ? 'program.mjs' : 'program.c';
         execFileSync(nativeCompiler, ['--target', profile, filename, '-o', output], {cwd: work});
-        const generated = await compileLogo(await readFile(source, 'utf8'), {profile, filename});
+        const generated = await compileLogo(source, {profile, filename});
         assert.equal(generated, await readFile(join(work, output), 'utf8'));
         if (['startup-int.lgo', 'startup-abs.lgo', 'startup-sin.lgo', 'startup-remainder.lgo', 'startup-while.lgo', 'startup-sin-angles.lgo',
-            'stars-palette.lgo', 'stars-setpos.lgo', 'stars-random.lgo'].includes(filename)) {
-            let sinEvents;
-            if (filename === 'startup-sin-angles.lgo') {
+            'stars-palette.lgo', 'stars-setpos.lgo', 'stars-random.lgo', 'wrap-viewport.lgo', 'stars.lgo'].includes(filename)) {
+            const viewport = filename === 'wrap-viewport.lgo' ? {width: 320, height: 320} : undefined;
+            let nativeEvents;
+            if (['startup-sin-angles.lgo', 'wrap-viewport.lgo', 'stars.lgo'].includes(filename)) {
                 execFileSync(nativeCompiler, ['--target', 'c99', filename, '-o', 'oracle.c'], {cwd: work});
                 const traceHost = fileURLToPath(new URL('fixtures/compiler/stars-trace-host.c', import.meta.url));
                 const binary = join(work, 'oracle');
                 execFileSync(process.env.CC || 'cc', ['-std=c99', '-DLOGO_NO_MAIN', '-include', 'oracle.c',
                     traceHost, '-lm', '-o', binary], {cwd: work});
-                sinEvents = execFileSync(binary, ['full-trace'], {cwd: work, encoding: 'utf8'})
+                const args = viewport ? ['full-trace', '320', '320'] : ['full-trace'];
+                nativeEvents = execFileSync(binary, args, {cwd: work, encoding: 'utf8'})
                     .trimEnd().split('\n').map(line => JSON.parse(line));
-                assert.equal(sinEvents.length, 453);
+                if (filename === 'startup-sin-angles.lgo') assert.equal(nativeEvents.length, 453);
             }
             if (filename === 'startup-while.lgo') {
                 execFileSync(nativeCompiler, ['--target', 'c99', filename, '-o', 'oracle.c'], {cwd: work});
@@ -78,15 +83,17 @@ for (const [profile, filename, fixture] of [
             for (let replay = 0; replay < 2; replay++) {
                 let stdout = '';
                 const events = [], diagnostics = [];
-                const status = runLogo({write: text => { stdout += text; },
+                const status = runLogo({viewport, write: text => { stdout += text; },
                     randomU32: () => assert.fail('Seeded RANDOM requested host entropy'),
                     turtle: event => events.push(event), diagnostic: event => diagnostics.push(event)});
                 assert.equal(status, 0);
                 assert.deepEqual(diagnostics, []);
-                if (filename === 'startup-sin-angles.lgo') {
+                if (nativeEvents) {
                     assert.equal(stdout, '');
+                    const sin = filename === 'startup-sin-angles.lgo';
+                    const compare = sin ? compareSinTrace : assertTurtleTrace;
                     console.log(JSON.stringify({fixture: filename, replay, events: events.length,
-                        maximumDelta: compareSinTrace(events, sinEvents), tolerance: sinTolerance}));
+                        maximumDelta: compare(events, nativeEvents), tolerance: sin ? sinTolerance : 0.0001}));
                 } else if (filename.startsWith('startup-') || filename === 'stars-random.lgo') {
                     assert.equal(stdout, await readFile(new URL('fixtures/compiler/' + filename.replace('.lgo', '.stdout'), import.meta.url), 'utf8'));
                     assert.deepEqual(events, []);

@@ -7,7 +7,8 @@ import {createServer} from 'node:http';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {parseArgs} from 'node:util';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {assertTurtleTrace} from './wrap_checks.mjs';
 
 const {values} = parseArgs({options: {
   compiler: {type: 'string'}, engine: {type: 'string', default: 'chromium'},
@@ -17,6 +18,8 @@ if (!values.compiler || !['chromium', 'firefox', 'webkit'].includes(values.engin
   throw Error('Use --compiler PATH [--engine chromium|firefox|webkit] [--browser PATH] [--report PATH]');
 }
 const compiler = resolve(values.compiler);
+const packaged = process.env.LOGOC_WASM_DIR &&
+  await import(pathToFileURL(resolve(process.env.LOGOC_WASM_DIR, 'compile-logo.mjs')));
 const fixture = relative => readFile(new URL(relative, import.meta.url), 'utf8');
 const geometry = JSON.parse(await fixture('./fixtures/compiler/squares-trace.json'));
 const archive = fileURLToPath(new URL(
@@ -28,6 +31,9 @@ const archived = name => execFileSync('python3', ['-c',
 const sources = {
   hello: archived('samples/hello'),
   square: archived('samples/square'),
+  stars: archived('samples/stars').toString('utf8') + '\n(rerandom 42)\nstars\n',
+  'wrap-viewport': await fixture('./fixtures/compiler/wrap-viewport.lgo'),
+  'wrap-probe': 'wrap\n  repeat 2 [fd 6]\n',
   parcel: archived('games/parcel'),
   semantics: await fixture('./fixtures/compiler/semantics.lgo'),
   predicates: await fixture('./fixtures/compiler/predicates.lgo'),
@@ -76,17 +82,23 @@ try {
   for (const [name, source] of Object.entries(sources)) {
     await writeFile(join(work, name + '.lgo'), source);
     execFileSync(compiler, ['--target', 'js', name + '.lgo', '-o', name + '.mjs'], {cwd: work});
-    const bytes = await readFile(join(work, name + '.mjs'));
+    let bytes = await readFile(join(work, name + '.mjs'));
+    if (packaged && ['stars', 'wrap-viewport', 'wrap-probe'].includes(name)) {
+      const generated = await packaged.compileLogo(source, {profile: 'js', filename: name + '.lgo'});
+      assert.equal(generated, bytes.toString('utf8'));
+      bytes = Buffer.from(generated);
+    }
     hashes[name] = createHash('sha256').update(bytes).digest('hex');
     assets.set('/' + name + '.mjs', bytes);
   }
   const traceHost = fileURLToPath(new URL('./fixtures/compiler/stars-trace-host.c', import.meta.url));
-  for (const name of ['palette', 'setpos', 'startup-sin-angles']) {
+  for (const name of ['palette', 'setpos', 'startup-sin-angles', 'wrap-viewport', 'stars']) {
     execFileSync(compiler, ['--target', 'c99', name + '.lgo', '-o', name + '.c'], {cwd: work});
     const binary = join(work, name);
     execFileSync(process.env.CC || 'cc', ['-std=c99', '-DLOGO_NO_MAIN', '-include', name + '.c',
       traceHost, '-lm', '-o', binary], {cwd: work});
-    turtleTraces[name] = execFileSync(binary, ['full-trace'], {cwd: work, encoding: 'utf8'})
+    const args = name === 'wrap-viewport' ? ['full-trace', '320', '320'] : ['full-trace'];
+    turtleTraces[name] = execFileSync(binary, args, {cwd: work, encoding: 'utf8'})
       .trimEnd().split('\n').map(line => JSON.parse(line));
   }
   execFileSync(compiler, ['--target', 'c99', 'startup-while.lgo', '-o', 'startup-while.c'], {cwd: work});
@@ -187,6 +199,31 @@ try {
     ]})));
   assert.deepEqual(result.randomWorker, result.randomHost[0]);
   assert.deepEqual(result.palette, {status: 0, events: turtleTraces.palette});
+  const drawings = {};
+  for (const name of ['wrap-viewport', 'stars']) {
+    const {status, events} = result.drawings[name];
+    assert.equal(status, 0);
+    const maximumDelta = assertTurtleTrace(events, turtleTraces[name]);
+    drawings[name] = {events: events.length, strokes: events.filter(e => e.kind === 'line').length,
+      penUpMoves: events.filter(e => e.kind === 'pose' && !e.pen_down).length,
+      maximumDelta, tolerance: 0.0001,
+      nativeTraceSHA256: createHash('sha256').update(JSON.stringify(turtleTraces[name])).digest('hex')};
+  }
+  assert.equal(drawings.stars.strokes, 250);
+  assert.equal(drawings.stars.penUpMoves, 50);
+  const badViewport = {status: 1, events: ['wrap'], diagnostics: [
+    {file: 'wrap-probe.lgo', line: 2, column: 13, message: 'WRAP movement requires a turtle viewport'}
+  ]};
+  assert.deepEqual(result.wrapLifecycle, {
+    workerInvalid: badViewport, missing: badViewport, invalid: badViewport,
+    rejected: {status: 1, events: ['wrap', 'line'], diagnostics: [
+      {file: 'wrap-probe.lgo', line: 2, column: 13, message: 'Turtle host rejected event'}
+    ]},
+    cancelled: {status: 2, events: ['wrap'], diagnostics: [
+      {file: 'wrap-probe.lgo', line: 2, column: 3, message: 'Stopped!'}
+    ]},
+    fresh: {status: 0, events: ['wrap', 'line', 'pose', 'line', 'pose'], diagnostics: []}
+  });
   assert.deepEqual(result.setpos, {status: 0, events: turtleTraces.setpos});
   assert.deepEqual(result.setpos.events.filter(event => event.kind === 'line').map(event =>
     [event.x1, event.y1, event.x2, event.y2]),
@@ -267,6 +304,8 @@ try {
       nativeTraceSHA256: createHash('sha256').update(JSON.stringify(sinNative)).digest('hex')},
     random: result.random.text, randomHost: result.randomHost, randomWorker: result.randomWorker,
     randomHostFailures: result.randomHostFailures,
+    drawings, wrapLifecycle: result.wrapLifecycle, wrapCompiler: packaged ? 'wasm' : 'native',
+    sameModuleWrapReplays: 2, sameModuleStarsReplays: 2,
     paletteEvents: result.palette.events, setposEvents: result.setpos.events,
     languageFailures: result.languageFailures,
     console: expected.text, diagnostic: result.diagnostics[0], turtleEvents: events.length, segments: lines.length,

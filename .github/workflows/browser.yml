@@ -118,7 +118,8 @@ jobs:
           mkdir -p 'dist/relocated logoc λ'
           tar -xzf dist/logoc-browser.tar.gz -C 'dist/relocated logoc λ'
           grep -q '"emccVersion": "emcc .* 4.0.23 ' 'dist/relocated logoc λ/compiler/build.json'
-          LOGOC_WASM_DIR='dist/relocated logoc λ/compiler' node --test tests/test_wasm_compiler.mjs
+          export LOGOC_WASM_DIR='dist/relocated logoc λ/compiler'
+          node --test tests/test_wasm_compiler.mjs
           sha256sum dist/logoc-browser.tar.gz
           mkdir -p dist/browser-evidence
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs"
@@ -160,6 +161,7 @@ jobs:
       - name: Run the same compiled applications in all three browser engines
         run: |
           source build-tools/emsdk/emsdk_env.sh
+          export LOGOC_WASM_DIR='dist/relocated logoc λ/compiler'
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs"
           mkdir -p dist/browser-evidence
           for engine in chromium firefox webkit; do
