@@ -1,0 +1,317 @@
+{
+  "schema": "crisplogo-js-abs-validation-v1",
+  "kind": "Derived inspection of hosted metadata/logs and separately identified local replay",
+  "date": "2026-12-13",
+  "source": {
+    "head": "ee3bc4dc596e87733a73a54d1d0f445f00b775ff",
+    "tree": "cd0a4b86fcf85f71a7e4351f8346f34a4ebb4ba9",
+    "testedPrMerge": "0fd655d179ee90532b3572b60fb652071104a126",
+    "mergedCommit": "3a9aec977e06fc095ea32608a063a516df4a928b",
+    "allThreeTreesIdentical": true
+  },
+  "hostedCi": {
+    "runId": 49148047667,
+    "jobId": 151188248608,
+    "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49148047667/job/151188248608",
+    "conclusion": "success",
+    "ctest": {
+      "passed": 86,
+      "failed": 0,
+      "configuration": "tests preset with LOGO_BUILD_SDL_HOST=ON"
+    },
+    "javascript": {
+      "passed": 46,
+      "failed": 0
+    },
+    "c99Compiler": {
+      "passed": 80,
+      "failed": 0
+    },
+    "compactAndMcs51Compiler": {
+      "passed": 22,
+      "failed": 0
+    },
+    "hostCli": {
+      "passed": 61,
+      "failed": 0
+    },
+    "firmwareJob": "skipped",
+    "logSha256": "645a48b1494b8e9f488de3931419d310cbdfcb8cde08b3189ed376f6d8f577b4"
+  },
+  "browser": {
+    "runId": 49148047855,
+    "jobId": 151188246256,
+    "conclusion": "success",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@v7",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 3,
+        "name": "Check out the ceiling-division provider and replay",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 4,
+        "name": "Check out the packed BCD provider and replay",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 5,
+        "name": "Check out the pinned build-only SDK",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "name": "Install the pinned toolchain",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 7,
+        "name": "Execute generated C99 applications as standalone Wasm in Node",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 8,
+        "name": "Build twice and compare runtime bytes",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 9,
+        "name": "Verify the native WASM API and worker ownership",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 10,
+        "name": "Verify and relocate the admitted package",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 11,
+        "name": "Install pinned browser test tools",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 12,
+        "name": "Compare the worker compiler with native logoc in Node and real browsers",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 13,
+        "name": "Edit Logo and replay its downloaded module in disconnected Chromium",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 14,
+        "name": "Check out the CrispLib integer square-root provider",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 15,
+        "name": "Run integer square root in WASI and the extracted interpreter packages",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 16,
+        "name": "Run the same compiled applications in all three browser engines",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 17,
+        "name": "Execute the extracted standalone harness in Chromium",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 18,
+        "name": "Check out the CRC-8/SMBUS provider and shared vectors",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 19,
+        "name": "Verify the CRC-8/SMBUS package in Chromium",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 20,
+        "name": "Preserve package and actual browser receipt",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 35,
+        "name": "Post Check out the CRC-8/SMBUS provider and shared vectors",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 36,
+        "name": "Post Check out the CrispLib integer square-root provider",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 37,
+        "name": "Post Check out the pinned build-only SDK",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 38,
+        "name": "Post Check out the packed BCD provider and replay",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 39,
+        "name": "Post Check out the ceiling-division provider and replay",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 40,
+        "name": "Post Run actions/checkout@v7",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 41,
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "engines": {
+      "chromium": "151.0.7922.34",
+      "firefox": "153.0",
+      "webkit": "26.5"
+    },
+    "compilerAndApplicationAbsHashesMatch": true,
+    "editedExportLog": "edited-export.log",
+    "editedExportDerivedJson": "edited-export-log.json",
+    "offlineLoadsPerExport": 2,
+    "offlineNetworkRequests": 0,
+    "compilerPackageRelocationTests": {
+      "passed": 6,
+      "failed": 0
+    },
+    "nativeAndExtractedWorkerTests": {
+      "passedPerRun": 10,
+      "failed": 0,
+      "absSpecific": false
+    },
+    "absSpecificExtractedPackageReplay": "packaged-abs-replay.json",
+    "logSha256": "e5dd953a57130edef5a93b3ebbb54f4aa42cf1647fbb142bea4053b99b482a9f",
+    "editedExportLogSha256": "9c2ebf1d9e250ef73666793538d82742893f03a63189e4c6805c6391a3c4456a"
+  },
+  "compatibility": {
+    "runId": 49148047671,
+    "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49148047671",
+    "jobs": [
+      {
+        "id": 151188249616,
+        "name": "Compact C89 on ACK EM22, EM44 and i386",
+        "status": "completed",
+        "conclusion": "success",
+        "url": null
+      },
+      {
+        "id": 151188249704,
+        "name": "C99 on released CrispLLVM with input and callbacks",
+        "status": "completed",
+        "conclusion": "success",
+        "url": null
+      }
+    ],
+    "scope": "Workflow success observed; this record does not duplicate or newly inspect its detailed ACK/CrispLLVM artifacts."
+  },
+  "desktop": {
+    "runId": 49148047697,
+    "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49148047697",
+    "jobs": [
+      {
+        "id": 151188314934,
+        "name": "Prepare and execute C99 on Linux x86-64",
+        "status": "completed",
+        "conclusion": "success",
+        "url": null
+      },
+      {
+        "id": 151191885402,
+        "name": "Execute transferred C99 and native logoc on Windows x64",
+        "status": "completed",
+        "conclusion": "success",
+        "url": null
+      },
+      {
+        "id": 151191885411,
+        "name": "Execute transferred C99 and native logoc on Apple Silicon",
+        "status": "queued",
+        "conclusion": null,
+        "url": null
+      },
+      {
+        "id": 151191885439,
+        "name": "Execute transferred C99 and native logoc on Windows ARM64",
+        "status": "completed",
+        "conclusion": "success",
+        "url": null
+      },
+      {
+        "id": 151191885442,
+        "name": "Execute transferred C99 and native logoc on Linux ARM64",
+        "status": "completed",
+        "conclusion": "success",
+        "url": null
+      },
+      {
+        "id": 151191885447,
+        "name": "Execute transferred C99 and native logoc on Intel macOS",
+        "status": "completed",
+        "conclusion": "success",
+        "url": null
+      }
+    ],
+    "scope": "Job status snapshot; five succeeded and Apple Silicon remains queued. Detailed desktop receipt inspection and CL11.2 closeout remain separate."
+  },
+  "local": {
+    "compiler": "Preserved build-host/logoc-before-setpos from source ee3bc4d",
+    "audits": {
+      "c99": "c99-audit.json",
+      "javascript": "js-audit.json",
+      "admitted": {
+        "c99": 5,
+        "javascript": 3,
+        "total": 11
+      }
+    },
+    "absExtractedPackage": "packaged-abs-replay.json",
+    "browserExecution": "Hosted only; the extracted package replay in this review used Node.",
+    "compilerSha256": "3a9599d2f3e3baa43d936c918dfbd0f18ce68cf94299cf40ac11634d60aae4aa"
+  }
+}

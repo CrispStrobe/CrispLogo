@@ -1,0 +1,54 @@
+[
+  {
+    "source": "demos/graphics",
+    "admitted": false,
+    "diagnostic": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)"
+  },
+  {
+    "source": "demos/sound",
+    "admitted": false,
+    "diagnostic": "demos/sound:39:6: unsupported or unknown procedure (playing?)"
+  },
+  {
+    "source": "games/parcel",
+    "admitted": true
+  },
+  {
+    "source": "network/ping",
+    "admitted": false,
+    "diagnostic": "network/ping:6:3: unsupported or unknown procedure (foreach)"
+  },
+  {
+    "source": "pfs",
+    "admitted": false,
+    "diagnostic": "pfs:43:23: unsupported or unknown procedure (member)"
+  },
+  {
+    "source": "samples/hello",
+    "admitted": true
+  },
+  {
+    "source": "samples/square",
+    "admitted": true
+  },
+  {
+    "source": "samples/stars",
+    "admitted": false,
+    "diagnostic": "samples/stars:7:5: setpos is outside the JavaScript profile"
+  },
+  {
+    "source": "samples/webturtle",
+    "admitted": false,
+    "diagnostic": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)"
+  },
+  {
+    "source": "startup",
+    "admitted": false,
+    "diagnostic": "startup:8:34: sin is outside the JavaScript profile"
+  },
+  {
+    "source": "tools/migrate",
+    "admitted": false,
+    "diagnostic": "tools/migrate:12:10: unsupported or unknown procedure (dir?)"
+  }
+]

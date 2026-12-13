@@ -38,18 +38,22 @@ const sources = {
   fullscreen: await fixture('./fixtures/compiler/stars-fullscreen.lgo'),
   window: await fixture('./fixtures/compiler/stars-window.lgo'),
   palette: await fixture('./fixtures/compiler/stars-palette.lgo'),
+  setpos: await fixture('./fixtures/compiler/stars-setpos.lgo'),
   'startup-int': await fixture('./fixtures/compiler/startup-int.lgo'),
   'int-failure': 'to probe\n  print InT [blue]\nend\nprobe\n',
   'startup-abs': await fixture('./fixtures/compiler/startup-abs.lgo'),
   'abs-failure': 'to probe\n  print AbS [blue]\nend\nprobe\n',
   'background-failure': 'to probe\n  SeTbG 255\nend\nprobe\n',
   'pen-failure': 'to probe\n  SeTpC 65536\nend\nprobe\n',
+  'setpos-failure': 'to probe\n  SeTpOs [blue 2]\nend\nprobe\n',
+  'setpos-short-failure': 'to probe\n  setpos [1]\nend\nprobe\n',
+  'setpos-bounds-failure': 'to probe\n  setpos [1e99 0]\nend\nprobe\n',
   failure: 'print "007\nprint 1 / 0\nprint "after\n',
   occupied: 'print readword\nrepeat 2000000000 [repeat 2000000000 []]\n'
 };
 const assets = new Map();
 const hashes = {};
-let paletteTrace;
+const turtleTraces = {};
 const work = await mkdtemp(join(tmpdir(), 'Logo JavaScript browser '));
 try {
   for (const [name, source] of Object.entries(sources)) {
@@ -59,13 +63,15 @@ try {
     hashes[name] = createHash('sha256').update(bytes).digest('hex');
     assets.set('/' + name + '.mjs', bytes);
   }
-  execFileSync(compiler, ['--target', 'c99', 'palette.lgo', '-o', 'palette.c'], {cwd: work});
   const traceHost = fileURLToPath(new URL('./fixtures/compiler/stars-trace-host.c', import.meta.url));
-  const paletteBinary = join(work, 'palette');
-  execFileSync(process.env.CC || 'cc', ['-std=c99', '-DLOGO_NO_MAIN', '-include', 'palette.c',
-    traceHost, '-lm', '-o', paletteBinary], {cwd: work});
-  paletteTrace = execFileSync(paletteBinary, ['full-trace'], {cwd: work, encoding: 'utf8'})
-    .trimEnd().split('\n').map(line => JSON.parse(line));
+  for (const name of ['palette', 'setpos']) {
+    execFileSync(compiler, ['--target', 'c99', name + '.lgo', '-o', name + '.c'], {cwd: work});
+    const binary = join(work, name);
+    execFileSync(process.env.CC || 'cc', ['-std=c99', '-DLOGO_NO_MAIN', '-include', name + '.c',
+      traceHost, '-lm', '-o', binary], {cwd: work});
+    turtleTraces[name] = execFileSync(binary, ['full-trace'], {cwd: work, encoding: 'utf8'})
+      .trimEnd().split('\n').map(line => JSON.parse(line));
+  }
 } finally { await rm(work, {recursive: true, force: true}); }
 for (const name of ['js-application', 'js-application-worker']) {
   assets.set('/' + name + '.mjs', await fixture('../compiler/' + name + '.mjs'));
@@ -105,7 +111,11 @@ try {
   assert.deepEqual(result.computedLists, {status: 0, text: await fixture('./fixtures/compiler/computed-lists.stdout')});
   assert.deepEqual(result.startupInt, {status: 0, text: await fixture('./fixtures/compiler/startup-int.stdout')});
   assert.deepEqual(result.startupAbs, {status: 0, text: await fixture('./fixtures/compiler/startup-abs.stdout')});
-  assert.deepEqual(result.palette, {status: 0, events: paletteTrace});
+  assert.deepEqual(result.palette, {status: 0, events: turtleTraces.palette});
+  assert.deepEqual(result.setpos, {status: 0, events: turtleTraces.setpos});
+  assert.deepEqual(result.setpos.events.filter(event => event.kind === 'line').map(event =>
+    [event.x1, event.y1, event.x2, event.y2]),
+  [[-12.5, 9.25, 4.5, -6.75], [4.5, -6.75, 8, 2], [7, -2.5, 10.25, 3.5]]);
   assert.deepEqual(result.palette.events.filter(event => event.kind === 'line').map(event =>
     [event.pen_colour, event.bg_colour]),
   [[255, 248], [249, 248], [0, 250], [0, 250], [255, 250], [249, 250]]);
@@ -113,7 +123,10 @@ try {
     ['int', 9, "InT doesn't like [blue] as input in probe"],
     ['abs', 9, "AbS doesn't like [blue] as input in probe"],
     ['background', 3, "SeTbG doesn't like 255 as input in probe"],
-    ['pen', 3, "SeTpC doesn't like 65536 as input in probe"]
+    ['pen', 3, "SeTpC doesn't like 65536 as input in probe"],
+    ['setpos', 3, "SeTpOs doesn't like [blue 2] as input in probe"],
+    ['setpos-short', 3, "Too few items in [1] in probe"],
+    ['setpos-bounds', 3, "Turtle out of bounds in probe"]
   ]) {
     assert.deepEqual(result.languageFailures[name], {status: 1, text: '', events: [],
       diagnostics: [{file: name + '-failure.lgo', line: 2, column, message}]});
@@ -163,10 +176,11 @@ try {
       parcel: Object.keys(result.parcel)},
     predicates: result.predicates.text, item: result.item.text, itemDiagnostic: result.itemDiagnostics[0],
     computedLists: result.computedLists.text, startupInt: result.startupInt.text, startupAbs: result.startupAbs.text,
-    paletteEvents: result.palette.events, languageFailures: result.languageFailures,
+    paletteEvents: result.palette.events, setposEvents: result.setpos.events,
+    languageFailures: result.languageFailures,
     console: expected.text, diagnostic: result.diagnostics[0], turtleEvents: events.length, segments: lines.length,
     stopped: result.stopped, staleDeliveries: 3, sameModuleDrawingReplays: 2,
-    sameModulePaletteReplays: 2};
+    sameModulePaletteReplays: 2, sameModuleSetposReplays: 2};
   if (values.report) await writeFile(values.report, JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report));
 } finally {

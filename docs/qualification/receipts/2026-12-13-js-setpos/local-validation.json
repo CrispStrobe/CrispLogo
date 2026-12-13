@@ -1,0 +1,67 @@
+{
+  "scope": "Local Linux x86-64 source validation for JavaScript SETPOS; hosted browser/package execution is separate.",
+  "baseCommit": "3a9aec977e06fc095ea32608a063a516df4a928b",
+  "compilerSha256": "97bbb3fde643797d28045f06257d40eeccdcd425943d0cd4f67d9c084be57025",
+  "tools": {
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "node": "v24.24.0",
+    "python": "Python 3.12.16"
+  },
+  "productionFiles": {
+    "compiler/js_emit.c": "34011b521456303edc4676dba1881adab74582610a8f72eb7b754d4a506c51ab",
+    "compiler/js_runtime.mjs": "07f5a261da34244f1023d4d5cad3c5e6969c06341eb072c32a5eba0c9b5de638"
+  },
+  "results": {
+    "nativeCtest": {
+      "passed": 85,
+      "total": 85,
+      "sdlHost": false
+    },
+    "javascript": {
+      "passed": 52,
+      "total": 52
+    },
+    "c99Compiler": {
+      "passed": 80,
+      "total": 80
+    },
+    "compactAndMcs51Compiler": {
+      "passed": 22,
+      "total": 22
+    },
+    "c99Turtle": {
+      "passed": 6,
+      "total": 6
+    },
+    "c99Stars": {
+      "passed": 9,
+      "total": 9
+    },
+    "c99Startup": {
+      "passed": 7,
+      "total": 7
+    },
+    "c99Wrap": {
+      "passed": 5,
+      "total": 5
+    }
+  },
+  "preFix": {
+    "compilerCommit": "ee3bc4dc596e87733a73a54d1d0f445f00b775ff",
+    "existingJavascriptPassed": 46,
+    "newSetposFixtureFailed": 1,
+    "diagnostic": "stars.lgo:5:3: setpos is outside the JavaScript profile"
+  },
+  "admission": {
+    "c99": {
+      "admitted": 5,
+      "total": 11
+    },
+    "javascript": {
+      "admitted": 3,
+      "total": 11,
+      "nextStars": "samples/stars:7:19: random is outside the JavaScript profile",
+      "nextStartup": "startup:8:34: sin is outside the JavaScript profile"
+    }
+  }
+}

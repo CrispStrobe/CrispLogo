@@ -1,0 +1,68 @@
+{
+  "schema": "crisplogo-js-abs-extracted-package-replay-v1",
+  "execution": "local Node, extracted hosted package relocated to a path containing spaces and Unicode",
+  "sourceRevision": "ee3bc4dc596e87733a73a54d1d0f445f00b775ff",
+  "sourceTree": "cd0a4b86fcf85f71a7e4351f8346f34a4ebb4ba9",
+  "artifactId": 16691007834,
+  "compilerPackageSha256": "b4a1bce4d6eb43e4ee59be25c60d79499b51c50068b633ab8a53243cb186fec5",
+  "nativeCompilerSha256": "3a9599d2f3e3baa43d936c918dfbd0f18ce68cf94299cf40ac11634d60aae4aa",
+  "nodeVersion": "v24.24.0",
+  "platform": "linux",
+  "architecture": "x64",
+  "results": [
+    {
+      "name": "startup-abs",
+      "generatedSha256": "f3ae2ec490b442e140cf9106f0002636a2e171deed3c8ad2749ea942b5a3d1ea",
+      "nativeOutputIdentical": true,
+      "observations": [
+        {
+          "status": 0,
+          "stdout": "3\n3.75\n3.75\n0.5\n7.5\ntrue\ntrue\n0\n3.75\n-2.25\n6\ninf\ninf\nnan\n",
+          "diagnostics": [],
+          "events": []
+        },
+        {
+          "status": 0,
+          "stdout": "3\n3.75\n3.75\n0.5\n7.5\ntrue\ntrue\n0\n3.75\n-2.25\n6\ninf\ninf\nnan\n",
+          "diagnostics": [],
+          "events": []
+        }
+      ]
+    },
+    {
+      "name": "abs-failure",
+      "generatedSha256": "10d656df8a3ffa1bbb5f27fbfc9e145c2a230f8ddc9a80d801d664a88f08a583",
+      "nativeOutputIdentical": true,
+      "observations": [
+        {
+          "status": 1,
+          "stdout": "",
+          "diagnostics": [
+            {
+              "file": "abs-failure.lgo",
+              "line": 2,
+              "column": 9,
+              "message": "AbS doesn't like [blue] as input in probe"
+            }
+          ],
+          "events": []
+        },
+        {
+          "status": 1,
+          "stdout": "",
+          "diagnostics": [
+            {
+              "file": "abs-failure.lgo",
+              "line": 2,
+              "column": 9,
+              "message": "AbS doesn't like [blue] as input in probe"
+            }
+          ],
+          "events": []
+        }
+      ]
+    }
+  ],
+  "passed": 2,
+  "failed": 0
+}

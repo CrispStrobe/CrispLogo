@@ -48,6 +48,21 @@ rounds to binary32 2 before truncation. Results retain the floating-point
 range; INT does not narrow them to a signed 32-bit integer. Parenthesized
 calls such as `(int :value)` are supported, including in procedures.
 
+`ABS` reports magnitude after the same binary32 conversion, including numeric
+words. It clears the sign of negative zero, preserves positive infinity and
+propagates NaN produced by arithmetic. Parenthesized `(abs :value)` calls
+share the existing staged-input limit with `INT` and list reporters.
+
+`SETPOS` takes a list and uses its first two numeric items as the absolute
+x/y coordinates; extra items are ignored. Numeric words use the same
+binary32 conversion as arithmetic. With the pen down, it emits a line from
+the previous position followed by the new pose. With the pen up, it emits
+only the pose. Empty/short lists, nonnumeric coordinates and coordinates
+outside the finite range −1e9 to +1e9 report the authored command's location.
+Its list expression is evaluated once, and each new run starts at the origin.
+Use the ordinary `setpos [10 20]` form; the frontend's existing restriction
+on parenthesized turtle commands remains.
+
 For a browser UI, use [the worker runner](../compiler/js-application.mjs). Serve the runner, its neighboring `js-application-worker.mjs`, and the generated application as local static modules. `runner.stop()` terminates an occupied worker and rejects the pending run with `AbortError`. A subsequent run gets a fresh worker. The event envelope provides `type` and `value`.
 
 ```js
@@ -85,10 +100,10 @@ combines these reporters with dynamic variables, nesting and structural equality
 
 The JavaScript profile allows 64 list levels and 65,535 elements per result,
 counting a nested list’s contents each time it appears. A stored procedure
-can have eight parenthesized `INT` or list calls waiting for inputs across its call chain.
+can have eight parenthesized `INT`, `ABS` or list calls waiting for inputs across its call chain.
 Crossing a limit reports the position of the call in the Logo source.
 
-Programs using random numbers, `SETPOS`, `WRAP` or palette redefinition currently receive
+Programs using random numbers, `SIN`, `WRAP` or palette redefinition currently receive
 a compile-time error at the source position. Optional CrispLib support is
 reporter-specific: enabled `clceildiv` and `clbcddecode` emit self-contained
 JavaScript; other reporters retain their documented profile restrictions.
