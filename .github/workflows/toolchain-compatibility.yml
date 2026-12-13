@@ -69,7 +69,17 @@ jobs:
         run: |
           cmake --preset=host
           cmake --build --preset=host --target logo logoc --parallel 2
-          make -C suppliers/ack NINJA='ninja -j2' \
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+          original = Path('suppliers/ack/Makefile').read_text()
+          selected, count = re.subn(r'^PLATS = all$', 'PLATS = em22 em44 linux386', original, flags=re.MULTILINE)
+          if count != 1:
+              raise SystemExit('ACK platform configuration changed; review the build selection')
+          Path(os.environ['RUNNER_TEMP'], 'ack-logo.mk').write_text(selected)
+          PY
+          make -C suppliers/ack -f "$RUNNER_TEMP/ack-logo.mk" NINJA='ninja -j2' \
             PREFIX="$GITHUB_WORKSPACE/suppliers/ack/.obj/staging" \
             +common plat/em22/+all plat/em44/+all plat/linux386/+all +em-interpreter
       - name: Check isolated intermediates and execute compact Logo

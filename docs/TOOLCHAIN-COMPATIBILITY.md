@@ -45,11 +45,22 @@ The ordinary interpreter remains useful as a language reference. The
 ## Replay ACK
 
 Build or unpack a matching ACK SDK with EM22, EM44, Linux/i386 and the full
-EM interpreter. For the source revision selected by CI, its bounded build is:
+EM interpreter. For the source revision selected by CI, an untracked build
+file selects the three required platforms:
 
 ```sh
 cd /path/to/ack
-make NINJA='ninja -j2' PREFIX="$PWD/.obj/staging" \
+python3 - <<'PY'
+import re
+from pathlib import Path
+selected, count = re.subn(r'^PLATS = all$', 'PLATS = em22 em44 linux386',
+                          Path('Makefile').read_text(), flags=re.MULTILINE)
+if count != 1:
+    raise SystemExit('Review the ACK platform configuration before building')
+Path('.obj').mkdir(exist_ok=True)
+Path('.obj/logo.mk').write_text(selected)
+PY
+make -f .obj/logo.mk NINJA='ninja -j2' PREFIX="$PWD/.obj/staging" \
   +common plat/em22/+all plat/em44/+all plat/linux386/+all +em-interpreter
 ```
 
