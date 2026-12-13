@@ -598,9 +598,9 @@ Wrapping and complete Stars execution retain separate acceptance criteria.
 merged as `0bcd852`, adds degree-based binary32 `SIN`.
 Node, Chromium, Firefox and WebKit compare 226 angles
 and 453 full turtle events against C99; the maximum observed difference
-is 2⁻²⁵ within the required 2⁻²⁴ tolerance. The complete startup source now
-reaches `REMAINDER` at 29:18 (CL10.10), so its whole arc/circle helpers
-are still outside JavaScript acceptance. The source-built and extracted
+is 2⁻²⁵ within the required 2⁻²⁴ tolerance. This slice moved startup to
+`REMAINDER` at 29:18; CL10.10 below advances it to `WHILE` at 34:3.
+Complete startup arc/circle execution retains separate acceptance. The source-built and extracted
 compiler package each passed all 16 worker tests, and edited/offline SIN
 export passed. [Evidence](qualification/2026-12-13-js-random-sin.md).
 
@@ -631,6 +631,16 @@ moves. Native Safari/mobile and consumer adoption remain separate tasks.
 
 ### CL10.10 JavaScript startup remainder reporter
 
+**Implemented and qualified:**
+[PR #99](https://github.com/CrispStrobe/CrispLogo/pull/99) admits `REMAINDER`
+with signed binary32 truncation, positive-zero normalization and authored
+errors. Native checks, all three local compiler/application browser engines,
+both 17-test worker runs, the six package checks and edited/offline export
+pass. The original source also passed hosted native CI and the complete
+browser/compiler/package workflow. The complete startup source now reaches
+`WHILE` at 34:3 (CL10.11).
+[Original reports and source/package identities](qualification/2026-12-13-js-remainder.md).
+
 **Prerequisite:** CL10.8 and unchanged startup reaching `REMAINDER` at
 29:18. **Deliver:** the existing C99 two-input finite binary32 truncation
 without narrowing to a host integer, signed remainder, positive-zero
@@ -641,6 +651,22 @@ to zero, input effects, errors and supported parenthesized staging.
 Re-audit the complete startup source and scope its next refusal. WHILE,
 general list operations and complete arc/circle execution are separate
 acceptance claims until all their required operations are admitted.
+
+### CL10.11 JavaScript startup WHILE loops
+
+**Prerequisite:** CL10.10 and the unchanged startup source reaching `WHILE`
+at 34:3. **Deliver:** reuse the frontend's literal predicate and instruction
+blocks to implement the existing interpreter/C99 `WHILE` contract. Evaluate
+the predicate before every iteration, validate its Boolean result before
+the body, and preserve the enclosing `REPCOUNT` value.
+**Done when** Node and the packaged browser route agree with independent
+interpreter/C99 oracles for an initially false condition, changing dynamic
+bindings, effectful predicates, nested loops, procedure `STOP`/`OUTPUT`,
+and invalid/non-Boolean conditions with authored diagnostics. An empty-body
+loop must remain cancellable; cancellation or failure must allow a fresh
+run. Re-audit all eleven sources and record the actual next refusal.
+The archived insertion/sorting helpers also use word/list reporters; this
+task does not imply their admission or complete startup execution.
 
 ### CL11.12 C99 archived parent-path helper
 
@@ -671,13 +697,14 @@ EM route requires a measured deficiency in the existing C89 route.
 
 ### Remaining reviewed-source coverage
 
-The source-built compiler with CL10.3–8 and CL11.11 was audited on 13 December with
+The source-built compiler with CL10.3–8, CL10.10 and CL11.11 was audited on 13 December with
 `python3 scripts/audit_compiler_examples.py --target c99` and `--target js`.
 The denominator is the eleven unchanged members of the admitted source ZIP.
 This is compile admission, not execution of every admitted program.
 [Earlier audit and validation](qualification/2026-12-13-language-slices.md) ·
 [ABS qualification](qualification/2026-12-13-js-abs.md) ·
-[Current RANDOM/SIN audit](qualification/2026-12-13-js-random-sin.md#complete-reviewed-source-audit).
+[RANDOM/SIN audit](qualification/2026-12-13-js-random-sin.md#complete-reviewed-source-audit) ·
+[Current REMAINDER audit](qualification/2026-12-13-js-remainder.md#complete-reviewed-source-audit).
 
 | Source | C99 admission / first refusal | JavaScript admission / first refusal |
 | --- | --- | --- |
@@ -690,7 +717,7 @@ This is compile admission, not execution of every admitted program.
 | `samples/square` | Admitted | Admitted |
 | `samples/stars` | Admitted | `WRAP`, 11:3 — CL10.9 |
 | `samples/webturtle` | Parenthesized `http.element`, 17:7 | Same |
-| `startup` | Admitted | `REMAINDER`, 29:18 — CL10.10 |
+| `startup` | Admitted | `WHILE`, 34:3 — CL10.11 |
 | `tools/migrate` | `DIR?`, 12:10 | Same |
 
 Thus C99 admits 5/11 and JavaScript 3/11 in this selected corpus. Preserve

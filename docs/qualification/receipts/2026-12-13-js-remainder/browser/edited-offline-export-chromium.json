@@ -1,0 +1,61 @@
+{
+  "browser": "158.0.8127.0",
+  "exports": {
+    "original": {
+      "sha256": "f431692742e00ca75f888515f02a0e0dfb10eac7cdeb338988a37e716776a8de",
+      "stdin": "",
+      "stdout": "42\n"
+    },
+    "literal": {
+      "sha256": "64e722c5672359ebc3bbd7417c9840cce54436665fd29e18f6a1e48beb9f7747",
+      "stdin": "",
+      "stdout": "48\n"
+    },
+    "computed-lists": {
+      "sha256": "ce4866309e25d8a01334455be3c26de85a5565e82ccc21f930c0174779de0480",
+      "stdin": "",
+      "stdout": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n"
+    },
+    "startup-int": {
+      "sha256": "00c68ada28d2ec5ea0cff90e41ae1fda5a79a9de44d8840b19e59a82d09837c1",
+      "stdin": "",
+      "stdout": "3\n3\n-3\n0\n0\n7\n2\ntrue\ntrue\n0\n0\n3.75\n-2.25\n1\ninf\n-inf\nnan\n"
+    },
+    "startup-abs": {
+      "sha256": "85ab25b47c6fabf4efcce2c0a8a158a3f94859eae239877c8475ff508dd3939a",
+      "stdin": "",
+      "stdout": "3\n3.75\n3.75\n0.5\n7.5\ntrue\ntrue\n0\n3.75\n-2.25\n6\ninf\ninf\nnan\n"
+    },
+    "startup-sin": {
+      "sha256": "21fc920b18f3c0cfde7cfdf02717747d5466d4c38e68ddb47222916dc8f18859",
+      "stdin": "",
+      "stdout": "24\n0\n1\n-1\n0.5\n0\ntrue\ntrue\n30\n-90\n-0.5\nnan\nnan\nnan\n"
+    },
+    "startup-remainder": {
+      "sha256": "c430107cf3b11e0e74ebf383ac62988c7890b4ae158b6a3c94362177e1907eee",
+      "stdin": "",
+      "stdout": "true\nfalse\n-2\n2\n0\n2\n0\n9\n1\n0\n-17.75\n-5.25\n-2\n"
+    },
+    "stars-random": {
+      "sha256": "2601048d0cf8867f87e2407a03e5039a9a9c5cefd43bcb76228740f8568f8165",
+      "stdin": "",
+      "stdout": "-234 89\n-165 -45\n422\n73\n854\n488\n306\n736\n809\n790\n"
+    },
+    "parcel": {
+      "sha256": "a4c944b8eeecebadd132a01cc969ccd20216eb3df34374fec8b0d7221c727330",
+      "stdin": "bLuE\ngold\ngold\nBLUE\n",
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n"
+    },
+    "procedure": {
+      "sha256": "9b60c85c0fc3cb446da6d1d119931d206578d02f6448ed3f2bc028522f0a7430",
+      "stdin": "",
+      "stdout": "26\n"
+    }
+  },
+  "diagnostic": "lesson.lgo:2:3: unsupported or unknown procedure (unknown.operation)",
+  "retainedAfterFailedEdit": true,
+  "compilerWasmRequests": 11,
+  "offlineLoadsPerExport": 2,
+  "offlineNetworkRequests": 0,
+  "rejectedConnectivityProbes": 10
+}

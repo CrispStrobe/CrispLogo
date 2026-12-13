@@ -44,6 +44,9 @@ const sources = {
   'random-failure': 'to probe\n  print RaNdOm 0.5\nend\nprobe\n',
   'rerandom-failure': 'to probe\n  (ReRaNdOm "blue)\nend\nprobe\n',
   'startup-sin': await fixture('./fixtures/compiler/startup-sin.lgo'),
+  'startup-remainder': await fixture('./fixtures/compiler/startup-remainder.lgo'),
+  'remainder-failure': 'to probe\n  print ReMaInDeR 2 [blue]\nend\nprobe\n',
+  'remainder-zero-failure': 'to probe\n  print ReMaInDeR 3 -0.75\nend\nprobe\n',
   'startup-sin-angles': await fixture('./fixtures/compiler/startup-sin-angles.lgo'),
   'sin-failure': 'to probe\n  print SiN [blue]\nend\nprobe\n',
   'startup-int': await fixture('./fixtures/compiler/startup-int.lgo'),
@@ -128,6 +131,7 @@ try {
   assert.deepEqual(result.startupInt, {status: 0, text: await fixture('./fixtures/compiler/startup-int.stdout')});
   assert.deepEqual(result.startupAbs, {status: 0, text: await fixture('./fixtures/compiler/startup-abs.stdout')});
   assert.deepEqual(result.startupSin, {status: 0, text: await fixture('./fixtures/compiler/startup-sin.stdout')});
+  assert.deepEqual(result.startupRemainder, {status: 0, text: await fixture('./fixtures/compiler/startup-remainder.stdout')});
   assert.equal(result.startupSinAngles.status, 0);
   const sinNative = turtleTraces['startup-sin-angles'];
   assert.equal(sinNative.length, 453);
@@ -168,6 +172,8 @@ try {
     ['int', 9, "InT doesn't like [blue] as input in probe"],
     ['abs', 9, "AbS doesn't like [blue] as input in probe"],
     ['sin', 9, "SiN doesn't like [blue] as input in probe"],
+    ['remainder', 9, "ReMaInDeR doesn't like [blue] as input in probe"],
+    ['remainder-zero', 9, "Can't divide by zero in probe"],
     ['random', 9, "RaNdOm doesn't like 0.5 as input in probe"],
     ['rerandom', 4, "ReRaNdOm doesn't like blue as input in probe"],
     ['background', 3, "SeTbG doesn't like 255 as input in probe"],
@@ -224,7 +230,7 @@ try {
       parcel: Object.keys(result.parcel)},
     predicates: result.predicates.text, item: result.item.text, itemDiagnostic: result.itemDiagnostics[0],
     computedLists: result.computedLists.text, startupInt: result.startupInt.text, startupAbs: result.startupAbs.text,
-    startupSin: result.startupSin.text, sine: {angles: 226, events: sinNative.length,
+    startupSin: result.startupSin.text, startupRemainder: result.startupRemainder.text, sine: {angles: 226, events: sinNative.length,
       maximumDelta: sinMaximumDelta, tolerance: sinTolerance,
       nativeTraceSHA256: createHash('sha256').update(JSON.stringify(sinNative)).digest('hex')},
     random: result.random.text, randomHost: result.randomHost, randomWorker: result.randomWorker,

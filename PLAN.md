@@ -5,9 +5,10 @@ current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
-This queue was reconciled on **13 December 2026**, through merged #97
-RANDOM/SIN and its inspected native, hosted browser/package and C toolchain
-receipts. Each linked
+This queue was reconciled on **13 December 2026**, through the #99
+REMAINDER implementation and its local native, three-engine compiler and
+relocated-package acceptance, plus the successful hosted native and browser
+gates. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
 a supplier dependency or hardware work; its description says which.
@@ -83,21 +84,27 @@ a supplier dependency or hardware work; its description says which.
 
 ## 3. Implement the next measured language slices
 
-JavaScript palette commands, `INT`, `ABS`, `SETPOS`, `RANDOM`/`RERANDOM` and `SIN`, and rich-C99 word `LAST`/`BUTLAST`,
+JavaScript palette commands, `INT`, `ABS`, `SETPOS`, `RANDOM`/`RERANDOM`, `SIN`
+and `REMAINDER`, and rich-C99 word `LAST`/`BUTLAST`,
 are implemented with interpreter/C99 parity regressions. See
 [the language-slice record](docs/qualification/2026-12-13-language-slices.md)
-and [HISTORY.md](HISTORY.md) for CL10.3–8 and CL11.11.
+and [HISTORY.md](HISTORY.md) for CL10.3–8, CL10.10 and CL11.11.
 The [RANDOM/SIN record](docs/qualification/2026-12-13-js-random-sin.md)
 retains the qualified native, three-engine and relocated-package results.
+The [REMAINDER record](docs/qualification/2026-12-13-js-remainder.md)
+adds all three local compiler/application engines, a verified and relocated
+compiler package, edited/downloaded offline replay and the original hosted
+native/browser receipts. Other queued workflows remain unqualified.
+
 - [ ] **[CL10.9 · JavaScript Stars wrapping](docs/COMPILER-TARGETS.md#cl109-javascript-stars-wrapping).**
   The new first Stars refusal is `WRAP` at 11:3. Port the C99 viewport,
   boundary events and wrapped geometry, then qualify the complete seeded
   drawing if the unchanged source is admitted.
-- [ ] **[CL10.10 · JavaScript startup remainder](docs/COMPILER-TARGETS.md#cl1010-javascript-startup-remainder-reporter).**
-  The new first startup refusal is `REMAINDER` at 29:18. Preserve finite
-  binary32 truncation without integer narrowing, signed remainders,
-  positive zero, divide-by-zero errors and input
-  staging before auditing the next complete-source gap.
+- [ ] **[CL10.11 · JavaScript startup loops](docs/COMPILER-TARGETS.md#cl1011-javascript-startup-while-loops).**
+  Implement the existing literal-predicate `WHILE` contract, preserving
+  reevaluation, input effects, Boolean diagnostics, inherited `REPCOUNT`,
+  procedure return and cancellation. Re-audit before selecting the next
+  list/word slice; complete startup acceptance remains separate.
 - [ ] **[CL11.12 · C99 parent-path helper](docs/COMPILER-TARGETS.md#cl1112-c99-archived-parent-path-helper).**
   Implement the word `MEMBER` behavior needed by unchanged `pfs.parent`,
   then compare root/nested paths and record the next full-server refusal.

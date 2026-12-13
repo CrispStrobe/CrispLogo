@@ -1,0 +1,1 @@
+{"seed":"0x13dec202","randomPairs":400000,"edgePairs":225,"finiteNonzeroDivisorPairsPassed":199376,"nonfinitePairsSkipped":3000,"zeroTruncatedDivisorPairsSkipped":197849,"oracle":"Exact BigInt remainder after binary32 input truncation; Object.is result comparison includes zero sign."}

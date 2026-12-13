@@ -38,6 +38,7 @@ for (const [profile, filename, fixture] of [
     ['js', 'stars-setpos.lgo', 'fixtures/compiler/stars-setpos.lgo'],
     ['js', 'stars-random.lgo', 'fixtures/compiler/stars-random.lgo'],
     ['js', 'startup-sin.lgo', 'fixtures/compiler/startup-sin.lgo'],
+    ['js', 'startup-remainder.lgo', 'fixtures/compiler/startup-remainder.lgo'],
     ['js', 'startup-sin-angles.lgo', 'fixtures/compiler/startup-sin-angles.lgo'],
     ['js', 'startup-int.lgo', 'fixtures/compiler/startup-int.lgo'],
     ['js', 'startup-abs.lgo', 'fixtures/compiler/startup-abs.lgo']
@@ -51,7 +52,7 @@ for (const [profile, filename, fixture] of [
         execFileSync(nativeCompiler, ['--target', profile, filename, '-o', output], {cwd: work});
         const generated = await compileLogo(await readFile(source, 'utf8'), {profile, filename});
         assert.equal(generated, await readFile(join(work, output), 'utf8'));
-        if (['startup-int.lgo', 'startup-abs.lgo', 'startup-sin.lgo', 'startup-sin-angles.lgo',
+        if (['startup-int.lgo', 'startup-abs.lgo', 'startup-sin.lgo', 'startup-remainder.lgo', 'startup-sin-angles.lgo',
             'stars-palette.lgo', 'stars-setpos.lgo', 'stars-random.lgo'].includes(filename)) {
             let sinEvents;
             if (filename === 'startup-sin-angles.lgo') {
@@ -106,6 +107,8 @@ test('packaged JavaScript preserves numeric, palette and SETPOS runtime diagnost
         ['int', 'print InT [blue]', 9, "InT doesn't like [blue] as input in probe"],
         ['abs', 'print AbS [blue]', 9, "AbS doesn't like [blue] as input in probe"],
         ['sin', 'print SiN [blue]', 9, "SiN doesn't like [blue] as input in probe"],
+        ['remainder', 'print ReMaInDeR 2 [blue]', 9, "ReMaInDeR doesn't like [blue] as input in probe"],
+        ['remainder-zero', 'print ReMaInDeR 3 -0.75', 9, "Can't divide by zero in probe"],
         ['random', 'print RaNdOm 0.5', 9, "RaNdOm doesn't like 0.5 as input in probe"],
         ['rerandom', '(ReRaNdOm "blue)', 4, "ReRaNdOm doesn't like blue as input in probe"],
         ['setpos', 'SeTpOs [blue 2]', 3, "SeTpOs doesn't like [blue 2] as input in probe"],

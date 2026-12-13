@@ -63,6 +63,16 @@ The [native and browser comparison](qualification/2026-12-13-js-random-sin.md)
 checks 226 angles against C99 with an absolute tolerance of 2⁻²⁴; this is a
 measured finite test set, not a promise of bit-identical platform math.
 
+`REMAINDER a b` converts both inputs to finite binary32 numbers and truncates
+each toward zero without narrowing through a host integer. A nonzero result
+has the dividend's sign; every zero result is positive zero. For example,
+`remainder -17.9 -5.1` reports -2. If the truncated divisor is zero, the call
+reports `Can't divide by zero`. Both input expressions run once, left to
+right, before their values are validated in that order. Invalid numeric
+words and arithmetic-produced infinity or NaN retain the authored reporter
+spelling and source position. Parenthesized `(remainder a b)` is supported.
+[Native, packaged-compiler and browser evidence](qualification/2026-12-13-js-remainder.md).
+
 `RANDOM n` converts its bound to binary32, requires a finite value between
 1 and 2,147,483,647, then truncates it. It consumes one uint32 draw and
 reduces it modulo that integer, even when the bound is 1. The result is
@@ -127,10 +137,11 @@ combines these reporters with dynamic variables, nesting and structural equality
 
 The JavaScript profile allows 64 list levels and 65,535 elements per result,
 counting a nested list’s contents each time it appears. A stored procedure
-can have eight parenthesized `INT`, `ABS`, `SIN`, `RANDOM`, `RERANDOM` or list calls waiting for inputs across its call chain.
+can have eight parenthesized `INT`, `ABS`, `SIN`, `REMAINDER`, `RANDOM`,
+`RERANDOM` or list calls waiting for inputs across its call chain.
 Crossing a limit reports the position of the call in the Logo source.
 
-Programs using `REMAINDER`, `WRAP` or palette redefinition currently receive
+Programs using `WHILE`, `WRAP` or palette redefinition currently receive
 a compile-time error at the source position. Optional CrispLib support is
 reporter-specific: enabled `clceildiv` and `clbcddecode` emit self-contained
 JavaScript; other reporters retain their documented profile restrictions.

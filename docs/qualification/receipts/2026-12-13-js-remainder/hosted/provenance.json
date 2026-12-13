@@ -1,0 +1,288 @@
+{
+  "checkedAtUtc": "2026-12-13T20:58:25.532936+00:00",
+  "repository": "CrispStrobe/CrispLogo",
+  "pullRequest": 99,
+  "browserWorkflow": {
+    "runId": 49160463310,
+    "jobId": 151227895415,
+    "conclusion": "success",
+    "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49160463310/job/151227895415",
+    "checkedOutHead": "59e52d252ba1849dda40baa3bec60f28f561b60e",
+    "tree": "2ed6b7411848aae343495ec2b5f5841d8d56ae9f"
+  },
+  "ciWorkflow": {
+    "runId": 49160418637,
+    "jobId": 151227756251,
+    "conclusion": "success",
+    "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49160418637/job/151227756251",
+    "checkedOutMerge": "1005d8e5397d1104587a0ba9914de38bacb66e63",
+    "parents": [
+      "270e74b44bc59d5e6108818ee74d730b53eeb333",
+      "59e52d252ba1849dda40baa3bec60f28f561b60e"
+    ],
+    "tree": "2ed6b7411848aae343495ec2b5f5841d8d56ae9f"
+  },
+  "currentSource": {
+    "commit": "41e6b7ca6280fdb874ed52a117709960784316e1",
+    "diffFromHostedHead": [
+      "tests/test_js_export.mjs"
+    ],
+    "numstat": "6\t0\ttests/test_js_export.mjs",
+    "productionSourceIdentical": true,
+    "note": "The current source adds six nonfinite-input test rows. The original hosted runs did not execute those added rows; separate local test receipts cover them."
+  },
+  "artifact": {
+    "id": 16696940570,
+    "size": 501130,
+    "sha256": "b3ad4a230e650d164f972de0b53b519e6a55e7d8d15677f4044e08b6b6751fee",
+    "githubDigestMatches": true,
+    "zipCrcPassed": true,
+    "members": 14
+  },
+  "packages": [
+    {
+      "name": "pico-logo-browser.tar.gz",
+      "size": 178452,
+      "sha256": "cba1dfd7d41f31bac2617302104972b97f89c04a553b28fe73ad99d27be318fe",
+      "verifiedFileCount": 22,
+      "verifiedSourceInputCount": 111,
+      "outputs": [
+        {
+          "path": "pico-logo.mjs",
+          "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e",
+          "size": 28829
+        },
+        {
+          "path": "pico-logo.wasm",
+          "sha256": "a3019f5e7b5d471166e4d9a0214d5a5b33ed92375c86b5a9cb2455d0460dc73c",
+          "size": 288884
+        }
+      ],
+      "source": {
+        "dirty": false,
+        "revision": "59e52d252ba1849dda40baa3bec60f28f561b60e",
+        "tree": "2ed6b7411848aae343495ec2b5f5841d8d56ae9f"
+      }
+    },
+    {
+      "name": "logoc-browser.tar.gz",
+      "size": 235167,
+      "sha256": "39e7b88bc3b9418a54b3316cb45a80fcfd561db0f7b59cff21559bcd46c6b769",
+      "verifiedFileCount": 15,
+      "verifiedSourceInputCount": 0,
+      "outputs": [
+        {
+          "path": "logoc.mjs",
+          "sha256": "e21f2191b14a9e5dc4ca41407c1f74de5eeeb316b6b33098201a5f20a36e7382",
+          "size": 62172
+        },
+        {
+          "path": "logoc.wasm",
+          "sha256": "25289055c1f02841daf69409afd86cf1bc3167f5eef67bb923120779bf280c1e",
+          "size": 526615
+        }
+      ],
+      "source": {
+        "dirty": false,
+        "repository": "https://github.com/CrispStrobe/CrispLogo",
+        "revision": "59e52d252ba1849dda40baa3bec60f28f561b60e",
+        "tree": "2ed6b7411848aae343495ec2b5f5841d8d56ae9f"
+      }
+    }
+  ],
+  "browserReports": [
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "remainderJsSha256": "284c083967a74d0dd9dc1d4df4226186fb6e93b16c7498a5a4bc865a580a8663",
+      "remainderOutputMatchesFixture": true,
+      "remainderDiagnosticsMatch": true,
+      "stopped": "AbortError",
+      "staleDeliveries": 3,
+      "sine": {
+        "angles": 226,
+        "events": 453,
+        "maximumDelta": 2.9802322387695312e-08,
+        "tolerance": 5.960464477539063e-08,
+        "nativeTraceSHA256": "f9b1242ed7f08136121d52acdfb7dc1daf617365fb4eb815ef3abcbd34686f5a"
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "remainderJsSha256": "284c083967a74d0dd9dc1d4df4226186fb6e93b16c7498a5a4bc865a580a8663",
+      "remainderOutputMatchesFixture": true,
+      "remainderDiagnosticsMatch": true,
+      "stopped": "AbortError",
+      "staleDeliveries": 3,
+      "sine": {
+        "angles": 226,
+        "events": 453,
+        "maximumDelta": 2.9802322387695312e-08,
+        "tolerance": 5.960464477539063e-08,
+        "nativeTraceSHA256": "f9b1242ed7f08136121d52acdfb7dc1daf617365fb4eb815ef3abcbd34686f5a"
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "remainderJsSha256": "284c083967a74d0dd9dc1d4df4226186fb6e93b16c7498a5a4bc865a580a8663",
+      "remainderOutputMatchesFixture": true,
+      "remainderDiagnosticsMatch": true,
+      "stopped": "AbortError",
+      "staleDeliveries": 3,
+      "sine": {
+        "angles": 226,
+        "events": 453,
+        "maximumDelta": 2.9802322387695312e-08,
+        "tolerance": 5.960464477539063e-08,
+        "nativeTraceSHA256": "f9b1242ed7f08136121d52acdfb7dc1daf617365fb4eb815ef3abcbd34686f5a"
+      }
+    }
+  ],
+  "allThreeEngineModuleHashesEqual": true,
+  "compressedOriginal": {
+    "file": "browser.json.gz",
+    "originalBytes": 171641,
+    "originalSha256": "1430d80f7c9989abae55cf56ce5e9b2d27ce20b724e88f9080fa700ac9425437",
+    "gzipMtime": 0,
+    "decompressionVerified": true
+  },
+  "logExcerpts": [
+    {
+      "file": "worker-compiler.log",
+      "originalLog": "browser-original.log",
+      "startLine": 2666,
+      "endLine": 2857,
+      "sha256": "99e9778a9544267f35e504bbc3c183399759aae8973893093f95069e9f4bc234",
+      "size": 20174
+    },
+    {
+      "file": "offline-export.log",
+      "originalLog": "browser-original.log",
+      "startLine": 2858,
+      "endLine": 3050,
+      "sha256": "5c6c966ad862a5c51a2905528cb7a5594210ca8233a3895de852b7807af7d2b7",
+      "size": 14416
+    },
+    {
+      "file": "three-engine-applications.log",
+      "originalLog": "browser-original.log",
+      "startLine": 3231,
+      "endLine": 3257,
+      "sha256": "56e3d30af8069ad24e599475263be141bb9db739a963931001c105c4c4a3ea53",
+      "size": 39448
+    }
+  ],
+  "originalLogHashes": {
+    "ci-host-original.log": "b7d728823208b228a152494a271fff6453cc7e196951297cc8e8e7db6372eb24",
+    "browser-original.log": "281cde1160c64f64ee70a72a5440afba1b1d2e523aa7df6cff35b4bae35c6ece"
+  },
+  "scope": "Original hosted receipts and verification of their hashes/identities. No qualification reruns were performed during this audit. Linux WebKit evidence does not establish native Safari or mobile support.",
+  "files": {
+    "browser-artifact-inventory.json": {
+      "size": 2659,
+      "sha256": "ef1a65f709e60c68e49b8c2cbd210d98cedab4b838ec78aed4bc0872cf2b44ee"
+    },
+    "browser-artifacts-original.json": {
+      "size": 885,
+      "sha256": "9e90f9c04ccaac64c6bcd54666bfcc49000ddba7f01f47477ded354282ae7d3f"
+    },
+    "browser-jobs-original.json": {
+      "size": 5068,
+      "sha256": "3f66d332f8bcd9c37933a50422aa3d325fe845e2b1ec9c3b47ef835e10744e3f"
+    },
+    "browser.json.gz": {
+      "size": 6276,
+      "sha256": "cfac9c0c582a9313cc173896204b0eccc21909fa8c782edfd6fc039d49cb5a95"
+    },
+    "browser.png": {
+      "size": 55803,
+      "sha256": "44d5439c1fd3d6b1746bbda968a5a8e8a41e420219b407b773201ca6f46d4588"
+    },
+    "ci-host-excerpts.json": {
+      "size": 11220,
+      "sha256": "8a82d27aa5262412eafccae02fca2b54031d2c8189f105e16285aa2a2a83a753"
+    },
+    "ci-host-summary.json": {
+      "size": 989,
+      "sha256": "955cf6fb404a0d6d8ed67eade7e6cbe33c346e104c8947422af438e3c76df910"
+    },
+    "ci-jobs-original.json": {
+      "size": 8196,
+      "sha256": "63e691b72da7c824a20bb90445115e2944c24fd83123866ad5cfcbcb2dcf3a92"
+    },
+    "ci-tested-commit-original.txt": {
+      "size": 1201,
+      "sha256": "ce1426098056092e27f5d628bd61151c71d7018a8c1d4f32f8d546249fb50d4e"
+    },
+    "compiled-chromium.json": {
+      "size": 9481,
+      "sha256": "628243424034639199339b0dac4b511aa94435a858e520e1c070c53422a09de3"
+    },
+    "compiled-firefox.json": {
+      "size": 9472,
+      "sha256": "7d581317595bf5698d180642f7a5ceb27357ba49005b9d0e487e17fe524588ca"
+    },
+    "compiled-webkit.json": {
+      "size": 9470,
+      "sha256": "7a1f545e758d272aeae934126f2d06143f8d64ef04e99ccdac0e45b3a2825e39"
+    },
+    "compiler-build.json": {
+      "size": 1030,
+      "sha256": "a148389b453d910bd4e9104290888cce40be77cfb4ff1a119236f09c5a6bd906"
+    },
+    "compiler-chromium.json": {
+      "size": 1680,
+      "sha256": "49b3788e9c803c8635abf751068c71e390e773c04f824055e33e24edb5ebc72c"
+    },
+    "compiler-firefox.json": {
+      "size": 1671,
+      "sha256": "57931602b409ae42733eb9265f93749e13fb608c34a07d9020448b949d958649"
+    },
+    "compiler-manifest.json": {
+      "size": 3227,
+      "sha256": "817a6c22d9392e7889a6ce38c8a73f554e5686569c9f467a2df66fd7450ec07e"
+    },
+    "compiler-webkit.json": {
+      "size": 1669,
+      "sha256": "994a9683e065ca5f340e3f44a77d28fc9bd03f6c72e06a6c808b3b567c464613"
+    },
+    "current-head-test-only.diff": {
+      "size": 963,
+      "sha256": "af0dc229f927004f5e6c3719cf7d3d6cdeaf8de3cd7b0faf2caebec03b731aac"
+    },
+    "interpreter-build.json": {
+      "size": 18257,
+      "sha256": "26aedabbdd18276ad44bcd3f31cb211d271a23f76e84526029e6e8980d0a3738"
+    },
+    "interpreter-manifest.json": {
+      "size": 4266,
+      "sha256": "5f4943611936568772467d04d100fcaf2a228ef72e5a8e249023b5cfbd440189"
+    },
+    "javascript-chromium.json": {
+      "size": 18434,
+      "sha256": "df396134690ccdbb7adb31b490a38ed4f1aff5f5d6412c81d35ea8d832ec1e3e"
+    },
+    "javascript-firefox.json": {
+      "size": 18425,
+      "sha256": "af52f515ac224f49065b0df52e26b72295bf5a600d8d93fd040778fe8e363529"
+    },
+    "javascript-webkit.json": {
+      "size": 18423,
+      "sha256": "8c79a30bea7247c64211c7443b3e496f34ff01c3b504fc4b9069afdae114848c"
+    },
+    "offline-export.log": {
+      "size": 14416,
+      "sha256": "5c6c966ad862a5c51a2905528cb7a5594210ca8233a3895de852b7807af7d2b7"
+    },
+    "three-engine-applications.log": {
+      "size": 39448,
+      "sha256": "56e3d30af8069ad24e599475263be141bb9db739a963931001c105c4c4a3ea53"
+    },
+    "worker-compiler.log": {
+      "size": 20174,
+      "sha256": "99e9778a9544267f35e504bbc3c183399759aae8973893093f95069e9f4bc234"
+    }
+  }
+}

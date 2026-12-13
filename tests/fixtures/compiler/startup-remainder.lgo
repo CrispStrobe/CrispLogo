@@ -1,0 +1,20 @@
+; Copyright 2026 CrispLogo contributors. SPDX-License-Identifier: MIT.
+; Startup's divisor? helper and finite binary32 remainder contract.
+to divisor? :factor :number
+  output equal? (remainder :number :factor) 0
+end
+to seen :x
+  print :x
+  output :x
+end
+print divisor? 3 12
+print divisor? 3 13
+print remainder -17.9 -5.1
+print remainder 17.9 -5.1
+print (remainder "-6 3)
+print remainder 2147483648 3
+print remainder -2147483648 -1
+print remainder 9 4294967296
+print remainder "16777217 3
+print remainder -0.75 2
+print (ReMaInDeR seen -17.75 seen -5.25)
