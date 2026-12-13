@@ -132,3 +132,23 @@ execution, startup's complete arc/circle helpers, native Safari/mobile,
 consumer adoption, downloadable releases and desktop closeout retain
 their own criteria. Apple Silicon desktop qualification is still open;
 the old queued job was cancelled before executing and supplied no receipt.
+
+## Consumer and supplier pin handoff
+
+The [read-only inventory](receipts/2026-12-13-js-random-sin/consumer-supplier-pins.json)
+records Brickwright main at `af089ee0e073cfdf6db6e29d29aad44a9cd05860`
+and CrispLogo main at `88b6e71`. It preserves immutable links and full
+source/tree/archive/manifest/build/Wasm identities for the next CL04.1 task.
+
+| Consumer input | Source | Distinction to preserve |
+| --- | --- | --- |
+| `pico-logo-browser.lock.json` | `7b9519e` | Interpreter runtime package, independently pinned. |
+| `crisplogo-compiler.lock.json` | `8cbc25a` | General compiler package. |
+| `overlay/scratch-gui/static/ack-circuit/logo/build.json` | `3ce85fa` | Newer, separate compiler built with `LOGO_ENABLE_CIRCUIT=ON`. |
+
+All three snapshots predate this change. A general compiler update must
+preserve the separate circuit configuration and interpreter pin. No consumer
+artifact was replaced during this work. The observed CrispLogo compatibility
+workflow retains ACK `9314c716` and CrispLLVM `v0.6.1`; their exact selected
+archive and manifest hashes are in the inventory. This records prerequisites,
+not an adoption, package release or new supplier execution.

@@ -56,6 +56,8 @@ a supplier dependency or hardware work; its description says which.
   Check Brickwright's current state first. Treat the interpreter lock and
   compiler package as separate artifacts; adopt only needed qualified
   updates, staged files and notices. Preserve a newer valid consumer pin.
+  The [13 December inventory](docs/qualification/2026-12-13-js-random-sin.md#consumer-and-supplier-pin-handoff)
+  also identifies the separate, newer circuit-enabled compiler.
 - [ ] **[CL11.8 · CrispLLVM in a real browser](docs/COMPILER-TARGETS.md#cl118-crispllvm-browser-application-acceptance).**
   Compile edited Logo through the admitted worker and released toolchain,
   render Square and a pen-up gap, and verify errors, Stop/restart, stale-run

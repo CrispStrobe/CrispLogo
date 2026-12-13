@@ -1,0 +1,213 @@
+{
+  "schema": "crisplogo-consumer-supplier-pin-inventory-v1",
+  "observedAtUtc": "2026-12-13T20:01:36.471Z",
+  "scope": "Read-only metadata inventory at the exact repository heads below. No consumer pin, package, supplier or repository changed. This records a CL04.1 prerequisite, not package re-admission, new execution evidence, adoption, or a proposed replacement release.",
+  "repositories": {
+    "brickwright": {
+      "repository": "https://github.com/CrispStrobe/brickwright",
+      "head": "af089ee0e073cfdf6db6e29d29aad44a9cd05860",
+      "tree": "5fe66a5b595d47c523595273e45bc004bec33a67",
+      "headRecheckedUnchanged": true
+    },
+    "crisplogo": {
+      "repository": "https://github.com/CrispStrobe/CrispLogo",
+      "head": "88b6e71d7afae103b21436ec08ed27fe8caf64fd",
+      "tree": "6b80530b0d0071576d88604d9f33bd975c3ce5c0"
+    }
+  },
+  "artifacts": [
+    {
+      "role": "browser interpreter",
+      "lockPath": "pico-logo-browser.lock.json",
+      "lockUrl": "https://github.com/CrispStrobe/brickwright/blob/af089ee0e073cfdf6db6e29d29aad44a9cd05860/pico-logo-browser.lock.json",
+      "stagedPath": "overlay/scratch-gui/static/pico-logo",
+      "manifestUrl": "https://github.com/CrispStrobe/brickwright/blob/af089ee0e073cfdf6db6e29d29aad44a9cd05860/overlay/scratch-gui/static/pico-logo/manifest.json",
+      "source": {
+        "dirty": false,
+        "repository": "https://github.com/CrispStrobe/pico-logo",
+        "revision": "7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4",
+        "tree": "40ee93db21af91a1acc292d357a1e559cd2986a6"
+      },
+      "buildSource": {
+        "dirty": false,
+        "revision": "7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4",
+        "tree": "40ee93db21af91a1acc292d357a1e559cd2986a6"
+      },
+      "archive": {
+        "path": "docs/receipts/logo-wasm-admission-20261204/pico-logo-browser-7b9519e.tar.gz",
+        "bytes": 176423,
+        "sha256": "68c1ae9ddc0e45c6e785875cccff58ca0fa07e36eae874a218b4b04e3c1bde37"
+      },
+      "manifest": {
+        "bytes": 3934,
+        "sha256": "64b817f4297f5de8e354f13419cd34e813d3a5dcdb686f950168b9699b365580",
+        "mode": "0644"
+      },
+      "buildReceipt": {
+        "bytes": 17842,
+        "sha256": "1d3b5b0e6f8ba6d0f6c24ef689e44908a5b6661cf3c43f8500c55f0829ed246f",
+        "mode": "0644"
+      },
+      "wasm": {
+        "bytes": 285894,
+        "sha256": "68e72cb839cbcf0db975e35092ede70007778549d4a87fb5ddb9481083f4b728",
+        "mode": "0644"
+      },
+      "inventoryMembers": 21,
+      "qualification": {
+        "supplierPullRequest": "https://github.com/CrispStrobe/pico-logo/pull/5",
+        "supplierMerge": "d6e62de4f5109a927fb688609970e2d33e9766ff",
+        "browserRun": "https://github.com/CrispStrobe/pico-logo/actions/runs/47214493965",
+        "browserScenarios": 13,
+        "ciRun": "https://github.com/CrispStrobe/pico-logo/actions/runs/47214493911"
+      },
+      "sourceAndStagedManifestIdentityAgree": true,
+      "sourceDate": "2026-12-03T22:10:02Z",
+      "lastLockChange": {
+        "revision": "334568564c11182db704c3e7f69aaf2bd0e2b266",
+        "date": "2026-12-04T03:47:08Z"
+      },
+      "predatesNativeMcs51": true,
+      "predatesJavaScriptPr97": true,
+      "stagedManifestTextSha256Verified": true
+    },
+    {
+      "role": "general browser compiler",
+      "lockPath": "crisplogo-compiler.lock.json",
+      "lockUrl": "https://github.com/CrispStrobe/brickwright/blob/af089ee0e073cfdf6db6e29d29aad44a9cd05860/crisplogo-compiler.lock.json",
+      "stagedPath": "overlay/scratch-gui/static/crisplogo-compiler",
+      "manifestUrl": "https://github.com/CrispStrobe/brickwright/blob/af089ee0e073cfdf6db6e29d29aad44a9cd05860/overlay/scratch-gui/static/crisplogo-compiler/manifest.json",
+      "source": {
+        "dirty": false,
+        "repository": "https://github.com/CrispStrobe/CrispLogo",
+        "revision": "8cbc25a8b578d63c6765de0e4d55624f8d30ee95",
+        "tree": "22cf29453c8f76cda550499c6e2fbebc4301d6f6"
+      },
+      "archive": {
+        "path": "docs/receipts/crisplogo-compiler-20261206/logoc-browser-8cbc25a.tar.gz",
+        "bytes": 227961,
+        "sha256": "9a96f212e1b512d91d28a5737c80b4bc74aa92909dc807590412d405736f0b8d"
+      },
+      "manifest": {
+        "bytes": 3227,
+        "sha256": "097fd5a2a3b93c4f3d6d875a0927b2a8af768835c047143dbaaf1dad877f1cb3",
+        "mode": "0644"
+      },
+      "buildReceipt": {
+        "bytes": 1030,
+        "sha256": "eb589751a362ffbe4121a27b08bfc46117edad5e0cb5a796814de9e9e69f5f23",
+        "mode": "0644"
+      },
+      "wasm": {
+        "bytes": 502202,
+        "sha256": "95c3611c63c63873f17f5bdf0aff9f1b7d530be764f96bda0e63d598abf25840",
+        "mode": "0644"
+      },
+      "inventoryMembers": 16,
+      "profiles": [
+        "c89",
+        "c99",
+        "js"
+      ],
+      "qualification": {
+        "supplierPullRequest": "https://github.com/CrispStrobe/CrispLogo/pull/86",
+        "browserRun": "https://github.com/CrispStrobe/CrispLogo/actions/runs/47632342853",
+        "localBuild": "emsdk 7e1b0f258bba6269d03a505fb448f9eb91aa31ab with Emscripten 4.0.23 on macOS arm64; two clean builds in different directories produced this byte-identical archive",
+        "browserRunStatus": "success; its Linux logoc-browser.tar.gz (artifact pico-logo-browser-8cbc25a8b578d63c6765de0e4d55624f8d30ee95) is byte-identical to archive.sha256, 227961 bytes"
+      },
+      "sourceAndStagedManifestAndBuildIdentityAgree": true,
+      "sourceDate": "2026-12-06T09:17:28Z",
+      "lastLockChange": {
+        "revision": "c4cbf4d666c5f76084ea26767afa69674ec4a383",
+        "date": "2026-12-06T19:47:02Z"
+      },
+      "predatesNativeMcs51": true,
+      "predatesJavaScriptPr97": true,
+      "sourceChecks": {
+        "hasCompilerMcs51File": false,
+        "hasJavaScriptSineMethod": false,
+        "hasJavaScriptRandomMethod": false,
+        "ancestorOfCrispLogoMain": true
+      },
+      "stagedManifestTextSha256Verified": true
+    },
+    {
+      "role": "provider-enabled ACK-Circuit browser compiler",
+      "stagedPath": "overlay/scratch-gui/static/ack-circuit/logo",
+      "manifestPath": "overlay/scratch-gui/static/ack-circuit/manifest.json",
+      "manifestUrl": "https://github.com/CrispStrobe/brickwright/blob/af089ee0e073cfdf6db6e29d29aad44a9cd05860/overlay/scratch-gui/static/ack-circuit/manifest.json",
+      "buildReceiptPath": "overlay/scratch-gui/static/ack-circuit/logo/build.json",
+      "buildReceiptUrl": "https://github.com/CrispStrobe/brickwright/blob/af089ee0e073cfdf6db6e29d29aad44a9cd05860/overlay/scratch-gui/static/ack-circuit/logo/build.json",
+      "source": {
+        "dirty": false,
+        "repository": "https://github.com/CrispStrobe/CrispLogo",
+        "revision": "3ce85fae1feb00a73d9cd7b5ba60c7b4f567babd",
+        "tree": "41dbcb627503e720a32e3fcf1e89a0935562193c"
+      },
+      "cmakeOption": "LOGO_ENABLE_CIRCUIT=ON",
+      "buildReceipt": {
+        "path": "logo/build.json",
+        "bytes": 1030,
+        "sha256": "560d70ac95a91377a07a8909f9953c5a371f1a3ba097226a789386e1601f7788"
+      },
+      "wasm": {
+        "path": "logo/logoc.wasm",
+        "bytes": 503978,
+        "sha256": "ff0ea13882d68c5f9913e3e3781c657458e67ec1530d8a12dcfbaa21b7b3208f"
+      },
+      "profiles": [
+        "c89",
+        "c99",
+        "js"
+      ],
+      "archive": null,
+      "archiveNote": "Separate staged Circuit package; this inventory did not identify a standalone archive pin for its Logo compiler.",
+      "sourceDate": "2026-12-06T20:02:35Z",
+      "lastBuildReceiptChange": {
+        "revision": "9e8fe0af1b756b253fdc98e89a652f4093f8d263",
+        "date": "2026-12-06T20:10:19Z"
+      },
+      "predatesNativeMcs51": true,
+      "predatesJavaScriptPr97": true,
+      "sourceChecks": {
+        "hasCompilerMcs51File": false,
+        "hasJavaScriptSineMethod": false,
+        "hasJavaScriptRandomMethod": false,
+        "ancestorOfCrispLogoMain": true
+      },
+      "preservation": "Preserve this newer provider-enabled source and its Circuit package independently of the older general compiler lock. Do not replace it implicitly with a generic default-provider archive.",
+      "manifestSha256": "818e7d8f91c4809817cf8ebd05a17375c29f3a1e7cd72e48529704ee4c44bfbb",
+      "stagedBuildReceiptTextSha256Verified": true
+    }
+  ],
+  "supplierWorkflow": {
+    "path": ".github/workflows/toolchain-compatibility.yml",
+    "url": "https://github.com/CrispStrobe/CrispLogo/blob/88b6e71d7afae103b21436ec08ed27fe8caf64fd/.github/workflows/toolchain-compatibility.yml",
+    "ack": {
+      "repository": "https://github.com/CrispStrobe/ack",
+      "revision": "9314c7160650612a94a2ef047fa7de18faf96174",
+      "mode": "pinned source build",
+      "profiles": [
+        "EM44",
+        "Linux/i386",
+        "EM22"
+      ]
+    },
+    "crispllvm": {
+      "repository": "https://github.com/CrispStrobe/CrispLLVM",
+      "version": "0.6.1",
+      "release": "v0.6.1",
+      "archiveName": "crispllvm-wasm-minimal-0.6.1.tar.gz",
+      "archiveSha256": "67b42b0f7b1151ef65936c572721d9c8b9358fe3ef4592053cbe106125a03966",
+      "manifestSha256": "3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55",
+      "packageSourceRevision": "3092ee5f34b8a6a2df91f9eff43df1aa3d7ce6c3",
+      "packageSourceEvidence": "https://github.com/CrispStrobe/CrispLogo/blob/88b6e71d7afae103b21436ec08ed27fe8caf64fd/docs/qualification/receipts/2026-12-13-toolchains/crispllvm.json"
+    }
+  },
+  "preservationNotes": [
+    "The interpreter and general compiler locks have different source/package identities; refresh decisions must remain separate.",
+    "The Circuit-specific compiler is a third, provider-enabled input and must remain distinct.",
+    "Brickwright main was rechecked unchanged at the recorded head. Any later consumer changes require a fresh read before a mutation.",
+    "These old browser compiler builds advertise c89/c99/js only. Merging native MCS-51 or PR97 in the supplier does not update their already staged bytes."
+  ]
+}
