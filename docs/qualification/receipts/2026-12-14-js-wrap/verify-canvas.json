@@ -1,0 +1,123 @@
+{
+  "schema": "crisplogo-js-viewport-canvas-v1",
+  "revision": "aeb1f42923d75b47b72e86b894dbfeec16ba800f",
+  "tree": "42645bf5dda136c0378dc0147045a5530a421569",
+  "node": "v24.24.0",
+  "compiler": {
+    "path": "build-host/logoc",
+    "sha256": "b4d635e63dfea9a561b5d460203b5fd15c260de4a8f12ad57bfba5e4ac5f77ea"
+  },
+  "oracle": {
+    "path": "build-tests/tests/wrap_oracle",
+    "sha256": "f6d6a7f5531babeab5e5c5902b9802e13a81c73a87d53752d4613a3e7842084e"
+  },
+  "stars": {
+    "extract": [
+      "python3",
+      "-c",
+      "import sys,zipfile; sys.stdout.buffer.write(zipfile.ZipFile(sys.argv[1]).read(\"samples/stars\"))",
+      "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+    ],
+    "archiveSha256": "00b2899c94de48cd295b294b287e5a8d55510a7fe7ba0bbd2d1608a5011fe130",
+    "definitionSha256": "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e",
+    "matches": "logo/samples/stars",
+    "invocation": "\n(rerandom 42)\nstars\n"
+  },
+  "viewport": {
+    "width": 320,
+    "height": 320
+  },
+  "cases": {
+    "stars": {
+      "source": "stars.lgo",
+      "sourceSha256": "ca6fd13ddd5349218ca0860c9327165bb2a19554b232a867fc61e11bc69b11cf",
+      "compile": [
+        "build-host/logoc",
+        "--target",
+        "js",
+        "stars.lgo",
+        "-o",
+        "stars.mjs"
+      ],
+      "moduleSha256": "68327681b283fbf57d795922765c86e4a9c518e1c94122db6b5c7fae34a2da35",
+      "status": 0,
+      "diagnostics": [],
+      "events": {
+        "clear": 1,
+        "pose": 552,
+        "fullscreen": 1,
+        "window": 1,
+        "background": 1,
+        "line": 250,
+        "pen": 50,
+        "wrap": 1
+      },
+      "commands": 253,
+      "commandsSha256": "f6f04b3fcadac0b309dd74dd07c602b24ff176804e87c342aacfbff467ec73f6",
+      "interpreter": {
+        "command": [
+          "build-tests/tests/wrap_oracle"
+        ],
+        "stdin": "stars.lgo",
+        "stdoutSha256": "7392b3c6e456e037e9997cbe454273be4123a26f8928c205051a9094bdee3686",
+        "inkSha256": "a89a55c7c2b5ca7591954d611cfa021ae043bff4661c83844a127b85118dbbc8"
+      },
+      "raster": {
+        "command": [
+          "build-tests/tests/wrap_oracle",
+          "--raster"
+        ],
+        "stdin": "emitted clear/window/wrap/line commands",
+        "inkSha256": "a89a55c7c2b5ca7591954d611cfa021ae043bff4661c83844a127b85118dbbc8"
+      },
+      "inkRuns": 2263,
+      "paintedPixels": 4030,
+      "inkBytes": 41653,
+      "identical": true
+    },
+    "wrap-viewport": {
+      "source": "wrap-viewport.lgo",
+      "sourceSha256": "e4c958c927f19124469cbb7cbfbc470d4da7670541091d9b197fa4fc14528200",
+      "compile": [
+        "build-host/logoc",
+        "--target",
+        "js",
+        "wrap-viewport.lgo",
+        "-o",
+        "wrap-viewport.mjs"
+      ],
+      "moduleSha256": "6ea574787a6c2a7c0b90ee3f3835c1fc750db60ee71a6e24c86b2e40884b011c",
+      "status": 0,
+      "diagnostics": [],
+      "events": {
+        "window": 3,
+        "pose": 18,
+        "wrap": 3,
+        "pen": 5,
+        "line": 5
+      },
+      "commands": 11,
+      "commandsSha256": "bdf321d69d28af9f51ef407fa331df794d5d36961d4ddd2e58bca7ff601a819f",
+      "interpreter": {
+        "command": [
+          "build-tests/tests/wrap_oracle"
+        ],
+        "stdin": "wrap-viewport.lgo",
+        "stdoutSha256": "1b1abff9db89b9320946baca22c09e653f00afac1d71e7ce1a111c8782c88c82",
+        "inkSha256": "b596deab72b4623b2265de2b7dc36605d19da2c58690a515814b0447bebfecab"
+      },
+      "raster": {
+        "command": [
+          "build-tests/tests/wrap_oracle",
+          "--raster"
+        ],
+        "stdin": "emitted clear/window/wrap/line commands",
+        "inkSha256": "b596deab72b4623b2265de2b7dc36605d19da2c58690a515814b0447bebfecab"
+      },
+      "inkRuns": 13,
+      "paintedPixels": 336,
+      "inkBytes": 198,
+      "identical": true
+    }
+  }
+}

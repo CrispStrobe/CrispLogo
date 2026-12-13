@@ -1,0 +1,35 @@
+✔ c89 worker and native compiler emit identical source for compact-console.lgo (1005.568901ms)
+✔ c99 worker and native compiler emit identical source for square.lgo (1196.466311ms)
+✔ js worker and native compiler emit identical source for semantics.lgo (420.28261ms)
+✔ js worker and native compiler emit identical source for parcel.lgo (818.298441ms)
+✔ js worker and native compiler emit identical source for stars-palette.lgo (962.240111ms)
+✔ js worker and native compiler emit identical source for stars-setpos.lgo (495.465587ms)
+✔ js worker and native compiler emit identical source for stars-random.lgo (787.553751ms)
+{"fixture":"wrap-viewport.lgo","replay":0,"events":34,"maximumDelta":0,"tolerance":0.0001}
+{"fixture":"wrap-viewport.lgo","replay":1,"events":34,"maximumDelta":0,"tolerance":0.0001}
+✔ js worker and native compiler emit identical source for wrap-viewport.lgo (1484.266251ms)
+{"fixture":"stars.lgo","replay":0,"events":857,"maximumDelta":0,"tolerance":0.0001}
+{"fixture":"stars.lgo","replay":1,"events":857,"maximumDelta":0,"tolerance":0.0001}
+✔ js worker and native compiler emit identical source for stars.lgo (1681.173059ms)
+✔ js worker and native compiler emit identical source for startup-sin.lgo (895.421441ms)
+✔ js worker and native compiler emit identical source for startup-remainder.lgo (417.627789ms)
+✔ js worker and native compiler emit identical source for startup-while.lgo (1345.660074ms)
+{"fixture":"startup-sin-angles.lgo","replay":0,"events":453,"maximumDelta":2.9802322387695312e-8,"tolerance":5.960464477539063e-8}
+{"fixture":"startup-sin-angles.lgo","replay":1,"events":453,"maximumDelta":2.9802322387695312e-8,"tolerance":5.960464477539063e-8}
+✔ js worker and native compiler emit identical source for startup-sin-angles.lgo (3555.289125ms)
+✔ js worker and native compiler emit identical source for startup-int.lgo (1928.647516ms)
+✔ js worker and native compiler emit identical source for startup-abs.lgo (761.428119ms)
+✔ packaged JavaScript preserves numeric, loop, palette and SETPOS runtime diagnostics (21189.198835ms)
+✔ packaged empty WHILE polls for cancellation and reuses the same module after failure (1238.139935ms)
+✔ packaged RANDOM restores host entropy and reports host refusal at the authored call (1846.515135ms)
+✔ diagnostics retain the authored source position and a new run can compile (9984.618072ms)
+✔ cancellation and deadlines retire the worker before a fresh job (1587.185426ms)
+✔ invalid inputs are rejected before creating a worker (72.957545ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56408.227587

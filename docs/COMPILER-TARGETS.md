@@ -13,6 +13,14 @@ compiler, supplier and distribution work; the
 Completed receipts remain valid for their stated source and target. A
 package refresh or a new runner needs its own acceptance result.
 
+## Qualification on 14 December 2026
+
+[PR #101](https://github.com/CrispStrobe/CrispLogo/pull/101) adds
+[JavaScript WRAP and complete Stars execution](qualification/2026-12-14-js-wrap.md).
+[All six native desktop sets](qualification/2026-12-14-js-wrap.md#desktop-compiler-qualification)
+are now verified for the same source. This closes CL11.2. The ACK, CrispLLVM
+and browser workflows also passed. CL00.2 covers shipping current packages.
+
 ## Qualification snapshot on 13 December 2026
 
 The [source-build receipts](qualification/2026-12-13-toolchains.md) close
@@ -44,8 +52,8 @@ are inspected and retained. At the 21:51 CET inspection, Apple Silicon
 remained queued. The dedicated [browser/compiler/package run](https://github.com/CrispStrobe/CrispLogo/actions/runs/49156368628)
 passed, with both 16/16 worker suites, three-engine application/compiler
 reports and eleven offline exports inspected. This closes CL10.7–8;
-PR #97 merged as `0bcd852` with the same qualified tree. CL11.2 remains open
-for the missing Apple Silicon receipt.
+PR #97 merged as `0bcd852` with the same qualified tree. CL11.2 was still open
+at that inspection. The #101 run above supplies the full set.
 
 ## Starting point and order
 
@@ -116,20 +124,15 @@ the compiler regenerated all four C99 files byte for byte and passed seven
 driver cases. Both the transferred and regenerated files passed the seven
 application cases. [Execution and ABI records](qualification/2026-12-04-desktop-arm64.md).
 
-- [ ] **CL11.2 — Close the successful six-platform desktop receipt set.**
-  **Prerequisite:** use native desktop run `49136162044` and its exact
-  source above, or an explicitly identified newer successful run. The
-  [Windows ARM64 job](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136162044/job/151151968635)
-  has passed; this task is receipt validation and preservation.
-  **Deliver:** archive the original producer and five consumer receipt
-  sets, artifact digests, tool/OS identities and a per-platform summary.
-  **Done when** each consumer's four regenerated C files match the Linux
-  reference, both application sets pass, driver path/alias/prior-output
-  checks pass and all nine executable ABI inspections identify the intended
-  architecture. Preserve the existing Windows LF/CRLF and prompt-before-reply
-  observations. Resolve any missing receipt field with a named replay, not
-  a guessed result. Update the qualification record and this checkbox after
-  inspecting the contents, rather than only the green job status.
+- [x] **CL11.2 — Six-platform desktop receipt set.**
+  The [14 December verification](qualification/2026-12-14-js-wrap.md#desktop-compiler-qualification)
+  uses [run 49177146080](https://github.com/CrispStrobe/CrispLogo/actions/runs/49177146080)
+  at `aeb1f429`. The Linux x86-64 producer supplied four C99 files and
+  five native consumers regenerated all four byte for byte. Both application
+  sets on each consumer passed, including the live Parcel prompts, CRLF
+  replies and LF output. The driver checks cover relocated paths, aliases
+  and prior-output preservation. All 50 compiler and application binaries
+  have the expected ABI. [Artifact digests and per-host summary](qualification/receipts/2026-12-14-js-wrap/hosted/desktop/verification.json).
   Historical [Intel macOS](qualification/2026-12-05-intel-macos-windows-arm64.md#native-intel-macos-result)
   and [Windows x64](qualification/2026-12-05-windows-x64.md) records remain
   valid. Installers and distribution inventories belong to CL00; SDL
@@ -577,8 +580,8 @@ merged as `0bcd852`,
 adds exact PCG32 seeded draws, a validated host entropy callback and shared
 input staging. Native interpreter/C99/Node comparisons, all three browser
 engines, both 16/16 worker suites and edited/offline export replay pass;
-original reports and package identities are retained. The complete Stars
-source now reaches `WRAP` at 11:3 (CL10.9).
+original reports and package identities are retained. That audit identified `WRAP` at 11:3 as the next Stars refusal.
+CL10.9 below now admits the complete sample.
 [Qualification and remaining scope](qualification/2026-12-13-js-random-sin.md).
 
 **Prerequisite:** CL10.5 and unchanged Stars now reaching `RANDOM` at 7:19.
@@ -618,6 +621,16 @@ support is implied.
 
 ### CL10.9 JavaScript Stars wrapping
 
+**Implemented and qualified** in [PR #101](https://github.com/CrispStrobe/CrispLogo/pull/101).
+The [viewport and Stars record](qualification/2026-12-14-js-wrap.md) covers
+all 857 seeded Stars events, including 250 strokes and 50 pen-up moves, and
+the separate 34-event crossing example. Both drawings matched the PicoCalc
+rasterizer. The extracted compiler passed the browser checks in Chromium,
+Firefox and WebKit on Linux. [Run Stars](LOGO-COMPILER.md#run-stars-with-a-viewport)
+
+<details>
+<summary>Original acceptance criteria</summary>
+
 **Prerequisite:** CL10.7 and the unchanged Stars source reaching `WRAP`
 at 11:3. **Deliver:** the C99 single-turtle viewport and boundary-mode
 contract in JavaScript, including switching between WINDOW and WRAP.
@@ -628,6 +641,8 @@ host rejection, cancellation and fresh runs need positioned checks.
 Re-audit all eleven sources. Qualify the unchanged seeded Stars program
 only after it is admitted, including all 250 coloured strokes and 50 pen-up
 moves. Native Safari/mobile and consumer adoption remain separate tasks.
+
+</details>
 
 ### CL10.10 JavaScript startup remainder reporter
 
@@ -722,14 +737,16 @@ EM route requires a measured deficiency in the existing C89 route.
 
 ### Remaining reviewed-source coverage
 
-The source-built compiler with CL10.3–8, CL10.10–11 and CL11.11 was audited on 13 December with
+The source-built compiler with CL10.3–11 and CL11.11 was audited on 14 December with
 `python3 scripts/audit_compiler_examples.py --target c99` and `--target js`.
 The denominator is the eleven unchanged members of the admitted source ZIP.
 This is compile admission, not execution of every admitted program.
 [Earlier audit and validation](qualification/2026-12-13-language-slices.md) ·
 [ABS qualification](qualification/2026-12-13-js-abs.md) ·
 [RANDOM/SIN audit](qualification/2026-12-13-js-random-sin.md#complete-reviewed-source-audit) ·
-[Current REMAINDER audit](qualification/2026-12-13-js-remainder.md#complete-reviewed-source-audit).
+[REMAINDER audit](qualification/2026-12-13-js-remainder.md#complete-reviewed-source-audit) ·
+[WHILE audit](qualification/2026-12-13-js-while.md#complete-source-audit-and-remaining-work) ·
+[WRAP audit](qualification/2026-12-14-js-wrap.md#archive-audit).
 
 | Source | C99 admission / first refusal | JavaScript admission / first refusal |
 | --- | --- | --- |
@@ -740,12 +757,12 @@ This is compile admission, not execution of every admitted program.
 | `pfs` | `MEMBER`, 43:23 — CL11.12 | Same frontend refusal; word `LAST`/`BUTLAST` remain C99-only |
 | `samples/hello` | Admitted | Admitted |
 | `samples/square` | Admitted | Admitted |
-| `samples/stars` | Admitted | `WRAP`, 11:3 — CL10.9 |
+| `samples/stars` | Admitted | Admitted |
 | `samples/webturtle` | Parenthesized `http.element`, 17:7 | Same |
 | `startup` | Admitted | `BEFORE?`, 35:8 — CL10.12 |
 | `tools/migrate` | `DIR?`, 12:10 | Same |
 
-Thus C99 admits 5/11 and JavaScript 3/11 in this selected corpus. Preserve
+Thus C99 admits 5/11 and JavaScript 4/11 in this selected corpus. Preserve
 the remaining named refusals in the compatibility matrix. Before extending
 one, select the required source/helper and host capability, then give it a
 separate acceptance task; do not automatically add networking, filesystem,

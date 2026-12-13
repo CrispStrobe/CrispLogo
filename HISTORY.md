@@ -38,6 +38,21 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 - **Linux SDL2 interpreter (CL06, Linux x86-64).** The extracted seven-file installation drew the four edges of the shipped square and left the pen-up gap clear. The X11 replay typed `blue`, resized the window to 800 × 480, reloaded edited source with F5 during a pending read, and closed an empty `FOREVER` loop with Escape. The SDL-enabled build passed all 86 CTest entries. [PR #74](https://github.com/CrispStrobe/CrispLogo/pull/74) · [Build, controls and replay](docs/LINUX-SDL.md)
 - **Migration path helper (CL08/CL11, rich C99).** The `pathcat` procedure from the reviewed `tools/migrate` source now compiles unchanged. The interpreter and generated executable both print `/hello` and `/sd/hello`. The eleven-source audit still admits five complete programs. The full migration utility reaches `DIR?` on line 12, column 10. [Archive regression](tests/test_compiler.py) · [WORD contract](docs/LOGO-COMPILER.md#language-accepted-by-the-native-pilot)
 
+## 14 December 2026
+
+- **JavaScript WRAP and Stars (CL10.9).** [PR #101](https://github.com/CrispStrobe/CrispLogo/pull/101)
+  adds wrapped movement to standalone JavaScript and browser workers.
+  The unchanged Stars procedure drew 250 strokes with 50 pen-up moves.
+  Both Stars and the crossing fixture matched the interpreter's complete
+  320 × 320 canvas. Four of eleven reviewed programs now compile as JavaScript.
+  [Run Stars](docs/LOGO-COMPILER.md#run-stars-with-a-viewport) ·
+  [Native, browser and toolchain checks](docs/qualification/2026-12-14-js-wrap.md)
+- **Six native desktop targets (CL11.2).** The same revision passed on
+  Linux, macOS and Windows on x86-64 and ARM64. Five consumers each reproduced
+  all four Linux reference files byte for byte. The six hosts passed 99
+  application observations, 44 driver cases and 50 executable ABI checks.
+  [Desktop results and original reports](docs/qualification/2026-12-14-js-wrap.md#desktop-compiler-qualification)
+
 ## 13 December 2026
 
 - **JavaScript WHILE loops (CL10.11) and predicate diagnostics (B128).**

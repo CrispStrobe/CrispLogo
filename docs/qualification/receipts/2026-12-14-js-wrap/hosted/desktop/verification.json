@@ -1,0 +1,291 @@
+{
+  "schema": "crisplogo-desktop-receipt-verification-v1",
+  "source": "aeb1f42923d75b47b72e86b894dbfeec16ba800f",
+  "tree": "42645bf5dda136c0378dc0147045a5530a421569",
+  "workflowRun": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49177146080",
+  "complete": true,
+  "missing": [],
+  "artifacts": [
+    {
+      "name": "desktop-windows-x64-receipts",
+      "id": 16703555135,
+      "bytes": 9685,
+      "sha256": "1a70595c0d479f04eb6ce6ccde1b9ca7193ab538d39f6b6549a5f04e411c299a",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16703555135",
+      "createdAt": "2026-12-13T23:23:07Z"
+    },
+    {
+      "name": "desktop-windows-arm64-receipts",
+      "id": 16702761978,
+      "bytes": 9640,
+      "sha256": "486ff21406c5a11b1a93fb9d1f622f60986a41c1738c7a13014aa53375d0c312",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16702761978",
+      "createdAt": "2026-12-13T23:15:57Z"
+    },
+    {
+      "name": "desktop-macos-arm64-receipts",
+      "id": 16702751488,
+      "bytes": 7261,
+      "sha256": "3e82c8408a7ca0dcd6397b4993799029a184ce002506bf2a248cb7033a18ee3e",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16702751488",
+      "createdAt": "2026-12-13T23:17:13Z"
+    },
+    {
+      "name": "desktop-linux-arm64-receipts",
+      "id": 16702573482,
+      "bytes": 7170,
+      "sha256": "ccbbbd997c16bc50d108f1d07e3487770e33e23171fcc3281b12926b18243da9",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16702573482",
+      "createdAt": "2026-12-13T23:21:03Z"
+    },
+    {
+      "name": "desktop-macos-x86_64-receipts",
+      "id": 16702504306,
+      "bytes": 7279,
+      "sha256": "70e4dc76893e14b36f348c33233c5390db6676092c2aa893a8c7591c6a5c36ba",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16702504306",
+      "createdAt": "2026-12-13T23:18:01Z"
+    },
+    {
+      "name": "desktop-linux-receipts",
+      "id": 16702254491,
+      "bytes": 4085,
+      "sha256": "2778dd935010ec0a2ea633e916d87ece21499752ecf0224f587f513dfe66de55",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16702254491",
+      "createdAt": "2026-12-13T23:14:52Z"
+    },
+    {
+      "name": "desktop-generated-c99",
+      "id": 16702019274,
+      "bytes": 49075,
+      "sha256": "a5624469de3f4cc088f6be7c1804adc48afa06dc14a306160ea5ff0fa9fe67c3",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16702019274",
+      "createdAt": "2026-12-13T23:14:50Z"
+    }
+  ],
+  "generatedManifestSha256": "3bb23a377cbe061b06bce09ce0307534ecc1054eb20f7d1f3fe5269487b3a49c",
+  "referenceC99": {
+    "hello": "d7da73c7703ea8e409d643900a858726d49b422ae806e7dffceea62652d866b3",
+    "parcel": "2220c3bec5106358c999f69c1027dd5c9baa683aa25433fff922d42c4ec1beac",
+    "runtime-error": "1cfcefc2a702dc4a513d21e838f023757bb605198b2b0a8d2053c9c8033b9bd8",
+    "squares": "c8113fa680d1dcc6f2fe86d4dbc1ed293b059a389848816ced7cc780434aa6be"
+  },
+  "applicationCases": [
+    "hello",
+    "runtime-error",
+    "squares",
+    "parcel-balanced",
+    "parcel-live-crlf",
+    "parcel-uneven",
+    "parcel-invalid",
+    "parcel-control-z",
+    "parcel-eof"
+  ],
+  "scope": "Producer C99 bytes hashed directly. Each consumer checked against the producer via transferred and regenerated manifests, application reports and executable hashes. Native executable identities and ABI fields verified from hosted inspection reports. Each live Parcel run includes four prompt and CRLF reply exchanges.",
+  "targets": {
+    "windows-x64": {
+      "job": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49177146080/job/151282328505",
+      "jobConclusion": "success",
+      "os": "10.0.20348",
+      "machine": "AMD64",
+      "kernelRelease": "2022Server",
+      "compiler": "clang version 21.1.5 (https://github.com/llvm/llvm-project.git 8e2cd28cd4ba46613a46467b0c91b1cabead26cd)",
+      "compilerTarget": "x86_64-w64-windows-gnu",
+      "logocSha256": "6a0269b7ffaa345a1a59ab288e3374599b68a001d816bf4f5c23bbcc76fea338",
+      "format": "PE32+",
+      "abiInspections": 9,
+      "driverCases": [
+        "compile",
+        "positioned-error",
+        "same-file",
+        "hard-link",
+        "symbolic-link",
+        "case-only-alias",
+        "locked-replacement",
+        "successful-replacement"
+      ],
+      "regeneratedMatches": 4,
+      "applications": {
+        "transferred": {
+          "manifestSha256": "3bb23a377cbe061b06bce09ce0307534ecc1054eb20f7d1f3fe5269487b3a49c",
+          "passedCases": 9
+        },
+        "native": {
+          "manifestSha256": "fc3c9c4ed5ff0b1ed5c8e882a068ae4d0e5ff95840faeb98a385d3058829ebda",
+          "passedCases": 9
+        }
+      }
+    },
+    "windows-arm64": {
+      "job": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49177146080/job/151282328488",
+      "jobConclusion": "success",
+      "os": "10.0.26200",
+      "machine": "ARM64",
+      "kernelRelease": "11",
+      "compiler": "clang version 21.1.5 (https://github.com/llvm/llvm-project.git 8e2cd28cd4ba46613a46467b0c91b1cabead26cd)",
+      "compilerTarget": "aarch64-w64-windows-gnu",
+      "logocSha256": "ff4e0301cfc9161567a9371587ed9eff5d214571a644575a97829cf3c5767862",
+      "format": "PE32+",
+      "abiInspections": 9,
+      "driverCases": [
+        "compile",
+        "positioned-error",
+        "same-file",
+        "hard-link",
+        "symbolic-link",
+        "case-only-alias",
+        "locked-replacement",
+        "successful-replacement"
+      ],
+      "regeneratedMatches": 4,
+      "applications": {
+        "transferred": {
+          "manifestSha256": "3bb23a377cbe061b06bce09ce0307534ecc1054eb20f7d1f3fe5269487b3a49c",
+          "passedCases": 9
+        },
+        "native": {
+          "manifestSha256": "b0bc2debdd7815a970c8cdb4f8ff729beb04d6879cba08305d6f7ebf164180fe",
+          "passedCases": 9
+        }
+      }
+    },
+    "macos-arm64": {
+      "job": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49177146080/job/151282328495",
+      "jobConclusion": "success",
+      "os": "15.8.3",
+      "machine": "arm64",
+      "kernelRelease": "24.6.0",
+      "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+      "compilerTarget": "arm64-apple-darwin24.6.0",
+      "logocSha256": "063ec0331134115bfd5160e52f5f222f69680d9521a1941d7bda8f5086ec1af7",
+      "format": "Mach-O",
+      "abiInspections": 9,
+      "driverCases": [
+        "compile",
+        "positioned-error",
+        "same-file",
+        "hard-link",
+        "symbolic-link",
+        "failed-write",
+        "successful-replacement"
+      ],
+      "regeneratedMatches": 4,
+      "applications": {
+        "transferred": {
+          "manifestSha256": "3bb23a377cbe061b06bce09ce0307534ecc1054eb20f7d1f3fe5269487b3a49c",
+          "passedCases": 9
+        },
+        "native": {
+          "manifestSha256": "805b67ef3082870507910acffaf6b6e9051fd6144a9278ece28fd1429fb54a21",
+          "passedCases": 9
+        }
+      },
+      "sdk": "15.5",
+      "hardwareArm64": "1",
+      "translated": "0"
+    },
+    "macos-x86_64": {
+      "job": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49177146080/job/151282328529",
+      "jobConclusion": "success",
+      "os": "15.8.3",
+      "machine": "x86_64",
+      "kernelRelease": "24.6.0",
+      "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+      "compilerTarget": "x86_64-apple-darwin24.6.0",
+      "logocSha256": "05bd5342c7273ed49b0666b98b27913b9d9712b57aed6ef3f15bc93bea2b3f1e",
+      "format": "Mach-O",
+      "abiInspections": 9,
+      "driverCases": [
+        "compile",
+        "positioned-error",
+        "same-file",
+        "hard-link",
+        "symbolic-link",
+        "failed-write",
+        "successful-replacement"
+      ],
+      "regeneratedMatches": 4,
+      "applications": {
+        "transferred": {
+          "manifestSha256": "3bb23a377cbe061b06bce09ce0307534ecc1054eb20f7d1f3fe5269487b3a49c",
+          "passedCases": 9
+        },
+        "native": {
+          "manifestSha256": "e376a6075ae977ff69b8aa4a5139928eebfe126207e076cd2d297c92043630c3",
+          "passedCases": 9
+        }
+      },
+      "sdk": "15.5",
+      "hardwareArm64": "unavailable",
+      "translated": "unavailable"
+    },
+    "linux-x86_64": {
+      "job": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49177146080/job/151281178198",
+      "jobConclusion": "success",
+      "os": "Ubuntu 24.04.5 LTS",
+      "machine": "x86_64",
+      "kernelRelease": "7.0.0-1018-aws",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "compilerTarget": "x86_64-pc-linux-gnu",
+      "logocSha256": "0103b0041ccccd55cf47867e2efaa0dda52d771f709bfb9c8ef412b7c1494ea7",
+      "format": "ELF64",
+      "abiInspections": 5,
+      "driverCases": [
+        "compile",
+        "positioned-error",
+        "same-file",
+        "hard-link",
+        "symbolic-link",
+        "failed-write",
+        "successful-replacement"
+      ],
+      "regeneratedMatches": 0,
+      "applications": {
+        "applications": {
+          "manifestSha256": "3bb23a377cbe061b06bce09ce0307534ecc1054eb20f7d1f3fe5269487b3a49c",
+          "passedCases": 9
+        }
+      }
+    },
+    "linux-arm64": {
+      "job": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49177146080/job/151282328483",
+      "jobConclusion": "success",
+      "os": "Ubuntu 24.04.5 LTS",
+      "machine": "aarch64",
+      "kernelRelease": "7.0.0-1020-azure",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "compilerTarget": "aarch64-unknown-linux-gnu",
+      "logocSha256": "9cb83f9505ea555e64be2492a48e391771d60ee5d51055186e1d403e177ffd7c",
+      "format": "ELF64",
+      "abiInspections": 9,
+      "driverCases": [
+        "compile",
+        "positioned-error",
+        "same-file",
+        "hard-link",
+        "symbolic-link",
+        "failed-write",
+        "successful-replacement"
+      ],
+      "regeneratedMatches": 4,
+      "applications": {
+        "transferred": {
+          "manifestSha256": "3bb23a377cbe061b06bce09ce0307534ecc1054eb20f7d1f3fe5269487b3a49c",
+          "passedCases": 9
+        },
+        "native": {
+          "manifestSha256": "51c92ae52deede3b970c7747cb47e883a148cbfcadd6e8384aac4cffd33fb1ad",
+          "passedCases": 9
+        }
+      }
+    }
+  },
+  "totals": {
+    "artifacts": 7,
+    "nativeTargets": 6,
+    "consumerRegenerations": 20,
+    "driverCases": 44,
+    "abiInspections": 50,
+    "applicationCases": 99
+  }
+}
