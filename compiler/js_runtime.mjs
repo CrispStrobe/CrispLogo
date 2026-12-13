@@ -302,6 +302,11 @@ function createRuntime(host, file) {
             // numeric() already converts words to binary32; ABS only clears the sign.
             return Math.abs(numeric(value, spelling));
         },
+        sine(spelling, value) {
+            // Match the native float constant and multiplication before sinf.
+            const radians = f32(numeric(value, spelling) * f32(f32(Math.PI) / 180));
+            return f32(Math.sin(radians));
+        },
         rerandom(spelling, value) {
             const n = numeric(value, spelling);
             if (!Number.isFinite(n)) fail(spelling + " doesn't like " + logoText(value) + " as input");
@@ -320,7 +325,8 @@ function createRuntime(host, file) {
             if (seeded) draw = randomDraw();
             else {
                 if (typeof host.randomU32 !== "function") fail("Random host unavailable");
-                draw = host.randomU32();
+                try { draw = host.randomU32(); }
+                catch { fail("Random host rejected draw"); }
                 if (!Number.isInteger(draw) || draw < 0 || draw > 4294967295)
                     fail("Random host rejected draw");
             }

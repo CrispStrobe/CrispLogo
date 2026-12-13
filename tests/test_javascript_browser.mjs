@@ -39,6 +39,13 @@ const sources = {
   window: await fixture('./fixtures/compiler/stars-window.lgo'),
   palette: await fixture('./fixtures/compiler/stars-palette.lgo'),
   setpos: await fixture('./fixtures/compiler/stars-setpos.lgo'),
+  random: await fixture('./fixtures/compiler/stars-random.lgo'),
+  'random-host': 'print RaNdOm 10\n(rerandom 42)\nprint random 1000\n',
+  'random-failure': 'to probe\n  print RaNdOm 0.5\nend\nprobe\n',
+  'rerandom-failure': 'to probe\n  (ReRaNdOm "blue)\nend\nprobe\n',
+  'startup-sin': await fixture('./fixtures/compiler/startup-sin.lgo'),
+  'startup-sin-angles': await fixture('./fixtures/compiler/startup-sin-angles.lgo'),
+  'sin-failure': 'to probe\n  print SiN [blue]\nend\nprobe\n',
   'startup-int': await fixture('./fixtures/compiler/startup-int.lgo'),
   'int-failure': 'to probe\n  print InT [blue]\nend\nprobe\n',
   'startup-abs': await fixture('./fixtures/compiler/startup-abs.lgo'),
@@ -64,7 +71,7 @@ try {
     assets.set('/' + name + '.mjs', bytes);
   }
   const traceHost = fileURLToPath(new URL('./fixtures/compiler/stars-trace-host.c', import.meta.url));
-  for (const name of ['palette', 'setpos']) {
+  for (const name of ['palette', 'setpos', 'startup-sin-angles']) {
     execFileSync(compiler, ['--target', 'c99', name + '.lgo', '-o', name + '.c'], {cwd: work});
     const binary = join(work, name);
     execFileSync(process.env.CC || 'cc', ['-std=c99', '-DLOGO_NO_MAIN', '-include', name + '.c',
@@ -77,6 +84,15 @@ for (const name of ['js-application', 'js-application-worker']) {
   assets.set('/' + name + '.mjs', await fixture('../compiler/' + name + '.mjs'));
 }
 assets.set('/page.mjs', await fixture('./javascript_browser_page.mjs'));
+assets.set('/fixed-entropy-worker.mjs', `
+import './js-application-worker.mjs';
+crypto.getRandomValues = words => {
+  if (!(words instanceof Uint32Array) || words.length !== 1) throw Error('Expected one uint32 entropy word');
+  words[0] = 0x89abcdef;
+  self.postMessage({type: 'entropy'});
+  return words;
+};
+`);
 const parcelInputs = Object.fromEntries(parcelTranscripts.map(({name, stdin}) => [name, stdin]));
 assets.set('/parcel-inputs.mjs', 'export default ' + JSON.stringify(parcelInputs));
 assets.set('/', '<!doctype html><meta charset="utf-8"><body><script>globalThis.inlineScriptRan=true</script>' +
@@ -111,6 +127,35 @@ try {
   assert.deepEqual(result.computedLists, {status: 0, text: await fixture('./fixtures/compiler/computed-lists.stdout')});
   assert.deepEqual(result.startupInt, {status: 0, text: await fixture('./fixtures/compiler/startup-int.stdout')});
   assert.deepEqual(result.startupAbs, {status: 0, text: await fixture('./fixtures/compiler/startup-abs.stdout')});
+  assert.deepEqual(result.startupSin, {status: 0, text: await fixture('./fixtures/compiler/startup-sin.stdout')});
+  assert.equal(result.startupSinAngles.status, 0);
+  const sinNative = turtleTraces['startup-sin-angles'];
+  assert.equal(sinNative.length, 453);
+  assert.equal(result.startupSinAngles.events.length, sinNative.length);
+  const sinTolerance = 2 ** -24;
+  let sinMaximumDelta = 0;
+  for (let i = 0; i < sinNative.length; i++) {
+    const actual = result.startupSinAngles.events[i], expected = sinNative[i];
+    assert.deepEqual(Object.keys(actual).sort(), Object.keys(expected).sort());
+    for (const [field, value] of Object.entries(expected)) {
+      if (['x1', 'y1', 'x2', 'y2', 'heading'].includes(field)) {
+        const delta = Math.abs(actual[field] - Math.fround(value));
+        assert.ok(delta <= sinTolerance, `SIN event ${i} ${field}: ${delta} > ${sinTolerance}`);
+        sinMaximumDelta = Math.max(sinMaximumDelta, delta);
+      } else assert.equal(actual[field], value);
+    }
+  }
+  const randomExpected = await fixture('./fixtures/compiler/stars-random.stdout');
+  assert.deepEqual(result.random, {status: 0, text: randomExpected});
+  assert.deepEqual(result.randomReplays, Array.from({length: 2}, () =>
+    ({status: 0, text: randomExpected, draws: 0, diagnostics: []})));
+  assert.deepEqual(result.randomHost, [0x89abcdef, 0x12345678, 0xffffffff].map(word =>
+    ({status: 0, text: (word % 10) + '\n' + (0xc2f57bd6 % 1000) + '\n', draws: 1, diagnostics: []})));
+  assert.deepEqual(result.randomHostFailures, ['unavailable', 'rejected draw', 'rejected draw'].map((reason, i) =>
+    ({status: 1, text: '', draws: i === 0 ? 0 : 1, diagnostics: [
+      {file: 'random-host.lgo', line: 1, column: 7, message: 'Random host ' + reason}
+    ]})));
+  assert.deepEqual(result.randomWorker, result.randomHost[0]);
   assert.deepEqual(result.palette, {status: 0, events: turtleTraces.palette});
   assert.deepEqual(result.setpos, {status: 0, events: turtleTraces.setpos});
   assert.deepEqual(result.setpos.events.filter(event => event.kind === 'line').map(event =>
@@ -122,6 +167,9 @@ try {
   for (const [name, column, message] of [
     ['int', 9, "InT doesn't like [blue] as input in probe"],
     ['abs', 9, "AbS doesn't like [blue] as input in probe"],
+    ['sin', 9, "SiN doesn't like [blue] as input in probe"],
+    ['random', 9, "RaNdOm doesn't like 0.5 as input in probe"],
+    ['rerandom', 4, "ReRaNdOm doesn't like blue as input in probe"],
     ['background', 3, "SeTbG doesn't like 255 as input in probe"],
     ['pen', 3, "SeTpC doesn't like 65536 as input in probe"],
     ['setpos', 3, "SeTpOs doesn't like [blue 2] as input in probe"],
@@ -176,11 +224,16 @@ try {
       parcel: Object.keys(result.parcel)},
     predicates: result.predicates.text, item: result.item.text, itemDiagnostic: result.itemDiagnostics[0],
     computedLists: result.computedLists.text, startupInt: result.startupInt.text, startupAbs: result.startupAbs.text,
+    startupSin: result.startupSin.text, sine: {angles: 226, events: sinNative.length,
+      maximumDelta: sinMaximumDelta, tolerance: sinTolerance,
+      nativeTraceSHA256: createHash('sha256').update(JSON.stringify(sinNative)).digest('hex')},
+    random: result.random.text, randomHost: result.randomHost, randomWorker: result.randomWorker,
+    randomHostFailures: result.randomHostFailures,
     paletteEvents: result.palette.events, setposEvents: result.setpos.events,
     languageFailures: result.languageFailures,
     console: expected.text, diagnostic: result.diagnostics[0], turtleEvents: events.length, segments: lines.length,
     stopped: result.stopped, staleDeliveries: 3, sameModuleDrawingReplays: 2,
-    sameModulePaletteReplays: 2, sameModuleSetposReplays: 2};
+    sameModulePaletteReplays: 2, sameModuleSetposReplays: 2, sameModuleRandomReplays: 2};
   if (values.report) await writeFile(values.report, JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report));
 } finally {

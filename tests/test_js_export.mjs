@@ -518,6 +518,10 @@ test('host entropy, seeded transitions and fresh runs preserve the C99 contract'
       file: 'program.lgo', line: 1, column: 7, message: 'Random host rejected draw',
     }]});
   }
+  const thrown = observe(runLogo, {randomU32() { throw new Error('device refused'); }});
+  assert.deepEqual(thrown, {status: 1, output: '', events: [], diagnostics: [{
+    file: 'program.lgo', line: 1, column: 7, message: 'Random host rejected draw',
+  }]});
   assert.equal(observe(runLogo, {randomU32: () => 0x89abcdef}).output, expected);
 });
 
@@ -588,6 +592,32 @@ test('parenthesized random inputs retain the shared staging bound and release co
   }]});
 });
 
+test('RANDOM reads numeric words and resets seeded state after a failed run', async t => {
+  const inputs = ['42.875', '01000', '-1.9', '65521', '4294967295', '1.99',
+    '-4294967296', '2147483520', '1e30', '10', '2147483648', '97'];
+  const source = 'repeat 6 [(rerandom readword) print random readword]\n';
+  const input = inputs.join('\n');
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'program.lgo'), source);
+  const interpreted = processResult(oracle, ['program.lgo'], {cwd, input});
+  const native = c99Console(t, source, input);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', interpreted.stdout]);
+  assert.deepEqual([interpreted.status, interpreted.stderr], [0, '']);
+  const run = observe(await application(t, source), {readByte: byteReader(Buffer.from(input))});
+  assert.deepEqual([run.status, run.diagnostics, run.output], [0, [], native.stdout]);
+
+  const failureSource = 'print random 10\n(rerandom 42)\nprint random 0\n';
+  const failed = await application(t, failureSource);
+  for (const draw of [7, 3]) {
+    let calls = 0;
+    const result = observe(failed, {randomU32() { calls++; return draw; }});
+    assert.deepEqual(result, {status: 1, output: draw + '\n', events: [], diagnostics: [{
+      file: 'program.lgo', line: 3, column: 7, message: "random doesn't like 0 as input",
+    }]});
+    assert.equal(calls, 1);
+  }
+});
+
 test('every relocated JavaScript runtime carries the translated PCG implementation notice', t => {
   const cwd = workspace(t);
   for (const source of ['print "hello\n', 'rerandom\nprint random 10\n']) {
@@ -600,7 +630,124 @@ test('every relocated JavaScript runtime carries the translated PCG implementati
   }
 });
 
-test('reviewed example archive advances startup beyond ABS and Stars beyond SETPOS', () => {
+test('startup SIN matches the native chord expression, nonfinite results and input effects', async t => {
+  const source = fixture('tests/fixtures/compiler/startup-sin.lgo');
+  const expected = fixture('tests/fixtures/compiler/startup-sin.stdout');
+  await compareConsole(t, source, expected);
+  const native = c99Console(t, source);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+});
+
+test('SIN preserves degree conversion across quadrant, large and binary32 boundary angles', async t => {
+  const source = fixture('tests/fixtures/compiler/startup-sin-angles.lgo');
+  const native = c99TurtleTrace(t, source);
+  const runLogo = await application(t, source);
+  // One ULP at the largest magnitudes below one; compare raw f32 distances
+  // before PRINT's six-significant-digit spelling can conceal math differences.
+  const tolerance = 2 ** -24;
+  let maximumDelta = 0;
+  assert.equal(native.length, 1 + 2 * 226);
+  for (let replay = 0; replay < 2; replay++) {
+    const run = observe(runLogo);
+    assert.deepEqual([run.status, run.diagnostics, run.output], [0, [], '']);
+    assert.equal(run.events.length, native.length);
+    run.events.forEach((event, i) => {
+      const expected = native[i];
+      for (const field of Object.keys(expected)) {
+        if (['x1', 'y1', 'x2', 'y2', 'heading'].includes(field)) {
+          const delta = Math.abs(event[field] - expected[field]);
+          maximumDelta = Math.max(maximumDelta, delta);
+          assert.ok(delta <= tolerance, 'SIN event ' + i + ' ' + field + ': ' +
+            event[field] + ' differs from native ' + expected[field]);
+        } else {
+          assert.equal(event[field], expected[field], 'SIN event ' + i + ' ' + field);
+        }
+      }
+    });
+  }
+  t.diagnostic('SIN raw C99 comparison: 226 angles, two runs, maximum absolute delta ' +
+    maximumDelta + ', tolerance ' + tolerance);
+});
+
+test('SIN runtime numeric words agree with interpreter and C99 after binary32 rounding', async t => {
+  const inputs = ['-3.75', '0', '-0', '30', '90', '180', '270', '360', '-720',
+    '89.9999999', '90.000004', '16777217', '-2147483649',
+    '3.40282347e38', '-1e35', '1n45'];
+  const source = 'repeat ' + inputs.length + ' [print sin readword]\n';
+  const input = inputs.join('\n');
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'program.lgo'), source);
+  const interpreted = processResult(oracle, ['program.lgo'], {cwd, input});
+  const native = c99Console(t, source, input);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', interpreted.stdout]);
+  assert.deepEqual([interpreted.status, interpreted.stderr], [0, '']);
+  const run = observe(await application(t, source), {readByte: byteReader(Buffer.from(input))});
+  assert.deepEqual([run.status, run.diagnostics], [0, []]);
+  const actual = run.output.trimEnd().split('\n');
+  const expected = interpreted.stdout.trimEnd().split('\n');
+  assert.equal(actual.length, inputs.length);
+  assert.equal(expected.length, inputs.length);
+  let maximumDelta = 0;
+  for (let i = 0; i < inputs.length; i++) {
+    const number = word => Number(word.replace('n', 'e-'));
+    const delta = Math.abs(number(actual[i]) - number(expected[i]));
+    maximumDelta = Math.max(maximumDelta, delta);
+    // PRINT exposes six significant digits; raw binary32 has the stricter
+    // 2^-24 native oracle check above, independently of this spelling bound.
+    assert.ok(delta <= 0.000001, inputs[i] + ': ' + actual[i] + ' != ' + expected[i]);
+  }
+  t.diagnostic('SIN numeric-word console comparison: maximum absolute delta ' + maximumDelta);
+});
+
+test('SIN keeps negative zero through raw turtle distance evaluation', async t => {
+  const source = 'pu setpos [-0 -0] fd sin -0\n';
+  const expected = c99TurtleTrace(t, source);
+  const run = observe(await application(t, source));
+  assert.deepEqual([run.status, run.diagnostics], [0, []]);
+  assert.deepEqual(run.events, expected);
+  assert.ok(Object.is(expected.at(-1).y2, -0), 'native SIN(-0) preserves its sign');
+  assert.ok(Object.is(run.events.at(-1).y2, -0), 'JavaScript SIN(-0) preserves its sign');
+});
+
+test('SIN invalid inputs keep their authored location after one effectful reporter call', async t => {
+  for (const input of ['"hello', '"inf', '"nan', '"', '[]', ':unset']) {
+    const source = 'to seen :x\n  print "seen\n  output :x\nend\n' +
+      'to probe\n  local "unset\n  print sum sin seen 30 SiN seen ' + input +
+      '\nend\nprobe\n';
+    const column = source.split('\n')[6].indexOf('SiN') + 1;
+    const interpreted = processResult(oracle, ['--batch'], {input: source});
+    const native = c99Console(t, source);
+    assert.deepEqual([native.status, native.stdout], [1, 'seen\nseen\n']);
+    const prefix = 'program.lgo:7:' + column + ': ';
+    assert.ok(native.stderr.startsWith(prefix), native.stderr);
+    const message = native.stderr.slice(prefix.length).trimEnd();
+    assert.match(message, /^SiN doesn't like .* as input in probe$/);
+    assert.deepEqual([interpreted.status, interpreted.stdout, interpreted.stderr],
+      [1, 'seen\nseen\n', '<stdin>:9: ' + message + '\n']);
+    assert.deepEqual(observe(await application(t, source)), {status: 1, output: 'seen\nseen\n', events: [],
+      diagnostics: [{file: 'program.lgo', line: 7, column, message}]});
+  }
+});
+
+test('parenthesized SIN shares the interpreter staging limit and releases completed inputs', async t => {
+  const nested = (count, expression) => '(sin '.repeat(count) + expression + ')'.repeat(count);
+  const source = depth => 'to inside\n  output ' + nested(depth, '0') + '\nend\n' +
+    'to outside\n  print ' + nested(4, 'inside') + '\nend\nrepeat 2 [outside]\n';
+  await compareConsole(t, source(4), '0\n0\n');
+  const native = c99Console(t, source(4));
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', '0\n0\n']);
+  const overflowing = source(5);
+  const interpreted = processResult(oracle, ['--batch'], {input: overflowing});
+  assert.equal(interpreted.status, 1);
+  assert.match(interpreted.stderr, /Too many nested operations in inside/);
+  const run = observe(await application(t, overflowing));
+  assert.deepEqual(run, {status: 1, output: '', events: [], diagnostics: [{
+    file: 'program.lgo', line: 2, column: overflowing.split('\n')[1].lastIndexOf('sin ') + 1,
+    message: 'Too many nested operations in inside',
+  }]});
+});
+
+test('reviewed example archive advances startup beyond SIN and Stars beyond RANDOM', () => {
   const result = processResult('python3', [join(root, 'scripts/audit_compiler_examples.py'),
     '--compiler', compiler, '--target', 'js'], {cwd: root, timeout: 60000});
   assert.equal(result.status, 0, result.stderr);
@@ -608,12 +755,12 @@ test('reviewed example archive advances startup beyond ABS and Stars beyond SETP
   assert.equal(rows.length, 11);
   const startup = rows.find(row => row.source === 'startup');
   // A later reporter slice may change this refusal or admit startup, but
-  // must never regress to rejecting the now-supported ABS reporter.
+  // must never regress to rejecting the now-supported ABS or SIN reporters.
   assert.ok(startup && (startup.admitted ||
-    !startup.diagnostic.includes('abs is outside the JavaScript profile')), result.stdout);
+    !/\b(abs|sin) is outside the JavaScript profile/.test(startup.diagnostic)), result.stdout);
   const stars = rows.find(row => row.source === 'samples/stars');
   assert.ok(stars && (stars.admitted ||
-    !stars.diagnostic.includes('setpos is outside the JavaScript profile')), result.stdout);
+    !/\b(setpos|random|rerandom) is outside the JavaScript profile/.test(stars.diagnostic)), result.stdout);
   console.log('Reviewed JavaScript archive audit:\n' + result.stdout);
 });
 

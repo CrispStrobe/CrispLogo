@@ -5,7 +5,25 @@ import {copyFile, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {test} from 'node:test';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+
+// Recover the native binary32 values printed with %.9g before measuring error.
+const sinTolerance = 2 ** -24;
+function compareSinTrace(actual, expected) {
+    assert.equal(actual.length, expected.length);
+    let maximumDelta = 0;
+    for (let i = 0; i < expected.length; i++) {
+        assert.deepEqual(Object.keys(actual[i]).sort(), Object.keys(expected[i]).sort());
+        for (const [field, value] of Object.entries(expected[i])) {
+            if (['x1', 'y1', 'x2', 'y2', 'heading'].includes(field)) {
+                const delta = Math.abs(actual[i][field] - Math.fround(value));
+                assert.ok(delta <= sinTolerance, `SIN event ${i} ${field}: ${delta} > ${sinTolerance}`);
+                maximumDelta = Math.max(maximumDelta, delta);
+            } else assert.equal(actual[i][field], value);
+        }
+    }
+    return maximumDelta;
+}
 
 const wasmDir = resolve(process.env.LOGOC_WASM_DIR ?? 'build-logoc-wasm');
 const nativeCompiler = resolve(process.env.LOGOC_NATIVE ?? 'build-host/logoc');
@@ -18,6 +36,9 @@ for (const [profile, filename, fixture] of [
     ['js', 'parcel.lgo', '../logo/games/parcel'],
     ['js', 'stars-palette.lgo', 'fixtures/compiler/stars-palette.lgo'],
     ['js', 'stars-setpos.lgo', 'fixtures/compiler/stars-setpos.lgo'],
+    ['js', 'stars-random.lgo', 'fixtures/compiler/stars-random.lgo'],
+    ['js', 'startup-sin.lgo', 'fixtures/compiler/startup-sin.lgo'],
+    ['js', 'startup-sin-angles.lgo', 'fixtures/compiler/startup-sin-angles.lgo'],
     ['js', 'startup-int.lgo', 'fixtures/compiler/startup-int.lgo'],
     ['js', 'startup-abs.lgo', 'fixtures/compiler/startup-abs.lgo']
 ]) {
@@ -30,17 +51,34 @@ for (const [profile, filename, fixture] of [
         execFileSync(nativeCompiler, ['--target', profile, filename, '-o', output], {cwd: work});
         const generated = await compileLogo(await readFile(source, 'utf8'), {profile, filename});
         assert.equal(generated, await readFile(join(work, output), 'utf8'));
-        if (['startup-int.lgo', 'startup-abs.lgo', 'stars-palette.lgo', 'stars-setpos.lgo'].includes(filename)) {
+        if (['startup-int.lgo', 'startup-abs.lgo', 'startup-sin.lgo', 'startup-sin-angles.lgo',
+            'stars-palette.lgo', 'stars-setpos.lgo', 'stars-random.lgo'].includes(filename)) {
+            let sinEvents;
+            if (filename === 'startup-sin-angles.lgo') {
+                execFileSync(nativeCompiler, ['--target', 'c99', filename, '-o', 'oracle.c'], {cwd: work});
+                const traceHost = fileURLToPath(new URL('fixtures/compiler/stars-trace-host.c', import.meta.url));
+                const binary = join(work, 'oracle');
+                execFileSync(process.env.CC || 'cc', ['-std=c99', '-DLOGO_NO_MAIN', '-include', 'oracle.c',
+                    traceHost, '-lm', '-o', binary], {cwd: work});
+                sinEvents = execFileSync(binary, ['full-trace'], {cwd: work, encoding: 'utf8'})
+                    .trimEnd().split('\n').map(line => JSON.parse(line));
+                assert.equal(sinEvents.length, 453);
+            }
             await writeFile(join(work, 'packaged.mjs'), generated);
             const {runLogo} = await import(pathToFileURL(join(work, 'packaged.mjs')));
             for (let replay = 0; replay < 2; replay++) {
                 let stdout = '';
                 const events = [], diagnostics = [];
                 const status = runLogo({write: text => { stdout += text; },
+                    randomU32: () => assert.fail('Seeded RANDOM requested host entropy'),
                     turtle: event => events.push(event), diagnostic: event => diagnostics.push(event)});
                 assert.equal(status, 0);
                 assert.deepEqual(diagnostics, []);
-                if (filename.startsWith('startup-')) {
+                if (filename === 'startup-sin-angles.lgo') {
+                    assert.equal(stdout, '');
+                    console.log(JSON.stringify({fixture: filename, replay, events: events.length,
+                        maximumDelta: compareSinTrace(events, sinEvents), tolerance: sinTolerance}));
+                } else if (filename.startsWith('startup-') || filename === 'stars-random.lgo') {
                     assert.equal(stdout, await readFile(new URL('fixtures/compiler/' + filename.replace('.lgo', '.stdout'), import.meta.url), 'utf8'));
                     assert.deepEqual(events, []);
                 } else if (filename === 'stars-setpos.lgo') {
@@ -67,6 +105,9 @@ test('packaged JavaScript preserves numeric, palette and SETPOS runtime diagnost
     for (const [name, instruction, column, message] of [
         ['int', 'print InT [blue]', 9, "InT doesn't like [blue] as input in probe"],
         ['abs', 'print AbS [blue]', 9, "AbS doesn't like [blue] as input in probe"],
+        ['sin', 'print SiN [blue]', 9, "SiN doesn't like [blue] as input in probe"],
+        ['random', 'print RaNdOm 0.5', 9, "RaNdOm doesn't like 0.5 as input in probe"],
+        ['rerandom', '(ReRaNdOm "blue)', 4, "ReRaNdOm doesn't like blue as input in probe"],
         ['setpos', 'SeTpOs [blue 2]', 3, "SeTpOs doesn't like [blue 2] as input in probe"],
         ['setpos-short', 'setpos [1]', 3, "Too few items in [1] in probe"],
         ['setpos-bounds', 'setpos [1e99 0]', 3, "Turtle out of bounds in probe"],
@@ -88,6 +129,38 @@ test('packaged JavaScript preserves numeric, palette and SETPOS runtime diagnost
             assert.deepEqual(events, []);
             assert.deepEqual(diagnostics, [{file: filename, line: 2, column, message}]);
         }
+    }
+});
+
+
+test('packaged RANDOM restores host entropy and reports host refusal at the authored call', async t => {
+    const work = await mkdtemp(join(tmpdir(), 'logo-packaged-random-'));
+    t.after(() => rm(work, {recursive: true, force: true}));
+    const filename = 'random-host.lgo';
+    const source = 'print RaNdOm 10\n(rerandom 42)\nprint random 1000\n';
+    await writeFile(join(work, 'random.mjs'), await compileLogo(source, {profile: 'js', filename}));
+    const {runLogo} = await import(pathToFileURL(join(work, 'random.mjs')));
+    const observe = randomU32 => {
+        let text = '', draws = 0;
+        const diagnostics = [];
+        const status = runLogo({write: part => { text += part; },
+            randomU32: randomU32 && (() => { draws++; return randomU32(); }),
+            diagnostic: event => diagnostics.push(event)});
+        return {status, text, draws, diagnostics};
+    };
+    assert.deepEqual(observe(undefined), {status: 1, text: '', draws: 0,
+        diagnostics: [{file: filename, line: 1, column: 7, message: 'Random host unavailable'}]});
+    for (const invalid of [false, -1, 1.5, 4294967296, NaN, Infinity, '1', 1n, Promise.resolve(1)]) {
+        assert.deepEqual(observe(() => invalid), {status: 1, text: '', draws: 1,
+            diagnostics: [{file: filename, line: 1, column: 7, message: 'Random host rejected draw'}]});
+    }
+    assert.deepEqual(observe(() => { throw new Error('Entropy provider unavailable'); }),
+        {status: 1, text: '', draws: 1, diagnostics: [
+            {file: filename, line: 1, column: 7, message: 'Random host rejected draw'}
+        ]});
+    for (const word of [0x89abcdef, 0x12345678, 0xffffffff]) {
+        assert.deepEqual(observe(() => word), {status: 0,
+            text: (word % 10) + '\n' + (0xc2f57bd6 % 1000) + '\n', draws: 1, diagnostics: []});
     }
 });
 

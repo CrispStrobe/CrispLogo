@@ -112,6 +112,10 @@ def edit_and_download(browser, origin, work, compiler, oracle, ceildiv_fixture, 
                  fixture.with_name("startup-int.stdout").read_text(encoding="utf-8")),
                 ("startup-abs", fixture.with_name("startup-abs.lgo").read_text(encoding="utf-8"), "",
                  fixture.with_name("startup-abs.stdout").read_text(encoding="utf-8")),
+                ("startup-sin", fixture.with_name("startup-sin.lgo").read_text(encoding="utf-8"), "",
+                 fixture.with_name("startup-sin.stdout").read_text(encoding="utf-8")),
+                ("stars-random", fixture.with_name("stars-random.lgo").read_text(encoding="utf-8"), "",
+                 fixture.with_name("stars-random.stdout").read_text(encoding="utf-8")),
                 ("parcel", parcel, balanced["stdin"], balanced["stdout"]),
                 ("procedure", changed_body, "", "26\n"))
     if ceildiv_fixture:

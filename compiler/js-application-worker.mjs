@@ -3,8 +3,10 @@ self.onmessage = async ({data: {url, stdin}}) => {
     try {
         const {runLogo} = await import(url);
         let offset = 0;
+        const entropy = new Uint32Array(1);
         const status = runLogo({
             readByte: () => offset < stdin.length ? stdin[offset++] : -1,
+            randomU32: () => { crypto.getRandomValues(entropy); return entropy[0]; },
             write: value => self.postMessage({type: 'write', value}),
             diagnostic: value => self.postMessage({type: 'diagnostic', value}),
             turtle: value => self.postMessage({type: 'turtle', value})
