@@ -145,6 +145,7 @@ static bool statements(Emitter *e, int id, bool outer)
                 e->names[binding] = n->text;
             }
             line(e, "v%d = t%d;\n", binding, n->first);
+            line(e, "(void)v%d;\n", binding);
             break;
         }
         case LC_CALL:
@@ -254,6 +255,7 @@ bool lc_emit_mcs51(FILE *out, const LcProgram *program, const char *filename, FI
         e.bound = proc->arity;
         for (int j = 0; j < proc->arity; ++j) e.names[j] = proc->params[j];
         signature(&e, i, false);
+        for (int j = 0; j < proc->arity; ++j) line(&e, "(void)v%d;\n", j);
         if (!statements(&e, proc->body, true)) return false;
         fputs("}\n", out);
     }

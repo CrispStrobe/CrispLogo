@@ -41,6 +41,9 @@ to C functions. Build the compiler with `LOGO_ENABLE_CIRCUIT=ON` to use
 CrispLib's named GPIO and motor functions. The [CrispLib STC89 build and
 replay](https://github.com/CrispStrobe/CrispLib/blob/main/docs/stc89-circuit.md)
 links that C with SDCC and the board's Port 1, timer, and serial provider.
+That build uses `--stack-auto` for the generated functions and their providers.
+Keep that calling convention when building them separately. Procedure calls
+use the target's stack; this profile does not emit a recursion-depth guard.
 
 Use integer literals and values from −32767 through 32767. Declare a
 variable with `LOCALMAKE` at the outer level of the procedure or main

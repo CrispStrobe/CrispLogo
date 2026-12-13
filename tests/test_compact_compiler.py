@@ -230,6 +230,28 @@ show.result first.input second.input
                 self.assertIn(diagnostic, result.stderr)
                 self.assertEqual(self.generated.read_bytes(), b"saved\n")
 
+    def test_mcs51_unused_bindings_preserve_initializer_effects(self):
+        source = '''to initial.value
+  print "initializer
+  output 7
+end
+to consume :unused
+  localmake "ignored initial.value
+  make "ignored 9
+  print "done
+end
+consume 1
+localmake "unused 2
+'''
+        self.source.write_text(source, encoding="ascii")
+        emitted = execute([COMPILER, "--target", "mcs51", self.source, "-o", self.generated], self.cwd)
+        self.assertEqual(emitted.returncode, 0, emitted.stderr)
+        built = execute([CC, "-std=c99", "-pedantic-errors", "-Wall", "-Wextra", "-Werror",
+                         self.generated, "-o", self.executable], self.cwd)
+        self.assertEqual(built.returncode, 0, built.stderr)
+        run = execute([self.executable], self.cwd)
+        self.assertEqual((run.returncode, run.stdout, run.stderr), (0, b"initializer\ndone\n", b""))
+
     def test_invalid_and_missing_target_arguments(self):
         self.source.write_text('print 7\n', encoding="ascii")
         self.generated.write_bytes(b"saved\n")
