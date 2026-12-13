@@ -1,0 +1,71 @@
+{
+  "schema": "crisplogo-js-random-sin-local-webkit-v1",
+  "observedAt": "2026-12-13T20:17:26.735783+00:00",
+  "status": "passed",
+  "scope": "Actual Linux WebKit application replay using native-generated JavaScript modules; no Wasm compiler, relocated compiler package or native Safari qualification claim.",
+  "source": {
+    "implementationRevision": "270e74b44bc59d5e6108818ee74d730b53eeb333",
+    "implementationTree": "763bac33850ddbb4b99faa26aa85483721876c75",
+    "checkoutRevision": "fd46036c59ebbc4434aa24b5a31632ed12cab6e0",
+    "unchangedPathsFromImplementation": [
+      "compiler",
+      "tests",
+      "CMakeLists.txt"
+    ],
+    "compiler": {
+      "bytes": 728824,
+      "sha256": "42f7b41b6015afed55588200a93c5db3d0b0f69081240d2e808f2d165e5ad623"
+    }
+  },
+  "command": {
+    "cwd": "/home/agent/crisplogo-b3ee25ea57f8",
+    "env": {
+      "TMPDIR": "/home/agent/crisplogo-b3ee25ea57f8-tmp",
+      "PLAYWRIGHT_BROWSERS_PATH": "/tmp/crispbasic-qualification/browsers",
+      "PLAYWRIGHT_MODULE": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs"
+    },
+    "argv": [
+      "node",
+      "tests/test_javascript_browser.mjs",
+      "--engine",
+      "webkit",
+      "--compiler",
+      "build-host/logoc",
+      "--report",
+      "/home/agent/crisplogo-b3ee25ea57f8-tmp/javascript-webkit-local.json"
+    ]
+  },
+  "browser": {
+    "engine": "webkit",
+    "version": "26.5",
+    "playwright": "1.62.1",
+    "revision": "2336",
+    "executables": {
+      "pw_run.sh": {
+        "bytes": 3049,
+        "sha256": "a85baad3d8c07173ac387a59b41500c382b21ed692afe0964d29aac247ccc63b"
+      },
+      "minibrowser-wpe/bin/MiniBrowser": {
+        "bytes": 2263728,
+        "sha256": "deee549ad18d8ee5c4a44d78f846bd62fe90959b3e115f0cd33d681897db592e"
+      },
+      "minibrowser-wpe/lib/libWPEWebKit-2.0.so.1.10.2": {
+        "bytes": 136767976,
+        "sha256": "31eb11a3b17ee8de03b824d609edb0c1802f07a474423dd578d49abbcefa429f"
+      }
+    }
+  },
+  "report": {
+    "file": "javascript-webkit-local.json",
+    "bytes": 17480,
+    "sha256": "8b7114f2c6b98f27040e6c2a6ee08a6b97b0c98825109732c2731ed7b8b26045"
+  },
+  "sine": {
+    "angles": 226,
+    "events": 453,
+    "maximumDelta": 2.9802322387695312e-08,
+    "tolerance": 5.960464477539063e-08,
+    "nativeTraceSHA256": "f9b1242ed7f08136121d52acdfb7dc1daf617365fb4eb815ef3abcbd34686f5a"
+  },
+  "chromiumComparison": "All original report observations and module hashes are equal except engine and version."
+}

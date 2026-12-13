@@ -1,0 +1,66 @@
+{
+  "browser": "151.0.7922.34",
+  "exports": {
+    "original": {
+      "sha256": "9ed3d8272938c085ad98c7044bad8923172a682d2cf1891633f1ecaff7d3f563",
+      "stdin": "",
+      "stdout": "42\n"
+    },
+    "literal": {
+      "sha256": "34ee5d98805eb6c0e9fb0760c91e94be967ff2ff6b8b1ae8c24032b148222bb4",
+      "stdin": "",
+      "stdout": "48\n"
+    },
+    "computed-lists": {
+      "sha256": "3ef514ebaf040bb2b8f5425073a268b72e37ed7b87f872a93c8108daf95a88d4",
+      "stdin": "",
+      "stdout": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n"
+    },
+    "startup-int": {
+      "sha256": "f1b1cc5f8e903f13f4b196aafea79d4a9f1119d2eb4ae382d2ff45bafedf6d7f",
+      "stdin": "",
+      "stdout": "3\n3\n-3\n0\n0\n7\n2\ntrue\ntrue\n0\n0\n3.75\n-2.25\n1\ninf\n-inf\nnan\n"
+    },
+    "startup-abs": {
+      "sha256": "64f94baea1f7a57dfcb2d4f01f6d9dd071464b29ea6fad47b69154fc0e23ecb7",
+      "stdin": "",
+      "stdout": "3\n3.75\n3.75\n0.5\n7.5\ntrue\ntrue\n0\n3.75\n-2.25\n6\ninf\ninf\nnan\n"
+    },
+    "startup-sin": {
+      "sha256": "4d5aa8ac4d34ed214e5b90aa2d1db07bf9ef18bd46fe36ca7faa309faf82a5e3",
+      "stdin": "",
+      "stdout": "24\n0\n1\n-1\n0.5\n0\ntrue\ntrue\n30\n-90\n-0.5\nnan\nnan\nnan\n"
+    },
+    "stars-random": {
+      "sha256": "7cb379e9395822717fc593d02dd4ce8e441ae031b7f7d77c3ba8d5c219ee689c",
+      "stdin": "",
+      "stdout": "-234 89\n-165 -45\n422\n73\n854\n488\n306\n736\n809\n790\n"
+    },
+    "parcel": {
+      "sha256": "4830042f8597d3e5c540415057c15077a2e69175a4fdd0c3f74b9f695b5b67cf",
+      "stdin": "bLuE\ngold\ngold\nBLUE\n",
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n"
+    },
+    "procedure": {
+      "sha256": "2d1579997f085947ef397db1960c282aa998e4c88e85e78d2da9864cdcb4e9e3",
+      "stdin": "",
+      "stdout": "26\n"
+    },
+    "ceildiv": {
+      "sha256": "d9111ba36fb2a33bc1083d1c2df8d55456097288bb14ee98516f71f2cd3374ce",
+      "stdin": "",
+      "stdout": "256\n16\n"
+    },
+    "bcd_decode": {
+      "sha256": "442d4df7d344971be9d461e81c64ba72b1224dc6e5b10c4b33fae5e88024489f",
+      "stdin": "",
+      "stdout": "1439\n"
+    }
+  },
+  "diagnostic": "lesson.lgo:2:3: unsupported or unknown procedure (unknown.operation)",
+  "retainedAfterFailedEdit": true,
+  "compilerWasmRequests": 12,
+  "offlineLoadsPerExport": 2,
+  "offlineNetworkRequests": 0,
+  "rejectedConnectivityProbes": 11
+}

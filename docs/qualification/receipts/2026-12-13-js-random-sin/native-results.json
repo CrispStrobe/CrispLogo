@@ -1,0 +1,133 @@
+{
+  "schema": "crisplogo-js-random-sin-native-v1",
+  "kind": "Completed local native execution, original Chromium application report and archive audits",
+  "observedAt": "2026-12-13T19:48:27.043557+00:00",
+  "source": {
+    "revision": "f2e17f357bea63063c9f949536ffe2b71adddef0",
+    "tree": "763bac33850ddbb4b99faa26aa85483721876c75",
+    "implementationRevision": "3a7c1fd494e662c6f0808a7ad8b8c1af011515a4",
+    "testFollowup": "f2e17f357bea63063c9f949536ffe2b71adddef0 changes only the empty-word test delimiter",
+    "equivalentRemoteRevision": "270e74b44bc59d5e6108818ee74d730b53eeb333",
+    "remoteTree": "763bac33850ddbb4b99faa26aa85483721876c75",
+    "equivalence": "The local tested f2e17f3 and GitHub-created 270e74b commits have exactly the same tree. The latter was published through the connected GitHub API after executor credentials were lost in environment recovery."
+  },
+  "host": {
+    "system": "Linux 6.18.64 x86_64",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "node": "v24.24.0",
+    "python": "Python 3.12.16"
+  },
+  "build": {
+    "generator": "Unix Makefiles",
+    "host": "cmake --preset host -G \"Unix Makefiles\" -DLOGO_ENABLE_CIRCUIT=ON",
+    "tests": "cmake --preset tests -G \"Unix Makefiles\"",
+    "parallelJobs": 4
+  },
+  "executables": {
+    "build-host/logoc": {
+      "sha256": "42f7b41b6015afed55588200a93c5db3d0b0f69081240d2e808f2d165e5ad623",
+      "bytes": 728824
+    },
+    "build-host/logo": {
+      "sha256": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32",
+      "bytes": 589248
+    },
+    "build-tests/tests/wrap_oracle": {
+      "sha256": "8b68a0532fa576f670c5ac3d116551307f2bac913881d40ca2a14758f380c736",
+      "bytes": 1406552
+    },
+    "build-tests/tests/stars_oracle": {
+      "sha256": "42f8b871fb768e90e0cf3c0b9bde5b4dacf8dad560bdc7b43ab9bdf351b081c8",
+      "bytes": 1394616
+    }
+  },
+  "checks": [
+    {
+      "suite": "native CTest",
+      "passed": 85,
+      "failed": 0,
+      "logSha256": "bf61b5ee1bbfdd828e901269ea87aec46f1b6c9668082c8f1363f6bb865ee15a"
+    },
+    {
+      "suite": "JavaScript Node",
+      "passed": 67,
+      "failed": 0,
+      "logSha256": "a55c129f6ecfee48a283bea95e497c842393388edb47e6cbd2182d04c5a39d28"
+    },
+    {
+      "suite": "C99 compiler",
+      "passed": 80,
+      "failed": 0,
+      "logSha256": "2aa22c1f84f04663d94b1e0e30fcb1127512db2a5beb25dcb9a25270669957a2"
+    },
+    {
+      "suite": "compact C89/MCS-51",
+      "passed": 22,
+      "failed": 0,
+      "logSha256": "4bd44de74c09545d125f3ceaca9d0156bd99094dda34cac922d8f6ebe3366fe2"
+    },
+    {
+      "suite": "turtle",
+      "passed": 6,
+      "failed": 0,
+      "logSha256": "89e2c4a7c0fc5946e6b7c5cfcec865c2869cdb59f658e610ec7a9fc5514263c7"
+    },
+    {
+      "suite": "Stars C99",
+      "passed": 9,
+      "failed": 0,
+      "logSha256": "9a9fc948cc1866e260e8ba2ee83e5d0024b52b74cf3f58631e50b0aad1223fd9"
+    },
+    {
+      "suite": "startup C99",
+      "passed": 7,
+      "failed": 0,
+      "logSha256": "ef6d6866d3b4dcd32aa86f3436d9a826584198397cb11141d4c529ec5e9877e1"
+    },
+    {
+      "suite": "wrapped C99 movement",
+      "passed": 5,
+      "failed": 0,
+      "logSha256": "5798e4d8f1633f844626af2e314adb933f118d037a6980fd0e5df2953b14910d"
+    }
+  ],
+  "sine": {
+    "angles": 226,
+    "events": 453,
+    "sameModuleReplays": 2,
+    "maximumAbsoluteDifference": 2.9802322387695312e-08,
+    "requiredAbsoluteTolerance": 5.960464477539063e-08,
+    "runtimeWordConsoleMaximumDifference": 0
+  },
+  "localBrowser": {
+    "engine": "Chromium",
+    "version": "158.0.8127.0",
+    "playwright": "1.62.1",
+    "executableSha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+    "report": "javascript-chromium-local.json",
+    "sourceRevision": "3a7c1fd494e662c6f0808a7ad8b8c1af011515a4",
+    "reportSha256": "2e3fa8b5b14c4adea2a4c989c48f7f695be152faf32254a1c79234e8a1aae9c3"
+  },
+  "preservedReports": {
+    "c-output-parity-and-preimplementation.json": {
+      "bytes": 19634,
+      "sha256": "d7814e8f32f48c66ec41454520ef4e75c3223e420dc9f82419efa05f1b852180"
+    },
+    "c99-archive.json": {
+      "bytes": 1214,
+      "sha256": "45ed855dc56334f1d47de909a826686ce6e70d9f57c5eb0f4113fdc5050a17ae"
+    },
+    "javascript-archive.json": {
+      "bytes": 1376,
+      "sha256": "7437964fecad9d6580641e85304eefd16e6a5677d9299665cc820da7e4ec6b33"
+    },
+    "javascript-chromium-local.json": {
+      "bytes": 17490,
+      "sha256": "2e3fa8b5b14c4adea2a4c989c48f7f695be152faf32254a1c79234e8a1aae9c3"
+    }
+  },
+  "limitations": [
+    "Hosted browser compiler and relocated-package acceptance recorded separately when completed.",
+    "No new ACK/CrispLLVM target execution, native Safari/mobile, consumer pin refresh, release or desktop receipt closeout is claimed."
+  ]
+}
