@@ -1,0 +1,11 @@
+test_archive_and_unpacked_tree_verify (__main__.LogocPackageTest.test_archive_and_unpacked_tree_verify) ... ok
+test_changed_wasm_is_refused (__main__.LogocPackageTest.test_changed_wasm_is_refused) ... ok
+test_extra_or_missing_members_are_refused (__main__.LogocPackageTest.test_extra_or_missing_members_are_refused) ... ok
+test_manifest_and_build_must_name_the_same_source (__main__.LogocPackageTest.test_manifest_and_build_must_name_the_same_source) ... ok
+test_rewritten_receipt_without_manifest_is_refused (__main__.LogocPackageTest.test_rewritten_receipt_without_manifest_is_refused) ... ok
+test_worker_entry_point_edits_are_refused (__main__.LogocPackageTest.test_worker_entry_point_edits_are_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.048s
+
+OK

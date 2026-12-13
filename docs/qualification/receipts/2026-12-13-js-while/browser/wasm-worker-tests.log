@@ -1,0 +1,29 @@
+✔ c89 worker and native compiler emit identical source for compact-console.lgo (120.444266ms)
+✔ c99 worker and native compiler emit identical source for square.lgo (75.161811ms)
+✔ js worker and native compiler emit identical source for semantics.lgo (129.108458ms)
+✔ js worker and native compiler emit identical source for parcel.lgo (77.639288ms)
+✔ js worker and native compiler emit identical source for stars-palette.lgo (79.646946ms)
+✔ js worker and native compiler emit identical source for stars-setpos.lgo (70.510613ms)
+✔ js worker and native compiler emit identical source for stars-random.lgo (77.750353ms)
+✔ js worker and native compiler emit identical source for startup-sin.lgo (74.117148ms)
+✔ js worker and native compiler emit identical source for startup-remainder.lgo (86.891873ms)
+✔ js worker and native compiler emit identical source for startup-while.lgo (194.381125ms)
+{"fixture":"startup-sin-angles.lgo","replay":0,"events":453,"maximumDelta":2.9802322387695312e-8,"tolerance":5.960464477539063e-8}
+{"fixture":"startup-sin-angles.lgo","replay":1,"events":453,"maximumDelta":2.9802322387695312e-8,"tolerance":5.960464477539063e-8}
+✔ js worker and native compiler emit identical source for startup-sin-angles.lgo (201.787613ms)
+✔ js worker and native compiler emit identical source for startup-int.lgo (72.929791ms)
+✔ js worker and native compiler emit identical source for startup-abs.lgo (88.416193ms)
+✔ packaged JavaScript preserves numeric, loop, palette and SETPOS runtime diagnostics (1178.062104ms)
+✔ packaged empty WHILE polls for cancellation and reuses the same module after failure (92.832769ms)
+✔ packaged RANDOM restores host entropy and reports host refusal at the authored call (81.855405ms)
+✔ diagnostics retain the authored source position and a new run can compile (288.584458ms)
+✔ cancellation and deadlines retire the worker before a fresh job (95.243271ms)
+✔ invalid inputs are rejected before creating a worker (2.541013ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3196.903945

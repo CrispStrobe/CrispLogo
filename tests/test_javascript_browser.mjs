@@ -45,6 +45,12 @@ const sources = {
   'rerandom-failure': 'to probe\n  (ReRaNdOm "blue)\nend\nprobe\n',
   'startup-sin': await fixture('./fixtures/compiler/startup-sin.lgo'),
   'startup-remainder': await fixture('./fixtures/compiler/startup-remainder.lgo'),
+  'startup-while': await fixture('./fixtures/compiler/startup-while.lgo'),
+  'while-failure': 'to probe\n  WhIlE [1] [print "unreachable]\nend\nprobe\n',
+  'while-no-output-failure': 'to empty\n  stop\nend\nto probe\n  WhIlE [empty] []\nend\nprobe\n',
+  'while-nested-no-output-failure': 'to empty\n  stop\nend\nto probe\n  WhIlE [not empty] []\nend\nprobe\n',
+  'while-input': 'make "condition readword\nwhile [:condition] []\nprint "done\n',
+  'while-loop': 'print "while\nwhile [true] []\nprint "unreachable\n',
   'remainder-failure': 'to probe\n  print ReMaInDeR 2 [blue]\nend\nprobe\n',
   'remainder-zero-failure': 'to probe\n  print ReMaInDeR 3 -0.75\nend\nprobe\n',
   'startup-sin-angles': await fixture('./fixtures/compiler/startup-sin-angles.lgo'),
@@ -64,6 +70,7 @@ const sources = {
 const assets = new Map();
 const hashes = {};
 const turtleTraces = {};
+let whileNative;
 const work = await mkdtemp(join(tmpdir(), 'Logo JavaScript browser '));
 try {
   for (const [name, source] of Object.entries(sources)) {
@@ -82,6 +89,11 @@ try {
     turtleTraces[name] = execFileSync(binary, ['full-trace'], {cwd: work, encoding: 'utf8'})
       .trimEnd().split('\n').map(line => JSON.parse(line));
   }
+  execFileSync(compiler, ['--target', 'c99', 'startup-while.lgo', '-o', 'startup-while.c'], {cwd: work});
+  const whileBinary = join(work, 'startup-while');
+  execFileSync(process.env.CC || 'cc', ['-std=c99', 'startup-while.c', '-lm', '-o', whileBinary], {cwd: work});
+  whileNative = execFileSync(whileBinary, {encoding: 'utf8'});
+  assert.equal(whileNative, await fixture('./fixtures/compiler/startup-while.stdout'));
 } finally { await rm(work, {recursive: true, force: true}); }
 for (const name of ['js-application', 'js-application-worker']) {
   assets.set('/' + name + '.mjs', await fixture('../compiler/' + name + '.mjs'));
@@ -132,6 +144,20 @@ try {
   assert.deepEqual(result.startupAbs, {status: 0, text: await fixture('./fixtures/compiler/startup-abs.stdout')});
   assert.deepEqual(result.startupSin, {status: 0, text: await fixture('./fixtures/compiler/startup-sin.stdout')});
   assert.deepEqual(result.startupRemainder, {status: 0, text: await fixture('./fixtures/compiler/startup-remainder.stdout')});
+  assert.deepEqual(result.startupWhile, {status: 0, text: whileNative});
+  assert.deepEqual(result.whileReplays, Array.from({length: 2}, () =>
+    ({status: 0, text: whileNative, diagnostics: []})));
+  const whileCancelled = {status: 2, text: '', diagnostics: [
+    {file: 'while-input.lgo', line: 2, column: 1, message: 'Stopped!'}
+  ]};
+  const whileFailed = {status: 1, text: '', diagnostics: [
+    {file: 'while-input.lgo', line: 2, column: 1, message: 'while is not true or false'}
+  ]};
+  const whileFresh = {status: 0, text: 'done\n', diagnostics: []};
+  assert.deepEqual(result.whileLifecycle, [whileCancelled, whileFailed, whileFresh,
+    whileCancelled, whileFailed, whileFresh]);
+  assert.deepEqual(result.whileStopped, {status: 'AbortError', text: 'while\n', freshWorker: true,
+    restarted: {status: 0, text: whileNative}});
   assert.equal(result.startupSinAngles.status, 0);
   const sinNative = turtleTraces['startup-sin-angles'];
   assert.equal(sinNative.length, 453);
@@ -168,12 +194,15 @@ try {
   assert.deepEqual(result.palette.events.filter(event => event.kind === 'line').map(event =>
     [event.pen_colour, event.bg_colour]),
   [[255, 248], [249, 248], [0, 250], [0, 250], [255, 250], [249, 250]]);
-  for (const [name, column, message] of [
+  for (const [name, column, message, line = 2] of [
     ['int', 9, "InT doesn't like [blue] as input in probe"],
     ['abs', 9, "AbS doesn't like [blue] as input in probe"],
     ['sin', 9, "SiN doesn't like [blue] as input in probe"],
     ['remainder', 9, "ReMaInDeR doesn't like [blue] as input in probe"],
     ['remainder-zero', 9, "Can't divide by zero in probe"],
+    ['while', 3, 'while is not true or false in probe'],
+    ['while-no-output', 3, 'while is not true or false in probe', 5],
+    ['while-nested-no-output', 14, "empty didn't output in probe", 5],
     ['random', 9, "RaNdOm doesn't like 0.5 as input in probe"],
     ['rerandom', 4, "ReRaNdOm doesn't like blue as input in probe"],
     ['background', 3, "SeTbG doesn't like 255 as input in probe"],
@@ -183,7 +212,7 @@ try {
     ['setpos-bounds', 3, "Turtle out of bounds in probe"]
   ]) {
     assert.deepEqual(result.languageFailures[name], {status: 1, text: '', events: [],
-      diagnostics: [{file: name + '-failure.lgo', line: 2, column, message}]});
+      diagnostics: [{file: name + '-failure.lgo', line, column, message}]});
   }
   assert.equal(result.itemFailure, 1);
   assert.deepEqual(result.itemDiagnostics, [
@@ -230,7 +259,10 @@ try {
       parcel: Object.keys(result.parcel)},
     predicates: result.predicates.text, item: result.item.text, itemDiagnostic: result.itemDiagnostics[0],
     computedLists: result.computedLists.text, startupInt: result.startupInt.text, startupAbs: result.startupAbs.text,
-    startupSin: result.startupSin.text, startupRemainder: result.startupRemainder.text, sine: {angles: 226, events: sinNative.length,
+    startupSin: result.startupSin.text, startupRemainder: result.startupRemainder.text,
+    startupWhile: result.startupWhile.text, whileLifecycle: result.whileLifecycle, whileStopped: result.whileStopped,
+    whileNativeSHA256: createHash('sha256').update(whileNative).digest('hex'),
+    sine: {angles: 226, events: sinNative.length,
       maximumDelta: sinMaximumDelta, tolerance: sinTolerance,
       nativeTraceSHA256: createHash('sha256').update(JSON.stringify(sinNative)).digest('hex')},
     random: result.random.text, randomHost: result.randomHost, randomWorker: result.randomWorker,
@@ -239,7 +271,8 @@ try {
     languageFailures: result.languageFailures,
     console: expected.text, diagnostic: result.diagnostics[0], turtleEvents: events.length, segments: lines.length,
     stopped: result.stopped, staleDeliveries: 3, sameModuleDrawingReplays: 2,
-    sameModulePaletteReplays: 2, sameModuleSetposReplays: 2, sameModuleRandomReplays: 2};
+    sameModulePaletteReplays: 2, sameModuleSetposReplays: 2, sameModuleRandomReplays: 2,
+    sameModuleWhileReplays: 2, retiredWhileDeliveries: 3};
   if (values.report) await writeFile(values.report, JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report));
 } finally {

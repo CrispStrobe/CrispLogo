@@ -1,0 +1,551 @@
+{
+  "browsers": {
+    "/dev/shm/crisplogo-browsers-8e12ff66c943/firefox-1538/firefox/firefox": {
+      "bytes": 576240,
+      "sha256": "8d314974ef7412dfbfaf76a9557fc0f45ae4f72558e81d87385f6941cd7fec6e"
+    },
+    "/tmp/crispbasic-qualification/browsers/webkit-2336/minibrowser-wpe/bin/MiniBrowser": {
+      "bytes": 2263728,
+      "sha256": "deee549ad18d8ee5c4a44d78f846bd62fe90959b3e115f0cd33d681897db592e"
+    },
+    "/workspace/scratch/675125a674c4/qualification/browser/chromium": {
+      "bytes": 221207776,
+      "sha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121"
+    }
+  },
+  "buildOutputs": {
+    "build-host/logo": {
+      "bytes": 589248,
+      "sha256": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32"
+    },
+    "build-host/logoc": {
+      "bytes": 732920,
+      "sha256": "6ec014868a03fb0fcecdcf3873e2cc216fdbc1ac4491ac9fa6d0a19c8af5a7ee"
+    },
+    "build-logoc-wasm/logoc.mjs": {
+      "bytes": 62172,
+      "sha256": "e21f2191b14a9e5dc4ca41407c1f74de5eeeb316b6b33098201a5f20a36e7382"
+    },
+    "build-logoc-wasm/logoc.wasm": {
+      "bytes": 525555,
+      "sha256": "615119b25047f914e5f46979db96ca51865cf69ee3c40ac4f2115cbe5b559953"
+    }
+  },
+  "host": {
+    "node": "v24.24.0",
+    "nodePlaywright": "1.62.1",
+    "python": "3.12.16",
+    "pythonPlaywright": "1.62.0",
+    "system": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "inputs": {
+    "compiler/compact.c": {
+      "bytes": 17819,
+      "sha256": "40f43fbb4a1e20c7a3ef6b9e80cbac986fc670643f537f7ffd57caafbbede9d1"
+    },
+    "compiler/compact_runtime.h": {
+      "bytes": 9881,
+      "sha256": "ea8203b964fd067fa8f934b09454fa0f167e6cfce7ef76efaaa4cd65f2437e30"
+    },
+    "compiler/compile-logo.mjs": {
+      "bytes": 3382,
+      "sha256": "2b67a19b92ce91296ae90b9f663376addb5291e414957960faa79f357a13eaca"
+    },
+    "compiler/compiler-worker.mjs": {
+      "bytes": 1269,
+      "sha256": "99b8720ebd8dcbb693090d66699f3b6ae4d91e5dfcdb3f6356bfb452c18cd848"
+    },
+    "compiler/compiler.h": {
+      "bytes": 3243,
+      "sha256": "84456b57d702cf14d78438569f4c67769bdb87713b82afe49bd2951f8baff35c"
+    },
+    "compiler/embed_runtime.cmake": {
+      "bytes": 1742,
+      "sha256": "fef742e114b9cfb9cf55cecf3f8a5b180d6c5d7705ca0d0424eea393bb213acc"
+    },
+    "compiler/emit.c": {
+      "bytes": 33929,
+      "sha256": "553067823e5539d0d0e1c630443c7005ef1d9637810171561b73f7fd26a42eca"
+    },
+    "compiler/frontend.c": {
+      "bytes": 32039,
+      "sha256": "87b66c64965102972c719670871759a5d3a179a1c32eaacef9528f25222c19a6"
+    },
+    "compiler/js-application-worker.mjs": {
+      "bytes": 827,
+      "sha256": "e8f0a778038f52c7d94f1c7c5d65bd45e3949bff27bb157ac81f9e3ae3860066"
+    },
+    "compiler/js-application.mjs": {
+      "bytes": 2585,
+      "sha256": "58698c83e4ddea68916f471e22d03ed9493632732dc44adda4869f0d1a34b524"
+    },
+    "compiler/js_emit.c": {
+      "bytes": 14837,
+      "sha256": "7cd8011031dac20aef84e515d7ecdc469684f571decccd54877e8e0cfdba0c96"
+    },
+    "compiler/js_runtime.mjs": {
+      "bytes": 23278,
+      "sha256": "e7b8bb5914cbb7025b4a762ddf7d4a50bf9979cf7239d18e080d0746532c19ce"
+    },
+    "compiler/main.c": {
+      "bytes": 9718,
+      "sha256": "b984adad434dca475956a074ebf13c559205422a09de9b9092bd6d541a875557"
+    },
+    "compiler/mcs51.c": {
+      "bytes": 10699,
+      "sha256": "3cf8c0a4b4aed31506295134a17977d27b9208cbb76e43431a5fc20e7ee9b670"
+    },
+    "compiler/runtime.h": {
+      "bytes": 31483,
+      "sha256": "9c6f8950b0ad8a30479cb3de2e25ea2cfbd03efd8be6681cec65cfb7ed92a87b"
+    },
+    "compiler/sequence_runtime.h": {
+      "bytes": 3749,
+      "sha256": "4e6f6d51187b9e10d614a75035ef29e929609dfa51972151283b5398e9e4cbe8"
+    },
+    "compiler/word_runtime.h": {
+      "bytes": 837,
+      "sha256": "0d3c79a67c5da9b9a2cfa1bd48aaf70a520dd0ef9e5627f098c2ea4cb5dd32c9"
+    },
+    "core/atom_memo.h": {
+      "bytes": 3187,
+      "sha256": "331e7f72c032ce3030e679983695bb3beff5a0e6d061d4bd53cd26e14bd7951e"
+    },
+    "core/demons.c": {
+      "bytes": 7941,
+      "sha256": "1890305e34a75f581abbc9284aaef41d71c80876eac2ba9590030a2d0e85c115"
+    },
+    "core/demons.h": {
+      "bytes": 3226,
+      "sha256": "317771a1c1655e6ff26b4397b01d977480fbefd605b40d665b7e28bfe4607aac"
+    },
+    "core/error.c": {
+      "bytes": 10652,
+      "sha256": "f4885a44ce1d84ad70766d505a440e65041e4f949ceb9829121210c720668681"
+    },
+    "core/error.h": {
+      "bytes": 5079,
+      "sha256": "3a40c3213e9a0ce8204180bcf655420cbd818cfbf0fdebd8f57a116cfe74136b"
+    },
+    "core/eval.c": {
+      "bytes": 19119,
+      "sha256": "cdfc4ec052162d7b56b3b6069fc55da9253ee26e5fab674e63a4b0bcb1992061"
+    },
+    "core/eval.h": {
+      "bytes": 5061,
+      "sha256": "7a61f291a4299cbca92fa9f9c7ecfb162272da3ea8af1e2eca6eb0745c2f699a"
+    },
+    "core/eval_expr.c": {
+      "bytes": 40681,
+      "sha256": "cec6473185a1c756abcc1f11c530b79e4cdd9aeb904d0c8c850d5456d7542952"
+    },
+    "core/eval_internal.h": {
+      "bytes": 4507,
+      "sha256": "9d3623198e3d937ca5f9cba341ab26c1242b6d6d471883196dc40641ae7c813d"
+    },
+    "core/eval_ops.c": {
+      "bytes": 4739,
+      "sha256": "9114c8f6b96a1c91e4c4c706bb531d8b20ed50c3ff056321c197daaf4bb89e03"
+    },
+    "core/eval_ops.h": {
+      "bytes": 10338,
+      "sha256": "c0dfc2193abbae9c0448db2586a177d43225833b0069b4133997c07c1b731231"
+    },
+    "core/eval_steps.c": {
+      "bytes": 43142,
+      "sha256": "6a76a8855dfecff18f27f5a6b65ba103e4fb8ef48db2a18539e88a88b4aa880b"
+    },
+    "core/format.c": {
+      "bytes": 19465,
+      "sha256": "089747cb4147fe176940e12393d9a6aa2f502831707ef7578f04eea16da173dc"
+    },
+    "core/format.h": {
+      "bytes": 4765,
+      "sha256": "98f923804c446a664bd20e8217a2aa07abffa59c40496ac25d070ac95c8684be"
+    },
+    "core/format_number_impl.h": {
+      "bytes": 6103,
+      "sha256": "d964beafd36e210bdc3de78d9f526943e50db46170ac4c02b9f4c4e98d8463d4"
+    },
+    "core/frame.c": {
+      "bytes": 19517,
+      "sha256": "d64c2673e24cfbac6197a65c11b82e5c0087d5e794e62b588c9ea03a123c2c7c"
+    },
+    "core/frame.h": {
+      "bytes": 15579,
+      "sha256": "50dce62add3f89a79b2a17a9af47d5b2dbd9d8e413a4e138553a78317748bdb8"
+    },
+    "core/frame_arena.c": {
+      "bytes": 2820,
+      "sha256": "808a417ae6a210ced342c9397d45aa51774a767c81c43663b7dc121509e8cfe6"
+    },
+    "core/frame_arena.h": {
+      "bytes": 5020,
+      "sha256": "384e79e4da96301e94f5dff45e84147311e8e4f72cd8112ab367cf67cdf43055"
+    },
+    "core/frame_sync.c": {
+      "bytes": 1586,
+      "sha256": "be460ea11e5b8be1a6bfb895281a910924da1bf5f1bb093a6ff40058aa3f9497"
+    },
+    "core/frame_sync.h": {
+      "bytes": 1986,
+      "sha256": "f0db928d0d60727c2b45b2b2f4ce2bd46349e1b6aa9675566a14b1a0a85eae52"
+    },
+    "core/help.c": {
+      "bytes": 3993,
+      "sha256": "9ed7ced413c4132dbff5f18d2b177a7781f7d9a3c9dc0ab004804ae8ca618920"
+    },
+    "core/help.h": {
+      "bytes": 1553,
+      "sha256": "27cf32cae08f845375ab1ed5e150cf1bd836c5a329ee656b1d4daf39c05935f7"
+    },
+    "core/hot.h": {
+      "bytes": 2612,
+      "sha256": "2d1ba3f71cc61ceb3f54a098186a83d6cf49b0ebdbf5365a7ee28026594bcf92"
+    },
+    "core/httpd.c": {
+      "bytes": 31244,
+      "sha256": "8b86654a163ddbe60fffd87633faf95a10c5ce679890a6f91e5bb35d95f3d46e"
+    },
+    "core/httpd.h": {
+      "bytes": 3814,
+      "sha256": "2359cb2b1b06821c498d98d57ac8b3d44b95d192993c0da4d24a7566c6275a30"
+    },
+    "core/lexer.c": {
+      "bytes": 19607,
+      "sha256": "64e2927e36dea5918dc43be867f0bf7cd3bd35109c7a7b84dad29234908887ef"
+    },
+    "core/lexer.h": {
+      "bytes": 4126,
+      "sha256": "eb59709cc9acd9f971b8319162c051b394af151593fb084268ab724fa84bf715"
+    },
+    "core/limits.h": {
+      "bytes": 25003,
+      "sha256": "94e661d85176655903113ece32d6750dd01f102044d1a875097262916f607eac"
+    },
+    "core/memory.c": {
+      "bytes": 53817,
+      "sha256": "e261960a29061ff0b209ed6d4e770742e657712593fbd6a4187b2293734f2af2"
+    },
+    "core/memory.h": {
+      "bytes": 15735,
+      "sha256": "ca1ab882eceb3dcc4fa4ff0b536b41d9eb95af21894b387f21e8daaa30696533"
+    },
+    "core/n_number_impl.h": {
+      "bytes": 923,
+      "sha256": "276f554b1d11774d437fbea6e9ad5c90ce31a2946a2ae6560870055dac574f1c"
+    },
+    "core/notation.c": {
+      "bytes": 5377,
+      "sha256": "c091296c6431faf9dbc770edfafd2ddff8e2cd8031edf9be294f19d3951edb7c"
+    },
+    "core/notation.h": {
+      "bytes": 1750,
+      "sha256": "d9c5a9979d4f9ab16ccdaf6439fc3640b2a64bb0ba43fe6da20fecb061f724b8"
+    },
+    "core/parse_list.c": {
+      "bytes": 3478,
+      "sha256": "f48066e2378a7d2a46fc0c59e448fb85c574420a7e5ff4c25e8667a84d2dd2a3"
+    },
+    "core/parse_list.h": {
+      "bytes": 1009,
+      "sha256": "ee378df3c233775e829ed44219736109f5c359993b7b51ca8939ce0b5d5d0e9d"
+    },
+    "core/phonemes.c": {
+      "bytes": 22392,
+      "sha256": "2b9c46d36472a231c96b76c193d3523675c56da0fbca3e87840e6b9d9074edff"
+    },
+    "core/phonemes.h": {
+      "bytes": 2158,
+      "sha256": "24883f11cce55c18207390338caaf9d611440b161c4e4ddcd8a4673ecc914f59"
+    },
+    "core/primitives.c": {
+      "bytes": 9720,
+      "sha256": "bb7b935626b0b1a9f89571bcf1aa0a48ed03e8703046f1c472bc5647a104489e"
+    },
+    "core/primitives.h": {
+      "bytes": 9411,
+      "sha256": "3ea634a2930cedc5e82361e5383cdd40dc0795878d17731cd25928edcc631381"
+    },
+    "core/primitives_arithmetic.c": {
+      "bytes": 14689,
+      "sha256": "e55f4f9ffe8f997c07d31ab814536dce590c2171a3d508ea49b608611ce2d3be"
+    },
+    "core/primitives_bitwise.c": {
+      "bytes": 3640,
+      "sha256": "d4659b2bc3c079b0087e0d175c5c5e78195acac5a095215c98d5988860d28e23"
+    },
+    "core/primitives_conditionals.c": {
+      "bytes": 4548,
+      "sha256": "1eb80396df3d86e7f2e2601d1c5389a301b6b428dddce6b51be71ce4c90c4aa2"
+    },
+    "core/primitives_control_flow.c": {
+      "bytes": 7765,
+      "sha256": "e079f7173573cf613e0102768f0b63f376f96c9b4ebbcab9bce39eacdd00e8a4"
+    },
+    "core/primitives_control_reset.c": {
+      "bytes": 434,
+      "sha256": "60bb6aa7ebd87ee7ad5599c4b0fde181fd381ccb17b6ab5a4f8455eb8718eb07"
+    },
+    "core/primitives_debug.c": {
+      "bytes": 6054,
+      "sha256": "16e0023aa04be533da6f5d002d314a979cae01a18ff63007fd7b79e5bd4c6698"
+    },
+    "core/primitives_debug_control.c": {
+      "bytes": 4568,
+      "sha256": "352e4c6dfb1e12a49e638b8174e3505218aafa19e332f156594b5e10a1121f04"
+    },
+    "core/primitives_editor.c": {
+      "bytes": 35380,
+      "sha256": "71cbe9c72b8f58d0ff9929214fa18fbef4809f0a41db98c8172542562e7e8803"
+    },
+    "core/primitives_events.c": {
+      "bytes": 1885,
+      "sha256": "831d7e0910d2b392369352cb7eff0b4fcfee7f302fcbed2ad35351520c386f50"
+    },
+    "core/primitives_exceptions.c": {
+      "bytes": 2575,
+      "sha256": "3fcf0cefaae8acf199cbfa49e636875390a192aa20ba4078f2d7f8891c86e718"
+    },
+    "core/primitives_files.c": {
+      "bytes": 15002,
+      "sha256": "35574158a4c5056234847966a599773a277c41b33c4dcf69bb99db4372be4f59"
+    },
+    "core/primitives_files_directory.c": {
+      "bytes": 28496,
+      "sha256": "9e42bfe4b8e3f3ec21e59eae8b9e49b464292ab4edb0d4057cab823ae47d3c6d"
+    },
+    "core/primitives_files_load_save.c": {
+      "bytes": 20209,
+      "sha256": "c7970c1022e8b2ae26150a013da54142b554da31270d5e46fc106f2ca8c253cd"
+    },
+    "core/primitives_hardware.c": {
+      "bytes": 12522,
+      "sha256": "cda79d08cd4b598ce38604a113e074327a3a947add87a4058bfca19640c8d031"
+    },
+    "core/primitives_http.c": {
+      "bytes": 25196,
+      "sha256": "1502d949d029c6716c208f0fcdc92dfe26d25f53f3a0c3bebcdc098e1c80e891"
+    },
+    "core/primitives_httpd.c": {
+      "bytes": 10183,
+      "sha256": "ccd79b7b7916b15f1196e51434e2b0db1d1cc460c499bad0b3fec2a03271276a"
+    },
+    "core/primitives_json.c": {
+      "bytes": 25612,
+      "sha256": "04f01608c4b3a7ce6fd68fa48dc91584f98d5761fc03412b05649f99cafb8bb7"
+    },
+    "core/primitives_list_processing.c": {
+      "bytes": 58931,
+      "sha256": "a38c08b5efd5f58720895534077b82c53ff7f354cf26e01964d8b46cd3c44f2b"
+    },
+    "core/primitives_logical.c": {
+      "bytes": 2266,
+      "sha256": "2e96230fc7ccdb18053474bb992112b60b60b76c283e302c90eb0bd1ca8190d7"
+    },
+    "core/primitives_network.c": {
+      "bytes": 4538,
+      "sha256": "1ff118bbc6fe58f0bd7aac4b2791b4c2baa33b42830bc12267c84415b57e57bb"
+    },
+    "core/primitives_outside_world.c": {
+      "bytes": 15173,
+      "sha256": "b1ed616def384cf4d3df7451daeb17a5daf709a2ada49d15562ed4e121cd5019"
+    },
+    "core/primitives_procedures.c": {
+      "bytes": 22044,
+      "sha256": "7d993bd6703db40bcf3b735f5601f5e5dcc34c6ff25d1f2f70d403ece4f2c8c7"
+    },
+    "core/primitives_properties.c": {
+      "bytes": 3092,
+      "sha256": "2503281f7161e13e1b5209d1bfdba6fdbd78eafffec8d26b8c46dcb9f80ace6a"
+    },
+    "core/primitives_sound.c": {
+      "bytes": 18000,
+      "sha256": "8da4dc5bf38e1d4dc507ec6c06004add4118dfc223555c04b910f44cc045b15a"
+    },
+    "core/primitives_speech.c": {
+      "bytes": 15928,
+      "sha256": "9e823365eb38edf60889e7c51b6305147a6f444e5755c5992e68bf82cd749888"
+    },
+    "core/primitives_text.c": {
+      "bytes": 12780,
+      "sha256": "55eb4462208433bf1921a9d223fd4b30e1b8a1207ccac8a7c81010f176e96c42"
+    },
+    "core/primitives_time.c": {
+      "bytes": 8483,
+      "sha256": "2f1703201f3fc49c9123a8d5ff1032c9480120fdbb2b2da8b4077058e54beb02"
+    },
+    "core/primitives_turtle.c": {
+      "bytes": 67123,
+      "sha256": "f9281b4a717ec8caf74f459081bb119ce68a4fd9252272b22380658baef30813"
+    },
+    "core/primitives_variables.c": {
+      "bytes": 3784,
+      "sha256": "c63deafe5e07797598972bd72c77479318afc5bf034c0368f9e983338b0a4253"
+    },
+    "core/primitives_wifi.c": {
+      "bytes": 12024,
+      "sha256": "5812cda85bcdb45157cb1a6ee7f069a36156ea5c17ddf2579e53d9c3246825cc"
+    },
+    "core/primitives_words_lists.c": {
+      "bytes": 55963,
+      "sha256": "cbfb51afc0337c038c1c4275730a865b73793547a84ed620e228d61d8a6c71cc"
+    },
+    "core/primitives_workspace.c": {
+      "bytes": 26152,
+      "sha256": "692d2b2e1511a0d4e9291965ef42420c84c2255b887f5a035a5de70b3289051f"
+    },
+    "core/procedures.c": {
+      "bytes": 13396,
+      "sha256": "8fa21fdde263b6b380f9b2ce9182a1283505add8f3c2ea2278c09d0ca15fe90e"
+    },
+    "core/procedures.h": {
+      "bytes": 5944,
+      "sha256": "e4fe2e2451981c85213233c9bceddb193ef05d5fe8972db4e7afa8b9250bfe75"
+    },
+    "core/properties.c": {
+      "bytes": 10154,
+      "sha256": "a0964e435788ea65b5db8edd4b5a8feb113130ee12b9fc8bfb1ceb914e0b3eda"
+    },
+    "core/properties.h": {
+      "bytes": 1488,
+      "sha256": "b850379d7691cad496560c07c60e0840d8725a9939038adfd884e7fe22a558f1"
+    },
+    "core/random.c": {
+      "bytes": 564,
+      "sha256": "30226e051cfb8dcbaeeb6cbcc812eec3152f67bc5323dc94e2963589628e2a9d"
+    },
+    "core/random.h": {
+      "bytes": 998,
+      "sha256": "5953743dc3c025347fbb2e2df8fbfcd4809b6a236a74ac7eab4b705526d110d4"
+    },
+    "core/repl.c": {
+      "bytes": 21367,
+      "sha256": "83e8d9aca6ee7ce24bfec870f212bb46b23502a9e82537a9fa2eff46d0514226"
+    },
+    "core/repl.h": {
+      "bytes": 4096,
+      "sha256": "8caf3d36c87f57cacd961b1d0b922b75a93be3f517aab14855774de4333036b0"
+    },
+    "core/speech_synth.c": {
+      "bytes": 31885,
+      "sha256": "292664e0ada3abdfc9ed3685f1a2e8271aa7f71b6fe437c55b1ad930317cbd67"
+    },
+    "core/speech_synth.h": {
+      "bytes": 13234,
+      "sha256": "a8044a12db5488504210e4edcafa8411ed378d12cdf7f7a141189dffdbc86c76"
+    },
+    "core/syntax_highlight.c": {
+      "bytes": 17950,
+      "sha256": "aefcca54c78feda2f7eda6bb59ca49cac19fe7a18c644f99adaa69aced264ade"
+    },
+    "core/syntax_highlight.h": {
+      "bytes": 2844,
+      "sha256": "1546eb0b01a459db4c7e250a1ed8d8d5d78907f6477ff6b87adfef424aa64934"
+    },
+    "core/token_source.c": {
+      "bytes": 13978,
+      "sha256": "94073cdebfbf628c626bd03bc1b16234869f37c84d18277d321a7df17df0045e"
+    },
+    "core/token_source.h": {
+      "bytes": 3607,
+      "sha256": "43f3501042b627910ca51c0cc0a9bdba5845df26e1ea819050bbc682d29200cd"
+    },
+    "core/value.c": {
+      "bytes": 12971,
+      "sha256": "a7685c8e116032408402097036e9c2285fbc3e6054dbac8ff638791b991fb980"
+    },
+    "core/value.h": {
+      "bytes": 10941,
+      "sha256": "42fb46f7ef25fda35f09f987a91a3904793954723e023b53be25237a71b19447"
+    },
+    "core/variables.c": {
+      "bytes": 18390,
+      "sha256": "6e2ee369291d2e5f1a39bdb8bb71067388af9864931cb5e02390b88c31d38ae5"
+    },
+    "core/variables.h": {
+      "bytes": 4005,
+      "sha256": "88eb94f134ade4855a2f2034ba686a4c68da1f732dfe1b4d0ae73a9544e09bbb"
+    },
+    "devices/host/host_batch.c": {
+      "bytes": 8959,
+      "sha256": "3435405f7a7610af68b652a2ffa530a5a35940336dcb89b02b4da939dbadccf0"
+    },
+    "devices/host/host_batch.h": {
+      "bytes": 594,
+      "sha256": "5bb29b02980cda5b349ac64da807acc8cb02abb7c4c3618117b7f6572d05340d"
+    },
+    "devices/host/host_console.c": {
+      "bytes": 7284,
+      "sha256": "bab23e5674cc61f2a8dc7621c848fa47b492d79946b17fb76e60fa6fb11413fb"
+    },
+    "devices/host/host_console.h": {
+      "bytes": 710,
+      "sha256": "a0d649094e28979ce8e3d289234d3b63634aa814ea73b2aba0fe20aa0e636732"
+    },
+    "devices/host/host_hardware.c": {
+      "bytes": 11971,
+      "sha256": "fd01ca8b7b01d9dd0ff7a9a700f4c0719dcb04d01eb115021c95db2d425c0bb4"
+    },
+    "devices/host/host_hardware.h": {
+      "bytes": 408,
+      "sha256": "762c2699601b03c36b5941b8372fa89b37448f3ed9e1d2d4e351854aa1b09c68"
+    },
+    "devices/host/host_main.c": {
+      "bytes": 6620,
+      "sha256": "6e86b31938320515627934623c7d148e39cd01b8b3bf42d1384d10313aebd994"
+    },
+    "devices/host/host_session.c": {
+      "bytes": 12898,
+      "sha256": "bdf7f6201b40cf75b276368f06511fd713161260473c8d852b32b7f6fb29d316"
+    },
+    "devices/host/host_session.h": {
+      "bytes": 3634,
+      "sha256": "a9783b41e0ab4271f7310fc57fd35d6bbc25c648d7a25a939f1c3783b6dc3cab"
+    },
+    "devices/host/host_stdio.h": {
+      "bytes": 927,
+      "sha256": "0ce3dbeaf4489acc79bd4cca8002f1e2c5f6de005edebee9713eccbaa980dda1"
+    },
+    "devices/host/host_storage.c": {
+      "bytes": 13707,
+      "sha256": "aebadff0e6ff783a5c4c7699a136dc154ec110f4acde2d9bf4be244b902c5fe2"
+    },
+    "devices/host/host_storage.h": {
+      "bytes": 407,
+      "sha256": "95c4972bfaff762507cb7b3512b06053e8bbdc8867271d923a8d3d5ea428edd9"
+    },
+    "tests/fixtures/compiler/startup-while.lgo": {
+      "bytes": 1405,
+      "sha256": "3ebf7aac84cf3e160418d6b9980b7bef408823d52b84f9aa73c2e30bdd2b15a7"
+    },
+    "tests/fixtures/compiler/startup-while.stdout": {
+      "bytes": 275,
+      "sha256": "703d29aea98689eeb0793045b25b819f740ebccdb0c9e2821fd7ecc7f9746c8b"
+    },
+    "tests/javascript_browser_page.mjs": {
+      "bytes": 11653,
+      "sha256": "383315ecb59c0ed8b77362c3b6e7d335acfb9b633d82a566978077c8d18197e5"
+    },
+    "tests/test_browser_compiler.mjs": {
+      "bytes": 7354,
+      "sha256": "bebf6042e87532d9563b58078b0838b82eb9dc575ca601aae3206916b42332d0"
+    },
+    "tests/test_browser_js_export.py": {
+      "bytes": 13626,
+      "sha256": "995e7c3287623b25ae646006a961371ec06e7aaf1f85c0f86848904b9801ed85"
+    },
+    "tests/test_javascript_browser.mjs": {
+      "bytes": 17301,
+      "sha256": "2e9f73993ef3a8bc4fc538e2b271dcb07b73e184c5775963254c09b049928514"
+    },
+    "tests/test_wasm_compiler.mjs": {
+      "bytes": 14386,
+      "sha256": "8b11080f141f173799e801d05ade7335ef713156da1e65879ccccb178711e57d"
+    }
+  },
+  "parentCommit": "93a821f707cc09f48e3e64f4b01bb21d49e90676",
+  "parentTree": "c4922165a8c4cc28b3395b07a44e13236d6f6ba8",
+  "recordedAtUTC": "2026-12-13T21:16:41.379848+00:00",
+  "worktreeStatus": "M compiler/emit.c\n M compiler/js_emit.c\n M docs/LOGO-COMPILER.md\n M docs/bugs.md\n M tests/javascript_browser_page.mjs\n M tests/test_browser_compiler.mjs\n M tests/test_browser_js_export.py\n M tests/test_compiler.py\n M tests/test_javascript_browser.mjs\n M tests/test_js_export.mjs\n M tests/test_wasm_compiler.mjs\n?? tests/fixtures/compiler/startup-while.lgo\n?? tests/fixtures/compiler/startup-while.stdout"
+}

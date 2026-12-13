@@ -1,0 +1,239 @@
+{
+  "schema": "crisplogo-js-while-local-qualification-v1",
+  "recordedAtUTC": "2026-12-13T21:20:31.010958+00:00",
+  "source": {
+    "qualifiedCommit": "04e31cc5d01a92e294bf58f38eda089fac2da11e",
+    "localCommit": "91859ae101bf09069d5bf56b0d5644b2a9ace5cc",
+    "tree": "71292a07db4dbcb264b0ab4d56c8db953474b149",
+    "baselineCommit": "93a821f707cc09f48e3e64f4b01bb21d49e90676",
+    "testedSourceInputsMatched": 126,
+    "note": "Native/browser runs preceded the clean commits. The original browser record preserves its dirty baseline worktree; all recorded code/test inputs match the identical qualified local and published trees. The retained package was created from the clean published commit."
+  },
+  "configuration": {
+    "os": "Linux x86_64",
+    "cCompiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "node": "v24.24.0",
+    "cmake": "cmake version 4.5.1",
+    "optionalCrispLibProviders": false,
+    "sdlTestTarget": false
+  },
+  "nativeBinaries": {
+    "build-host/logoc": {
+      "bytes": 732920,
+      "sha256": "6ec014868a03fb0fcecdcf3873e2cc216fdbc1ac4491ac9fa6d0a19c8af5a7ee"
+    },
+    "build-host/logo": {
+      "bytes": 589248,
+      "sha256": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32"
+    }
+  },
+  "nativeSuites": [
+    {
+      "command": "ctest --preset=tests",
+      "passed": 85,
+      "log": "native/ctest.log"
+    },
+    {
+      "command": "node --test tests/test_js_export.mjs",
+      "passed": 81,
+      "log": "native/javascript.log"
+    },
+    {
+      "command": "python3 tests/test_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc cc",
+      "passed": 83,
+      "log": "native/c99.log"
+    },
+    {
+      "command": "python3 tests/test_compact_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc cc",
+      "passed": 22,
+      "log": "native/compact.log"
+    },
+    {
+      "command": "python3 tests/test_compiler_turtle.py --compiler build-host/logoc --cc cc",
+      "passed": 6,
+      "log": "native/turtle.log"
+    },
+    {
+      "command": "python3 tests/test_compiler_stars.py --compiler build-host/logoc --oracle build-tests/tests/stars_oracle --cc cc",
+      "passed": 9,
+      "log": "native/stars.log"
+    },
+    {
+      "command": "python3 tests/test_compiler_startup.py --compiler build-host/logoc --oracle build-tests/tests/stars_oracle --cc cc",
+      "passed": 7,
+      "log": "native/startup.log"
+    },
+    {
+      "command": "python3 tests/test_compiler_wrap.py --compiler build-host/logoc --oracle build-tests/tests/wrap_oracle --cc cc",
+      "passed": 5,
+      "log": "native/wrap.log"
+    }
+  ],
+  "browserSuites": {
+    "sourceBuiltWorkerPassed": 19,
+    "relocatedWorkerPassed": 19,
+    "packageTestsPassed": 6,
+    "compilerIdentityOutputsPerEngine": 19,
+    "engines": {
+      "chromium": "158.0.8127.0",
+      "firefox": "153.0",
+      "webkit": "26.5"
+    },
+    "offlineExports": 11,
+    "offlineReplaysPerExport": 2,
+    "offlineNetworkRequests": 0,
+    "rejectedConnectivityProbes": 11
+  },
+  "notes": [
+    "Only final corrected-source executions are retained as qualification. Baseline refusals are retained separately.",
+    "The compiler retains a required-output diagnostic for a nested predicate input, while the interpreter reports the WHILE Boolean error; the explicit tests preserve this existing profile difference.",
+    "Graphify was unavailable in the executor; no generated graph was present.",
+    "Hosted checks are tracked separately and do not inherit these local results."
+  ],
+  "files": {
+    ".gitattributes": {
+      "bytes": 62,
+      "sha256": "23bd9c0f93242f9ebdabe59b0d914dedc60d0cabe3227deaa866bda0a1f67c7e"
+    },
+    "audit-c89.json": {
+      "bytes": 1639,
+      "sha256": "a8b31578148648cdb6ea68323a7c2c29132af70239373227051762a6fece1b11"
+    },
+    "audit-c99.json": {
+      "bytes": 1214,
+      "sha256": "45ed855dc56334f1d47de909a826686ce6e70d9f57c5eb0f4113fdc5050a17ae"
+    },
+    "audit-js.json": {
+      "bytes": 1373,
+      "sha256": "3782442d5c48c3a051a5b468374443f2892be898ee4b80068c09604f9d9d4ee4"
+    },
+    "baseline.json": {
+      "bytes": 815,
+      "sha256": "49fa624e8e0061ef683f17454fb7eb3aff09a27a4ceb4e82fb21c8bf3dd4103b"
+    },
+    "browser/compiler-chromium.json": {
+      "bytes": 1762,
+      "sha256": "c78c7b65657515e7ee249e778adbac279217bcebab21a34008a2e11f2ea552fd"
+    },
+    "browser/compiler-firefox.json": {
+      "bytes": 1754,
+      "sha256": "eccfd8a8085cd545ce9099e991da3eb041e258de5ed7784c8abc80919320dabc"
+    },
+    "browser/compiler-webkit.json": {
+      "bytes": 1752,
+      "sha256": "926aaff07a5b0ef7d7878195f935d63d60e47c861ef9fa4d261923dcd58d1585"
+    },
+    "browser/edited-offline-export.json": {
+      "bytes": 3030,
+      "sha256": "bb629d47f93690918d35f52c44060cab2daff4de47a1302f77fc1871956b5a67"
+    },
+    "browser/javascript-chromium.json": {
+      "bytes": 21896,
+      "sha256": "eaba74399fdb8ca2af40487dd569ad86f3ecbc6b2adb3bcb25c33143619f21a1"
+    },
+    "browser/javascript-firefox.json": {
+      "bytes": 21888,
+      "sha256": "34ee1fc0bc4fbd4cf25298549c715d2cd9bfd222aeef9acf5f28ec7d30a5bca9"
+    },
+    "browser/javascript-webkit.json": {
+      "bytes": 21886,
+      "sha256": "1e2b7deee552debf0d91200393cfd82a2162a0b8c589ece45dc2a0ff63d0c4dd"
+    },
+    "browser/tested-source-inputs.json": {
+      "bytes": 19977,
+      "sha256": "e667a03df2f8c29375696df1b2c429852d3a5c586af0bf15bc0715311188b356"
+    },
+    "browser/wasm-build.log": {
+      "bytes": 235,
+      "sha256": "d769d0d0b937bf55bcec3b20ffc9d460bcca3355f3120b026c0138e7f386f837"
+    },
+    "browser/wasm-worker-tests.log": {
+      "bytes": 2121,
+      "sha256": "d8769e8fc19ac01cfe5dfff538789ed3edb66aff5b24363095ae40a0a0a90441"
+    },
+    "emission-parity.json": {
+      "bytes": 17084,
+      "sha256": "63ce12dc0631f5206dd5bb7a20b490ca09b78d27e94ff7cae2d008954c3bb8b7"
+    },
+    "native/c99.log": {
+      "bytes": 10980,
+      "sha256": "7cb1cb32ed694991bb961aab176b2d2aba84ea8b0e3fe5eb2c170803e6b41076"
+    },
+    "native/compact.log": {
+      "bytes": 2939,
+      "sha256": "c47bc1400a7e4a22aa6b129f1d5770cfa91279ce6de52ffe6247fbe85586a4a4"
+    },
+    "native/ctest.log": {
+      "bytes": 9329,
+      "sha256": "f686954d607331d24e1e67e43095cd2fa6b9507edb3db990cb943506b6c12a98"
+    },
+    "native/host-build.log": {
+      "bytes": 6709,
+      "sha256": "82606a12ef2e258a31ec8ca97a8211e18ebad3e7089423ce786a80e6c1fb146a"
+    },
+    "native/javascript.log": {
+      "bytes": 9609,
+      "sha256": "94cd2ad1de3f0a35e87eb2b87d95f530f852d10d5d376bfef4d4e31080ea44c1"
+    },
+    "native/stars.log": {
+      "bytes": 1285,
+      "sha256": "a3a8193acf01a9987ed7a8e1a28c3e406c120c6059afd4ea24243d95b52ebd47"
+    },
+    "native/startup.log": {
+      "bytes": 1043,
+      "sha256": "fad83e5ebeccd06cc7693c469b8f993c289e5a392ba616026449b3cfb4bf9dc8"
+    },
+    "native/tests-build.log": {
+      "bytes": 23903,
+      "sha256": "08ec6cfc42eee4f25c74f6699baa8fa00d3ec971add58ac7115f01432ac7216b"
+    },
+    "native/turtle.log": {
+      "bytes": 756,
+      "sha256": "f3cc3ff02ec2d6c1b9f025e197963c10a89b1cdfed2d83673352f0f29c8f67db"
+    },
+    "native/wrap.log": {
+      "bytes": 103,
+      "sha256": "4e84c69ec3c540b2a4b044c7b554e71fe4dc7d6f689e4931382a9e0f3a00fd16"
+    },
+    "package/compiler-build.json": {
+      "bytes": 1030,
+      "sha256": "339a26f09fc9db8e47b883e4882c3f3bf9ac467dc232a2720c0a55cf2c4c71c2"
+    },
+    "package/logoc-browser.tar.gz": {
+      "bytes": 234712,
+      "sha256": "8ac01df818666aeb7794dff59de34e959605877c8b69c666184e921b294b1005"
+    },
+    "package/package-build.log": {
+      "bytes": 156,
+      "sha256": "cde8bb364cfbe756bb146eea72e29577f1996c12f504859de4cd6e7c5d4d3cf6"
+    },
+    "package/package-inventory-and-source-map.json": {
+      "bytes": 3647,
+      "sha256": "e751de22b44d8430d7dd1d38e6d57dce085a8afb4cae5089de72c85a1794911f"
+    },
+    "package/package-manifest.json": {
+      "bytes": 3227,
+      "sha256": "06ad166284d265335391f5f81a453926e00cb90a20d7a13644785b3169e9ef58"
+    },
+    "package/package-tests.log": {
+      "bytes": 812,
+      "sha256": "521a654ec56a93bb88701ffe970a895e1c7d3ed3ed6ba628d03f49c62665a26c"
+    },
+    "package/package-verify.log": {
+      "bytes": 134,
+      "sha256": "485cd60b286f99bb97394ed1c77b6d2caaf02e756b214f39d7a2680b5e9a2baf"
+    },
+    "package/relocated-package-verify.log": {
+      "bytes": 119,
+      "sha256": "0ba5693d543dfa3c31cf50cde2bb3785471e6f2aa3bfa13ce0351960ef9571b2"
+    },
+    "package/relocated-wasm-worker-tests.log": {
+      "bytes": 2119,
+      "sha256": "6421a86772b63862d4afee90e375c1b7d807544b3e834c775a25028d8595a3bc"
+    },
+    "browser/commands.json": {
+      "bytes": 11631,
+      "sha256": "1bc977ba9974786a29fe8b073e75d2d6ec84f013d13727249a4048f525706464"
+    }
+  }
+}

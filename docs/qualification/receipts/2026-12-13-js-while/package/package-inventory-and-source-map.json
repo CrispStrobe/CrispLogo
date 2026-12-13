@@ -1,0 +1,110 @@
+{
+  "archive": {
+    "bytes": 234712,
+    "filename": "logoc-browser.tar.gz",
+    "sha256": "8ac01df818666aeb7794dff59de34e959605877c8b69c666184e921b294b1005"
+  },
+  "localAndPublishedTreesEqual": true,
+  "localCommit": "91859ae101bf09069d5bf56b0d5644b2a9ace5cc",
+  "localToPublishedPackageChangedMembers": [
+    "compiler/build.json",
+    "manifest.json"
+  ],
+  "members": {
+    "README.md": {
+      "bytes": 1501,
+      "mode": "0644",
+      "sha256": "0e6061599666045bd3249d196afb4d5a0ffa185a4afab19538806df4d730a45d"
+    },
+    "compiler/build.json": {
+      "bytes": 1030,
+      "mode": "0644",
+      "sha256": "339a26f09fc9db8e47b883e4882c3f3bf9ac467dc232a2720c0a55cf2c4c71c2"
+    },
+    "compiler/compile-logo.mjs": {
+      "bytes": 3382,
+      "mode": "0644",
+      "sha256": "2b67a19b92ce91296ae90b9f663376addb5291e414957960faa79f357a13eaca"
+    },
+    "compiler/compiler-worker.mjs": {
+      "bytes": 1269,
+      "mode": "0644",
+      "sha256": "99b8720ebd8dcbb693090d66699f3b6ae4d91e5dfcdb3f6356bfb452c18cd848"
+    },
+    "compiler/logoc.mjs": {
+      "bytes": 62172,
+      "mode": "0644",
+      "sha256": "e21f2191b14a9e5dc4ca41407c1f74de5eeeb316b6b33098201a5f20a36e7382"
+    },
+    "compiler/logoc.wasm": {
+      "bytes": 525555,
+      "mode": "0644",
+      "sha256": "615119b25047f914e5f46979db96ca51865cf69ee3c40ac4f2115cbe5b559953"
+    },
+    "licenses/compiler-rt-Apache-LLVM.txt": {
+      "bytes": 16708,
+      "mode": "0644",
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    "licenses/emscripten-AUTHORS.txt": {
+      "bytes": 29004,
+      "mode": "0644",
+      "sha256": "8585fa1b981f576f52806833481323007ccac5c00f31a873215e31c0f42820f0"
+    },
+    "licenses/emscripten-MIT-NCSA.txt": {
+      "bytes": 5093,
+      "mode": "0644",
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    },
+    "licenses/emscripten-runtime-notices.txt": {
+      "bytes": 3053,
+      "mode": "0644",
+      "sha256": "baa6e9f64c97b6c82b7acb4f0ce5c7b5ef5acc604b74f4bde315ff6e3d757d59"
+    },
+    "licenses/musl-MIT.txt": {
+      "bytes": 6204,
+      "mode": "0644",
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    },
+    "licenses/musl-extra-notices.txt": {
+      "bytes": 1552,
+      "mode": "0644",
+      "sha256": "459535eaca798b770b7173fd7b521f88e087e9ac68f906dbcb78c9a17d98cc32"
+    },
+    "licenses/musl-math-notices.txt": {
+      "bytes": 89973,
+      "mode": "0644",
+      "sha256": "9beab8831a8c3e2dd7126b254ceb59c88d21f6b0d7e8784dceab4f57c42eb99e"
+    },
+    "licenses/pcg-MIT.txt": {
+      "bytes": 1093,
+      "mode": "0644",
+      "sha256": "67cce7e631a9068dad37306bd8fbf51753c918bcbd3acaf312b8ecc4707a3dae"
+    },
+    "licenses/pico-logo-MIT.txt": {
+      "bytes": 1072,
+      "mode": "0644",
+      "sha256": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e"
+    },
+    "manifest.json": {
+      "bytes": 3227,
+      "mode": "0644",
+      "sha256": "06ad166284d265335391f5f81a453926e00cb90a20d7a13644785b3169e9ef58"
+    }
+  },
+  "recordedAtUTC": "2026-12-13T21:19:31.255333+00:00",
+  "source": {
+    "dirty": false,
+    "repository": "https://github.com/CrispStrobe/CrispLogo",
+    "revision": "04e31cc5d01a92e294bf58f38eda089fac2da11e",
+    "tree": "71292a07db4dbcb264b0ab4d56c8db953474b149"
+  },
+  "testedBuildOutputsUnchanged": [
+    "build-host/logo",
+    "build-host/logoc",
+    "build-logoc-wasm/logoc.mjs",
+    "build-logoc-wasm/logoc.wasm"
+  ],
+  "testedInputHashesMatchingPublishedCommit": 126,
+  "testedSourceRecordSHA256": "e667a03df2f8c29375696df1b2c429852d3a5c586af0bf15bc0715311188b356"
+}

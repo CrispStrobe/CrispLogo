@@ -977,6 +977,35 @@ int main(void) {
             with self.subTest(command=command):
                 self.refusal(command + '\n', 1, column)
 
+    def test_while_direct_predicate_without_output_is_a_boolean_error(self):
+        for exit_statement in ([], ['  stop']):
+            with self.subTest(exit_statement=exit_statement):
+                definition = ['to condition', '  print "checked', *exit_statement, 'end']
+                lines = definition + ['to probe',
+                    '  WhIlE [condition] [print "unreachable]', 'end', 'probe']
+                result, oracle = self.differential('\n'.join(lines) + '\n', 'checked\n', status=1)
+                cause = 'while is not true or false in probe\n'
+                self.assertEqual(oracle.stderr, f'{self.source}:{len(lines)}: {cause}'.encode())
+                self.assertEqual(result.stderr,
+                                 f'{self.source}:{len(definition) + 2}:3: {cause}'.encode())
+
+    def test_while_nested_predicate_operand_still_requires_an_output(self):
+        # A direct predicate result may be absent; inputs consumed by another
+        # reporter retain the compiled profile's required-value diagnostic.
+        source = ('to condition\n  print "checked\n  stop\nend\n'
+                  'to probe\n  while [not condition] [print "unreachable]\nend\nprobe\n')
+        result, oracle = self.differential(source, 'checked\n', status=1)
+        self.assertEqual(oracle.stderr,
+                         f'{self.source}:8: while is not true or false in probe\n'.encode())
+        self.assertEqual(result.stderr,
+                         f"{self.source}:6:14: condition didn't output in probe\n".encode())
+
+    def test_while_direct_predicate_rechecks_returned_boolean_words(self):
+        source = ('to condition\n  make "checks :checks + 1\n  print :checks\n'
+                  '  if :checks < 3 [output "TrUe]\n  output "FaLsE\nend\n'
+                  'make "checks 0\nwhile [condition] [print "body]\nprint :checks\n')
+        self.differential(source, '1\nbody\n2\nbody\n3\n3\n')
+
     def test_host_cancellation_and_same_process_restart(self):
         # Empty loop iterations must poll even when there are no turtle or
         # console callbacks in the body. A cancelled run may be restarted.

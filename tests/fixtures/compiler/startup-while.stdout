@@ -1,0 +1,39 @@
+skip
+word.true
+check 3
+3
+check 2
+2
+check 1
+1
+check 0
+0
+99
+4
+outer 1
+inner 1
+repeat 1
+repeat 2
+after 1
+outer 1
+inner 1
+repeat 1
+repeat 2
+after 1
+caller 1
+outer 2
+inner 2
+repeat 1
+repeat 2
+after 2
+outer 2
+inner 2
+repeat 1
+repeat 2
+after 2
+caller 2
+outside -1
+stop 1
+stop 2
+3
+3

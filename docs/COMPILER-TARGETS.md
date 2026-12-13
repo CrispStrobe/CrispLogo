@@ -654,6 +654,16 @@ acceptance claims until all their required operations are admitted.
 
 ### CL10.11 JavaScript startup WHILE loops
 
+**Implemented and qualified:** [PR #100](https://github.com/CrispStrobe/CrispLogo/pull/100)
+adds literal-predicate WHILE with reevaluation, dynamic input effects,
+inherited REPCOUNT, procedure returns and cancellable empty bodies. Native
+interpreter/C99/Node comparisons, all three Linux browser engines, both
+19-test compiler worker runs, package verification and eleven offline
+exports pass. B128 fixes the direct no-output predicate diagnostic in both
+emitters; nested required-output checks retain their documented profile
+distinction. Startup now reaches `BEFORE?` at 35:8 (CL10.12).
+[Original evidence and source identities](qualification/2026-12-13-js-while.md).
+
 **Prerequisite:** CL10.10 and the unchanged startup source reaching `WHILE`
 at 34:3. **Deliver:** reuse the frontend's literal predicate and instruction
 blocks to implement the existing interpreter/C99 `WHILE` contract. Evaluate
@@ -667,6 +677,21 @@ loop must remain cancellable; cancellation or failure must allow a fresh
 run. Re-audit all eleven sources and record the actual next refusal.
 The archived insertion/sorting helpers also use word/list reporters; this
 task does not imply their admission or complete startup execution.
+
+### CL10.12 JavaScript startup word ordering
+
+**Prerequisite:** CL10.11 and unchanged startup now reaching `BEFORE?`
+at 35:8. **Deliver:** the existing interpreter/C99 two-input
+`BEFORE?`/`BEFOREP` comparison of printed Logo word spellings, preserving
+case-sensitive lexical order and numeric-word spelling.
+**Done when** Node and the packaged browser route agree with independent
+native oracles for equal words, empty words, prefixes, mixed ASCII case,
+numeric values and numeric words with leading zeros. Preserve one-time
+left-to-right input effects, invalid-input precedence and authored
+spelling/location. Re-audit all eleven sources and record the next actual
+refusal. `FIRST`, `BUTFIRST`, `FPUT`, `REVERSE`, complete sorting helpers
+and full startup execution retain their own measured acceptance; adding
+word comparison alone does not admit those operations.
 
 ### CL11.12 C99 archived parent-path helper
 
@@ -697,7 +722,7 @@ EM route requires a measured deficiency in the existing C89 route.
 
 ### Remaining reviewed-source coverage
 
-The source-built compiler with CL10.3–8, CL10.10 and CL11.11 was audited on 13 December with
+The source-built compiler with CL10.3–8, CL10.10–11 and CL11.11 was audited on 13 December with
 `python3 scripts/audit_compiler_examples.py --target c99` and `--target js`.
 The denominator is the eleven unchanged members of the admitted source ZIP.
 This is compile admission, not execution of every admitted program.
@@ -717,7 +742,7 @@ This is compile admission, not execution of every admitted program.
 | `samples/square` | Admitted | Admitted |
 | `samples/stars` | Admitted | `WRAP`, 11:3 — CL10.9 |
 | `samples/webturtle` | Parenthesized `http.element`, 17:7 | Same |
-| `startup` | Admitted | `WHILE`, 34:3 — CL10.11 |
+| `startup` | Admitted | `BEFORE?`, 35:8 — CL10.12 |
 | `tools/migrate` | `DIR?`, 12:10 | Same |
 
 Thus C99 admits 5/11 and JavaScript 3/11 in this selected corpus. Preserve

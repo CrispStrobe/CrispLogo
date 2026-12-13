@@ -1,0 +1,606 @@
+{
+  "baselineRevision": "93a821f707cc09f48e3e64f4b01bb21d49e90676",
+  "baselineCompilerSha256": "2f45db0e0a4e98164bf27cb7b770bb9566803972337459082d4e8aec0b0a397f",
+  "candidateCompilerSha256": "6ec014868a03fb0fcecdcf3873e2cc216fdbc1ac4491ac9fa6d0a19c8af5a7ee",
+  "candidateSourceHashes": {
+    "compiler/emit.c": "553067823e5539d0d0e1c630443c7005ef1d9637810171561b73f7fd26a42eca",
+    "compiler/js_emit.c": "7cd8011031dac20aef84e515d7ecdc469684f571decccd54877e8e0cfdba0c96"
+  },
+  "comparisons": [
+    {
+      "source": "demos/graphics",
+      "profile": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "demos/graphics",
+      "profile": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "demos/graphics",
+      "profile": "js",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "demos/sound",
+      "profile": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "demos/sound",
+      "profile": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "demos/sound",
+      "profile": "js",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "games/parcel",
+      "profile": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "games/parcel:6:22: a literal list is outside the compact C89 profile\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "games/parcel:6:22: a literal list is outside the compact C89 profile\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "games/parcel",
+      "profile": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "b8ebf523cab662755f39c2a1bf427ab9df536ce022cc53d2ea178e7cee7f4893"
+      },
+      "candidate": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "b8ebf523cab662755f39c2a1bf427ab9df536ce022cc53d2ea178e7cee7f4893"
+      }
+    },
+    {
+      "source": "games/parcel",
+      "profile": "js",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "87d8fc17b88d719c030a0a976abeed47cf7c0e883105a55b2f23e152d71a0a0d"
+      },
+      "candidate": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "87d8fc17b88d719c030a0a976abeed47cf7c0e883105a55b2f23e152d71a0a0d"
+      }
+    },
+    {
+      "source": "network/ping",
+      "profile": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "network/ping",
+      "profile": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "network/ping",
+      "profile": "js",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "pfs",
+      "profile": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "pfs",
+      "profile": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "pfs",
+      "profile": "js",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "samples/hello",
+      "profile": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "samples/hello:3:7: a literal list is outside the compact C89 profile\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "samples/hello:3:7: a literal list is outside the compact C89 profile\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "samples/hello",
+      "profile": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "1c59afad150c9ef101f3009613f46424d507a7ba46633798e232f3e99e6e488a"
+      },
+      "candidate": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "1c59afad150c9ef101f3009613f46424d507a7ba46633798e232f3e99e6e488a"
+      }
+    },
+    {
+      "source": "samples/hello",
+      "profile": "js",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "19bd1adec334b83d01cd455904947dd07805d258d4eb0f87c12af7870d7fa51c"
+      },
+      "candidate": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "19bd1adec334b83d01cd455904947dd07805d258d4eb0f87c12af7870d7fa51c"
+      }
+    },
+    {
+      "source": "samples/square",
+      "profile": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "samples/square:2:1: clearscreen is outside the compact C89 profile\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "samples/square:2:1: clearscreen is outside the compact C89 profile\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "samples/square",
+      "profile": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "8ca1a902c8ae4000e87edfd2581caf5190cd4ad1fab9952144a8c6a791db23ff"
+      },
+      "candidate": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "8ca1a902c8ae4000e87edfd2581caf5190cd4ad1fab9952144a8c6a791db23ff"
+      }
+    },
+    {
+      "source": "samples/square",
+      "profile": "js",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "a2d708db57201c22a62e1f9b7d0a4ca4abd61edbc149b3682ce20b3cfad2030a"
+      },
+      "candidate": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "a2d708db57201c22a62e1f9b7d0a4ca4abd61edbc149b3682ce20b3cfad2030a"
+      }
+    },
+    {
+      "source": "samples/stars",
+      "profile": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "samples/stars:2:3: cs is outside the compact C89 profile\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "samples/stars:2:3: cs is outside the compact C89 profile\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "samples/stars",
+      "profile": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "7d5e5c199f4ad59550537c8e99e4848256c4850e074ecbb1386da54efb44f2f6"
+      },
+      "candidate": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "7d5e5c199f4ad59550537c8e99e4848256c4850e074ecbb1386da54efb44f2f6"
+      }
+    },
+    {
+      "source": "samples/stars",
+      "profile": "js",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "samples/stars:11:3: wrap is outside the JavaScript profile\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "samples/stars:11:3: wrap is outside the JavaScript profile\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "samples/webturtle",
+      "profile": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "samples/webturtle",
+      "profile": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "samples/webturtle",
+      "profile": "js",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "startup",
+      "profile": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "startup:6:25: int is outside the compact C89 profile\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "startup:6:25: int is outside the compact C89 profile\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "startup",
+      "profile": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "bd374907bcb1ac7eb4ecccda6ddfbc191e3b4b3746b549f9723378e9649fac57"
+      },
+      "candidate": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "bd374907bcb1ac7eb4ecccda6ddfbc191e3b4b3746b549f9723378e9649fac57"
+      }
+    },
+    {
+      "source": "startup",
+      "profile": "js",
+      "identical": false,
+      "baseline": {
+        "status": 1,
+        "stderr": "startup:34:3: while is outside the JavaScript profile\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "startup:35:8: before? is outside the JavaScript profile\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "tools/migrate",
+      "profile": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "tools/migrate",
+      "profile": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "tools/migrate",
+      "profile": "js",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "stdout": "",
+        "outputSha256": null
+      },
+      "candidate": {
+        "status": 1,
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "stdout": "",
+        "outputSha256": null
+      }
+    },
+    {
+      "source": "compact-console.lgo",
+      "profile": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "0704a8658fea57de4c234287f9cac71cb8446825b1183fef0525010cdeebc5ff"
+      },
+      "candidate": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "0704a8658fea57de4c234287f9cac71cb8446825b1183fef0525010cdeebc5ff"
+      }
+    },
+    {
+      "source": "compact-range-failure.lgo",
+      "profile": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "f74fe826cf37becb117a866e9549aeebdbd387c5cf27abed9478d58e50eb5ed4"
+      },
+      "candidate": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "",
+        "outputSha256": "f74fe826cf37becb117a866e9549aeebdbd387c5cf27abed9478d58e50eb5ed4"
+      }
+    }
+  ]
+}

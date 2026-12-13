@@ -39,6 +39,7 @@ for (const [profile, filename, fixture] of [
     ['js', 'stars-random.lgo', 'fixtures/compiler/stars-random.lgo'],
     ['js', 'startup-sin.lgo', 'fixtures/compiler/startup-sin.lgo'],
     ['js', 'startup-remainder.lgo', 'fixtures/compiler/startup-remainder.lgo'],
+    ['js', 'startup-while.lgo', 'fixtures/compiler/startup-while.lgo'],
     ['js', 'startup-sin-angles.lgo', 'fixtures/compiler/startup-sin-angles.lgo'],
     ['js', 'startup-int.lgo', 'fixtures/compiler/startup-int.lgo'],
     ['js', 'startup-abs.lgo', 'fixtures/compiler/startup-abs.lgo']
@@ -52,7 +53,7 @@ for (const [profile, filename, fixture] of [
         execFileSync(nativeCompiler, ['--target', profile, filename, '-o', output], {cwd: work});
         const generated = await compileLogo(await readFile(source, 'utf8'), {profile, filename});
         assert.equal(generated, await readFile(join(work, output), 'utf8'));
-        if (['startup-int.lgo', 'startup-abs.lgo', 'startup-sin.lgo', 'startup-remainder.lgo', 'startup-sin-angles.lgo',
+        if (['startup-int.lgo', 'startup-abs.lgo', 'startup-sin.lgo', 'startup-remainder.lgo', 'startup-while.lgo', 'startup-sin-angles.lgo',
             'stars-palette.lgo', 'stars-setpos.lgo', 'stars-random.lgo'].includes(filename)) {
             let sinEvents;
             if (filename === 'startup-sin-angles.lgo') {
@@ -64,6 +65,13 @@ for (const [profile, filename, fixture] of [
                 sinEvents = execFileSync(binary, ['full-trace'], {cwd: work, encoding: 'utf8'})
                     .trimEnd().split('\n').map(line => JSON.parse(line));
                 assert.equal(sinEvents.length, 453);
+            }
+            if (filename === 'startup-while.lgo') {
+                execFileSync(nativeCompiler, ['--target', 'c99', filename, '-o', 'oracle.c'], {cwd: work});
+                const binary = join(work, 'oracle');
+                execFileSync(process.env.CC || 'cc', ['-std=c99', 'oracle.c', '-lm', '-o', binary], {cwd: work});
+                assert.equal(execFileSync(binary, {encoding: 'utf8'}), await readFile(new URL(
+                    'fixtures/compiler/startup-while.stdout', import.meta.url), 'utf8'));
             }
             await writeFile(join(work, 'packaged.mjs'), generated);
             const {runLogo} = await import(pathToFileURL(join(work, 'packaged.mjs')));
@@ -100,15 +108,20 @@ for (const [profile, filename, fixture] of [
     });
 }
 
-test('packaged JavaScript preserves numeric, palette and SETPOS runtime diagnostics', async t => {
+test('packaged JavaScript preserves numeric, loop, palette and SETPOS runtime diagnostics', async t => {
     const work = await mkdtemp(join(tmpdir(), 'logo-packaged-diagnostics-'));
     t.after(() => rm(work, {recursive: true, force: true}));
-    for (const [name, instruction, column, message] of [
+    for (const [name, instruction, column, message, definition = ''] of [
         ['int', 'print InT [blue]', 9, "InT doesn't like [blue] as input in probe"],
         ['abs', 'print AbS [blue]', 9, "AbS doesn't like [blue] as input in probe"],
         ['sin', 'print SiN [blue]', 9, "SiN doesn't like [blue] as input in probe"],
         ['remainder', 'print ReMaInDeR 2 [blue]', 9, "ReMaInDeR doesn't like [blue] as input in probe"],
         ['remainder-zero', 'print ReMaInDeR 3 -0.75', 9, "Can't divide by zero in probe"],
+        ['while', 'WhIlE [1] [print "unreachable]', 3, 'while is not true or false in probe'],
+        ['while-no-output', 'WhIlE [empty] []', 3, 'while is not true or false in probe',
+            'to empty\n  stop\nend\n'],
+        ['while-nested-no-output', 'WhIlE [not empty] []', 14, "empty didn't output in probe",
+            'to empty\n  stop\nend\n'],
         ['random', 'print RaNdOm 0.5', 9, "RaNdOm doesn't like 0.5 as input in probe"],
         ['rerandom', '(ReRaNdOm "blue)', 4, "ReRaNdOm doesn't like blue as input in probe"],
         ['setpos', 'SeTpOs [blue 2]', 3, "SeTpOs doesn't like [blue 2] as input in probe"],
@@ -118,7 +131,8 @@ test('packaged JavaScript preserves numeric, palette and SETPOS runtime diagnost
         ['pen', 'SeTpC 65536', 3, "SeTpC doesn't like 65536 as input in probe"]
     ]) {
         const filename = name + '-failure.lgo';
-        const source = 'to probe\n  ' + instruction + '\nend\nprobe\n';
+        const source = definition + 'to probe\n  ' + instruction + '\nend\nprobe\n';
+        const line = definition.split('\n').length + 1;
         const generated = await compileLogo(source, {profile: 'js', filename});
         const module = join(work, name + '.mjs');
         await writeFile(module, generated);
@@ -130,8 +144,35 @@ test('packaged JavaScript preserves numeric, palette and SETPOS runtime diagnost
                 diagnostic: event => diagnostics.push(event), turtle: event => events.push(event)}), 1);
             assert.equal(stdout, '');
             assert.deepEqual(events, []);
-            assert.deepEqual(diagnostics, [{file: filename, line: 2, column, message}]);
+            assert.deepEqual(diagnostics, [{file: filename, line, column, message}]);
         }
+    }
+});
+
+test('packaged empty WHILE polls for cancellation and reuses the same module after failure', async t => {
+    const work = await mkdtemp(join(tmpdir(), 'logo-packaged-while-'));
+    t.after(() => rm(work, {recursive: true, force: true}));
+    const filename = 'while-input.lgo';
+    const source = 'make "condition readword\nwhile [:condition] []\nprint "done\n';
+    await writeFile(join(work, 'while.mjs'), await compileLogo(source, {profile: 'js', filename}));
+    const {runLogo} = await import(pathToFileURL(join(work, 'while.mjs')));
+    const observe = input => {
+        let text = '', offset = 0, polls = 0;
+        const diagnostics = [];
+        const status = runLogo({write: part => { text += part; },
+            readByte: () => offset < input.length ? input.charCodeAt(offset++) : -1,
+            cancelled: () => ++polls === 100,
+            diagnostic: event => diagnostics.push(event)});
+        return {status, text, diagnostics};
+    };
+    for (let replay = 0; replay < 2; replay++) {
+        assert.deepEqual(observe('true\n'), {status: 2, text: '', diagnostics: [
+            {file: filename, line: 2, column: 1, message: 'Stopped!'}
+        ]});
+        assert.deepEqual(observe('blue\n'), {status: 1, text: '', diagnostics: [
+            {file: filename, line: 2, column: 1, message: 'while is not true or false'}
+        ]});
+        assert.deepEqual(observe('FaLsE\n'), {status: 0, text: 'done\n', diagnostics: []});
     }
 });
 

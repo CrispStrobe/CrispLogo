@@ -468,7 +468,9 @@ static void statements(Emitter *e, int first, int loop)
             if (e->uses_heap) line(e, "lg_list_checkpoint(run, frame, list_floor);");
             location(e, n);
             line(e, "lg_poll(run);");
-            expression(e, a, loop, true);
+            // WHILE validates even an absent direct predicate result itself.
+            // Nested reporter inputs still require a value during evaluation.
+            expression(e, a, loop, false);
             location(e, n);
             line(e, "if (!lg_truth(run, \"while\", value%d)) break;", a);
             statements(e, n->body, loop);

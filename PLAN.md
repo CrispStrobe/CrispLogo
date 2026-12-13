@@ -5,17 +5,17 @@ current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
-This queue was reconciled on **13 December 2026**, through the #99
-REMAINDER implementation and its local native, three-engine compiler and
-relocated-package acceptance, plus the successful hosted native and browser
-gates. Each linked
+This queue was reconciled on **13 December 2026**, through the #100
+WHILE implementation and its completed local native, three-engine compiler
+and application, relocated-package and offline-export acceptance. Hosted
+workflow states are recorded separately in its qualification record. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
 a supplier dependency or hardware work; its description says which.
 
 ## Completed baseline to preserve
 
-- **ACK and CrispLLVM:** current-source compact C89 passed ACK EM44,
+- **ACK and CrispLLVM:** the qualified compact C89 source passed ACK EM44,
   Linux/i386 and EM22; rich C99 passed all 15 released-CrispLLVM console
   cases. Original hosted receipts are retained with verified artifact and
   supplier identities (CL11.7). The #97 source tree also passed the same
@@ -30,7 +30,7 @@ a supplier dependency or hardware work; its description says which.
   job supplied no receipt.
   [Dated CI snapshot](docs/COMPILER-TARGETS.md#qualification-snapshot-on-13-december-2026)
 - **Existing browser work:** static JavaScript export, `FS`/`FULLSCREEN`,
-  `WINDOW`, palette commands, `INT`, `ABS`, `SETPOS` and the compiled live terminal are
+  `WINDOW`, palette commands, `INT`, `ABS`, `SETPOS`, `WHILE` and the compiled live terminal are
   implemented. Current compiler/application checks passed Chromium,
   Firefox and WebKit; package manifests and original receipts are retained
   (CL11.7). [Browser evidence](docs/qualification/2026-12-13-language-slices.md#browser-and-packaged-compiler-checks).
@@ -84,27 +84,30 @@ a supplier dependency or hardware work; its description says which.
 
 ## 3. Implement the next measured language slices
 
-JavaScript palette commands, `INT`, `ABS`, `SETPOS`, `RANDOM`/`RERANDOM`, `SIN`
-and `REMAINDER`, and rich-C99 word `LAST`/`BUTLAST`,
+JavaScript palette commands, `INT`, `ABS`, `SETPOS`, `RANDOM`/`RERANDOM`, `SIN`,
+`REMAINDER` and `WHILE`, and rich-C99 word `LAST`/`BUTLAST`,
 are implemented with interpreter/C99 parity regressions. See
 [the language-slice record](docs/qualification/2026-12-13-language-slices.md)
-and [HISTORY.md](HISTORY.md) for CL10.3–8, CL10.10 and CL11.11.
+and [HISTORY.md](HISTORY.md) for CL10.3–8, CL10.10–11 and CL11.11.
 The [RANDOM/SIN record](docs/qualification/2026-12-13-js-random-sin.md)
 retains the qualified native, three-engine and relocated-package results.
 The [REMAINDER record](docs/qualification/2026-12-13-js-remainder.md)
 adds all three local compiler/application engines, a verified and relocated
 compiler package, edited/downloaded offline replay and the original hosted
-native/browser receipts. Other queued workflows remain unqualified.
+native/browser receipts. The [WHILE record](docs/qualification/2026-12-13-js-while.md)
+adds current local native, three-engine, clean-package and offline checks,
+including the B128 direct-predicate correction. Other queued workflows
+remain unqualified.
 
 - [ ] **[CL10.9 · JavaScript Stars wrapping](docs/COMPILER-TARGETS.md#cl109-javascript-stars-wrapping).**
   The new first Stars refusal is `WRAP` at 11:3. Port the C99 viewport,
   boundary events and wrapped geometry, then qualify the complete seeded
   drawing if the unchanged source is admitted.
-- [ ] **[CL10.11 · JavaScript startup loops](docs/COMPILER-TARGETS.md#cl1011-javascript-startup-while-loops).**
-  Implement the existing literal-predicate `WHILE` contract, preserving
-  reevaluation, input effects, Boolean diagnostics, inherited `REPCOUNT`,
-  procedure return and cancellation. Re-audit before selecting the next
-  list/word slice; complete startup acceptance remains separate.
+- [ ] **[CL10.12 · JavaScript startup word ordering](docs/COMPILER-TARGETS.md#cl1012-javascript-startup-word-ordering).**
+  The next startup refusal is `BEFORE?` at 35:8. Implement case-sensitive
+  comparison of Logo word spellings with input effects and authored errors,
+  then re-audit before selecting the next list operation. Complete startup
+  and sorting-helper execution remain separate.
 - [ ] **[CL11.12 · C99 parent-path helper](docs/COMPILER-TARGETS.md#cl1112-c99-archived-parent-path-helper).**
   Implement the word `MEMBER` behavior needed by unchanged `pfs.parent`,
   then compare root/nested paths and record the next full-server refusal.

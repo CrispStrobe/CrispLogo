@@ -1,0 +1,4 @@
+[1/4] Building C object CMakeFiles/logoc.dir/compiler/js_emit.c.o
+[2/4] Building C object CMakeFiles/logoc.dir/compiler/emit.c.o
+[3/4] Linking C executable logoc.mjs
+[4/4] Stage the Logo editor and its local compiler in browser-export
