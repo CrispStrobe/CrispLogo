@@ -2,6 +2,8 @@
 file(READ "${ROOT}/LICENSE" license HEX)
 if(JS)
     file(READ "${ROOT}/compiler/js_runtime.mjs" runtime HEX)
+    file(READ "${ROOT}/third_party/pcg/LICENSE-MIT.txt" pcg_license HEX)
+    set(runtime "2f2a0a${pcg_license}0a2a2f0a${runtime}")
     set(symbol logo_js_runtime)
 elseif(COMPACT)
     file(READ "${ROOT}/compiler/compact_runtime.h" runtime HEX)

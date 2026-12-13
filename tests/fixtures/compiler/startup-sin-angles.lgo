@@ -1,0 +1,30 @@
+; Copyright 2026 CrispLogo contributors. SPDX-License-Identifier: MIT.
+; Preserve raw binary32 SIN results as pen-up forward distances at heading zero.
+window pu
+repeat 200 [setpos [0 0] fd sin (repcount * 7.125 - 720)]
+setpos [0 0] fd sin 0
+setpos [0 0] fd sin -0
+setpos [0 0] fd sin 30
+setpos [0 0] fd sin -30
+setpos [0 0] fd sin 45
+setpos [0 0] fd sin -45
+setpos [0 0] fd sin 90
+setpos [0 0] fd sin -90
+setpos [0 0] fd sin 180
+setpos [0 0] fd sin -180
+setpos [0 0] fd sin 270
+setpos [0 0] fd sin 360
+setpos [0 0] fd sin 720
+setpos [0 0] fd sin -720
+setpos [0 0] fd sin 0.000001
+setpos [0 0] fd sin -0.000001
+setpos [0 0] fd sin 1e10
+setpos [0 0] fd sin -1e10
+setpos [0 0] fd sin 1e35
+setpos [0 0] fd sin -1e35
+setpos [0 0] fd sin "16777217
+setpos [0 0] fd sin "-2147483649
+setpos [0 0] fd sin "3.40282347e38
+setpos [0 0] fd sin "1n45
+setpos [0 0] fd sin "89.9999999
+setpos [0 0] fd sin "90.000004

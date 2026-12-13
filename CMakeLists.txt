@@ -767,6 +767,7 @@ if(BUILD_FOR_HOST AND (UNIX OR MINGW) AND (NOT EMSCRIPTEN OR LOGO_BUILD_WASM_COM
         COMMAND ${CMAKE_COMMAND} "-DROOT=${CMAKE_CURRENT_SOURCE_DIR}" -DJS=ON
                 "-DOUTPUT=${embedded_js_runtime}" -P "${CMAKE_CURRENT_SOURCE_DIR}/compiler/embed_runtime.cmake"
         DEPENDS LICENSE compiler/js_runtime.mjs compiler/embed_runtime.cmake
+                third_party/pcg/LICENSE-MIT.txt
         VERBATIM
     )
     add_executable(logoc compiler/main.c compiler/frontend.c compiler/emit.c compiler/compact.c

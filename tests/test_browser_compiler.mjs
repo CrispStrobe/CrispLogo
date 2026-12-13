@@ -28,6 +28,9 @@ const cases = [
     {profile: 'js', filename: 'window.lgo', result: 'windowJsSha256', path: './fixtures/compiler/stars-window.lgo'},
     {profile: 'js', filename: 'stars-palette.lgo', result: 'paletteJsSha256', path: './fixtures/compiler/stars-palette.lgo'},
     {profile: 'js', filename: 'stars-setpos.lgo', result: 'setposJsSha256', path: './fixtures/compiler/stars-setpos.lgo'},
+    {profile: 'js', filename: 'stars-random.lgo', result: 'randomJsSha256', path: './fixtures/compiler/stars-random.lgo'},
+    {profile: 'js', filename: 'startup-sin.lgo', result: 'sinJsSha256', path: './fixtures/compiler/startup-sin.lgo'},
+    {profile: 'js', filename: 'startup-sin-angles.lgo', result: 'sinAnglesJsSha256', path: './fixtures/compiler/startup-sin-angles.lgo'},
     {profile: 'js', filename: 'startup-int.lgo', result: 'intJsSha256', path: './fixtures/compiler/startup-int.lgo'},
     {profile: 'js', filename: 'startup-abs.lgo', result: 'absJsSha256', path: './fixtures/compiler/startup-abs.lgo'}
 ];

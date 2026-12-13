@@ -3,6 +3,8 @@ import {LogoApplicationRunner} from './js-application.mjs';
 import {runLogo as draw} from './squares.mjs';
 import {runLogo as drawPalette} from './palette.mjs';
 import {runLogo as drawSetpos} from './setpos.mjs';
+import {runLogo as drawRandom} from './random.mjs';
+import {runLogo as drawRandomHost} from './random-host.mjs';
 import parcelInputs from './parcel-inputs.mjs';
 
 async function replay() {
@@ -32,8 +34,54 @@ async function replay() {
   const computedLists = await consoleRun('computed-lists');
   const startupInt = await consoleRun('startup-int');
   const startupAbs = await consoleRun('startup-abs');
+  const startupSin = await consoleRun('startup-sin');
+  const sinEvents = [];
+  const sinStatus = await run('startup-sin-angles', {turtle: event => sinEvents.push(event)});
+  const startupSinAngles = {status: sinStatus, events: sinEvents};
+  const random = await consoleRun('random');
+
+  function observeRandom(program, randomU32) {
+    let text = '', draws = 0;
+    const diagnostics = [];
+    const status = program({write: part => { text += part; },
+      randomU32: randomU32 && (() => { draws++; return randomU32(); }),
+      diagnostic: event => diagnostics.push(event)});
+    return {status, text, draws, diagnostics};
+  }
+  const randomReplays = [];
+  for (let replay = 0; replay < 2; replay++) {
+    randomReplays.push(observeRandom(drawRandom, () => false));
+  }
+  const randomHostFailures = [observeRandom(drawRandomHost), observeRandom(drawRandomHost, () => false),
+    observeRandom(drawRandomHost, () => { throw new Error('Entropy provider unavailable'); })];
+  // The same module must request fresh host entropy even after an earlier run seeded it.
+  const randomHost = [0x89abcdef, 0x12345678, 0xffffffff].map(word =>
+    observeRandom(drawRandomHost, () => word));
+
+  // Import the production worker under a deterministic browser entropy provider.
+  const randomWorker = await new Promise((resolve, reject) => {
+    const worker = new Worker(new URL('./fixed-entropy-worker.mjs', location.href), {type: 'module'});
+    let text = '', draws = 0;
+    const diagnostics = [];
+    worker.onerror = event => { worker.terminate(); reject(new Error(event.message)); };
+    worker.onmessage = ({data}) => {
+      switch (data.type) {
+      case 'entropy': draws++; break;
+      case 'write': text += data.value; break;
+      case 'diagnostic': diagnostics.push(data.value); break;
+      case 'done':
+        worker.terminate();
+        resolve({status: data.status, text, draws, diagnostics});
+        break;
+      default:
+        worker.terminate();
+        reject(new Error(data.message || 'Unexpected entropy worker event ' + data.type));
+      }
+    };
+    worker.postMessage({url: new URL('./random-host.mjs', location.href).href, stdin: new Uint8Array()});
+  });
   const languageFailures = {};
-  for (const name of ['int', 'abs', 'background', 'pen', 'setpos', 'setpos-short', 'setpos-bounds']) {
+  for (const name of ['int', 'abs', 'sin', 'random', 'rerandom', 'background', 'pen', 'setpos', 'setpos-short', 'setpos-bounds']) {
     let text = '';
     const diagnostics = [], events = [];
     const status = await run(name + '-failure', {write: part => { text += part; },
@@ -119,7 +167,8 @@ async function replay() {
   const parcel = {balanced: await fresh, eof: await consoleRun('parcel')};
   for (const name of ['invalid', 'uneven']) parcel[name] = await consoleRun('parcel', encode(parcelInputs[name]));
   const badInput = await consoleRun('parcel', 'blue').then(() => '', e => e.name);
-  return {consoleResult, predicates, item, computedLists, startupInt, startupAbs, palette, setpos, languageFailures,
+  return {consoleResult, predicates, item, computedLists, startupInt, startupAbs, startupSin, startupSinAngles,
+    random, randomReplays, randomHost, randomHostFailures, randomWorker, palette, setpos, languageFailures,
     itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics,
     stopped, marker, parcel, badInput};
 }

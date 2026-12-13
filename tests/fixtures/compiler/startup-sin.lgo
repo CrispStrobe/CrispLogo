@@ -1,0 +1,22 @@
+; Copyright 2026 CrispLogo contributors. SPDX-License-Identifier: MIT.
+; Reduce startup's chord calculation with stable sine outputs.
+to chord :radius :halfturn
+  output 2 * :radius * sin (abs :halfturn)
+end
+to seen :x
+  print :x
+  output :x
+end
+print chord 12 -90
+print sin 0
+print sin 90
+print sin -90
+print sin "030
+print sin -0
+print equal? sin "16777217 sin 16777216
+print equal? sin "-2147483649 sin -2147483648
+print sum sin seen 30 sin seen -90
+make "big product 1e35 1e35
+print sin :big
+print sin (0 - :big)
+print sin (:big - :big)

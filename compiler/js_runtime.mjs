@@ -144,6 +144,7 @@ function createRuntime(host, file) {
     let current = root, line = 1, column = 1;
     let x = 0, y = 0, heading = 0, penDown = true, visible = true;
     let penColour = 254, bgColour = 255;
+    let seeded = false, randomState = 0n;
     const failure = Symbol("Logo failure"), stopped = Symbol("Logo stopped");
 
     function fail(message) {
@@ -205,6 +206,18 @@ function createRuntime(host, file) {
         if (n !== undefined) return n;
         if (!spelling) fail("I don't know what to do with " + logoText(value));
         fail(spelling + " doesn't like " + logoText(value) + " as input");
+    }
+
+    // Fixed-stream PCG32 XSH-RR, translated from third_party/pcg/pcg32_impl.h.
+    // Copyright 2014-2019 Melissa O'Neill and the PCG Project contributors.
+    // The complete MIT notice is embedded alongside this runtime.
+    function randomDraw() {
+        const previous = randomState;
+        randomState = BigInt.asUintN(64,
+            previous * 6364136223846793005n + 1442695040888963407n);
+        const shifted = Number(BigInt.asUintN(32, ((previous >> 18n) ^ previous) >> 27n));
+        const rotate = Number(previous >> 59n);
+        return ((shifted >>> rotate) | (shifted << ((-rotate) & 31))) >>> 0;
     }
 
     function item(spelling, position, object) {
@@ -288,6 +301,37 @@ function createRuntime(host, file) {
         absolute(spelling, value) {
             // numeric() already converts words to binary32; ABS only clears the sign.
             return Math.abs(numeric(value, spelling));
+        },
+        sine(spelling, value) {
+            // Match the native float constant and multiplication before sinf.
+            const radians = f32(numeric(value, spelling) * f32(f32(Math.PI) / 180));
+            return f32(Math.sin(radians));
+        },
+        rerandom(spelling, value) {
+            const n = numeric(value, spelling);
+            if (!Number.isFinite(n)) fail(spelling + " doesn't like " + logoText(value) + " as input");
+            const seed = Math.trunc(n % 4294967296) >>> 0;
+            randomState = 0n;
+            randomDraw();
+            randomState += BigInt(seed);
+            randomDraw();
+            seeded = true;
+        },
+        random(spelling, value) {
+            const n = numeric(value, spelling);
+            if (!Number.isFinite(n) || n < 1 || n > 2147483647)
+                fail(spelling + " doesn't like " + logoText(value) + " as input");
+            let draw;
+            if (seeded) draw = randomDraw();
+            else {
+                if (typeof host.randomU32 !== "function") fail("Random host unavailable");
+                try { draw = host.randomU32(); }
+                catch { fail("Random host rejected draw"); }
+                if (!Number.isInteger(draw) || draw < 0 || draw > 4294967295)
+                    fail("Random host rejected draw");
+            }
+            // Match C99's modulo draw, then its conversion back to Logo binary32.
+            return f32(draw % Math.trunc(n));
         },
         execute(body) {
             try {
