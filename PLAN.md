@@ -5,10 +5,9 @@ current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
-This queue was reconciled on **13 December 2026**, through the #100
-WHILE implementation and its completed local native, three-engine compiler
-and application, relocated-package and offline-export acceptance. Hosted
-workflow states are recorded separately in its qualification record. Each linked
+This queue was reconciled on **14 December 2026** through the #101
+JavaScript WRAP and Stars work. The [qualification record](docs/qualification/2026-12-14-js-wrap.md)
+links the native, browser, package and hosted toolchain results. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
 a supplier dependency or hardware work; its description says which.
@@ -21,19 +20,21 @@ a supplier dependency or hardware work; its description says which.
   supplier identities (CL11.7). The #97 source tree also passed the same
   fixed cases; its [new hosted receipts](docs/qualification/2026-12-13-js-random-sin.md#hosted-c-toolchain-and-desktop-refresh)
   preserve the distinct merge/head identities.
+  The [#101 replay](docs/qualification/2026-12-14-js-wrap.md#ack-and-crispllvm)
+  passed the same ACK and CrispLLVM cases.
   [Hosted evidence](docs/qualification/2026-12-13-language-slices.md#hosted-ack-and-crispllvm) ·
   [Source-build receipts](docs/qualification/2026-12-13-toolchains.md) ·
   [Supported profiles](docs/TOOLCHAIN-COMPATIBILITY.md)
-- **Desktop:** the #97 source has fresh retained Linux/Windows x64/ARM64
-  and Intel macOS receipt sets. Apple Silicon is still queued and lacks
-  a completed receipt under CL11.2. The earlier cancelled Apple Silicon
-  job supplied no receipt.
-  [Dated CI snapshot](docs/COMPILER-TARGETS.md#qualification-snapshot-on-13-december-2026)
+- **Desktop (CL11.2)** is complete for the #101 implementation. All six
+  native Linux, macOS and Windows x64/ARM64 hosts passed. The
+  [desktop record](docs/qualification/2026-12-14-js-wrap.md#desktop-compiler-qualification)
+  retains all seven artifact identities, 20 regenerated-file matches,
+  99 application observations, 44 driver cases and 50 ABI inspections.
 - **Existing browser work:** static JavaScript export, `FS`/`FULLSCREEN`,
-  `WINDOW`, palette commands, `INT`, `ABS`, `SETPOS`, `WHILE` and the compiled live terminal are
+  `WINDOW`, `WRAP`, palette commands, `INT`, `ABS`, `SETPOS`, `WHILE` and the compiled live terminal are
   implemented. Current compiler/application checks passed Chromium,
   Firefox and WebKit; package manifests and original receipts are retained
-  (CL11.7). [Browser evidence](docs/qualification/2026-12-13-language-slices.md#browser-and-packaged-compiler-checks).
+  (CL11.7). [Browser evidence](docs/qualification/2026-12-14-js-wrap.md#browser-and-package-checks).
   [ABS qualification](docs/qualification/2026-12-13-js-abs.md) records its
   separate compiler/package and browser replay. [SETPOS qualification](docs/qualification/2026-12-13-js-setpos.md)
   retains its current three-engine results and explicit relocated-package checks.
@@ -45,13 +46,8 @@ a supplier dependency or hardware work; its description says which.
   package and native MCS-51 emission have landed. Follow-ups qualify new
   packages, hosts or current-source firmware rather than reopen those slices.
 
-## 1. Close evidence and ship current compiler packages
+## 1. Ship current compiler packages
 
-- [ ] **[CL11.2 · Desktop receipt closeout](docs/COMPILER-TARGETS.md#desktop-and-distribution).**
-  Complete and inspect the current-source Apple Silicon receipt set;
-  the other five sets are retained for the qualified #97 source tree. Preserve
-  four C regeneration comparisons, both application sets, driver behavior
-  and ABI checks.
 - [ ] **[CL00.2 · Current-source distributions](docs/COMPILER-TARGETS.md#cl002-current-source-compiler-distributions).**
   Rebuild and admit the native Linux compiler and browser compiler archives
   from a selected qualified revision. Check inventories, hashes, notices,
@@ -84,11 +80,11 @@ a supplier dependency or hardware work; its description says which.
 
 ## 3. Implement the next measured language slices
 
-JavaScript palette commands, `INT`, `ABS`, `SETPOS`, `RANDOM`/`RERANDOM`, `SIN`,
+JavaScript `WRAP`, palette commands, `INT`, `ABS`, `SETPOS`, `RANDOM`/`RERANDOM`, `SIN`,
 `REMAINDER` and `WHILE`, and rich-C99 word `LAST`/`BUTLAST`,
 are implemented with interpreter/C99 parity regressions. See
 [the language-slice record](docs/qualification/2026-12-13-language-slices.md)
-and [HISTORY.md](HISTORY.md) for CL10.3–8, CL10.10–11 and CL11.11.
+and [HISTORY.md](HISTORY.md) for CL10.3–11 and CL11.11.
 The [RANDOM/SIN record](docs/qualification/2026-12-13-js-random-sin.md)
 retains the qualified native, three-engine and relocated-package results.
 The [REMAINDER record](docs/qualification/2026-12-13-js-remainder.md)
@@ -96,13 +92,11 @@ adds all three local compiler/application engines, a verified and relocated
 compiler package, edited/downloaded offline replay and the original hosted
 native/browser receipts. The [WHILE record](docs/qualification/2026-12-13-js-while.md)
 adds current local native, three-engine, clean-package and offline checks,
-including the B128 direct-predicate correction. Other queued workflows
-remain unqualified.
+including the B128 direct-predicate correction.
+The [WRAP record](docs/qualification/2026-12-14-js-wrap.md) adds the complete
+seeded Stars drawing, the PicoCalc canvas comparison and the viewport tests
+in Chromium, Firefox and WebKit.
 
-- [ ] **[CL10.9 · JavaScript Stars wrapping](docs/COMPILER-TARGETS.md#cl109-javascript-stars-wrapping).**
-  The new first Stars refusal is `WRAP` at 11:3. Port the C99 viewport,
-  boundary events and wrapped geometry, then qualify the complete seeded
-  drawing if the unchanged source is admitted.
 - [ ] **[CL10.12 · JavaScript startup word ordering](docs/COMPILER-TARGETS.md#cl1012-javascript-startup-word-ordering).**
   The next startup refusal is `BEFORE?` at 35:8. Implement case-sensitive
   comparison of Logo word spellings with input effects and authored errors,
@@ -114,7 +108,7 @@ remain unqualified.
   General list support, filesystems and HTTP retain separate scope.
 
 The [current eleven-source matrix](docs/COMPILER-TARGETS.md#remaining-reviewed-source-coverage)
-admits **5/11 C99** and **3/11 JavaScript** programs. It records the other
+admits **5/11 C99** and **4/11 JavaScript** programs. It records the other
 first refusals explicitly; compile admission alone is not execution coverage.
 
 ## 4. Supplier and target follow-ups

@@ -21,18 +21,30 @@ node --input-type=module -e 'import {runLogo} from "./hello.mjs"; process.exitCo
 
 This prints `Hello from Pico Logo` and a newline. Move `hello.mjs` to run it elsewhere. The module includes the compiled procedures, runtime and project/PCG MIT notices. It requires ES modules and BigInt (ES2020). Each call to `runLogo(host)` starts a fresh workspace, turtle and random state. Earlier download hosts may import the same function as `run`.
 
-| Optional host method | Behavior |
+| Optional host member | Behavior |
 | --- | --- |
 | `write(text)` | Receives each printed line including its newline. Returning `false` rejects it. |
 | `readByte()` | Returns the next byte (0–255), −1 for EOF, −2 for an input error, or −3 for Stop. Omitting the callback supplies EOF. |
 | `randomU32()` | Returns one integer JavaScript Number from 0 through 4,294,967,295 for an unseeded `RANDOM` call. Missing callbacks, invalid results and thrown exceptions produce a positioned Logo error. Seeded calls do not use it. |
-| `turtle(event)` | Receives ordered `line`, `pose`, `clear`, `fullscreen`, `window`, `pen` and `background` events. Coordinates are in Logo units. Returning `false` rejects the event. |
+| `turtle(event)` | Receives ordered `line`, `pose`, `clear`, `fullscreen`, `window`, `wrap`, `pen` and `background` events. Coordinates are in Logo units. Returning `false` rejects the event. |
+| `viewport` | Pass `{width, height}` for wrapped movement. Both dimensions must be integers from 1 to 65,535. Each run reads the dimensions once. |
 | `diagnostic({file, line, column, message})` | Receives the authored filename, one-based line and byte column, and Logo error text. |
 | `cancelled()` | Returning a truthy value at a poll stops execution. |
 
 The result is `0` for success, `1` for a Logo error and `2` for cooperative cancellation. Supply the callbacks the program needs. A drawing requires `turtle`, and a `PRINT` requires `write`. Exceptions from `randomU32` become `Random host rejected draw`; JavaScript exceptions from the other synchronous host callbacks propagate to their caller.
 
 `FULLSCREEN` (or `FS`) asks the host to give its display to graphics. `WINDOW` lets the turtle move beyond the display edges. Each command sends one event carrying the current position, heading, visibility, pen and palette. For example, `cs fs window` sends `clear`, two `pose` events from `cs`, then `fullscreen` and `window`. A subsequent stroke can start or end offscreen.
+
+Each run begins in `WINDOW`. After `WRAP`, a pen-down move sends a `line`
+to the original endpoint, followed by a `pose` inside the viewport. The next
+move starts at this pose. For example, `wrap setpos [162 -162]` on a
+320 × 320 canvas draws towards (162, −162) and resumes at (−158, 158).
+The host uses the original endpoint to [draw across every edge](#drawing-across-viewport-edges).
+With the pen up, only the pose changes. Switching from `WINDOW` to `WRAP`
+while offscreen resets position and heading to zero and sends `wrap` followed
+by `pose`. With unknown or invalid dimensions, `WRAP` still sends its event.
+The first wrapped move then reports `WRAP movement requires a turtle viewport`
+at that move's source position before sending any stroke.
 
 `SETPENCOLOR`/`SETPC` and `SETBACKGROUND`/`SETBG` update the palette indices
 carried by every subsequent event, including strokes and `CLEARSCREEN`.
@@ -150,7 +162,7 @@ procedure that returns no value reports `while is not true or false` at the
 `WHILE` command. Inputs nested inside the predicate still require an output
 value. Every new `runLogo` invocation starts fresh after success, error or Stop.
 
-Programs using `WRAP` or palette redefinition currently receive
+Programs using palette redefinition currently receive
 a compile-time error at the source position. Optional CrispLib support is
 reporter-specific: enabled `clceildiv` and `clbcddecode` emit self-contained
 JavaScript; other reporters retain their documented profile restrictions.
@@ -162,6 +174,41 @@ A failed export preserves the previous output file. The
 execution of the exported module, and the
 [browser export receipt](qualification/2026-12-05-browser-js-export.md)
 records the completed editor/download journey.
+
+### Run Stars with a viewport
+
+Build `logoc` from this checkout. The shipped sample defines `stars` and
+sets the startup list. A compiled module needs an explicit call. Keep the
+definition intact and add a fixed seed to reproduce the drawing.
+
+```sh
+{ cat logo/samples/stars; printf '\n(rerandom 42)\nstars\n'; } > stars.lgo
+build-host/logoc --target js stars.lgo -o stars.mjs
+```
+
+The following host collects the 250 coloured strokes in drawing order.
+The 50 pen-up moves produce poses and leave gaps between stars.
+
+```js
+import {runLogo} from "./stars.mjs";
+
+const viewport = {width: 320, height: 320};
+const strokes = [];
+const status = runLogo({
+    viewport,
+    turtle(event) {
+        if (event.kind === "line") strokes.push(event);
+    },
+    diagnostic: console.error
+});
+console.log(status, strokes.length); // 0 250
+```
+
+With a browser worker, pass the same dimensions in the third argument
+to `runner.run("./stars.mjs", onEvent, {viewport})`. The sample draws
+in `WINDOW` and ends with `WRAP`. The separate
+[viewport example](../tests/fixtures/compiler/wrap-viewport.lgo) draws
+across boundaries and exercises the renderer's handling of repeated crossings.
 
 ### Run Parcel with byte input
 

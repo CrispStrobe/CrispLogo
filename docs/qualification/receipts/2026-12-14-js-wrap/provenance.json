@@ -1,0 +1,439 @@
+{
+  "schema": "crisplogo-js-wrap-qualification-v1",
+  "recordedDate": "2026-12-14",
+  "timeZone": "Europe/Berlin",
+  "source": {
+    "repository": "https://github.com/CrispStrobe/CrispLogo",
+    "pullRequest": 101,
+    "baselineCommit": "bfa2968547678dd96451c757a9f08bd097dc482f",
+    "qualifiedCommit": "aeb1f42923d75b47b72e86b894dbfeec16ba800f",
+    "toolchainTestMerge": "0b1ad5a6095471d4ab848597c0d16e618a4bea76",
+    "mergedCommit": "d0d8e6527d5dd70f86af7eea9e7da5ac911137f4",
+    "tree": "42645bf5dda136c0378dc0147045a5530a421569"
+  },
+  "configuration": {
+    "os": "Linux x86_64",
+    "node": "v24.24.0",
+    "cCompiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "cmake": "4.5.1",
+    "emsdk": "7e1b0f258bba6269d03a505fb448f9eb91aa31ab",
+    "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 4.0.23 (7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed)",
+    "optionalCrispLibProviders": false,
+    "sdlTestTarget": false
+  },
+  "nativeBinaries": {
+    "build-host/logoc": {
+      "bytes": 732920,
+      "sha256": "b4d635e63dfea9a561b5d460203b5fd15c260de4a8f12ad57bfba5e4ac5f77ea"
+    },
+    "build-host/logo": {
+      "bytes": 589248,
+      "sha256": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32"
+    },
+    "build-tests/tests/wrap_oracle": {
+      "bytes": 1407056,
+      "sha256": "f6d6a7f5531babeab5e5c5902b9802e13a81c73a87d53752d4613a3e7842084e"
+    }
+  },
+  "reproduction": {
+    "native": [
+      "cmake --preset=host",
+      "cmake --build --preset=host --target logoc logo",
+      "cmake --preset=tests",
+      "cmake --build --preset=tests",
+      "ctest --preset=tests",
+      "node --test tests/test_js_export.mjs",
+      "python3 tests/test_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc cc",
+      "python3 tests/test_compact_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc cc",
+      "python3 tests/test_compiler_turtle.py --compiler build-host/logoc --cc cc",
+      "python3 tests/test_compiler_startup.py --compiler build-host/logoc --oracle build-tests/tests/stars_oracle --cc cc",
+      "python3 tests/test_compiler_stars.py --compiler build-host/logoc --oracle build-tests/tests/stars_oracle --cc cc",
+      "python3 tests/test_compiler_wrap.py --compiler build-host/logoc --oracle build-tests/tests/wrap_oracle --cc cc",
+      "python3 scripts/audit_compiler_examples.py --target c99",
+      "python3 scripts/audit_compiler_examples.py --target js",
+      "python3 scripts/audit_compiler_examples.py --target c89"
+    ],
+    "probes": "Run the two .mjs files in this directory with Node from the source root after building host and tests. Their output includes the checkout revision.",
+    "compiler": [
+      "emcmake cmake -S . -B build-logoc-wasm -G Ninja -DBUILD_FOR_HOST=ON -DLOGO_BUILD_WASM_COMPILER=ON -DCMAKE_BUILD_TYPE=Release",
+      "cmake --build build-logoc-wasm --target logo-browser-export",
+      "node --test tests/test_wasm_compiler.mjs",
+      "python3 scripts/package_logoc_browser.py build --build-dir build-logoc-wasm --output ../logoc-browser.tar.gz",
+      "python3 scripts/package_logoc_browser.py verify ../logoc-browser.tar.gz",
+      "python3 tests/test_package_logoc_browser.py --package ../logoc-browser.tar.gz -v",
+      "mkdir -p '../relocated logoc λ'",
+      "tar -xzf ../logoc-browser.tar.gz -C '../relocated logoc λ'",
+      "export LOGOC_WASM_DIR=\"$PWD/../relocated logoc λ/compiler\"",
+      "node --test tests/test_wasm_compiler.mjs"
+    ],
+    "browserSetup": "Use matching Playwright browsers, PLAYWRIGHT_MODULE and the relocated LOGOC_WASM_DIR. Set engine and browser to each engine name and its executable path. Use Chromium for the last test.",
+    "browser": [
+      "node tests/test_browser_compiler.mjs --engine \"$engine\" --browser \"$browser\"",
+      "node tests/test_javascript_browser.mjs --compiler build-host/logoc --engine \"$engine\" --browser \"$browser\" --report \"../javascript-$engine.json\"",
+      "python3 tests/test_browser_js_export.py --browser \"$browser\""
+    ]
+  },
+  "packages": {
+    "localDefault": {
+      "bytes": 235184,
+      "sha256": "88bf429e81934f06b697db532e70a0248025dd131dcd482ccfc70e15edda7061"
+    },
+    "hostedCeildivAndBcdDecode": {
+      "bytes": 235637,
+      "sha256": "d394e40358b6ccea4d0532057ff0299265bf0134686411ef0bfacc6c6c0576f8"
+    }
+  },
+  "hosted": {
+    "workflowRuns": {
+      "native": 49177146039,
+      "browser": 49177146075,
+      "browserReplay": 49177147718,
+      "desktop": 49177146080,
+      "ackAndCrispLLVM": 49177146255
+    },
+    "verifiedZipDigests": 10,
+    "artifactIndexes": [
+      "hosted/artifacts.json",
+      "hosted/desktop/verification.json"
+    ],
+    "byteIdenticalLocalBrowserReports": [
+      "hosted/compiler-chromium.json",
+      "hosted/javascript-chromium.json",
+      "hosted/compiler-firefox.json",
+      "hosted/javascript-firefox.json",
+      "hosted/compiler-webkit.json",
+      "hosted/javascript-webkit.json"
+    ],
+    "notes": "The six common compiler and application reports are stored once. The edited offline export results differ by two optional providers. The hosted offline report, C99 test log and selected job lines come from the corresponding workflow logs. Desktop driver, application and ABI reports retain their original bytes."
+  },
+  "files": {
+    ".gitattributes": {
+      "bytes": 105,
+      "sha256": "44fb5bc54df55a68fdfc9dbd9c7f4c8bc7b0ca3831056a2473d5bff74ca8d52c"
+    },
+    "audit-c89.json": {
+      "bytes": 1639,
+      "sha256": "a8b31578148648cdb6ea68323a7c2c29132af70239373227051762a6fece1b11"
+    },
+    "audit-c99.json": {
+      "bytes": 1214,
+      "sha256": "45ed855dc56334f1d47de909a826686ce6e70d9f57c5eb0f4113fdc5050a17ae"
+    },
+    "audit-js.json": {
+      "bytes": 1292,
+      "sha256": "9b988fa176d695844168db2122cf77748b8caed2bbca7c394d3681a8a3a6b21e"
+    },
+    "baseline-js.json": {
+      "bytes": 1373,
+      "sha256": "3782442d5c48c3a051a5b468374443f2892be898ee4b80068c09604f9d9d4ee4"
+    },
+    "browser/edited-offline-export.json": {
+      "bytes": 3648,
+      "sha256": "fa7327d953afd4965ef6adf4be2ad2ebcf70fc3939d1e2b9bb81950cc8320db4"
+    },
+    "compact_compiler.txt": {
+      "bytes": 2940,
+      "sha256": "96444e2b78d3c59e5076e5ca73c8329d029810b1cbb4c4a2b44937a3b2b97b26"
+    },
+    "compiler.txt": {
+      "bytes": 10981,
+      "sha256": "c902e390df0c98c3c1c01d39aa4dcb044732ccfafc94072c4c86b91469dfc862"
+    },
+    "compiler_stars.txt": {
+      "bytes": 1286,
+      "sha256": "9f53adee0ff15eccc22160649358c8d5c65a3274b5b843210edb324ec5304a0a"
+    },
+    "compiler_startup.txt": {
+      "bytes": 1044,
+      "sha256": "19addec1886ef242f315ef46f7312270ba2d7a05fb8e3d8c03e8498783300978"
+    },
+    "compiler_turtle.txt": {
+      "bytes": 757,
+      "sha256": "8677a54f9b234f5ba57cf46e66a24bc306d030a2e808521465ee843bc6660779"
+    },
+    "compiler_wrap.txt": {
+      "bytes": 103,
+      "sha256": "cbc435433f7b115fb291118fecea147597d9259242e91f24bd9b182a457b5882"
+    },
+    "ctest.txt": {
+      "bytes": 9343,
+      "sha256": "0a58a6d9cf4dbb5d8b99263d4c6ceee9233ac2683cf7181e6571cd7555d1ab54"
+    },
+    "hosted/ack-em22.json": {
+      "bytes": 10652,
+      "sha256": "8839d9c755f8d5f50f9345e496cf9603e394c1b9e57998dc7163c5e8f3ccd211"
+    },
+    "hosted/ack-em44-i386.json": {
+      "bytes": 5735,
+      "sha256": "8716e49e90463a633366ca67a1ca486579397b4fbd3c0cc9f394eb7fd7b46b17"
+    },
+    "hosted/ack-revision.txt": {
+      "bytes": 41,
+      "sha256": "a13221e55b7534684c1ca2fe428088f4bd82d236811325f7ee9dcc62c8b16d9b"
+    },
+    "hosted/artifacts.json": {
+      "bytes": 747,
+      "sha256": "b73413992b5f9a11200aeb949ca4aee82b634e82ca70dd651946a6f53807c388"
+    },
+    "hosted/build.json": {
+      "bytes": 1030,
+      "sha256": "27928202ad0afad10050775b0f6ac55957b0f3ae851e7b9feaf6a3b99ee826f0"
+    },
+    "hosted/compiler-chromium.json": {
+      "bytes": 1928,
+      "sha256": "4e9262f28a86ac03a67486be482846e0f1e4c35e40694312b6bdad1a3576de51"
+    },
+    "hosted/compiler-firefox.json": {
+      "bytes": 1919,
+      "sha256": "15fcf3a1324e0c05ec56669aaa364898d11163466df6f4ccdf54f24e0745d677"
+    },
+    "hosted/compiler-webkit.json": {
+      "bytes": 1917,
+      "sha256": "a7eedd3549690ef3ad81dacbe88788dc3f21b4ca62b599bd4e1e54eda9dd04ee"
+    },
+    "hosted/crispllvm.json": {
+      "bytes": 12798,
+      "sha256": "f3c0cb3cb08911cccc7fd24fa24097a9288dd9d7353aa84adf582d5824153bae"
+    },
+    "hosted/crisplogo-revision.txt": {
+      "bytes": 41,
+      "sha256": "1a1d352bf440b16156b573309a55a7a9adc1750f95624c9d01fb25e78a7bf1fa"
+    },
+    "hosted/desktop/generated/manifest.json": {
+      "bytes": 1042,
+      "sha256": "3bb23a377cbe061b06bce09ce0307534ecc1054eb20f7d1f3fe5269487b3a49c"
+    },
+    "hosted/desktop/linux-arm64/abi.json": {
+      "bytes": 12912,
+      "sha256": "75bc97cad8565410ea3a93a4dc3cd579fae33c073eef0c7023cc9dedf160cb5f"
+    },
+    "hosted/desktop/linux-arm64/driver/report.json": {
+      "bytes": 4132,
+      "sha256": "c6f4ec7a4a374733863da24fd3744293d1b507737a6d8fcc8ee67bed2c5c78e1"
+    },
+    "hosted/desktop/linux-arm64/native/manifest.json": {
+      "bytes": 1042,
+      "sha256": "51c92ae52deede3b970c7747cb47e883a148cbfcadd6e8384aac4cffd33fb1ad"
+    },
+    "hosted/desktop/linux-arm64/native/report.json": {
+      "bytes": 5558,
+      "sha256": "57ba889912e5026d9107d430ead263184f8e3c4347dd2ac8960fffa9063fc5dd"
+    },
+    "hosted/desktop/linux-arm64/source.txt": {
+      "bytes": 41,
+      "sha256": "d81834375041b5ac3c0f62295a6758a7496ff472947acdf60bdae81a031981e6"
+    },
+    "hosted/desktop/linux-arm64/transferred/manifest.json": {
+      "bytes": 1042,
+      "sha256": "3bb23a377cbe061b06bce09ce0307534ecc1054eb20f7d1f3fe5269487b3a49c"
+    },
+    "hosted/desktop/linux-arm64/transferred/report.json": {
+      "bytes": 5558,
+      "sha256": "104bb52edfdfff92a191da537e0a628cecbad719368397b62e7714286f4e4ab6"
+    },
+    "hosted/desktop/linux-x86_64/abi.json": {
+      "bytes": 7474,
+      "sha256": "e6cfb81affd620a62053cbb8907721051071ae28356fb42fe45dda224106132e"
+    },
+    "hosted/desktop/linux-x86_64/applications/report.json": {
+      "bytes": 5558,
+      "sha256": "b19aefd71085963cf405569d1958f6740025c953ac27f092f0817ce877a6839c"
+    },
+    "hosted/desktop/linux-x86_64/driver/report.json": {
+      "bytes": 4129,
+      "sha256": "57173f5ff279b2b0fc2a8dde92de51662404c620025539a84b637af1f0cc94b2"
+    },
+    "hosted/desktop/linux-x86_64/source.txt": {
+      "bytes": 41,
+      "sha256": "d81834375041b5ac3c0f62295a6758a7496ff472947acdf60bdae81a031981e6"
+    },
+    "hosted/desktop/macos-arm64/abi.json": {
+      "bytes": 7052,
+      "sha256": "878adb76d32f93014b4c1d55d051ec9586f9a7edd32ae52a4fbc2c4559f48bb2"
+    },
+    "hosted/desktop/macos-arm64/driver/report.json": {
+      "bytes": 4121,
+      "sha256": "9f6ce13aecd542ed8e68f160657553a1969c0d49497190b4a48285d2f74f2b85"
+    },
+    "hosted/desktop/macos-arm64/native/manifest.json": {
+      "bytes": 1042,
+      "sha256": "805b67ef3082870507910acffaf6b6e9051fd6144a9278ece28fd1429fb54a21"
+    },
+    "hosted/desktop/macos-arm64/native/report.json": {
+      "bytes": 5777,
+      "sha256": "7451c90dcf828be12abdf66dee9010fd126601d082110f58080ea3d06729fdf9"
+    },
+    "hosted/desktop/macos-arm64/source.txt": {
+      "bytes": 41,
+      "sha256": "d81834375041b5ac3c0f62295a6758a7496ff472947acdf60bdae81a031981e6"
+    },
+    "hosted/desktop/macos-arm64/transferred/manifest.json": {
+      "bytes": 1042,
+      "sha256": "3bb23a377cbe061b06bce09ce0307534ecc1054eb20f7d1f3fe5269487b3a49c"
+    },
+    "hosted/desktop/macos-arm64/transferred/report.json": {
+      "bytes": 5777,
+      "sha256": "566b8288d3a0047d79238f203148f442d2203df0988f7ee6a7172822c64b4357"
+    },
+    "hosted/desktop/macos-x86_64/abi.json": {
+      "bytes": 7229,
+      "sha256": "fafb2333db0d60aaad8181a149ce5bd6a381d376f4db976a532552988e080ca9"
+    },
+    "hosted/desktop/macos-x86_64/driver/report.json": {
+      "bytes": 4122,
+      "sha256": "f89e36f627486ecdd88fa46731f5b16a11376d48b3e51221129dcefa197d8a57"
+    },
+    "hosted/desktop/macos-x86_64/native/manifest.json": {
+      "bytes": 1042,
+      "sha256": "e376a6075ae977ff69b8aa4a5139928eebfe126207e076cd2d297c92043630c3"
+    },
+    "hosted/desktop/macos-x86_64/native/report.json": {
+      "bytes": 5777,
+      "sha256": "0c8b497cc8f33772d66266efb3995b23b6d2cec24bca6a20cf4a34704c9ad6c2"
+    },
+    "hosted/desktop/macos-x86_64/source.txt": {
+      "bytes": 41,
+      "sha256": "d81834375041b5ac3c0f62295a6758a7496ff472947acdf60bdae81a031981e6"
+    },
+    "hosted/desktop/macos-x86_64/transferred/manifest.json": {
+      "bytes": 1042,
+      "sha256": "3bb23a377cbe061b06bce09ce0307534ecc1054eb20f7d1f3fe5269487b3a49c"
+    },
+    "hosted/desktop/macos-x86_64/transferred/report.json": {
+      "bytes": 5777,
+      "sha256": "41e8372a8b76213e0677cd5ae37c22da300d66cac5b62e9f2b815d1dbd03a125"
+    },
+    "hosted/desktop/verification.json": {
+      "bytes": 10510,
+      "sha256": "9a82d61942907452b1a056850e4f7c170bd3e0b2861362b2325477fb3aefe5d6"
+    },
+    "hosted/desktop/windows-arm64/abi.json": {
+      "bytes": 45754,
+      "sha256": "f78b48b4976d1ab76afdbb69ec9d021ddba5ce03c3ba5c96551b386e6cdd49e8"
+    },
+    "hosted/desktop/windows-arm64/driver/report.json": {
+      "bytes": 4869,
+      "sha256": "328a1ca6b4fa23537e6cfa44a54d67832ac9656ed582f1d555ba12101b539398"
+    },
+    "hosted/desktop/windows-arm64/native/manifest.json": {
+      "bytes": 1067,
+      "sha256": "b0bc2debdd7815a970c8cdb4f8ff729beb04d6879cba08305d6f7ebf164180fe"
+    },
+    "hosted/desktop/windows-arm64/native/report.json": {
+      "bytes": 5861,
+      "sha256": "c63ffb9c59072090eb26d06e6f3fea769cde065b45d436525b6ac92ba807010a"
+    },
+    "hosted/desktop/windows-arm64/source.txt": {
+      "bytes": 41,
+      "sha256": "d81834375041b5ac3c0f62295a6758a7496ff472947acdf60bdae81a031981e6"
+    },
+    "hosted/desktop/windows-arm64/transferred/manifest.json": {
+      "bytes": 1042,
+      "sha256": "3bb23a377cbe061b06bce09ce0307534ecc1054eb20f7d1f3fe5269487b3a49c"
+    },
+    "hosted/desktop/windows-arm64/transferred/report.json": {
+      "bytes": 5861,
+      "sha256": "b62e37e9677a2bd5985d009e00e6fbb6c28b9520b002519fa674f35bb2ddd0f7"
+    },
+    "hosted/desktop/windows-x64/abi.json": {
+      "bytes": 45875,
+      "sha256": "ddc6f85b0e9f0298f9e879962a5fa4f9154241ba1e713299195f96ac2b425741"
+    },
+    "hosted/desktop/windows-x64/driver/report.json": {
+      "bytes": 4877,
+      "sha256": "dce7e44455b1ecdee0d2b05a92e8d6455a3d288b6b14cbbfd2560ed48ad30c12"
+    },
+    "hosted/desktop/windows-x64/native/manifest.json": {
+      "bytes": 1067,
+      "sha256": "fc3c9c4ed5ff0b1ed5c8e882a068ae4d0e5ff95840faeb98a385d3058829ebda"
+    },
+    "hosted/desktop/windows-x64/native/report.json": {
+      "bytes": 5859,
+      "sha256": "48484b8dde18bfcfa468c70b852e02b4b3d1dd7a15b0af8e4613f7019ac8d728"
+    },
+    "hosted/desktop/windows-x64/source.txt": {
+      "bytes": 41,
+      "sha256": "d81834375041b5ac3c0f62295a6758a7496ff472947acdf60bdae81a031981e6"
+    },
+    "hosted/desktop/windows-x64/transferred/manifest.json": {
+      "bytes": 1042,
+      "sha256": "3bb23a377cbe061b06bce09ce0307534ecc1054eb20f7d1f3fe5269487b3a49c"
+    },
+    "hosted/desktop/windows-x64/transferred/report.json": {
+      "bytes": 5859,
+      "sha256": "04be3c7100bd5d3910146a5f7762f3928b25e09f841579986f5114a7526e08dd"
+    },
+    "hosted/edited-offline-export.json": {
+      "bytes": 3958,
+      "sha256": "ab3a0b6f6e8902c260f3d1a6c5fb3df0788c1fe001268bede6f83a81c8700973"
+    },
+    "hosted/javascript-chromium.json": {
+      "bytes": 24314,
+      "sha256": "e990b0e857b9b654800cbab585851d9508e1f14a6c99b44c56fb01ee6b1a9ee3"
+    },
+    "hosted/javascript-firefox.json": {
+      "bytes": 24305,
+      "sha256": "5299177e6ac2264c16bd6abbc0900738e6e5d7b6d7b28c507d6f1d071902f2b4"
+    },
+    "hosted/javascript-webkit.json": {
+      "bytes": 24303,
+      "sha256": "7f725d3ba2c686b549aefb5e0246ef87d568040fb98855942d57c03afe696e09"
+    },
+    "hosted/job-log-excerpts.json": {
+      "bytes": 2059,
+      "sha256": "5c7b933fb2585063c1de667e9d2ef66c5a9bd4e671d7aaa1cbdb85a9073390ed"
+    },
+    "hosted/manifest.json": {
+      "bytes": 3227,
+      "sha256": "486aa5bfa04dbfb447c0ab44dcaa4fd0804f9513f30971a83c88f80bf72dac75"
+    },
+    "hosted/native-c99.txt": {
+      "bytes": 13530,
+      "sha256": "caacd21d000267bc0718e6676bdad03134c80315891e416dc2ae6fb9b6b9fafc"
+    },
+    "js-export.txt": {
+      "bytes": 10331,
+      "sha256": "3048a928c5568221a1f42f6398bac739ded647a239ed1ea5a530697181e9cd98"
+    },
+    "package/build.json": {
+      "bytes": 1030,
+      "sha256": "98cbe7aedb5f662d59d3c11a6ef2958bbe808679e5bc7bf0b981b3c1d3186ca8"
+    },
+    "package/logoc-browser.tar.gz": {
+      "bytes": 235184,
+      "sha256": "88bf429e81934f06b697db532e70a0248025dd131dcd482ccfc70e15edda7061"
+    },
+    "package/manifest.json": {
+      "bytes": 3227,
+      "sha256": "beff7a5c73b69139775b47460314a69d3c2ddb47dc1e568a2530f20bd21c2c04"
+    },
+    "package/tests.txt": {
+      "bytes": 812,
+      "sha256": "ac1fa68f9ca49fdcdf43b65673c3e476af85a31be77a47fd571bacf566ffc38f"
+    },
+    "probe-wrap.json": {
+      "bytes": 3787,
+      "sha256": "3681a19c7c8f8bac2e405e22212e3b6eebed41ab39c28c8c155668a3f1255b1b"
+    },
+    "probe-wrap.mjs": {
+      "bytes": 4234,
+      "sha256": "46a32cabb87252c0280b0196f65495b6985d2cd269fcd76d9f05495bde142f90"
+    },
+    "verify-canvas.json": {
+      "bytes": 3866,
+      "sha256": "f58478215103a038ee335555278250962bac416c69c33c10df4e510b78256bcc"
+    },
+    "verify-canvas.mjs": {
+      "bytes": 4241,
+      "sha256": "f4681832a3e01241d0bed7a3c4fceb305e59f9e7d020b397a54021c58205181a"
+    },
+    "wasm-relocated.txt": {
+      "bytes": 2674,
+      "sha256": "b4bc91df4d37c354c20193d40862e3dd78c2b70b2ed44d8bca729c3f37629af6"
+    },
+    "wasm-source.txt": {
+      "bytes": 2677,
+      "sha256": "63761d1e9da7773eece44123372c5936a4991b8d7d6b007b836646766ec151f7"
+    }
+  }
+}
