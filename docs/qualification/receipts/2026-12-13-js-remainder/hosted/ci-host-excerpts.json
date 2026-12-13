@@ -1,0 +1,108 @@
+{
+  "source": "ci-host-original.log",
+  "sourceSha256": "b7d728823208b228a152494a271fff6453cc7e196951297cc8e8e7db6372eb24",
+  "excerpts": [
+    {
+      "claimMarker": "HEAD is now at 1005d8e",
+      "startLine": 129,
+      "endLine": 134,
+      "originalText": "2026-12-13T20:40:20.6918067Z \n2026-12-13T20:40:20.6918563Z HEAD is now at 1005d8e Merge 59e52d252ba1849dda40baa3bec60f28f561b60e into 270e74b44bc59d5e6108818ee74d730b53eeb333\n2026-12-13T20:40:20.6978078Z ##[endgroup]\n2026-12-13T20:40:20.6981828Z [command]/usr/bin/git log -1 --format=%H\n2026-12-13T20:40:20.7011956Z 1005d8e5397d1104587a0ba9914de38bacb66e63\n2026-12-13T20:40:20.7296625Z ##[group]Run sudo apt-get update\n"
+    },
+    {
+      "claimMarker": "100% tests passed out of 86",
+      "startLine": 1467,
+      "endLine": 1472,
+      "originalText": "2026-12-13T20:40:57.8704972Z \n2026-12-13T20:40:57.8705212Z 100% tests passed out of 86\n2026-12-13T20:40:57.8705561Z \n2026-12-13T20:40:57.8705759Z Total Test time (real) =   7.89 sec\n2026-12-13T20:40:57.9406548Z ##[group]Run actions/checkout@v7\n2026-12-13T20:40:57.9406843Z with:\n"
+    },
+    {
+      "claimMarker": "\u2139 tests 72",
+      "startLine": 2615,
+      "endLine": 2620,
+      "originalText": "2026-12-13T20:41:53.4084249Z \u2714 FOREVER counter exhaustion is diagnosed only at the REPCOUNT read (9.473597ms)\n2026-12-13T20:41:53.4273252Z \u2139 tests 72\n2026-12-13T20:41:53.4273686Z \u2139 suites 0\n2026-12-13T20:41:53.4274226Z \u2139 pass 72\n2026-12-13T20:41:53.4274588Z \u2139 fail 0\n2026-12-13T20:41:53.4274936Z \u2139 cancelled 0\n"
+    },
+    {
+      "claimMarker": "startup REMAINDER matches",
+      "startLine": 2578,
+      "endLine": 2583,
+      "originalText": "2026-12-13T20:41:53.3989606Z \u2714 parenthesized SIN shares the interpreter staging limit and releases completed inputs (101.846224ms)\n2026-12-13T20:41:53.3991327Z \u2714 startup REMAINDER matches interpreter and C99 signed binary32 truncation (109.513219ms)\n2026-12-13T20:41:53.3993011Z \u2714 REMAINDER converts runtime words and handles finite binary32 boundary operands (98.696679ms)\n2026-12-13T20:41:53.3994774Z \u2714 REMAINDER reports authored errors after both inputs execute exactly once (553.073187ms)\n2026-12-13T20:41:53.3996416Z \u2714 REMAINDER normalizes negative exact multiples to positive zero in raw turtle events (94.249267ms)\n2026-12-13T20:41:53.3998156Z \u2714 parenthesized REMAINDER shares the staging limit and releases completed inputs (125.287968ms)\n"
+    },
+    {
+      "claimMarker": "REMAINDER converts",
+      "startLine": 2579,
+      "endLine": 2584,
+      "originalText": "2026-12-13T20:41:53.3991327Z \u2714 startup REMAINDER matches interpreter and C99 signed binary32 truncation (109.513219ms)\n2026-12-13T20:41:53.3993011Z \u2714 REMAINDER converts runtime words and handles finite binary32 boundary operands (98.696679ms)\n2026-12-13T20:41:53.3994774Z \u2714 REMAINDER reports authored errors after both inputs execute exactly once (553.073187ms)\n2026-12-13T20:41:53.3996416Z \u2714 REMAINDER normalizes negative exact multiples to positive zero in raw turtle events (94.249267ms)\n2026-12-13T20:41:53.3998156Z \u2714 parenthesized REMAINDER shares the staging limit and releases completed inputs (125.287968ms)\n2026-12-13T20:41:53.3999838Z \u2714 reviewed example archive advances startup beyond REMAINDER and Stars beyond RANDOM (70.297351ms)\n"
+    },
+    {
+      "claimMarker": "REMAINDER reports",
+      "startLine": 2580,
+      "endLine": 2585,
+      "originalText": "2026-12-13T20:41:53.3993011Z \u2714 REMAINDER converts runtime words and handles finite binary32 boundary operands (98.696679ms)\n2026-12-13T20:41:53.3994774Z \u2714 REMAINDER reports authored errors after both inputs execute exactly once (553.073187ms)\n2026-12-13T20:41:53.3996416Z \u2714 REMAINDER normalizes negative exact multiples to positive zero in raw turtle events (94.249267ms)\n2026-12-13T20:41:53.3998156Z \u2714 parenthesized REMAINDER shares the staging limit and releases completed inputs (125.287968ms)\n2026-12-13T20:41:53.3999838Z \u2714 reviewed example archive advances startup beyond REMAINDER and Stars beyond RANDOM (70.297351ms)\n2026-12-13T20:41:53.4001434Z \u2714 CS FS and FULLSCREEN emit the same ordered turtle state as generated C99 (95.16257ms)\n"
+    },
+    {
+      "claimMarker": "REMAINDER normalizes",
+      "startLine": 2581,
+      "endLine": 2586,
+      "originalText": "2026-12-13T20:41:53.3994774Z \u2714 REMAINDER reports authored errors after both inputs execute exactly once (553.073187ms)\n2026-12-13T20:41:53.3996416Z \u2714 REMAINDER normalizes negative exact multiples to positive zero in raw turtle events (94.249267ms)\n2026-12-13T20:41:53.3998156Z \u2714 parenthesized REMAINDER shares the staging limit and releases completed inputs (125.287968ms)\n2026-12-13T20:41:53.3999838Z \u2714 reviewed example archive advances startup beyond REMAINDER and Stars beyond RANDOM (70.297351ms)\n2026-12-13T20:41:53.4001434Z \u2714 CS FS and FULLSCREEN emit the same ordered turtle state as generated C99 (95.16257ms)\n2026-12-13T20:41:53.4003011Z \u2714 Stars WINDOW and an offscreen WINDOW preserve the complete C99 turtle trace (94.710268ms)\n"
+    },
+    {
+      "claimMarker": "parenthesized REMAINDER",
+      "startLine": 2582,
+      "endLine": 2587,
+      "originalText": "2026-12-13T20:41:53.3996416Z \u2714 REMAINDER normalizes negative exact multiples to positive zero in raw turtle events (94.249267ms)\n2026-12-13T20:41:53.3998156Z \u2714 parenthesized REMAINDER shares the staging limit and releases completed inputs (125.287968ms)\n2026-12-13T20:41:53.3999838Z \u2714 reviewed example archive advances startup beyond REMAINDER and Stars beyond RANDOM (70.297351ms)\n2026-12-13T20:41:53.4001434Z \u2714 CS FS and FULLSCREEN emit the same ordered turtle state as generated C99 (95.16257ms)\n2026-12-13T20:41:53.4003011Z \u2714 Stars WINDOW and an offscreen WINDOW preserve the complete C99 turtle trace (94.710268ms)\n2026-12-13T20:41:53.4004643Z \u2714 FULLSCREEN without a turtle host reports its source position (6.296099ms)\n"
+    },
+    {
+      "claimMarker": "startup:34:3: while",
+      "startLine": 2532,
+      "endLine": 2537,
+      "originalText": "2026-12-13T20:41:52.6520453Z     \"admitted\": false,\n2026-12-13T20:41:52.6520776Z     \"diagnostic\": \"startup:34:3: while is outside the JavaScript profile\"\n2026-12-13T20:41:52.6521144Z   },\n2026-12-13T20:41:52.6521319Z   {\n2026-12-13T20:41:52.6521509Z     \"source\": \"tools/migrate\",\n2026-12-13T20:41:52.6521750Z     \"admitted\": false,\n"
+    },
+    {
+      "claimMarker": "samples/stars:11:3: wrap",
+      "startLine": 2522,
+      "endLine": 2527,
+      "originalText": "2026-12-13T20:41:52.6516864Z     \"admitted\": false,\n2026-12-13T20:41:52.6517466Z     \"diagnostic\": \"samples/stars:11:3: wrap is outside the JavaScript profile\"\n2026-12-13T20:41:52.6517852Z   },\n2026-12-13T20:41:52.6518038Z   {\n2026-12-13T20:41:52.6518239Z     \"source\": \"samples/webturtle\",\n2026-12-13T20:41:52.6518618Z     \"admitted\": false,\n"
+    },
+    {
+      "claimMarker": "Ran 80 tests",
+      "startLine": 2737,
+      "endLine": 2742,
+      "originalText": "2026-12-13T20:42:40.1532613Z ----------------------------------------------------------------------\n2026-12-13T20:42:40.1533182Z Ran 80 tests in 33.403s\n2026-12-13T20:42:40.1533417Z \n2026-12-13T20:42:40.1533547Z OK\n2026-12-13T20:42:40.6772735Z test_clear_visibility_and_pen_state (__main__.DrawingTests.test_clear_visibility_and_pen_state) ... ok\n2026-12-13T20:42:40.9071987Z test_palette_strokes_and_mutable_background_slot (__main__.DrawingTests.test_palette_strokes_and_mutable_background_slot) ... ok\n"
+    },
+    {
+      "claimMarker": "Ran 6 tests",
+      "startLine": 2748,
+      "endLine": 2753,
+      "originalText": "2026-12-13T20:42:43.3340219Z ----------------------------------------------------------------------\n2026-12-13T20:42:43.3340817Z Ran 6 tests in 3.114s\n2026-12-13T20:42:43.3341060Z \n2026-12-13T20:42:43.3341195Z OK\n2026-12-13T20:42:44.2733878Z test_absolute_lines_palette_aliases_and_window_restore (__main__.StarsTests.test_absolute_lines_palette_aliases_and_window_restore) ... ok\n2026-12-13T20:42:44.4073794Z test_archived_definition_needs_explicit_invocation (__main__.StarsTests.test_archived_definition_needs_explicit_invocation) ... ok\n"
+    },
+    {
+      "claimMarker": "Ran 9 tests",
+      "startLine": 2762,
+      "endLine": 2767,
+      "originalText": "2026-12-13T20:42:47.5134444Z ----------------------------------------------------------------------\n2026-12-13T20:42:47.5135030Z Ran 9 tests in 4.116s\n2026-12-13T20:42:47.5135251Z \n2026-12-13T20:42:47.5135371Z OK\n2026-12-13T20:42:47.6436948Z test_archive_audit (__main__.StartupTests.test_archive_audit) ... ok\n2026-12-13T20:42:47.7820687Z test_archived_source_alone_defines_helpers_without_printing_or_drawing (__main__.StartupTests.test_archived_source_alone_defines_helpers_without_printing_or_drawing) ... ok\n"
+    },
+    {
+      "claimMarker": "Ran 7 tests in 1.738s",
+      "startLine": 2774,
+      "endLine": 2779,
+      "originalText": "2026-12-13T20:42:49.3120060Z ----------------------------------------------------------------------\n2026-12-13T20:42:49.3120649Z Ran 7 tests in 1.738s\n2026-12-13T20:42:49.3120892Z \n2026-12-13T20:42:49.3121035Z OK\n2026-12-13T20:42:50.2007265Z .....\n2026-12-13T20:42:50.2007847Z ----------------------------------------------------------------------\n"
+    },
+    {
+      "claimMarker": "Ran 5 tests in 0.832s",
+      "startLine": 2779,
+      "endLine": 2784,
+      "originalText": "2026-12-13T20:42:50.2007847Z ----------------------------------------------------------------------\n2026-12-13T20:42:50.2008486Z Ran 5 tests in 0.832s\n2026-12-13T20:42:50.2008735Z \n2026-12-13T20:42:50.2008891Z OK\n2026-12-13T20:42:50.2694237Z [\n2026-12-13T20:42:50.2694595Z   {\n"
+    },
+    {
+      "claimMarker": "Ran 22 tests",
+      "startLine": 3146,
+      "endLine": 3151,
+      "originalText": "2026-12-13T20:43:10.3146580Z ----------------------------------------------------------------------\n2026-12-13T20:43:10.3146965Z Ran 22 tests in 4.357s\n2026-12-13T20:43:10.3147119Z \n2026-12-13T20:43:10.3147498Z OK\n2026-12-13T20:43:10.3283916Z ##[group]Run tests/e2e/run_e2e.sh\n2026-12-13T20:43:10.3284554Z \u001b[36;1mtests/e2e/run_e2e.sh\u001b[0m\n"
+    },
+    {
+      "claimMarker": "Chromium 158.0.8127.88",
+      "startLine": 2645,
+      "endLine": 2650,
+      "originalText": "2026-12-13T20:42:06.6541045Z OK\n2026-12-13T20:42:06.6541344Z Chromium 158.0.8127.88\n2026-12-13T20:42:06.6818211Z ##[group]Run python3 tests/test_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc cc\n2026-12-13T20:42:06.6819620Z \u001b[36;1mpython3 tests/test_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc cc\u001b[0m\n2026-12-13T20:42:06.6820774Z \u001b[36;1mpython3 tests/test_compiler_turtle.py --compiler build-host/logoc --cc cc\u001b[0m\n2026-12-13T20:42:06.6822163Z \u001b[36;1mpython3 tests/test_compiler_stars.py --compiler build-host/logoc --oracle build-tests/tests/stars_oracle --cc clang\u001b[0m\n"
+    }
+  ]
+}

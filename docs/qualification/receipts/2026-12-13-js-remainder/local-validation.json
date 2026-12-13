@@ -1,0 +1,389 @@
+{
+  "schema": "crisplogo-js-remainder-local-validation/1",
+  "recordedAt": "2026-12-13T20:51:01Z",
+  "scope": "Actual local executions and original report bytes; hosted workflow results remain separate.",
+  "source": {
+    "implementation": "59e52d252ba1849dda40baa3bec60f28f561b60e",
+    "implementationTree": "2ed6b7411848aae343495ec2b5f5841d8d56ae9f",
+    "localRegressionCommit": "a2a30ad516765d958a2a105da36cd324119eff2c",
+    "publishedRegressionCommit": "41e6b7ca6280fdb874ed52a117709960784316e1",
+    "regressionTree": "febef99b4a0654c43d5bdfd4dcd62270edc77a87",
+    "onlyChangedPath": "tests/test_js_export.mjs",
+    "addedComputedNonfiniteCases": 6,
+    "productionSourcesIdentical": true,
+    "packageSourceClean": true
+  },
+  "build": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "node": "v24.24.0",
+    "python": "Python 3.12.16",
+    "cmake": "cmake version 4.5.1",
+    "ninja": "1.13.2.git.kitware.jobserver-pipe-1",
+    "emsdkRevision": "7e1b0f258bba6269d03a505fb448f9eb91aa31ab",
+    "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 4.0.23 (7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed)",
+    "nativePreset": "host",
+    "nativeTestsPreset": "tests",
+    "SDL": false,
+    "optionalCrispLibProviders": [],
+    "hostCommands": [
+      "cmake --preset=host",
+      "cmake --build --preset=host --parallel 4"
+    ],
+    "testBuildCommands": [
+      "cmake --preset=tests",
+      "cmake --build --preset=tests --parallel 4"
+    ],
+    "wasmCommands": [
+      "emcmake cmake -S . -B build-logoc-wasm -G Ninja -DBUILD_FOR_HOST=ON -DLOGO_BUILD_WASM_COMPILER=ON -DCMAKE_BUILD_TYPE=Release",
+      "cmake --build build-logoc-wasm --target logo-browser-export --parallel 4"
+    ]
+  },
+  "executables": {
+    "build-host/logoc": {
+      "bytes": 732920,
+      "sha256": "2f45db0e0a4e98164bf27cb7b770bb9566803972337459082d4e8aec0b0a397f"
+    },
+    "build-host/logo": {
+      "bytes": 589248,
+      "sha256": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32"
+    },
+    "build-tests/tests/wrap_oracle": {
+      "bytes": 1405952,
+      "sha256": "121d3067eadd3e254eaffc2bd8c44bc17ad646b9ffe555c2dcc96e17792bdc82"
+    },
+    "build-tests/tests/stars_oracle": {
+      "bytes": 1394040,
+      "sha256": "5af87bc1ea0cbae8ae06116d931a32a5965397d7e526864f8964bbf1b82cb356"
+    },
+    "build-logoc-wasm/logoc.mjs": {
+      "bytes": 62172,
+      "sha256": "e21f2191b14a9e5dc4ca41407c1f74de5eeeb316b6b33098201a5f20a36e7382"
+    },
+    "build-logoc-wasm/logoc.wasm": {
+      "bytes": 525354,
+      "sha256": "20b1993cbd7cc9dbc588d16fcff3d484c8267cf6b0dea70a4d2e46fdb2af4433"
+    }
+  },
+  "suites": [
+    {
+      "name": "Native CTest",
+      "passed": 85,
+      "total": 85,
+      "command": "ctest --preset=tests --parallel 4",
+      "originalLog": "native/native-ctest.txt"
+    },
+    {
+      "name": "JavaScript exporter",
+      "passed": 72,
+      "total": 72,
+      "command": "node --test tests/test_js_export.mjs",
+      "originalLog": "native/javascript-tests.txt"
+    },
+    {
+      "name": "Rich C99 compiler",
+      "passed": 80,
+      "total": 80,
+      "command": "python3 tests/test_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc cc",
+      "originalLog": "native/c99-tests.txt"
+    },
+    {
+      "name": "Compact C89/MCS-51 compiler",
+      "passed": 22,
+      "total": 22,
+      "command": "python3 tests/test_compact_compiler.py --compiler build-host/logoc --oracle build-host/logo --cc cc",
+      "originalLog": "native/compact-tests.txt"
+    },
+    {
+      "name": "C99 turtle",
+      "passed": 6,
+      "total": 6,
+      "command": "python3 tests/test_compiler_turtle.py --compiler build-host/logoc --cc cc",
+      "originalLog": "native/turtle-tests.txt"
+    },
+    {
+      "name": "C99 Stars",
+      "passed": 9,
+      "total": 9,
+      "command": "python3 tests/test_compiler_stars.py --compiler build-host/logoc --oracle build-tests/tests/stars_oracle --cc cc",
+      "originalLog": "native/stars-tests.txt"
+    },
+    {
+      "name": "C99 startup",
+      "passed": 7,
+      "total": 7,
+      "command": "python3 tests/test_compiler_startup.py --compiler build-host/logoc --oracle build-tests/tests/stars_oracle --cc cc",
+      "originalLog": "native/startup-tests.txt"
+    },
+    {
+      "name": "C99 wrap",
+      "passed": 5,
+      "total": 5,
+      "command": "python3 tests/test_compiler_wrap.py --compiler build-host/logoc --oracle build-tests/tests/wrap_oracle --cc cc",
+      "originalLog": "native/wrap-tests.txt"
+    },
+    {
+      "name": "Source-built Wasm compiler worker",
+      "passed": 17,
+      "total": 17,
+      "command": "node --test tests/test_wasm_compiler.mjs",
+      "originalLog": "native/wasm-worker-tests.txt"
+    },
+    {
+      "name": "Compiler package admission",
+      "passed": 6,
+      "total": 6,
+      "command": "python3 tests/test_package_logoc_browser.py --package dist/logoc-browser.tar.gz -v",
+      "originalLog": "native/package-tests.txt"
+    },
+    {
+      "name": "Relocated Wasm compiler worker",
+      "passed": 17,
+      "total": 17,
+      "command": "LOGOC_WASM_DIR='dist/relocated logoc λ/compiler' node --test tests/test_wasm_compiler.mjs",
+      "originalLog": "native/relocated-wasm-worker-tests.txt"
+    }
+  ],
+  "browser": {
+    "provenance": "browser/validation-full-browser.json",
+    "engines": [
+      "Chromium 158.0.8127.0",
+      "Firefox 153.0",
+      "Linux WebKit 26.5"
+    ],
+    "compilerIdentityCasesPerEngine": 18,
+    "editedExports": 10,
+    "offlineLoadsPerExport": 2,
+    "offlineNetworkRequests": 0,
+    "staticExportIntegrationPassed": 1
+  },
+  "package": {
+    "archive": "package/logoc-browser.tar.gz",
+    "bytes": 234722,
+    "sha256": "2e996e8534588f64554bf1437264d0c9079210ec3e30228463159a0a5ae01286",
+    "manifest": "package/manifest.json",
+    "buildReceipt": "package/build.json",
+    "filesIncludingManifest": 16,
+    "relocatedPath": "dist/relocated logoc λ",
+    "verifiedArchiveAndRelocatedTree": true,
+    "released": false
+  },
+  "boundaries": [
+    "No hosted CI pass is inferred from this local record.",
+    "No optional CrispLib providers were enabled.",
+    "Linux WebKit is not native Safari or mobile.",
+    "No new ACK/CrispLLVM execution, release or consumer-pin adoption is claimed.",
+    "Whole JavaScript archive admission remains 3/11; startup now refuses WHILE at 34:3, Stars WRAP at 11:3."
+  ],
+  "files": {
+    ".gitattributes": {
+      "bytes": 62,
+      "sha256": "23bd9c0f93242f9ebdabe59b0d914dedc60d0cabe3227deaa866bda0a1f67c7e"
+    },
+    "audit-c89.json": {
+      "bytes": 1639,
+      "sha256": "a8b31578148648cdb6ea68323a7c2c29132af70239373227051762a6fece1b11"
+    },
+    "audit-c99.json": {
+      "bytes": 1214,
+      "sha256": "45ed855dc56334f1d47de909a826686ce6e70d9f57c5eb0f4113fdc5050a17ae"
+    },
+    "audit-js.json": {
+      "bytes": 1371,
+      "sha256": "fc5be63995a73244107217214b533a46c8fceb2a3fff13cdf5c9684e14d53b9a"
+    },
+    "browser/compiler-chromium.json": {
+      "bytes": 1679,
+      "sha256": "5378d8d99cedc907695d00299f164b7a0a4a5090471c354a0b70820d8453ec3c"
+    },
+    "browser/compiler-chromium.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "browser/compiler-firefox.json": {
+      "bytes": 1671,
+      "sha256": "57931602b409ae42733eb9265f93749e13fb608c34a07d9020448b949d958649"
+    },
+    "browser/compiler-firefox.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "browser/compiler-webkit.json": {
+      "bytes": 1669,
+      "sha256": "994a9683e065ca5f340e3f44a77d28fc9bd03f6c72e06a6c808b3b567c464613"
+    },
+    "browser/compiler-webkit.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "browser/edited-offline-export-chromium.json": {
+      "bytes": 2564,
+      "sha256": "8dd8a2dcaf04af7862a0fc2aff082e4b714c8379933b9df3dce2a3a91bf422e9"
+    },
+    "browser/edited-offline-export-chromium.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "browser/firefox-install.log": {
+      "bytes": 6235,
+      "sha256": "89f657926cc464da9d2d146f79778b5d9b987c69a0559dc17c342736433e972c"
+    },
+    "browser/javascript-chromium-system-launch-failed.log": {
+      "bytes": 6885,
+      "sha256": "e483752337f2d2fc33e548b815fb284af0fd27a3f53217cb63fefe6eba788adc"
+    },
+    "browser/javascript-chromium.json": {
+      "bytes": 18433,
+      "sha256": "cec59580e5be79bd8ae90a95bf234a3c3dafeaa2ecd4536525abcf0e74c675c8"
+    },
+    "browser/javascript-chromium.log": {
+      "bytes": 12269,
+      "sha256": "023fd28432493166b1ba68eb7a7e03b569d6dd01ee5371b7e8ffb9a2f4f1bf60"
+    },
+    "browser/javascript-firefox.json": {
+      "bytes": 18425,
+      "sha256": "af52f515ac224f49065b0df52e26b72295bf5a600d8d93fd040778fe8e363529"
+    },
+    "browser/javascript-firefox.log": {
+      "bytes": 12261,
+      "sha256": "b3e0f826c2604df7787347d9b03f0794e48bce676675b0ebb313327fb060efef"
+    },
+    "browser/javascript-webkit.json": {
+      "bytes": 18423,
+      "sha256": "8c79a30bea7247c64211c7443b3e496f34ff01c3b504fc4b9069afdae114848c"
+    },
+    "browser/javascript-webkit.log": {
+      "bytes": 12259,
+      "sha256": "0cebe8611d23a60493ee2d355cf2b112c017a8a989c8694d0fe8a7f8249d0cc7"
+    },
+    "browser/static-export-argument-error.log": {
+      "bytes": 139,
+      "sha256": "b67c4a4e2b4b21730b9477d16482a35f0d2982b223df10bfb8947fd1688241e4"
+    },
+    "browser/static-export-chromium.log": {
+      "bytes": 120,
+      "sha256": "76e972424f2d9519ef0ee61ef897ccd2dc8ad0d2ec3d1b556c80fdaf81ea766b"
+    },
+    "browser/validation-full-browser.json": {
+      "bytes": 10113,
+      "sha256": "d777f9e32559ff09b92344ea75b4968bba1e30e83ac94fe70cc996d95427dac9"
+    },
+    "browser/validation-manifest.json": {
+      "bytes": 4932,
+      "sha256": "b8955b6cfba9ffbadd097518b4404e6fd8c0df647553d96f4cf7159b04894f9b"
+    },
+    "browser/validation-three-engine-applications.json": {
+      "bytes": 6238,
+      "sha256": "bb35134b05a54e0ea52cef0439d9640e9a2ab586459c812ec3970bf34d6d2469"
+    },
+    "independent/README.md": {
+      "bytes": 2372,
+      "sha256": "527f57abc1e0bc399d440ed3524bef23ad6b807ae76ac73a7992dc24af8a0946"
+    },
+    "independent/compiled-nonfinite-regressions.command.json": {
+      "bytes": 1092,
+      "sha256": "669a96635adb1c7050f15859c006e4bf01876fd15f169b9db88d61549e4060b3"
+    },
+    "independent/compiled-nonfinite-regressions.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent/compiled-nonfinite-regressions.stdout.txt": {
+      "bytes": 208,
+      "sha256": "1327d16e4683f42db1b0ef3cfb6eb6f97f8f36447d7d4b5ec193140885a24bf7"
+    },
+    "independent/manifest.json": {
+      "bytes": 2260,
+      "sha256": "e9f7197cbbf161b612af80684a39829b326c43c172e8f711b348f89036a1db79"
+    },
+    "independent/remainder-errors.mjs": {
+      "bytes": 1700,
+      "sha256": "f02b9c7b031387704ae5770aaaa591062752749b643cd17df4bd97cb76c86d52"
+    },
+    "independent/remainder-errors.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent/remainder-errors.stdout.json": {
+      "bytes": 156,
+      "sha256": "1cd6701ddeb6960bbf5217aa44b25701e855b768ceea87ae222481ee02e88997"
+    },
+    "independent/remainder-exact-bigint.mjs": {
+      "bytes": 2044,
+      "sha256": "0e3bdc6417c365453cac58a60222315cc6636b237e9174b131ea862155e4a332"
+    },
+    "independent/remainder-exact-bigint.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent/remainder-exact-bigint.stdout.json": {
+      "bytes": 286,
+      "sha256": "a5719a4b8492733feb820e0b89b233b033bec57e19d38362a74f844e0739acb9"
+    },
+    "native/c99-tests.txt": {
+      "bytes": 10518,
+      "sha256": "005e886ccc9a62e5c3bff2f430eeffce81a8663335740a9ae0e8d053d047be6f"
+    },
+    "native/compact-tests.txt": {
+      "bytes": 2939,
+      "sha256": "3236b5cf34de709b9a2eddcc3f8a43d569c1d455604fc9ab9deb1ecc4ba9ee46"
+    },
+    "native/javascript-tests.txt": {
+      "bytes": 8635,
+      "sha256": "a6cf8f703b8d5025718517670b81dae2ed390c62430eca8d1937eb3a307f686e"
+    },
+    "native/native-ctest.txt": {
+      "bytes": 9329,
+      "sha256": "4ed6a2a6f3b877540654a2d08e6bebde68f3dbefdebb983db9a0a487bdbce217"
+    },
+    "native/package-tests.txt": {
+      "bytes": 812,
+      "sha256": "d8e02f8a70564e8eefbd5619c11d9afcc97497a2effbe7ed884e701a2dd90882"
+    },
+    "native/relocated-wasm-worker-tests.txt": {
+      "bytes": 1915,
+      "sha256": "d16a45de7da7ab3d84b1f16f18fee06851cbc5b3713ac8f62bd85237b867fc77"
+    },
+    "native/stars-tests.txt": {
+      "bytes": 1285,
+      "sha256": "ed3b2ff0f6c56df8cd852f94ad7eea1463624f0fc6604fbe654bb7662ef0da05"
+    },
+    "native/startup-tests.txt": {
+      "bytes": 1043,
+      "sha256": "464930d64a9872f35eb61adf34ae09c508d3a96794f683f5e228b13acfecde7b"
+    },
+    "native/turtle-tests.txt": {
+      "bytes": 756,
+      "sha256": "40e9c3ea83872c0f44206bda20508826601fec985a3dce5dcc516837e9322203"
+    },
+    "native/wasm-worker-tests.txt": {
+      "bytes": 1916,
+      "sha256": "6a1bfef76de936c4fe410b0411f53d483ab78e650aa22093d051ab1c5b6cf19a"
+    },
+    "native/wrap-tests.txt": {
+      "bytes": 103,
+      "sha256": "672ac5b64818c326306f94a5318a575031c4a026f01ffc2996264f28d58b7dd8"
+    },
+    "package/archive-verification.json": {
+      "bytes": 91,
+      "sha256": "305179bcb4f19525538f9d89e89423312636bcb8c2004e9ea0afb7318cbc78f8"
+    },
+    "package/build.json": {
+      "bytes": 1030,
+      "sha256": "0794db794df9c7e3002ba9309038c05fc2da90c4d79a0a286d860718d7d57d17"
+    },
+    "package/logoc-browser.tar.gz": {
+      "bytes": 234722,
+      "sha256": "2e996e8534588f64554bf1437264d0c9079210ec3e30228463159a0a5ae01286"
+    },
+    "package/manifest.json": {
+      "bytes": 3227,
+      "sha256": "85cb55990b9c9a0ec07b1579247d35edcc3c04563ee19bc2d0e55b1dd8e7c0da"
+    },
+    "package/relocated-verification.json": {
+      "bytes": 89,
+      "sha256": "160a6c18e3ec40e1d0f0c3dcacbdfd9731f386412e49d492e546bbc80946f2da"
+    }
+  }
+}

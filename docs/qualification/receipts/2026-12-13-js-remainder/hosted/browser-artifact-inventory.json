@@ -1,0 +1,80 @@
+{
+  "artifactId": 16696940570,
+  "workflowRunId": 49160463310,
+  "size": 501130,
+  "sha256": "b3ad4a230e650d164f972de0b53b519e6a55e7d8d15677f4044e08b6b6751fee",
+  "githubDigestMatches": true,
+  "zipCrcPassed": true,
+  "members": [
+    {
+      "name": "dist/pico-logo-browser.tar.gz",
+      "size": 178452,
+      "sha256": "cba1dfd7d41f31bac2617302104972b97f89c04a553b28fe73ad99d27be318fe"
+    },
+    {
+      "name": "dist/logoc-browser.tar.gz",
+      "size": 235167,
+      "sha256": "39e7b88bc3b9418a54b3316cb45a80fcfd561db0f7b59cff21559bcd46c6b769"
+    },
+    {
+      "name": "dist/browser-evidence/browser.json",
+      "size": 171641,
+      "sha256": "1430d80f7c9989abae55cf56ce5e9b2d27ce20b724e88f9080fa700ac9425437"
+    },
+    {
+      "name": "dist/browser-evidence/browser.png",
+      "size": 55803,
+      "sha256": "44d5439c1fd3d6b1746bbda968a5a8e8a41e420219b407b773201ca6f46d4588"
+    },
+    {
+      "name": "dist/browser-evidence/compiled-chromium.json",
+      "size": 9481,
+      "sha256": "628243424034639199339b0dac4b511aa94435a858e520e1c070c53422a09de3"
+    },
+    {
+      "name": "dist/browser-evidence/compiled-firefox.json",
+      "size": 9472,
+      "sha256": "7d581317595bf5698d180642f7a5ceb27357ba49005b9d0e487e17fe524588ca"
+    },
+    {
+      "name": "dist/browser-evidence/compiled-webkit.json",
+      "size": 9470,
+      "sha256": "7a1f545e758d272aeae934126f2d06143f8d64ef04e99ccdac0e45b3a2825e39"
+    },
+    {
+      "name": "dist/browser-evidence/compiler-chromium.json",
+      "size": 1680,
+      "sha256": "49b3788e9c803c8635abf751068c71e390e773c04f824055e33e24edb5ebc72c"
+    },
+    {
+      "name": "dist/browser-evidence/compiler-firefox.json",
+      "size": 1671,
+      "sha256": "57931602b409ae42733eb9265f93749e13fb608c34a07d9020448b949d958649"
+    },
+    {
+      "name": "dist/browser-evidence/compiler-webkit.json",
+      "size": 1669,
+      "sha256": "994a9683e065ca5f340e3f44a77d28fc9bd03f6c72e06a6c808b3b567c464613"
+    },
+    {
+      "name": "dist/browser-evidence/javascript-chromium.json",
+      "size": 18434,
+      "sha256": "df396134690ccdbb7adb31b490a38ed4f1aff5f5d6412c81d35ea8d832ec1e3e"
+    },
+    {
+      "name": "dist/browser-evidence/javascript-firefox.json",
+      "size": 18425,
+      "sha256": "af52f515ac224f49065b0df52e26b72295bf5a600d8d93fd040778fe8e363529"
+    },
+    {
+      "name": "dist/browser-evidence/javascript-webkit.json",
+      "size": 18423,
+      "sha256": "8c79a30bea7247c64211c7443b3e496f34ff01c3b504fc4b9069afdae114848c"
+    },
+    {
+      "name": "web/runtime/build.json",
+      "size": 18257,
+      "sha256": "26aedabbdd18276ad44bcd3f31cb211d271a23f76e84526029e6e8980d0a3738"
+    }
+  ]
+}

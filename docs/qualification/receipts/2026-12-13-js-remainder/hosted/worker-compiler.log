@@ -1,0 +1,192 @@
+2026-12-13T20:52:44.4549003Z ##[group]Run source build-tools/emsdk/emsdk_env.sh
+2026-12-13T20:52:44.4549715Z [36;1msource build-tools/emsdk/emsdk_env.sh[0m
+2026-12-13T20:52:44.4550692Z [36;1memcmake cmake -S . -B build-logoc-wasm -G Ninja -DBUILD_FOR_HOST=ON \[0m
+2026-12-13T20:52:44.4551591Z [36;1m  -DLOGO_BUILD_WASM_COMPILER=ON -DCMAKE_BUILD_TYPE=Release \[0m
+2026-12-13T20:52:44.4552461Z [36;1m  -DCRISPLIB_CEILDIV_ROOT="$PWD/build-tools/crisplib-ceildiv" \[0m
+2026-12-13T20:52:44.4553398Z [36;1m  -DCRISPLIB_BCD_DECODE_ROOT="$PWD/build-tools/crisplib-bcd-decode"[0m
+2026-12-13T20:52:44.4554279Z [36;1mcmake --build build-logoc-wasm --target logo-browser-export[0m
+2026-12-13T20:52:44.4555050Z [36;1mnode --test tests/test_wasm_compiler.mjs[0m
+2026-12-13T20:52:44.4556134Z [36;1mpython3 scripts/package_logoc_browser.py build --build-dir build-logoc-wasm --output dist/logoc-browser.tar.gz[0m
+2026-12-13T20:52:44.4557521Z [36;1mpython3 scripts/package_logoc_browser.py verify dist/logoc-browser.tar.gz[0m
+2026-12-13T20:52:44.4558652Z [36;1mpython3 tests/test_package_logoc_browser.py --package dist/logoc-browser.tar.gz -v[0m
+2026-12-13T20:52:44.4559562Z [36;1mmkdir -p 'dist/relocated logoc λ'[0m
+2026-12-13T20:52:44.4560297Z [36;1mtar -xzf dist/logoc-browser.tar.gz -C 'dist/relocated logoc λ'[0m
+2026-12-13T20:52:44.4561516Z [36;1mgrep -q '"emccVersion": "emcc .* 4.0.23 ' 'dist/relocated logoc λ/compiler/build.json'[0m
+2026-12-13T20:52:44.4562972Z [36;1mLOGOC_WASM_DIR='dist/relocated logoc λ/compiler' node --test tests/test_wasm_compiler.mjs[0m
+2026-12-13T20:52:44.4563908Z [36;1msha256sum dist/logoc-browser.tar.gz[0m
+2026-12-13T20:52:44.4564469Z [36;1mmkdir -p dist/browser-evidence[0m
+2026-12-13T20:52:44.4565366Z [36;1mexport PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs"[0m
+2026-12-13T20:52:44.4566340Z [36;1mfor engine in chromium firefox webkit; do[0m
+2026-12-13T20:52:44.4567356Z [36;1m  node tests/test_browser_compiler.mjs --engine "$engine" > "dist/browser-evidence/compiler-$engine.json"[0m
+2026-12-13T20:52:44.4568298Z [36;1mdone[0m
+2026-12-13T20:52:44.4616268Z shell: /usr/bin/bash -e {0}
+2026-12-13T20:52:44.4616718Z ##[endgroup]
+2026-12-13T20:52:44.5752037Z Setting up EMSDK environment (suppress these messages with EMSDK_QUIET=1)
+2026-12-13T20:52:44.5752837Z Adding directories to PATH:
+2026-12-13T20:52:44.5753447Z PATH += /home/runner/work/CrispLogo/CrispLogo/build-tools/emsdk
+2026-12-13T20:52:44.5754338Z PATH += /home/runner/work/CrispLogo/CrispLogo/build-tools/emsdk/upstream/emscripten
+2026-12-13T20:52:44.5754928Z 
+2026-12-13T20:52:44.5755103Z Setting environment variables:
+2026-12-13T20:52:44.5757675Z PATH = /home/runner/work/CrispLogo/CrispLogo/build-tools/emsdk:/home/runner/work/CrispLogo/CrispLogo/build-tools/emsdk/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+2026-12-13T20:52:44.5760349Z EMSDK = /home/runner/work/CrispLogo/CrispLogo/build-tools/emsdk
+2026-12-13T20:52:44.5761434Z EMSDK_NODE = /home/runner/work/CrispLogo/CrispLogo/build-tools/emsdk/node/24.19.0_64bit/bin/node
+2026-12-13T20:52:44.6463741Z emcmake: cmake -S . -B build-logoc-wasm -G Ninja -DBUILD_FOR_HOST=ON -DLOGO_BUILD_WASM_COMPILER=ON -DCMAKE_BUILD_TYPE=Release -DCRISPLIB_CEILDIV_ROOT=/home/runner/work/CrispLogo/CrispLogo/build-tools/crisplib-ceildiv -DCRISPLIB_BCD_DECODE_ROOT=/home/runner/work/CrispLogo/CrispLogo/build-tools/crisplib-bcd-decode -DCMAKE_TOOLCHAIN_FILE=/home/runner/work/CrispLogo/CrispLogo/build-tools/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake -DCMAKE_CROSSCOMPILING_EMULATOR=/home/runner/work/CrispLogo/CrispLogo/build-tools/emsdk/node/24.19.0_64bit/bin/node in directory /home/runner/work/CrispLogo/CrispLogo
+2026-12-13T20:52:45.1042689Z -- Configuring done (0.5s)
+2026-12-13T20:52:45.1495062Z -- Generating done (0.0s)
+2026-12-13T20:52:45.1499404Z -- Build files have been written to: /home/runner/work/CrispLogo/CrispLogo/build-logoc-wasm
+2026-12-13T20:52:45.1910226Z [1/88] Generating help data from reference document
+2026-12-13T20:52:45.3911775Z [2/88] Building C object CMakeFiles/logo_core.dir/core/error.c.o
+2026-12-13T20:52:45.5202072Z [3/88] Building C object CMakeFiles/logo_core.dir/core/eval_steps.c.o
+2026-12-13T20:52:45.5907232Z [4/88] Building C object CMakeFiles/logo_core.dir/core/eval_ops.c.o
+2026-12-13T20:52:45.6541568Z [5/88] Building C object CMakeFiles/logo_core.dir/core/demons.c.o
+2026-12-13T20:52:45.6661641Z [6/88] Building C object CMakeFiles/logo_core.dir/core/eval_expr.c.o
+2026-12-13T20:52:45.6694458Z [7/88] Building C object CMakeFiles/logo_core.dir/core/eval.c.o
+2026-12-13T20:52:45.7201524Z [8/88] Building C object CMakeFiles/logo_core.dir/core/format.c.o
+2026-12-13T20:52:45.8781628Z [9/88] Building C object CMakeFiles/logo_core.dir/core/frame_arena.c.o
+2026-12-13T20:52:45.9041103Z [10/88] Building C object CMakeFiles/logo_core.dir/core/lexer.c.o
+2026-12-13T20:52:45.9937012Z [11/88] Building C object CMakeFiles/logo_core.dir/core/frame_sync.c.o
+2026-12-13T20:52:46.0131735Z [12/88] Building C object CMakeFiles/logo_core.dir/core/frame.c.o
+2026-12-13T20:52:46.0731671Z [13/88] Building C object CMakeFiles/logo_core.dir/core/primitives_conditionals.c.o
+2026-12-13T20:52:46.1721914Z [14/88] Building C object CMakeFiles/logo_core.dir/core/primitives_arithmetic.c.o
+2026-12-13T20:52:46.2009421Z [15/88] Building C object CMakeFiles/logo_core.dir/core/primitives_debug_control.c.o
+2026-12-13T20:52:46.2201640Z [16/88] Building C object CMakeFiles/logo_core.dir/core/memory.c.o
+2026-12-13T20:52:46.2543866Z [17/88] Building C object CMakeFiles/logo_core.dir/core/primitives_control_flow.c.o
+2026-12-13T20:52:46.3261867Z [18/88] Building C object CMakeFiles/logo_core.dir/core/primitives_control_reset.c.o
+2026-12-13T20:52:46.3794817Z [19/88] Building C object CMakeFiles/logo_core.dir/core/primitives_events.c.o
+2026-12-13T20:52:46.4361760Z [20/88] Building C object CMakeFiles/logo_core.dir/core/primitives_debug.c.o
+2026-12-13T20:52:46.4439443Z [21/88] Building C object CMakeFiles/logo_core.dir/core/primitives_editor.c.o
+2026-12-13T20:52:46.5821782Z [22/88] Building C object CMakeFiles/logo_core.dir/core/primitives_exceptions.c.o
+2026-12-13T20:52:46.6001748Z [23/88] Building C object CMakeFiles/logo_core.dir/core/primitives_files.c.o
+2026-12-13T20:52:46.6191827Z [24/88] Building C object CMakeFiles/logo_core.dir/core/primitives_files_directory.c.o
+2026-12-13T20:52:46.7371685Z [25/88] Building C object CMakeFiles/logo_core.dir/core/primitives_files_load_save.c.o
+2026-12-13T20:52:46.8211561Z [26/88] Building C object CMakeFiles/logo_core.dir/core/primitives_hardware.c.o
+2026-12-13T20:52:46.8285255Z [27/88] Building C object CMakeFiles/logo_core.dir/core/primitives_sound.c.o
+2026-12-13T20:52:46.9881830Z [28/88] Building C object CMakeFiles/logo_core.dir/core/speech_synth.c.o
+2026-12-13T20:52:47.0111899Z [29/88] Building C object CMakeFiles/logo_core.dir/core/primitives_logical.c.o
+2026-12-13T20:52:47.0131488Z [30/88] Building C object CMakeFiles/logo_core.dir/core/notation.c.o
+2026-12-13T20:52:47.0382269Z [31/88] Building C object CMakeFiles/logo_core.dir/core/primitives_speech.c.o
+2026-12-13T20:52:47.2441855Z [32/88] Building C object CMakeFiles/logo_core.dir/core/primitives_bitwise.c.o
+2026-12-13T20:52:47.2531566Z [33/88] Building C object CMakeFiles/logo_core.dir/core/primitives_procedures.c.o
+2026-12-13T20:52:47.3750267Z [34/88] Building C object CMakeFiles/logo_core.dir/core/phonemes.c.o
+2026-12-13T20:52:47.3769207Z [35/88] Building C object CMakeFiles/logo_core.dir/core/primitives_properties.c.o
+2026-12-13T20:52:47.4172263Z [36/88] Building C object CMakeFiles/logo_core.dir/core/primitives_outside_world.c.o
+2026-12-13T20:52:47.4941770Z [37/88] Building C object CMakeFiles/logo_core.dir/core/primitives_json.c.o
+2026-12-13T20:52:47.5511760Z [38/88] Building C object CMakeFiles/logo_core.dir/core/primitives_text.c.o
+2026-12-13T20:52:47.6092231Z [39/88] Building C object CMakeFiles/logo_core.dir/core/primitives_time.c.o
+2026-12-13T20:52:47.7781831Z [40/88] Building C object CMakeFiles/logo_core.dir/core/primitives_variables.c.o
+2026-12-13T20:52:47.9571766Z [41/88] Building C object CMakeFiles/logo_core.dir/core/primitives_words_lists.c.o
+2026-12-13T20:52:48.0061659Z [42/88] Building C object CMakeFiles/logo_core.dir/core/primitives_wifi.c.o
+2026-12-13T20:52:48.0309405Z [43/88] Building C object CMakeFiles/logo_core.dir/core/primitives_turtle.c.o
+2026-12-13T20:52:48.0881865Z [44/88] Building C object CMakeFiles/logo_core.dir/core/primitives_list_processing.c.o
+2026-12-13T20:52:48.1251501Z [45/88] Building C object CMakeFiles/logo_core.dir/core/primitives_workspace.c.o
+2026-12-13T20:52:48.1741966Z [46/88] Building C object CMakeFiles/logo_core.dir/core/primitives_network.c.o
+2026-12-13T20:52:48.2851823Z [47/88] Building C object CMakeFiles/logo_core.dir/core/primitives_http.c.o
+2026-12-13T20:52:48.3399295Z [48/88] Building C object CMakeFiles/logo_core.dir/core/primitives.c.o
+2026-12-13T20:52:48.3741865Z [49/88] Building C object CMakeFiles/logo_core.dir/core/primitives_httpd.c.o
+2026-12-13T20:52:48.4693037Z [50/88] Building C object CMakeFiles/logo_core.dir/core/parse_list.c.o
+2026-12-13T20:52:48.5303075Z [51/88] Building C object CMakeFiles/logo_core.dir/core/properties.c.o
+2026-12-13T20:52:48.5446230Z [52/88] Building C object CMakeFiles/logo_core.dir/core/random.c.o
+2026-12-13T20:52:48.6741542Z [53/88] Building C object CMakeFiles/logo_core.dir/core/httpd.c.o
+2026-12-13T20:52:48.7091648Z [54/88] Building C object CMakeFiles/logo_core.dir/core/procedures.c.o
+2026-12-13T20:52:48.7859532Z [55/88] Building C object CMakeFiles/logo_core.dir/core/repl.c.o
+2026-12-13T20:52:48.7964375Z [56/88] Building C object CMakeFiles/logo_core.dir/core/syntax_highlight.c.o
+2026-12-13T20:52:48.8768420Z [57/88] Building C object CMakeFiles/logo_core.dir/core/token_source.c.o
+2026-12-13T20:52:48.9208378Z [58/88] Building C object CMakeFiles/logo_core.dir/core/help.c.o
+2026-12-13T20:52:48.9592333Z [59/88] Building C object CMakeFiles/logo_core.dir/help_data.c.o
+2026-12-13T20:52:48.9891636Z [60/88] Building C object CMakeFiles/logo_core.dir/core/value.c.o
+2026-12-13T20:52:49.0972181Z [61/88] Building C object CMakeFiles/logo_core.dir/build-tools/crisplib-bcd-decode/bindings/logo/bcd_decode-interpreter.c.o
+2026-12-13T20:52:49.1351770Z [62/88] Building C object CMakeFiles/logo_core.dir/core/variables.c.o
+2026-12-13T20:52:49.1487979Z [63/88] Building C object CMakeFiles/logo_core.dir/build-tools/crisplib-ceildiv/bindings/logo/ceildiv-interpreter.c.o
+2026-12-13T20:52:49.2111727Z [64/88] Building C object CMakeFiles/logo_devices.dir/devices/console.c.o
+2026-12-13T20:52:49.2136012Z [65/88] Building C object CMakeFiles/logo_core.dir/build-tools/crisplib-ceildiv/c/core/ceildiv.c.o
+2026-12-13T20:52:49.2500886Z [66/88] Building C object CMakeFiles/logo_core.dir/build-tools/crisplib-bcd-decode/c/core/bcd_decode.c.o
+2026-12-13T20:52:49.3199479Z [67/88] Building C object CMakeFiles/logo_devices.dir/devices/hardware.c.o
+2026-12-13T20:52:49.4781643Z [68/88] Building C object CMakeFiles/logo_devices.dir/devices/storage.c.o
+2026-12-13T20:52:49.4835755Z [69/88] Building C object CMakeFiles/logo_devices.dir/devices/lfs_storage.c.o
+2026-12-13T20:52:49.5281757Z [70/88] Building C object CMakeFiles/logo_devices.dir/devices/stream.c.o
+2026-12-13T20:52:49.6272012Z [71/88] Building C object CMakeFiles/logo_devices.dir/devices/storage_router.c.o
+2026-12-13T20:52:49.6501786Z [72/88] Building C object CMakeFiles/logo_devices.dir/devices/lfs_backup.c.o
+2026-12-13T20:52:49.6691622Z [73/88] Building C object CMakeFiles/logo_devices.dir/devices/io.c.o
+2026-12-13T20:52:49.7029386Z [74/88] Linking C static library liblogo_core.a
+2026-12-13T20:52:49.7268032Z [75/88] Building C object CMakeFiles/logo_devices.dir/third_party/littlefs/lfs_util.c.o
+2026-12-13T20:52:50.2877899Z [76/88] Building C object CMakeFiles/logo_devices.dir/third_party/littlefs/lfs.c.o
+2026-12-13T20:52:50.4045716Z [77/88] Linking C static library liblogo_devices.a
+2026-12-13T20:52:50.4191146Z [78/88] Generating embedded_compact_runtime.h
+2026-12-13T20:52:50.4478523Z [79/88] Generating embedded_js_runtime.h
+2026-12-13T20:52:50.4670958Z [80/88] Generating embedded_runtime.h
+2026-12-13T20:52:50.6791771Z [81/88] Building C object CMakeFiles/logoc.dir/compiler/main.c.o
+2026-12-13T20:52:50.8151800Z [82/88] Building C object CMakeFiles/logoc.dir/compiler/mcs51.c.o
+2026-12-13T20:52:50.8631659Z [83/88] Building C object CMakeFiles/logoc.dir/compiler/js_emit.c.o
+2026-12-13T20:52:50.8950600Z [84/88] Building C object CMakeFiles/logoc.dir/compiler/compact.c.o
+2026-12-13T20:52:50.8989539Z [85/88] Building C object CMakeFiles/logoc.dir/compiler/frontend.c.o
+2026-12-13T20:52:50.9938472Z [86/88] Building C object CMakeFiles/logoc.dir/compiler/emit.c.o
+2026-12-13T20:52:53.6411160Z [87/88] Linking C executable logoc.mjs
+2026-12-13T20:52:53.6488153Z [88/88] Stage the Logo editor and its local compiler in browser-export
+2026-12-13T20:52:53.8068403Z ✔ c89 worker and native compiler emit identical source for compact-console.lgo (75.162275ms)
+2026-12-13T20:52:53.8752094Z ✔ c99 worker and native compiler emit identical source for square.lgo (69.207959ms)
+2026-12-13T20:52:53.9375802Z ✔ js worker and native compiler emit identical source for semantics.lgo (62.054978ms)
+2026-12-13T20:52:53.9884024Z ✔ js worker and native compiler emit identical source for parcel.lgo (50.747245ms)
+2026-12-13T20:52:54.0461191Z ✔ js worker and native compiler emit identical source for stars-palette.lgo (57.731749ms)
+2026-12-13T20:52:54.0999558Z ✔ js worker and native compiler emit identical source for stars-setpos.lgo (53.59789ms)
+2026-12-13T20:52:54.1544384Z ✔ js worker and native compiler emit identical source for stars-random.lgo (54.444043ms)
+2026-12-13T20:52:54.2136127Z ✔ js worker and native compiler emit identical source for startup-sin.lgo (59.144474ms)
+2026-12-13T20:52:54.2703284Z ✔ js worker and native compiler emit identical source for startup-remainder.lgo (56.522848ms)
+2026-12-13T20:52:54.4547706Z {"fixture":"startup-sin-angles.lgo","replay":0,"events":453,"maximumDelta":2.9802322387695312e-8,"tolerance":5.960464477539063e-8}
+2026-12-13T20:52:54.4579557Z {"fixture":"startup-sin-angles.lgo","replay":1,"events":453,"maximumDelta":2.9802322387695312e-8,"tolerance":5.960464477539063e-8}
+2026-12-13T20:52:54.4597594Z ✔ js worker and native compiler emit identical source for startup-sin-angles.lgo (189.270153ms)
+2026-12-13T20:52:54.5224351Z ✔ js worker and native compiler emit identical source for startup-int.lgo (62.767103ms)
+2026-12-13T20:52:54.5821535Z ✔ js worker and native compiler emit identical source for startup-abs.lgo (59.434308ms)
+2026-12-13T20:52:55.1695046Z ✔ packaged JavaScript preserves numeric, palette and SETPOS runtime diagnostics (587.139996ms)
+2026-12-13T20:52:55.2229091Z ✔ packaged RANDOM restores host entropy and reports host refusal at the authored call (53.001582ms)
+2026-12-13T20:52:55.4057637Z ✔ diagnostics retain the authored source position and a new run can compile (182.202732ms)
+2026-12-13T20:52:55.4622248Z ✔ cancellation and deadlines retire the worker before a fresh job (54.958216ms)
+2026-12-13T20:52:55.4623497Z ✔ invalid inputs are rejected before creating a worker (2.284257ms)
+2026-12-13T20:52:55.4763314Z ℹ tests 17
+2026-12-13T20:52:55.4763945Z ℹ suites 0
+2026-12-13T20:52:55.4764471Z ℹ pass 17
+2026-12-13T20:52:55.4765009Z ℹ fail 0
+2026-12-13T20:52:55.4765512Z ℹ cancelled 0
+2026-12-13T20:52:55.4766038Z ℹ skipped 0
+2026-12-13T20:52:55.4766724Z ℹ todo 0
+2026-12-13T20:52:55.4767149Z ℹ duration_ms 1795.029019
+2026-12-13T20:52:55.6989146Z dist/logoc-browser.tar.gz: 235167 bytes, sha256 39e7b88bc3b9418a54b3316cb45a80fcfd561db0f7b59cff21559bcd46c6b769
+2026-12-13T20:52:55.7665688Z dist/logoc-browser.tar.gz: verified 16 files from 59e52d252ba1849dda40baa3bec60f28f561b60e
+2026-12-13T20:52:55.8433517Z test_archive_and_unpacked_tree_verify (__main__.LogocPackageTest.test_archive_and_unpacked_tree_verify) ... ok
+2026-12-13T20:52:55.8508254Z test_changed_wasm_is_refused (__main__.LogocPackageTest.test_changed_wasm_is_refused) ... ok
+2026-12-13T20:52:55.8581014Z test_extra_or_missing_members_are_refused (__main__.LogocPackageTest.test_extra_or_missing_members_are_refused) ... ok
+2026-12-13T20:52:55.8652047Z test_manifest_and_build_must_name_the_same_source (__main__.LogocPackageTest.test_manifest_and_build_must_name_the_same_source) ... ok
+2026-12-13T20:52:55.8718232Z test_rewritten_receipt_without_manifest_is_refused (__main__.LogocPackageTest.test_rewritten_receipt_without_manifest_is_refused) ... ok
+2026-12-13T20:52:55.8788608Z test_worker_entry_point_edits_are_refused (__main__.LogocPackageTest.test_worker_entry_point_edits_are_refused) ... ok
+2026-12-13T20:52:55.8789405Z 
+2026-12-13T20:52:55.8789654Z ----------------------------------------------------------------------
+2026-12-13T20:52:55.8790221Z Ran 6 tests in 0.050s
+2026-12-13T20:52:55.8790625Z 
+2026-12-13T20:52:55.8801374Z OK
+2026-12-13T20:52:56.0595886Z ✔ c89 worker and native compiler emit identical source for compact-console.lgo (76.900198ms)
+2026-12-13T20:52:56.1299637Z ✔ c99 worker and native compiler emit identical source for square.lgo (70.315368ms)
+2026-12-13T20:52:56.1977864Z ✔ js worker and native compiler emit identical source for semantics.lgo (68.628951ms)
+2026-12-13T20:52:56.2554216Z ✔ js worker and native compiler emit identical source for parcel.lgo (57.350866ms)
+2026-12-13T20:52:56.3134254Z ✔ js worker and native compiler emit identical source for stars-palette.lgo (58.344458ms)
+2026-12-13T20:52:56.3753144Z ✔ js worker and native compiler emit identical source for stars-setpos.lgo (60.697501ms)
+2026-12-13T20:52:56.4318700Z ✔ js worker and native compiler emit identical source for stars-random.lgo (57.436423ms)
+2026-12-13T20:52:56.4912632Z ✔ js worker and native compiler emit identical source for startup-sin.lgo (59.157301ms)
+2026-12-13T20:52:56.5488743Z ✔ js worker and native compiler emit identical source for startup-remainder.lgo (57.316098ms)
+2026-12-13T20:52:56.7307779Z {"fixture":"startup-sin-angles.lgo","replay":0,"events":453,"maximumDelta":2.9802322387695312e-8,"tolerance":5.960464477539063e-8}
+2026-12-13T20:52:56.7337948Z {"fixture":"startup-sin-angles.lgo","replay":1,"events":453,"maximumDelta":2.9802322387695312e-8,"tolerance":5.960464477539063e-8}
+2026-12-13T20:52:56.7357943Z ✔ js worker and native compiler emit identical source for startup-sin-angles.lgo (187.02041ms)
+2026-12-13T20:52:56.7959414Z ✔ js worker and native compiler emit identical source for startup-int.lgo (60.159737ms)
+2026-12-13T20:52:56.8552913Z ✔ js worker and native compiler emit identical source for startup-abs.lgo (59.131319ms)
+2026-12-13T20:52:57.4437237Z ✔ packaged JavaScript preserves numeric, palette and SETPOS runtime diagnostics (588.212345ms)
+2026-12-13T20:52:57.5009167Z ✔ packaged RANDOM restores host entropy and reports host refusal at the authored call (56.455279ms)
+2026-12-13T20:52:57.6942188Z ✔ diagnostics retain the authored source position and a new run can compile (193.006776ms)
+2026-12-13T20:52:57.7510821Z ✔ cancellation and deadlines retire the worker before a fresh job (56.060112ms)
+2026-12-13T20:52:57.7512524Z ✔ invalid inputs are rejected before creating a worker (2.021595ms)
+2026-12-13T20:52:57.7661506Z ℹ tests 17
+2026-12-13T20:52:57.7662003Z ℹ suites 0
+2026-12-13T20:52:57.7662378Z ℹ pass 17
+2026-12-13T20:52:57.7662931Z ℹ fail 0
+2026-12-13T20:52:57.7663418Z ℹ cancelled 0
+2026-12-13T20:52:57.7663929Z ℹ skipped 0
+2026-12-13T20:52:57.7664401Z ℹ todo 0
+2026-12-13T20:52:57.7664875Z ℹ duration_ms 1834.519181
+2026-12-13T20:52:57.7759447Z 39e7b88bc3b9418a54b3316cb45a80fcfd561db0f7b59cff21559bcd46c6b769  dist/logoc-browser.tar.gz

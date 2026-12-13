@@ -1,0 +1,61 @@
+{
+  "kind": "independent-runtime-preservation-rerun",
+  "provenance": "First execution stdout was visible in the review conversation but not saved to disk. These are unaltered stdout/stderr from one preservation rerun of each check, with the original algorithm and inputs.",
+  "capturedAtUtc": "2026-12-13T20:43:43.547485+00:00",
+  "sourceCommit": "59e52d252ba1849dda40baa3bec60f28f561b60e",
+  "runtimePath": "compiler/js_runtime.mjs",
+  "runtimeSha256": "e7b8bb5914cbb7025b4a762ddf7d4a50bf9979cf7239d18e080d0746532c19ce",
+  "runtimeMatchesPinnedSource": true,
+  "nodeVersion": "v24.24.0",
+  "scope": "Direct JavaScript runtime arithmetic and diagnostics only; no compiler, interpreter, C99, worker, browser, or package qualification.",
+  "commands": [
+    {
+      "script": "remainder-exact-bigint.mjs",
+      "args": [
+        "compiler/js_runtime.mjs"
+      ],
+      "returncode": 0,
+      "stdout": "remainder-exact-bigint.stdout.json",
+      "stderr": "remainder-exact-bigint.stderr.txt"
+    },
+    {
+      "script": "remainder-errors.mjs",
+      "args": [
+        "compiler/js_runtime.mjs"
+      ],
+      "returncode": 0,
+      "stdout": "remainder-errors.stdout.json",
+      "stderr": "remainder-errors.stderr.txt"
+    }
+  ],
+  "files": {
+    "README.md": {
+      "size": 2372,
+      "sha256": "527f57abc1e0bc399d440ed3524bef23ad6b807ae76ac73a7992dc24af8a0946"
+    },
+    "remainder-errors.mjs": {
+      "size": 1700,
+      "sha256": "f02b9c7b031387704ae5770aaaa591062752749b643cd17df4bd97cb76c86d52"
+    },
+    "remainder-errors.stderr.txt": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "remainder-errors.stdout.json": {
+      "size": 156,
+      "sha256": "1cd6701ddeb6960bbf5217aa44b25701e855b768ceea87ae222481ee02e88997"
+    },
+    "remainder-exact-bigint.mjs": {
+      "size": 2044,
+      "sha256": "0e3bdc6417c365453cac58a60222315cc6636b237e9174b131ea862155e4a332"
+    },
+    "remainder-exact-bigint.stderr.txt": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "remainder-exact-bigint.stdout.json": {
+      "size": 286,
+      "sha256": "a5719a4b8492733feb820e0b89b233b033bec57e19d38362a74f844e0739acb9"
+    }
+  }
+}

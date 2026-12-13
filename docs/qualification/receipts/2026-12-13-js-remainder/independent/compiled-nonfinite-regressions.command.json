@@ -1,0 +1,30 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-name-pattern=REMAINDER reports authored errors",
+    "tests/test_js_export.mjs"
+  ],
+  "returncode": 0,
+  "scope": "New six nonfinite arithmetic cases in existing REMAINDER test; interpreter, C99 compiled binary, and two runs of a relocated JS module.",
+  "baseSourceCommit": "59e52d252ba1849dda40baa3bec60f28f561b60e",
+  "workingTreeDelta": "Six arithmetic-produced nonfinite cases added to tests/test_js_export.mjs; no runtime or compiler edits.",
+  "inputFiles": {
+    "tests/test_js_export.mjs": {
+      "size": 68800,
+      "sha256": "11849ca326c744ad8e57cd4bce84e2f75be67ff3a6e514a42db70904ef36766c"
+    },
+    "compiler/js_runtime.mjs": {
+      "size": 23278,
+      "sha256": "e7b8bb5914cbb7025b4a762ddf7d4a50bf9979cf7239d18e080d0746532c19ce"
+    },
+    "build-host/logoc": {
+      "size": 732920,
+      "sha256": "2f45db0e0a4e98164bf27cb7b770bb9566803972337459082d4e8aec0b0a397f"
+    },
+    "build-host/logo": {
+      "size": 589248,
+      "sha256": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32"
+    }
+  }
+}

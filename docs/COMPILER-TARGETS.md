@@ -22,7 +22,7 @@ CrispLLVM consumer, or every target supported by either compiler.
 
 | Evidence | Observed state | Remaining task |
 | --- | --- | --- |
-| Native desktop [run 49141290499](https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290499), source `f4782802a62a514b05e7a0f331fdecdd5d488439` | Five native receipt sets are inspected and retained; Apple Silicon is still queued. | CL11.2: retain and inspect the final Apple Silicon set. |
+| Native desktop [run 49141290499](https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290499), source `f4782802a62a514b05e7a0f331fdecdd5d488439` | Five native receipt sets are inspected and retained. The Apple Silicon job was subsequently cancelled before executing; it supplied no receipt. The later [SETPOS desktop run](https://github.com/CrispStrobe/CrispLogo/actions/runs/49151795903) was still queued for Apple Silicon when checked. | CL11.2: execute, retain and inspect the final Apple Silicon set. |
 | ACK [job 151166596867](https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290483/job/151166596867), merge source `fb2802691d3e584ca6ce010cd14de33806de09f4` | Both EM44/i386 fixtures and all six EM22 cases passed, with ABI/startup/memory controls. Original reports and artifact identities are retained. | CL11.7 complete for the stated compact profile. |
 | CrispLLVM [job 151173658866](https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290483/job/151173658866), same merge source | All 15 required cases passed with the pinned v0.6.1 package and verified manifest. The original report is retained. | CL11.7 complete; rendered browser acceptance remains CL11.8. |
 | Browser [run 49141291728](https://github.com/CrispStrobe/CrispLogo/actions/runs/49141291728), source `f4782802a62a514b05e7a0f331fdecdd5d488439` | Package verification/relocation, three-engine compiler and application checks, and Chromium edited/downloaded exports passed. Original reports and package manifests are retained. | CL11.7 complete; this Emscripten workflow does not close CL11.8. |
@@ -31,6 +31,21 @@ These are observations of the linked code revisions. The PR merge source
 and source head have the same tree. The [durable evidence index](qualification/2026-12-13-language-slices.md)
 records original report hashes and artifact identities; later source,
 supplier or package changes need their own qualification.
+
+The later [PR #97 refresh](qualification/2026-12-13-js-random-sin.md#hosted-c-toolchain-and-desktop-refresh)
+retains successful original ACK/CrispLLVM receipts from
+[run 49156368570](https://github.com/CrispStrobe/CrispLogo/actions/runs/49156368570):
+the same two EM44/i386 fixtures, six EM22 cases and 15 CrispLLVM cases.
+Its tested merge `5b20d4c` and head `270e74b` share tree
+`763bac33850ddbb4b99faa26aa85483721876c75`. The separate
+[desktop run 49155660916](https://github.com/CrispStrobe/CrispLogo/actions/runs/49155660916)
+tested the head directly; Linux/Windows x64/ARM64 and Intel macOS originals
+are inspected and retained. At the 21:51 CET inspection, Apple Silicon
+remained queued. The dedicated [browser/compiler/package run](https://github.com/CrispStrobe/CrispLogo/actions/runs/49156368628)
+passed, with both 16/16 worker suites, three-engine application/compiler
+reports and eleven offline exports inspected. This closes CL10.7–8;
+PR #97 merged as `0bcd852` with the same qualified tree. CL11.2 remains open
+for the missing Apple Silicon receipt.
 
 ## Starting point and order
 
@@ -527,7 +542,7 @@ are covered by the focused tests. Chromium, Firefox and WebKit compiler and
 application checks passed; the extracted compiler package passed the same
 explicit SETPOS/ABS replay and diagnostics. Original reports, source/package
 identities and hashes are retained in the qualification record.
-The next unchanged Stars refusal is `RANDOM` at 7:19, scoped as CL10.7.
+The subsequent `RANDOM` refusal at 7:19 is handled by CL10.7 below.
 [Local and hosted qualification](qualification/2026-12-13-js-setpos.md).
 
 **Prerequisite:** CL10.3 and the unchanged Stars source now reaching
@@ -545,7 +560,7 @@ separate slices; admitting `SETPOS` alone does not qualify full Stars.
 adds binary32 magnitude, numeric-word conversion and staged calls. The
 [qualification record](qualification/2026-12-13-js-abs.md) preserves browser
 compiler/application results and the exact package replay. The next unchanged
-startup refusal is `SIN` at 8:34, scoped as CL10.8.
+startup refusal was `SIN` at 8:34, handled by CL10.8 below.
 
 **Prerequisite:** CL10.4 and unchanged startup now reaching `ABS` at 6:31.
 **Deliver:** magnitude reporting with the existing numeric conversion and
@@ -556,6 +571,15 @@ in Node and the packaged browser route. Re-run the corpus audit before
 opening the next reporter slice; trigonometry is not part of this task.
 
 ### CL10.7 JavaScript Stars random numbers
+
+**Completed:** [PR #97](https://github.com/CrispStrobe/CrispLogo/pull/97),
+merged as `0bcd852`,
+adds exact PCG32 seeded draws, a validated host entropy callback and shared
+input staging. Native interpreter/C99/Node comparisons, all three browser
+engines, both 16/16 worker suites and edited/offline export replay pass;
+original reports and package identities are retained. The complete Stars
+source now reaches `WRAP` at 11:3 (CL10.9).
+[Qualification and remaining scope](qualification/2026-12-13-js-random-sin.md).
 
 **Prerequisite:** CL10.5 and unchanged Stars now reaching `RANDOM` at 7:19.
 **Deliver:** one-input `RANDOM` plus the existing seeded `RERANDOM` contract,
@@ -570,6 +594,16 @@ Wrapping and complete Stars execution retain separate acceptance criteria.
 
 ### CL10.8 JavaScript startup sine reporter
 
+**Completed:** [PR #97](https://github.com/CrispStrobe/CrispLogo/pull/97),
+merged as `0bcd852`, adds degree-based binary32 `SIN`.
+Node, Chromium, Firefox and WebKit compare 226 angles
+and 453 full turtle events against C99; the maximum observed difference
+is 2⁻²⁵ within the required 2⁻²⁴ tolerance. This slice moved startup to
+`REMAINDER` at 29:18; CL10.10 below advances it to `WHILE` at 34:3.
+Complete startup arc/circle execution retains separate acceptance. The source-built and extracted
+compiler package each passed all 16 worker tests, and edited/offline SIN
+export passed. [Evidence](qualification/2026-12-13-js-random-sin.md).
+
 **Prerequisite:** CL10.6 and unchanged startup now reaching `SIN` at 8:34.
 **Deliver:** degree-based `SIN` with the interpreter/C99 binary32 conversion
 and arithmetic contract, including numeric words, signed zero, nonfinite
@@ -581,6 +615,58 @@ parenthesized staging have regressions. Re-audit the complete startup file
 and qualify its arc/circle drawing only if all required operations are
 admitted. No other trigonometric reporters or unrestricted math library
 support is implied.
+
+### CL10.9 JavaScript Stars wrapping
+
+**Prerequisite:** CL10.7 and the unchanged Stars source reaching `WRAP`
+at 11:3. **Deliver:** the C99 single-turtle viewport and boundary-mode
+contract in JavaScript, including switching between WINDOW and WRAP.
+**Done when** Node and packaged-browser modules match the independent
+interpreter/C99 stroke geometry and ordered events for every boundary,
+corners, repeated crossings and pen-up movement. Missing/invalid viewports,
+host rejection, cancellation and fresh runs need positioned checks.
+Re-audit all eleven sources. Qualify the unchanged seeded Stars program
+only after it is admitted, including all 250 coloured strokes and 50 pen-up
+moves. Native Safari/mobile and consumer adoption remain separate tasks.
+
+### CL10.10 JavaScript startup remainder reporter
+
+**Implemented and qualified:**
+[PR #99](https://github.com/CrispStrobe/CrispLogo/pull/99) admits `REMAINDER`
+with signed binary32 truncation, positive-zero normalization and authored
+errors. Native checks, all three local compiler/application browser engines,
+both 17-test worker runs, the six package checks and edited/offline export
+pass. The original source also passed hosted native CI and the complete
+browser/compiler/package workflow. The complete startup source now reaches
+`WHILE` at 34:3 (CL10.11).
+[Original reports and source/package identities](qualification/2026-12-13-js-remainder.md).
+
+**Prerequisite:** CL10.8 and unchanged startup reaching `REMAINDER` at
+29:18. **Deliver:** the existing C99 two-input finite binary32 truncation
+without narrowing to a host integer, signed remainder, positive-zero
+normalization and divide-by-zero contract in JavaScript.
+**Done when** Node and packaged-browser results match independent native
+oracles for numeric words, signed/boundary values, a divisor that truncates
+to zero, input effects, errors and supported parenthesized staging.
+Re-audit the complete startup source and scope its next refusal. WHILE,
+general list operations and complete arc/circle execution are separate
+acceptance claims until all their required operations are admitted.
+
+### CL10.11 JavaScript startup WHILE loops
+
+**Prerequisite:** CL10.10 and the unchanged startup source reaching `WHILE`
+at 34:3. **Deliver:** reuse the frontend's literal predicate and instruction
+blocks to implement the existing interpreter/C99 `WHILE` contract. Evaluate
+the predicate before every iteration, validate its Boolean result before
+the body, and preserve the enclosing `REPCOUNT` value.
+**Done when** Node and the packaged browser route agree with independent
+interpreter/C99 oracles for an initially false condition, changing dynamic
+bindings, effectful predicates, nested loops, procedure `STOP`/`OUTPUT`,
+and invalid/non-Boolean conditions with authored diagnostics. An empty-body
+loop must remain cancellable; cancellation or failure must allow a fresh
+run. Re-audit all eleven sources and record the actual next refusal.
+The archived insertion/sorting helpers also use word/list reporters; this
+task does not imply their admission or complete startup execution.
 
 ### CL11.12 C99 archived parent-path helper
 
@@ -611,13 +697,14 @@ EM route requires a measured deficiency in the existing C89 route.
 
 ### Remaining reviewed-source coverage
 
-The source-built compiler with CL10.3–6 and CL11.11 was audited on 13 December with
+The source-built compiler with CL10.3–8, CL10.10 and CL11.11 was audited on 13 December with
 `python3 scripts/audit_compiler_examples.py --target c99` and `--target js`.
 The denominator is the eleven unchanged members of the admitted source ZIP.
 This is compile admission, not execution of every admitted program.
 [Earlier audit and validation](qualification/2026-12-13-language-slices.md) ·
 [ABS qualification](qualification/2026-12-13-js-abs.md) ·
-[Current SETPOS audit](qualification/2026-12-13-js-setpos.md#complete-reviewed-source-audit).
+[RANDOM/SIN audit](qualification/2026-12-13-js-random-sin.md#complete-reviewed-source-audit) ·
+[Current REMAINDER audit](qualification/2026-12-13-js-remainder.md#complete-reviewed-source-audit).
 
 | Source | C99 admission / first refusal | JavaScript admission / first refusal |
 | --- | --- | --- |
@@ -628,9 +715,9 @@ This is compile admission, not execution of every admitted program.
 | `pfs` | `MEMBER`, 43:23 — CL11.12 | Same frontend refusal; word `LAST`/`BUTLAST` remain C99-only |
 | `samples/hello` | Admitted | Admitted |
 | `samples/square` | Admitted | Admitted |
-| `samples/stars` | Admitted | `RANDOM`, 7:19 — CL10.7 |
+| `samples/stars` | Admitted | `WRAP`, 11:3 — CL10.9 |
 | `samples/webturtle` | Parenthesized `http.element`, 17:7 | Same |
-| `startup` | Admitted | `SIN`, 8:34 — CL10.8 |
+| `startup` | Admitted | `WHILE`, 34:3 — CL10.11 |
 | `tools/migrate` | `DIR?`, 12:10 | Same |
 
 Thus C99 admits 5/11 and JavaScript 3/11 in this selected corpus. Preserve

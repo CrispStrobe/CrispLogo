@@ -1,0 +1,98 @@
+2026-12-13T20:49:03.6181018Z ##[group]Run python3 -m venv "$RUNNER_TEMP/logo-export-tests"
+2026-12-13T20:49:03.6181451Z [36;1mpython3 -m venv "$RUNNER_TEMP/logo-export-tests"[0m
+2026-12-13T20:49:03.6181867Z [36;1m"$RUNNER_TEMP/logo-export-tests/bin/pip" install playwright==1.62.0[0m
+2026-12-13T20:49:03.6182337Z [36;1mexport PLAYWRIGHT_MODULE="$RUNNER_TEMP/logo-browser-tests/node_modules/playwright/index.mjs"[0m
+2026-12-13T20:49:03.6182996Z [36;1mbrowser=$(node --input-type=module -e 'const {chromium} = await import(process.env.PLAYWRIGHT_MODULE); console.log(chromium.executablePath())')[0m
+2026-12-13T20:49:03.6183660Z [36;1m"$RUNNER_TEMP/logo-export-tests/bin/python" tests/test_browser_js_export.py --browser "$browser" \[0m
+2026-12-13T20:49:03.6184183Z [36;1m  --ceildiv-fixture build-tools/crisplib-ceildiv/tests/ceildiv-logo/combined.lgo \[0m
+2026-12-13T20:49:03.6184654Z [36;1m  --bcd-fixture build-tools/crisplib-bcd-decode/tests/bcd_decode-logo/combined.lgo[0m
+2026-12-13T20:49:03.6185064Z [36;1msource build-tools/emsdk/emsdk_env.sh[0m
+2026-12-13T20:49:03.6185607Z [36;1m"$RUNNER_TEMP/logo-export-tests/bin/python" build-tools/crisplib-ceildiv/tools/test-ceildiv-logo.py \[0m
+2026-12-13T20:49:03.6186110Z [36;1m  --logo "$PWD" --emcc "$(command -v emcc)" --browser --chromium "$browser"[0m
+2026-12-13T20:49:03.6186607Z [36;1m"$RUNNER_TEMP/logo-export-tests/bin/python" build-tools/crisplib-bcd-decode/tools/test-bcd_decode-logo.py \[0m
+2026-12-13T20:49:03.6187107Z [36;1m  --logo "$PWD" --emcc "$(command -v emcc)" --browser --chromium "$browser"[0m
+2026-12-13T20:49:03.6206248Z shell: /usr/bin/bash -e {0}
+2026-12-13T20:49:03.6206506Z ##[endgroup]
+2026-12-13T20:49:06.2670655Z Collecting playwright==1.62.0
+2026-12-13T20:49:06.3262683Z   Downloading playwright-1.62.0-py3-none-manylinux1_x86_64.whl.metadata (3.3 kB)
+2026-12-13T20:49:06.3455533Z Collecting pyee<14,>=13 (from playwright==1.62.0)
+2026-12-13T20:49:06.3574397Z   Downloading pyee-13.0.1-py3-none-any.whl.metadata (3.0 kB)
+2026-12-13T20:49:06.4660234Z Collecting greenlet<4.0.0,>=3.1.1 (from playwright==1.62.0)
+2026-12-13T20:49:06.4778201Z   Downloading greenlet-3.5.6-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2026-12-13T20:49:06.4971809Z Collecting typing-extensions (from pyee<14,>=13->playwright==1.62.0)
+2026-12-13T20:49:06.5087306Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-13T20:49:06.5237523Z Downloading playwright-1.62.0-py3-none-manylinux1_x86_64.whl (47.7 MB)
+2026-12-13T20:49:06.9182819Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.7/47.7 MB 129.8 MB/s eta 0:00:00
+2026-12-13T20:49:06.9303224Z Downloading greenlet-3.5.6-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (670 kB)
+2026-12-13T20:49:06.9369677Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 670.8/670.8 kB 82.0 MB/s eta 0:00:00
+2026-12-13T20:49:06.9487152Z Downloading pyee-13.0.1-py3-none-any.whl (15 kB)
+2026-12-13T20:49:06.9623363Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-13T20:49:07.0077446Z Installing collected packages: typing-extensions, greenlet, pyee, playwright
+2026-12-13T20:49:07.7982585Z 
+2026-12-13T20:49:07.7992607Z Successfully installed greenlet-3.5.6 playwright-1.62.0 pyee-13.0.1 typing-extensions-4.16.0
+2026-12-13T20:49:14.5452912Z {
+2026-12-13T20:49:14.5453380Z   "browser": "151.0.7922.34",
+2026-12-13T20:49:14.5453847Z   "exports": {
+2026-12-13T20:49:14.5454345Z     "original": {
+2026-12-13T20:49:14.5455226Z       "sha256": "9ed3d8272938c085ad98c7044bad8923172a682d2cf1891633f1ecaff7d3f563",
+2026-12-13T20:49:14.5456174Z       "stdin": "",
+2026-12-13T20:49:14.5456611Z       "stdout": "42\n"
+2026-12-13T20:49:14.5457082Z     },
+2026-12-13T20:49:14.5457492Z     "literal": {
+2026-12-13T20:49:14.5458310Z       "sha256": "34ee5d98805eb6c0e9fb0760c91e94be967ff2ff6b8b1ae8c24032b148222bb4",
+2026-12-13T20:49:14.5459540Z       "stdin": "",
+2026-12-13T20:49:14.5460000Z       "stdout": "48\n"
+2026-12-13T20:49:14.5460463Z     },
+2026-12-13T20:49:14.5461237Z     "computed-lists": {
+2026-12-13T20:49:14.5462110Z       "sha256": "3ef514ebaf040bb2b8f5425073a268b72e37ed7b87f872a93c8108daf95a88d4",
+2026-12-13T20:49:14.5463092Z       "stdin": "",
+2026-12-13T20:49:14.5464155Z       "stdout": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n"
+2026-12-13T20:49:14.5465360Z     },
+2026-12-13T20:49:14.5465756Z     "startup-int": {
+2026-12-13T20:49:14.5466608Z       "sha256": "f1b1cc5f8e903f13f4b196aafea79d4a9f1119d2eb4ae382d2ff45bafedf6d7f",
+2026-12-13T20:49:14.5467614Z       "stdin": "",
+2026-12-13T20:49:14.5468343Z       "stdout": "3\n3\n-3\n0\n0\n7\n2\ntrue\ntrue\n0\n0\n3.75\n-2.25\n1\ninf\n-inf\nnan\n"
+2026-12-13T20:49:14.5469374Z     },
+2026-12-13T20:49:14.5469784Z     "startup-abs": {
+2026-12-13T20:49:14.5470626Z       "sha256": "64f94baea1f7a57dfcb2d4f01f6d9dd071464b29ea6fad47b69154fc0e23ecb7",
+2026-12-13T20:49:14.5471625Z       "stdin": "",
+2026-12-13T20:49:14.5472377Z       "stdout": "3\n3.75\n3.75\n0.5\n7.5\ntrue\ntrue\n0\n3.75\n-2.25\n6\ninf\ninf\nnan\n"
+2026-12-13T20:49:14.5473336Z     },
+2026-12-13T20:49:14.5473743Z     "startup-sin": {
+2026-12-13T20:49:14.5474632Z       "sha256": "4d5aa8ac4d34ed214e5b90aa2d1db07bf9ef18bd46fe36ca7faa309faf82a5e3",
+2026-12-13T20:49:14.5475680Z       "stdin": "",
+2026-12-13T20:49:14.5476356Z       "stdout": "24\n0\n1\n-1\n0.5\n0\ntrue\ntrue\n30\n-90\n-0.5\nnan\nnan\nnan\n"
+2026-12-13T20:49:14.5477196Z     },
+2026-12-13T20:49:14.5477609Z     "stars-random": {
+2026-12-13T20:49:14.5478423Z       "sha256": "7cb379e9395822717fc593d02dd4ce8e441ae031b7f7d77c3ba8d5c219ee689c",
+2026-12-13T20:49:14.5479529Z       "stdin": "",
+2026-12-13T20:49:14.5480224Z       "stdout": "-234 89\n-165 -45\n422\n73\n854\n488\n306\n736\n809\n790\n"
+2026-12-13T20:49:14.5481081Z     },
+2026-12-13T20:49:14.5481495Z     "parcel": {
+2026-12-13T20:49:14.5482258Z       "sha256": "4830042f8597d3e5c540415057c15077a2e69175a4fdd0c3f74b9f695b5b67cf",
+2026-12-13T20:49:14.5483289Z       "stdin": "bLuE\ngold\ngold\nBLUE\n",
+2026-12-13T20:49:14.5486303Z       "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n"
+2026-12-13T20:49:14.5487516Z     },
+2026-12-13T20:49:14.5487767Z     "procedure": {
+2026-12-13T20:49:14.5488212Z       "sha256": "2d1579997f085947ef397db1960c282aa998e4c88e85e78d2da9864cdcb4e9e3",
+2026-12-13T20:49:14.5488634Z       "stdin": "",
+2026-12-13T20:49:14.5489066Z       "stdout": "26\n"
+2026-12-13T20:49:14.5489352Z     },
+2026-12-13T20:49:14.5489605Z     "ceildiv": {
+2026-12-13T20:49:14.5490065Z       "sha256": "d9111ba36fb2a33bc1083d1c2df8d55456097288bb14ee98516f71f2cd3374ce",
+2026-12-13T20:49:14.5490505Z       "stdin": "",
+2026-12-13T20:49:14.5490764Z       "stdout": "256\n16\n"
+2026-12-13T20:49:14.5491023Z     },
+2026-12-13T20:49:14.5491248Z     "bcd_decode": {
+2026-12-13T20:49:14.5491677Z       "sha256": "442d4df7d344971be9d461e81c64ba72b1224dc6e5b10c4b33fae5e88024489f",
+2026-12-13T20:49:14.5492136Z       "stdin": "",
+2026-12-13T20:49:14.5492386Z       "stdout": "1439\n"
+2026-12-13T20:49:14.5492640Z     }
+2026-12-13T20:49:14.5492854Z   },
+2026-12-13T20:49:14.5493264Z   "diagnostic": "lesson.lgo:2:3: unsupported or unknown procedure (unknown.operation)",
+2026-12-13T20:49:14.5493786Z   "retainedAfterFailedEdit": true,
+2026-12-13T20:49:14.5494119Z   "compilerWasmRequests": 12,
+2026-12-13T20:49:14.5494433Z   "offlineLoadsPerExport": 2,
+2026-12-13T20:49:14.5494728Z   "offlineNetworkRequests": 0,
+2026-12-13T20:49:14.5495047Z   "rejectedConnectivityProbes": 11
+2026-12-13T20:49:14.5495344Z }

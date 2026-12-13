@@ -1,0 +1,120 @@
+{
+  "recordedAtUTC": "2026-12-13T20:44:04Z",
+  "sourceCommit": "59e52d252ba1849dda40baa3bec60f28f561b60e",
+  "sourceTree": "2ed6b7411848aae343495ec2b5f5841d8d56ae9f",
+  "worktreeStatus": "",
+  "host": {
+    "system": "Linux 6.18.64 x86_64",
+    "node": "v24.24.0",
+    "python": "3.12.16",
+    "nodePlaywright": "1.62.1",
+    "pythonPlaywright": "1.62.0"
+  },
+  "executables": {
+    "/tmp/crisplogo-8e12ff66c943/build-host/logoc": {
+      "bytes": 732920,
+      "sha256": "2f45db0e0a4e98164bf27cb7b770bb9566803972337459082d4e8aec0b0a397f"
+    },
+    "/tmp/crisplogo-8e12ff66c943/build-host/logo": {
+      "bytes": 589248,
+      "sha256": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32"
+    },
+    "/workspace/scratch/675125a674c4/qualification/browser/chromium": {
+      "bytes": 221207776,
+      "sha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121"
+    },
+    "/tmp/crispbasic-qualification/browsers/webkit-2336/minibrowser-wpe/bin/MiniBrowser": {
+      "bytes": 2263728,
+      "sha256": "deee549ad18d8ee5c4a44d78f846bd62fe90959b3e115f0cd33d681897db592e"
+    }
+  },
+  "sources": {
+    "compiler/js_runtime.mjs": "e7b8bb5914cbb7025b4a762ddf7d4a50bf9979cf7239d18e080d0746532c19ce",
+    "compiler/js_emit.c": "f8b6de5298bec88b5cca618e2547878d3c2547d8d80d75916ebf884e9e436cb2",
+    "compiler/js-application.mjs": "58698c83e4ddea68916f471e22d03ed9493632732dc44adda4869f0d1a34b524",
+    "compiler/js-application-worker.mjs": "e8f0a778038f52c7d94f1c7c5d65bd45e3949bff27bb157ac81f9e3ae3860066",
+    "tests/test_javascript_browser.mjs": "198022742440162d3ef5b26090b5861b8c95ee3bee4226d4f539c46e21a8924d",
+    "tests/javascript_browser_page.mjs": "d506708f2ad3e90f26e416d27e78c440e69d7f249070b7e93d5f16cdef71618a",
+    "tests/test_js_export_browser.py": "08d731ea77b75a7e18c449fab52e90a664eca5f0432e4d4d72bb6892047b7e29",
+    "tests/fixtures/compiler/startup-remainder.lgo": "311ca8a7756b600f0814998afee91fe583f3c50afbde6ebb361abc93c0f01126",
+    "tests/fixtures/compiler/startup-remainder.stdout": "11b4783555a967c2fb3f598f3b30bde4229286076b883a8700d7f50867dacf7e"
+  },
+  "runs": [
+    {
+      "command": "PLAYWRIGHT_MODULE=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs node tests/test_javascript_browser.mjs --compiler build-host/logoc --engine chromium --browser /workspace/scratch/675125a674c4/qualification/browser/chromium --report /tmp/crisplogo-browser-evidence-8e12ff66c943/javascript-chromium.json",
+      "exitCode": 0,
+      "browser": "Chromium 158.0.8127.0"
+    },
+    {
+      "command": "PLAYWRIGHT_MODULE=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs PLAYWRIGHT_BROWSERS_PATH=/tmp/crispbasic-qualification/browsers node tests/test_javascript_browser.mjs --compiler build-host/logoc --engine webkit --report /tmp/crisplogo-browser-evidence-8e12ff66c943/javascript-webkit.json",
+      "exitCode": 0,
+      "browser": "Linux WebKit 26.5"
+    },
+    {
+      "command": "python3 tests/test_js_export_browser.py --compiler build-host/logoc --browser /workspace/scratch/675125a674c4/qualification/browser/chromium",
+      "exitCode": 0,
+      "tests": 1,
+      "browser": "Chromium 158.0.8127.0"
+    },
+    {
+      "command": "PLAYWRIGHT_MODULE=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs PLAYWRIGHT_BROWSERS_PATH=/dev/shm/crisplogo-browsers-8e12ff66c943 node tests/test_javascript_browser.mjs --compiler build-host/logoc --engine firefox --report /tmp/crisplogo-browser-evidence-8e12ff66c943/javascript-firefox.json",
+      "exitCode": 0,
+      "browser": "Firefox 153.0"
+    }
+  ],
+  "checks": {
+    "remainderTranscriptMatchesOriginalFixture": true,
+    "chromiumAndWebkitReportsEqualExceptEngineVersion": true,
+    "sourcePositionedRemainderTypeError": "remainder-failure.lgo:2:9",
+    "sourcePositionedRemainderZeroError": "remainder-zero-failure.lgo:2:9",
+    "allThreeApplicationReportsEqualExceptEngineVersion": true
+  },
+  "reports": {
+    "javascript-chromium.json": {
+      "bytes": 18433,
+      "sha256": "cec59580e5be79bd8ae90a95bf234a3c3dafeaa2ecd4536525abcf0e74c675c8"
+    },
+    "javascript-chromium.log": {
+      "bytes": 12269,
+      "sha256": "023fd28432493166b1ba68eb7a7e03b569d6dd01ee5371b7e8ffb9a2f4f1bf60"
+    },
+    "javascript-webkit.json": {
+      "bytes": 18423,
+      "sha256": "8c79a30bea7247c64211c7443b3e496f34ff01c3b504fc4b9069afdae114848c"
+    },
+    "javascript-webkit.log": {
+      "bytes": 12259,
+      "sha256": "0cebe8611d23a60493ee2d355cf2b112c017a8a989c8694d0fe8a7f8249d0cc7"
+    },
+    "static-export-chromium.log": {
+      "bytes": 120,
+      "sha256": "76e972424f2d9519ef0ee61ef897ccd2dc8ad0d2ec3d1b556c80fdaf81ea766b"
+    },
+    "javascript-firefox.json": {
+      "bytes": 18425,
+      "sha256": "af52f515ac224f49065b0df52e26b72295bf5a600d8d93fd040778fe8e363529"
+    },
+    "javascript-firefox.log": {
+      "bytes": 12261,
+      "sha256": "b3e0f826c2604df7787347d9b03f0794e48bce676675b0ebb313327fb060efef"
+    },
+    "firefox-install.log": {
+      "bytes": 6235,
+      "sha256": "89f657926cc464da9d2d146f79778b5d9b987c69a0559dc17c342736433e972c"
+    }
+  },
+  "limitations": [
+    "No browser-Wasm-compiler build, relocated Wasm-compiler package or edited/disconnected compiler-export run was performed. These application tests use modules generated by native logoc.",
+    "Linux WebKit execution is not native Safari or mobile platform qualification."
+  ],
+  "environmentRecovery": "System /usr/bin/chromium wrapper pointed to a missing executable. Used preexisting Chromium 158.0.8127.0 binary; preserved failed launch log separately. First static-export invocation rejected unsupported -v before execution; corrected invocation passed.",
+  "previousManifestSHA256": "b8955b6cfba9ffbadd097518b4404e6fd8c0df647553d96f4cf7159b04894f9b",
+  "browserInstallation": {
+    "command": "PLAYWRIGHT_BROWSERS_PATH=/dev/shm/crisplogo-browsers-8e12ff66c943 node /opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/cli.js install firefox",
+    "exitCode": 0,
+    "playwrightVersion": "1.62.1",
+    "firefoxBuild": "1538",
+    "firefoxVersion": "153.0",
+    "ffmpegBuild": "1011"
+  }
+}

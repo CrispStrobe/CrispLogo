@@ -1,0 +1,27 @@
+{
+  "workflowRun": 49160418637,
+  "job": 151227756251,
+  "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49160418637/job/151227756251",
+  "conclusion": "success",
+  "sourceHead": "59e52d252ba1849dda40baa3bec60f28f561b60e",
+  "testedMergeCommit": "1005d8e5397d1104587a0ba9914de38bacb66e63",
+  "testedParents": [
+    "270e74b44bc59d5e6108818ee74d730b53eeb333",
+    "59e52d252ba1849dda40baa3bec60f28f561b60e"
+  ],
+  "testedTree": "2ed6b7411848aae343495ec2b5f5841d8d56ae9f",
+  "headTree": "2ed6b7411848aae343495ec2b5f5841d8d56ae9f",
+  "identicalTestedAndHeadTrees": true,
+  "verificationTimeUtc": "2026-12-13T20:56:04.494552+00:00",
+  "results": {
+    "nativeCTest": 86,
+    "javascript": 72,
+    "c99": 80,
+    "turtle": 6,
+    "stars": 9,
+    "startup": 7,
+    "wrapping": 5,
+    "compact": 22
+  },
+  "note": "CI includes test_sdl_host as test 86; local native suite reported 85. These original hosted tests predate the six added nonfinite rows in tests/test_js_export.mjs."
+}

@@ -1,0 +1,2 @@
+usage: test_js_export_browser.py [-h] --compiler COMPILER [--browser BROWSER]
+test_js_export_browser.py: error: unrecognized arguments: -v
