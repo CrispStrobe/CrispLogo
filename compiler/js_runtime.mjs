@@ -289,6 +289,11 @@ function createRuntime(host, file) {
             // numeric() already converts words to binary32; ABS only clears the sign.
             return Math.abs(numeric(value, spelling));
         },
+        sine(spelling, value) {
+            // Match the native float constant and multiplication before sinf.
+            const radians = f32(numeric(value, spelling) * f32(f32(Math.PI) / 180));
+            return f32(Math.sin(radians));
+        },
         execute(body) {
             try {
                 body();
