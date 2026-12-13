@@ -73,7 +73,7 @@ recovered environment. The earlier direct V8 runtime/syntax checks were
 supplemental; the table above records actual completed compiler execution.
 Graphify was unavailable and no generated graph was present.
 
-## Local Chromium application replay
+## Local Chromium and WebKit application replay
 
 The [original report](receipts/2026-12-13-js-random-sin/javascript-chromium-local.json)
 records Chromium **158.0.8127.0** with Playwright **1.62.1** on Linux.
@@ -88,6 +88,19 @@ with maximum difference 2⁻²⁵. This check uses the native-generated module;
 the actual browser compiler and extracted package have separate acceptance
 below.
 
+A subsequent unchanged replay passed in Linux **WebKit 26.5**, using
+Playwright 1.62.1 and its pinned WebKit revision 2336. The
+[original WebKit report](receipts/2026-12-13-js-random-sin/javascript-webkit-local.json)
+has exactly the same observations and generated-module hashes as Chromium,
+apart from the engine and version fields. This includes all 453 sine events,
+seeded and host-supplied draws, the production worker, authored errors,
+cancellation and fresh invocations. Its maximum sine difference was also
+2⁻²⁵. The [provenance](receipts/2026-12-13-js-random-sin/webkit-local-provenance.json)
+records the original report hash, command, compiler hash, launcher, actual
+MiniBrowser executable and WebKit library identities. This is Linux WebKit
+application execution; native Safari and the Wasm compiler/package gates
+remain separate.
+
 ## Browser compiler and packaged acceptance
 
 Hosted acceptance is pending. The committed tests require native and Wasm
@@ -97,6 +110,14 @@ Chromium, Firefox and WebKit compare the complete sine trace, run seeded
 and host-randomness cases, and exercise the real production worker.
 The edited/downloaded offline export matrix includes both console fixtures.
 CL10.7 and CL10.8 remain open until those hosted results are inspected.
+
+The current [hosted run](https://github.com/CrispStrobe/CrispLogo/actions/runs/49156368628)
+targets `270e74b44bc59d5e6108818ee74d730b53eeb333`. At the latest check on
+13 December it was queued without a runner or executed steps; no hosted
+success is inferred from that state. Its predecessor was cancelled by the
+ready-for-review event before running. Inspect the successful job, original
+engine reports and extracted-package results before merging PR #97 and
+closing these two tasks.
 
 ## C output preservation and pre-implementation checks
 

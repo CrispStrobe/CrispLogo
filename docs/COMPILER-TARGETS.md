@@ -559,7 +559,7 @@ opening the next reporter slice; trigonometry is not part of this task.
 
 **Implemented, hosted acceptance pending:** [PR #97](https://github.com/CrispStrobe/CrispLogo/pull/97)
 adds exact PCG32 seeded draws, a validated host entropy callback and shared
-input staging. Native interpreter/C99/Node comparisons and Chromium
+input staging. Native interpreter/C99/Node comparisons and Chromium/WebKit
 application replay pass. The complete Stars source now reaches `WRAP`
 at 11:3 (CL10.9). [Evidence and remaining acceptance](qualification/2026-12-13-js-random-sin.md).
 
@@ -577,7 +577,7 @@ Wrapping and complete Stars execution retain separate acceptance criteria.
 ### CL10.8 JavaScript startup sine reporter
 
 **Implemented, hosted acceptance pending:** [PR #97](https://github.com/CrispStrobe/CrispLogo/pull/97)
-adds degree-based binary32 `SIN`. Node and Chromium compare 226 angles
+adds degree-based binary32 `SIN`. Node, Chromium and WebKit compare 226 angles
 and 453 full turtle events against C99; the maximum observed difference
 is 2⁻²⁵ within the required 2⁻²⁴ tolerance. The complete startup source now
 reaches `REMAINDER` at 29:18 (CL10.10), so its whole arc/circle helpers

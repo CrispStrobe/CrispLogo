@@ -81,14 +81,14 @@ are implemented with interpreter/C99 parity regressions. See
 [the language-slice record](docs/qualification/2026-12-13-language-slices.md)
 and [HISTORY.md](HISTORY.md) for CL10.3–6 and CL11.11.
 The [RANDOM/SIN record](docs/qualification/2026-12-13-js-random-sin.md)
-retains the current native and Chromium application results.
+retains the current native, Chromium and WebKit application results.
 
 - [ ] **[CL10.7 · JavaScript Stars random numbers](docs/COMPILER-TARGETS.md#cl107-javascript-stars-random-numbers).**
-  Implementation, native parity and Chromium application replay pass.
+  Implementation, native parity and Chromium/WebKit application replay pass.
   Complete hosted three-engine and relocated-package acceptance and retain
   its original reports before closing this task.
 - [ ] **[CL10.8 · JavaScript startup sine reporter](docs/COMPILER-TARGETS.md#cl108-javascript-startup-sine-reporter).**
-  Native and Chromium checks pass for 226 angles, signed zero, numeric
+  Native, Chromium and WebKit checks pass for 226 angles, signed zero, numeric
   words, input effects and errors. Complete the hosted compiler/package
   replay before closing this task.
 - [ ] **[CL10.9 · JavaScript Stars wrapping](docs/COMPILER-TARGETS.md#cl109-javascript-stars-wrapping).**
