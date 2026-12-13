@@ -311,7 +311,10 @@ The [desktop qualification](qualification/2026-12-05-intel-macos-windows-arm64.m
 
 ## Compile from a WebAssembly worker
 
-Build the native compiler for comparison, then build `logoc` with the
+[Download the verified compiler package](qualification/receipts/2026-12-14-browser-compiler/README.md) to use the worker
+without building it. After extraction, import `./compiler/compile-logo.mjs`.
+
+For a local build, compile native `logoc` first for comparison, then use the
 Emscripten toolchain. This compiler runs separately from the interpreter and
 its generated applications.
 

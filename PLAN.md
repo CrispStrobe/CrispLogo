@@ -48,11 +48,13 @@ a supplier dependency or hardware work; its description says which.
 
 ## 1. Ship current compiler packages
 
-- [ ] **[CL00.2 · Current-source distributions](docs/COMPILER-TARGETS.md#cl002-current-source-compiler-distributions).**
-  Rebuild and admit the native Linux compiler and browser compiler archives
-  from a selected qualified revision. Check inventories, hashes, notices,
-  relocation and source-build parity. Older downloads do not acquire the
-  new native MCS-51 emitter just because it has merged.
+- [x] **[CL00.2 · Default browser compiler](docs/qualification/receipts/2026-12-14-browser-compiler/README.md).**
+  Two clean builds reproduced the same archive. The relocated package
+  matched native output or positioned diagnostics for all 33 combinations.
+- [ ] **[CL00.2 · Native Linux x86-64 compiler](docs/COMPILER-TARGETS.md#cl002-current-source-compiler-distributions).**
+  Rebuild and admit the native Linux compiler archive. Check the linked
+  inputs, notices, reproducibility, relocation and source-build parity.
+  Verify MCS-51 from the extracted executable before advertising that target.
 
 ## 2. Qualify the actual consumer route
 

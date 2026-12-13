@@ -1,0 +1,210 @@
+{
+  "source": {
+    "dirty": false,
+    "repository": "https://github.com/CrispStrobe/CrispLogo",
+    "revision": "aeb1f42923d75b47b72e86b894dbfeec16ba800f",
+    "tree": "42645bf5dda136c0378dc0147045a5530a421569"
+  },
+  "archiveSHA256": "88bf429e81934f06b697db532e70a0248025dd131dcd482ccfc70e15edda7061",
+  "examplesSHA256": "00b2899c94de48cd295b294b287e5a8d55510a7fe7ba0bbd2d1608a5011fe130",
+  "results": [
+    {
+      "source": "demos/graphics",
+      "filename": "demos-graphics.lgo",
+      "profile": "c89",
+      "diagnostic": "demos-graphics.lgo:32:1: expected TO before executable code and outside a procedure (to)"
+    },
+    {
+      "source": "demos/graphics",
+      "filename": "demos-graphics.lgo",
+      "profile": "c99",
+      "diagnostic": "demos-graphics.lgo:32:1: expected TO before executable code and outside a procedure (to)"
+    },
+    {
+      "source": "demos/graphics",
+      "filename": "demos-graphics.lgo",
+      "profile": "js",
+      "diagnostic": "demos-graphics.lgo:32:1: expected TO before executable code and outside a procedure (to)"
+    },
+    {
+      "source": "demos/sound",
+      "filename": "demos-sound.lgo",
+      "profile": "c89",
+      "diagnostic": "demos-sound.lgo:39:6: unsupported or unknown procedure (playing?)"
+    },
+    {
+      "source": "demos/sound",
+      "filename": "demos-sound.lgo",
+      "profile": "c99",
+      "diagnostic": "demos-sound.lgo:39:6: unsupported or unknown procedure (playing?)"
+    },
+    {
+      "source": "demos/sound",
+      "filename": "demos-sound.lgo",
+      "profile": "js",
+      "diagnostic": "demos-sound.lgo:39:6: unsupported or unknown procedure (playing?)"
+    },
+    {
+      "source": "games/parcel",
+      "filename": "games-parcel.lgo",
+      "profile": "c89",
+      "diagnostic": "games-parcel.lgo:6:22: a literal list is outside the compact C89 profile"
+    },
+    {
+      "source": "games/parcel",
+      "filename": "games-parcel.lgo",
+      "profile": "c99",
+      "outputSHA256": "285c79700cf143958dd32a7c398bbf1c28d4e55cf991a2e246e954f9294ae5f7"
+    },
+    {
+      "source": "games/parcel",
+      "filename": "games-parcel.lgo",
+      "profile": "js",
+      "outputSHA256": "7fd9a6e58027108e30ec81371968d3168fdb9678d8cb8460a0a463d8f73b0b0e"
+    },
+    {
+      "source": "network/ping",
+      "filename": "network-ping.lgo",
+      "profile": "c89",
+      "diagnostic": "network-ping.lgo:6:3: unsupported or unknown procedure (foreach)"
+    },
+    {
+      "source": "network/ping",
+      "filename": "network-ping.lgo",
+      "profile": "c99",
+      "diagnostic": "network-ping.lgo:6:3: unsupported or unknown procedure (foreach)"
+    },
+    {
+      "source": "network/ping",
+      "filename": "network-ping.lgo",
+      "profile": "js",
+      "diagnostic": "network-ping.lgo:6:3: unsupported or unknown procedure (foreach)"
+    },
+    {
+      "source": "pfs",
+      "filename": "pfs.lgo",
+      "profile": "c89",
+      "diagnostic": "pfs.lgo:43:23: unsupported or unknown procedure (member)"
+    },
+    {
+      "source": "pfs",
+      "filename": "pfs.lgo",
+      "profile": "c99",
+      "diagnostic": "pfs.lgo:43:23: unsupported or unknown procedure (member)"
+    },
+    {
+      "source": "pfs",
+      "filename": "pfs.lgo",
+      "profile": "js",
+      "diagnostic": "pfs.lgo:43:23: unsupported or unknown procedure (member)"
+    },
+    {
+      "source": "samples/hello",
+      "filename": "samples-hello.lgo",
+      "profile": "c89",
+      "diagnostic": "samples-hello.lgo:3:7: a literal list is outside the compact C89 profile"
+    },
+    {
+      "source": "samples/hello",
+      "filename": "samples-hello.lgo",
+      "profile": "c99",
+      "outputSHA256": "db64181a6d0a62d6c3c78e6a086e598b9d562949c00fb631354cf5b2f8b53fc4"
+    },
+    {
+      "source": "samples/hello",
+      "filename": "samples-hello.lgo",
+      "profile": "js",
+      "outputSHA256": "f321d662d0f29d612a523e323d93738a6a3a7ea04de5cb18a02b199e163cde3f"
+    },
+    {
+      "source": "samples/square",
+      "filename": "samples-square.lgo",
+      "profile": "c89",
+      "diagnostic": "samples-square.lgo:2:1: clearscreen is outside the compact C89 profile"
+    },
+    {
+      "source": "samples/square",
+      "filename": "samples-square.lgo",
+      "profile": "c99",
+      "outputSHA256": "14a0770a7a40ec82505fc01bd13c51e2533926f9ab1321ac69472e41d8015c87"
+    },
+    {
+      "source": "samples/square",
+      "filename": "samples-square.lgo",
+      "profile": "js",
+      "outputSHA256": "fc8fc8cd3611af52884061177b01eb263a41f3d2006d3e3cdb2d63b2009ad584"
+    },
+    {
+      "source": "samples/stars",
+      "filename": "samples-stars.lgo",
+      "profile": "c89",
+      "diagnostic": "samples-stars.lgo:2:3: cs is outside the compact C89 profile"
+    },
+    {
+      "source": "samples/stars",
+      "filename": "samples-stars.lgo",
+      "profile": "c99",
+      "outputSHA256": "f68e2bf171d7a895a34b7aa21970b1c17db23bfa49151724ba5a34c946c0d869"
+    },
+    {
+      "source": "samples/stars",
+      "filename": "samples-stars.lgo",
+      "profile": "js",
+      "outputSHA256": "819857092be40f283ccad999ea64292376be45cbfdf73960e7014993e9fda707"
+    },
+    {
+      "source": "samples/webturtle",
+      "filename": "samples-webturtle.lgo",
+      "profile": "c89",
+      "diagnostic": "samples-webturtle.lgo:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)"
+    },
+    {
+      "source": "samples/webturtle",
+      "filename": "samples-webturtle.lgo",
+      "profile": "c99",
+      "diagnostic": "samples-webturtle.lgo:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)"
+    },
+    {
+      "source": "samples/webturtle",
+      "filename": "samples-webturtle.lgo",
+      "profile": "js",
+      "diagnostic": "samples-webturtle.lgo:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)"
+    },
+    {
+      "source": "startup",
+      "filename": "startup.lgo",
+      "profile": "c89",
+      "diagnostic": "startup.lgo:6:25: int is outside the compact C89 profile"
+    },
+    {
+      "source": "startup",
+      "filename": "startup.lgo",
+      "profile": "c99",
+      "outputSHA256": "f668ce5694ac14fa5d4ea8ec5f47f3a5c994b538ab1fe5df90859704ab5951ad"
+    },
+    {
+      "source": "startup",
+      "filename": "startup.lgo",
+      "profile": "js",
+      "diagnostic": "startup.lgo:35:8: before? is outside the JavaScript profile"
+    },
+    {
+      "source": "tools/migrate",
+      "filename": "tools-migrate.lgo",
+      "profile": "c89",
+      "diagnostic": "tools-migrate.lgo:12:10: unsupported or unknown procedure (dir?)"
+    },
+    {
+      "source": "tools/migrate",
+      "filename": "tools-migrate.lgo",
+      "profile": "c99",
+      "diagnostic": "tools-migrate.lgo:12:10: unsupported or unknown procedure (dir?)"
+    },
+    {
+      "source": "tools/migrate",
+      "filename": "tools-migrate.lgo",
+      "profile": "js",
+      "diagnostic": "tools-migrate.lgo:12:10: unsupported or unknown procedure (dir?)"
+    }
+  ]
+}
