@@ -12,6 +12,25 @@ LG_INLINE LgValue lg_before(LgRun *run, const char *op, LgValue left, LgValue ri
 }
 
 #ifdef LOGO_COMPUTED_LISTS
+// This slice admits words, including numeric word spellings. Lists retain a
+// distinct, located profile refusal rather than being formatted as words.
+LG_INLINE LgValue lg_word_end(LgRun *run, const char *op, LgValue object, bool butlast)
+{
+    char buf[LG_TEXT_CAPACITY];
+    if (object.kind == LG_LIST)
+        lg_fail(run, "%s on lists is outside the compiled word profile", op);
+    if (object.kind != LG_WORD && object.kind != LG_NUMBER)
+        lg_fail(run, "%s doesn't like %s as input", op, lg_text(object, buf));
+    const char *word = lg_text(object, buf);
+    size_t length = strlen(word);
+    if (!length) {
+        if (!butlast) lg_fail(run, "Too few items in %s", word);
+        lg_fail(run, "%s doesn't like %s as input", op, word);
+    }
+    return butlast ? lg_owned_word(run, word, length - 1) :
+                     lg_owned_word(run, word + length - 1, 1);
+}
+
 LG_INLINE LgValue lg_butfirst(LgRun *run, const char *op, LgValue object)
 {
     char buf[LG_TEXT_CAPACITY];

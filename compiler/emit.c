@@ -142,6 +142,7 @@ static void list_literal(Emitter *e, int id)
 static const char *sequence_reporter(LcOp op)
 {
     switch (op) {
+    case LC_LAST: case LC_BUTLAST: return "lg_word_end";
     case LC_BUTFIRST: return "lg_butfirst";
     case LC_FPUT: return "lg_fput";
     case LC_REVERSE: return "lg_reverse";
@@ -409,11 +410,14 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         string_literal(e->out, n->text);
         fprintf(e->out, ", lg_num(1.0f), value%d)", a);
         break;
+    case LC_LAST: case LC_BUTLAST:
     case LC_BUTFIRST: case LC_FPUT: case LC_REVERSE: case LC_BEFORE_P:
         fprintf(e->out, "%s(run, ", sequence_reporter(n->op));
         string_literal(e->out, n->text);
         fprintf(e->out, ", value%d", a);
         if (b) fprintf(e->out, ", value%d", b);
+        if (n->op == LC_LAST || n->op == LC_BUTLAST)
+            fputs(n->op == LC_BUTLAST ? ", true" : ", false", e->out);
         fputc(')', e->out);
         break;
     case LC_LOWERCASE: case LC_NOT: case LC_MEMBER_P:
