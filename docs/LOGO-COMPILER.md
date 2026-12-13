@@ -73,7 +73,18 @@ counting a nested list’s contents each time it appears. A stored procedure
 can have eight explicit list calls waiting for inputs across its call chain.
 Crossing a limit reports the position of the constructor in the Logo source.
 
-Programs using random numbers, `WRAP`, palette changes or optional CrispLib bindings currently receive a compile-time error at the source position. A failed export preserves the previous output file. The [qualification record](qualification/2026-12-05-static-javascript.md) covers execution of the exported module. The browser editor and download journey are tracked in [PR #56](https://github.com/CrispStrobe/CrispLogo/pull/56).
+Programs using random numbers, `WRAP` or palette changes currently receive
+a compile-time error at the source position. Optional CrispLib support is
+reporter-specific: enabled `clceildiv` and `clbcddecode` emit self-contained
+JavaScript; other reporters retain their documented profile restrictions.
+See the [ceildiv contract](CRISPLIB-CEILDIV.md),
+[BCD contract](#decoding-packed-bcd-bytes) and the remaining
+[provider matrix task](COMPILER-TARGETS.md#cl081-optional-crisplib-provider-matrix).
+A failed export preserves the previous output file. The
+[qualification record](qualification/2026-12-05-static-javascript.md) covers
+execution of the exported module, and the
+[browser export receipt](qualification/2026-12-05-browser-js-export.md)
+records the completed editor/download journey.
 
 ### Run Parcel with byte input
 

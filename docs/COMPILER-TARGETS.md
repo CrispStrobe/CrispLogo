@@ -1,11 +1,34 @@
 # Compiler target roadmap
 
-Keep the hosted C11 `logoc` and its source-positioned frontend. Emit C99 for
-desktops, application WebAssembly and the first Pico firmware. Add a compact
-C89 emitter and runtime for a measured ACK pilot. A static ES module is the
-first export to try for learners who edit and compile Logo in a browser.
-All three emitters share the compiler's parsing, procedure resolution and
-source locations. The production file interpreter supplies the language oracle.
+The hosted C11 `logoc` has four emitters: rich C99, compact C89, static
+JavaScript and integer MCS-51 firmware C. They share parsing, procedure
+resolution and source locations, but admit different language profiles.
+The browser compiler API currently exposes C89, C99 and JavaScript. The
+production file interpreter supplies the language oracle.
+
+[PLAN.md](../PLAN.md) is the execution queue. The
+[scoped follow-ups](#scoped-follow-up-tasks) below define the remaining
+compiler, supplier and distribution work; the
+[fork roadmap](CRISPLOGO-PLAN.md) owns consumer, UI and lesson milestones.
+Completed receipts remain valid for their stated source and target. A
+package refresh or a new runner needs its own acceptance result.
+
+## Qualification snapshot on 13 December 2026
+
+The [source-build receipts](qualification/2026-12-13-toolchains.md) close
+the local ACK EM44/i386 and EM22 checks and all 15 released-CrispLLVM
+console checks. They do not qualify every optional provider, a rendered
+CrispLLVM consumer, or every target supported by either compiler.
+
+| Evidence | Observed state | Remaining task |
+| --- | --- | --- |
+| Native desktop [run 49136162044](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136162044), source `4097e0f3ba66d60b505e60ef51eb8d780523593d` | All six Linux, macOS and Windows x64/ARM64 jobs passed, including Windows ARM64 compiler regeneration and execution. | CL11.2: inspect and preserve the original receipt contents; execution is already successful. |
+| ACK [job 151151731381](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136615819/job/151151731381), source `f2086f93002bcf1f669649d160263df25e25b5d5` | Source build, EM22/EM44/i386 replay and artifact upload passed. | CL11.7: verify and archive the hosted artifact. |
+| CrispLLVM [job 151151731643](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136615819/job/151151731643), same source | Package verification, required-program replay and artifact upload passed; the local 15-case result is also complete. | CL11.7: verify and archive the hosted artifact. |
+| Browser [run 49136615765](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136615765), same source | Queued at this review. A PR browser job without the required opt-in label is intentionally skipped. | CL11.7: collect current-source package and three-engine evidence. This existing workflow does not close the new CrispLLVM browser task. |
+
+These are observations of the linked code revisions, not a promise about a
+later run. Recheck the jobs and artifact expiry before starting closeout.
 
 ## Starting point and order
 
@@ -76,24 +99,24 @@ the compiler regenerated all four C99 files byte for byte and passed seven
 driver cases. Both the transferred and regenerated files passed the seven
 application cases. [Execution and ABI records](qualification/2026-12-04-desktop-arm64.md).
 
-- [ ] **CL11.2 — Extend the desktop matrix one ABI at a time.** The [Intel macOS job](qualification/2026-12-05-intel-macos-windows-arm64.md#native-intel-macos-result)
-  passed both application sets, seven driver checks and nine x86-64 Mach-O
-  inspections on macOS 15.7.9. Windows ARM64 remains open. Linux x86-64
-  supplies the comparison corpus. [The native Windows x64 job](https://github.com/CrispStrobe/CrispLogo/actions/runs/47504049963/job/145657170734)
-  passed on Windows Server 2022 at `688db30`. LLVM-MinGW UCRT (Clang
-  21.1.5) regenerated Hello, Squares, Runtime Error and Parcel byte for
-  byte, executed both sets of applications and inspected the nine PE files.
-  The [seven-file receipt archive](qualification/receipts/2026-12-05-windows-x64/desktop-windows-x64-receipts.zip)
-  has SHA-256 `3858e132f6166f3a65d410e94241d8766c42c89b8d060ad54017dc4c0c975028`. The [Windows x64 implementation](LOGO-COMPILER.md#windows-x64-source-build)
-  uses LLVM-MinGW UCRT, Unicode paths, handle-based file identity and
-  same-directory output replacement. **Done per cell when** the generated
-  application and local compiler each have an execution record, with input
-  alias protection, preserved prior output and removal of failed temporary
-  files tested through the real CLI. On Windows, send LF and CRLF input
-  through byte pipes and observe a parcel prompt before supplying its reply.
-  Record any emulation alongside the
-  architecture actually executed. Admit installers/packages under CL00 when
-  supplied. CL06 owns the SDL user interface. [Driver](../compiler/main.c)
+- [ ] **CL11.2 — Close the successful six-platform desktop receipt set.**
+  **Prerequisite:** use native desktop run `49136162044` and its exact
+  source above, or an explicitly identified newer successful run. The
+  [Windows ARM64 job](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136162044/job/151151968635)
+  has passed; this task is receipt validation and preservation.
+  **Deliver:** archive the original producer and five consumer receipt
+  sets, artifact digests, tool/OS identities and a per-platform summary.
+  **Done when** each consumer's four regenerated C files match the Linux
+  reference, both application sets pass, driver path/alias/prior-output
+  checks pass and all nine executable ABI inspections identify the intended
+  architecture. Preserve the existing Windows LF/CRLF and prompt-before-reply
+  observations. Resolve any missing receipt field with a named replay, not
+  a guessed result. Update the qualification record and this checkbox after
+  inspecting the contents, rather than only the green job status.
+  Historical [Intel macOS](qualification/2026-12-05-intel-macos-windows-arm64.md#native-intel-macos-result)
+  and [Windows x64](qualification/2026-12-05-windows-x64.md) records remain
+  valid. Installers and distribution inventories belong to CL00; SDL
+  rendering belongs to CL06. Native compiler execution alone closes neither.
 
 ## Generated firmware
 
@@ -264,6 +287,257 @@ backend and learner-facing export.
   origin. CL04 owns the Brickwright Code/Controller, save/reopen and profile
   admission journey. Installed PWA and Tauri packages have their own tests.
 
+## Scoped follow-up tasks
+
+Each task names a bounded deliverable and its completion evidence. An open
+checkbox in [PLAN.md](../PLAN.md) can mean implementation, missing retained
+evidence, a supplier dependency, or a hardware prerequisite; those states
+must not be treated as interchangeable.
+
+### CL11.7 Hosted qualification receipts
+
+**Prerequisite:** select the exact integrated source and recheck the jobs in
+the snapshot above. ACK and CrispLLVM already passed; the browser workflow
+was still waiting. **Deliver:** retain the original machine-readable
+artifacts, their hashes, source/tool/package identities and a concise receipt
+index. **Done when** hosted ACK includes both EM44/i386 fixtures, all six
+EM22 cases, ABI/startup/memory controls and no silent omissions; CrispLLVM
+includes all 15 required cases and verified archive/manifest identities;
+the existing browser workflow records package verification, relocation,
+three-engine compiler/application checks and the Chromium editor/download
+export checks.
+Check artifact contents, not only workflow conclusions. If a job fails,
+open a task for its concrete failing case and keep successful evidence.
+The completed local receipts remain complete. This task does not add
+CrispLLVM live input or qualify a new consumer UI.
+
+### CL00.2 Current-source compiler distributions
+
+**Prerequisite:** select an integrated source revision and enabled provider
+set with the applicable qualification receipts. **Deliver:** refresh the
+standalone Linux x86-64 `logoc` archive and the browser compiler archive,
+with source/tree identities, exact file inventories, hashes and notices.
+Refresh the separate interpreter archive only if the selected consumer
+needs its changes. **Done when** two clean builds reproduce each declared
+reproducible artifact; extracted native and browser packages work after
+relocation; compiled output and positioned refusals agree with a source
+build; extra/unapproved files fail admission. Advertise native MCS-51 only
+from an archive that contains it. Browser targets stay C89/C99/JS unless
+CL12.10 is separately completed. The December 5 CL00.1 archives remain
+historical qualified artifacts, not evidence that today's source was shipped.
+Additional OS/ABI archives each need their own inventory and relocated run.
+
+### CL00.3 Offline Pico 2 UF2 distribution
+
+**Prerequisite:** select one non-wireless Pico 2 image from CL11.3 and its
+exact SDK/toolchain inputs. **Deliver:** a package manifest and linked-input
+notice inventory for that ELF/BIN/UF2, including startup, compiler helpers,
+SDK libraries and any filesystem payload. **Done when** the checked UF2
+payload matches the linked BIN, all shipped files and notices match the
+allowlist, and a clean rebuild reproduces the stated image identity.
+Use the [firmware inventory](EXAMPLE-PROVENANCE.md#runtime-and-board-dependencies).
+Physical execution remains CL11.4; wireless firmware and other boards have
+separate inputs and are outside this first package.
+
+### CL08.1 Optional CrispLib provider matrix
+
+**Prerequisite:** inventory the already merged reporter contracts and their
+individual supplier revisions/build flags. There were no open CrispLogo PRs
+at this review; do not describe all bindings as unlanded work.
+**Deliver:** a per-reporter matrix of interpreter, C89, C99, JavaScript,
+browser-package and MCS-51 support, with linked provider sources/notices and
+the ACK/CrispLLVM routes actually exercised. **Done when** each claimed
+enabled composition replays its shared vectors and one documented composed
+program through its stated route, including disabled-provider, range and
+capacity refusals. Preserve the existing self-contained JavaScript
+`clceildiv` and `clbcddecode` support. MCS-51 `clcircuit` support does not
+admit every other provider. Q8-enabled compact programs have a documented
+`-32768` exception; the default compact numeric contract is unchanged.
+JSON and INI compositions retain their additional dependency notices.
+A default build with providers disabled does not close this matrix, and
+this task does not require every reporter to support every profile.
+
+### CL11.8 CrispLLVM browser application acceptance
+
+**Prerequisite:** a current-source packaged `compileLogo()` worker, the
+selected released CrispLLVM archive/manifest and one concrete browser
+adapter with a turtle renderer. Reuse CL00.2 and CL04.1 artifacts.
+**Deliver:** a browser harness that compiles edited Logo to C99, uses the
+released compiler/linker/runner and executes the result in an owned worker.
+**Done when** a literal edit and a procedure edit change execution; Square
+renders four independently checked edges and a pen-up gap; source/runtime
+errors retain authored locations; Stop interrupts occupied execution and a
+fresh run rejects stale output. Record browser/OS, CSP, exact package hashes,
+network observations and an offline reload after installation. Start with
+one named desktop browser; record additional engines as separate cells.
+Buffered stdin is sufficient here. The 15-case Node callback harness is a
+reference, while live input is CL11.9 and Brickwright save/reopen is CL04.2.
+
+### CL11.9 CrispLLVM live terminal input
+
+**Prerequisite:** the selected CrispLLVM runner and consumer expose a
+documented prompt-by-prompt input contract. Track any missing supplier API
+as a prerequisite in that repository before changing the Logo adapter.
+**Deliver:** wire that contract to the owned application worker and reuse
+the [compiled-terminal oracle](qualification/2026-12-05-compiled-terminal.md).
+**Done when** a prompt is observed before its reply is sent; idle input,
+blank lines and explicit EOF remain distinct; all four Parcel transcripts
+match; Stop during a pending read retires it; a fresh run cannot consume
+stale input or emit stale output. Retain exact byte transcripts and package
+identities. CL11.6's existing live terminal remains completed for its runner;
+buffering all replies before execution does not complete this new task.
+
+### CL12.7 Refresh ACK CP/M execution
+
+**Prerequisite:** select an ACK SDK/source revision for the next retro
+distribution, with matching external tools and a pinned CP/M runner.
+**Deliver:** rebuild the six existing [CP/M stack cases](qualification/2026-12-04-cpm-stack.md)
+from current `logoc`, retaining image/map hashes, tool identities and replay
+commands. **Done when** successful and failing cases match the existing
+output/sentinel convention, the 16-call case passes, each image's stack
+reservation and measured headroom are recorded, and its code/data/stack fit
+the named memory budget. Recheck startup and failure paths rather than
+copying the old size measurements. CL12.4/5 remain completed for their
+historical SDK; this refresh is conditional on adopting a new SDK.
+
+### CL12.8 Refresh ACK DOS execution
+
+**Prerequisite:** the selected ACK SDK and a pinned DOSBox-X or equivalent
+runner with explicit CPU settings. **Deliver:** rebuild the two established
+[DOS fixtures](qualification/2026-12-05-compact-dos.md) and retain emitted
+image/map hashes, commands and guest status capture. **Done when** console
+success and the positioned range failure match their expected bytes and
+exit codes on 8086, 80186 and 286 settings, with code/data/stack measurements
+for each advertised image. Label emulation explicitly. Preserve completed
+CL12.6; this task neither qualifies native Windows execution nor adds new
+Logo operations to the compact profile.
+
+### CL12.9 Current-source MCS-51 firmware replay
+
+**Prerequisite:** pin current native `logoc`, SDCC, the circuit provider and
+the exact target/runner used by the existing STC89 examples. Preserve the
+documented `--model-large --stack-auto` calling convention.
+**Deliver:** rebuild the two existing firmware examples after the merged
+compiler fixes and replay their wired behavior in the named simulator.
+**Done when** emitted C, provider objects and executable images are
+identified; expected outputs and an arithmetic failure are observed; code,
+internal RAM, external data and peak stack/headroom fit the named device
+budget. Add a bounded call-depth fixture and document the usable limit:
+`--stack-auto` by itself is not a recursion guard. Preserve strict C checks
+for unused bindings and initializer effects. Earlier image/simulator receipts
+remain historical; physical STC89 measurements require separate hardware
+access and must not be inferred from this replay.
+
+### CL12.10 Optional browser MCS-51 route
+
+**Prerequisite:** an identified browser consumer needs this profile, and
+CL12.9 supplies a usable SDCC/provider route. Otherwise keep this task
+deferred and describe the native-only boundary. **Deliver:** update the
+`compileLogo()` target allowlist, package `PROFILES`, provider configuration,
+worker interface and documentation together. **Done when** the extracted
+browser package emits the same C and authored refusals as native `logoc`,
+its selected downstream toolchain produces an actual image, and the named
+simulator reproduces the fixture's behavior after edited source and a fresh
+run. Recheck package inventory/CSP/offline behavior. Accepting a target
+string or bundling the native emitter alone does not complete this route;
+general browser SDCC distribution is not assumed to exist.
+
+### CL11.10 One additional CrispLLVM board target
+
+**Prerequisite:** first select one target with an available supplier SDK and
+executable runner; record the exact CPU/ABI, C runtime, host I/O, provider
+libraries, startup/linker inputs, image format and flash/RAM budget. If an
+input is missing, record that concrete supplier task before implementation.
+**Deliver:** one useful current-source console or turtle program and a
+minimal `LogoHost` for that board. **Done when** the generated program
+compiles, links and executes as the real target image; output or drawing
+matches an independent oracle; a located failure and the agreed reset/Stop
+behavior are captured; image, static RAM, stack and heap measurements fit
+the budget. Identify simulator and physical results separately and inventory
+redistributed inputs under CL00. No other board becomes qualified by this
+result. The candidates below remain decisions, not a bulk porting commitment.
+
+### CL10.3 JavaScript Stars palette commands
+
+**Prerequisite:** use the unchanged reviewed `samples/stars` source. The
+current first JS refusal is `SETBG` at 3:3; `FS`/`FULLSCREEN` and `WINDOW`
+already have implementation and event-order tests.
+**Deliver:** implement `SETBG`/`SETBACKGROUND` and `SETPC`/`SETPENCOLOR` with
+the existing palette contract. **Done when** Node and browser generated
+programs match C99/interpreter palette state, subsequent stroke colors and
+out-of-range diagnostics, including event order. Rerun the eleven-source
+audit and record the next actual Stars blocker. Seeded randomness, absolute
+position and wrapping require their own resulting slices; palette support
+alone is not a claim that the complete Stars program executes as JavaScript.
+
+### CL10.4 JavaScript startup integer reporter
+
+**Prerequisite:** preserve the reviewed `startup` source and reduce its
+current first JS refusal, `INT` at 6:25, to a focused fixture.
+**Deliver:** implement the required integer reporter with the interpreter's
+binary32/truncation and diagnostic behavior. **Done when** positive,
+negative, fractional, boundary and invalid-input cases agree with the
+interpreter/C99 oracle, including left-to-right input effects and authored
+locations; the packaged JavaScript route passes the same cases. Rerun the
+archive audit and name the next blocker. This does not promise that adding
+one reporter admits the entire startup file.
+
+### CL11.11 C99 archived path trimming helper
+
+**Prerequisite:** extract the unchanged `pfs.trim` helper from reviewed
+`pfs`; its current first refusal is `LAST` at 30:17.
+**Deliver:** implement the `LAST`/`BUTLAST` word operations used by that
+helper, with explicit behavior and refusals for other input forms.
+**Done when** the native interpreter and generated C99 executable agree for
+`/`, `/sd/` and `/sd`, including the empty/one-character word boundaries,
+source diagnostics and input effects. Rerun all eleven reviewed sources and
+record the next full-server failure. Filesystems, HTTP and the whole server
+are outside this helper slice; list-valued support needs its own contract
+if the selected implementation does not admit it.
+
+### CL12.11 Conditional compact profile extension
+
+**Prerequisite:** an actual consumer workload is blocked by the documented
+compact profile, with a named target and measured resource budget.
+**Deliver:** first write a decision for one required operation/capability:
+its semantics, capacities, host ABI and expected flash/RAM/stack cost.
+Keep the current checked integer and bounded-storage profile unless that
+decision justifies a change. **Done when** the decision either retains a
+clear positioned refusal or opens a separate bounded implementation task
+whose oracle and ACK target-execution criteria are specified. Floating
+point, general lists, live input and turtle graphics are not one combined
+feature promise. Dynamic `RUN :commands`, unrestricted interpreter parity
+and a direct Logo-to-EM backend remain separate design decisions; a direct
+EM route requires a measured deficiency in the existing C89 route.
+
+### Remaining reviewed-source coverage
+
+The source-built compiler at `6661c05` was audited on 13 December with
+`python3 scripts/audit_compiler_examples.py --target c99` and `--target js`.
+The denominator is the eleven unchanged members of the admitted source ZIP.
+This is compile admission, not execution of every admitted program.
+
+| Source | C99 admission / first refusal | JavaScript admission / first refusal |
+| --- | --- | --- |
+| `demos/graphics` | `TO` placement, 32:1 | Same |
+| `demos/sound` | `PLAYING?`, 39:6 | Same |
+| `games/parcel` | Admitted | Admitted |
+| `network/ping` | `FOREACH`, 6:3 | Same |
+| `pfs` | `LAST`, 30:17 — CL11.11 | Same frontend refusal |
+| `samples/hello` | Admitted | Admitted |
+| `samples/square` | Admitted | Admitted |
+| `samples/stars` | Admitted | `SETBG`, 3:3 — CL10.3 |
+| `samples/webturtle` | Parenthesized `http.element`, 17:7 | Same |
+| `startup` | Admitted | `INT`, 6:25 — CL10.4 |
+| `tools/migrate` | `DIR?`, 12:10 | Same |
+
+Thus C99 admits 5/11 and JavaScript 3/11 in this selected corpus. Preserve
+the remaining named refusals in the compatibility matrix. Before extending
+one, select the required source/helper and host capability, then give it a
+separate acceptance task; do not automatically add networking, filesystem,
+audio or arbitrary runtime evaluation to every profile. Any new behavior
+must keep previous outputs intact on a rejected compilation.
+
 ## Later target decisions
 
 | Candidate | Evidence needed to open a scoped port |
@@ -272,4 +546,5 @@ backend and learner-facing export.
 | RP2350 Hazard3 | Identify a RISC-V toolchain, startup and SDK configuration for this core. Boot the board and measure the actual image before claiming the route. |
 | micro:bit v2, STM32F103, PyBadge | Pick one after measuring Pico memory use. Name the MCU, host I/O, permissive runtime and flash format, then replay console or turtle on that board. |
 | ESP32-C3, ESP32/S3 and ESP8266 | Review RISC-V C3 and Xtensa toolchains and SDK libraries separately. Select a board and a runtime with auditable linked inputs. |
-| AVR Uno/Nano/Mega, 8051, 6502, 6303, PDP-11 and retro 68K | Use the compact pilot's actual code and RAM figures against a named machine budget. Review the target toolchain and helpers, then execute one useful Logo procedure on the exact image and runner. |
+| STC89/MCS-51 | The native integer emitter and earlier SDCC/simulator examples exist. CL12.9 refreshes current-source firmware evidence; CL12.10 gates browser exposure. Physical execution is a separate hardware prerequisite. |
+| AVR Uno/Nano/Mega, other 8051 boards, 6502, 6303, PDP-11 and retro 68K | Use the compact pilot's actual code and RAM figures against a named machine budget. Review the target toolchain and helpers, then execute one useful Logo procedure on the exact image and runner. |

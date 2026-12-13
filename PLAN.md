@@ -1,41 +1,134 @@
 # CrispLogo work plan
 
-Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) before picking a task. Push checkpoints to the working branch. When a task lands on `main`, move its result and evidence to [HISTORY.md](HISTORY.md).
+Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) and the
+current consumer/supplier pins before starting a task. Push coherent
+checkpoints to the working branch. When a task lands, move its result and
+exact evidence to [HISTORY.md](HISTORY.md).
 
-## Work in review
+This queue was reconciled on **13 December 2026**, after #88–90. Each linked
+task defines its prerequisite, deliverable, completion criteria and scope
+boundary. An unchecked task may be implementation, evidence preservation,
+a supplier dependency or hardware work; its description says which.
 
-- [ ] **CL11.2 · Windows ARM64 native replay.** The [Intel macOS qualification](docs/qualification/2026-12-05-intel-macos-windows-arm64.md#native-intel-macos-result) passed. Verify the corrected [Windows ARM64 job in #71](https://github.com/CrispStrobe/CrispLogo/pull/71/checks), archive its driver, application and ABI receipts, and close the [desktop matrix](docs/COMPILER-TARGETS.md#desktop-and-distribution) once all four regenerated C files match and both application sets run.
-- [ ] **CrispLib bindings.** Land the [open integration PRs](https://github.com/CrispStrobe/CrispLogo/pulls?q=is%3Apr+is%3Aopen+head%3Awork%2F) against their pinned suppliers. Verify each reporter in the host interpreter, browser package and both C compiler profiles.
+## Completed baseline to preserve
 
-## Next in Brickwright
+- **ACK and CrispLLVM:** current-source compact C89 passed ACK EM44,
+  Linux/i386 and EM22; rich C99 passed all 15 released-CrispLLVM console
+  cases. [Receipts](docs/qualification/2026-12-13-toolchains.md) ·
+  [Supported profiles](docs/TOOLCHAIN-COMPATIBILITY.md)
+- **Desktop:** all six native Linux/macOS/Windows x64/ARM64 jobs passed.
+  Windows ARM64 execution is complete; final receipt inspection/archival is
+  still CL11.2. [Dated CI snapshot](docs/COMPILER-TARGETS.md#qualification-snapshot-on-13-december-2026)
+- **Existing browser work:** static JavaScript export, `FS`/`FULLSCREEN`,
+  `WINDOW` and the earlier compiled live terminal are implemented. The
+  CrispLLVM-specific browser/live-input tasks below have separate criteria.
+- **Existing product slices:** Linux SDL, the interpreted Linux Parcel
+  package and native MCS-51 emission have landed. Follow-ups qualify new
+  packages, hosts or current-source firmware rather than reopen those slices.
 
-1. [ ] **CL04 · Refresh the runtime pin.** Update `pico-logo-browser.lock.json`, staged files and notices from the [23-file supplier archive](docs/qualification/2026-12-05-merged-interpreter-browser.md#build-identities). Rebuild in a clean directory, verify its digest against the lock, then run `node scripts/package-pico-logo.mjs --check` and `node --test test/pico-logo-package.test.mjs` in Brickwright. [Package guide](https://github.com/CrispStrobe/brickwright/blob/main/docs/LOGO-WASM.md)
-2. [ ] **CL04 · Run editable Logo from Code.** Use the pinned runtime for a distinct Pico Logo profile. In the assembled editor, draw a square and a pen-up gap, edit a length, then save and reopen the edited `.sb3` in fresh storage. Check Controller output, rendered edges, a source error, Stop/restart and the existing Berkeley Logo profile. [Consumer acceptance](https://github.com/CrispStrobe/brickwright/blob/main/docs/LOGO-LANGUAGE-PLAN.md)
+## 1. Close evidence and ship current compiler packages
 
-## Toolchain integration
+- [ ] **[CL11.2 · Desktop receipt closeout](docs/COMPILER-TARGETS.md#desktop-and-distribution).**
+  Inspect and retain the six successful native receipt sets, including the
+  four C regeneration comparisons, both application sets and ABI checks.
+  Execution has passed; the remaining deliverable is the durable evidence.
+- [ ] **[CL11.7 · Hosted toolchain/browser receipts](docs/COMPILER-TARGETS.md#cl117-hosted-qualification-receipts).**
+  Archive the successful ACK and CrispLLVM results; collect and verify the
+  current browser result that was queued at review time.
+  Keep the fixed 2+6 ACK and 15 CrispLLVM case sets and package identities.
+- [ ] **[CL00.2 · Current-source distributions](docs/COMPILER-TARGETS.md#cl002-current-source-compiler-distributions).**
+  Rebuild and admit the native Linux compiler and browser compiler archives
+  from a selected qualified revision. Check inventories, hashes, notices,
+  relocation and source-build parity. Older downloads do not acquire the
+  new native MCS-51 emitter just because it has merged.
 
-The [compatibility guide](docs/TOOLCHAIN-COMPATIBILITY.md) separates the
-supported ACK and CrispLLVM profiles and gives the automatic replay commands.
+## 2. Qualify the actual consumer route
 
-- [ ] **CL11 · CrispLLVM live input.** Add prompt-by-prompt keyboard acceptance when the consumer runner provides it. The current released package replay covers buffered input, four Parcel transcripts and EOF.
-- [ ] **CL12 · Refresh retro execution.** Re-run the CP/M and DOS receipts against the next selected ACK SDK before extending their distribution claim.
-- [ ] **CL11 · Additional CrispLLVM targets.** Select one board host and qualify its generated program, runtime, image and execution together. The current console result does not qualify every backend target.
+- [ ] **[CL04.1 · Reconcile runtime and compiler pins](docs/CRISPLOGO-PLAN.md#cl041-reconcile-and-refresh-consumer-pins).**
+  Check Brickwright's current state first. Treat the interpreter lock and
+  compiler package as separate artifacts; adopt only needed qualified
+  updates, staged files and notices. Preserve a newer valid consumer pin.
+- [ ] **[CL11.8 · CrispLLVM in a real browser](docs/COMPILER-TARGETS.md#cl118-crispllvm-browser-application-acceptance).**
+  Compile edited Logo through the admitted worker and released toolchain,
+  render Square and a pen-up gap, and verify errors, Stop/restart, stale-run
+  refusal and an offline reload on the named browser. Buffered input is
+  sufficient for this slice.
+- [ ] **[CL04.2 · Code/Controller acceptance](docs/CRISPLOGO-PLAN.md#cl042-qualify-the-edited-source-consumer-route).**
+  Qualify the selected interpreter or ACK/CrispLLVM compiler route in the
+  assembled editor: edited source, independent output/drawing checks,
+  source errors, Stop/restart and save/reopen from fresh storage. Record
+  each route separately and preserve the existing Berkeley Logo profile.
+- [ ] **[CL08.1 · Optional provider matrix](docs/COMPILER-TARGETS.md#cl081-optional-crisplib-provider-matrix).**
+  Inventory merged CrispLib reporters by supplier pin and supported profile;
+  replay the enabled combinations actually claimed through ACK, CrispLLVM
+  and browser packages. Default-provider checks do not prove every optional
+  combination. Preserve existing JS ceildiv/BCD and MCS-51 circuit support.
 
-## Next in this fork
+## 3. Implement the next measured language slices
 
-- [ ] **CL10/CL11 · JavaScript Stars palette commands.** The archive audit reaches `setbg 0` at 3:3. Implement `SETBG`/`SETBACKGROUND` and `SETPC`/`SETPENCOLOR`. Compare palette indices in subsequent stroke events and out-of-range diagnostics with the C99 host, then rerun the [eleven-source JavaScript audit](https://github.com/CrispStrobe/CrispLogo/pull/82).
-- [ ] **CL08/CL11 · Compile the archived `pfs.trim` path helper as rich C99.** The [file server](logo/pfs) first fails at `LAST` (line 30, column 17). Implement the `LAST` and `BUTLAST` operations used by the unchanged helper. Compare its outputs for `/`, `/sd/` and `/sd` with the native interpreter, then rerun the [eleven-source audit](scripts/audit_compiler_examples.py) and record the next failure in the full server.
-- [ ] **CL10/CL11 · JavaScript Stars display mode.** Run `python3 scripts/audit_compiler_examples.py --target js`. Reduce the first failure in `samples/stars` (`FS`, line 2) to a fixture. Compare the fullscreen event and its order after `CS` with the C99 turtle host, then rerun the audit and record the next diagnostic.
+- [ ] **[CL10.3 · JavaScript Stars palette](docs/COMPILER-TARGETS.md#cl103-javascript-stars-palette-commands).**
+  Implement `SETBG`/`SETBACKGROUND` and `SETPC`/`SETPENCOLOR`; compare colors,
+  event order and range errors with C99/interpreter behavior. Rerun the
+  archive audit to name the next Stars blocker.
+- [ ] **[CL11.11 · C99 path trimming helper](docs/COMPILER-TARGETS.md#cl1111-c99-archived-path-trimming-helper).**
+  Implement the `LAST`/`BUTLAST` word operations used by unchanged `pfs.trim`.
+  Match `/`, `/sd/`, `/sd` and boundary cases, then record the next full-server
+  refusal. This is not a filesystem or HTTP-server port.
+- [ ] **[CL10.4 · JavaScript startup `INT`](docs/COMPILER-TARGETS.md#cl104-javascript-startup-integer-reporter).**
+  Implement the first remaining reporter in the unchanged startup source,
+  preserving binary32/truncation, input effects and diagnostics; rerun the
+  audit before choosing another slice.
 
-## Tasks with prerequisites
+The [current eleven-source matrix](docs/COMPILER-TARGETS.md#remaining-reviewed-source-coverage)
+admits **5/11 C99** and **3/11 JavaScript** programs. It records the other
+first refusals explicitly; compile admission alone is not execution coverage.
+
+## 4. Supplier and target follow-ups
+
+- [ ] **[CL11.9 · CrispLLVM live input](docs/COMPILER-TARGETS.md#cl119-crispllvm-live-terminal-input)**
+  — depends on a live-input runner/consumer contract. Observe prompts before
+  replies, distinguish idle/blank/EOF, replay all four Parcel paths and test
+  Stop while awaiting input plus a fresh restart.
+- [ ] **[CL12.7 · ACK CP/M refresh](docs/COMPILER-TARGETS.md#cl127-refresh-ack-cpm-execution)**
+  — when a new retro SDK is selected, rebuild/replay the six existing cases,
+  including 16 calls, per-image stack reservations and measured headroom.
+- [ ] **[CL12.8 · ACK DOS refresh](docs/COMPILER-TARGETS.md#cl128-refresh-ack-dos-execution)**
+  — for that selected SDK, replay both established fixtures on 8086/80186/286
+  with exact output, guest exit status and image/memory measurements.
+- [ ] **[CL12.9 · Current MCS-51 firmware](docs/COMPILER-TARGETS.md#cl129-current-source-mcs-51-firmware-replay)**
+  — rebuild the two existing examples with pinned SDCC/providers and the
+  required calling convention; execute them and capture code/RAM/stack
+  budgets and failure behavior. Physical STC89 evidence remains separate.
+- [ ] **[CL11.10 · One additional CrispLLVM board](docs/COMPILER-TARGETS.md#cl1110-one-additional-crispllvm-board-target)**
+  — first choose an available target, host/runtime, executable runner and
+  memory budget, then qualify one generated image through execution.
+- [ ] **[CL12.10 · Browser MCS-51](docs/COMPILER-TARGETS.md#cl1210-optional-browser-mcs-51-route)**
+  — deferred until a consumer needs it and a downstream SDCC/image route is
+  available. Update the API, package metadata and provider configuration
+  together; native emission alone does not close browser support.
+- [ ] **[CL12.11 · Compact extension decision](docs/COMPILER-TARGETS.md#cl1211-conditional-compact-profile-extension)**
+  — conditional on one blocked workload and a measured target budget.
+  Define semantics, capacity and execution criteria before opening a feature
+  task. General lists, floating point, graphics and dynamic evaluation are
+  outside the default compact profile, not an unbounded “full support” task.
+
+Historical CP/M/DOS and existing live-terminal milestones stay completed
+for their stated SDKs/runners. Each refresh records its own source identity.
+
+## 5. Product and hardware prerequisites
 
 | Task | Start when | Finish the first slice when |
 | --- | --- | --- |
-| CL00 · Pico 2 UF2 distribution | An offline Pico 2 release image is selected | Trace linked SDK and toolchain objects to their notices and verify the exact files to ship. [Firmware inventory](docs/EXAMPLE-PROVENANCE.md#runtime-and-board-dependencies) |
-| CL05 · Code-tab stepping | CL04 runs edited source | Step into, over and out of a nested call, inspect a dynamic variable, then Stop and restart on the authored lines. |
-| CL07 · Simulated GPIO | A Brickwright board adapter is selected | A Logo program writes and reads a simulated pin. Unsupported access gives a diagnostic and Stop resets pin ownership. |
-| CL11.4 · Physical Pico 2 | Board and serial capture are available | Capture four Parcel transcripts, Square’s four edges, a positioned failure and stack/heap headroom. [Board procedure](docs/COMPILER-TARGETS.md#generated-firmware) |
-| CL11.5 · Original Pico | CL11.4 supplies the board host | Build for RP2040, flash it and record its own output, trace and memory measurements. |
-| CL13 · First Academy lesson | CL04 save/reopen works | Ship an attributed turtle lesson a learner can edit, run, save and reopen on its named profile. |
+| [CL00.3 · Offline Pico 2 UF2 package](docs/COMPILER-TARGETS.md#cl003-offline-pico-2-uf2-distribution) | A CL11.3 image is selected | Linked inputs/notices and shipped files are inventoried; UF2/BIN and rebuild identity match. |
+| [CL03.1 · Browser and installed environments](docs/CRISPLOGO-PLAN.md#cl031-browser-and-installed-package-cells) | A concrete browser/device or PWA/Tauri package and pin are chosen | That cell passes loading, drawing/input, errors, lifecycle and offline/relaunch checks. Linux WebKit evidence does not establish native Safari/mobile. |
+| [CL05.1 · Code-tab stepping](docs/CRISPLOGO-PLAN.md#cl051-authored-source-stepping) | CL04.2 runs edited source | Step into/over/out of nested calls, inspect dynamic state, and Stop/restart on authored lines. |
+| [CL06.1 · macOS/Windows SDL packages](docs/CRISPLOGO-PLAN.md#cl061-macos-and-windows-sdl-packages) | Select one OS/ABI and qualified native inputs | Extracted package draws/accepts input, reloads/quits cleanly and has complete notices; each ABI has its own receipt. Linux SDL remains complete. |
+| [CL07.1 · Simulated GPIO](docs/CRISPLOGO-PLAN.md#cl071-simulated-gpio) | A Brickwright board adapter is selected | One program writes/reads a pin; unsupported access has a source diagnostic and Stop resets ownership. |
+| [CL09.1 · Compiled Parcel package](docs/CRISPLOGO-PLAN.md#cl091-compiled-parcel-standalone-package) | Current rich-C99 Parcel and the Linux x86-64 distribution inputs are qualified | Extracted package runs without the checkout/compiler and passes four transcripts, live input/EOF and relocated execution. Existing compact-console and interpreted Parcel packages remain complete. |
+| [CL11.4 · Physical Pico 2](docs/COMPILER-TARGETS.md#generated-firmware) | Board and serial capture are available | Four Parcel transcripts, Square's four edges, positioned failure and measured stack/heap headroom are captured. |
+| [CL11.5 · Original Pico](docs/COMPILER-TARGETS.md#generated-firmware) | CL11.4 supplies the board host and RP2040 hardware is available | Its own RP2040 image, physical output/trace and memory limits pass. |
+| [CL13.1 · First Academy lesson](docs/CRISPLOGO-PLAN.md#cl131-first-editable-academy-lesson) | CL04.2 save/reopen works | An attributed turtle lesson can be edited, run, saved and reopened on its named profile. |
 
-[Full milestone scope](docs/CRISPLOGO-PLAN.md) · [Target criteria](docs/COMPILER-TARGETS.md) · [Interpreter defects](docs/bugs.md)
+[Fork milestone scope](docs/CRISPLOGO-PLAN.md) ·
+[Compiler task criteria](docs/COMPILER-TARGETS.md) ·
+[Upstream feature history](docs/roadmap.md) · [Interpreter defects](docs/bugs.md)
