@@ -833,7 +833,161 @@ test('parenthesized REMAINDER shares the staging limit and releases completed in
   }]});
 });
 
-test('reviewed example archive advances startup beyond REMAINDER and Stars beyond RANDOM', () => {
+test('WHILE matches the interpreter and C99 through dynamic scopes, nested loops and procedure exits', async t => {
+  const source = fixture('tests/fixtures/compiler/startup-while.lgo');
+  const expected = fixture('tests/fixtures/compiler/startup-while.stdout');
+  await compareConsole(t, source, expected);
+  const native = c99Console(t, source);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+});
+
+test('WHILE predicates inherit the enclosing REPCOUNT and reevaluate after the final body', async t => {
+  const source = [
+    'to permitted', '  print se "predicate repcount', '  output :tries < 1', 'end',
+    'to one', '  localmake "tries 0',
+    '  while [permitted] [print se "body repcount make "tries :tries + 1]', 'end',
+    'repeat 2 [one print repcount]', 'print repcount',
+  ].join('\n') + '\n';
+  const expected = 'predicate 1\nbody 1\npredicate 1\n1\n' +
+    'predicate 2\nbody 2\npredicate 2\n2\n-1\n';
+  await compareConsole(t, source, expected);
+  const native = c99Console(t, source);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+});
+
+test('WHILE consumes each runtime predicate and body input once and preserves the final false effect', async t => {
+  const source = [
+    'to permit', '  make "checks :checks + 1', '  print :checks', '  output readword', 'end',
+    'make "checks 0', 'while [permit] [print readword]', 'print :checks', 'print readword',
+  ].join('\n') + '\n';
+  const input = 'true\nOne\ntRuE\nTwo\nfalse\ntail\n';
+  const expected = '1\nOne\n2\nTwo\n3\n3\ntail\n';
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'program.lgo'), source);
+  const interpreted = processResult(oracle, ['program.lgo'], {cwd, input});
+  const native = c99Console(t, source, input);
+  for (const result of [interpreted, native])
+    assert.deepEqual([result.status, result.stderr, result.stdout], [0, '', expected]);
+  const runLogo = await application(t, source);
+  for (let replay = 0; replay < 2; replay++) {
+    const result = observe(runLogo, {readByte: byteReader(Buffer.from(input))});
+    assert.deepEqual(result, {status: 0, output: expected, diagnostics: [], events: []});
+  }
+});
+
+test('WHILE rejects non-Boolean predicates at the loop after one effectful reporter call', async t => {
+  for (const input of ['0', '1', '"truex', '"', '[]', '[true]', ':unset',
+    'product 1e30 1e30', '0 * (1e30 * 1e30)']) {
+    const source = 'to seen :x\n  print "seen\n  output :x\nend\n' +
+      'to probe\n  local "unset\n  WhIlE [seen ' + input + '] [print "unreachable]\nend\nprobe\n';
+    const message = 'while is not true or false in probe';
+    const interpreted = processResult(oracle, ['--batch'], {input: source});
+    const native = c99Console(t, source);
+    assert.deepEqual([interpreted.status, interpreted.stdout, interpreted.stderr],
+      [1, 'seen\n', '<stdin>:9: ' + message + '\n']);
+    assert.deepEqual([native.status, native.stdout, native.stderr],
+      [1, 'seen\n', 'program.lgo:7:3: ' + message + '\n']);
+    const runLogo = await application(t, source);
+    for (let replay = 0; replay < 2; replay++)
+      assert.deepEqual(observe(runLogo), {status: 1, output: 'seen\n', events: [],
+        diagnostics: [{file: 'program.lgo', line: 7, column: 3, message}]});
+  }
+});
+
+test('WHILE keeps predicate failures at their expression and diagnoses a missing root result at the loop', async t => {
+  for (const [definition, predicate, line, column, message] of [
+    ['to check\n  output quotient 1 0\nend\n', 'check', 2, 10, "Can't divide by zero in check"],
+    ['to check\n  stop\nend\n', 'check', 5, 3, 'while is not true or false in probe'],
+  ]) {
+    const source = definition + 'to probe\n  while [' + predicate + '] [print "unreachable]\nend\nprobe\n';
+    const interpreted = processResult(oracle, ['--batch'], {input: source});
+    const native = c99Console(t, source);
+    assert.deepEqual([interpreted.status, interpreted.stdout], [1, '']);
+    assert.ok(interpreted.stderr.includes(message), interpreted.stderr);
+    assert.deepEqual([native.status, native.stdout, native.stderr],
+      [1, '', 'program.lgo:' + line + ':' + column + ': ' + message + '\n']);
+    assert.deepEqual(observe(await application(t, source)), {status: 1, output: '', events: [],
+      diagnostics: [{file: 'program.lgo', line, column, message}]});
+  }
+});
+
+test('WHILE does not relax the compiled required-output check for a nested predicate input', async t => {
+  const source = 'to check\n  print "checked\n  stop\nend\n' +
+    'to probe\n  while [not check] [print "unreachable]\nend\nprobe\n';
+  const interpreted = processResult(oracle, ['--batch'], {input: source});
+  assert.deepEqual([interpreted.status, interpreted.stdout, interpreted.stderr],
+    [1, 'checked\n', '<stdin>:8: while is not true or false in probe\n']);
+  // The compiled profile requires an output from a procedure used as a
+  // reporter input. Suppressing WHILE's root check must not suppress this
+  // existing stricter diagnostic for the input to NOT.
+  const message = "check didn't output in probe";
+  const native = c99Console(t, source);
+  assert.deepEqual([native.status, native.stdout, native.stderr],
+    [1, 'checked\n', 'program.lgo:6:14: ' + message + '\n']);
+  assert.deepEqual(observe(await application(t, source)), {status: 1, output: 'checked\n', events: [],
+    diagnostics: [{file: 'program.lgo', line: 6, column: 14, message}]});
+});
+
+test('empty WHILE polls before the predicate and a cancelled or rejected run can finish on restart', async t => {
+  const source = 'print "start\n  WhIlE [true] []\nprint "unreachable\n';
+  const runLogo = await application(t, source);
+  for (let attempt = 0; attempt < 2; ++attempt) {
+    let polls = 0;
+    const result = observe(runLogo, {cancelled: () => ++polls === 5});
+    assert.equal(polls, 5);
+    assert.deepEqual(result, {status: 2, output: 'start\n', events: [],
+      diagnostics: [{file: 'program.lgo', line: 2, column: 3, message: 'Stopped!'}]});
+  }
+
+  const finite = await application(t, 'print "start\nmake "n 0\n' +
+    '  while [:n < 20] [make "n :n + 1]\nprint :n\n');
+  let polls = 0;
+  const cancelled = observe(finite, {cancelled: () => ++polls === 5});
+  assert.deepEqual(cancelled, {status: 2, output: 'start\n', events: [],
+    diagnostics: [{file: 'program.lgo', line: 3, column: 3, message: 'Stopped!'}]});
+  const refused = observe(finite, {write: () => false});
+  assert.deepEqual(refused, {status: 1, output: '', events: [],
+    diagnostics: [{file: 'program.lgo', line: 1, column: 1, message: 'Output failed'}]});
+  assert.deepEqual(observe(finite), {status: 0, output: 'start\n20\n', events: [], diagnostics: []});
+});
+
+test('WHILE cancellation precedes predicate input and a Boolean failure allows a successful fresh run', async t => {
+  const runLogo = await application(t, '  while [readword] [print "body]\nprint "done\n');
+  let reads = 0, polls = 0;
+  assert.deepEqual(observe(runLogo, {cancelled: () => ++polls === 2, readByte() { ++reads; return 10; }}),
+    {status: 2, output: '', events: [], diagnostics: [
+      {file: 'program.lgo', line: 1, column: 3, message: 'Stopped!'}]});
+  assert.equal(polls, 2, 'the first poll starts the run; the second enters WHILE');
+  assert.equal(reads, 0, 'cancellation must prevent predicate input effects');
+  assert.deepEqual(observe(runLogo, {readByte: byteReader(Buffer.from('invalid\n'))}),
+    {status: 1, output: '', events: [], diagnostics: [
+      {file: 'program.lgo', line: 1, column: 3, message: 'while is not true or false'}]});
+  for (let replay = 0; replay < 2; replay++)
+    assert.deepEqual(observe(runLogo, {readByte: byteReader(Buffer.from('true\nfalse\n'))}),
+      {status: 0, output: 'body\ndone\n', events: [], diagnostics: []});
+});
+
+test('WHILE keeps literal-block refusals atomic and rejects an empty or multi-expression predicate', t => {
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n');
+  assert.equal(compile(cwd).status, 0);
+  const previous = readFileSync(join(cwd, 'app.mjs'));
+  for (const [source, column, message] of [
+    ['while :condition []\n', 7, 'expected a literal WHILE predicate'],
+    ['while [] []\n', 8, 'expected an expression'],
+    ['while [true false] []\n', 13, 'expected a single expression in the WHILE predicate'],
+    ['while [true] :body\n', 14, 'expected a literal instruction block'],
+  ]) {
+    writeFileSync(join(cwd, 'program.lgo'), source);
+    const result = compile(cwd);
+    assert.equal(result.status, 1);
+    assert.ok(result.stderr.startsWith('program.lgo:1:' + column + ': '), result.stderr);
+    assert.ok(result.stderr.includes(message), result.stderr);
+    assert.deepEqual(readFileSync(join(cwd, 'app.mjs')), previous);
+  }
+});
+
+test('reviewed example archive advances startup beyond WHILE and Stars beyond RANDOM', () => {
   const result = processResult('python3', [join(root, 'scripts/audit_compiler_examples.py'),
     '--compiler', compiler, '--target', 'js'], {cwd: root, timeout: 60000});
   assert.equal(result.status, 0, result.stderr);
@@ -841,9 +995,9 @@ test('reviewed example archive advances startup beyond REMAINDER and Stars beyon
   assert.equal(rows.length, 11);
   const startup = rows.find(row => row.source === 'startup');
   // A later reporter slice may change this refusal or admit startup, but
-  // must never regress to rejecting the now-supported ABS, SIN or REMAINDER reporters.
+  // must never regress to rejecting the supported numeric reporters or WHILE loops.
   assert.ok(startup && (startup.admitted ||
-    !/\b(abs|sin|remainder) is outside the JavaScript profile/.test(startup.diagnostic)), result.stdout);
+    !/\b(abs|sin|remainder|while) is outside the JavaScript profile/.test(startup.diagnostic)), result.stdout);
   const stars = rows.find(row => row.source === 'samples/stars');
   assert.ok(stars && (stars.admitted ||
     !/\b(setpos|random|rerandom) is outside the JavaScript profile/.test(stars.diagnostic)), result.stdout);

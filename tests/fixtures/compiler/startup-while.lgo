@@ -1,0 +1,77 @@
+; Copyright 2026 CrispLogo contributors. MIT; see LICENSE.
+; Literal WHILE predicates share the enclosing dynamic scope and REPCOUNT.
+to pending
+  make "checks :checks + 1
+  print se "check :left
+  output :left > 0
+end
+
+to consume
+  make "left :left - 1
+end
+
+to dynamic.loop :left
+  while [pending] [print :left consume]
+  print :left
+end
+
+to report.count
+  output repcount
+end
+
+to twice
+  localmake "turn 0
+  while [:turn < 2] [
+    print se "outer report.count
+    localmake "inner 0
+    while [:inner < 1] [
+      print se "inner repcount
+      repeat 2 [print se "repeat report.count]
+      make "inner :inner + 1
+    ]
+    print se "after repcount
+    make "turn :turn + 1
+  ]
+end
+
+to stop.at :limit
+  localmake "n 0
+  while [true] [
+    make "n :n + 1
+    print se "stop :n
+    if :n = :limit [stop]
+  ]
+  print "unreachable
+end
+
+to select.number :limit
+  localmake "n 0
+  while [true] [
+    make "n :n + 1
+    if :n = :limit [output :n]
+  ]
+  output 999
+end
+
+to tick
+  make "ticks :ticks + 1
+  output :ticks < 3
+end
+
+print "skip
+while [false] [print "unreachable]
+while ["FaLsE] [print "unreachable]
+make "condition "TrUe
+while [:condition] [print "word.true make "condition "FaLsE]
+make "left 99
+make "checks 0
+dynamic.loop 3
+print :left
+print :checks
+repeat 2 [twice print se "caller repcount]
+print se "outside repcount
+stop.at 2
+print select.number 3
+make "ticks 0
+while [tick] []
+print :ticks

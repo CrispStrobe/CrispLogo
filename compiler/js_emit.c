@@ -127,7 +127,7 @@ static bool supported(LcOp op)
     switch (op) {
     case LC_NUMBER: case LC_WORD: case LC_LIST: case LC_VAR: case LC_CALL: case LC_REPCOUNT: case LC_READWORD:
     case LC_PRINT: case LC_MAKE: case LC_LOCAL: case LC_LOCALMAKE: case LC_OUTPUT:
-    case LC_STOP: case LC_IF: case LC_IFELSE: case LC_REPEAT: case LC_CEILDIV: case LC_BCD_DECODE: case LC_FOREVER: case LC_INT: case LC_ABS: case LC_SIN: case LC_REMAINDER: case LC_RANDOM: case LC_RERANDOM:
+    case LC_STOP: case LC_IF: case LC_IFELSE: case LC_REPEAT: case LC_WHILE: case LC_CEILDIV: case LC_BCD_DECODE: case LC_FOREVER: case LC_INT: case LC_ABS: case LC_SIN: case LC_REMAINDER: case LC_RANDOM: case LC_RERANDOM:
         return true;
     default:
         return builds_list(op) || math_op(op) || turtle_op(op) || inspection_op(op);
@@ -274,8 +274,6 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
             fprintf(e->out, "r.value(v%d, ", id);
             js_string(e->out, e->program->procs[n->proc].name);
             fputs(");\n", e->out);
-        } else {
-            line(e, "r.unused(v%d);", id);
         }
     }
 }
@@ -286,6 +284,21 @@ static void statements(JsEmitter *e, int first, int loop)
         const LcNode *n = &e->program->nodes[id];
         if (n->op == LC_CALL) {
             expression(e, id, loop, false);
+            line(e, "r.unused(v%d);", id);
+            continue;
+        }
+        if (n->op == LC_WHILE) {
+            // Reevaluate inside the loop, retaining the enclosing REPCOUNT.
+            line(e, "for (;;) {");
+            ++e->depth;
+            location(e, n);
+            line(e, "r.poll();");
+            expression(e, n->first, loop, false);
+            location(e, n);
+            line(e, "if (!r.truth(\"while\", v%d)) break;", n->first);
+            statements(e, n->body, loop);
+            --e->depth;
+            line(e, "}");
             continue;
         }
         int input = n->first;

@@ -5,6 +5,8 @@ import {runLogo as drawPalette} from './palette.mjs';
 import {runLogo as drawSetpos} from './setpos.mjs';
 import {runLogo as drawRandom} from './random.mjs';
 import {runLogo as drawRandomHost} from './random-host.mjs';
+import {runLogo as runWhile} from './startup-while.mjs';
+import {runLogo as runWhileInput} from './while-input.mjs';
 import parcelInputs from './parcel-inputs.mjs';
 
 async function replay() {
@@ -36,6 +38,27 @@ async function replay() {
   const startupAbs = await consoleRun('startup-abs');
   const startupSin = await consoleRun('startup-sin');
   const startupRemainder = await consoleRun('startup-remainder');
+  const startupWhile = await consoleRun('startup-while');
+  const whileReplays = [], whileLifecycle = [];
+  function observeWhile(program, input) {
+    let text = '', offset = 0, polls = 0;
+    const diagnostics = [];
+    const status = program({write: part => { text += part; },
+      readByte: () => offset < input.length ? input.charCodeAt(offset++) : -1,
+      cancelled: () => ++polls === 100,
+      diagnostic: event => diagnostics.push(event)});
+    return {status, text, diagnostics};
+  }
+  for (let replay = 0; replay < 2; replay++) {
+    let text = '';
+    const diagnostics = [];
+    const status = runWhile({write: part => { text += part; },
+      diagnostic: event => diagnostics.push(event)});
+    whileReplays.push({status, text, diagnostics});
+    for (const input of ['true\n', 'blue\n', 'FaLsE\n']) {
+      whileLifecycle.push(observeWhile(runWhileInput, input));
+    }
+  }
   const sinEvents = [];
   const sinStatus = await run('startup-sin-angles', {turtle: event => sinEvents.push(event)});
   const startupSinAngles = {status: sinStatus, events: sinEvents};
@@ -82,7 +105,8 @@ async function replay() {
     worker.postMessage({url: new URL('./random-host.mjs', location.href).href, stdin: new Uint8Array()});
   });
   const languageFailures = {};
-  for (const name of ['int', 'abs', 'sin', 'remainder', 'remainder-zero', 'random', 'rerandom', 'background', 'pen', 'setpos', 'setpos-short', 'setpos-bounds']) {
+  for (const name of ['int', 'abs', 'sin', 'remainder', 'remainder-zero', 'while', 'while-no-output',
+    'while-nested-no-output', 'random', 'rerandom', 'background', 'pen', 'setpos', 'setpos-short', 'setpos-bounds']) {
     let text = '';
     const diagnostics = [], events = [];
     const status = await run(name + '-failure', {write: part => { text += part; },
@@ -168,7 +192,25 @@ async function replay() {
   const parcel = {balanced: await fresh, eof: await consoleRun('parcel')};
   for (const name of ['invalid', 'uneven']) parcel[name] = await consoleRun('parcel', encode(parcelInputs[name]));
   const badInput = await consoleRun('parcel', 'blue').then(() => '', e => e.name);
-  return {consoleResult, predicates, item, computedLists, startupInt, startupAbs, startupSin, startupRemainder, startupSinAngles,
+
+  let whileText = '', enterWhile;
+  const whileEntered = new Promise(resolve => { enterWhile = resolve; });
+  const whileBusy = run('while-loop', {write: text => {
+    whileText += text;
+    if (whileText === 'while\n') enterWhile();
+  }}).then(status => status, error => error.name);
+  await Promise.race([whileEntered, whileBusy.then(status => { throw new Error('WHILE exited before Stop: ' + status); })]);
+  const whileRetired = workers.at(-1), whileLateMessage = whileRetired.onmessage, whileLateError = whileRetired.onerror;
+  if (!runner.stop() || !whileRetired.terminated) throw new Error('Stop did not terminate empty WHILE');
+  const afterWhile = consoleRun('startup-while');
+  const freshWorker = workers.at(-1) !== whileRetired;
+  for (const data of [{type: 'write', value: 'STALE'}, {type: 'done', status: -1}]) {
+    whileLateMessage.call(whileRetired, new MessageEvent('message', {data}));
+  }
+  whileLateError.call(whileRetired, new ErrorEvent('error', {message: 'retired WHILE worker error'}));
+  const whileStopped = {status: await whileBusy, text: whileText, freshWorker, restarted: await afterWhile};
+  return {consoleResult, predicates, item, computedLists, startupInt, startupAbs, startupSin, startupRemainder, startupWhile,
+    whileReplays, whileLifecycle, whileStopped, startupSinAngles,
     random, randomReplays, randomHost, randomHostFailures, randomWorker, palette, setpos, languageFailures,
     itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics,
     stopped, marker, parcel, badInput};

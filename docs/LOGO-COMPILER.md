@@ -141,7 +141,16 @@ can have eight parenthesized `INT`, `ABS`, `SIN`, `REMAINDER`, `RANDOM`,
 `RERANDOM` or list calls waiting for inputs across its call chain.
 Crossing a limit reports the position of the call in the Logo source.
 
-Programs using `WHILE`, `WRAP` or palette redefinition currently receive
+`WHILE [predicate] [instructions]` is supported with a literal single-expression
+predicate and a literal instruction block. It reevaluates and validates the
+predicate before each iteration, including the final false result, and
+retains the enclosing `REPCOUNT`. Procedure `STOP` and `OUTPUT` leave the
+procedure; an empty body still polls for cancellation. A direct predicate
+procedure that returns no value reports `while is not true or false` at the
+`WHILE` command. Inputs nested inside the predicate still require an output
+value. Every new `runLogo` invocation starts fresh after success, error or Stop.
+
+Programs using `WRAP` or palette redefinition currently receive
 a compile-time error at the source position. Optional CrispLib support is
 reporter-specific: enabled `clceildiv` and `clbcddecode` emit self-contained
 JavaScript; other reporters retain their documented profile restrictions.
@@ -382,8 +391,8 @@ runner can also terminate an occupied worker and start a fresh run.
 The compact C89 profile
 rejects `FOREVER` at compile time.
 
-`WHILE [predicate] [instructions]` evaluates one reporter expression before
-each iteration. An initially false predicate skips the body. A procedure can
+In rich C99 and standalone JavaScript, `WHILE [predicate] [instructions]`
+evaluates one reporter expression before each iteration. An initially false predicate skips the body. A procedure can
 `STOP` or `OUTPUT` inside it, and `REPCOUNT` retains its enclosing value.
 The host can interrupt a loop with an empty body.
 
