@@ -112,8 +112,8 @@ def edit_and_download(browser, origin, work, compiler, oracle, ceildiv_fixture, 
     with ZipFile(archive) as reviewed:
         parcel = reviewed.read("games/parcel").decode("utf-8")
         stars = reviewed.read("samples/stars").decode("utf-8") + "\n(rerandom 42)\nstars\n"
-    # The batch console has no turtle. The three-engine application suite compares
-    # every C99 event. Also check the two downloaded drawings after offline reload.
+    # The three-engine application suite compares every C99 event. Also check
+    # the two downloaded drawings after offline reload.
     drawings = {
         "wrap-viewport": {"strokes": 5, "wraps": 3, "last": ["pose", 60, -52, 45]},
         "stars": {"strokes": 250, "wraps": 1, "last": ["wrap", 36, -35, 36000]},
@@ -150,10 +150,9 @@ def edit_and_download(browser, origin, work, compiler, oracle, ceildiv_fixture, 
             expect(link).to_have_text("Download last successful export")
         native = compile_native(source, work, compiler)
         assert native.returncode == 0, native.stderr
-        if name not in drawings:
-            interpreted = subprocess.run([oracle, "lesson.lgo"], cwd=work, input=stdin, capture_output=True,
-                                         text=True, check=True, timeout=15)
-            assert (interpreted.stdout, interpreted.stderr) == (expected, "")
+        interpreted = subprocess.run([oracle, "lesson.lgo"], cwd=work, input=stdin, capture_output=True,
+                                     text=True, check=True, timeout=15)
+        assert (interpreted.stdout, interpreted.stderr) == (expected, "")
         compile_button.click()
         expect(status).to_have_text("Compiled lesson.lgo.", timeout=30000)
         expect(link).to_have_text("Download lesson.mjs")
