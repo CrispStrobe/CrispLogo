@@ -1,6 +1,7 @@
 // Copyright 2026 CrispStrobe contributors. MIT; see LICENSE.
 import {LogoApplicationRunner} from './js-application.mjs';
 import {runLogo as draw} from './squares.mjs';
+import {runLogo as drawPalette} from './palette.mjs';
 import parcelInputs from './parcel-inputs.mjs';
 
 async function replay() {
@@ -28,6 +29,23 @@ async function replay() {
   const predicates = await consoleRun('predicates');
   const item = await consoleRun('item');
   const computedLists = await consoleRun('computed-lists');
+  const startupInt = await consoleRun('startup-int');
+  const languageFailures = {};
+  for (const name of ['int', 'background', 'pen']) {
+    let text = '';
+    const diagnostics = [], events = [];
+    const status = await run(name + '-failure', {write: part => { text += part; },
+      diagnostic: event => diagnostics.push(event), turtle: event => events.push(event)});
+    languageFailures[name] = {status, text, diagnostics, events};
+  }
+  const paletteEvents = [];
+  const paletteStatus = await run('palette', {turtle: event => paletteEvents.push(event)});
+  const palette = {status: paletteStatus, events: paletteEvents};
+  for (let i = 0; i < 2; i++) {
+    const replayed = [];
+    if (drawPalette({turtle: event => { replayed.push(event); }}) !== 0 ||
+        JSON.stringify(replayed) !== JSON.stringify(paletteEvents)) throw new Error('Palette state leaked between runs');
+  }
   const itemDiagnostics = [];
   const itemFailure = await run('item-failure', {diagnostic: event => itemDiagnostics.push(event)});
   const hello = await consoleRun('hello');
@@ -91,7 +109,9 @@ async function replay() {
   const parcel = {balanced: await fresh, eof: await consoleRun('parcel')};
   for (const name of ['invalid', 'uneven']) parcel[name] = await consoleRun('parcel', encode(parcelInputs[name]));
   const badInput = await consoleRun('parcel', 'blue').then(() => '', e => e.name);
-  return {consoleResult, predicates, item, computedLists, itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics, stopped, marker, parcel, badInput};
+  return {consoleResult, predicates, item, computedLists, startupInt, palette, languageFailures,
+    itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics,
+    stopped, marker, parcel, badInput};
 }
 
 try {

@@ -254,6 +254,7 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         break;
     }
     fputs(";\n", e->out);
+    if (n->stages_inputs) line(e, "r.endStagedInputs();");
     if (n->op == LC_CALL) {
         location(e, n);
         if (needs_value) {
@@ -366,7 +367,7 @@ bool lc_emit_js(FILE *out, const LcProgram *program, const char *filename, FILE 
 {
     for (int i = 1; i <= program->node_count; ++i) {
         const LcNode *n = &program->nodes[i];
-        if (!supported(n->op) || (n->stages_inputs && !builds_list(n->op))) {
+        if (!supported(n->op) || (n->stages_inputs && !builds_list(n->op) && n->op != LC_INT)) {
             fprintf(errors, "%s:%u:%u: %s is outside the JavaScript profile\n",
                     filename, n->line, n->column, n->text);
             return false;

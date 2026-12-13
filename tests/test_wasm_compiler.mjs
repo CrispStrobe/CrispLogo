@@ -1,7 +1,7 @@
 // Copyright 2026 CrispStrobe contributors. MIT; see LICENSE.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {copyFile, mkdtemp, readFile, rm} from 'node:fs/promises';
+import {copyFile, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {test} from 'node:test';
@@ -15,7 +15,9 @@ for (const [profile, filename, fixture] of [
     ['c89', 'compact-console.lgo', 'fixtures/compiler/compact-console.lgo'],
     ['c99', 'square.lgo', '../web/examples/square.lgo'],
     ['js', 'semantics.lgo', 'fixtures/compiler/semantics.lgo'],
-    ['js', 'parcel.lgo', '../logo/games/parcel']
+    ['js', 'parcel.lgo', '../logo/games/parcel'],
+    ['js', 'stars-palette.lgo', 'fixtures/compiler/stars-palette.lgo'],
+    ['js', 'startup-int.lgo', 'fixtures/compiler/startup-int.lgo']
 ]) {
     test(`${profile} worker and native compiler emit identical source for ${filename}`, async t => {
         const work = await mkdtemp(join(tmpdir(), 'logo-compiler-test-'));
@@ -26,8 +28,56 @@ for (const [profile, filename, fixture] of [
         execFileSync(nativeCompiler, ['--target', profile, filename, '-o', output], {cwd: work});
         const generated = await compileLogo(await readFile(source, 'utf8'), {profile, filename});
         assert.equal(generated, await readFile(join(work, output), 'utf8'));
+        if (filename === 'startup-int.lgo' || filename === 'stars-palette.lgo') {
+            await writeFile(join(work, 'packaged.mjs'), generated);
+            const {runLogo} = await import(pathToFileURL(join(work, 'packaged.mjs')));
+            for (let replay = 0; replay < 2; replay++) {
+                let stdout = '';
+                const events = [], diagnostics = [];
+                const status = runLogo({write: text => { stdout += text; },
+                    turtle: event => events.push(event), diagnostic: event => diagnostics.push(event)});
+                assert.equal(status, 0);
+                assert.deepEqual(diagnostics, []);
+                if (filename === 'startup-int.lgo') {
+                    assert.equal(stdout, await readFile(new URL('fixtures/compiler/startup-int.stdout', import.meta.url), 'utf8'));
+                    assert.deepEqual(events, []);
+                } else {
+                    assert.equal(stdout, '');
+                    assert.deepEqual(events.filter(event => event.kind === 'line').map(event =>
+                        [event.pen_colour, event.bg_colour]),
+                    [[255, 248], [249, 248], [0, 250], [0, 250], [255, 250], [249, 250]]);
+                    assert.deepEqual([events[0].pen_colour, events[0].bg_colour], [254, 255]);
+                }
+            }
+        }
     });
 }
+
+test('packaged JavaScript preserves INT and palette runtime diagnostics', async t => {
+    const work = await mkdtemp(join(tmpdir(), 'logo-packaged-diagnostics-'));
+    t.after(() => rm(work, {recursive: true, force: true}));
+    for (const [name, instruction, column, message] of [
+        ['int', 'print InT [blue]', 9, "InT doesn't like [blue] as input in probe"],
+        ['background', 'SeTbG 255', 3, "SeTbG doesn't like 255 as input in probe"],
+        ['pen', 'SeTpC 65536', 3, "SeTpC doesn't like 65536 as input in probe"]
+    ]) {
+        const filename = name + '-failure.lgo';
+        const source = 'to probe\n  ' + instruction + '\nend\nprobe\n';
+        const generated = await compileLogo(source, {profile: 'js', filename});
+        const module = join(work, name + '.mjs');
+        await writeFile(module, generated);
+        const {runLogo} = await import(pathToFileURL(module));
+        for (let replay = 0; replay < 2; replay++) {
+            const diagnostics = [], events = [];
+            let stdout = '';
+            assert.equal(runLogo({write: text => { stdout += text; },
+                diagnostic: event => diagnostics.push(event), turtle: event => events.push(event)}), 1);
+            assert.equal(stdout, '');
+            assert.deepEqual(events, []);
+            assert.deepEqual(diagnostics, [{file: filename, line: 2, column, message}]);
+        }
+    }
+});
 
 test('diagnostics retain the authored source position and a new run can compile', async () => {
     await assert.rejects(compileLogo('print 1\nunknown_command\n', {filename: 'lesson.lgo'}), /lesson\.lgo:2:1:/);

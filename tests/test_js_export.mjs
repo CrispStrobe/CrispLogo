@@ -245,6 +245,24 @@ test('INT invalid inputs keep their authored location after one effectful report
   }
 });
 
+test('parenthesized INT shares the interpreter staging limit and releases completed inputs', async t => {
+  const nested = (count, expression) => '(int '.repeat(count) + expression + ')'.repeat(count);
+  const source = depth => 'to inside\n  output ' + nested(depth, '-3.75') + '\nend\n' +
+    'to outside\n  print ' + nested(4, 'inside') + '\nend\nrepeat 2 [outside]\n';
+  await compareConsole(t, source(4), '-3\n-3\n');
+  const native = c99Console(t, source(4));
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', '-3\n-3\n']);
+  const overflowing = source(5);
+  const interpreted = processResult(oracle, ['--batch'], {input: overflowing});
+  assert.equal(interpreted.status, 1);
+  assert.match(interpreted.stderr, /Too many nested operations in inside/);
+  const run = observe(await application(t, overflowing));
+  assert.deepEqual(run, {status: 1, output: '', events: [], diagnostics: [{
+    file: 'program.lgo', line: 2, column: overflowing.split('\n')[1].lastIndexOf('int ') + 1,
+    message: 'Too many nested operations in inside',
+  }]});
+});
+
 test('CS FS and FULLSCREEN emit the same ordered turtle state as generated C99', async t => {
   const source = fixture('tests/fixtures/compiler/stars-fullscreen.lgo') +
     'pu ht fd 11 rt 90 fullscreen\n';
