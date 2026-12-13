@@ -1,0 +1,426 @@
+{
+  "engine": "firefox",
+  "version": "153.0",
+  "policy": "default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'",
+  "moduleSHA256": {
+    "hello": "08e22cb642a2bcc4989682f10d3b4512facd8959f9bb69059c243bb3764a816d",
+    "square": "e394dae115fba6bb08425cec81df06a454942f18963099721037d77eeefe702f",
+    "parcel": "fdfd5cf19904dbc1237830e0898ffecf9a75cc7b36e1b2623af02934e42e9a2f",
+    "semantics": "0df694ee80d456115504b423f10379702d450dc0ad91948409a504869e02ac04",
+    "predicates": "0d5123712ae9424000de738ffd3d66986d9e8f4b97d945109b680268ce6044ba",
+    "item": "681e3091a97515a4c564a655e15636bc86d4cc8d5399b777238fc91c3d137c75",
+    "computed-lists": "981e27e3ee3814c246613e819eb8e1640ce8bd1ef92a4f1e328dddfbd944cb9d",
+    "item-failure": "541869d0d2bcf2dce6d2918c560a7eebb73c7b0e8599014b2d205fe8004d9ea1",
+    "squares": "de2d938a43814163c4e1cf9e7f54ae87d6a6c027980d4bd5e1545f1a1ff74e26",
+    "fullscreen": "848505ab50825752d7a14d2bf585f86fe657440162d1714a87665b179961d6bb",
+    "window": "927a4e11bd7afe98852b637e3131d82aae8b0b6a9d77233e3cb47ac88a654c66",
+    "palette": "ebc093375791bd121eb825fd1c9334c85408f4301b30c25d85729376f84b4e2c",
+    "startup-int": "2229191435be635bc833cb28c3618b43a15bcf076de5f382c58c9f6de5b33668",
+    "int-failure": "3f505a5fce42ebec98dd4edf2c4dbb7d51060be2828dac0e5fae31533f9489e9",
+    "background-failure": "a16fb807d39aaae13c0c6ead85ba961727a49c29e65d27a9c18ad8d0ad3a267f",
+    "pen-failure": "7b252a0a5057139669f2e0917099ad93e311819ba8da23afc9c41be0e27c374d",
+    "failure": "e611118a1d07132360dc879a6b8d22d14ee051e5f23e483f73c6e1f741c304fe",
+    "occupied": "6304a491733a397e35487ee727f0d1232df7d632f96f421f0e64ad2ba4e58982"
+  },
+  "archivedExamples": {
+    "hello": "Hello from Pico Logo\n",
+    "square": "Square complete\n",
+    "squareSegments": 4,
+    "parcel": [
+      "balanced",
+      "eof",
+      "invalid",
+      "uneven"
+    ]
+  },
+  "predicates": "3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n",
+  "item": "2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n",
+  "itemDiagnostic": {
+    "file": "item-failure.lgo",
+    "line": 2,
+    "column": 9,
+    "message": "Too few items in [] in probe"
+  },
+  "computedLists": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n",
+  "startupInt": "3\n3\n-3\n0\n0\n7\n2\ntrue\ntrue\n0\n0\n3.75\n-2.25\n1\ninf\n-inf\nnan\n",
+  "paletteEvents": [
+    {
+      "kind": "clear",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "fullscreen",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "background",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 248
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 248
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 2,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 248
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 2,
+      "x2": 0,
+      "y2": 2,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 248
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 2,
+      "x2": 0,
+      "y2": 2,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 248
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 2,
+      "x2": 0,
+      "y2": 4,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 248
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 4,
+      "x2": 0,
+      "y2": 4,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 248
+    },
+    {
+      "kind": "background",
+      "x1": 0,
+      "y1": 4,
+      "x2": 0,
+      "y2": 4,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 4,
+      "x2": 0,
+      "y2": 4,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 4,
+      "x2": 0,
+      "y2": 6,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 6,
+      "x2": 0,
+      "y2": 6,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 6,
+      "x2": 0,
+      "y2": 6,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 6,
+      "x2": 0,
+      "y2": 8,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 8,
+      "x2": 0,
+      "y2": 8,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 8,
+      "x2": 0,
+      "y2": 8,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 250
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 8,
+      "x2": 0,
+      "y2": 10,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 10,
+      "x2": 0,
+      "y2": 10,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 10,
+      "x2": 0,
+      "y2": 10,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "clear",
+      "x1": 0,
+      "y1": 10,
+      "x2": 0,
+      "y2": 10,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 1,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 1,
+      "x2": 0,
+      "y2": 1,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    }
+  ],
+  "languageFailures": {
+    "int": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "int-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "InT doesn't like [blue] as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "background": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "background-failure.lgo",
+          "line": 2,
+          "column": 3,
+          "message": "SeTbG doesn't like 255 as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "pen": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "pen-failure.lgo",
+          "line": 2,
+          "column": 3,
+          "message": "SeTpC doesn't like 65536 as input in probe"
+        }
+      ],
+      "events": []
+    }
+  },
+  "console": "5\n90\n0\n-1\n120\n9\n3\ndone\n",
+  "diagnostic": {
+    "file": "failure.lgo",
+    "line": 2,
+    "column": 9,
+    "message": "Can't divide by zero"
+  },
+  "turtleEvents": 26,
+  "segments": 7,
+  "stopped": "AbortError",
+  "staleDeliveries": 3,
+  "sameModuleDrawingReplays": 2,
+  "sameModulePaletteReplays": 2
+}

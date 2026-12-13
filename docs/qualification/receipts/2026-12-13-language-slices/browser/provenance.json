@@ -1,0 +1,147 @@
+{
+  "artifact": {
+    "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16688112013/zip",
+    "created_at": "2026-12-13T17:46:50Z",
+    "digest": "sha256:e9e5edb38d9ece76b316d26acd6ebefd6e8bbab8039ba9db12095559fa6ae42a",
+    "expired": false,
+    "expires_at": "2026-12-27T17:46:48Z",
+    "id": 16688112013,
+    "name": "pico-logo-browser-f4782802a62a514b05e7a0f331fdecdd5d488439",
+    "size_in_bytes": 494999,
+    "updated_at": "2026-12-13T17:46:50Z",
+    "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16688112013",
+    "workflow_run": {
+      "head_branch": "work/compiler-language-slices-20261213",
+      "head_repository_id": 1482526593,
+      "head_sha": "f4782802a62a514b05e7a0f331fdecdd5d488439",
+      "id": 49141291728,
+      "repository_id": 1482526593
+    }
+  },
+  "existingJavascriptReceipts": [
+    {
+      "archiveMember": "dist/browser-evidence/javascript-chromium.json",
+      "byteIdentical": true,
+      "bytes": 9386,
+      "file": "../javascript-chromium.json",
+      "sha256": "208cb320d94b5b34710b85ba7e5aaacbab27234cafd72b54ea648ae1ab0b96e5"
+    },
+    {
+      "archiveMember": "dist/browser-evidence/javascript-firefox.json",
+      "byteIdentical": true,
+      "bytes": 9377,
+      "file": "../javascript-firefox.json",
+      "sha256": "f55a3f072b10401bc59fb24bd096afa7cc1dbaa02cc20e7875ed0f5472c5766e"
+    },
+    {
+      "archiveMember": "dist/browser-evidence/javascript-webkit.json",
+      "byteIdentical": true,
+      "bytes": 9375,
+      "file": "../javascript-webkit.json",
+      "sha256": "03298d27c8bbfdeb5c667832e85d150c3c0c4c8c1ebca5de540412d164085fd5"
+    }
+  ],
+  "jobId": 151166600444,
+  "origin": "Verified GitHub Actions artifact API metadata and downloaded ZIP/tar contents; original receipts retained byte for byte",
+  "packages": [
+    {
+      "archiveMember": "dist/logoc-browser.tar.gz",
+      "buildReceipt": "compiler-build.json",
+      "bytes": 234084,
+      "manifest": "compiler-package-manifest.json",
+      "sha256": "662c3a713d3eba8c91ced720830fc0e1611dd68ff471ad71d1368e898f7e655b",
+      "source": {
+        "dirty": false,
+        "repository": "https://github.com/CrispStrobe/CrispLogo",
+        "revision": "f4782802a62a514b05e7a0f331fdecdd5d488439",
+        "tree": "c1aa58a9132e49e2d2daa322b647e9bc487a617f"
+      },
+      "verifiedFileCount": 16
+    },
+    {
+      "archiveMember": "dist/pico-logo-browser.tar.gz",
+      "buildReceipt": "runtime-build.json",
+      "bytes": 178453,
+      "manifest": "runtime-package-manifest.json",
+      "sha256": "12e84e2cf59b6dd930c7dbed31a1a5dad573ea6a0611110a061ac844e23de34a",
+      "source": {
+        "dirty": false,
+        "repository": "https://github.com/CrispStrobe/pico-logo",
+        "revision": "f4782802a62a514b05e7a0f331fdecdd5d488439",
+        "tree": "c1aa58a9132e49e2d2daa322b647e9bc487a617f"
+      },
+      "verifiedFileCount": 23
+    }
+  ],
+  "preservedFiles": [
+    {
+      "archiveMember": "dist/browser-evidence/browser.json",
+      "bytes": 171628,
+      "file": "browser.json",
+      "sha256": "62c6d63f0b9e889bdfd7ccfdf06d59be97253b532cdde134154f67e7ea7d1168"
+    },
+    {
+      "archiveMember": "dist/browser-evidence/compiled-chromium.json",
+      "bytes": 9481,
+      "file": "compiled-chromium.json",
+      "sha256": "628243424034639199339b0dac4b511aa94435a858e520e1c070c53422a09de3"
+    },
+    {
+      "archiveMember": "dist/browser-evidence/compiled-firefox.json",
+      "bytes": 9472,
+      "file": "compiled-firefox.json",
+      "sha256": "7d581317595bf5698d180642f7a5ceb27357ba49005b9d0e487e17fe524588ca"
+    },
+    {
+      "archiveMember": "dist/browser-evidence/compiled-webkit.json",
+      "bytes": 9470,
+      "file": "compiled-webkit.json",
+      "sha256": "7a1f545e758d272aeae934126f2d06143f8d64ef04e99ccdac0e45b3a2825e39"
+    },
+    {
+      "archiveMember": "dist/logoc-browser.tar.gz!/compiler/build.json",
+      "bytes": 1030,
+      "file": "compiler-build.json",
+      "sha256": "34a0b367ec931bb1e04589c74606b62c0abde1d6644f90ed9ea3566cbe72d66a"
+    },
+    {
+      "archiveMember": "dist/browser-evidence/compiler-chromium.json",
+      "bytes": 1176,
+      "file": "compiler-chromium.json",
+      "sha256": "54bf43a1795a03e9944d5b9fc93cb248c728421eafda15ff2f61292b9319da05"
+    },
+    {
+      "archiveMember": "dist/browser-evidence/compiler-firefox.json",
+      "bytes": 1167,
+      "file": "compiler-firefox.json",
+      "sha256": "61bd60062cd2a69553e7f1d4e327b785f8825500729c6ad567199e0fe63352bd"
+    },
+    {
+      "archiveMember": "dist/logoc-browser.tar.gz!/manifest.json",
+      "bytes": 3227,
+      "file": "compiler-package-manifest.json",
+      "sha256": "c5f83e0c1f559de17a38891790f93a35e0ace2cd9cffd36df5ff951f3cd65f77"
+    },
+    {
+      "archiveMember": "dist/browser-evidence/compiler-webkit.json",
+      "bytes": 1165,
+      "file": "compiler-webkit.json",
+      "sha256": "3fe7eb81039cd8b8796d80aba5cef2d15ab4fd95ecd4b11816d9f088db7d3790"
+    },
+    {
+      "archiveMember": "dist/pico-logo-browser.tar.gz!/runtime/build.json",
+      "bytes": 18257,
+      "file": "runtime-build.json",
+      "sha256": "e92101f442a1af75d3022935b57509f42aa087e3d1f1d4d4f3425db59ec4114e"
+    },
+    {
+      "archiveMember": "dist/pico-logo-browser.tar.gz!/manifest.json",
+      "bytes": 4266,
+      "file": "runtime-package-manifest.json",
+      "sha256": "46d144075442bc7e0e4d5246cde920b840da6c93f1f05004c59fab995d92fa5b"
+    }
+  ],
+  "sourceHead": "f4782802a62a514b05e7a0f331fdecdd5d488439",
+  "sourceTree": "c1aa58a9132e49e2d2daa322b647e9bc487a617f",
+  "workflowRun": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49141291728"
+}

@@ -1,0 +1,186 @@
+{
+  "ack": {
+    "artifact": {
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16688422663/zip",
+      "created_at": "2026-12-13T17:54:03Z",
+      "digest": "sha256:df46fb0a3165240cfeeb2093fa8d4b4d422c5e51ccedeca8db12289e52030c68",
+      "expired": false,
+      "expires_at": "2027-01-12T17:54:02Z",
+      "id": 16688422663,
+      "name": "crisplogo-ack-fb2802691d3e584ca6ce010cd14de33806de09f4",
+      "size_in_bytes": 4693,
+      "updated_at": "2026-12-13T17:54:03Z",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16688422663",
+      "workflow_run": {
+        "head_branch": "work/compiler-language-slices-20261213",
+        "head_repository_id": 1482526593,
+        "head_sha": "f4782802a62a514b05e7a0f331fdecdd5d488439",
+        "id": 49141290483,
+        "repository_id": 1482526593
+      }
+    },
+    "jobId": 151166596867,
+    "receipts": [
+      {
+        "archiveMember": "ack-em44-i386.json",
+        "bytes": 5735,
+        "file": "ack-compact.json",
+        "sha256": "4a21f101c1e4df8e501c640831b6e2a4481c9f2580705d019f77cb92b812562a"
+      },
+      {
+        "archiveMember": "ack-em22.json",
+        "bytes": 10652,
+        "file": "ack-em22.json",
+        "sha256": "19d56648135f6ca5e85df43e9d9b35ab3dce5d9925eec7a51e2d31ed42a995d8"
+      }
+    ],
+    "revisionFileOrigin": "Exact text members inspected in the downloaded ACK artifact",
+    "revisionFiles": {
+      "ack-revision.txt": "9314c7160650612a94a2ef047fa7de18faf96174",
+      "crisplogo-revision.txt": "fb2802691d3e584ca6ce010cd14de33806de09f4"
+    },
+    "verified": {
+      "abiAndMemoryMeasurements": true,
+      "compilerSourceHashes": true,
+      "em22Cases": [
+        "bounds",
+        "compact-console",
+        "compact-range-failure",
+        "depth",
+        "underflow",
+        "wide-product"
+      ],
+      "em44AndI386Cases": [
+        "compact-console",
+        "compact-range-failure"
+      ],
+      "expectedOutputAndStatus": true,
+      "originalArtifactZipDigest": true,
+      "originalReceiptBytes": true,
+      "startupAndMixedModelControls": true
+    }
+  },
+  "crispllvm": {
+    "artifact": {
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16689175472/zip",
+      "created_at": "2026-12-13T17:59:31Z",
+      "digest": "sha256:89b781f4e547f788776f662511d51c8b0842759aa0d299e48403bd89f6a29b16",
+      "expired": false,
+      "expires_at": "2027-01-12T17:59:30Z",
+      "id": 16689175472,
+      "name": "crisplogo-crispllvm-fb2802691d3e584ca6ce010cd14de33806de09f4",
+      "size_in_bytes": 3607,
+      "updated_at": "2026-12-13T17:59:31Z",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16689175472",
+      "workflow_run": {
+        "head_branch": "work/compiler-language-slices-20261213",
+        "head_repository_id": 1482526593,
+        "head_sha": "f4782802a62a514b05e7a0f331fdecdd5d488439",
+        "id": 49141290483,
+        "repository_id": 1482526593
+      }
+    },
+    "caseNames": [
+      "semantics",
+      "computed-lists",
+      "parcel-balanced",
+      "parcel-uneven",
+      "parcel-invalid",
+      "parcel-eof",
+      "input-original",
+      "input-changed",
+      "source-changed",
+      "located-error",
+      "input-too-long",
+      "input-nul",
+      "square-callbacks",
+      "cancel-restart",
+      "dynamic-run-refused"
+    ],
+    "jobId": 151173658866,
+    "packageArchiveVerification": {
+      "archive": "crispllvm-wasm-minimal-0.6.1.tar.gz",
+      "archiveSha256": "67b42b0f7b1151ef65936c572721d9c8b9358fe3ef4592053cbe106125a03966",
+      "jobLogEvidence": [
+        "2026-12-13T17:59:13.8807898Z download/crispllvm-wasm-minimal-0.6.1.tar.gz: OK",
+        "2026-12-13T17:59:14.6284476Z package/manifest.json: OK",
+        "2026-12-13T17:59:30.5073147Z CrispLogo / CrispLLVM 0.6.1: 15/15 required checks passed"
+      ],
+      "manifestSha256": "3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55",
+      "origin": "Pinned workflow environment and successful sha256sum output in the retry job log; the supplier package itself is not part of this receipt artifact",
+      "repository": "CrispStrobe/CrispLLVM",
+      "tag": "v0.6.1"
+    },
+    "receipt": {
+      "archiveMember": "crispllvm.json",
+      "bytes": 12798,
+      "file": "crispllvm.json",
+      "sha256": "518b2b45782eadc7b919f770049aa02c04db9316a895b787786c6d09842811d2"
+    },
+    "reportFacts": {
+      "adapter": "0.8.0",
+      "environment": "Node/WASI; generated C99 applications",
+      "host": {
+        "arch": "x64",
+        "platform": "linux"
+      },
+      "logocSha256": "5596009eaa3c4078ccb28f03b6db1cc8c70c316f5cc8677a6ab0711b8b262130",
+      "manifestSha256": "3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55",
+      "nativeCompiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "node": "v22.12.0",
+      "nodeOptions": [],
+      "package": "0.6.1",
+      "packageSourceRevision": "3092ee5f34b8a6a2df91f9eff43df1aa3d7ce6c3",
+      "pass": true,
+      "passed": 15,
+      "qualificationSha256": "3dec43dc9c9a90dedb7ba056898f4d9ac22ba6f29b73ebf85ab382a5e2323f00",
+      "schema": "crisplogo-crispllvm-qualification/1",
+      "sourceRevision": "fb2802691d3e584ca6ce010cd14de33806de09f4",
+      "total": 15
+    },
+    "retry": true,
+    "revisionFiles": {
+      "crisplogo-revision.txt": "fb2802691d3e584ca6ce010cd14de33806de09f4"
+    },
+    "verifiedLocally": {
+      "compilerHashMatchesAckReceipt": true,
+      "dynamicRunRefusalAndOutputPreservation": true,
+      "fixedCaseSet": true,
+      "hostCallbackFixtureHashes": 2,
+      "manifestAndVersionMatchWorkflowPins": true,
+      "nativeAndWasmExpectedObservations": 14,
+      "originalArtifactZipDigest": true,
+      "originalReceiptBytes": true,
+      "qualificationScriptHash": true,
+      "sourceFixtureHashes": 14,
+      "sourceRevisionFile": true,
+      "stdinHashes": 14
+    }
+  },
+  "inferences": [
+    {
+      "basis": "GitHub commit metadata for sourceRevision records sourceHead as a parent and its tree SHA equals the locally inspected sourceHead tree.",
+      "conclusion": "The synthetic merge receipts qualify the same complete source tree as sourceHead."
+    },
+    {
+      "basis": "Original artifact contents, fixture/hash/observation checks and successful hosted execution; the separately archived browser receipt set supplies the browser portion.",
+      "conclusion": "These receipts preserve the fixed compact ACK 2+6 set and rich C99 CrispLLVM 15-case set for CL11.7."
+    }
+  ],
+  "mergeCommitFacts": {
+    "parents": [
+      "174dbd584917ef52cbb6c0379422761845bf2309",
+      "f4782802a62a514b05e7a0f331fdecdd5d488439"
+    ],
+    "sha": "fb2802691d3e584ca6ce010cd14de33806de09f4",
+    "tree": "c1aa58a9132e49e2d2daa322b647e9bc487a617f",
+    "url": "https://github.com/CrispStrobe/CrispLogo/commit/fb2802691d3e584ca6ce010cd14de33806de09f4"
+  },
+  "schema": "crisplogo-hosted-toolchain-provenance/1",
+  "scopeBoundary": "CrispLLVM execution here is Node/WASI with buffered stdin. It does not establish CL11.8 browser-application acceptance or extend the compact ACK profile.",
+  "sourceHead": "f4782802a62a514b05e7a0f331fdecdd5d488439",
+  "sourceRevision": "fb2802691d3e584ca6ce010cd14de33806de09f4",
+  "sourceTree": "c1aa58a9132e49e2d2daa322b647e9bc487a617f",
+  "workflow": ".github/workflows/toolchain-compatibility.yml",
+  "workflowRun": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290483"
+}
