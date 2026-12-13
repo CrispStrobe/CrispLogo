@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-13",
+  "implementationCommit": "f1218163138fcbedf87ed4814e00171157cfefa0",
+  "compilerTree": "1b2e4b35c6758f2083b408c22f2f22b6935085f5",
+  "host": "Linux x86_64",
+  "nativeCTest": {
+    "passed": 85,
+    "failed": 0
+  },
+  "c99Compiler": {
+    "passed": 80,
+    "failed": 0
+  },
+  "compactAndMcs51Compiler": {
+    "passed": 22,
+    "failed": 0,
+    "cc": "cc"
+  },
+  "javascript": {
+    "passed": 41,
+    "failed": 0
+  },
+  "corpusAdmissions": {
+    "c99": 5,
+    "javascript": 3,
+    "total": 11
+  },
+  "browserExecution": "Hosted standalone-browser workflow; not executed in this local environment"
+}

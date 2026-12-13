@@ -66,18 +66,22 @@ a supplier dependency or hardware work; its description says which.
 
 ## 3. Implement the next measured language slices
 
-- [ ] **[CL10.3 · JavaScript Stars palette](docs/COMPILER-TARGETS.md#cl103-javascript-stars-palette-commands).**
-  Implement `SETBG`/`SETBACKGROUND` and `SETPC`/`SETPENCOLOR`; compare colors,
-  event order and range errors with C99/interpreter behavior. Rerun the
-  archive audit to name the next Stars blocker.
-- [ ] **[CL11.11 · C99 path trimming helper](docs/COMPILER-TARGETS.md#cl1111-c99-archived-path-trimming-helper).**
-  Implement the `LAST`/`BUTLAST` word operations used by unchanged `pfs.trim`.
-  Match `/`, `/sd/`, `/sd` and boundary cases, then record the next full-server
-  refusal. This is not a filesystem or HTTP-server port.
-- [ ] **[CL10.4 · JavaScript startup `INT`](docs/COMPILER-TARGETS.md#cl104-javascript-startup-integer-reporter).**
-  Implement the first remaining reporter in the unchanged startup source,
-  preserving binary32/truncation, input effects and diagnostics; rerun the
-  audit before choosing another slice.
+JavaScript palette commands and `INT`, and rich-C99 word `LAST`/`BUTLAST`,
+are implemented with interpreter/C99 parity regressions. See
+[the language-slice record](docs/qualification/2026-12-13-language-slices.md)
+and [HISTORY.md](HISTORY.md) for CL10.3, CL10.4 and CL11.11.
+
+- [ ] **[CL10.5 · JavaScript Stars absolute position](docs/COMPILER-TARGETS.md#cl105-javascript-stars-absolute-position).**
+  Reduce the next `SETPOS` refusal at 7:5; preserve coordinate conversion,
+  pen-up moves, event order and located errors. Rerun the audit before
+  selecting random-number or wrapping work.
+- [ ] **[CL10.6 · JavaScript startup `ABS`](docs/COMPILER-TARGETS.md#cl106-javascript-startup-magnitude-reporter).**
+  Reduce the next `ABS` refusal at 6:31; match binary32, word conversion,
+  nonfinite values, input effects and errors before advancing to `SIN`.
+- [ ] **[CL11.12 · C99 parent-path helper](docs/COMPILER-TARGETS.md#cl1112-c99-archived-parent-path-helper).**
+  Implement the word `MEMBER` behavior needed by unchanged `pfs.parent`,
+  then compare root/nested paths and record the next full-server refusal.
+  General list support, filesystems and HTTP retain separate scope.
 
 The [current eleven-source matrix](docs/COMPILER-TARGETS.md#remaining-reviewed-source-coverage)
 admits **5/11 C99** and **3/11 JavaScript** programs. It records the other

@@ -25,13 +25,28 @@ This prints `Hello from Pico Logo` and a newline. Move `hello.mjs` to run it els
 | --- | --- |
 | `write(text)` | Receives each printed line including its newline. Returning `false` rejects it. |
 | `readByte()` | Returns the next byte (0–255), −1 for EOF, −2 for an input error, or −3 for Stop. Omitting the callback supplies EOF. |
-| `turtle(event)` | Receives ordered `line`, `pose`, `clear`, `fullscreen` and `window` events. Coordinates are in Logo units. Returning `false` rejects the event. |
+| `turtle(event)` | Receives ordered `line`, `pose`, `clear`, `fullscreen`, `window`, `pen` and `background` events. Coordinates are in Logo units. Returning `false` rejects the event. |
 | `diagnostic({file, line, column, message})` | Receives the authored filename, one-based line and byte column, and Logo error text. |
 | `cancelled()` | Returning a truthy value at a poll stops execution. |
 
 The result is `0` for success, `1` for a Logo error and `2` for cooperative cancellation. Supply the callbacks the program needs. A drawing requires `turtle`, and a `PRINT` requires `write`. A JavaScript exception thrown by a synchronous host callback propagates to its caller.
 
 `FULLSCREEN` (or `FS`) asks the host to give its display to graphics. `WINDOW` lets the turtle move beyond the display edges. Each command sends one event carrying the current position, heading, visibility, pen and palette. For example, `cs fs window` sends `clear`, two `pose` events from `cs`, then `fullscreen` and `window`. A subsequent stroke can start or end offscreen.
+
+`SETPENCOLOR`/`SETPC` and `SETBACKGROUND`/`SETBG` update the palette indices
+carried by every subsequent event, including strokes and `CLEARSCREEN`.
+Each run starts with pen 254 and background 255. A background input must
+be finite and between 0 and 254 before truncation. Pen inputs must be finite
+and greater than −1 but less than 65,536; truncation and the low byte match
+the C99 host (`setpc 256` selects 0). The host renders its palette and the
+mutable background slot. Color changes emit `pen` or `background` after
+updating the state; host rejection reports the command's authored location.
+
+`INT` truncates a numeric input toward zero after Logo's binary32 conversion.
+For example, `int -3.75` reports −3, and the numeric word `"1.99999999`
+rounds to binary32 2 before truncation. Results retain the floating-point
+range; INT does not narrow them to a signed 32-bit integer. Parenthesized
+calls such as `(int :value)` are supported, including in procedures.
 
 For a browser UI, use [the worker runner](../compiler/js-application.mjs). Serve the runner, its neighboring `js-application-worker.mjs`, and the generated application as local static modules. `runner.stop()` terminates an occupied worker and rejects the pending run with `AbortError`. A subsequent run gets a fresh worker. The event envelope provides `type` and `value`.
 
@@ -70,10 +85,10 @@ combines these reporters with dynamic variables, nesting and structural equality
 
 The JavaScript profile allows 64 list levels and 65,535 elements per result,
 counting a nested list’s contents each time it appears. A stored procedure
-can have eight explicit list calls waiting for inputs across its call chain.
-Crossing a limit reports the position of the constructor in the Logo source.
+can have eight parenthesized `INT` or list calls waiting for inputs across its call chain.
+Crossing a limit reports the position of the call in the Logo source.
 
-Programs using random numbers, `WRAP` or palette changes currently receive
+Programs using random numbers, `SETPOS`, `WRAP` or palette redefinition currently receive
 a compile-time error at the source position. Optional CrispLib support is
 reporter-specific: enabled `clceildiv` and `clbcddecode` emit self-contained
 JavaScript; other reporters retain their documented profile restrictions.

@@ -459,8 +459,13 @@ result. The candidates below remain decisions, not a bulk porting commitment.
 
 ### CL10.3 JavaScript Stars palette commands
 
+**Implemented:** aliases, per-run palette state, ordered events and defined
+range refusals, with Node/C99/interpreter and browser/package regressions.
+[Language-slice record](qualification/2026-12-13-language-slices.md).
+The next archive refusal is `SETPOS` at 7:5, scoped as CL10.5 below.
+
 **Prerequisite:** use the unchanged reviewed `samples/stars` source. The
-current first JS refusal is `SETBG` at 3:3; `FS`/`FULLSCREEN` and `WINDOW`
+baseline first JS refusal was `SETBG` at 3:3; `FS`/`FULLSCREEN` and `WINDOW`
 already have implementation and event-order tests.
 **Deliver:** implement `SETBG`/`SETBACKGROUND` and `SETPC`/`SETPENCOLOR` with
 the existing palette contract. **Done when** Node and browser generated
@@ -472,8 +477,13 @@ alone is not a claim that the complete Stars program executes as JavaScript.
 
 ### CL10.4 JavaScript startup integer reporter
 
+**Implemented:** binary32 `INT`, numeric-word conversion and authored errors,
+including parenthesized calls and the shared eight-call staging limit.
+[Language-slice record](qualification/2026-12-13-language-slices.md).
+The next archive refusal is `ABS` at 6:31, scoped as CL10.6 below.
+
 **Prerequisite:** preserve the reviewed `startup` source and reduce its
-current first JS refusal, `INT` at 6:25, to a focused fixture.
+baseline first JS refusal, `INT` at 6:25, to a focused fixture.
 **Deliver:** implement the required integer reporter with the interpreter's
 binary32/truncation and diagnostic behavior. **Done when** positive,
 negative, fractional, boundary and invalid-input cases agree with the
@@ -484,8 +494,13 @@ one reporter admits the entire startup file.
 
 ### CL11.11 C99 archived path trimming helper
 
+**Implemented:** word `LAST`, `BUTLAST` and `BL` compile the unchanged
+`pfs.trim` helper. Lists receive an explicit positioned profile refusal.
+[Language-slice record](qualification/2026-12-13-language-slices.md).
+The full server next refuses `MEMBER` at 43:23, scoped as CL11.12 below.
+
 **Prerequisite:** extract the unchanged `pfs.trim` helper from reviewed
-`pfs`; its current first refusal is `LAST` at 30:17.
+`pfs`; its baseline first refusal was `LAST` at 30:17.
 **Deliver:** implement the `LAST`/`BUTLAST` word operations used by that
 helper, with explicit behavior and refusals for other input forms.
 **Done when** the native interpreter and generated C99 executable agree for
@@ -494,6 +509,39 @@ source diagnostics and input effects. Rerun all eleven reviewed sources and
 record the next full-server failure. Filesystems, HTTP and the whole server
 are outside this helper slice; list-valued support needs its own contract
 if the selected implementation does not admit it.
+
+### CL10.5 JavaScript Stars absolute position
+
+**Prerequisite:** CL10.3 and the unchanged Stars source now reaching
+`SETPOS` at 7:5. **Deliver:** a focused absolute-position slice using the
+existing C99 coordinate-list contract. **Done when** Node and browser
+modules match C99/interpreter coordinates and event order with pen up/down,
+extra coordinate items, invalid or short lists, nonfinite/out-of-bounds
+coordinates, one-time input effects and source errors. Re-run the archive
+audit to identify the next refusal. Seeded randomness and wrapping remain
+separate slices; admitting `SETPOS` alone does not qualify full Stars.
+
+### CL10.6 JavaScript startup magnitude reporter
+
+**Prerequisite:** CL10.4 and unchanged startup now reaching `ABS` at 6:31.
+**Deliver:** magnitude reporting with the existing numeric conversion and
+binary32 contract. **Done when** positive/negative/fractional values, signed
+zero, boundary numeric words, arithmetic-produced infinities/NaN, invalid
+inputs, parenthesized staging and input effects agree with interpreter/C99
+in Node and the packaged browser route. Re-run the corpus audit before
+opening the next reporter slice; trigonometry is not part of this task.
+
+### CL11.12 C99 archived parent-path helper
+
+**Prerequisite:** CL11.11 and full `pfs` now reaching `MEMBER` at 43:23.
+**Deliver:** the word-suffix operation required by the unchanged `pfs.parent`
+helper, preserving the distinction from boolean `MEMBER?`. **Done when**
+the helper agrees with the interpreter for `/`, `/a`, `/a/b`, trailing and
+repeated separators, empty words and no-match cases; retain word spelling,
+input order, owned result storage and authored diagnostics. Define explicit
+refusals for other input forms. Re-run all eleven reviewed sources and
+record the next refusal. HTTP/filesystem behavior and general list `MEMBER`
+remain outside this helper slice.
 
 ### CL12.11 Conditional compact profile extension
 
@@ -512,10 +560,11 @@ EM route requires a measured deficiency in the existing C89 route.
 
 ### Remaining reviewed-source coverage
 
-The source-built compiler at `6661c05` was audited on 13 December with
+The source-built compiler with CL10.3, CL10.4 and CL11.11 was audited on 13 December with
 `python3 scripts/audit_compiler_examples.py --target c99` and `--target js`.
 The denominator is the eleven unchanged members of the admitted source ZIP.
 This is compile admission, not execution of every admitted program.
+[Exact audit JSON and validation](qualification/2026-12-13-language-slices.md).
 
 | Source | C99 admission / first refusal | JavaScript admission / first refusal |
 | --- | --- | --- |
@@ -523,12 +572,12 @@ This is compile admission, not execution of every admitted program.
 | `demos/sound` | `PLAYING?`, 39:6 | Same |
 | `games/parcel` | Admitted | Admitted |
 | `network/ping` | `FOREACH`, 6:3 | Same |
-| `pfs` | `LAST`, 30:17 — CL11.11 | Same frontend refusal |
+| `pfs` | `MEMBER`, 43:23 — CL11.12 | Same frontend refusal; word `LAST`/`BUTLAST` remain C99-only |
 | `samples/hello` | Admitted | Admitted |
 | `samples/square` | Admitted | Admitted |
-| `samples/stars` | Admitted | `SETBG`, 3:3 — CL10.3 |
+| `samples/stars` | Admitted | `SETPOS`, 7:5 — CL10.5 |
 | `samples/webturtle` | Parenthesized `http.element`, 17:7 | Same |
-| `startup` | Admitted | `INT`, 6:25 — CL10.4 |
+| `startup` | Admitted | `ABS`, 6:31 — CL10.6 |
 | `tools/migrate` | `DIR?`, 12:10 | Same |
 
 Thus C99 admits 5/11 and JavaScript 3/11 in this selected corpus. Preserve
