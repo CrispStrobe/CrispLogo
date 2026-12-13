@@ -5,8 +5,8 @@ current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
-This queue was reconciled on **13 December 2026**, through #94 and the
-CL10.5 implementation below. Each linked
+This queue was reconciled on **13 December 2026**, through #95 and the
+CL10.5 hosted qualification. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
 a supplier dependency or hardware work; its description says which.
@@ -25,13 +25,13 @@ a supplier dependency or hardware work; its description says which.
   retained. Apple Silicon is still queued under CL11.2.
   [Dated CI snapshot](docs/COMPILER-TARGETS.md#qualification-snapshot-on-13-december-2026)
 - **Existing browser work:** static JavaScript export, `FS`/`FULLSCREEN`,
-  `WINDOW`, palette commands, `INT`, `ABS` and the compiled live terminal are
+  `WINDOW`, palette commands, `INT`, `ABS`, `SETPOS` and the compiled live terminal are
   implemented. Current compiler/application checks passed Chromium,
   Firefox and WebKit; package manifests and original receipts are retained
   (CL11.7). [Browser evidence](docs/qualification/2026-12-13-language-slices.md#browser-and-packaged-compiler-checks).
   [ABS qualification](docs/qualification/2026-12-13-js-abs.md) records its
-  separate compiler/package and browser replay. `SETPOS` hosted acceptance
-  is tracked in CL10.5 below.
+  separate compiler/package and browser replay. [SETPOS qualification](docs/qualification/2026-12-13-js-setpos.md)
+  retains its current three-engine results and explicit relocated-package checks.
   The CrispLLVM-specific browser/live-input tasks below have separate criteria.
 - **Existing product slices:** Linux SDL, the interpreted Linux Parcel
   package and native MCS-51 emission have landed. Follow-ups qualify new
@@ -73,15 +73,11 @@ a supplier dependency or hardware work; its description says which.
 
 ## 3. Implement the next measured language slices
 
-JavaScript palette commands, `INT` and `ABS`, and rich-C99 word `LAST`/`BUTLAST`,
+JavaScript palette commands, `INT`, `ABS` and `SETPOS`, and rich-C99 word `LAST`/`BUTLAST`,
 are implemented with interpreter/C99 parity regressions. See
 [the language-slice record](docs/qualification/2026-12-13-language-slices.md)
-and [HISTORY.md](HISTORY.md) for CL10.3, CL10.4, CL10.6 and CL11.11.
+and [HISTORY.md](HISTORY.md) for CL10.3–6 and CL11.11.
 
-- [ ] **[CL10.5 · JavaScript Stars absolute position](docs/COMPILER-TARGETS.md#cl105-javascript-stars-absolute-position).**
-  Implementation and native C99/interpreter comparisons are in place.
-  Complete hosted three-browser and relocated-package replay and preserve
-  the reports before closing this task.
 - [ ] **[CL10.7 · JavaScript Stars random numbers](docs/COMPILER-TARGETS.md#cl107-javascript-stars-random-numbers).**
   The new first Stars refusal is `RANDOM` at 7:19. Match the existing
   seeded generator, range/conversion rules and host entropy behavior;

@@ -1,0 +1,137 @@
+{
+  "schema": "crisplogo-js-setpos-hosted-provenance-v1",
+  "source": {
+    "revision": "5892cb67ff224c23a1db262a82cd54f2585252c4",
+    "tree": "278846d766facba3479bf52951488f576901528c"
+  },
+  "runId": 49151795902,
+  "runUrl": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49151795902",
+  "artifact": {
+    "id": 16692212617,
+    "name": "pico-logo-browser-5892cb67ff224c23a1db262a82cd54f2585252c4",
+    "bytes": 497068,
+    "sha256": "4144f352bf7e589f164cfb04b563b2534a4c1e969c2a2501ce7bb1eb4dafda26"
+  },
+  "originalFiles": [
+    {
+      "path": "compiler-chromium.json",
+      "member": "dist/browser-evidence/compiler-chromium.json",
+      "bytes": 1341,
+      "sha256": "09dc65a62be660baf69431710e657cf75be37b48a006d7f48471e85784e56e44"
+    },
+    {
+      "path": "javascript-chromium.json",
+      "member": "dist/browser-evidence/javascript-chromium.json",
+      "bytes": 14411,
+      "sha256": "ffc1f909ac9f16d97b9a2aca1aa5a30094b158298b84bbf888a20c88bb3934cc"
+    },
+    {
+      "path": "compiled-chromium.json",
+      "member": "dist/browser-evidence/compiled-chromium.json",
+      "bytes": 9481,
+      "sha256": "628243424034639199339b0dac4b511aa94435a858e520e1c070c53422a09de3"
+    },
+    {
+      "path": "compiler-firefox.json",
+      "member": "dist/browser-evidence/compiler-firefox.json",
+      "bytes": 1332,
+      "sha256": "1a7ad343556abf2116135892ba5ae8ddd4d0172c9c62d2503c936f3f1a3ca642"
+    },
+    {
+      "path": "javascript-firefox.json",
+      "member": "dist/browser-evidence/javascript-firefox.json",
+      "bytes": 14402,
+      "sha256": "5fa9cbe33e8fd3e511dbd5337cd0cc7dba98dd8a56b32fe69933a9f3349d6a82"
+    },
+    {
+      "path": "compiled-firefox.json",
+      "member": "dist/browser-evidence/compiled-firefox.json",
+      "bytes": 9472,
+      "sha256": "7d581317595bf5698d180642f7a5ceb27357ba49005b9d0e487e17fe524588ca"
+    },
+    {
+      "path": "compiler-webkit.json",
+      "member": "dist/browser-evidence/compiler-webkit.json",
+      "bytes": 1330,
+      "sha256": "8f3810c1257603d067159184be8f072d82de209c9a5cac969334d219368c24ba"
+    },
+    {
+      "path": "javascript-webkit.json",
+      "member": "dist/browser-evidence/javascript-webkit.json",
+      "bytes": 14400,
+      "sha256": "20b0b1b7595e1eddce2dedcb05af2f4053114f6cbbbf2688175e5301f476a60d"
+    },
+    {
+      "path": "compiled-webkit.json",
+      "member": "dist/browser-evidence/compiled-webkit.json",
+      "bytes": 9470,
+      "sha256": "7a1f545e758d272aeae934126f2d06143f8d64ef04e99ccdac0e45b3a2825e39"
+    },
+    {
+      "path": "compiler-package-manifest.json",
+      "member": "manifest.json",
+      "bytes": 3227,
+      "sha256": "ea5da8e44afb1538e9f590251aaa8073c94d19406fe86ecd692521908fa10121",
+      "package": "dist/logoc-browser.tar.gz"
+    },
+    {
+      "path": "compiler-build.json",
+      "member": "compiler/build.json",
+      "bytes": 1030,
+      "sha256": "289ae5b1d6f0083ab6948152f708842ca0d6d76a12a63724c333b0b7fc1fd35c",
+      "package": "dist/logoc-browser.tar.gz"
+    },
+    {
+      "path": "runtime-package-manifest.json",
+      "member": "manifest.json",
+      "bytes": 4266,
+      "sha256": "e733f1a9f08f567e152cd4b628a31abd6dfecd215ca42ea70195ada6e9772c80",
+      "package": "dist/pico-logo-browser.tar.gz"
+    },
+    {
+      "path": "runtime-build.json",
+      "member": "runtime/build.json",
+      "bytes": 18257,
+      "sha256": "56a48b9f125ef70db734364c954d107ed2b31ff5bb55805dd0d4f1ea63ee5c02",
+      "package": "dist/pico-logo-browser.tar.gz"
+    }
+  ],
+  "packages": [
+    {
+      "path": "dist/logoc-browser.tar.gz",
+      "bytes": 234304,
+      "sha256": "205465bccfd5f088c006804d7ea85a0b11fc9310a776c435c1eb165dad4e0c06",
+      "files": 16,
+      "inventoryVerified": true
+    },
+    {
+      "path": "dist/pico-logo-browser.tar.gz",
+      "bytes": 178448,
+      "sha256": "fbb551567707526a49904e04dd073c6d3fc769a3c13df41046b597484405ba9d",
+      "files": 23,
+      "inventoryVerified": true
+    }
+  ],
+  "inspection": {
+    "threeBrowserSetposCompilerHashesAgree": true,
+    "threeBrowserAllApplicationHashesAgree": true,
+    "setposFullEventsIdenticalAcrossEngines": true,
+    "setposIndependentlySpecifiedEndpointsMatch": true,
+    "threeSetposDiagnosticsMatch": true,
+    "absRegressionMatches": true,
+    "sameModuleSetposReplaysPerEngine": 2,
+    "nativeGeneratedSetposHashes": {
+      "stars-setpos.lgo": "ef8f219e826c49761fde753e42222fe0d6ad31aedc7ce4bd95d1569c9f7f3947",
+      "setpos.lgo": "1b6a4ce77954c713ea79a01c3e462c1298e4642a5b862e9fe34d07f1fc333b9f"
+    },
+    "nativeCompilerSha256": "97bbb3fde643797d28045f06257d40eeccdcd425943d0cd4f67d9c084be57025",
+    "setposEventsPerEngine": 15,
+    "engines": {
+      "chromium": "151.0.7922.34",
+      "firefox": "153.0",
+      "webkit": "26.5"
+    },
+    "artifactAndPackageInventoriesVerified": true,
+    "originalReceiptsPreservedByteForByte": true
+  }
+}

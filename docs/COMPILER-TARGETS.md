@@ -520,13 +520,15 @@ if the selected implementation does not admit it.
 
 ### CL10.5 JavaScript Stars absolute position
 
-**Implemented, hosted acceptance pending:** the JavaScript emitter admits
-`SETPOS`; Node regression coverage compares full C99 events and independently
-rasterized interpreter pixels. List conversion, errors, one-time effects
-and host rejection are covered by the focused tests. The browser compiler,
-application and relocated-package checks must pass before this task closes.
+**Completed:** [PR #95](https://github.com/CrispStrobe/CrispLogo/pull/95)
+adds `SETPOS` with full C99 event and independently rasterized interpreter
+comparisons. List conversion, errors, one-time effects and host rejection
+are covered by the focused tests. Chromium, Firefox and WebKit compiler and
+application checks passed; the extracted compiler package passed the same
+explicit SETPOS/ABS replay and diagnostics. Original reports, source/package
+identities and hashes are retained in the qualification record.
 The next unchanged Stars refusal is `RANDOM` at 7:19, scoped as CL10.7.
-[Local validation and acceptance status](qualification/2026-12-13-js-setpos.md).
+[Local and hosted qualification](qualification/2026-12-13-js-setpos.md).
 
 **Prerequisite:** CL10.3 and the unchanged Stars source now reaching
 `SETPOS` at 7:5. **Deliver:** a focused absolute-position slice using the

@@ -1,0 +1,78 @@
+{
+  "observedAt": "2026-12-13 19:28:46 UTC",
+  "kind": "Derived GitHub workflow-status snapshot after merging the qualified JavaScript slice; queued jobs are not successful executions.",
+  "sourceRevision": "5892cb67ff224c23a1db262a82cd54f2585252c4",
+  "mergeRevision": "bfab37492bbf57ed558b101dbf03907702660bc8",
+  "runs": [
+    {
+      "id": 49151795961,
+      "name": "ACK and CrispLLVM compatibility",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49151795961"
+    },
+    {
+      "id": 49151796031,
+      "name": "CI",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49151796031"
+    },
+    {
+      "id": 49151795903,
+      "name": "Native desktop compiler",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49151795903"
+    },
+    {
+      "id": 49151796285,
+      "name": "Standalone browser qualification",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49151796285"
+    },
+    {
+      "id": 49151795972,
+      "name": "CrispLib GCD",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49151795972"
+    },
+    {
+      "id": 49151796249,
+      "name": "CI",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49151796249"
+    },
+    {
+      "id": 49151795949,
+      "name": "CrispLib hexadecimal encoder",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49151795949"
+    },
+    {
+      "id": 49151795927,
+      "name": "CrispLib population count",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49151795927"
+    },
+    {
+      "id": 49151795902,
+      "name": "Standalone browser qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49151795902"
+    },
+    {
+      "id": 49151795963,
+      "name": "CrispLib calendar",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49151795963"
+    }
+  ]
+}

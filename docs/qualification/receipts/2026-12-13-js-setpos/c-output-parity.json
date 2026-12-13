@@ -1,0 +1,341 @@
+{
+  "scope": "Local Linux x86-64 comparison of C89 and C99 compilation for all eleven original reviewed archive sources; this is emitted-output parity, not a new ACK/CrispLLVM execution or hosted qualification.",
+  "executedAtUtc": "2026-12-13T19:27:18+00:00",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0"
+  },
+  "compilers": {
+    "baseline": {
+      "path": "build-host/logoc-before-setpos",
+      "sha256": "3a9599d2f3e3baa43d936c918dfbd0f18ce68cf94299cf40ac11634d60aae4aa",
+      "sourceCommit": "ee3bc4dc596e87733a73a54d1d0f445f00b775ff",
+      "sourceTree": "cd0a4b86fcf85f71a7e4351f8346f34a4ebb4ba9",
+      "compilerSourceTree": "442e2ffd3f6b531e0c13fe2ef6fad16a7230fdcb"
+    },
+    "current": {
+      "path": "build-host/logoc",
+      "sha256": "97bbb3fde643797d28045f06257d40eeccdcd425943d0cd4f67d9c084be57025",
+      "sourceCommit": "5892cb67ff224c23a1db262a82cd54f2585252c4",
+      "sourceTree": "278846d766facba3479bf52951488f576901528c",
+      "compilerSourceTree": "6bbd2d190490204812fe3ed0dc0a04955dd70eef"
+    }
+  },
+  "buildProvenance": "The ABS-baseline binary was preserved before SETPOS source edits. The current binary was built before committing; its SHA-256 and changed production-source hashes match local-validation.json, and compiler/ matches the recorded current source commit.",
+  "archive": {
+    "path": "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip",
+    "sha256": "00b2899c94de48cd295b294b287e5a8d55510a7fe7ba0bbd2d1608a5011fe130",
+    "sourceCount": 11,
+    "sourceHashesVerifiedAgainst": "scripts/package_device_image.py FILES"
+  },
+  "method": {
+    "arguments": [
+      "--target",
+      "PROFILE",
+      "SOURCE",
+      "-o",
+      "generated.c"
+    ],
+    "sameWorkingDirectory": true,
+    "sameAuthoredSourcePaths": true,
+    "sameOutputPath": true,
+    "outputRemovedBetweenCompilers": true,
+    "comparedExactly": [
+      "return code",
+      "stdout bytes",
+      "stderr bytes",
+      "generated C bytes or absence"
+    ]
+  },
+  "summary": {
+    "combinations": 22,
+    "identical": 22,
+    "profiles": {
+      "c89": {
+        "combinations": 11,
+        "admitted": 0,
+        "refused": 11
+      },
+      "c99": {
+        "combinations": 11,
+        "admitted": 5,
+        "refused": 6
+      }
+    }
+  },
+  "results": [
+    {
+      "profile": "c89",
+      "source": "demos/graphics",
+      "sourceSha256": "70e0b9681a642895fcc12fd6fac495e065c1ab34d3a43dff361bed911875635b",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c99",
+      "source": "demos/graphics",
+      "sourceSha256": "70e0b9681a642895fcc12fd6fac495e065c1ab34d3a43dff361bed911875635b",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c89",
+      "source": "demos/sound",
+      "sourceSha256": "4aa8f6784b8cc71ac3589b8c13a3aafdb2d27f07cc79956faefe6adb4f0f9c4c",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c99",
+      "source": "demos/sound",
+      "sourceSha256": "4aa8f6784b8cc71ac3589b8c13a3aafdb2d27f07cc79956faefe6adb4f0f9c4c",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c89",
+      "source": "games/parcel",
+      "sourceSha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "games/parcel:6:22: a literal list is outside the compact C89 profile\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c99",
+      "source": "games/parcel",
+      "sourceSha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "identical": true,
+      "returnCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "generatedC": {
+        "bytes": 53756,
+        "sha256": "b8ebf523cab662755f39c2a1bf427ab9df536ce022cc53d2ea178e7cee7f4893"
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "network/ping",
+      "sourceSha256": "b79a8ec615b73895335dc59140e79c622d3fa72ad4b1a3232f37ed518b2099ac",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c99",
+      "source": "network/ping",
+      "sourceSha256": "b79a8ec615b73895335dc59140e79c622d3fa72ad4b1a3232f37ed518b2099ac",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c89",
+      "source": "pfs",
+      "sourceSha256": "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c99",
+      "source": "pfs",
+      "sourceSha256": "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c89",
+      "source": "samples/hello",
+      "sourceSha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "samples/hello:3:7: a literal list is outside the compact C89 profile\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c99",
+      "source": "samples/hello",
+      "sourceSha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+      "identical": true,
+      "returnCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "generatedC": {
+        "bytes": 40583,
+        "sha256": "1c59afad150c9ef101f3009613f46424d507a7ba46633798e232f3e99e6e488a"
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "samples/square",
+      "sourceSha256": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "samples/square:2:1: clearscreen is outside the compact C89 profile\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c99",
+      "source": "samples/square",
+      "sourceSha256": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79",
+      "identical": true,
+      "returnCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "generatedC": {
+        "bytes": 41275,
+        "sha256": "8ca1a902c8ae4000e87edfd2581caf5190cd4ad1fab9952144a8c6a791db23ff"
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "samples/stars",
+      "sourceSha256": "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "samples/stars:2:3: cs is outside the compact C89 profile\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c99",
+      "source": "samples/stars",
+      "sourceSha256": "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e",
+      "identical": true,
+      "returnCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "generatedC": {
+        "bytes": 46321,
+        "sha256": "7d5e5c199f4ad59550537c8e99e4848256c4850e074ecbb1386da54efb44f2f6"
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "samples/webturtle",
+      "sourceSha256": "7216f22eab05a89e4bffc4c8d73c8cbde36c2835cd9c4ee43a08158fef1ca5c5",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c99",
+      "source": "samples/webturtle",
+      "sourceSha256": "7216f22eab05a89e4bffc4c8d73c8cbde36c2835cd9c4ee43a08158fef1ca5c5",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c89",
+      "source": "startup",
+      "sourceSha256": "97019a7bcac0f2d469ce3223b5c9de85443573639693ce3bf695a7bb54f344ff",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "startup:6:25: int is outside the compact C89 profile\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c99",
+      "source": "startup",
+      "sourceSha256": "97019a7bcac0f2d469ce3223b5c9de85443573639693ce3bf695a7bb54f344ff",
+      "identical": true,
+      "returnCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "generatedC": {
+        "bytes": 65735,
+        "sha256": "bd374907bcb1ac7eb4ecccda6ddfbc191e3b4b3746b549f9723378e9649fac57"
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "tools/migrate",
+      "sourceSha256": "68529da0a9f06d10e8552514d70e0b5dface5d00b2057e9844a80fdbd4d84ea4",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+      "generatedC": null
+    },
+    {
+      "profile": "c99",
+      "source": "tools/migrate",
+      "sourceSha256": "68529da0a9f06d10e8552514d70e0b5dface5d00b2057e9844a80fdbd4d84ea4",
+      "identical": true,
+      "returnCode": 1,
+      "stdout": "",
+      "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+      "generatedC": null
+    }
+  ],
+  "compactFixtures": {
+    "scope": "Separate from the unchanged 22 archive combinations: successful compact C89 emissions for the existing console and runtime-range-failure fixtures. Emission only; no new execution claim.",
+    "method": "Same compilers and exact comparison method as the archive audit, including unchanged authored source paths and generated.c output path.",
+    "summary": {
+      "combinations": 2,
+      "admitted": 2,
+      "identical": 2
+    },
+    "results": [
+      {
+        "profile": "c89",
+        "source": "tests/fixtures/compiler/compact-console.lgo",
+        "sourceSha256": "44da86426cfd40d289083c6dcc087c7a9bd8e01771a443e0de981694eb0931c6",
+        "identical": true,
+        "returnCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "generatedC": {
+          "bytes": 15133,
+          "sha256": "bf40c868c1399a42fb57b23fb8080b12a6271f159f9f64d4cf9567289149b723"
+        }
+      },
+      {
+        "profile": "c89",
+        "source": "tests/fixtures/compiler/compact-range-failure.lgo",
+        "sourceSha256": "911b82caef7856e985474e30189be3a1352697e3bbd007a4a77dad88e302db0e",
+        "identical": true,
+        "returnCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "generatedC": {
+          "bytes": 11732,
+          "sha256": "0ce0c05134cfc10b40dc88626c5c500e7102cf91f47e48c33bec7f28c5d858bf"
+        }
+      }
+    ]
+  }
+}

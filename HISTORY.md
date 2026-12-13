@@ -40,6 +40,18 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 
 ## 13 December 2026
 
+- **JavaScript absolute position (CL10.5).** Merged
+  [PR #95](https://github.com/CrispStrobe/CrispLogo/pull/95) at `bfab374`.
+  `SETPOS` consumes the first two list coordinates with binary32 conversion,
+  preserves pen-up gaps and line/pose ordering, and reports authored errors.
+  Native checks passed 85 CTest targets, 52 JavaScript tests, 80 C99 tests
+  and 22 compact/MCS-51 tests. Chromium, Firefox and WebKit agreed on all
+  15 SETPOS events, three located failures and repeated module execution.
+  Both worker suites passed 12/12, including the extracted compiler package
+  and the ABS follow-up. Original reports and package/source hashes are
+  retained. The next Stars refusal is `RANDOM` at 7:19; whole-program
+  admission remains 3/11 JavaScript and 5/11 C99.
+  [Qualification and remaining scope](docs/qualification/2026-12-13-js-setpos.md)
 - **JavaScript magnitude reporter (CL10.6).** Reviewed and merged
   [PR #94](https://github.com/CrispStrobe/CrispLogo/pull/94) at `3a9aec9`.
   `ABS` matches binary32 conversion and signed-zero behavior, including

@@ -1,0 +1,668 @@
+{
+  "engine": "webkit",
+  "version": "26.5",
+  "policy": "default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'",
+  "moduleSHA256": {
+    "hello": "74832496330cd4ed48b6f3d787342dc0c1b36bedfe401bc070f30749f1170307",
+    "square": "74aee7faa206b148dd0366cf1cf4bdd6ab76091394e6ec32d378b309ea8aa6cf",
+    "parcel": "131493279b99d8604097eefa04f636e9acda1860e2c17d29b455891cae8d631c",
+    "semantics": "5586fd6868833054bc10f31703b65c3ccfd9f5ce138a76267b49f8fb9845d059",
+    "predicates": "78cd23e991bfde3cb60010a50f5daa82633e11cca76a4237d223bddac5834e9e",
+    "item": "fb90c9d2f54521320a66b0fa9848d274ddebda1061b247b9ea09625be5c3b022",
+    "computed-lists": "a20f6e8d8e71d40a048dcca0aa5e00bd6ff94e52eb6835d9648dfd874bb6de9e",
+    "item-failure": "80f723ed1d7d7f614133843b179d1522623cac932d0d2622ffc4972f3909b2e0",
+    "squares": "4232043213949563780a0168b0eeb26d96268812cbf2d4706abbe03fc69bf31d",
+    "fullscreen": "15b2ee4e2ae7e9835570def60cb5996513ae0a4605d29c3cbbce5e395880a2ad",
+    "window": "49dd695d184e4049f7c35731017788d85d0fa1c5d3f0ece3d145a112e75f39c7",
+    "palette": "b4e89768f84e8ada7dabb64747f90df83ddc9402529a487ba78a796be0fac17d",
+    "setpos": "1b6a4ce77954c713ea79a01c3e462c1298e4642a5b862e9fe34d07f1fc333b9f",
+    "startup-int": "000f82629e1bfa54485fd1a5e20103f92b20c0c523fe37478e418ecbd9c122de",
+    "int-failure": "202a1be9f79ffde9da33e20888e3bcd5e78cef25e6654f8a7131f40a78acc91b",
+    "startup-abs": "2311783a8335f802640d6665576f023a9dcd9d0967c40f18c656970d0463b6bb",
+    "abs-failure": "ae1ab7162f6b0c89cdc5e4f72bfedcc62041418c0ac386fe7f30fcc0d44c1b2f",
+    "background-failure": "6fc96dc4b6b5110a90b859466762297b512b994d72d0fb7c6cc040a16c6139e7",
+    "pen-failure": "a532df8d46a3498c42f6d98f8b6d4207bf60e5f3e4b27612f721cb9a20b49ec1",
+    "setpos-failure": "0bf01361cb4cd6b2af161d2b8ef961fb8e0b5efcdd305a04795cc5c3a67fda85",
+    "setpos-short-failure": "7880ccf825171f39a6d0d5a271e11be293a943eb1393c7629f6d0e6623051be9",
+    "setpos-bounds-failure": "ac4fecf5accf5101fa7e2c42f0757d52b3992cee31b9bee7fa1c33df8486bd79",
+    "failure": "b4b81e3a5da0df814d5a25c2453d804c20ec6aa510eac6ec771d686885ae6860",
+    "occupied": "56db9057851237a14fbfbf30481258164b5b4a69247d24da510c892d361c52cc"
+  },
+  "archivedExamples": {
+    "hello": "Hello from Pico Logo\n",
+    "square": "Square complete\n",
+    "squareSegments": 4,
+    "parcel": [
+      "balanced",
+      "eof",
+      "invalid",
+      "uneven"
+    ]
+  },
+  "predicates": "3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n",
+  "item": "2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n",
+  "itemDiagnostic": {
+    "file": "item-failure.lgo",
+    "line": 2,
+    "column": 9,
+    "message": "Too few items in [] in probe"
+  },
+  "computedLists": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n",
+  "startupInt": "3\n3\n-3\n0\n0\n7\n2\ntrue\ntrue\n0\n0\n3.75\n-2.25\n1\ninf\n-inf\nnan\n",
+  "startupAbs": "3\n3.75\n3.75\n0.5\n7.5\ntrue\ntrue\n0\n3.75\n-2.25\n6\ninf\ninf\nnan\n",
+  "paletteEvents": [
+    {
+      "kind": "clear",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "fullscreen",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "background",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 248
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 248
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 2,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 248
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 2,
+      "x2": 0,
+      "y2": 2,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 248
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 2,
+      "x2": 0,
+      "y2": 2,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 248
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 2,
+      "x2": 0,
+      "y2": 4,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 248
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 4,
+      "x2": 0,
+      "y2": 4,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 248
+    },
+    {
+      "kind": "background",
+      "x1": 0,
+      "y1": 4,
+      "x2": 0,
+      "y2": 4,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 4,
+      "x2": 0,
+      "y2": 4,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 4,
+      "x2": 0,
+      "y2": 6,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 6,
+      "x2": 0,
+      "y2": 6,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 6,
+      "x2": 0,
+      "y2": 6,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 6,
+      "x2": 0,
+      "y2": 8,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 8,
+      "x2": 0,
+      "y2": 8,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 8,
+      "x2": 0,
+      "y2": 8,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 250
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 8,
+      "x2": 0,
+      "y2": 10,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 10,
+      "x2": 0,
+      "y2": 10,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 10,
+      "x2": 0,
+      "y2": 10,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "clear",
+      "x1": 0,
+      "y1": 10,
+      "x2": 0,
+      "y2": 10,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 1,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 1,
+      "x2": 0,
+      "y2": 1,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    }
+  ],
+  "setposEvents": [
+    {
+      "kind": "clear",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "fullscreen",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "window",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "background",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 0
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "pose",
+      "x1": -12.5,
+      "y1": 9.25,
+      "x2": -12.5,
+      "y2": 9.25,
+      "heading": 0,
+      "pen_down": false,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "line",
+      "x1": -12.5,
+      "y1": 9.25,
+      "x2": 4.5,
+      "y2": -6.75,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "pose",
+      "x1": 4.5,
+      "y1": -6.75,
+      "x2": 4.5,
+      "y2": -6.75,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "line",
+      "x1": 4.5,
+      "y1": -6.75,
+      "x2": 8,
+      "y2": 2,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "pose",
+      "x1": 8,
+      "y1": 2,
+      "x2": 8,
+      "y2": 2,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "pose",
+      "x1": 7,
+      "y1": -2.5,
+      "x2": 7,
+      "y2": -2.5,
+      "heading": 0,
+      "pen_down": false,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "line",
+      "x1": 7,
+      "y1": -2.5,
+      "x2": 10.25,
+      "y2": 3.5,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "pose",
+      "x1": 10.25,
+      "y1": 3.5,
+      "x2": 10.25,
+      "y2": 3.5,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    }
+  ],
+  "languageFailures": {
+    "int": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "int-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "InT doesn't like [blue] as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "abs": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "abs-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "AbS doesn't like [blue] as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "background": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "background-failure.lgo",
+          "line": 2,
+          "column": 3,
+          "message": "SeTbG doesn't like 255 as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "pen": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "pen-failure.lgo",
+          "line": 2,
+          "column": 3,
+          "message": "SeTpC doesn't like 65536 as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "setpos": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "setpos-failure.lgo",
+          "line": 2,
+          "column": 3,
+          "message": "SeTpOs doesn't like [blue 2] as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "setpos-short": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "setpos-short-failure.lgo",
+          "line": 2,
+          "column": 3,
+          "message": "Too few items in [1] in probe"
+        }
+      ],
+      "events": []
+    },
+    "setpos-bounds": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "setpos-bounds-failure.lgo",
+          "line": 2,
+          "column": 3,
+          "message": "Turtle out of bounds in probe"
+        }
+      ],
+      "events": []
+    }
+  },
+  "console": "5\n90\n0\n-1\n120\n9\n3\ndone\n",
+  "diagnostic": {
+    "file": "failure.lgo",
+    "line": 2,
+    "column": 9,
+    "message": "Can't divide by zero"
+  },
+  "turtleEvents": 26,
+  "segments": 7,
+  "stopped": "AbortError",
+  "staleDeliveries": 3,
+  "sameModuleDrawingReplays": 2,
+  "sameModulePaletteReplays": 2,
+  "sameModuleSetposReplays": 2
+}

@@ -1,0 +1,209 @@
+{
+  "schema": "crisplogo-js-setpos-hosted-workflow-v1",
+  "kind": "Derived snapshot of successful hosted job metadata and inspected decoded logs",
+  "source": {
+    "revision": "5892cb67ff224c23a1db262a82cd54f2585252c4",
+    "tree": "278846d766facba3479bf52951488f576901528c"
+  },
+  "run": {
+    "id": 49151795902,
+    "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49151795902"
+  },
+  "job": {
+    "id": 151200127695,
+    "name": "Pinned WASM and real browser",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@v7",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 3,
+        "name": "Check out the ceiling-division provider and replay",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 4,
+        "name": "Check out the packed BCD provider and replay",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 5,
+        "name": "Check out the pinned build-only SDK",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "name": "Install the pinned toolchain",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 7,
+        "name": "Execute generated C99 applications as standalone Wasm in Node",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 8,
+        "name": "Build twice and compare runtime bytes",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 9,
+        "name": "Verify the native WASM API and worker ownership",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 10,
+        "name": "Verify and relocate the admitted package",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 11,
+        "name": "Install pinned browser test tools",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 12,
+        "name": "Compare the worker compiler with native logoc in Node and real browsers",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 13,
+        "name": "Edit Logo and replay its downloaded module in disconnected Chromium",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 14,
+        "name": "Check out the CrispLib integer square-root provider",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 15,
+        "name": "Run integer square root in WASI and the extracted interpreter packages",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 16,
+        "name": "Run the same compiled applications in all three browser engines",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 17,
+        "name": "Execute the extracted standalone harness in Chromium",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 18,
+        "name": "Check out the CRC-8/SMBUS provider and shared vectors",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 19,
+        "name": "Verify the CRC-8/SMBUS package in Chromium",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 20,
+        "name": "Preserve package and actual browser receipt",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 35,
+        "name": "Post Check out the CRC-8/SMBUS provider and shared vectors",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 36,
+        "name": "Post Check out the CrispLib integer square-root provider",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 37,
+        "name": "Post Check out the pinned build-only SDK",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 38,
+        "name": "Post Check out the packed BCD provider and replay",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 39,
+        "name": "Post Check out the ceiling-division provider and replay",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 40,
+        "name": "Post Run actions/checkout@v7",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 41,
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "workerCompilerTests": {
+    "nativeBuild": {
+      "passed": 12,
+      "failed": 0
+    },
+    "extractedRelocatedPackage": {
+      "passed": 12,
+      "failed": 0
+    },
+    "explicitSetposAndAbsFixture": true,
+    "explicitSetposAndAbsAuthoredErrors": true,
+    "originalLogExcerpt": "packaged-worker-tests.log",
+    "originalLogExcerptSha256": "fac4ac4cd7b07a645a67abc5276bfe7f2983f0b58ca83a20f7330c8bf9579985"
+  },
+  "compilerPackageVerifierTests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "threeEngineApplicationReplay": {
+    "setposWholeEventStreamComparedToGeneratedC99": true,
+    "setposIndependentEndpointsChecked": true,
+    "sameModuleSetposReplaysPerEngine": 2,
+    "setposAuthoredDiagnosticCases": 3,
+    "absRegressionPreserved": true
+  },
+  "scope": "Actual Linux Chromium/Firefox/WebKit compiler and application execution with the pinned Emscripten 4.0.23 compiler package. No native Safari/mobile or downstream consumer claim.",
+  "decodedJobLogSha256": "c739296981642094db4cd2230f4792ee4da44e8f7f421881a68926fe59b81cdc"
+}
