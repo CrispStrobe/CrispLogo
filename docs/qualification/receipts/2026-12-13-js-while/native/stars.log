@@ -1,0 +1,14 @@
+test_absolute_lines_palette_aliases_and_window_restore (__main__.StarsTests.test_absolute_lines_palette_aliases_and_window_restore) ... ok
+test_archived_definition_needs_explicit_invocation (__main__.StarsTests.test_archived_definition_needs_explicit_invocation) ... ok
+test_host_random_and_explicit_seed (__main__.StarsTests.test_host_random_and_explicit_seed) ... ok
+test_host_rejection_unwinds_and_restores_seeded_state (__main__.StarsTests.test_host_rejection_unwinds_and_restores_seeded_state) ... ok
+test_malformed_inputs_and_missing_device (__main__.StarsTests.test_malformed_inputs_and_missing_device) ... ok
+test_movement_after_wrap_without_a_viewport_reports_its_source_position (__main__.StarsTests.test_movement_after_wrap_without_a_viewport_reports_its_source_position) ... ok
+test_seeded_code_and_license_travel_together (__main__.StarsTests.test_seeded_code_and_license_travel_together) ... ok
+test_seeded_stars_match_interpreter_and_geometry (__main__.StarsTests.test_seeded_stars_match_interpreter_and_geometry) ... ok
+test_setpos_orders_dynamic_arguments_and_accepts_a_list_tail (__main__.StarsTests.test_setpos_orders_dynamic_arguments_and_accepts_a_list_tail) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.849s
+
+OK

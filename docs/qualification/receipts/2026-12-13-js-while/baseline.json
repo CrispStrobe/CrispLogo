@@ -1,0 +1,23 @@
+{
+  "compiler_sha256": "2f45db0e0a4e98164bf27cb7b770bb9566803972337459082d4e8aec0b0a397f",
+  "fixture_sha256": "3ebf7aac84cf3e160418d6b9980b7bef408823d52b84f9aa73c2e30bdd2b15a7",
+  "javascript_fixture": {
+    "status": 1,
+    "stdout": "",
+    "stderr": "/tmp/crisplogo-094d57d55424/tests/fixtures/compiler/startup-while.lgo:14:3: while is outside the JavaScript profile\n",
+    "output_created": false
+  },
+  "missing_root_result": {
+    "source": "to check\n  stop\nend\nto probe\n  while [check] [print \"unreachable]\nend\nprobe\n",
+    "interpreter": {
+      "status": 1,
+      "stdout": "",
+      "stderr": "program.lgo:7: while is not true or false in probe\n"
+    },
+    "baseline_c99": {
+      "status": 1,
+      "stdout": "",
+      "stderr": "program.lgo:5:10: check didn't output in probe\n"
+    }
+  }
+}

@@ -40,6 +40,23 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 
 ## 13 December 2026
 
+- **JavaScript WHILE loops (CL10.11) and predicate diagnostics (B128).**
+  [PR #100](https://github.com/CrispStrobe/CrispLogo/pull/100) adds literal
+  predicate reevaluation, Boolean validation, dynamic input effects,
+  inherited REPCOUNT, procedure returns and cancellation of empty bodies.
+  Both emitters now diagnose an absent direct predicate result at WHILE;
+  nested reporter inputs retain their required-output check. Local validation
+  passed 85 CTest targets, 81 JavaScript, 83 C99 and 22 compact tests, plus
+  all existing C99 turtle/Stars/startup/wrap suites. Chromium, Firefox and
+  Linux WebKit passed compiler identity and application replay; source-built
+  and relocated workers each passed 19/19, and package checks passed 6/6.
+  Eleven edited exports each ran twice offline with zero network requests.
+  The clean published-source package and original receipts are retained.
+  All 24 C89/C99 baseline comparisons are identical. Startup advances from
+  WHILE at 34:3 to BEFORE? at 35:8; admission remains 3/11 JavaScript and
+  5/11 C99. CL10.12 scopes word ordering, while full sorting helpers and
+  Stars wrapping remain open. Hosted workflow states are recorded separately.
+  [Qualification and boundaries](docs/qualification/2026-12-13-js-while.md)
 - **JavaScript remainder (CL10.10).**
   [PR #99](https://github.com/CrispStrobe/CrispLogo/pull/99) adds the
   interpreter/C99 finite binary32 `REMAINDER` contract, preserving signed
