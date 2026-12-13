@@ -1,0 +1,2 @@
+# Preserve original artifact bytes, including native Windows CRLF receipts.
+** -text

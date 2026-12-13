@@ -1,0 +1,327 @@
+{
+  "repository": "CrispStrobe/CrispLogo",
+  "workflow_run_id": 49141290499,
+  "source_sha": "f4782802a62a514b05e7a0f331fdecdd5d488439",
+  "artifacts": [
+    {
+      "artifact_id": 16688081706,
+      "artifact_name": "desktop-windows-x64-receipts",
+      "artifact_sha256": "0c0bad0546b5c788def6f423c6751477c3aea64949a2d5995be6cf81ff34b8a4",
+      "artifact_bytes": 9688,
+      "created_at": "2026-12-13T17:44:10Z",
+      "workflow_run_id": 49141290499,
+      "source_sha": "f4782802a62a514b05e7a0f331fdecdd5d488439",
+      "retained_files": [
+        {
+          "path": "windows-x64/driver/report.json",
+          "artifact_member": "driver/report.json",
+          "sha256": "65c266313dce2f24f83f98436c7a1bb04ce9fd5b36dd7f83c606257d69b892da",
+          "bytes": 4877
+        },
+        {
+          "path": "windows-x64/abi.json",
+          "artifact_member": "abi.json",
+          "sha256": "ecc19e10161a4a2554791931387ea153162584d90d87766733f75e2dd8702c98",
+          "bytes": 45875
+        },
+        {
+          "path": "windows-x64/native/manifest.json",
+          "artifact_member": "native/manifest.json",
+          "sha256": "3f1955ac0ab589ff478456395fa78f77d74cc33518dca1d9173f099622a9dff1",
+          "bytes": 1067
+        },
+        {
+          "path": "windows-x64/native/report.json",
+          "artifact_member": "native/report.json",
+          "sha256": "0631e318afbf9317ca0cf480a1af56d36e015d10585de21b2fec01b339e9d0dd",
+          "bytes": 5859
+        },
+        {
+          "path": "windows-x64/source.txt",
+          "artifact_member": "source.txt",
+          "sha256": "c5e188cd27c2788de97554c376ac3ed4143ec835e2d34ba7eda9fcf0a977972c",
+          "bytes": 41
+        },
+        {
+          "path": "windows-x64/transferred/manifest.json",
+          "artifact_member": "transferred/manifest.json",
+          "sha256": "8f0aa596751635789b95fa6e4a6f81693c69bc7c32cbc26ca545d91422e38d32",
+          "bytes": 1042
+        },
+        {
+          "path": "windows-x64/transferred/report.json",
+          "artifact_member": "transferred/report.json",
+          "sha256": "137f296c0fc77d08cf2788df7ad0211d6223a83ef14633331e943803bdae6d04",
+          "bytes": 5859
+        }
+      ]
+    },
+    {
+      "artifact_id": 16687961202,
+      "artifact_name": "desktop-linux-arm64-receipts",
+      "artifact_sha256": "5e0fe4b5f70c1da228b13a61f12141c3046170b89f9d7e6c64b04e9547710cab",
+      "artifact_bytes": 7172,
+      "created_at": "2026-12-13T17:40:42Z",
+      "workflow_run_id": 49141290499,
+      "source_sha": "f4782802a62a514b05e7a0f331fdecdd5d488439",
+      "retained_files": [
+        {
+          "path": "linux-arm64/abi.json",
+          "artifact_member": "abi.json",
+          "sha256": "7facba9571fe8546acb362e0ec1d3f6ccf3e106647f83023b07e1bcdfa5e6da0",
+          "bytes": 12912
+        },
+        {
+          "path": "linux-arm64/driver/report.json",
+          "artifact_member": "driver/report.json",
+          "sha256": "d48c6d0b717d4f7c390410aebeabffe5f7ed9e6caefaa56a088ab3c74467ac53",
+          "bytes": 4132
+        },
+        {
+          "path": "linux-arm64/native/manifest.json",
+          "artifact_member": "native/manifest.json",
+          "sha256": "d2737b2b65971863c66cf98310467870cdcc619d973fb477ff0f3d3f6cdde41a",
+          "bytes": 1042
+        },
+        {
+          "path": "linux-arm64/native/report.json",
+          "artifact_member": "native/report.json",
+          "sha256": "fd58729ce4c460a65d8ad3850d92b8683ce5784ec8fe9893a43fa0efc207d06e",
+          "bytes": 5558
+        },
+        {
+          "path": "linux-arm64/source.txt",
+          "artifact_member": "source.txt",
+          "sha256": "c5e188cd27c2788de97554c376ac3ed4143ec835e2d34ba7eda9fcf0a977972c",
+          "bytes": 41
+        },
+        {
+          "path": "linux-arm64/transferred/manifest.json",
+          "artifact_member": "transferred/manifest.json",
+          "sha256": "8f0aa596751635789b95fa6e4a6f81693c69bc7c32cbc26ca545d91422e38d32",
+          "bytes": 1042
+        },
+        {
+          "path": "linux-arm64/transferred/report.json",
+          "artifact_member": "transferred/report.json",
+          "sha256": "379e4943397f42198f07914aebe1fcb5ef8d3ebb694823c1b6032ecc6a9836f1",
+          "bytes": 5558
+        }
+      ]
+    },
+    {
+      "artifact_id": 16687891306,
+      "artifact_name": "desktop-windows-arm64-receipts",
+      "artifact_sha256": "8c5c22eeb5d3f7ee1b24a311189ddb802de0cfb158e2b098313f4957ee98b355",
+      "artifact_bytes": 9633,
+      "created_at": "2026-12-13T17:38:53Z",
+      "workflow_run_id": 49141290499,
+      "source_sha": "f4782802a62a514b05e7a0f331fdecdd5d488439",
+      "retained_files": [
+        {
+          "path": "windows-arm64/abi.json",
+          "artifact_member": "abi.json",
+          "sha256": "d7b0e7a6d6c495acf0bbecdf6285669aca4370e9385c95974cb64c513d1dcb55",
+          "bytes": 45754
+        },
+        {
+          "path": "windows-arm64/driver/report.json",
+          "artifact_member": "driver/report.json",
+          "sha256": "54f1378a3e1dd39f8fc89390dff7971f7cb6f674c73e2311343c00b52c656e2b",
+          "bytes": 4869
+        },
+        {
+          "path": "windows-arm64/native/manifest.json",
+          "artifact_member": "native/manifest.json",
+          "sha256": "cc8d666b81ea0c7b5f1beeab2d06bf43679f6e0b408890cff53b105ece0ada6f",
+          "bytes": 1067
+        },
+        {
+          "path": "windows-arm64/native/report.json",
+          "artifact_member": "native/report.json",
+          "sha256": "3dc36bfbc706ef56a13c4acd4b4600421e2a508e8eccaba9d06968ed3185d3d1",
+          "bytes": 5861
+        },
+        {
+          "path": "windows-arm64/source.txt",
+          "artifact_member": "source.txt",
+          "sha256": "c5e188cd27c2788de97554c376ac3ed4143ec835e2d34ba7eda9fcf0a977972c",
+          "bytes": 41
+        },
+        {
+          "path": "windows-arm64/transferred/manifest.json",
+          "artifact_member": "transferred/manifest.json",
+          "sha256": "8f0aa596751635789b95fa6e4a6f81693c69bc7c32cbc26ca545d91422e38d32",
+          "bytes": 1042
+        },
+        {
+          "path": "windows-arm64/transferred/report.json",
+          "artifact_member": "transferred/report.json",
+          "sha256": "9cff80a941d3d5de223b1cb8f1f393aaa2f2d26e001116c4aa6b895b2c84a287",
+          "bytes": 5861
+        }
+      ]
+    },
+    {
+      "artifact_id": 16687752154,
+      "artifact_name": "desktop-linux-receipts",
+      "artifact_sha256": "10e8526eef7bed4ad66a5d34d3a4d7ac5522597c4d0601d8e23c3561209bc715",
+      "artifact_bytes": 4088,
+      "created_at": "2026-12-13T17:35:51Z",
+      "workflow_run_id": 49141290499,
+      "source_sha": "f4782802a62a514b05e7a0f331fdecdd5d488439",
+      "retained_files": [
+        {
+          "path": "linux-x86_64/abi.json",
+          "artifact_member": "abi.json",
+          "sha256": "7cc3ce6d2ddf698d42a52cf3f6f592673570bfd511d2313268d0edc4aace731e",
+          "bytes": 7476
+        },
+        {
+          "path": "linux-x86_64/driver/report.json",
+          "artifact_member": "driver/report.json",
+          "sha256": "45591b4cab7f0d0d545b53487a7a59ea667539c4222ad8a418c1a7552792f916",
+          "bytes": 4131
+        },
+        {
+          "path": "linux-x86_64/applications/report.json",
+          "artifact_member": "applications/report.json",
+          "sha256": "fe5c745739e7ae15ad30a7f428472d71d64638729629a95018629881e613590e",
+          "bytes": 5558
+        },
+        {
+          "path": "linux-x86_64/source.txt",
+          "artifact_member": "source.txt",
+          "sha256": "c5e188cd27c2788de97554c376ac3ed4143ec835e2d34ba7eda9fcf0a977972c",
+          "bytes": 41
+        }
+      ]
+    },
+    {
+      "artifact_id": 16687079901,
+      "artifact_name": "desktop-generated-c99",
+      "artifact_sha256": "f3d804126a53b9a61755c657b76edc5ecd240b3a71bc47362ace5bcad2e8237c",
+      "artifact_bytes": 49077,
+      "created_at": "2026-12-13T17:35:49Z",
+      "workflow_run_id": 49141290499,
+      "source_sha": "f4782802a62a514b05e7a0f331fdecdd5d488439",
+      "retained_files": [
+        {
+          "path": "generated-c99/manifest.json",
+          "artifact_member": "manifest.json",
+          "sha256": "8f0aa596751635789b95fa6e4a6f81693c69bc7c32cbc26ca545d91422e38d32",
+          "bytes": 1042
+        }
+      ]
+    },
+    {
+      "artifact_id": 16688682924,
+      "artifact_name": "desktop-macos-x86_64-receipts",
+      "artifact_sha256": "43e2266f5ed5675931fc7be3901030c338e77ae63e442ab16eecb8deec570c82",
+      "artifact_bytes": 7278,
+      "created_at": "2026-12-13T17:59:38Z",
+      "workflow_run_id": 49141290499,
+      "source_sha": "f4782802a62a514b05e7a0f331fdecdd5d488439",
+      "retained_files": [
+        {
+          "path": "macos-x86_64/abi.json",
+          "artifact_member": "abi.json",
+          "sha256": "a33d3dae64b83f0d45ee2d99785f7f5533642f867ecf97beee222267dbf5d689",
+          "bytes": 7229
+        },
+        {
+          "path": "macos-x86_64/driver/report.json",
+          "artifact_member": "driver/report.json",
+          "sha256": "9a0f25a63cd3da15c02f4283b441ab4cad6fbf4ebe1aee062fc6dc770e7b8097",
+          "bytes": 4122
+        },
+        {
+          "path": "macos-x86_64/native/manifest.json",
+          "artifact_member": "native/manifest.json",
+          "sha256": "d8e857d5c53918000aabc8bbf949d5d1ed234f7ab3b824a84b899f59bb45e070",
+          "bytes": 1042
+        },
+        {
+          "path": "macos-x86_64/native/report.json",
+          "artifact_member": "native/report.json",
+          "sha256": "349a943c8e5aa16e523cb2a1979cbb32b33fe5641112de95a0d809daf98f8664",
+          "bytes": 5777
+        },
+        {
+          "path": "macos-x86_64/source.txt",
+          "artifact_member": "source.txt",
+          "sha256": "c5e188cd27c2788de97554c376ac3ed4143ec835e2d34ba7eda9fcf0a977972c",
+          "bytes": 41
+        },
+        {
+          "path": "macos-x86_64/transferred/manifest.json",
+          "artifact_member": "transferred/manifest.json",
+          "sha256": "8f0aa596751635789b95fa6e4a6f81693c69bc7c32cbc26ca545d91422e38d32",
+          "bytes": 1042
+        },
+        {
+          "path": "macos-x86_64/transferred/report.json",
+          "artifact_member": "transferred/report.json",
+          "sha256": "260ee554c47acff888afaf88756c260fcd77a52e4ba0c8d5cda8b1bada37dde2",
+          "bytes": 5777
+        }
+      ]
+    }
+  ],
+  "observed_jobs": [
+    {
+      "id": 151166596711,
+      "name": "Prepare and execute C99 on Linux x86-64",
+      "html_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290499/job/151166596711",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T17:35:31Z",
+      "completed_at": "2026-12-13T17:35:54Z"
+    },
+    {
+      "id": 151167046535,
+      "name": "Execute transferred C99 and native logoc on Apple Silicon",
+      "html_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290499/job/151167046535",
+      "status": "queued",
+      "conclusion": null,
+      "started_at": "2026-12-13T17:35:54Z",
+      "completed_at": null
+    },
+    {
+      "id": 151167046554,
+      "name": "Execute transferred C99 and native logoc on Windows x64",
+      "html_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290499/job/151167046554",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T17:43:46Z",
+      "completed_at": "2026-12-13T17:44:14Z"
+    },
+    {
+      "id": 151167046566,
+      "name": "Execute transferred C99 and native logoc on Intel macOS",
+      "html_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290499/job/151167046566",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T17:59:07Z",
+      "completed_at": "2026-12-13T17:59:41Z"
+    },
+    {
+      "id": 151167046603,
+      "name": "Execute transferred C99 and native logoc on Windows ARM64",
+      "html_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290499/job/151167046603",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T17:38:18Z",
+      "completed_at": "2026-12-13T17:39:00Z"
+    },
+    {
+      "id": 151167046607,
+      "name": "Execute transferred C99 and native logoc on Linux ARM64",
+      "html_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290499/job/151167046607",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T17:40:27Z",
+      "completed_at": "2026-12-13T17:40:44Z"
+    }
+  ]
+}

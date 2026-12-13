@@ -40,6 +40,16 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 
 ## 13 December 2026
 
+- **Hosted receipt closeout (CL11.7).** Inspected and retained the original
+  reports from #92's current-source ACK, CrispLLVM and browser runs. The
+  fixed two EM44/i386 and six EM22 cases passed with their ABI/startup/memory
+  controls; the verified CrispLLVM v0.6.1 package passed all 15 cases.
+  Chromium 151, Firefox 153 and WebKit 26.5 passed compiler/application
+  checks, including the new palette and `INT` exports, and Chromium passed
+  edited/downloaded offline replay. Original package manifests, build
+  receipts, report bytes and artifact hashes are now durable. These
+  Emscripten browser receipts leave CL11.8's CrispLLVM browser route open.
+  [Evidence and identities](docs/qualification/2026-12-13-language-slices.md)
 - **Measured compiler language slices (CL10.3, CL10.4, CL11.11).** Standalone
   JavaScript gained `SETBG`/`SETBACKGROUND`, `SETPC`/`SETPENCOLOR` and binary32
   `INT`, including parenthesized staging. Rich C99 gained word `LAST`,
@@ -48,7 +58,8 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
   real board-rasterizer pixels; browser/package checks include repeated runs
   and authored errors. The eleven-source audit retains 5/11 C99 and 3/11
   JavaScript admissions, with the next refusals now `MEMBER` (43:23),
-  `SETPOS` (7:5) and `ABS` (6:31). [Validation and boundaries](docs/qualification/2026-12-13-language-slices.md)
+  `SETPOS` (7:5) and `ABS` (6:31). [PR #92](https://github.com/CrispStrobe/CrispLogo/pull/92)
+  · [Validation and boundaries](docs/qualification/2026-12-13-language-slices.md)
   · [Follow-up tasks](PLAN.md#3-implement-the-next-measured-language-slices)
 - **Roadmap reconciliation.** The current queue now separates evidence closeout, current-source distribution, consumer/browser acceptance, optional-provider combinations, named corpus fixes and conditional target work. All six [native desktop jobs](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136162044) and the [main ACK/CrispLLVM jobs](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136615819) had passed at review time; original artifact inspection/archival remains open, alongside the queued current browser result. JavaScript fullscreen/window implementation is preserved as completed, with [event-order regressions](tests/test_js_export.mjs) and [browser checks](tests/javascript_browser_page.mjs). A fresh eleven-source audit admits 5 C99 and 3 JavaScript programs; the next scoped language slices are JS palette, C99 `pfs.trim` and JS `INT`. [Task definitions and dated status](docs/COMPILER-TARGETS.md#scoped-follow-up-tasks) · [Execution queue](PLAN.md)
 - **ACK and CrispLLVM compatibility (CL11–12).** A freshly built `logoc` passed compact C89 execution on a clean ACK `9314c716` build: two fixtures each on EM44 and Linux/i386 under QEMU, and six EM22 cases with ABI, startup and memory-boundary controls. The qualification now creates its measured object explicitly and recognizes current ACK's missing-startup rejection. Rich C99 applications passed all 15 required checks against the verified CrispLLVM v0.6.1 package, including Parcel input/EOF, turtle callbacks, runtime errors and cancellation/restart. The new CI workflow builds the current compiler and pins both suppliers. [PR #89](https://github.com/CrispStrobe/CrispLogo/pull/89) · [Execution record and receipts](docs/qualification/2026-12-13-toolchains.md) · [Supported profiles and remaining work](docs/TOOLCHAIN-COMPATIBILITY.md)

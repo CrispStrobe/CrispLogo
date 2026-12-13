@@ -22,13 +22,15 @@ CrispLLVM consumer, or every target supported by either compiler.
 
 | Evidence | Observed state | Remaining task |
 | --- | --- | --- |
-| Native desktop [run 49136162044](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136162044), source `4097e0f3ba66d60b505e60ef51eb8d780523593d` | All six Linux, macOS and Windows x64/ARM64 jobs passed, including Windows ARM64 compiler regeneration and execution. | CL11.2: inspect and preserve the original receipt contents; execution is already successful. |
-| ACK [job 151151731381](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136615819/job/151151731381), source `f2086f93002bcf1f669649d160263df25e25b5d5` | Source build, EM22/EM44/i386 replay and artifact upload passed. | CL11.7: verify and archive the hosted artifact. |
-| CrispLLVM [job 151151731643](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136615819/job/151151731643), same source | Package verification, required-program replay and artifact upload passed; the local 15-case result is also complete. | CL11.7: verify and archive the hosted artifact. |
-| Browser [run 49136615765](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136615765), same source | Queued at this review. A PR browser job without the required opt-in label is intentionally skipped. | CL11.7: collect current-source package and three-engine evidence. This existing workflow does not close the new CrispLLVM browser task. |
+| Native desktop [run 49141290499](https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290499), source `f4782802a62a514b05e7a0f331fdecdd5d488439` | Five native receipt sets are inspected and retained; Apple Silicon is still queued. | CL11.2: retain and inspect the final Apple Silicon set. |
+| ACK [job 151166596867](https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290483/job/151166596867), merge source `fb2802691d3e584ca6ce010cd14de33806de09f4` | Both EM44/i386 fixtures and all six EM22 cases passed, with ABI/startup/memory controls. Original reports and artifact identities are retained. | CL11.7 complete for the stated compact profile. |
+| CrispLLVM [job 151173658866](https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290483/job/151173658866), same merge source | All 15 required cases passed with the pinned v0.6.1 package and verified manifest. The original report is retained. | CL11.7 complete; rendered browser acceptance remains CL11.8. |
+| Browser [run 49141291728](https://github.com/CrispStrobe/CrispLogo/actions/runs/49141291728), source `f4782802a62a514b05e7a0f331fdecdd5d488439` | Package verification/relocation, three-engine compiler and application checks, and Chromium edited/downloaded exports passed. Original reports and package manifests are retained. | CL11.7 complete; this Emscripten workflow does not close CL11.8. |
 
-These are observations of the linked code revisions, not a promise about a
-later run. Recheck the jobs and artifact expiry before starting closeout.
+These are observations of the linked code revisions. The PR merge source
+and source head have the same tree. The [durable evidence index](qualification/2026-12-13-language-slices.md)
+records original report hashes and artifact identities; later source,
+supplier or package changes need their own qualification.
 
 ## Starting point and order
 
@@ -296,9 +298,15 @@ must not be treated as interchangeable.
 
 ### CL11.7 Hosted qualification receipts
 
-**Prerequisite:** select the exact integrated source and recheck the jobs in
-the snapshot above. ACK and CrispLLVM already passed; the browser workflow
-was still waiting. **Deliver:** retain the original machine-readable
+**Completed:** [current-source reports and inspection](qualification/2026-12-13-language-slices.md#hosted-ack-and-crispllvm)
+retain both ACK reports, all 15 CrispLLVM cases, the original three-engine
+compiler/application reports, interpreter runtime report, package manifests
+and artifact hashes. Source head `f4782802` and its merge checkout
+`fb280269` identify this execution. The qualification records all fixed case
+sets and preserves the original bytes separately from provenance summaries.
+
+**Prerequisite:** select the exact integrated source and recheck its hosted
+jobs and artifact availability. **Deliver:** retain the original machine-readable
 artifacts, their hashes, source/tool/package identities and a concise receipt
 index. **Done when** hosted ACK includes both EM44/i386 fixtures, all six
 EM22 cases, ABI/startup/memory controls and no silent omissions; CrispLLVM

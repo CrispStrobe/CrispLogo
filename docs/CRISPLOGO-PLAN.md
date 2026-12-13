@@ -338,11 +338,11 @@ These are named profiles, not full interpreter or all-backend coverage.
 
 | Area | Completed baseline and remaining scope |
 | --- | --- |
-| CL11 dialect coverage | Shipped hello and square execute unchanged. The [square qualification](qualification/2026-12-04-compiler-square.md) covers `LOCALMAKE`, `COUNT`, predicates, clear and visibility. The [parcel receipt](qualification/2026-12-04-compiler-parcel.md) covers multiline procedure blocks and one-based `ITEM`. The [computed-list receipt](qualification/2026-12-04-compiler-computed-lists.md) covers variable-arity `SENTENCE`, bounded retained lists and all four parcel prompts. The [whole-game receipt](qualification/2026-12-04-compiled-parcel-game.md) covers scripted input and branching for all four outcomes. The [stars replay](qualification/2026-12-05-compiled-stars.md) covers seeded randomness, absolute position, palette state and the final switch to wrap. The [viewport qualification](qualification/2026-12-05-compiled-wrap.md) compares pen-up and pen-down crossings, including corners and repeated wraps. [Compiler regressions](../tests/test_compiler.py) cover deferred unary results and explicit refusal of self-tail calls whose dynamic scope cannot be preserved. CL11.11 scopes the next named C99 corpus gap. |
+| CL11 dialect coverage | Shipped hello and square execute unchanged. The [square qualification](qualification/2026-12-04-compiler-square.md) covers `LOCALMAKE`, `COUNT`, predicates, clear and visibility. The [parcel receipt](qualification/2026-12-04-compiler-parcel.md) covers multiline procedure blocks and one-based `ITEM`. The [computed-list receipt](qualification/2026-12-04-compiler-computed-lists.md) covers variable-arity `SENTENCE`, bounded retained lists and all four parcel prompts. The [whole-game receipt](qualification/2026-12-04-compiled-parcel-game.md) covers scripted input and branching for all four outcomes. The [stars replay](qualification/2026-12-05-compiled-stars.md) covers seeded randomness, absolute position, palette state and the final switch to wrap. The [viewport qualification](qualification/2026-12-05-compiled-wrap.md) compares pen-up and pen-down crossings, including corners and repeated wraps. [Compiler regressions](../tests/test_compiler.py) cover deferred unary results and explicit refusal of self-tail calls whose dynamic scope cannot be preserved. [CL11.11 word endings and unchanged `pfs.trim`](qualification/2026-12-13-language-slices.md) are complete; CL11.12 scopes the next `pfs.parent`/`MEMBER` gap. |
 | CL05 compiler locations | Positioned diagnostics already exist. [CL05.1](#cl051-authored-source-stepping) adds authored ranges, stable statements/frames and consumer stepping for the selected profile. |
-| CL10 ES module | [CL10.1–2](COMPILER-TARGETS.md#browser-execution-and-export) are complete: static modules, real-browser workers and edited-source export. FS/FULLSCREEN and WINDOW are implemented. [CL10.3](COMPILER-TARGETS.md#cl103-javascript-stars-palette-commands) tracks the Stars palette commands; [CL10.4](COMPILER-TARGETS.md#cl104-javascript-startup-integer-reporter) tracks `INT` in the separate startup source. |
-| CL11 portability | [CL11.1–2](COMPILER-TARGETS.md#desktop-and-distribution) cover desktop execution; CL11.2 still needs final archival of the successful matrix receipts. CL11.3 cross-build and CL11.6 application-worker/live-terminal slices remain complete. [CL11.4–5](COMPILER-TARGETS.md#generated-firmware) retain the separate physical Pico gates. |
-| CL11 toolchain consumers | [CL11.7–11](COMPILER-TARGETS.md) scope hosted receipt collection, the CrispLLVM browser route, live input, one additional board and the C99 `pfs.trim` language gap. The released-package replay supplies buffered input and C turtle callbacks. |
+| CL10 ES module | [CL10.1–2](COMPILER-TARGETS.md#browser-execution-and-export) are complete: static modules, real-browser workers and edited-source export. FS/FULLSCREEN and WINDOW are implemented. [CL10.3 palette and CL10.4 `INT`](qualification/2026-12-13-language-slices.md) passed native and three-engine replay. [CL10.5 `SETPOS`](COMPILER-TARGETS.md#cl105-javascript-stars-absolute-position) and [CL10.6 `ABS`](COMPILER-TARGETS.md#cl106-javascript-startup-magnitude-reporter) are the next measured gaps. |
+| CL11 portability | [CL11.1–2](COMPILER-TARGETS.md#desktop-and-distribution) cover desktop execution; five current-source receipt sets are retained, with Apple Silicon execution and inspection still pending under CL11.2. CL11.3 cross-build and CL11.6 application-worker/live-terminal slices remain complete. [CL11.4–5](COMPILER-TARGETS.md#generated-firmware) retain the separate physical Pico gates. |
+| CL11 toolchain consumers | [CL11.7 hosted receipts](qualification/2026-12-13-language-slices.md) are verified and retained. CL11.8–10 scope the CrispLLVM browser route, live input and one additional board. The released-package replay supplies buffered input and C turtle callbacks. |
 | CL12 compact targets | [CL12.1–6](COMPILER-TARGETS.md#compact-c89-and-ack) retain their completed ACK/retro receipts. [CL12.7–11](COMPILER-TARGETS.md) scope CP/M and DOS refreshes, current MCS51 execution, optional browser MCS51 and a conditional compact-profile extension decision. |
 
 ### CL12 — Compact C89 and constrained targets
@@ -391,20 +391,20 @@ Brickwright's existing curriculum model.
 
 ## 3. Platform qualification tiers
 
-The [six desktop jobs on `4097e0f`](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136162044)
-succeeded; CL11.2 retains the final receipt-archival gate. In the 13 December
-main-workflow snapshot, the [ACK and CrispLLVM jobs](https://github.com/CrispStrobe/CrispLogo/actions/runs/49136615819)
-had succeeded while the current browser replay was queued.
-CL11.7 owns completion and collection of those source-bound hosted receipts;
-earlier local and browser qualifications remain valid within their scope.
+The [language-slice qualification](qualification/2026-12-13-language-slices.md)
+retains current-source ACK, CrispLLVM and three-engine browser reports,
+closing CL11.7. It also retains five native desktop receipt sets from
+[run 49141290499](https://github.com/CrispStrobe/CrispLogo/actions/runs/49141290499);
+Apple Silicon is still queued, so CL11.2 remains open. Earlier local,
+desktop and browser qualifications remain valid for their stated sources.
 
 | Platform | Recorded baseline | Remaining named gate |
 | --- | --- | --- |
 | Linux x64 CLI / serial sessions | Initial CL00/CL01/CL02 host slices implemented | Preserve [CLI](HOST-CLI.md) and [session](HOST-SESSIONS.md) qualification; broader system-library/portability admission remains separate |
 | Linux ARM64 / ARMv7 | [Native ARM64 compiler and four C99 applications qualified](qualification/2026-12-04-desktop-arm64.md) | Host-session qualification on ARM64 and native build/run on ARMv7 |
-| macOS ARM64 / x64 | Native compiler/application receipts and successful hosted desktop jobs on both architectures | CL11.2 final matrix archive; CL00.2 distributions and CL06.1 SDL packages are separate |
-| Windows x64 / ARM64 | Native compiler/application jobs succeeded in the named desktop run | CL11.2 final ABI/driver/application receipt archive; CL00.2 distribution and CL06.1 SDL gates |
-| Browser / WASM / Web Worker | [Merged interpreter qualified in Linux Chromium, Firefox and WebKit](qualification/2026-12-05-merged-interpreter-browser.md); compiler/application-worker receipts tracked separately under CL10.1–2 and CL11.6 | CL11.7 current-source hosted evidence; CL03.1 native/mobile/installed cells; CL04.1–2 consumer reconciliation and acceptance; CL11.8–9 CrispLLVM browser/live input |
+| macOS ARM64 / x64 | Current Intel macOS receipts are retained; earlier Apple Silicon execution remains qualified for its stated source | CL11.2 current Apple Silicon execution/inspection; CL00.2 distributions and CL06.1 SDL packages are separate |
+| Windows x64 / ARM64 | Current-source native ABI/driver/application reports are inspected and retained | CL00.2 distribution and CL06.1 SDL gates |
+| Browser / WASM / Web Worker | [Current receipts](qualification/2026-12-13-language-slices.md#browser-and-packaged-compiler-checks) retain the Chromium interpreter result and compiler/application checks on Linux Chromium, Firefox and WebKit | CL03.1 native/mobile/installed cells; CL04.1–2 consumer reconciliation and acceptance; CL11.8–9 CrispLLVM browser/live input |
 | PWA / Tauri | Desktop browser receipts are available as prerequisites | CL03.1 selects and qualifies each installed/offline platform |
 | RP2350 Pico 2 / Pico 2 W / Pico Plus 2 W | CL11.3 Pico 2 Hello cross-build and linked-input inventory complete; upstream presets also exist | CL11.4 physical execution; CL00.3 chosen UF2 distribution; wireless/other boards require their own features and receipts |
 | ESP32 / C3 / S3, STM32, micro:bit v2, PyBadge | Candidates | Device adapters, SDK/license review and measured RAM/flash; individual qualification |

@@ -5,7 +5,7 @@ current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
-This queue was reconciled on **13 December 2026**, after #88–90. Each linked
+This queue was reconciled on **13 December 2026**, through #92. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
 a supplier dependency or hardware work; its description says which.
@@ -14,14 +14,21 @@ a supplier dependency or hardware work; its description says which.
 
 - **ACK and CrispLLVM:** current-source compact C89 passed ACK EM44,
   Linux/i386 and EM22; rich C99 passed all 15 released-CrispLLVM console
-  cases. [Receipts](docs/qualification/2026-12-13-toolchains.md) ·
+  cases. Original hosted receipts are retained with verified artifact and
+  supplier identities (CL11.7).
+  [Hosted evidence](docs/qualification/2026-12-13-language-slices.md#hosted-ack-and-crispllvm) ·
+  [Source-build receipts](docs/qualification/2026-12-13-toolchains.md) ·
   [Supported profiles](docs/TOOLCHAIN-COMPATIBILITY.md)
-- **Desktop:** all six native Linux/macOS/Windows x64/ARM64 jobs passed.
-  Windows ARM64 execution is complete; final receipt inspection/archival is
-  still CL11.2. [Dated CI snapshot](docs/COMPILER-TARGETS.md#qualification-snapshot-on-13-december-2026)
+- **Desktop:** current-source native Linux/Windows x64/ARM64 and Intel
+  macOS jobs passed, with all five original receipt sets inspected and
+  retained. Apple Silicon is still queued under CL11.2.
+  [Dated CI snapshot](docs/COMPILER-TARGETS.md#qualification-snapshot-on-13-december-2026)
 - **Existing browser work:** static JavaScript export, `FS`/`FULLSCREEN`,
-  `WINDOW` and the earlier compiled live terminal are implemented. The
-  CrispLLVM-specific browser/live-input tasks below have separate criteria.
+  `WINDOW`, palette commands, `INT` and the compiled live terminal are
+  implemented. Current compiler/application checks passed Chromium,
+  Firefox and WebKit; package manifests and original receipts are retained
+  (CL11.7). [Browser evidence](docs/qualification/2026-12-13-language-slices.md#browser-and-packaged-compiler-checks).
+  The CrispLLVM-specific browser/live-input tasks below have separate criteria.
 - **Existing product slices:** Linux SDL, the interpreted Linux Parcel
   package and native MCS-51 emission have landed. Follow-ups qualify new
   packages, hosts or current-source firmware rather than reopen those slices.
@@ -29,13 +36,9 @@ a supplier dependency or hardware work; its description says which.
 ## 1. Close evidence and ship current compiler packages
 
 - [ ] **[CL11.2 · Desktop receipt closeout](docs/COMPILER-TARGETS.md#desktop-and-distribution).**
-  Inspect and retain the six successful native receipt sets, including the
-  four C regeneration comparisons, both application sets and ABI checks.
-  Execution has passed; the remaining deliverable is the durable evidence.
-- [ ] **[CL11.7 · Hosted toolchain/browser receipts](docs/COMPILER-TARGETS.md#cl117-hosted-qualification-receipts).**
-  Archive the successful ACK and CrispLLVM results; collect and verify the
-  current browser result that was queued at review time.
-  Keep the fixed 2+6 ACK and 15 CrispLLVM case sets and package identities.
+  Complete and inspect the current-source Apple Silicon receipt set;
+  the other five sets are retained. Preserve four C regeneration
+  comparisons, both application sets, driver behavior and ABI checks.
 - [ ] **[CL00.2 · Current-source distributions](docs/COMPILER-TARGETS.md#cl002-current-source-compiler-distributions).**
   Rebuild and admit the native Linux compiler and browser compiler archives
   from a selected qualified revision. Check inventories, hashes, notices,
