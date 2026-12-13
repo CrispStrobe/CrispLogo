@@ -169,16 +169,16 @@ static FILE *open_temp(const char *output, char **temp)
 }
 #endif
 
-typedef enum { TARGET_C99, TARGET_C89, TARGET_JS } Target;
+typedef enum { TARGET_C99, TARGET_C89, TARGET_MCS51, TARGET_JS } Target;
 
 static bool publish(const LcProgram *program, const char *filename,
                     const PathChar *output, const char *output_label, Target target)
 {
-    if (target != TARGET_C89) {
+    if (target != TARGET_C89 && target != TARGET_MCS51) {
         for (int i = 1; i <= program->node_count; ++i) {
             const LcNode *node = &program->nodes[i];
             if (node->op == LC_CIRCUIT) {
-                fprintf(stderr, "%s:%u:%u: CLCIRCUIT requires the compact C89 profile\n",
+                fprintf(stderr, "%s:%u:%u: CLCIRCUIT requires the compact C89 or MCS-51 profile\n",
                         filename, node->line, node->column);
                 return false;
             }
@@ -193,6 +193,7 @@ static bool publish(const LcProgram *program, const char *filename,
     }
     bool ok;
     if (target == TARGET_JS) ok = lc_emit_js(stream, program, filename, stderr);
+    else if (target == TARGET_MCS51) ok = lc_emit_mcs51(stream, program, filename, stderr);
     else if (target == TARGET_C89) ok = lc_emit_compact(stream, program, filename, stderr);
     else ok = lc_emit(stream, program, filename);
     bool write_error = ferror(stream) != 0;
@@ -250,7 +251,7 @@ int wmain(int argc, wchar_t **argv)
 int main(int argc, char **argv)
 #endif
 {
-    const char *usage = "usage: logoc [--target c99|c89|js] SOURCE.lgo -o OUTPUT\n";
+    const char *usage = "usage: logoc [--target c99|c89|mcs51|js] SOURCE.lgo -o OUTPUT\n";
     if (argc == 2 && path_compare(argv[1], PATH_LITERAL("--help")) == 0) {
         fputs(usage, stdout);
         return 0;
@@ -258,6 +259,7 @@ int main(int argc, char **argv)
     Target target = TARGET_C99;
     if (argc == 6 && path_compare(argv[1], PATH_LITERAL("--target")) == 0) {
         if (path_compare(argv[2], PATH_LITERAL("c89")) == 0) target = TARGET_C89;
+        else if (path_compare(argv[2], PATH_LITERAL("mcs51")) == 0) target = TARGET_MCS51;
         else if (path_compare(argv[2], PATH_LITERAL("js")) == 0) target = TARGET_JS;
         else if (path_compare(argv[2], PATH_LITERAL("c99")) != 0) {
             fputs(usage, stderr);
