@@ -747,7 +747,87 @@ test('parenthesized SIN shares the interpreter staging limit and releases comple
   }]});
 });
 
-test('reviewed example archive advances startup beyond SIN and Stars beyond RANDOM', () => {
+test('startup REMAINDER matches interpreter and C99 signed binary32 truncation', async t => {
+  const source = fixture('tests/fixtures/compiler/startup-remainder.lgo');
+  const expected = fixture('tests/fixtures/compiler/startup-remainder.stdout');
+  await compareConsole(t, source, expected);
+  const native = c99Console(t, source);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+});
+
+test('REMAINDER converts runtime words and handles finite binary32 boundary operands', async t => {
+  const pairs = [['3.40282347e38', '7'], ['-3.40282347e38', '7'],
+    ['16777217', '3'], ['-2147483649', '-3'], ['9', '4294967296'],
+    ['1.99999999', '2'], ['-0', '3'], ['1n45', '2']];
+  const source = 'repeat ' + pairs.length + ' [print remainder readword readword]\n';
+  const input = pairs.flat().join('\n') + '\n';
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'program.lgo'), source);
+  const interpreted = processResult(oracle, ['program.lgo'], {cwd, input});
+  assert.deepEqual([interpreted.status, interpreted.stderr], [0, '']);
+  const native = c99Console(t, source, input);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', interpreted.stdout]);
+  const runLogo = await application(t, source);
+  for (let replay = 0; replay < 2; replay++) {
+    const run = observe(runLogo, {readByte: byteReader(Buffer.from(input))});
+    assert.deepEqual([run.status, run.diagnostics, run.output], [0, [], interpreted.stdout]);
+  }
+});
+
+test('REMAINDER reports authored errors after both inputs execute exactly once', async t => {
+  for (const [a, b, message] of [
+    ['[blue]', '2', "ReMaInDeR doesn't like [blue] as input"],
+    ['2', '"x', "ReMaInDeR doesn't like x as input"],
+    ['"1e999', '0', "ReMaInDeR doesn't like 1e999 as input"],
+    ['2', '"1e999', "ReMaInDeR doesn't like 1e999 as input"],
+    ['3', '-0.75', "Can't divide by zero"],
+    ['-3', '0', "Can't divide by zero"],
+  ]) {
+    const source = 'to seen :x\n  print "seen\n  output :x\nend\n' +
+      'to probe\n  print (ReMaInDeR seen ' + a + ' seen ' + b + ')\nend\nprobe\n';
+    const native = c99Console(t, source);
+    const column = source.split('\n')[5].indexOf('ReMaInDeR') + 1;
+    const diagnostic = message + ' in probe';
+    assert.deepEqual([native.status, native.stdout, native.stderr],
+      [1, 'seen\nseen\n', 'program.lgo:6:' + column + ': ' + diagnostic + '\n']);
+    const interpreted = processResult(oracle, ['--batch'], {input: source});
+    assert.deepEqual([interpreted.status, interpreted.stdout], [1, 'seen\nseen\n']);
+    assert.ok(interpreted.stderr.includes(diagnostic), interpreted.stderr);
+    const runLogo = await application(t, source);
+    for (let replay = 0; replay < 2; replay++) {
+      assert.deepEqual(observe(runLogo), {status: 1, output: 'seen\nseen\n', events: [],
+        diagnostics: [{file: 'program.lgo', line: 6, column, message: diagnostic}]});
+    }
+  }
+});
+
+test('REMAINDER normalizes negative exact multiples to positive zero in raw turtle events', async t => {
+  const source = 'pu setpos [-0 -0] fd remainder -6 3\n';
+  const expected = c99TurtleTrace(t, source);
+  const run = observe(await application(t, source));
+  assert.deepEqual([run.status, run.diagnostics, run.events], [0, [], expected]);
+  assert.ok(Object.is(run.events.at(-1).y2, 0));
+});
+
+test('parenthesized REMAINDER shares the staging limit and releases completed inputs', async t => {
+  const nested = (count, expression) => '(remainder '.repeat(count) + expression + ' 7)'.repeat(count);
+  const source = depth => 'to inside\n  output ' + nested(depth, '-3.75') + '\nend\n' +
+    'to outside\n  print ' + nested(4, 'inside') + '\nend\nrepeat 2 [outside]\n';
+  await compareConsole(t, source(4), '-3\n-3\n');
+  const native = c99Console(t, source(4));
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', '-3\n-3\n']);
+  const overflowing = source(5);
+  const interpreted = processResult(oracle, ['--batch'], {input: overflowing});
+  assert.equal(interpreted.status, 1);
+  assert.match(interpreted.stderr, /Too many nested operations in inside/);
+  const run = observe(await application(t, overflowing));
+  assert.deepEqual(run, {status: 1, output: '', events: [], diagnostics: [{
+    file: 'program.lgo', line: 2, column: overflowing.split('\n')[1].lastIndexOf('remainder ') + 1,
+    message: 'Too many nested operations in inside',
+  }]});
+});
+
+test('reviewed example archive advances startup beyond REMAINDER and Stars beyond RANDOM', () => {
   const result = processResult('python3', [join(root, 'scripts/audit_compiler_examples.py'),
     '--compiler', compiler, '--target', 'js'], {cwd: root, timeout: 60000});
   assert.equal(result.status, 0, result.stderr);
@@ -755,9 +835,9 @@ test('reviewed example archive advances startup beyond SIN and Stars beyond RAND
   assert.equal(rows.length, 11);
   const startup = rows.find(row => row.source === 'startup');
   // A later reporter slice may change this refusal or admit startup, but
-  // must never regress to rejecting the now-supported ABS or SIN reporters.
+  // must never regress to rejecting the now-supported ABS, SIN or REMAINDER reporters.
   assert.ok(startup && (startup.admitted ||
-    !/\b(abs|sin) is outside the JavaScript profile/.test(startup.diagnostic)), result.stdout);
+    !/\b(abs|sin|remainder) is outside the JavaScript profile/.test(startup.diagnostic)), result.stdout);
   const stars = rows.find(row => row.source === 'samples/stars');
   assert.ok(stars && (stars.admitted ||
     !/\b(setpos|random|rerandom) is outside the JavaScript profile/.test(stars.diagnostic)), result.stdout);
@@ -826,7 +906,7 @@ test('a failed export preserves the last good file and removes temporary output'
   writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n');
   assert.equal(compile(cwd).status, 0);
   const initial = readFileSync(join(cwd, 'app.mjs'));
-  writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n  print remainder 6 2\n');
+  writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n  print first [a]\n');
   const rejected = compile(cwd);
   assert.equal(rejected.status, 1);
   assert.match(rejected.stderr, /program\.lgo:2:9:/);

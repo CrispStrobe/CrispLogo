@@ -307,6 +307,18 @@ function createRuntime(host, file) {
             const radians = f32(numeric(value, spelling) * f32(f32(Math.PI) / 180));
             return f32(Math.sin(radians));
         },
+        remainder(spelling, dividend, divisor) {
+            // Validate both binary32 operands in authored order, as C99 does.
+            // Truncation does not narrow to a host integer width.
+            const n = numeric(dividend, spelling);
+            if (!Number.isFinite(n)) fail(spelling + " doesn't like " + logoText(dividend) + " as input");
+            const d = numeric(divisor, spelling);
+            if (!Number.isFinite(d)) fail(spelling + " doesn't like " + logoText(divisor) + " as input");
+            const truncated = Math.trunc(d);
+            if (truncated === 0) fail("Can't divide by zero");
+            const result = f32(Math.trunc(n) % truncated);
+            return result === 0 ? 0 : result;
+        },
         rerandom(spelling, value) {
             const n = numeric(value, spelling);
             if (!Number.isFinite(n)) fail(spelling + " doesn't like " + logoText(value) + " as input");

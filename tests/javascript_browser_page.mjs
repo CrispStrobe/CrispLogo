@@ -35,6 +35,7 @@ async function replay() {
   const startupInt = await consoleRun('startup-int');
   const startupAbs = await consoleRun('startup-abs');
   const startupSin = await consoleRun('startup-sin');
+  const startupRemainder = await consoleRun('startup-remainder');
   const sinEvents = [];
   const sinStatus = await run('startup-sin-angles', {turtle: event => sinEvents.push(event)});
   const startupSinAngles = {status: sinStatus, events: sinEvents};
@@ -81,7 +82,7 @@ async function replay() {
     worker.postMessage({url: new URL('./random-host.mjs', location.href).href, stdin: new Uint8Array()});
   });
   const languageFailures = {};
-  for (const name of ['int', 'abs', 'sin', 'random', 'rerandom', 'background', 'pen', 'setpos', 'setpos-short', 'setpos-bounds']) {
+  for (const name of ['int', 'abs', 'sin', 'remainder', 'remainder-zero', 'random', 'rerandom', 'background', 'pen', 'setpos', 'setpos-short', 'setpos-bounds']) {
     let text = '';
     const diagnostics = [], events = [];
     const status = await run(name + '-failure', {write: part => { text += part; },
@@ -167,7 +168,7 @@ async function replay() {
   const parcel = {balanced: await fresh, eof: await consoleRun('parcel')};
   for (const name of ['invalid', 'uneven']) parcel[name] = await consoleRun('parcel', encode(parcelInputs[name]));
   const badInput = await consoleRun('parcel', 'blue').then(() => '', e => e.name);
-  return {consoleResult, predicates, item, computedLists, startupInt, startupAbs, startupSin, startupSinAngles,
+  return {consoleResult, predicates, item, computedLists, startupInt, startupAbs, startupSin, startupRemainder, startupSinAngles,
     random, randomReplays, randomHost, randomHostFailures, randomWorker, palette, setpos, languageFailures,
     itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics,
     stopped, marker, parcel, badInput};
