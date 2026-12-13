@@ -65,7 +65,13 @@ int main(int argc, char **argv)
                      .random_u32 = device_random};
     if (argc == 2 && strcmp(argv[1], "no-random") == 0) host.random_u32 = NULL;
     if (argc == 2 && strcmp(argv[1], "no-turtle") == 0) host.turtle = NULL;
-    if (argc == 2 && strcmp(argv[1], "full-trace") == 0) host.turtle = full_trace;
+    if ((argc == 2 || argc == 4) && strcmp(argv[1], "full-trace") == 0) {
+        host.turtle = full_trace;
+        if (argc == 4) {
+            host.viewport_width = (uint16_t)atoi(argv[2]);
+            host.viewport_height = (uint16_t)atoi(argv[3]);
+        }
+    }
     if (argc == 2 && strcmp(argv[1], "reject-pen") == 0) {
         host.context = &host;  // Reject just the first run's colour change.
         if (logo_run(&host) != 1) return 3;

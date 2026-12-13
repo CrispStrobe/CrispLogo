@@ -3,6 +3,9 @@ import {LogoApplicationRunner} from './js-application.mjs';
 import {runLogo as draw} from './squares.mjs';
 import {runLogo as drawPalette} from './palette.mjs';
 import {runLogo as drawSetpos} from './setpos.mjs';
+import {runLogo as drawWrap} from './wrap-viewport.mjs';
+import {runLogo as drawStars} from './stars.mjs';
+import {runLogo as wrapProbe} from './wrap-probe.mjs';
 import {runLogo as drawRandom} from './random.mjs';
 import {runLogo as drawRandomHost} from './random-host.mjs';
 import {runLogo as runWhile} from './startup-while.mjs';
@@ -18,11 +21,11 @@ async function replay() {
     terminate() { this.terminated = true; super.terminate(); }
   };
 
-  function run(name, handlers, stdin) {
+  function run(name, handlers, stdin, viewport) {
     return runner.run('./' + name + '.mjs', event => {
       if (!Object.hasOwn(handlers, event.type)) throw new Error('Unexpected ' + event.type + ' from ' + name);
       handlers[event.type](event.value);
-    }, {stdin});
+    }, {stdin, viewport});
   }
 
   const consoleRun = (name, stdin) => {
@@ -112,6 +115,36 @@ async function replay() {
     const status = await run(name + '-failure', {write: part => { text += part; },
       diagnostic: event => diagnostics.push(event), turtle: event => events.push(event)});
     languageFailures[name] = {status, text, diagnostics, events};
+  }
+  function observeWrap(viewport, action) {
+    const events = [], diagnostics = [];
+    const status = wrapProbe({viewport,
+      turtle: e => { events.push(e.kind); return !(action === 'reject' && e.kind === 'line'); },
+      cancelled: () => action === 'cancel' && events.length > 0,
+      diagnostic: e => diagnostics.push(e)});
+    return {status, events, diagnostics};
+  }
+  const viewport = {width: 320, height: 320};
+  const workerEvents = [], workerDiagnostics = [];
+  const workerStatus = await run('wrap-probe', {
+    turtle: e => workerEvents.push(e.kind), diagnostic: e => workerDiagnostics.push(e)
+  }, undefined, {width: () => 320, height: 320});
+  const wrapLifecycle = {
+    workerInvalid: {status: workerStatus, events: workerEvents, diagnostics: workerDiagnostics},
+    missing: observeWrap(), invalid: observeWrap({width: 320, height: 1.5}),
+    rejected: observeWrap(viewport, 'reject'), cancelled: observeWrap(viewport, 'cancel'),
+    fresh: observeWrap(viewport)
+  };
+  const drawings = {};
+  for (const [name, program, size] of [['wrap-viewport', drawWrap, viewport], ['stars', drawStars]]) {
+    const events = [];
+    const status = await run(name, {turtle: event => events.push(event)}, undefined, size);
+    drawings[name] = {status, events};
+    for (let i = 0; i < 2; i++) {
+      const replayed = [];
+      if (program({viewport: size, turtle: e => replayed.push(e)}) !== 0 ||
+          JSON.stringify(replayed) !== JSON.stringify(events)) throw new Error('Inconsistent replay of ' + name);
+    }
   }
   const paletteEvents = [];
   const paletteStatus = await run('palette', {turtle: event => paletteEvents.push(event)});
@@ -212,6 +245,7 @@ async function replay() {
   return {consoleResult, predicates, item, computedLists, startupInt, startupAbs, startupSin, startupRemainder, startupWhile,
     whileReplays, whileLifecycle, whileStopped, startupSinAngles,
     random, randomReplays, randomHost, randomHostFailures, randomWorker, palette, setpos, languageFailures,
+    drawings, wrapLifecycle,
     itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics,
     stopped, marker, parcel, badInput};
 }

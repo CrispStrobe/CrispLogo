@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {assertTurtleTrace} from './wrap_checks.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const compiler = join(root, 'build-host/logoc');
@@ -109,7 +110,7 @@ test('the fractional square produces the interpreter framebuffer and seven order
   assert.deepEqual(ink(rendered.stdout), ink(reference.stdout));
 });
 
-function c99TurtleRun(t, source, filename = 'stars.lgo') {
+function c99TurtleRun(t, source, filename = 'stars.lgo', viewport) {
   const cwd = workspace(t);
   writeFileSync(join(cwd, filename), source);
   const generated = processResult(compiler, [filename, '-o', 'stars.c'], {cwd});
@@ -119,11 +120,13 @@ function c99TurtleRun(t, source, filename = 'stars.lgo') {
     '-include', 'stars.c', join(root, 'tests/fixtures/compiler/stars-trace-host.c'),
     '-lm', '-o', binary], {cwd});
   assert.equal(linked.status, 0, linked.stderr);
-  return processResult(binary, ['full-trace'], {cwd});
+  const args = ['full-trace'];
+  if (viewport) args.push(String(viewport.width), String(viewport.height));
+  return processResult(binary, args, {cwd});
 }
 
-function c99TurtleTrace(t, source) {
-  const reference = c99TurtleRun(t, source);
+function c99TurtleTrace(t, source, viewport) {
+  const reference = c99TurtleRun(t, source, 'stars.lgo', viewport);
   assert.equal(reference.status, 0, reference.stderr);
   return reference.stdout.trimEnd().split('\n').map(row => {
     const event = JSON.parse(row);
@@ -987,7 +990,7 @@ test('WHILE keeps literal-block refusals atomic and rejects an empty or multi-ex
   }
 });
 
-test('reviewed example archive advances startup beyond WHILE and Stars beyond RANDOM', () => {
+test('reviewed example archive advances startup beyond WHILE and admits Stars', () => {
   const result = processResult('python3', [join(root, 'scripts/audit_compiler_examples.py'),
     '--compiler', compiler, '--target', 'js'], {cwd: root, timeout: 60000});
   assert.equal(result.status, 0, result.stderr);
@@ -999,8 +1002,7 @@ test('reviewed example archive advances startup beyond WHILE and Stars beyond RA
   assert.ok(startup && (startup.admitted ||
     !/\b(abs|sin|remainder|while) is outside the JavaScript profile/.test(startup.diagnostic)), result.stdout);
   const stars = rows.find(row => row.source === 'samples/stars');
-  assert.ok(stars && (stars.admitted ||
-    !/\b(setpos|random|rerandom) is outside the JavaScript profile/.test(stars.diagnostic)), result.stdout);
+  assert.equal(stars?.admitted, true, result.stdout);
   console.log('Reviewed JavaScript archive audit:\n' + result.stdout);
 });
 
@@ -1039,7 +1041,125 @@ test('Stars WINDOW and an offscreen WINDOW preserve the complete C99 turtle trac
   assert.deepEqual(observe(runLogo), {output: '', diagnostics: [], events, status: 0});
 });
 
-for (const mode of ['fullscreen', 'window']) {
+test('WRAP preserves raw strokes, folded poses and the complete PicoCalc canvas', async t => {
+  const source = fixture('tests/fixtures/compiler/wrap-viewport.lgo');
+  const viewport = {width: 320, height: 320};
+  const reference = c99TurtleTrace(t, source, viewport);
+  const runLogo = await application(t, source);
+  const {events, status, diagnostics, output} = observe(runLogo, {viewport});
+  assert.deepEqual([status, diagnostics, output], [0, [], '']);
+  assertTurtleTrace(events, reference);
+  assert.deepEqual(observe(runLogo, {viewport}), {events, status, diagnostics, output});
+
+  // Rasterize the JS vectors, including every boundary change, in screen.c.
+  const commands = events.filter(e => ['line', 'wrap', 'window'].includes(e.kind))
+    .map(e => e.kind === 'line' ? ['line', e.x1, e.y1, e.x2, e.y2, e.pen_colour].join(' ') : e.kind);
+  const rendered = processResult(board, ['--raster'], {input: commands.join('\n')});
+  const interpreted = processResult(board, [], {input: source});
+  assert.deepEqual([rendered.status, rendered.stderr, interpreted.status, interpreted.stderr], [0, '', 0, '']);
+  const ink = interpreted.stdout.split('\n').filter(row => row.startsWith('ink '));
+  assert.ok(ink.includes('ink 212 0 319 23'), 'multi-crossing stroke fills a complete row');
+  assert.deepEqual(rendered.stdout.trimEnd().split('\n'), ink);
+});
+
+test('archived Stars draws only on invocation and matches all interpreter strokes and pen-up moves', async t => {
+  const definition = fixture('logo/samples/stars');
+  assert.deepEqual(observe(await application(t, definition)),
+    {events: [], diagnostics: [], output: '', status: 0});
+  const source = definition + '\n(rerandom 42)\nstars\n';
+  const runLogo = await application(t, source, 'stars.lgo');
+  const run = observe(runLogo); // Its final WRAP makes no move and needs no viewport.
+  assert.deepEqual([run.status, run.diagnostics, run.output], [0, [], '']);
+  assertTurtleTrace(run.events, c99TurtleTrace(t, source));
+  assert.deepEqual(observe(runLogo, {viewport: {width: 320, height: 320}}), run);
+  const lines = run.events.filter(e => e.kind === 'line');
+  const moves = run.events.filter(e => e.kind === 'pose' && !e.pen_down);
+  const pens = run.events.filter(e => e.kind === 'pen');
+  assert.deepEqual([lines.length, moves.length, pens.length, run.events.at(-1).kind], [250, 50, 50, 'wrap']);
+  assert.deepEqual(moves.map((e, i) => [e.x2, e.y2, pens[i].pen_colour]),
+    JSON.parse(fixture('tests/fixtures/compiler/stars-seed42.json')).placements);
+
+  const device = processResult(join(root, 'build-tests/tests/stars_oracle'), [], {input: source});
+  assert.deepEqual([device.status, device.stderr], [0, '']);
+  const strokes = device.stdout.split('\n').filter(row => row.startsWith('line '));
+  assert.equal(strokes.length, lines.length);
+  for (const [i, line] of lines.entries()) {
+    const [x1, y1, x2, y2, pen] = strokes[i].split(' ').slice(1).map(Number);
+    assert.equal(line.pen_colour, pen);
+    assert.ok(Math.max(Math.abs(line.x1 - x1), Math.abs(line.y1 - y1),
+      Math.abs(line.x2 - x2), Math.abs(line.y2 - y2)) <= 0.0001, 'Stars stroke ' + i);
+  }
+});
+
+test('WRAP uses odd integer centres and asymmetric edges, homing only offscreen WINDOW poses', async t => {
+  const source = [
+    'pu window rt 30 setpos [-2 1] wrap wrap',
+    'window setpos [3 0] wrap',
+    'rt 45 window setpos [0 -2] wrap',
+    'window setpos [-2.25 0] wrap window setpos [0 1.25] wrap',
+    'setpos [3 -2] wrap setpos [-7 4]',
+    'pd setpos [8 -5] cs fs setpos [4 3]',
+    'window fd 10',
+  ].join('\n') + '\n';
+  const viewport = {width: 5, height: 3};
+  const events = c99TurtleTrace(t, source, viewport);
+  assert.deepEqual(observe(await application(t, source), {viewport}),
+    {events, status: 0, output: '', diagnostics: []});
+});
+
+test('large pen-up moves and signed zero retain binary32 behaviour across viewport sizes', async t => {
+  const source = 'wrap pu setpos [1000000000 -1000000000]\n' +
+    'setpos [-1000000000 1000000000] setpos [-0 0]\n' +
+    'setpos [6.999999 -4.25] setpos [-6.25 3.25]\n';
+  const runLogo = await application(t, source);
+  for (const viewport of [{width: 13, height: 7}, {width: 1, height: 1}, {width: 65535, height: 65535}]) {
+    const events = c99TurtleTrace(t, source, viewport);
+    assert.deepEqual(observe(runLogo, {viewport}), {events, status: 0, output: '', diagnostics: []});
+  }
+});
+
+test('a missing or invalid viewport fails at the first wrapped move before drawing', async t => {
+  for (const [pen, move] of [['pd', 'FD 1'], ['pu', 'bk 1'], ['pd', 'setpos [1 0]'],
+    ['pd', 'setpos [1000001024 0]']]) {
+    const source = 'to draw\n  wrap window fd 2 wrap ' + pen + '\n  ' + move + '\nend\ndraw\nprint "after\n';
+    const runLogo = await application(t, source);
+    const reference = c99TurtleRun(t, source, 'program.lgo');
+    const message = 'WRAP movement requires a turtle viewport in draw';
+    assert.equal(reference.status, 1);
+    assert.equal(reference.stderr, 'program.lgo:3:3: ' + message + '\n');
+    const events = reference.stdout.trimEnd().split('\n').map(row => JSON.parse(row));
+    assert.deepEqual(events.map(e => e.kind), ['wrap', 'window', 'line', 'pose', 'wrap']);
+    for (const viewport of [undefined, null, {}, {width: 2}, {height: 2},
+      ...[0, -1, 2.5, 65536, NaN, Infinity, '2', true, 2n].flatMap(value =>
+        [{width: value, height: 2}, {width: 2, height: value}])]) {
+      assert.deepEqual(observe(runLogo, {viewport}), {events, status: 1, output: '',
+        diagnostics: [{file: 'program.lgo', line: 3, column: 3, message}]});
+    }
+  }
+});
+
+test('WRAP host rejection and loop cancellation stop in place and leave a fresh module run', async t => {
+  const source = 'rt 30 pu setpos [9 0]\n  wrap\npd\n  repeat 2 [setpos [11 -5]]\nprint "done\n';
+  const viewport = {width: 8, height: 6};
+  const runLogo = await application(t, source);
+  const events = c99TurtleTrace(t, source, viewport);
+  assert.deepEqual(events.map(e => e.kind), ['pose', 'pose', 'wrap', 'pose', 'line', 'pose', 'line', 'pose']);
+  for (const index of [2, 3, 4, 5]) {
+    const delivered = [];
+    const result = observe(runLogo, {viewport, turtle(e) { return delivered.push(e) !== index + 1; }});
+    assert.deepEqual(delivered, events.slice(0, index + 1));
+    assert.deepEqual(result, {status: 1, output: '', events: [], diagnostics: [
+      {file: 'program.lgo', line: index < 4 ? 2 : 4, column: index < 4 ? 3 : 13,
+        message: 'Turtle host rejected event'}]});
+  }
+  let polls = 0;
+  assert.deepEqual(observe(runLogo, {viewport, cancelled: () => ++polls === 3}),
+    {status: 2, output: '', events: events.slice(0, 6), diagnostics: [
+      {file: 'program.lgo', line: 4, column: 3, message: 'Stopped!'}]});
+  assert.deepEqual(observe(runLogo, {viewport}), {status: 0, output: 'done\n', events, diagnostics: []});
+});
+
+for (const mode of ['fullscreen', 'window', 'wrap']) {
   test(mode.toUpperCase() + ' without a turtle host reports its source position', async t => {
     const runLogo = await application(t, 'print "before\n  ' + mode + '\nprint "after\n');
     assert.deepEqual(observe(runLogo, {turtle: undefined}), {

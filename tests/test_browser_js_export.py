@@ -26,12 +26,20 @@ const input = %s;
 let position = 0;
 let stdout = '';
 const diagnostics = [];
+let strokes = 0, wraps = 0, last;
 const status = runLogo({
+    viewport: {width: 320, height: 320},
+    turtle(event) {
+        if (event.kind === 'line') strokes++;
+        if (event.kind === 'wrap') wraps++;
+        last = [event.kind, event.x2, event.y2, event.heading];
+    },
     readByte() { return position < input.length ? input[position++] : -1; },
     write(text) { stdout += text; return true; },
     diagnostic(error) { diagnostics.push(error); }
 });
-document.querySelector('output').textContent = JSON.stringify({stdout, status, diagnostics});
+const drawing = last && {strokes, wraps, last};
+document.querySelector('output').textContent = JSON.stringify({stdout, status, diagnostics, drawing});
 """
 
 
@@ -103,6 +111,13 @@ def edit_and_download(browser, origin, work, compiler, oracle, ceildiv_fixture, 
     archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
     with ZipFile(archive) as reviewed:
         parcel = reviewed.read("games/parcel").decode("utf-8")
+        stars = reviewed.read("samples/stars").decode("utf-8") + "\n(rerandom 42)\nstars\n"
+    # The three-engine application suite compares every C99 event. Also check
+    # the two downloaded drawings after offline reload.
+    drawings = {
+        "wrap-viewport": {"strokes": 5, "wraps": 3, "last": ["pose", 60, -52, 45]},
+        "stars": {"strokes": 250, "wraps": 1, "last": ["wrap", 36, -35, 36000]},
+    }
     transcripts = json.loads(fixture.with_name("parcel-transcripts.json").read_text(encoding="utf-8"))
     balanced = next(row for row in transcripts if row["name"] == "balanced")
     examples = (("original", original, "", "42\n"), ("literal", changed_literal, "", "48\n"),
@@ -120,6 +135,8 @@ def edit_and_download(browser, origin, work, compiler, oracle, ceildiv_fixture, 
                  fixture.with_name("startup-while.stdout").read_text(encoding="utf-8")),
                 ("stars-random", fixture.with_name("stars-random.lgo").read_text(encoding="utf-8"), "",
                  fixture.with_name("stars-random.stdout").read_text(encoding="utf-8")),
+                ("wrap-viewport", fixture.with_name("wrap-viewport.lgo").read_text(encoding="utf-8"), "", ""),
+                ("stars", stars, "", ""),
                 ("parcel", parcel, balanced["stdin"], balanced["stdout"]),
                 ("procedure", changed_body, "", "26\n"))
     if ceildiv_fixture:
@@ -145,6 +162,8 @@ def edit_and_download(browser, origin, work, compiler, oracle, ceildiv_fixture, 
         code = dest.read_bytes()
         assert code == (work / "native.mjs").read_bytes(), f"{name}: browser and native exports differ"
         records[name] = {"sha256": hashlib.sha256(code).hexdigest(), "stdin": stdin, "stdout": expected}
+        if name in drawings:
+            records[name]["drawing"] = drawings[name]
     assert len({r["sha256"] for r in records.values()}) == len(examples)
     invalid = changed_body.replace("output sum 2 :n", "unknown.operation :n")
     native_error = compile_native(invalid, work, compiler)
@@ -196,8 +215,11 @@ def execute_disconnected(browser, work, records, probe_origin):
                 page.reload()
             output = page.locator("output:not(:empty)")
             output.wait_for(state="attached", timeout=10000)
-            assert json.loads(output.text_content()) == {
-                "stdout": result["stdout"], "status": 0, "diagnostics": []}
+            expected = {"stdout": result["stdout"], "status": 0, "diagnostics": []}
+            if "drawing" in result:
+                expected["drawing"] = result["drawing"]
+            actual = json.loads(output.text_content())
+            assert actual == expected, (name, actual, expected)
         assert set(requested) == local_files, requested
         context.close()
 

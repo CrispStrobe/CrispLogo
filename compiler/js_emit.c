@@ -111,6 +111,7 @@ static const char *turtle_op(LcOp op)
     case LC_SETBG: return "setbackground";
     case LC_FULLSCREEN: return "fullscreen";
     case LC_WINDOW: return "window";
+    case LC_WRAP: return "wrap";
     case LC_HIDETURTLE: return "hideturtle";
     case LC_SHOWTURTLE: return "showturtle";
     default: return NULL;
