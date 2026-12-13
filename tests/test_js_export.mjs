@@ -533,7 +533,7 @@ test('random bounds and seeds preserve one-time input effects and authored error
     // RANDOM cast is not an oracle for those undefined integer conversions.
     invalid.push('product 3e38 2', 'difference product 3e38 2 product 3e38 2');
     for (const input of invalid) {
-      const instruction = command ? '(ReRaNdOm seen ' + input + ')' : 'print RaNdOm seen ' + input;
+      const instruction = command ? '(ReRaNdOm seen ' + input + ' )' : 'print RaNdOm seen ' + input;
       const source = 'to seen :value\n  print "seen\n  output :value\nend\n' +
         'to probe\n  ' + instruction + '\nend\nprobe\n';
       const native = c99Console(t, source);
