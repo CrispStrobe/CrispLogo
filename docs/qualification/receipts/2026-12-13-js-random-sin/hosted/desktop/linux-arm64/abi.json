@@ -1,0 +1,152 @@
+{
+  "target": "linux-arm64",
+  "host": {
+    "system": "Linux",
+    "machine": "aarch64",
+    "kernel_release": "7.0.0-1020-azure",
+    "compiler": {
+      "command": "clang",
+      "version": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin",
+      "default_target": "aarch64-unknown-linux-gnu",
+      "resource_dir": "/usr/lib/llvm-18/lib/clang/18"
+    },
+    "distribution": "Ubuntu 24.04.5 LTS"
+  },
+  "binaries": [
+    {
+      "path": "build-host/logoc",
+      "bytes": 667792,
+      "sha256": "c740e221abf0dbc9a84b5aa7b0883b1ff59d824726f4c871f757feb34dbc2373",
+      "format": "ELF64",
+      "architectures": [
+        "aarch64"
+      ],
+      "header": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              DYN (Position-Independent Executable file)\n  Machine:                           AArch64\n  Version:                           0x1\n  Entry point address:               0xae40\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          665872 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         9\n  Size of section headers:           64 (bytes)\n  Number of section headers:         30\n  Section header string table index: 29",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "dependencies": [
+        "libm.so.6",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "linux-arm64/transferred/relocated applications/hello",
+      "bytes": 71344,
+      "sha256": "ab65944cab67648e4d13308669f345bd98fd3cc43287b81b77a381829a6900a7",
+      "format": "ELF64",
+      "architectures": [
+        "aarch64"
+      ],
+      "header": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              DYN (Position-Independent Executable file)\n  Machine:                           AArch64\n  Version:                           0x1\n  Entry point address:               0x980\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          69424 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         9\n  Size of section headers:           64 (bytes)\n  Number of section headers:         30\n  Section header string table index: 29",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "dependencies": [
+        "libm.so.6",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "linux-arm64/transferred/relocated applications/parcel",
+      "bytes": 72880,
+      "sha256": "66d885031633f0275ce1d140c5bd8f7b435bd8859af23dda7d3003c3e7d0aae5",
+      "format": "ELF64",
+      "architectures": [
+        "aarch64"
+      ],
+      "header": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              DYN (Position-Independent Executable file)\n  Machine:                           AArch64\n  Version:                           0x1\n  Entry point address:               0xf40\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          70960 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         9\n  Size of section headers:           64 (bytes)\n  Number of section headers:         30\n  Section header string table index: 29",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "dependencies": [
+        "libm.so.6",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "linux-arm64/transferred/relocated applications/runtime-error",
+      "bytes": 71272,
+      "sha256": "c661883264fd51714c616984657655695e28942593b5b4edae48fab1e7be8029",
+      "format": "ELF64",
+      "architectures": [
+        "aarch64"
+      ],
+      "header": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              DYN (Position-Independent Executable file)\n  Machine:                           AArch64\n  Version:                           0x1\n  Entry point address:               0x900\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          69352 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         9\n  Size of section headers:           64 (bytes)\n  Number of section headers:         30\n  Section header string table index: 29",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "dependencies": [
+        "libm.so.6",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "linux-arm64/transferred/relocated applications/squares",
+      "bytes": 71960,
+      "sha256": "57047ca96a5d12af57e7c286e8084b7ec03cf7e3425338e72a0fc4b9c1b86253",
+      "format": "ELF64",
+      "architectures": [
+        "aarch64"
+      ],
+      "header": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              DYN (Position-Independent Executable file)\n  Machine:                           AArch64\n  Version:                           0x1\n  Entry point address:               0xc40\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          70104 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         9\n  Size of section headers:           64 (bytes)\n  Number of section headers:         29\n  Section header string table index: 28",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "dependencies": [
+        "libm.so.6",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "linux-arm64/native/relocated applications/hello",
+      "bytes": 71344,
+      "sha256": "ab65944cab67648e4d13308669f345bd98fd3cc43287b81b77a381829a6900a7",
+      "format": "ELF64",
+      "architectures": [
+        "aarch64"
+      ],
+      "header": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              DYN (Position-Independent Executable file)\n  Machine:                           AArch64\n  Version:                           0x1\n  Entry point address:               0x980\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          69424 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         9\n  Size of section headers:           64 (bytes)\n  Number of section headers:         30\n  Section header string table index: 29",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "dependencies": [
+        "libm.so.6",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "linux-arm64/native/relocated applications/parcel",
+      "bytes": 72880,
+      "sha256": "66d885031633f0275ce1d140c5bd8f7b435bd8859af23dda7d3003c3e7d0aae5",
+      "format": "ELF64",
+      "architectures": [
+        "aarch64"
+      ],
+      "header": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              DYN (Position-Independent Executable file)\n  Machine:                           AArch64\n  Version:                           0x1\n  Entry point address:               0xf40\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          70960 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         9\n  Size of section headers:           64 (bytes)\n  Number of section headers:         30\n  Section header string table index: 29",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "dependencies": [
+        "libm.so.6",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "linux-arm64/native/relocated applications/runtime-error",
+      "bytes": 71272,
+      "sha256": "c661883264fd51714c616984657655695e28942593b5b4edae48fab1e7be8029",
+      "format": "ELF64",
+      "architectures": [
+        "aarch64"
+      ],
+      "header": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              DYN (Position-Independent Executable file)\n  Machine:                           AArch64\n  Version:                           0x1\n  Entry point address:               0x900\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          69352 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         9\n  Size of section headers:           64 (bytes)\n  Number of section headers:         30\n  Section header string table index: 29",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "dependencies": [
+        "libm.so.6",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "linux-arm64/native/relocated applications/squares",
+      "bytes": 71960,
+      "sha256": "57047ca96a5d12af57e7c286e8084b7ec03cf7e3425338e72a0fc4b9c1b86253",
+      "format": "ELF64",
+      "architectures": [
+        "aarch64"
+      ],
+      "header": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              DYN (Position-Independent Executable file)\n  Machine:                           AArch64\n  Version:                           0x1\n  Entry point address:               0xc40\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          70104 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         9\n  Size of section headers:           64 (bytes)\n  Number of section headers:         29\n  Section header string table index: 28",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "dependencies": [
+        "libm.so.6",
+        "libc.so.6"
+      ]
+    }
+  ]
+}

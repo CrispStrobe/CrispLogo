@@ -32,6 +32,19 @@ and source head have the same tree. The [durable evidence index](qualification/2
 records original report hashes and artifact identities; later source,
 supplier or package changes need their own qualification.
 
+The later [PR #97 refresh](qualification/2026-12-13-js-random-sin.md#hosted-c-toolchain-and-desktop-refresh)
+retains successful original ACK/CrispLLVM receipts from
+[run 49156368570](https://github.com/CrispStrobe/CrispLogo/actions/runs/49156368570):
+the same two EM44/i386 fixtures, six EM22 cases and 15 CrispLLVM cases.
+Its tested merge `5b20d4c` and head `270e74b` share tree
+`763bac33850ddbb4b99faa26aa85483721876c75`. The separate
+[desktop run 49155660916](https://github.com/CrispStrobe/CrispLogo/actions/runs/49155660916)
+tested the head directly; Linux x86-64/ARM64, Windows ARM64 and Intel macOS
+originals are inspected and retained. At the 21:44 CET inspection, Windows
+x64 and Apple Silicon remained queued, as did hosted browser/package
+acceptance. The earlier five desktop sets above do not establish all six
+hosts for this newer source. CL11.2 and CL10.7–8 remain open.
+
 ## Starting point and order
 
 | Source inspected on 2026-12-04 | Evidence available to reuse |

@@ -103,9 +103,10 @@ remain separate.
 
 ## Browser compiler and packaged acceptance
 
-Hosted acceptance is pending. The committed tests require native and Wasm
-compilers to generate identical RANDOM/SIN modules; both source-built and
-relocated compiler packages must execute the fixtures and authored errors.
+Hosted browser/compiler/package acceptance is pending. The committed tests
+require native and Wasm compilers to generate identical RANDOM/SIN modules;
+both source-built and relocated compiler packages must execute the fixtures
+and authored errors.
 Chromium, Firefox and WebKit compare the complete sine trace, run seeded
 and host-randomness cases, and exercise the real production worker.
 The edited/downloaded offline export matrix includes both console fixtures.
@@ -118,6 +119,74 @@ success is inferred from that state. Its predecessor was cancelled by the
 ready-for-review event before running. Inspect the successful job, original
 engine reports and extracted-package results before merging PR #97 and
 closing these two tasks.
+
+## Hosted C toolchain and desktop refresh
+
+The [ACK/CrispLLVM run](https://github.com/CrispStrobe/CrispLogo/actions/runs/49156368570)
+completed successfully after this record's initial native replay. Its
+original reports and revision files are retained unchanged. The
+[provenance and inspection index](receipts/2026-12-13-js-random-sin/hosted/provenance.json)
+records the seven downloaded artifact hashes, every member's size and hash,
+fixture/report consistency checks, workflow jobs and the remaining queue.
+Receipt inspection here is separate from the original hosted execution.
+
+| Source identity | Value |
+| --- | --- |
+| PR #97 head; desktop `source.txt` | `270e74b44bc59d5e6108818ee74d730b53eeb333` |
+| Synthetic PR merge; ACK/CrispLLVM revision files | `5b20d4c6c69a1f3fb43639a70b812a09afd3fd2b` |
+| Complete tree shared by both revisions | `763bac33850ddbb4b99faa26aa85483721876c75` |
+
+GitHub commit metadata identifies the synthetic merge's parents as main
+`88b6e71d7afae103b21436ec08ed27fe8caf64fd` and the PR head, and gives both
+the same tree. This establishes that the two workflow checkout policies
+tested the same source tree. It does not substitute a later commit identity
+into any original receipt.
+
+| Route | Preserved execution result |
+| --- | --- |
+| Compact C89, ACK `9314c7160650612a94a2ef047fa7de18faf96174` | [Both EM44/i386 fixtures](receipts/2026-12-13-js-random-sin/hosted/ack/ack-em44-i386.json) and [all six EM22 cases](receipts/2026-12-13-js-random-sin/hosted/ack/ack-em22.json), with expected output/status, ABI and memory measurements, startup omission and mixed-model rejection. |
+| Rich C99, CrispLLVM 0.6.1 / adapter 0.8.0 | [15/15 required checks](receipts/2026-12-13-js-random-sin/hosted/crispllvm/crispllvm.json): all four Parcel paths, edited input/source, located failures, Square callbacks, cancellation/restart and dynamic-`RUN` refusal. |
+
+Both toolchain reports identify native `logoc` SHA-256
+`f2e9b6ff48d957b427e18c30f90835fd2d5791ebd110b9fa18314ce508e6a744`.
+The seven compiler-source hashes in the ACK report match the PR head.
+CrispLLVM's source remains `3092ee5f34b8a6a2df91f9eff43df1aa3d7ce6c3`;
+the successful job log verifies archive SHA-256
+`67b42b0f7b1151ef65936c572721d9c8b9358fe3ef4592053cbe106125a03966`
+and manifest SHA-256
+`3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55`.
+These are new executions for the existing C profiles. They do not execute
+the JavaScript emitter or close the CrispLLVM browser/live-input tasks.
+
+The separate [desktop run](https://github.com/CrispStrobe/CrispLogo/actions/runs/49155660916)
+has four completed, inspected receipt sets for the PR head:
+
+| Native host | Original receipt set | Inspected result |
+| --- | --- | --- |
+| Linux x86-64, Ubuntu Clang 18.1.3 | [Application report](receipts/2026-12-13-js-random-sin/hosted/desktop/linux-x86_64/applications/report.json), driver and ABI reports | Nine application observations, seven driver cases and five ELF64 executable identities. |
+| Intel macOS, Apple Clang 17.0.0, SDK 15.5 | [Transferred applications](receipts/2026-12-13-js-random-sin/hosted/desktop/macos-x86_64/transferred/report.json), [native regeneration](receipts/2026-12-13-js-random-sin/hosted/desktop/macos-x86_64/native/report.json), driver and ABI reports | Both nine-observation application sets, seven driver cases and nine Mach-O x86-64 executable identities. |
+| Linux ARM64, Ubuntu Clang 18.1.3 | [Transferred applications](receipts/2026-12-13-js-random-sin/hosted/desktop/linux-arm64/transferred/report.json), [native regeneration](receipts/2026-12-13-js-random-sin/hosted/desktop/linux-arm64/native/report.json), driver and ABI reports | Both nine-observation application sets, seven driver cases and nine ELF64 AArch64 executable identities. |
+| Windows ARM64, LLVM-MinGW Clang 21.1.5 / UCRT | [Transferred applications](receipts/2026-12-13-js-random-sin/hosted/desktop/windows-arm64/transferred/report.json), [native regeneration](receipts/2026-12-13-js-random-sin/hosted/desktop/windows-arm64/native/report.json), driver and ABI reports | Both nine-observation application sets, eight driver cases and nine PE32+ ARM64 executable identities; native ARM64 process/host fields are retained. |
+
+All four generated-C hashes in each consumer's native manifest match the
+Linux producer. The original generated-C archive was also inspected against its
+[retained manifest](receipts/2026-12-13-js-random-sin/hosted/desktop/generated/manifest.json)
+and the source fixtures. The application reports preserve fractional SVG
+geometry, positioned failure, all four Parcel outcomes, Ctrl-Z handling and
+four prompt-before-reply exchanges with CRLF replies. Driver reports retain
+the previous output after failure, reject three input aliases, leave no
+temporary files and replace the output after a successful compilation.
+Windows additionally rejects a case-only input alias and a locked output
+replacement; its original CRLF SVG and driver diagnostics are preserved.
+
+At the **13 December, 21:44 CET** inspection, Windows x64 and Apple Silicon
+jobs in this desktop run were still queued without executed steps.
+The browser compiler/package job and general host
+CI job were also queued on `ubuntu-latest` without an assigned runner.
+The API exposes no more specific queue cause. Older receipt sets remain
+valid for their named revisions; they do not fill these two new cells.
+CL11.2, CL10.7 and CL10.8 remain open. No consumer pin or downloadable
+package was changed by this receipt update.
 
 ## C output preservation and pre-implementation checks
 
@@ -171,5 +240,7 @@ All three snapshots predate this change. A general compiler update must
 preserve the separate circuit configuration and interpreter pin. No consumer
 artifact was replaced during this work. The observed CrispLogo compatibility
 workflow retains ACK `9314c716` and CrispLLVM `v0.6.1`; their exact selected
-archive and manifest hashes are in the inventory. This records prerequisites,
-not an adoption, package release or new supplier execution.
+archive and manifest hashes are in the inventory. The inventory itself
+records prerequisites, not an adoption or package release. The later
+[hosted refresh](#hosted-c-toolchain-and-desktop-refresh) records the new
+executions against those same selected suppliers.

@@ -6,7 +6,8 @@ checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
 This queue was reconciled on **13 December 2026**, through the #97
-RANDOM/SIN implementation and its native qualification. Each linked
+RANDOM/SIN implementation, native qualification and hosted C toolchain
+receipts. Browser/package acceptance remains open. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
 a supplier dependency or hardware work; its description says which.
@@ -16,14 +17,18 @@ a supplier dependency or hardware work; its description says which.
 - **ACK and CrispLLVM:** current-source compact C89 passed ACK EM44,
   Linux/i386 and EM22; rich C99 passed all 15 released-CrispLLVM console
   cases. Original hosted receipts are retained with verified artifact and
-  supplier identities (CL11.7).
+  supplier identities (CL11.7). The #97 source tree also passed the same
+  fixed cases; its [new hosted receipts](docs/qualification/2026-12-13-js-random-sin.md#hosted-c-toolchain-and-desktop-refresh)
+  preserve the distinct merge/head identities.
   [Hosted evidence](docs/qualification/2026-12-13-language-slices.md#hosted-ack-and-crispllvm) ·
   [Source-build receipts](docs/qualification/2026-12-13-toolchains.md) ·
   [Supported profiles](docs/TOOLCHAIN-COMPATIBILITY.md)
-- **Desktop:** current-source native Linux/Windows x64/ARM64 and Intel
-  macOS jobs passed, with all five original receipt sets inspected and
+- **Desktop:** the earlier qualified source passed native Linux/Windows
+  x64/ARM64 and Intel macOS, with all five original receipt sets inspected and
   retained. Apple Silicon still lacks a completed receipt under CL11.2;
-  the old queued job was cancelled before executing.
+  the old queued job was cancelled before executing. The #97 source has
+  fresh retained Linux x86-64/ARM64, Windows ARM64 and Intel macOS sets;
+  its other two native jobs are still queued.
   [Dated CI snapshot](docs/COMPILER-TARGETS.md#qualification-snapshot-on-13-december-2026)
 - **Existing browser work:** static JavaScript export, `FS`/`FULLSCREEN`,
   `WINDOW`, palette commands, `INT`, `ABS`, `SETPOS` and the compiled live terminal are
@@ -42,8 +47,10 @@ a supplier dependency or hardware work; its description says which.
 
 - [ ] **[CL11.2 · Desktop receipt closeout](docs/COMPILER-TARGETS.md#desktop-and-distribution).**
   Complete and inspect the current-source Apple Silicon receipt set;
-  the other five sets are retained. Preserve four C regeneration
-  comparisons, both application sets, driver behavior and ABI checks.
+  the other five sets are retained for the earlier qualified source.
+  The #97 refresh still lacks Windows x64 and Apple Silicon sets. Preserve
+  four C regeneration comparisons, both application sets, driver behavior
+  and ABI checks.
 - [ ] **[CL00.2 · Current-source distributions](docs/COMPILER-TARGETS.md#cl002-current-source-compiler-distributions).**
   Rebuild and admit the native Linux compiler and browser compiler archives
   from a selected qualified revision. Check inventories, hashes, notices,
