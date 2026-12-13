@@ -80,6 +80,17 @@ def budget(interpreter, image, work, expected):
     return low
 
 
+def missing_startup(ack, interpreter, work, env):
+    status, out, err = execute([ack, "-mem44", "status.e", "-o", "bare.img"], work, env)
+    if status == 0:
+        verify(execute([interpreter, "bare.img"], work, {}), (0, b"", b""), "missing startup")
+        return {"link_status": 0, "runtime_status": 0, "image_created": True}
+    if (status != 1 or out or b"Unresolved references" not in err or
+            b"_m_a_i_n" not in err or (work / "bare.img").exists()):
+        raise ValueError(f"unexpected missing-startup rejection: {status} {out!r} {err!r}")
+    return {"link_status": status, "stderr": err.decode(), "image_created": False}
+
+
 def qualify(args, work):
     ack = args.sdk / "bin/ack"
     interpreter = args.em_int or args.sdk / "lib/ack/em_int"
@@ -128,7 +139,10 @@ def qualify(args, work):
                            re.findall(r"^ pro \$(\w+),(\d+)$", em, re.M))
         # ACK's i386 object keeps the compact support before the generated
         # procedures/main in the same .text section; anm prints hex offsets.
+        # external-em.py keeps link intermediates private, so request the
+        # measured object explicitly from the same validated EM module.
         obj = source.with_suffix(".o")
+        checked([ack, "-mlinux386", "-.c", "-c.o", module.name, "-o", obj.name], work, env)
         symbols = checked([args.sdk / "bin/anm", "-n", obj.name], work, env).decode()
         starts = {name: int(address, 16) for address, name in
                   re.findall(r"^\s*([\da-f]+)\s+0\s+[-E]\s+_(\w+)$", symbols, re.M)}
@@ -150,15 +164,14 @@ def qualify(args, work):
                          "program_object": {"compact_support_text": body_start,
                                             "generated_procedures_and_main_text": text - body_start,
                                             "rom": rom, "data": data, "bss": bss}}}
-    # A constant status makes the implicit (runtime-less) startup's silent
-    # reset to zero distinguishable from a properly linked application.
+    # A constant status distinguishes the explicit C startup from either a
+    # rejected bare module or the legacy startup's silent reset to zero.
     (work / "status.c").write_text("int main(void) { return 23; }\n", encoding="ascii")
     checked([ack, "-mem44", "-c.e", "status.c"], work, env)
     checked(wrap + ["-o", "status.img", "status.e"], work, env)
     verify(execute([interpreter, "status.img"], work, {}), (23, b"", b""), "C startup")
-    checked([ack, "-mem44", "status.e", "-o", "bare.img"], work, env)
-    verify(execute([interpreter, "bare.img"], work, {}), (0, b"", b""), "missing startup")
-    report["startup_control"] = {"c_runtime": 23, "runtime_omitted": 0}
+    report["startup_control"] = {"c_runtime": 23,
+                                 "runtime_omitted": missing_startup(ack, interpreter, work, env)}
     return report
 
 
