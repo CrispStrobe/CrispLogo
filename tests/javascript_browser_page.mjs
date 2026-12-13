@@ -2,6 +2,7 @@
 import {LogoApplicationRunner} from './js-application.mjs';
 import {runLogo as draw} from './squares.mjs';
 import {runLogo as drawPalette} from './palette.mjs';
+import {runLogo as drawSetpos} from './setpos.mjs';
 import parcelInputs from './parcel-inputs.mjs';
 
 async function replay() {
@@ -32,7 +33,7 @@ async function replay() {
   const startupInt = await consoleRun('startup-int');
   const startupAbs = await consoleRun('startup-abs');
   const languageFailures = {};
-  for (const name of ['int', 'abs', 'background', 'pen']) {
+  for (const name of ['int', 'abs', 'background', 'pen', 'setpos', 'setpos-short', 'setpos-bounds']) {
     let text = '';
     const diagnostics = [], events = [];
     const status = await run(name + '-failure', {write: part => { text += part; },
@@ -46,6 +47,14 @@ async function replay() {
     const replayed = [];
     if (drawPalette({turtle: event => { replayed.push(event); }}) !== 0 ||
         JSON.stringify(replayed) !== JSON.stringify(paletteEvents)) throw new Error('Palette state leaked between runs');
+  }
+  const setposEvents = [];
+  const setposStatus = await run('setpos', {turtle: event => setposEvents.push(event)});
+  const setpos = {status: setposStatus, events: setposEvents};
+  for (let i = 0; i < 2; i++) {
+    const replayed = [];
+    if (drawSetpos({turtle: event => { replayed.push(event); }}) !== 0 ||
+        JSON.stringify(replayed) !== JSON.stringify(setposEvents)) throw new Error('SETPOS state leaked between runs');
   }
   const itemDiagnostics = [];
   const itemFailure = await run('item-failure', {diagnostic: event => itemDiagnostics.push(event)});
@@ -110,7 +119,7 @@ async function replay() {
   const parcel = {balanced: await fresh, eof: await consoleRun('parcel')};
   for (const name of ['invalid', 'uneven']) parcel[name] = await consoleRun('parcel', encode(parcelInputs[name]));
   const badInput = await consoleRun('parcel', 'blue').then(() => '', e => e.name);
-  return {consoleResult, predicates, item, computedLists, startupInt, startupAbs, palette, languageFailures,
+  return {consoleResult, predicates, item, computedLists, startupInt, startupAbs, palette, setpos, languageFailures,
     itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics,
     stopped, marker, parcel, badInput};
 }

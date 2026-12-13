@@ -109,19 +109,28 @@ test('the fractional square produces the interpreter framebuffer and seven order
   assert.deepEqual(ink(rendered.stdout), ink(reference.stdout));
 });
 
-function c99TurtleTrace(t, source) {
+function c99TurtleRun(t, source, filename = 'stars.lgo') {
   const cwd = workspace(t);
-  writeFileSync(join(cwd, 'stars.lgo'), source);
-  const generated = processResult(compiler, ['stars.lgo', '-o', 'stars.c'], {cwd});
+  writeFileSync(join(cwd, filename), source);
+  const generated = processResult(compiler, [filename, '-o', 'stars.c'], {cwd});
   assert.equal(generated.status, 0, generated.stderr);
   const binary = join(cwd, 'stars');
   const linked = processResult(process.env.CC || 'cc', ['-std=c99', '-DLOGO_NO_MAIN',
     '-include', 'stars.c', join(root, 'tests/fixtures/compiler/stars-trace-host.c'),
     '-lm', '-o', binary], {cwd});
   assert.equal(linked.status, 0, linked.stderr);
-  const reference = processResult(binary, ['full-trace'], {cwd});
+  return processResult(binary, ['full-trace'], {cwd});
+}
+
+function c99TurtleTrace(t, source) {
+  const reference = c99TurtleRun(t, source);
   assert.equal(reference.status, 0, reference.stderr);
-  return reference.stdout.trimEnd().split('\n').map(row => JSON.parse(row));
+  return reference.stdout.trimEnd().split('\n').map(row => {
+    const event = JSON.parse(row);
+    // The host prints nine significant digits, enough to recover each C float.
+    for (const field of ['x1', 'y1', 'x2', 'y2', 'heading']) event[field] = Math.fround(event[field]);
+    return event;
+  });
 }
 
 function c99Console(t, source, input) {
@@ -161,6 +170,121 @@ test('Stars palette state and event order match C99 and the interpreter framebuf
   assert.deepEqual([reference.status, rendered.status], [0, 0]);
   assert.ok(ink(reference.stdout).length > 0);
   assert.deepEqual(ink(rendered.stdout), ink(reference.stdout));
+});
+
+test('Stars SETPOS preserves C99 event order and interpreter pixels with pen-up gaps', async t => {
+  const source = fixture('tests/fixtures/compiler/stars-setpos.lgo');
+  const events = c99TurtleTrace(t, source);
+  assert.deepEqual(events.filter(e => e.kind === 'line').map(e => [e.x1, e.y1, e.x2, e.y2]),
+    [[-12.5, 9.25, 4.5, -6.75], [4.5, -6.75, 8, 2], [7, -2.5, 10.25, 3.5]]);
+  const runLogo = await application(t, source, 'stars.lgo');
+  for (let i = 0; i < 2; i++)
+    assert.deepEqual(observe(runLogo), {output: '', diagnostics: [], events, status: 0});
+
+  const ink = text => text.split('\n').filter(row => row.startsWith('ink '));
+  const reference = processResult(board, [], {input: source});
+  const strokes = events.filter(e => e.kind === 'line' || e.kind === 'clear')
+    .map(e => e.kind === 'clear' ? 'clear' :
+      ['line', e.x1, e.y1, e.x2, e.y2, e.pen_colour].join(' '));
+  const rendered = processResult(board, ['--raster'], {input: strokes.join('\n') + '\n'});
+  assert.deepEqual([reference.status, rendered.status], [0, 0]);
+  assert.ok(ink(reference.stdout).length > 0);
+  assert.deepEqual(ink(rendered.stdout), ink(reference.stdout));
+});
+
+test('SETPOS rounds coordinates to binary32, keeps signed zero and ignores unused list tails', async t => {
+  const source = 'setpos se "16777217 "-16777217\n' +
+    'setpos [1000000001 -1000000001 [unused] nope]\n' +
+    'setpos se "1.25e1 "-1n1\n' +
+    'setpos [-0 0]\n';
+  const events = c99TurtleTrace(t, source);
+  assert.deepEqual(events.filter(e => e.kind === 'line').map(e => [e.x2, e.y2]),
+    [[16777216, -16777216], [1000000000, -1000000000], [12.5, -0.1], [-0, 0]]
+      .map(row => row.map(Math.fround)));
+  const runLogo = await application(t, source);
+  for (let replay = 0; replay < 2; replay++)
+    assert.deepEqual(observe(runLogo), {status: 0, output: '', diagnostics: [], events});
+});
+
+test('SETPOS validates the first two list items before requiring a turtle host', async t => {
+  for (const value of ['"hello', '"', '[]', '[1]', '[oops]', '[oops 2]',
+    '[1 oops]', '[[1] 2]', '[1 [2]]', '[inf 0]', '[0 nan]']) {
+    const source = 'to probe\n  print "before\n  SeTpOs ' + value +
+      '\n  print "after\nend\nprobe\n';
+    const native = c99Console(t, source);
+    assert.deepEqual([native.status, native.stdout], [1, 'before\n']);
+    const message = native.stderr.replace(/^program\.lgo:3:3: /, '').trimEnd();
+    assert.match(message, /^(SeTpOs doesn't like .* as input|Too few items in .*) in probe$/);
+    const interpreted = processResult(oracle, ['--batch'], {input: source});
+    assert.deepEqual([interpreted.status, interpreted.stdout, interpreted.stderr],
+      [1, 'before\n', '<stdin>:6: ' + message + '\n']);
+    const runLogo = await application(t, source);
+    for (const extra of [{}, {turtle: undefined}]) {
+      assert.deepEqual(observe(runLogo, extra), {status: 1, output: 'before\n', events: [],
+        diagnostics: [{file: 'program.lgo', line: 3, column: 3, message}]});
+    }
+  }
+});
+
+test('SETPOS bounds and nonfinite coordinates match C99 with missing-host precedence', async t => {
+  for (const value of ['[1e99 0]', '[-1e99 0]', '[0 1e99]', '[0 -1e99]',
+    '[1000000064 0]', '[0 -1000000064]']) {
+    const source = 'to probe\n  SeTpOs ' + value + '\nend\nprobe\n';
+    const native = c99TurtleRun(t, source, 'program.lgo');
+    assert.deepEqual([native.status, native.stdout, native.stderr],
+      [1, '', 'program.lgo:2:3: Turtle out of bounds in probe\n']);
+    const noHost = c99Console(t, source);
+    assert.deepEqual([noHost.status, noHost.stdout, noHost.stderr],
+      [1, '', 'program.lgo:2:3: Turtle host unavailable in probe\n']);
+    const runLogo = await application(t, source);
+    for (const [extra, message] of [[{}, 'Turtle out of bounds in probe'],
+      [{turtle: undefined}, 'Turtle host unavailable in probe']]) {
+      assert.deepEqual(observe(runLogo, extra), {status: 1, output: '', events: [],
+        diagnostics: [{file: 'program.lgo', line: 2, column: 3, message}]});
+    }
+  }
+});
+
+test('SETPOS reports computed nonfinite list words using the C99 and interpreter conversion', async t => {
+  for (const expression of ['product 1e35 1e35',
+    'difference product 1e35 1e35 product 1e35 1e35']) {
+    const source = 'to probe\n  setpos list ' + expression + ' 0\nend\nprobe\n';
+    const native = c99Console(t, source);
+    assert.equal(native.status, 1);
+    const message = native.stderr.replace(/^program\.lgo:2:3: /, '').trimEnd();
+    assert.match(message, /^setpos doesn't like \[.* 0\] as input in probe$/);
+    const interpreted = processResult(oracle, ['--batch'], {input: source});
+    assert.deepEqual([interpreted.status, interpreted.stdout, interpreted.stderr],
+      [1, '', '<stdin>:4: ' + message + '\n']);
+    assert.deepEqual(observe(await application(t, source)), {status: 1, output: '', events: [],
+      diagnostics: [{file: 'program.lgo', line: 2, column: 3, message}]});
+  }
+});
+
+test('SETPOS evaluates coordinate reporters once and restarts after either event is rejected', async t => {
+  const source = 'to coordinate :value\n  print :value\n  output :value\nend\n' +
+    'to position\n  output (sentence coordinate 3.5 coordinate -2.25 coordinate 99)\nend\n' +
+    'to draw\n  SeTpOs position\n  fd 1\nend\ndraw\n';
+  const native = c99TurtleRun(t, source, 'program.lgo');
+  assert.deepEqual([native.status, native.stderr], [0, '3.5\n-2.25\n99\n']);
+  const events = native.stdout.trimEnd().split('\n').map(row => JSON.parse(row));
+  assert.deepEqual(events.map(e => e.kind), ['line', 'pose', 'line', 'pose']);
+  const runLogo = await application(t, source);
+  for (const rejectedKind of ['line', 'pose']) {
+    const delivered = [];
+    const result = observe(runLogo, {turtle: event => {
+      delivered.push(event);
+      return event.kind !== rejectedKind;
+    }});
+    assert.deepEqual(result, {status: 1, output: '3.5\n-2.25\n99\n', events: [],
+      diagnostics: [{file: 'program.lgo', line: 9, column: 3,
+        message: 'Turtle host rejected event in draw'}]});
+    assert.deepEqual(delivered, events.slice(0, rejectedKind === 'line' ? 1 : 2));
+    assert.deepEqual(observe(runLogo), {status: 0, output: '3.5\n-2.25\n99\n', diagnostics: [], events});
+  }
+  assert.deepEqual(observe(runLogo, {turtle: undefined}), {status: 1, output: '3.5\n-2.25\n99\n', events: [],
+    diagnostics: [{file: 'program.lgo', line: 9, column: 3,
+      message: 'Turtle host unavailable in draw'}]});
 });
 
 test('palette errors precede missing-host errors and retain the authored alias', async t => {
@@ -321,7 +445,7 @@ test('parenthesized ABS shares the interpreter staging limit and releases comple
   }]});
 });
 
-test('reviewed example archive advances startup beyond ABS', () => {
+test('reviewed example archive advances startup beyond ABS and Stars beyond SETPOS', () => {
   const result = processResult('python3', [join(root, 'scripts/audit_compiler_examples.py'),
     '--compiler', compiler, '--target', 'js'], {cwd: root, timeout: 60000});
   assert.equal(result.status, 0, result.stderr);
@@ -332,6 +456,9 @@ test('reviewed example archive advances startup beyond ABS', () => {
   // must never regress to rejecting the now-supported ABS reporter.
   assert.ok(startup && (startup.admitted ||
     !startup.diagnostic.includes('abs is outside the JavaScript profile')), result.stdout);
+  const stars = rows.find(row => row.source === 'samples/stars');
+  assert.ok(stars && (stars.admitted ||
+    !stars.diagnostic.includes('setpos is outside the JavaScript profile')), result.stdout);
   console.log('Reviewed JavaScript archive audit:\n' + result.stdout);
 });
 

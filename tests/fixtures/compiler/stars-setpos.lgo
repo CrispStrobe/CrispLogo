@@ -1,0 +1,17 @@
+; Copyright 2026 CrispLogo contributors. SPDX-License-Identifier: MIT.
+; Reduce the reviewed Stars pen-up SETPOS SE move to supplied coordinates.
+to stars.position :x :y
+  pu
+  setpos se :x :y
+  pd
+end
+cs fs window
+setbg 0
+setpc 249
+stars.position -12.5 9.25
+setpos [4.5 -6.75]
+setpos [8 2 ignored [extra]]
+pu
+setpos se "007 "-2.5
+pd
+setpos (list 10.25 3.5)

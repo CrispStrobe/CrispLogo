@@ -27,6 +27,7 @@ const cases = [
     {profile: 'js', filename: 'fullscreen.lgo', result: 'fullscreenJsSha256', path: './fixtures/compiler/stars-fullscreen.lgo'},
     {profile: 'js', filename: 'window.lgo', result: 'windowJsSha256', path: './fixtures/compiler/stars-window.lgo'},
     {profile: 'js', filename: 'stars-palette.lgo', result: 'paletteJsSha256', path: './fixtures/compiler/stars-palette.lgo'},
+    {profile: 'js', filename: 'stars-setpos.lgo', result: 'setposJsSha256', path: './fixtures/compiler/stars-setpos.lgo'},
     {profile: 'js', filename: 'startup-int.lgo', result: 'intJsSha256', path: './fixtures/compiler/startup-int.lgo'},
     {profile: 'js', filename: 'startup-abs.lgo', result: 'absJsSha256', path: './fixtures/compiler/startup-abs.lgo'}
 ];

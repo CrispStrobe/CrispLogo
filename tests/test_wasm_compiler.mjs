@@ -17,7 +17,9 @@ for (const [profile, filename, fixture] of [
     ['js', 'semantics.lgo', 'fixtures/compiler/semantics.lgo'],
     ['js', 'parcel.lgo', '../logo/games/parcel'],
     ['js', 'stars-palette.lgo', 'fixtures/compiler/stars-palette.lgo'],
-    ['js', 'startup-int.lgo', 'fixtures/compiler/startup-int.lgo']
+    ['js', 'stars-setpos.lgo', 'fixtures/compiler/stars-setpos.lgo'],
+    ['js', 'startup-int.lgo', 'fixtures/compiler/startup-int.lgo'],
+    ['js', 'startup-abs.lgo', 'fixtures/compiler/startup-abs.lgo']
 ]) {
     test(`${profile} worker and native compiler emit identical source for ${filename}`, async t => {
         const work = await mkdtemp(join(tmpdir(), 'logo-compiler-test-'));
@@ -28,7 +30,7 @@ for (const [profile, filename, fixture] of [
         execFileSync(nativeCompiler, ['--target', profile, filename, '-o', output], {cwd: work});
         const generated = await compileLogo(await readFile(source, 'utf8'), {profile, filename});
         assert.equal(generated, await readFile(join(work, output), 'utf8'));
-        if (filename === 'startup-int.lgo' || filename === 'stars-palette.lgo') {
+        if (['startup-int.lgo', 'startup-abs.lgo', 'stars-palette.lgo', 'stars-setpos.lgo'].includes(filename)) {
             await writeFile(join(work, 'packaged.mjs'), generated);
             const {runLogo} = await import(pathToFileURL(join(work, 'packaged.mjs')));
             for (let replay = 0; replay < 2; replay++) {
@@ -38,9 +40,15 @@ for (const [profile, filename, fixture] of [
                     turtle: event => events.push(event), diagnostic: event => diagnostics.push(event)});
                 assert.equal(status, 0);
                 assert.deepEqual(diagnostics, []);
-                if (filename === 'startup-int.lgo') {
-                    assert.equal(stdout, await readFile(new URL('fixtures/compiler/startup-int.stdout', import.meta.url), 'utf8'));
+                if (filename.startsWith('startup-')) {
+                    assert.equal(stdout, await readFile(new URL('fixtures/compiler/' + filename.replace('.lgo', '.stdout'), import.meta.url), 'utf8'));
                     assert.deepEqual(events, []);
+                } else if (filename === 'stars-setpos.lgo') {
+                    assert.equal(stdout, '');
+                    assert.deepEqual(events.filter(event => event.kind === 'line').map(event =>
+                        [event.x1, event.y1, event.x2, event.y2]),
+                    [[-12.5, 9.25, 4.5, -6.75], [4.5, -6.75, 8, 2], [7, -2.5, 10.25, 3.5]]);
+                    assert.deepEqual([events.at(-1).x2, events.at(-1).y2], [10.25, 3.5]);
                 } else {
                     assert.equal(stdout, '');
                     assert.deepEqual(events.filter(event => event.kind === 'line').map(event =>
@@ -53,11 +61,15 @@ for (const [profile, filename, fixture] of [
     });
 }
 
-test('packaged JavaScript preserves INT and palette runtime diagnostics', async t => {
+test('packaged JavaScript preserves numeric, palette and SETPOS runtime diagnostics', async t => {
     const work = await mkdtemp(join(tmpdir(), 'logo-packaged-diagnostics-'));
     t.after(() => rm(work, {recursive: true, force: true}));
     for (const [name, instruction, column, message] of [
         ['int', 'print InT [blue]', 9, "InT doesn't like [blue] as input in probe"],
+        ['abs', 'print AbS [blue]', 9, "AbS doesn't like [blue] as input in probe"],
+        ['setpos', 'SeTpOs [blue 2]', 3, "SeTpOs doesn't like [blue 2] as input in probe"],
+        ['setpos-short', 'setpos [1]', 3, "Too few items in [1] in probe"],
+        ['setpos-bounds', 'setpos [1e99 0]', 3, "Turtle out of bounds in probe"],
         ['background', 'SeTbG 255', 3, "SeTbG doesn't like 255 as input in probe"],
         ['pen', 'SeTpC 65536', 3, "SeTpC doesn't like 65536 as input in probe"]
     ]) {

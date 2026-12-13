@@ -259,6 +259,14 @@ function createRuntime(host, file) {
         }
     }
 
+    function position(nextX, nextY) {
+        if (!(Math.abs(nextX) <= 1e9 && Math.abs(nextY) <= 1e9)) fail("Turtle out of bounds");
+        if (penDown) turtleEvent("line", nextX, nextY);
+        x = nextX;
+        y = nextY;
+        turtleEvent("pose");
+    }
+
     return {
         root,
         poll,
@@ -410,6 +418,22 @@ function createRuntime(host, file) {
             }
         },
         turtle(op, spelling, value) {
+            if (op === "setpos") {
+                if (!Array.isArray(value))
+                    fail(spelling + " doesn't like " + logoText(value) + " as input");
+                const coordinates = [];
+                // Consume each coordinate in order, ignoring any list tail.
+                for (let i = 0; i < 2; i++) {
+                    if (i === value.length) fail("Too few items in " + logoText(value));
+                    const coordinate = asLogoNumber(value[i]);
+                    if (coordinate === undefined)
+                        fail(spelling + " doesn't like " + logoText(value) + " as input");
+                    coordinates.push(coordinate);
+                }
+                if (!host.turtle) fail("Turtle host unavailable");
+                position(coordinates[0], coordinates[1]);
+                return;
+            }
             const angleOrDistance = value === undefined ? 0 : numeric(value, spelling);
             const background = op === "setbackground";
             if (background || op === "setpencolor") {
@@ -452,11 +476,7 @@ function createRuntime(host, file) {
                 const radians = f32((heading % 360) * f32(f32(Math.PI) / 180));
                 const nextX = f32(x + f32(f32(Math.sin(radians)) * distance));
                 const nextY = f32(y + f32(f32(Math.cos(radians)) * distance));
-                if (!(Math.abs(nextX) <= 1e9 && Math.abs(nextY) <= 1e9)) fail("Turtle out of bounds");
-                if (penDown) turtleEvent("line", nextX, nextY);
-                x = nextX;
-                y = nextY;
-                turtleEvent("pose");
+                position(nextX, nextY);
                 break;
             }
             default: throw new Error("Unknown compiled Logo turtle command " + op);

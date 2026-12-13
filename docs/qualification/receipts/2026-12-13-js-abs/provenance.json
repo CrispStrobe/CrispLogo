@@ -1,0 +1,110 @@
+{
+  "schema": "crisplogo-js-abs-provenance-v1",
+  "source": {
+    "revision": "ee3bc4dc596e87733a73a54d1d0f445f00b775ff",
+    "tree": "cd0a4b86fcf85f71a7e4351f8346f34a4ebb4ba9"
+  },
+  "run": {
+    "id": 49148047855,
+    "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49148047855",
+    "jobId": 151188246256,
+    "conclusion": "success"
+  },
+  "artifact": {
+    "id": 16691007834,
+    "name": "pico-logo-browser-ee3bc4dc596e87733a73a54d1d0f445f00b775ff",
+    "bytes": 495589,
+    "sha256": "567b3ab553f84820b21f8a20e9c29f9f777f6da9989438433f321d78cdcba940"
+  },
+  "originalFiles": [
+    {
+      "path": "compiler-chromium.json",
+      "member": "dist/browser-evidence/compiler-chromium.json",
+      "bytes": 1257,
+      "sha256": "5f8215c6d19edacaaca5e2bb81aae366ea98ec2b5e74be9e7da69ca426a35725"
+    },
+    {
+      "path": "javascript-chromium.json",
+      "member": "dist/browser-evidence/javascript-chromium.json",
+      "bytes": 9925,
+      "sha256": "6825975eeb9c4ebe0e010f17986d7c63b7ae17e3c4f17dc6b977874827daf9af"
+    },
+    {
+      "path": "compiler-firefox.json",
+      "member": "dist/browser-evidence/compiler-firefox.json",
+      "bytes": 1248,
+      "sha256": "a8c5c8bd46891f0f1242135ba4e5eee1f242a3ad87ee99b062882470ce0d377b"
+    },
+    {
+      "path": "javascript-firefox.json",
+      "member": "dist/browser-evidence/javascript-firefox.json",
+      "bytes": 9916,
+      "sha256": "7fb87ec15e6f20b576fe2a2a785102a6ad806358f68b4118c46a9bd827461037"
+    },
+    {
+      "path": "compiler-webkit.json",
+      "member": "dist/browser-evidence/compiler-webkit.json",
+      "bytes": 1246,
+      "sha256": "9d2a54b3918474245b691531a135e4395aafe5e291d54376a83d0d5ad85c89bd"
+    },
+    {
+      "path": "javascript-webkit.json",
+      "member": "dist/browser-evidence/javascript-webkit.json",
+      "bytes": 9914,
+      "sha256": "5e947f94189df390c851ff75a350decb30dd21a1cb30a6d09569d774705486b0"
+    },
+    {
+      "path": "compiler-package-manifest.json",
+      "member": "manifest.json",
+      "bytes": 3227,
+      "sha256": "c43d12f2fdd0599822690a632da96e3b90a8fcf24c3b2bc5bf92f86ec119ba67",
+      "package": "dist/logoc-browser.tar.gz"
+    },
+    {
+      "path": "compiler-build.json",
+      "member": "compiler/build.json",
+      "bytes": 1030,
+      "sha256": "ebcb5c9270fe41a4f71ba3abce33f7d4cb31e0706218190ad64db5408496cd4d",
+      "package": "dist/logoc-browser.tar.gz"
+    },
+    {
+      "path": "runtime-package-manifest.json",
+      "member": "manifest.json",
+      "bytes": 4266,
+      "sha256": "b70e5317b290ed5cadc644bc0fdcf8516a4020b387594aee78b12e3ae9874800",
+      "package": "dist/pico-logo-browser.tar.gz"
+    },
+    {
+      "path": "runtime-build.json",
+      "member": "runtime/build.json",
+      "bytes": 18257,
+      "sha256": "e6ee505c26354ee8cc85505424219f4e053d63cf431f4b3e9ae3e8f6b0806795",
+      "package": "dist/pico-logo-browser.tar.gz"
+    }
+  ],
+  "packages": [
+    {
+      "path": "dist/logoc-browser.tar.gz",
+      "bytes": 234135,
+      "sha256": "b4a1bce4d6eb43e4ee59be25c60d79499b51c50068b633ab8a53243cb186fec5",
+      "files": 16,
+      "inventoryVerified": true
+    },
+    {
+      "path": "dist/pico-logo-browser.tar.gz",
+      "bytes": 178452,
+      "sha256": "353bc2a88ed450e82ee97d9522917aeaf99919b45e3c7a80d526ffe6cb544df2",
+      "files": 23,
+      "inventoryVerified": true
+    }
+  ],
+  "inspection": {
+    "threeBrowserAbsCompilerHashesAgree": true,
+    "threeBrowserAbsOutputMatchesFixture": true,
+    "threeBrowserAuthoredAbsDiagnosticsMatch": true,
+    "packageSourcesMatchHeadAndTree": true,
+    "archiveFileSizesHashesAndModesVerified": true,
+    "compilerRuntimeOutputHashesVerified": true,
+    "runtimeManifestLegacyRepositoryUrlPreserved": true
+  }
+}

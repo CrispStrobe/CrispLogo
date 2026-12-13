@@ -40,6 +40,16 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 
 ## 13 December 2026
 
+- **JavaScript magnitude reporter (CL10.6).** Reviewed and merged
+  [PR #94](https://github.com/CrispStrobe/CrispLogo/pull/94) at `3a9aec9`.
+  `ABS` matches binary32 conversion and signed-zero behavior, including
+  numeric words, nonfinite results, one-time effects and parenthesized staging.
+  Three browser engines passed native/compiler identity and application
+  replay; the exact relocated compiler package passed a separate local ABS
+  replay. Original reports, manifests, build receipts and artifact hashes
+  are retained. The complete startup source now reaches `SIN` at 8:34;
+  JavaScript admission remains 3/11.
+  [Qualification and boundaries](docs/qualification/2026-12-13-js-abs.md)
 - **Hosted receipt closeout (CL11.7).** Inspected and retained the original
   reports from #92's current-source ACK, CrispLLVM and browser runs. The
   fixed two EM44/i386 and six EM22 cases passed with their ABI/startup/memory

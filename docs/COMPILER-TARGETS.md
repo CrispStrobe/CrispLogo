@@ -470,7 +470,7 @@ result. The candidates below remain decisions, not a bulk porting commitment.
 **Implemented:** aliases, per-run palette state, ordered events and defined
 range refusals, with Node/C99/interpreter and browser/package regressions.
 [Language-slice record](qualification/2026-12-13-language-slices.md).
-The next archive refusal is `SETPOS` at 7:5, scoped as CL10.5 below.
+The subsequent `SETPOS` refusal at 7:5 is handled by CL10.5 below.
 
 **Prerequisite:** use the unchanged reviewed `samples/stars` source. The
 baseline first JS refusal was `SETBG` at 3:3; `FS`/`FULLSCREEN` and `WINDOW`
@@ -488,7 +488,7 @@ alone is not a claim that the complete Stars program executes as JavaScript.
 **Implemented:** binary32 `INT`, numeric-word conversion and authored errors,
 including parenthesized calls and the shared eight-call staging limit.
 [Language-slice record](qualification/2026-12-13-language-slices.md).
-The next archive refusal is `ABS` at 6:31, scoped as CL10.6 below.
+The subsequent `ABS` refusal at 6:31 is handled by CL10.6 below.
 
 **Prerequisite:** preserve the reviewed `startup` source and reduce its
 baseline first JS refusal, `INT` at 6:25, to a focused fixture.
@@ -520,6 +520,14 @@ if the selected implementation does not admit it.
 
 ### CL10.5 JavaScript Stars absolute position
 
+**Implemented, hosted acceptance pending:** the JavaScript emitter admits
+`SETPOS`; Node regression coverage compares full C99 events and independently
+rasterized interpreter pixels. List conversion, errors, one-time effects
+and host rejection are covered by the focused tests. The browser compiler,
+application and relocated-package checks must pass before this task closes.
+The next unchanged Stars refusal is `RANDOM` at 7:19, scoped as CL10.7.
+[Local validation and acceptance status](qualification/2026-12-13-js-setpos.md).
+
 **Prerequisite:** CL10.3 and the unchanged Stars source now reaching
 `SETPOS` at 7:5. **Deliver:** a focused absolute-position slice using the
 existing C99 coordinate-list contract. **Done when** Node and browser
@@ -531,6 +539,12 @@ separate slices; admitting `SETPOS` alone does not qualify full Stars.
 
 ### CL10.6 JavaScript startup magnitude reporter
 
+**Completed:** [PR #94](https://github.com/CrispStrobe/CrispLogo/pull/94)
+adds binary32 magnitude, numeric-word conversion and staged calls. The
+[qualification record](qualification/2026-12-13-js-abs.md) preserves browser
+compiler/application results and the exact package replay. The next unchanged
+startup refusal is `SIN` at 8:34, scoped as CL10.8.
+
 **Prerequisite:** CL10.4 and unchanged startup now reaching `ABS` at 6:31.
 **Deliver:** magnitude reporting with the existing numeric conversion and
 binary32 contract. **Done when** positive/negative/fractional values, signed
@@ -538,6 +552,33 @@ zero, boundary numeric words, arithmetic-produced infinities/NaN, invalid
 inputs, parenthesized staging and input effects agree with interpreter/C99
 in Node and the packaged browser route. Re-run the corpus audit before
 opening the next reporter slice; trigonometry is not part of this task.
+
+### CL10.7 JavaScript Stars random numbers
+
+**Prerequisite:** CL10.5 and unchanged Stars now reaching `RANDOM` at 7:19.
+**Deliver:** one-input `RANDOM` plus the existing seeded `RERANDOM` contract,
+using the C99/interpreter PCG32 sequence and a documented host entropy
+callback for unseeded draws. **Done when** identical seeds produce identical
+bounded draws across Node, C99/interpreter and the packaged browser route;
+numeric-word and fractional-bound conversion, invalid/nonfinite bounds,
+input evaluation order, missing/refusing hosts and fresh-run state have
+positioned regression checks. Preserve the generator's redistribution
+notice. Re-audit all eleven sources and identify the next actual refusal.
+Wrapping and complete Stars execution retain separate acceptance criteria.
+
+### CL10.8 JavaScript startup sine reporter
+
+**Prerequisite:** CL10.6 and unchanged startup now reaching `SIN` at 8:34.
+**Deliver:** degree-based `SIN` with the interpreter/C99 binary32 conversion
+and arithmetic contract, including numeric words, signed zero, nonfinite
+results, authored diagnostics and one-time input effects. **Done when**
+Node and packaged-browser results agree with the independent native oracles
+under an explicitly measured float tolerance; zero and quadrant angles,
+negative/large angles, conversion boundaries, invalid inputs and supported
+parenthesized staging have regressions. Re-audit the complete startup file
+and qualify its arc/circle drawing only if all required operations are
+admitted. No other trigonometric reporters or unrestricted math library
+support is implied.
 
 ### CL11.12 C99 archived parent-path helper
 
@@ -568,11 +609,13 @@ EM route requires a measured deficiency in the existing C89 route.
 
 ### Remaining reviewed-source coverage
 
-The source-built compiler with CL10.3, CL10.4 and CL11.11 was audited on 13 December with
+The source-built compiler with CL10.3–6 and CL11.11 was audited on 13 December with
 `python3 scripts/audit_compiler_examples.py --target c99` and `--target js`.
 The denominator is the eleven unchanged members of the admitted source ZIP.
 This is compile admission, not execution of every admitted program.
-[Exact audit JSON and validation](qualification/2026-12-13-language-slices.md).
+[Earlier audit and validation](qualification/2026-12-13-language-slices.md) ·
+[ABS qualification](qualification/2026-12-13-js-abs.md) ·
+[Current SETPOS audit](qualification/2026-12-13-js-setpos.md#complete-reviewed-source-audit).
 
 | Source | C99 admission / first refusal | JavaScript admission / first refusal |
 | --- | --- | --- |
@@ -583,9 +626,9 @@ This is compile admission, not execution of every admitted program.
 | `pfs` | `MEMBER`, 43:23 — CL11.12 | Same frontend refusal; word `LAST`/`BUTLAST` remain C99-only |
 | `samples/hello` | Admitted | Admitted |
 | `samples/square` | Admitted | Admitted |
-| `samples/stars` | Admitted | `SETPOS`, 7:5 — CL10.5 |
+| `samples/stars` | Admitted | `RANDOM`, 7:19 — CL10.7 |
 | `samples/webturtle` | Parenthesized `http.element`, 17:7 | Same |
-| `startup` | Admitted | `ABS`, 6:31 — CL10.6 |
+| `startup` | Admitted | `SIN`, 8:34 — CL10.8 |
 | `tools/migrate` | `DIR?`, 12:10 | Same |
 
 Thus C99 admits 5/11 and JavaScript 3/11 in this selected corpus. Preserve
