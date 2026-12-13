@@ -1,0 +1,12 @@
+; Seeded coordinate reduction from Stars; WRAP remains a separate slice.
+to stars.coordinates :seed
+  (rerandom :seed)
+  repeat 2 [
+    print list difference random 640 320 difference random 480 240
+  ]
+end
+stars.coordinates 42
+rerandom
+repeat 4 [print random 1000]
+(rerandom -1.9)
+repeat 4 [print random "01000]

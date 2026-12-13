@@ -127,7 +127,7 @@ static bool supported(LcOp op)
     switch (op) {
     case LC_NUMBER: case LC_WORD: case LC_LIST: case LC_VAR: case LC_CALL: case LC_REPCOUNT: case LC_READWORD:
     case LC_PRINT: case LC_MAKE: case LC_LOCAL: case LC_LOCALMAKE: case LC_OUTPUT:
-    case LC_STOP: case LC_IF: case LC_IFELSE: case LC_REPEAT: case LC_CEILDIV: case LC_BCD_DECODE: case LC_FOREVER: case LC_INT: case LC_ABS:
+    case LC_STOP: case LC_IF: case LC_IFELSE: case LC_REPEAT: case LC_CEILDIV: case LC_BCD_DECODE: case LC_FOREVER: case LC_INT: case LC_ABS: case LC_RANDOM: case LC_RERANDOM:
         return true;
     default:
         return builds_list(op) || math_op(op) || turtle_op(op) || inspection_op(op);
@@ -197,7 +197,7 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         return;
     }
     const char *inspection = inspection_op(n->op);
-    if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_CEILDIV || n->op == LC_BCD_DECODE || n->op == LC_REPCOUNT || n->op == LC_INT || n->op == LC_ABS || math_op(n->op) || inspection)
+    if (n->op == LC_VAR || n->op == LC_CALL || n->op == LC_CEILDIV || n->op == LC_BCD_DECODE || n->op == LC_REPCOUNT || n->op == LC_INT || n->op == LC_ABS || n->op == LC_RANDOM || math_op(n->op) || inspection)
         location(e, n);
     if (n->op == LC_CALL) line(e, "r.poll();");
 
@@ -229,6 +229,11 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         break;
     case LC_BCD_DECODE:
         fprintf(e->out, "r.bcdDecode(v%d)", n->first);
+        break;
+    case LC_RANDOM:
+        fputs("r.random(", e->out);
+        js_string(e->out, n->text);
+        fprintf(e->out, ", v%d)", n->first);
         break;
     case LC_INT: case LC_ABS:
         fputs(n->op == LC_INT ? "r.integer(" : "r.absolute(", e->out);
@@ -278,9 +283,21 @@ static void statements(JsEmitter *e, int first, int loop)
             continue;
         }
         int input = n->first;
+        if (n->stages_inputs) {
+            location(e, n);
+            line(e, "r.beginStagedInputs(%d);", MAX_PRIM_ARG_SPILL_CALLS);
+        }
         if (input) expression(e, input, loop, true);
+        if (n->stages_inputs) line(e, "r.endStagedInputs();");
         location(e, n);
         switch (n->op) {
+        case LC_RERANDOM:
+            indent(e);
+            fputs("r.rerandom(", e->out);
+            js_string(e->out, n->text);
+            if (input) fprintf(e->out, ", v%d);\n", input);
+            else fputs(", 0);\n", e->out);
+            break;
         case LC_PRINT:
             line(e, "r.print(v%d);", input);
             break;
@@ -368,7 +385,7 @@ bool lc_emit_js(FILE *out, const LcProgram *program, const char *filename, FILE 
 {
     for (int i = 1; i <= program->node_count; ++i) {
         const LcNode *n = &program->nodes[i];
-        if (!supported(n->op) || (n->stages_inputs && !builds_list(n->op) && n->op != LC_INT && n->op != LC_ABS)) {
+        if (!supported(n->op) || (n->stages_inputs && !builds_list(n->op) && n->op != LC_INT && n->op != LC_ABS && n->op != LC_RANDOM && n->op != LC_RERANDOM)) {
             fprintf(errors, "%s:%u:%u: %s is outside the JavaScript profile\n",
                     filename, n->line, n->column, n->text);
             return false;

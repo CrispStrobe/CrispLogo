@@ -445,6 +445,161 @@ test('parenthesized ABS shares the interpreter staging limit and releases comple
   }]});
 });
 
+
+test('seeded Stars coordinates match the interpreter and C99 in repeated relocated modules', async t => {
+  const source = fixture('tests/fixtures/compiler/stars-random.lgo');
+  const expected = fixture('tests/fixtures/compiler/stars-random.stdout');
+  await compareConsole(t, source, expected);
+  const native = c99Console(t, source);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+  const run = await application(t, source);
+  assert.equal(observe(run, {randomU32() { throw new Error('seeded code used host entropy'); }}).output, expected);
+});
+
+test('RERANDOM preserves fixed PCG32 vectors, numeric words and finite seed wrapping', async t => {
+  // Independent full-width vectors already checked by the interpreter's C tests.
+  const vectors = [
+    ['0', [0xe823a24e, 0x7a7ecbd9, 0x89fd6c06, 0xae646aa8]],
+    ['42', [0xc2f57bd6, 0x6b07c4a9, 0x72b7b29b, 0x44215383]],
+    ['2147483648', [0x73b79d0a, 0xa7e4eef9, 0x2262475f, 0x4b6ea139]],
+    ['-1', [0x64c7a822, 0x46134030, 0x23dd6c91, 0x56bb945e]],
+  ];
+  for (const [seed, draws] of vectors) {
+    const source = '(rerandom ' + seed + ')\nrepeat 4 [print random 65521]\n';
+    const expected = draws.map(value => value % 65521).join('\n') + '\n';
+    await compareConsole(t, source, expected);
+    const native = c99Console(t, source);
+    assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+  }
+  for (const [spelling, seed] of [['"042.875', 42], ['-1.9', -1],
+      ['4294967295', 0], ['-4294967296', 0], ['1e30', 0], ['-0', 0]]) {
+    const source = '(rerandom ' + spelling + ')\nrepeat 16 [print random "01000]\n';
+    const reference = c99Console(t, '(rerandom ' + seed + ')\nrepeat 16 [print random 1000]\n');
+    assert.equal(reference.status, 0, reference.stderr);
+    await compareConsole(t, source, reference.stdout);
+    const native = c99Console(t, source);
+    assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', reference.stdout]);
+  }
+});
+
+test('RANDOM truncates bounds after binary32 conversion and consumes even unit-bound draws', async t => {
+  const source = '(rerandom 42)\nprint random 1\nprint random "1.99\n' +
+    'print random 65521\nprint random 2147483520\n';
+  const native = c99Console(t, source);
+  assert.equal(native.status, 0, native.stderr);
+  assert.ok(native.stdout.startsWith('0\n0\n' + (0x72b7b29b % 65521) + '\n'));
+  await compareConsole(t, source, native.stdout);
+  // A near-limit result rounds back to the bound, exactly as a C float does.
+  const run = observe(await application(t, 'print equalp random 2147483520 2147483520\n'),
+    {randomU32: () => 2147483519});
+  assert.deepEqual([run.status, run.diagnostics, run.output], [0, [], 'true\n']);
+});
+
+test('host entropy, seeded transitions and fresh runs preserve the C99 contract', async t => {
+  const source = 'print random 99\n(rerandom -1)\nprint random 1000\n' +
+    'rerandom\nprint random "0100\n';
+  const native = c99TurtleRun(t, source, 'program.lgo');
+  const expected = (0x89abcdef % 99) + '\n306\n22\n';
+  assert.deepEqual([native.status, native.stdout, native.stderr], [0, '', expected]);
+  const runLogo = await application(t, source);
+  for (const draw of [0x89abcdef, 0xffffffff, 0x80000000, 0]) {
+    let calls = 0;
+    const run = observe(runLogo, {randomU32() { calls++; return draw; }});
+    assert.deepEqual([run.status, run.diagnostics, run.output, calls],
+      [0, [], (draw % 99) + '\n306\n22\n', 1]);
+  }
+  const missing = observe(runLogo);
+  assert.deepEqual(missing, {status: 1, output: '', events: [], diagnostics: [{
+    file: 'program.lgo', line: 1, column: 7, message: 'Random host unavailable',
+  }]});
+  for (const draw of [false, undefined, null, -1, 0.5, 4294967296, NaN, Infinity, '7', 7n, Promise.resolve(7)]) {
+    const run = observe(runLogo, {randomU32: () => draw});
+    assert.deepEqual(run, {status: 1, output: '', events: [], diagnostics: [{
+      file: 'program.lgo', line: 1, column: 7, message: 'Random host rejected draw',
+    }]});
+  }
+  assert.equal(observe(runLogo, {randomU32: () => 0x89abcdef}).output, expected);
+});
+
+test('random bounds and seeds preserve one-time input effects and authored errors', async t => {
+  const ordinary = ['"blue', '"inf', '"nan', '"', '[]'];
+  for (const command of [false, true]) {
+    const invalid = ordinary.concat(command ? [] : ['0', '-1', '0.5', '2147483647']);
+    // Native C99 defines nonfinite/out-of-range rejection; the interpreter's
+    // RANDOM cast is not an oracle for those undefined integer conversions.
+    invalid.push('product 3e38 2', 'difference product 3e38 2 product 3e38 2');
+    for (const input of invalid) {
+      const instruction = command ? '(ReRaNdOm seen ' + input + ')' : 'print RaNdOm seen ' + input;
+      const source = 'to seen :value\n  print "seen\n  output :value\nend\n' +
+        'to probe\n  ' + instruction + '\nend\nprobe\n';
+      const native = c99Console(t, source);
+      assert.deepEqual([native.status, native.stdout], [1, 'seen\n']);
+      const match = /^program\.lgo:6:(\d+): (.+)\n$/.exec(native.stderr);
+      assert.ok(match, native.stderr);
+      assert.equal(Number(match[1]), command ? 4 : 9);
+      assert.match(match[2], command ? /^ReRaNdOm doesn't like .* as input in probe$/ :
+        /^RaNdOm doesn't like .* as input in probe$/);
+      let calls = 0;
+      const run = observe(await application(t, source), {randomU32() { calls++; return 0; }});
+      assert.deepEqual(run, {status: 1, output: 'seen\n', events: [], diagnostics: [{
+        file: 'program.lgo', line: 6, column: command ? 4 : 9, message: match[2],
+      }]});
+      assert.equal(calls, 0, 'validation must precede entropy');
+      if (ordinary.includes(input) || ['0', '-1', '0.5'].includes(input)) {
+        const interpreted = processResult(oracle, ['--batch'], {input: source});
+        assert.deepEqual([interpreted.status, interpreted.stdout, interpreted.stderr],
+          [1, 'seen\n', '<stdin>:8: ' + match[2] + '\n']);
+      }
+    }
+  }
+});
+
+test('RANDOM and RERANDOM evaluate effectful inputs in source order only once', async t => {
+  const source = 'to bound :n\n  print :n\n  output :n\nend\n' +
+    'to reseed :n\n  print "seed\n  output :n\nend\n' +
+    '(rerandom reseed 42)\nprint list random bound 7 random bound 13\n' +
+    '(rerandom reseed -1)\nprint random bound 1000\n';
+  const expected = 'seed\n7\n13\n4 7\nseed\n1000\n306\n';
+  await compareConsole(t, source, expected);
+  const native = c99Console(t, source);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+});
+
+test('parenthesized random inputs retain the shared staging bound and release completed calls', async t => {
+  const nested = (count, value) => '(random sum 1 '.repeat(count) + value + ')'.repeat(count);
+  const source = depth => 'to seedvalue\n  output ' + nested(depth, '100000') + '\nend\n' +
+    'to reset\n  (rerandom seedvalue)\n  print random 1000\nend\nrerandom\nrepeat 2 [reset]\n';
+  const valid = source(7);
+  const native = c99Console(t, valid);
+  assert.equal(native.status, 0, native.stderr);
+  await compareConsole(t, valid, native.stdout);
+  await compareConsole(t, 'to reset\n  (rerandom)\n  print random 1000\nend\nrepeat 2 [reset]\n', '422\n422\n');
+  const overflowing = source(8);
+  const failed = c99Console(t, overflowing);
+  assert.equal(failed.status, 1);
+  assert.match(failed.stderr, /Too many nested operations in seedvalue/);
+  const interpreted = processResult(oracle, ['--batch'], {input: overflowing});
+  assert.equal(interpreted.status, 1);
+  assert.match(interpreted.stderr, /Too many nested operations in seedvalue/);
+  const run = observe(await application(t, overflowing));
+  assert.deepEqual(run, {status: 1, output: '', events: [], diagnostics: [{
+    file: 'program.lgo', line: 2, column: overflowing.split('\n')[1].lastIndexOf('random ') + 1,
+    message: 'Too many nested operations in seedvalue',
+  }]});
+});
+
+test('every relocated JavaScript runtime carries the translated PCG implementation notice', t => {
+  const cwd = workspace(t);
+  for (const source of ['print "hello\n', 'rerandom\nprint random 10\n']) {
+    writeFileSync(join(cwd, 'program.lgo'), source);
+    const built = compile(cwd);
+    assert.equal(built.status, 0, built.stderr);
+    const generated = readFileSync(join(cwd, 'app.mjs'));
+    assert.ok(generated.includes(fixture('third_party/pcg/LICENSE-MIT.txt')));
+    assert.ok(generated.includes("Copyright 2014-2019 Melissa O'Neill and the PCG Project contributors."));
+  }
+});
+
 test('reviewed example archive advances startup beyond ABS and Stars beyond SETPOS', () => {
   const result = processResult('python3', [join(root, 'scripts/audit_compiler_examples.py'),
     '--compiler', compiler, '--target', 'js'], {cwd: root, timeout: 60000});
@@ -524,7 +679,7 @@ test('a failed export preserves the last good file and removes temporary output'
   writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n');
   assert.equal(compile(cwd).status, 0);
   const initial = readFileSync(join(cwd, 'app.mjs'));
-  writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n  print random 6\n');
+  writeFileSync(join(cwd, 'program.lgo'), 'print "ok\n  print remainder 6 2\n');
   const rejected = compile(cwd);
   assert.equal(rejected.status, 1);
   assert.match(rejected.stderr, /program\.lgo:2:9:/);
