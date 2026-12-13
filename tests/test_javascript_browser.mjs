@@ -40,6 +40,8 @@ const sources = {
   palette: await fixture('./fixtures/compiler/stars-palette.lgo'),
   'startup-int': await fixture('./fixtures/compiler/startup-int.lgo'),
   'int-failure': 'to probe\n  print InT [blue]\nend\nprobe\n',
+  'startup-abs': await fixture('./fixtures/compiler/startup-abs.lgo'),
+  'abs-failure': 'to probe\n  print AbS [blue]\nend\nprobe\n',
   'background-failure': 'to probe\n  SeTbG 255\nend\nprobe\n',
   'pen-failure': 'to probe\n  SeTpC 65536\nend\nprobe\n',
   failure: 'print "007\nprint 1 / 0\nprint "after\n',
@@ -102,12 +104,14 @@ try {
     text: '2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n'});
   assert.deepEqual(result.computedLists, {status: 0, text: await fixture('./fixtures/compiler/computed-lists.stdout')});
   assert.deepEqual(result.startupInt, {status: 0, text: await fixture('./fixtures/compiler/startup-int.stdout')});
+  assert.deepEqual(result.startupAbs, {status: 0, text: await fixture('./fixtures/compiler/startup-abs.stdout')});
   assert.deepEqual(result.palette, {status: 0, events: paletteTrace});
   assert.deepEqual(result.palette.events.filter(event => event.kind === 'line').map(event =>
     [event.pen_colour, event.bg_colour]),
   [[255, 248], [249, 248], [0, 250], [0, 250], [255, 250], [249, 250]]);
   for (const [name, column, message] of [
     ['int', 9, "InT doesn't like [blue] as input in probe"],
+    ['abs', 9, "AbS doesn't like [blue] as input in probe"],
     ['background', 3, "SeTbG doesn't like 255 as input in probe"],
     ['pen', 3, "SeTpC doesn't like 65536 as input in probe"]
   ]) {
@@ -158,7 +162,7 @@ try {
     archivedExamples: {hello: result.hello.text, square: result.square.text, squareSegments: archivedLines.length,
       parcel: Object.keys(result.parcel)},
     predicates: result.predicates.text, item: result.item.text, itemDiagnostic: result.itemDiagnostics[0],
-    computedLists: result.computedLists.text, startupInt: result.startupInt.text,
+    computedLists: result.computedLists.text, startupInt: result.startupInt.text, startupAbs: result.startupAbs.text,
     paletteEvents: result.palette.events, languageFailures: result.languageFailures,
     console: expected.text, diagnostic: result.diagnostics[0], turtleEvents: events.length, segments: lines.length,
     stopped: result.stopped, staleDeliveries: 3, sameModuleDrawingReplays: 2,

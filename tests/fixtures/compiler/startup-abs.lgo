@@ -1,0 +1,22 @@
+; Copyright 2026 CrispLogo contributors. SPDX-License-Identifier: MIT.
+; Reduce startup's 1 + INT ((ABS :sweep) / 8) before its SIN reporter.
+to pieces :sweep
+  output 1 + int ((abs :sweep) / 8)
+end
+to seen :x
+  print :x
+  output :x
+end
+print pieces -19.9
+print abs 3.75
+print abs -3.75
+print abs -0.5
+print abs "007.5
+print equal? abs "-16777217 16777216
+print equal? abs "-2147483648 2147483648
+print abs -0
+print sum abs seen 3.75 abs seen -2.25
+make "big product 1e35 1e35
+print abs :big
+print abs (0 - :big)
+print abs (:big - :big)
