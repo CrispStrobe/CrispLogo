@@ -1,6 +1,6 @@
 {
   "schema": "crisplogo-random-sin-hosted-provenance/1",
-  "observedAt": "2026-12-13T20:44:09Z",
+  "observedAt": "2026-12-13T20:51:54Z",
   "basis": "Original hosted artifacts downloaded, archive digests verified, original member bytes retained, report/fixture/hash consistency inspected. No local re-execution is claimed by this record.",
   "source": {
     "head": "270e74b44bc59d5e6108818ee74d730b53eeb333",
@@ -306,6 +306,59 @@
           "retainedPath": "desktop/windows-arm64/transferred/report.json"
         }
       ]
+    },
+    {
+      "id": 16696286520,
+      "workflowRunId": 49155660916,
+      "jobId": 151226968613,
+      "jobUrl": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49155660916/job/151226968613",
+      "artifactUrl": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49155660916/artifacts/16696286520",
+      "archiveBytes": 9691,
+      "archiveSha256": "6802c5ea948b195b77187cde6ea1cf982cb3964bc336086cba879b29c71ed967",
+      "members": [
+        {
+          "archiveMember": "native/manifest.json",
+          "bytes": 1067,
+          "sha256": "a657d52d9d35e6e30620a6286d89a17e62525c68c7cd364eb6a0d55e0ef89645",
+          "retainedPath": "desktop/windows-x64/native/manifest.json"
+        },
+        {
+          "archiveMember": "driver/report.json",
+          "bytes": 4877,
+          "sha256": "3deda7a7c1a01a1d8ddb92e3d50e04658db39a2d468566226458b6931b29082f",
+          "retainedPath": "desktop/windows-x64/driver/report.json"
+        },
+        {
+          "archiveMember": "abi.json",
+          "bytes": 45875,
+          "sha256": "18306cf95d7ddef5b3eee9810b25104dc99ce24977eb00fb1d8437f1b83497c0",
+          "retainedPath": "desktop/windows-x64/abi.json"
+        },
+        {
+          "archiveMember": "native/report.json",
+          "bytes": 5859,
+          "sha256": "db447d64642859cda85afeee2bd2e555809c498470ff9bb08e2293a86b214d7f",
+          "retainedPath": "desktop/windows-x64/native/report.json"
+        },
+        {
+          "archiveMember": "source.txt",
+          "bytes": 41,
+          "sha256": "aad6ac71ef86169a60a6ba522bbc7f5c74b6f3e9303983c406cde7b754a53f55",
+          "retainedPath": "desktop/windows-x64/source.txt"
+        },
+        {
+          "archiveMember": "transferred/report.json",
+          "bytes": 5859,
+          "sha256": "88e723159542fbf4e2138a86049ddf37a2ef1d74f894ac1ec25c1b0b4963148b",
+          "retainedPath": "desktop/windows-x64/transferred/report.json"
+        },
+        {
+          "archiveMember": "transferred/manifest.json",
+          "bytes": 1042,
+          "sha256": "ae8ae167d2b53501e717f02d8a7fcf8ceb00bdef2a0967aedd83c01113b7761c",
+          "retainedPath": "desktop/windows-x64/transferred/manifest.json"
+        }
+      ]
     }
   ],
   "ack": {
@@ -474,36 +527,57 @@
             "svgCRLF": true
           }
         ]
+      },
+      {
+        "target": "windows-x64",
+        "host": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "kernel_release": "2022Server",
+          "compiler": {
+            "command": "x86_64-w64-mingw32-clang",
+            "version": "clang version 21.1.5 (https://github.com/llvm/llvm-project.git 8e2cd28cd4ba46613a46467b0c91b1cabead26cd)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: D:/a/_temp/llvm-mingw-20251104-ucrt-x86_64/bin\nConfiguration file: D:/a/_temp/llvm-mingw-20251104-ucrt-x86_64/bin/x86_64-w64-windows-gnu.cfg",
+            "default_target": "x86_64-w64-windows-gnu",
+            "resource_dir": "D:/a/_temp/llvm-mingw-20251104-ucrt-x86_64/lib/clang/21"
+          },
+          "windows_version": "10.0.20348",
+          "process_machine": 0,
+          "native_machine": "0x8664"
+        },
+        "driverCases": 8,
+        "abiExecutables": 9,
+        "applicationSets": [
+          {
+            "name": "transferred",
+            "cases": 9,
+            "generatedCMatchesProducer": 4,
+            "promptBeforeReplyExchanges": 4,
+            "manifestSha256": "ae8ae167d2b53501e717f02d8a7fcf8ceb00bdef2a0967aedd83c01113b7761c",
+            "svgCRLF": true
+          },
+          {
+            "name": "native",
+            "cases": 9,
+            "generatedCMatchesProducer": 4,
+            "promptBeforeReplyExchanges": 4,
+            "manifestSha256": "a657d52d9d35e6e30620a6286d89a17e62525c68c7cd364eb6a0d55e0ef89645",
+            "svgCRLF": true
+          }
+        ]
       }
     ],
     "missingReceiptSets": [
-      "windows-x64",
       "macos-arm64"
     ],
     "sixPlatformCloseoutComplete": false
   },
   "pendingAtObservation": [
     {
-      "runId": 49156368628,
-      "jobId": 151214769553,
-      "name": "Pinned WASM and real browser",
-      "status": "queued",
-      "runnerId": 0,
-      "executedSteps": 0
-    },
-    {
       "runId": 49156368579,
       "jobId": 151214769494,
       "name": "Host tests + e2e",
       "status": "queued",
       "runnerId": 0,
-      "executedSteps": 0
-    },
-    {
-      "runId": 49155660916,
-      "jobId": 151226968613,
-      "target": "windows-x64",
-      "status": "queued",
       "executedSteps": 0
     },
     {
@@ -515,9 +589,10 @@
     }
   ],
   "scopeBoundaries": [
-    "CL10.7 and CL10.8 remain open for hosted browser compiler, three-engine and relocated-package acceptance.",
+    "CL10.7 and CL10.8 completed after successful hosted browser compiler, three-engine and relocated-package acceptance; original receipts are indexed separately in browser/provenance.json.",
     "This C99 Node/WASI execution does not close CL11.8 or live-input CL11.9.",
-    "Four desktop receipt sets do not establish the two queued source/ABI cells or close CL11.2.",
+    "Five desktop receipt sets do not establish the queued Apple Silicon source/ABI cell or close CL11.2.",
     "Original generated-C archive members were hashed and inspected; only their manifest is retained here. The original C sources are reproducible from the named compiler source and fixtures."
-  ]
+  ],
+  "browserCloseout": "browser/provenance.json"
 }

@@ -40,6 +40,22 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 
 ## 13 December 2026
 
+- **JavaScript random numbers and sine (CL10.7–8).** Merged
+  [PR #97](https://github.com/CrispStrobe/CrispLogo/pull/97) at `0bcd852`.
+  `RANDOM`/`RERANDOM` preserve PCG32 seeded draws, host entropy and input
+  staging; `SIN` preserves the degree-based binary32 contract. The native
+  85/67/80/22 suites and application oracles passed. The dedicated hosted
+  gate passed both 16/16 Wasm worker suites, including the relocated
+  compiler package, six package checks and Chromium/Firefox/WebKit
+  compiler/application replay. All three engines matched the 226-angle,
+  453-event sine trace within 2⁻²⁴; maximum observed difference was 2⁻²⁵.
+  Eleven edited/downloaded exports each ran twice offline with zero network
+  requests. Original reports, package manifests/build receipts and job-log
+  excerpts are retained. The same source tree also passed ACK/CrispLLVM
+  replay and five desktop receipt sets; Apple Silicon remains queued.
+  Complete JavaScript Stars and startup still reach `WRAP` at 11:3 and
+  `REMAINDER` at 29:18 respectively; admission remains 3/11 JavaScript
+  and 5/11 C99. [Qualification and boundaries](docs/qualification/2026-12-13-js-random-sin.md)
 - **JavaScript absolute position (CL10.5).** Merged
   [PR #95](https://github.com/CrispStrobe/CrispLogo/pull/95) at `bfab374`.
   `SETPOS` consumes the first two list coordinates with binary32 conversion,

@@ -39,11 +39,13 @@ the same two EM44/i386 fixtures, six EM22 cases and 15 CrispLLVM cases.
 Its tested merge `5b20d4c` and head `270e74b` share tree
 `763bac33850ddbb4b99faa26aa85483721876c75`. The separate
 [desktop run 49155660916](https://github.com/CrispStrobe/CrispLogo/actions/runs/49155660916)
-tested the head directly; Linux x86-64/ARM64, Windows ARM64 and Intel macOS
-originals are inspected and retained. At the 21:44 CET inspection, Windows
-x64 and Apple Silicon remained queued, as did hosted browser/package
-acceptance. The earlier five desktop sets above do not establish all six
-hosts for this newer source. CL11.2 and CL10.7–8 remain open.
+tested the head directly; Linux/Windows x64/ARM64 and Intel macOS originals
+are inspected and retained. At the 21:51 CET inspection, Apple Silicon
+remained queued. The dedicated [browser/compiler/package run](https://github.com/CrispStrobe/CrispLogo/actions/runs/49156368628)
+passed, with both 16/16 worker suites, three-engine application/compiler
+reports and eleven offline exports inspected. This closes CL10.7–8;
+PR #97 merged as `0bcd852` with the same qualified tree. CL11.2 remains open
+for the missing Apple Silicon receipt.
 
 ## Starting point and order
 
@@ -570,11 +572,14 @@ opening the next reporter slice; trigonometry is not part of this task.
 
 ### CL10.7 JavaScript Stars random numbers
 
-**Implemented, hosted acceptance pending:** [PR #97](https://github.com/CrispStrobe/CrispLogo/pull/97)
+**Completed:** [PR #97](https://github.com/CrispStrobe/CrispLogo/pull/97),
+merged as `0bcd852`,
 adds exact PCG32 seeded draws, a validated host entropy callback and shared
-input staging. Native interpreter/C99/Node comparisons and Chromium/WebKit
-application replay pass. The complete Stars source now reaches `WRAP`
-at 11:3 (CL10.9). [Evidence and remaining acceptance](qualification/2026-12-13-js-random-sin.md).
+input staging. Native interpreter/C99/Node comparisons, all three browser
+engines, both 16/16 worker suites and edited/offline export replay pass;
+original reports and package identities are retained. The complete Stars
+source now reaches `WRAP` at 11:3 (CL10.9).
+[Qualification and remaining scope](qualification/2026-12-13-js-random-sin.md).
 
 **Prerequisite:** CL10.5 and unchanged Stars now reaching `RANDOM` at 7:19.
 **Deliver:** one-input `RANDOM` plus the existing seeded `RERANDOM` contract,
@@ -589,12 +594,15 @@ Wrapping and complete Stars execution retain separate acceptance criteria.
 
 ### CL10.8 JavaScript startup sine reporter
 
-**Implemented, hosted acceptance pending:** [PR #97](https://github.com/CrispStrobe/CrispLogo/pull/97)
-adds degree-based binary32 `SIN`. Node, Chromium and WebKit compare 226 angles
+**Completed:** [PR #97](https://github.com/CrispStrobe/CrispLogo/pull/97),
+merged as `0bcd852`, adds degree-based binary32 `SIN`.
+Node, Chromium, Firefox and WebKit compare 226 angles
 and 453 full turtle events against C99; the maximum observed difference
 is 2⁻²⁵ within the required 2⁻²⁴ tolerance. The complete startup source now
 reaches `REMAINDER` at 29:18 (CL10.10), so its whole arc/circle helpers
-are still outside JavaScript acceptance. [Evidence](qualification/2026-12-13-js-random-sin.md).
+are still outside JavaScript acceptance. The source-built and extracted
+compiler package each passed all 16 worker tests, and edited/offline SIN
+export passed. [Evidence](qualification/2026-12-13-js-random-sin.md).
 
 **Prerequisite:** CL10.6 and unchanged startup now reaching `SIN` at 8:34.
 **Deliver:** degree-based `SIN` with the interpreter/C99 binary32 conversion

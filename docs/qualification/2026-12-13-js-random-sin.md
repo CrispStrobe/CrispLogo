@@ -1,7 +1,10 @@
 # JavaScript random numbers and sine — 13 December 2026
 
-[PR #97](https://github.com/CrispStrobe/CrispLogo/pull/97) implements
-CL10.7 (`RANDOM`/`RERANDOM`) and CL10.8 (`SIN`). The implementation source is
+[PR #97](https://github.com/CrispStrobe/CrispLogo/pull/97) completed
+CL10.7 (`RANDOM`/`RERANDOM`) and CL10.8 (`SIN`) and merged as
+`0bcd8520ecde374a8a8fa1336f3f2f66d0e22ac5` after its successful hosted
+browser/compiler/package gate and original artifact inspection.
+The implementation source is
 `3a7c1fd494e662c6f0808a7ad8b8c1af011515a4`; the validation follow-up
 `f2e17f357bea63063c9f949536ffe2b71adddef0` separates an empty quoted word
 from its closing parenthesis in a test. It changes no runtime or emitter.
@@ -98,27 +101,64 @@ cancellation and fresh invocations. Its maximum sine difference was also
 2⁻²⁵. The [provenance](receipts/2026-12-13-js-random-sin/webkit-local-provenance.json)
 records the original report hash, command, compiler hash, launcher, actual
 MiniBrowser executable and WebKit library identities. This is Linux WebKit
-application execution; native Safari and the Wasm compiler/package gates
-remain separate.
+application execution; native Safari remains separate. The later Wasm
+compiler/package results are recorded below.
 
 ## Browser compiler and packaged acceptance
 
-Hosted browser/compiler/package acceptance is pending. The committed tests
-require native and Wasm compilers to generate identical RANDOM/SIN modules;
-both source-built and relocated compiler packages must execute the fixtures
-and authored errors.
-Chromium, Firefox and WebKit compare the complete sine trace, run seeded
-and host-randomness cases, and exercise the real production worker.
-The edited/downloaded offline export matrix includes both console fixtures.
-CL10.7 and CL10.8 remain open until those hosted results are inspected.
+The [hosted run](https://github.com/CrispStrobe/CrispLogo/actions/runs/49156368628)
+completed successfully on head `270e74b44bc59d5e6108818ee74d730b53eeb333`.
+The merged commit has the same complete tree
+`763bac33850ddbb4b99faa26aa85483721876c75`. The original artifact, all
+inventoried package files and the following reports were inspected before
+closing CL10.7 and CL10.8. The earlier queued state is superseded by this
+execution; the cancelled predecessor supplies no evidence.
 
-The current [hosted run](https://github.com/CrispStrobe/CrispLogo/actions/runs/49156368628)
-targets `270e74b44bc59d5e6108818ee74d730b53eeb333`. At the latest check on
-13 December it was queued without a runner or executed steps; no hosted
-success is inferred from that state. Its predecessor was cancelled by the
-ready-for-review event before running. Inspect the successful job, original
-engine reports and extracted-package results before merging PR #97 and
-closing these two tasks.
+| Hosted check | Verified result |
+| --- | --- |
+| Source-built Wasm compiler worker | 16/16 tests, zero failures |
+| Extracted compiler package after relocation | 16/16 tests, zero failures |
+| Compiler package admission | 6/6 tests |
+| Actual browser compiler and generated JavaScript | Chromium 151.0.7922.34, Firefox 153.0 and Linux WebKit 26.5 |
+| Sine application trace in every engine | 226 angles, 453 events; maximum difference 2⁻²⁵ within 2⁻²⁴ |
+| Edited/downloaded Chromium exports | Eleven exports, each loaded twice offline; zero offline network requests |
+
+The original [compiler reports](receipts/2026-12-13-js-random-sin/hosted/browser/compiler-chromium.json)
+and [application reports](receipts/2026-12-13-js-random-sin/hosted/browser/javascript-chromium.json)
+are retained for all three engines in the
+[browser provenance index](receipts/2026-12-13-js-random-sin/hosted/browser/provenance.json).
+Their observations agree apart from engine/version. They cover native/Wasm
+module identity, seeded draws, two executions of the same imported module,
+three deterministic host words, missing/invalid/throwing hosts, the real
+production worker's single-word entropy callback and authored
+`SIN`/`RANDOM`/`RERANDOM` diagnostics.
+
+The 16-file compiler package has archive SHA-256
+`50cda038be6ca549926f57c3d1038ccb25fe2cdbef9c8f53f9c7fd4c6f0ed9b1`
+and [manifest](receipts/2026-12-13-js-random-sin/hosted/browser/compiler-manifest.json)
+SHA-256 `d7475085729b15d34ca27ce6475a25d059142c82c32b03ae6635a8b7e952e9c5`.
+The manifest and [build receipt](receipts/2026-12-13-js-random-sin/hosted/browser/compiler-build.json)
+both name the clean qualified source. Every inventoried file's size, mode
+and hash matches the original archive. The worker replay after extraction
+and relocation is retained in the original
+[timestamped job excerpt](receipts/2026-12-13-js-random-sin/hosted/browser/compiler-package-checks.log).
+
+The [offline export result](receipts/2026-12-13-js-random-sin/hosted/browser/offline-export.json)
+is the original JSON printed by the successful job, with only timestamp
+prefixes removed. Its [unaltered timestamped log excerpt](receipts/2026-12-13-js-random-sin/hosted/browser/offline-export.log)
+is retained alongside the extraction provenance. It includes the RANDOM
+and SIN fixtures, preserves the previous export after a failed edit and
+records eleven rejected connectivity probes. The run includes the selected
+CrispLib ceiling-division and packed-BCD providers; their exact pins are
+recorded without extending acceptance to every optional combination.
+
+The same artifact retains the 23-file interpreter package and its original
+13-scenario Chromium report, plus three-engine compiled-C99 application
+reports. Both package inventories and all 111 interpreter build-input hashes
+were verified against the qualified revision. This Emscripten workflow does
+not close the separate CrispLLVM browser/live-input tasks, native Safari,
+consumer adoption or new distribution releases. No REMAINDER result from
+PR #99 is used to qualify PR #97.
 
 ## Hosted C toolchain and desktop refresh
 
@@ -126,8 +166,9 @@ The [ACK/CrispLLVM run](https://github.com/CrispStrobe/CrispLogo/actions/runs/49
 completed successfully after this record's initial native replay. Its
 original reports and revision files are retained unchanged. The
 [provenance and inspection index](receipts/2026-12-13-js-random-sin/hosted/provenance.json)
-records the seven downloaded artifact hashes, every member's size and hash,
-fixture/report consistency checks, workflow jobs and the remaining queue.
+records the eight downloaded C toolchain/desktop artifact hashes, every
+member's size and hash, fixture/report consistency checks, workflow jobs
+and the remaining queue.
 Receipt inspection here is separate from the original hosted execution.
 
 | Source identity | Value |
@@ -159,7 +200,7 @@ These are new executions for the existing C profiles. They do not execute
 the JavaScript emitter or close the CrispLLVM browser/live-input tasks.
 
 The separate [desktop run](https://github.com/CrispStrobe/CrispLogo/actions/runs/49155660916)
-has four completed, inspected receipt sets for the PR head:
+has five completed, inspected receipt sets for the PR head:
 
 | Native host | Original receipt set | Inspected result |
 | --- | --- | --- |
@@ -167,6 +208,7 @@ has four completed, inspected receipt sets for the PR head:
 | Intel macOS, Apple Clang 17.0.0, SDK 15.5 | [Transferred applications](receipts/2026-12-13-js-random-sin/hosted/desktop/macos-x86_64/transferred/report.json), [native regeneration](receipts/2026-12-13-js-random-sin/hosted/desktop/macos-x86_64/native/report.json), driver and ABI reports | Both nine-observation application sets, seven driver cases and nine Mach-O x86-64 executable identities. |
 | Linux ARM64, Ubuntu Clang 18.1.3 | [Transferred applications](receipts/2026-12-13-js-random-sin/hosted/desktop/linux-arm64/transferred/report.json), [native regeneration](receipts/2026-12-13-js-random-sin/hosted/desktop/linux-arm64/native/report.json), driver and ABI reports | Both nine-observation application sets, seven driver cases and nine ELF64 AArch64 executable identities. |
 | Windows ARM64, LLVM-MinGW Clang 21.1.5 / UCRT | [Transferred applications](receipts/2026-12-13-js-random-sin/hosted/desktop/windows-arm64/transferred/report.json), [native regeneration](receipts/2026-12-13-js-random-sin/hosted/desktop/windows-arm64/native/report.json), driver and ABI reports | Both nine-observation application sets, eight driver cases and nine PE32+ ARM64 executable identities; native ARM64 process/host fields are retained. |
+| Windows x64, LLVM-MinGW Clang 21.1.5 / UCRT | [Transferred applications](receipts/2026-12-13-js-random-sin/hosted/desktop/windows-x64/transferred/report.json), [native regeneration](receipts/2026-12-13-js-random-sin/hosted/desktop/windows-x64/native/report.json), driver and ABI reports | Both nine-observation application sets, eight driver cases and nine PE32+ x86-64 executable identities; native process/host fields are retained. |
 
 All four generated-C hashes in each consumer's native manifest match the
 Linux producer. The original generated-C archive was also inspected against its
@@ -179,14 +221,13 @@ temporary files and replace the output after a successful compilation.
 Windows additionally rejects a case-only input alias and a locked output
 replacement; its original CRLF SVG and driver diagnostics are preserved.
 
-At the **13 December, 21:44 CET** inspection, Windows x64 and Apple Silicon
-jobs in this desktop run were still queued without executed steps.
-The browser compiler/package job and general host
-CI job were also queued on `ubuntu-latest` without an assigned runner.
-The API exposes no more specific queue cause. Older receipt sets remain
-valid for their named revisions; they do not fill these two new cells.
-CL11.2, CL10.7 and CL10.8 remain open. No consumer pin or downloadable
-package was changed by this receipt update.
+At the **13 December, 21:51 CET** inspection, Apple Silicon was the only
+desktop job still queued without executed steps; CL11.2 remains open.
+The general host CI job was also queued. The dedicated browser/compiler/
+package gate passed and its inspected results close CL10.7 and CL10.8.
+Older receipt sets remain valid for their named revisions and do not supply
+the missing Apple Silicon result. No consumer pin or downloadable release
+was changed by this receipt update.
 
 ## C output preservation and pre-implementation checks
 

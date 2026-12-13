@@ -1,0 +1,298 @@
+{
+  "schema": "crisplogo-random-sin-hosted-browser/1",
+  "observedAt": "2026-12-13T20:58:10Z",
+  "workflowRun": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49156368628",
+  "jobId": 151214769553,
+  "jobConclusion": "success",
+  "artifact": {
+    "id": 16695269692,
+    "name": "pico-logo-browser-270e74b44bc59d5e6108818ee74d730b53eeb333",
+    "size_in_bytes": 500266,
+    "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16695269692",
+    "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16695269692/zip",
+    "expired": false,
+    "created_at": "2026-12-13T20:50:54Z",
+    "expires_at": "2026-12-27T20:50:53Z",
+    "updated_at": "2026-12-13T20:50:54Z",
+    "digest": "sha256:b6496885b70b6ee7ee314e1c1a67e71db8c4f3f553bc60ee0ce62176de1dbb0c",
+    "workflow_run": {
+      "id": 49156368628,
+      "repository_id": 1482526593,
+      "head_repository_id": 1482526593,
+      "head_branch": "work/js-random-sin-20261213",
+      "head_sha": "270e74b44bc59d5e6108818ee74d730b53eeb333"
+    }
+  },
+  "source": {
+    "head": "270e74b44bc59d5e6108818ee74d730b53eeb333",
+    "tree": "763bac33850ddbb4b99faa26aa85483721876c75",
+    "mergedCommit": "0bcd8520ecde374a8a8fa1336f3f2f66d0e22ac5",
+    "mergedTree": "763bac33850ddbb4b99faa26aa85483721876c75"
+  },
+  "packages": {
+    "compiler": {
+      "archiveMember": "dist/logoc-browser.tar.gz",
+      "archiveBytes": 235043,
+      "archiveSha256": "50cda038be6ca549926f57c3d1038ccb25fe2cdbef9c8f53f9c7fd4c6f0ed9b1",
+      "filesIncludingManifest": 16,
+      "inventoryHashesSizesModesVerified": 15,
+      "inputSourceHashesVerified": 0,
+      "manifestSha256": "d7475085729b15d34ca27ce6475a25d059142c82c32b03ae6635a8b7e952e9c5",
+      "buildSha256": "ee984d7d5273695723f9d52a46eff8f59c33b293dff49ac13fc9bd7f658c8641",
+      "outputs": {
+        "logoc.mjs": {
+          "sha256": "e21f2191b14a9e5dc4ca41407c1f74de5eeeb316b6b33098201a5f20a36e7382",
+          "size": 62172
+        },
+        "logoc.wasm": {
+          "sha256": "e0908e9a410054a538058cf556d642fe2dcbe4e466cb7184a2fae4eb869f8579",
+          "size": 525894
+        }
+      }
+    },
+    "interpreter": {
+      "archiveMember": "dist/pico-logo-browser.tar.gz",
+      "archiveBytes": 178456,
+      "archiveSha256": "17623651e676448ed590a89f6afdf4053eb7d5c86076e73ff461dcc8ff08e0fa",
+      "filesIncludingManifest": 23,
+      "inventoryHashesSizesModesVerified": 22,
+      "inputSourceHashesVerified": 111,
+      "manifestSha256": "d3400ac9f40304d6ce032c68555e7e9ed7319335b2f5b3992e51a8860f806bc3",
+      "buildSha256": "c76e5922f631c4488a4dbb2d336a06d8c7c20233dd6f9d1a38aff61c8b40a2d4",
+      "outputs": [
+        {
+          "path": "pico-logo.mjs",
+          "sha256": "7a26a75d59315e412b4b66a0e516aff7ec44d42f3f36cb1215b0648b181d477e",
+          "size": 28829
+        },
+        {
+          "path": "pico-logo.wasm",
+          "sha256": "a3019f5e7b5d471166e4d9a0214d5a5b33ed92375c86b5a9cb2455d0460dc73c",
+          "size": 288884
+        }
+      ]
+    }
+  },
+  "originalReports": [
+    {
+      "file": "browser.json",
+      "origin": {
+        "artifactMember": "dist/browser-evidence/browser.json"
+      },
+      "bytes": 171628,
+      "sha256": "c829ba67289e6f7a892bdd36d14ad36e4628993eb895ae9ddaac7269993ecf1a"
+    },
+    {
+      "file": "browser.png",
+      "origin": {
+        "artifactMember": "dist/browser-evidence/browser.png"
+      },
+      "bytes": 55803,
+      "sha256": "44d5439c1fd3d6b1746bbda968a5a8e8a41e420219b407b773201ca6f46d4588"
+    },
+    {
+      "file": "compiled-chromium.json",
+      "origin": {
+        "artifactMember": "dist/browser-evidence/compiled-chromium.json"
+      },
+      "bytes": 9481,
+      "sha256": "628243424034639199339b0dac4b511aa94435a858e520e1c070c53422a09de3"
+    },
+    {
+      "file": "compiled-firefox.json",
+      "origin": {
+        "artifactMember": "dist/browser-evidence/compiled-firefox.json"
+      },
+      "bytes": 9472,
+      "sha256": "7d581317595bf5698d180642f7a5ceb27357ba49005b9d0e487e17fe524588ca"
+    },
+    {
+      "file": "compiled-webkit.json",
+      "origin": {
+        "artifactMember": "dist/browser-evidence/compiled-webkit.json"
+      },
+      "bytes": 9470,
+      "sha256": "7a1f545e758d272aeae934126f2d06143f8d64ef04e99ccdac0e45b3a2825e39"
+    },
+    {
+      "file": "compiler-chromium.json",
+      "origin": {
+        "artifactMember": "dist/browser-evidence/compiler-chromium.json"
+      },
+      "bytes": 1593,
+      "sha256": "16e0422be2ca125c8f71541d115a41c7789718be083b10f0a9bd5f38c5b4daa4"
+    },
+    {
+      "file": "compiler-firefox.json",
+      "origin": {
+        "artifactMember": "dist/browser-evidence/compiler-firefox.json"
+      },
+      "bytes": 1584,
+      "sha256": "b7892203d747e42347c5d116484eeaae7653cb46c81eb98a0741cffa65ddf843"
+    },
+    {
+      "file": "compiler-webkit.json",
+      "origin": {
+        "artifactMember": "dist/browser-evidence/compiler-webkit.json"
+      },
+      "bytes": 1582,
+      "sha256": "5871cf91fe7e25a892ea7c6945072649549e0aae55d5a52d4e77b79cd0d3f3b2"
+    },
+    {
+      "file": "javascript-chromium.json",
+      "origin": {
+        "artifactMember": "dist/browser-evidence/javascript-chromium.json"
+      },
+      "bytes": 17491,
+      "sha256": "843250e950baf573daea032abccf0718f2d6cf6df30161f9ddfda2a5b998aaa7"
+    },
+    {
+      "file": "javascript-webkit.json",
+      "origin": {
+        "artifactMember": "dist/browser-evidence/javascript-webkit.json"
+      },
+      "bytes": 17480,
+      "sha256": "8b7114f2c6b98f27040e6c2a6ee08a6b97b0c98825109732c2731ed7b8b26045"
+    },
+    {
+      "file": "javascript-firefox.json",
+      "origin": {
+        "artifactMember": "dist/browser-evidence/javascript-firefox.json"
+      },
+      "bytes": 17482,
+      "sha256": "3fafcd19ff1086e0d759477e09c258c2c190420e9fa39f151cb06305382091dd"
+    },
+    {
+      "file": "compiler-manifest.json",
+      "origin": {
+        "artifactMember": "dist/logoc-browser.tar.gz",
+        "packageMember": "manifest.json"
+      },
+      "bytes": 3227,
+      "sha256": "d7475085729b15d34ca27ce6475a25d059142c82c32b03ae6635a8b7e952e9c5"
+    },
+    {
+      "file": "compiler-build.json",
+      "origin": {
+        "artifactMember": "dist/logoc-browser.tar.gz",
+        "packageMember": "compiler/build.json"
+      },
+      "bytes": 1030,
+      "sha256": "ee984d7d5273695723f9d52a46eff8f59c33b293dff49ac13fc9bd7f658c8641"
+    },
+    {
+      "file": "interpreter-manifest.json",
+      "origin": {
+        "artifactMember": "dist/pico-logo-browser.tar.gz",
+        "packageMember": "manifest.json"
+      },
+      "bytes": 4266,
+      "sha256": "d3400ac9f40304d6ce032c68555e7e9ed7319335b2f5b3992e51a8860f806bc3"
+    },
+    {
+      "file": "interpreter-build.json",
+      "origin": {
+        "artifactMember": "dist/pico-logo-browser.tar.gz",
+        "packageMember": "runtime/build.json"
+      },
+      "bytes": 18257,
+      "sha256": "c76e5922f631c4488a4dbb2d336a06d8c7c20233dd6f9d1a38aff61c8b40a2d4"
+    },
+    {
+      "file": "compiler-package-checks.log",
+      "origin": {
+        "jobId": 151214769553,
+        "firstLogLine": 2666,
+        "lastLogLine": 2855,
+        "transformation": "Exact original timestamped lines"
+      },
+      "bytes": 19922,
+      "sha256": "717386b7fd805a6ee5a1a15dd8e158461dc24f58a17de150f81241bc9925f57f"
+    },
+    {
+      "file": "offline-export.log",
+      "origin": {
+        "jobId": 151214769553,
+        "firstLogLine": 2856,
+        "lastLogLine": 2953,
+        "transformation": "Exact original timestamped lines"
+      },
+      "bytes": 8060,
+      "sha256": "e2439dd372481cf3ae393f0bf291b1f8e116f0b0467beba800cd213c7aa63f2e"
+    },
+    {
+      "file": "offline-export.json",
+      "origin": {
+        "jobId": 151214769553,
+        "firstLogLine": 2888,
+        "lastLogLine": 2953,
+        "transformation": "Timestamp prefixes removed, original JSON text retained"
+      },
+      "bytes": 2662,
+      "sha256": "184b139bb70ce4fce79348789ac5c4ab3776e4bd75cf03dae4271bf32946e841"
+    }
+  ],
+  "verification": {
+    "sourceBuiltWorkerTests": {
+      "passed": 16,
+      "failed": 0
+    },
+    "relocatedPackageWorkerTests": {
+      "passed": 16,
+      "failed": 0
+    },
+    "packageAdmissionTests": {
+      "passed": 6,
+      "failed": 0
+    },
+    "compilerAndApplicationEngines": [
+      {
+        "engine": "chromium",
+        "version": "151.0.7922.34"
+      },
+      {
+        "engine": "firefox",
+        "version": "153.0"
+      },
+      {
+        "engine": "webkit",
+        "version": "26.5"
+      }
+    ],
+    "engineObservationsEqualApartFromEngineVersion": true,
+    "sine": {
+      "angles": 226,
+      "events": 453,
+      "maximumDelta": 2.9802322387695312e-08,
+      "tolerance": 5.960464477539063e-08,
+      "nativeTraceSHA256": "f9b1242ed7f08136121d52acdfb7dc1daf617365fb4eb815ef3abcbd34686f5a"
+    },
+    "hostRandomDraws": 3,
+    "productionWorkerEntropyDraws": 1,
+    "sameModuleRandomReplays": 2,
+    "randomHostFailures": 3,
+    "authoredSinRandomRerandomDiagnostics": true,
+    "editedExports": 11,
+    "offlineLoadsPerExport": 2,
+    "offlineNetworkRequests": 0,
+    "rejectedConnectivityProbes": 11,
+    "previousExportPreservedAfterFailedEdit": true,
+    "extractedInterpreterScenarios": 13
+  },
+  "compilerOptionalProviders": {
+    "repository": "CrispStrobe/CrispLib",
+    "ceildivRevision": "d5c90cdcff5355a69f3b9c2fd8bc149874656f22",
+    "bcdDecodeRevision": "504dbbd69b1f0a4dc94400414e5323ede0fb11c8"
+  },
+  "completedTasks": [
+    "CL10.7",
+    "CL10.8"
+  ],
+  "scopeBoundaries": [
+    "The reports and packages belong to PR #97, head 270e74b; no PR #99 REMAINDER result is used.",
+    "Complete JavaScript Stars and startup still fail at WRAP 11:3 and REMAINDER 29:18 respectively.",
+    "This Emscripten compiler/package workflow does not close the CrispLLVM rendered-browser/live-input tasks, release distribution, consumer adoption, or Apple Silicon desktop receipt closeout.",
+    "The selected ceildiv/BCD configuration does not establish every optional provider combination."
+  ],
+  "workflowSnapshotAt": "2026-12-13T20:51:54Z"
+}
