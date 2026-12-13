@@ -263,6 +263,78 @@ test('parenthesized INT shares the interpreter staging limit and releases comple
   }]});
 });
 
+test('startup ABS matches binary32 magnitude, nonfinite values and input effects in C99', async t => {
+  const source = fixture('tests/fixtures/compiler/startup-abs.lgo');
+  const expected = fixture('tests/fixtures/compiler/startup-abs.stdout');
+  await compareConsole(t, source, expected);
+  const native = c99Console(t, source);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+});
+
+test('ABS takes the magnitude of runtime words after binary32 rounding without integer-width narrowing', async t => {
+  const inputs = ['-3.75', '1.99999999', '16777217', '2147483648',
+    '-2147483649', '3.40282347e38', '-0.5', '1n45'];
+  const source = 'repeat ' + inputs.length + ' [print abs readword]\n';
+  const input = inputs.join('\n');
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'program.lgo'), source);
+  const interpreted = processResult(oracle, ['program.lgo'], {cwd, input});
+  const native = c99Console(t, source, input);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', interpreted.stdout]);
+  assert.deepEqual([interpreted.status, interpreted.stderr], [0, '']);
+  const run = observe(await application(t, source), {readByte: byteReader(Buffer.from(input))});
+  assert.deepEqual([run.status, run.diagnostics, run.output], [0, [], interpreted.stdout]);
+});
+
+test('ABS invalid inputs keep their authored location after one effectful reporter call', async t => {
+  for (const input of ['"hello', '"inf', '"nan', '"', '[]', ':unset']) {
+    const source = 'to seen :x\n  print "seen\n  output :x\nend\n' +
+      'to probe\n  local "unset\n  print sum abs seen 3.75 AbS seen ' + input +
+      '\nend\nprobe\n';
+    const interpreted = processResult(oracle, ['--batch'], {input: source});
+    const native = c99Console(t, source);
+    assert.deepEqual([native.status, native.stdout], [1, 'seen\nseen\n']);
+    const message = native.stderr.replace(/^program\.lgo:7:27: /, '').trimEnd();
+    assert.match(message, /^AbS doesn't like .* as input in probe$/);
+    assert.deepEqual([interpreted.status, interpreted.stdout, interpreted.stderr],
+      [1, 'seen\nseen\n', '<stdin>:9: ' + message + '\n']);
+    assert.deepEqual(observe(await application(t, source)), {status: 1, output: 'seen\nseen\n', events: [],
+      diagnostics: [{file: 'program.lgo', line: 7, column: 27, message}]});
+  }
+});
+
+test('parenthesized ABS shares the interpreter staging limit and releases completed inputs', async t => {
+  const nested = (count, expression) => '(abs '.repeat(count) + expression + ')'.repeat(count);
+  const source = depth => 'to inside\n  output ' + nested(depth, '-3.75') + '\nend\n' +
+    'to outside\n  print ' + nested(4, 'inside') + '\nend\nrepeat 2 [outside]\n';
+  await compareConsole(t, source(4), '3.75\n3.75\n');
+  const native = c99Console(t, source(4));
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', '3.75\n3.75\n']);
+  const overflowing = source(5);
+  const interpreted = processResult(oracle, ['--batch'], {input: overflowing});
+  assert.equal(interpreted.status, 1);
+  assert.match(interpreted.stderr, /Too many nested operations in inside/);
+  const run = observe(await application(t, overflowing));
+  assert.deepEqual(run, {status: 1, output: '', events: [], diagnostics: [{
+    file: 'program.lgo', line: 2, column: overflowing.split('\n')[1].lastIndexOf('abs ') + 1,
+    message: 'Too many nested operations in inside',
+  }]});
+});
+
+test('reviewed example archive advances startup beyond ABS', () => {
+  const result = processResult('python3', [join(root, 'scripts/audit_compiler_examples.py'),
+    '--compiler', compiler, '--target', 'js'], {cwd: root, timeout: 60000});
+  assert.equal(result.status, 0, result.stderr);
+  const rows = JSON.parse(result.stdout);
+  assert.equal(rows.length, 11);
+  const startup = rows.find(row => row.source === 'startup');
+  // A later reporter slice may change this refusal or admit startup, but
+  // must never regress to rejecting the now-supported ABS reporter.
+  assert.ok(startup && (startup.admitted ||
+    !startup.diagnostic.includes('abs is outside the JavaScript profile')), result.stdout);
+  console.log('Reviewed JavaScript archive audit:\n' + result.stdout);
+});
+
 test('CS FS and FULLSCREEN emit the same ordered turtle state as generated C99', async t => {
   const source = fixture('tests/fixtures/compiler/stars-fullscreen.lgo') +
     'pu ht fd 11 rt 90 fullscreen\n';

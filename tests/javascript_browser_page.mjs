@@ -30,8 +30,9 @@ async function replay() {
   const item = await consoleRun('item');
   const computedLists = await consoleRun('computed-lists');
   const startupInt = await consoleRun('startup-int');
+  const startupAbs = await consoleRun('startup-abs');
   const languageFailures = {};
-  for (const name of ['int', 'background', 'pen']) {
+  for (const name of ['int', 'abs', 'background', 'pen']) {
     let text = '';
     const diagnostics = [], events = [];
     const status = await run(name + '-failure', {write: part => { text += part; },
@@ -109,7 +110,7 @@ async function replay() {
   const parcel = {balanced: await fresh, eof: await consoleRun('parcel')};
   for (const name of ['invalid', 'uneven']) parcel[name] = await consoleRun('parcel', encode(parcelInputs[name]));
   const badInput = await consoleRun('parcel', 'blue').then(() => '', e => e.name);
-  return {consoleResult, predicates, item, computedLists, startupInt, palette, languageFailures,
+  return {consoleResult, predicates, item, computedLists, startupInt, startupAbs, palette, languageFailures,
     itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics,
     stopped, marker, parcel, badInput};
 }

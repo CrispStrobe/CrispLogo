@@ -277,6 +277,10 @@ function createRuntime(host, file) {
         integer(spelling, value) {
             return Math.trunc(numeric(value, spelling));
         },
+        absolute(spelling, value) {
+            // numeric() already converts words to binary32; ABS only clears the sign.
+            return Math.abs(numeric(value, spelling));
+        },
         execute(body) {
             try {
                 body();
