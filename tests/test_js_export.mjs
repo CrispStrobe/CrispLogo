@@ -321,6 +321,20 @@ test('parenthesized ABS shares the interpreter staging limit and releases comple
   }]});
 });
 
+test('reviewed example archive advances startup beyond ABS', () => {
+  const result = processResult('python3', [join(root, 'scripts/audit_compiler_examples.py'),
+    '--compiler', compiler, '--target', 'js'], {cwd: root, timeout: 60000});
+  assert.equal(result.status, 0, result.stderr);
+  const rows = JSON.parse(result.stdout);
+  assert.equal(rows.length, 11);
+  const startup = rows.find(row => row.source === 'startup');
+  // A later reporter slice may change this refusal or admit startup, but
+  // must never regress to rejecting the now-supported ABS reporter.
+  assert.ok(startup && (startup.admitted ||
+    !startup.diagnostic.includes('abs is outside the JavaScript profile')), result.stdout);
+  console.log('Reviewed JavaScript archive audit:\n' + result.stdout);
+});
+
 test('CS FS and FULLSCREEN emit the same ordered turtle state as generated C99', async t => {
   const source = fixture('tests/fixtures/compiler/stars-fullscreen.lgo') +
     'pu ht fd 11 rt 90 fullscreen\n';
