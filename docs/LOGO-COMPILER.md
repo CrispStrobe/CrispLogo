@@ -19,17 +19,18 @@ build-host/logoc --target js examples/portable/hello.lgo -o hello.mjs
 node --input-type=module -e 'import {runLogo} from "./hello.mjs"; process.exitCode = runLogo({write: text => process.stdout.write(text)})'
 ```
 
-This prints `Hello from Pico Logo` and a newline. Move `hello.mjs` to run it elsewhere. The module includes the compiled procedures, runtime and MIT notice. Each call to `runLogo(host)` starts a fresh workspace and turtle. Earlier download hosts may import the same function as `run`.
+This prints `Hello from Pico Logo` and a newline. Move `hello.mjs` to run it elsewhere. The module includes the compiled procedures, runtime and project/PCG MIT notices. It requires ES modules and BigInt (ES2020). Each call to `runLogo(host)` starts a fresh workspace, turtle and random state. Earlier download hosts may import the same function as `run`.
 
 | Optional host method | Behavior |
 | --- | --- |
 | `write(text)` | Receives each printed line including its newline. Returning `false` rejects it. |
 | `readByte()` | Returns the next byte (0–255), −1 for EOF, −2 for an input error, or −3 for Stop. Omitting the callback supplies EOF. |
+| `randomU32()` | Returns one integer JavaScript Number from 0 through 4,294,967,295 for an unseeded `RANDOM` call. Missing callbacks, invalid results and thrown exceptions produce a positioned Logo error. Seeded calls do not use it. |
 | `turtle(event)` | Receives ordered `line`, `pose`, `clear`, `fullscreen`, `window`, `pen` and `background` events. Coordinates are in Logo units. Returning `false` rejects the event. |
 | `diagnostic({file, line, column, message})` | Receives the authored filename, one-based line and byte column, and Logo error text. |
 | `cancelled()` | Returning a truthy value at a poll stops execution. |
 
-The result is `0` for success, `1` for a Logo error and `2` for cooperative cancellation. Supply the callbacks the program needs. A drawing requires `turtle`, and a `PRINT` requires `write`. A JavaScript exception thrown by a synchronous host callback propagates to its caller.
+The result is `0` for success, `1` for a Logo error and `2` for cooperative cancellation. Supply the callbacks the program needs. A drawing requires `turtle`, and a `PRINT` requires `write`. Exceptions from `randomU32` become `Random host rejected draw`; JavaScript exceptions from the other synchronous host callbacks propagate to their caller.
 
 `FULLSCREEN` (or `FS`) asks the host to give its display to graphics. `WINDOW` lets the turtle move beyond the display edges. Each command sends one event carrying the current position, heading, visibility, pen and palette. For example, `cs fs window` sends `clear`, two `pose` events from `cs`, then `fullscreen` and `window`. A subsequent stroke can start or end offscreen.
 
@@ -52,6 +53,32 @@ calls such as `(int :value)` are supported, including in procedures.
 words. It clears the sign of negative zero, preserves positive infinity and
 propagates NaN produced by arithmetic. Parenthesized `(abs :value)` calls
 share the existing staged-input limit with `INT` and list reporters.
+
+`SIN` takes degrees. Numeric conversion, the degree-to-radian constant and
+the multiplication are rounded to binary32 before the sine calculation;
+its result is rounded to binary32 too. It preserves negative zero and
+returns NaN for arithmetic-produced infinities or NaN. Numeric words use
+Logo's grammar, so the words `"inf` and `"nan` remain invalid inputs.
+The [native and browser comparison](qualification/2026-12-13-js-random-sin.md)
+checks 226 angles against C99 with an absolute tolerance of 2⁻²⁴; this is a
+measured finite test set, not a promise of bit-identical platform math.
+
+`RANDOM n` converts its bound to binary32, requires a finite value between
+1 and 2,147,483,647, then truncates it. It consumes one uint32 draw and
+reduces it modulo that integer, even when the bound is 1. The result is
+converted to binary32; very large integer results can round back up to
+the bound. For example, the literal bound `2147483647` itself rounds to
+2147483648 and is rejected; 2147483520 is the largest admitted bound.
+Validation happens before requesting host entropy.
+
+`RERANDOM` selects seed zero, and `(rerandom seed)` selects a finite numeric
+seed after binary32 conversion, reduction modulo 2³² and truncation.
+Negative seeds wrap to uint32. Subsequent draws use the same fixed-stream
+PCG32 sequence as the interpreter and C99, without calling the host.
+The default seed's first four `random 1000` results are 422, 73, 854 and 488;
+seed 42 gives 926, 209, 435 and 755. A new `runLogo` invocation starts in
+unseeded mode, including after a failed run. The supplied browser worker
+gets unseeded uint32 values from `crypto.getRandomValues`.
 
 `SETPOS` takes a list and uses its first two numeric items as the absolute
 x/y coordinates; extra items are ignored. Numeric words use the same
@@ -100,10 +127,10 @@ combines these reporters with dynamic variables, nesting and structural equality
 
 The JavaScript profile allows 64 list levels and 65,535 elements per result,
 counting a nested list’s contents each time it appears. A stored procedure
-can have eight parenthesized `INT`, `ABS` or list calls waiting for inputs across its call chain.
+can have eight parenthesized `INT`, `ABS`, `SIN`, `RANDOM`, `RERANDOM` or list calls waiting for inputs across its call chain.
 Crossing a limit reports the position of the call in the Logo source.
 
-Programs using random numbers, `SIN`, `WRAP` or palette redefinition currently receive
+Programs using `REMAINDER`, `WRAP` or palette redefinition currently receive
 a compile-time error at the source position. Optional CrispLib support is
 reporter-specific: enabled `clceildiv` and `clbcddecode` emit self-contained
 JavaScript; other reporters retain their documented profile restrictions.

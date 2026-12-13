@@ -5,8 +5,8 @@ current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
-This queue was reconciled on **13 December 2026**, through #95 and the
-CL10.5 hosted qualification. Each linked
+This queue was reconciled on **13 December 2026**, through the #97
+RANDOM/SIN implementation and its native qualification. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
 a supplier dependency or hardware work; its description says which.
@@ -22,7 +22,8 @@ a supplier dependency or hardware work; its description says which.
   [Supported profiles](docs/TOOLCHAIN-COMPATIBILITY.md)
 - **Desktop:** current-source native Linux/Windows x64/ARM64 and Intel
   macOS jobs passed, with all five original receipt sets inspected and
-  retained. Apple Silicon is still queued under CL11.2.
+  retained. Apple Silicon still lacks a completed receipt under CL11.2;
+  the old queued job was cancelled before executing.
   [Dated CI snapshot](docs/COMPILER-TARGETS.md#qualification-snapshot-on-13-december-2026)
 - **Existing browser work:** static JavaScript export, `FS`/`FULLSCREEN`,
   `WINDOW`, palette commands, `INT`, `ABS`, `SETPOS` and the compiled live terminal are
@@ -73,19 +74,30 @@ a supplier dependency or hardware work; its description says which.
 
 ## 3. Implement the next measured language slices
 
-JavaScript palette commands, `INT`, `ABS` and `SETPOS`, and rich-C99 word `LAST`/`BUTLAST`,
+JavaScript palette commands, `INT`, `ABS`, `SETPOS`, `RANDOM`/`RERANDOM` and `SIN`, and rich-C99 word `LAST`/`BUTLAST`,
 are implemented with interpreter/C99 parity regressions. See
 [the language-slice record](docs/qualification/2026-12-13-language-slices.md)
 and [HISTORY.md](HISTORY.md) for CL10.3–6 and CL11.11.
+The [RANDOM/SIN record](docs/qualification/2026-12-13-js-random-sin.md)
+retains the current native and Chromium application results.
 
 - [ ] **[CL10.7 · JavaScript Stars random numbers](docs/COMPILER-TARGETS.md#cl107-javascript-stars-random-numbers).**
-  The new first Stars refusal is `RANDOM` at 7:19. Match the existing
-  seeded generator, range/conversion rules and host entropy behavior;
-  wrapping remains a separate slice.
+  Implementation, native parity and Chromium application replay pass.
+  Complete hosted three-engine and relocated-package acceptance and retain
+  its original reports before closing this task.
 - [ ] **[CL10.8 · JavaScript startup sine reporter](docs/COMPILER-TARGETS.md#cl108-javascript-startup-sine-reporter).**
-  The new first startup refusal is `SIN` at 8:34. Preserve degree-based
-  binary32 computation, input effects and errors before re-auditing the
-  complete startup file.
+  Native and Chromium checks pass for 226 angles, signed zero, numeric
+  words, input effects and errors. Complete the hosted compiler/package
+  replay before closing this task.
+- [ ] **[CL10.9 · JavaScript Stars wrapping](docs/COMPILER-TARGETS.md#cl109-javascript-stars-wrapping).**
+  The new first Stars refusal is `WRAP` at 11:3. Port the C99 viewport,
+  boundary events and wrapped geometry, then qualify the complete seeded
+  drawing if the unchanged source is admitted.
+- [ ] **[CL10.10 · JavaScript startup remainder](docs/COMPILER-TARGETS.md#cl1010-javascript-startup-remainder-reporter).**
+  The new first startup refusal is `REMAINDER` at 29:18. Preserve finite
+  binary32 truncation without integer narrowing, signed remainders,
+  positive zero, divide-by-zero errors and input
+  staging before auditing the next complete-source gap.
 - [ ] **[CL11.12 · C99 parent-path helper](docs/COMPILER-TARGETS.md#cl1112-c99-archived-parent-path-helper).**
   Implement the word `MEMBER` behavior needed by unchanged `pfs.parent`,
   then compare root/nested paths and record the next full-server refusal.

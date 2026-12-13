@@ -1,0 +1,610 @@
+{
+  "checked_at_utc": "2026-12-13T19:47:05.924313+00:00",
+  "scope": "Local compiler emission only: exact bytes/diagnostics under identical source and output paths; no new ACK/CrispLLVM target execution.",
+  "native_host": {
+    "system": "Linux",
+    "node": "0af7a3a7e8ff",
+    "release": "6.18.64",
+    "version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "c_compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "cmake": "cmake version 3.31.6",
+  "build_configuration": {
+    "generator": "Unix Makefiles",
+    "build_type": "Release",
+    "BUILD_FOR_HOST": true,
+    "LOGO_ENABLE_CIRCUIT": true,
+    "parallel_jobs": 4
+  },
+  "identities": {
+    "baseline": {
+      "source_commit": "88b6e71d7afae103b21436ec08ed27fe8caf64fd",
+      "source_tree": "6b80530b0d0071576d88604d9f33bd975c3ce5c0",
+      "uncommitted_native_source_paths": [],
+      "compiler_sha256": "97bbb3fde643797d28045f06257d40eeccdcd425943d0cd4f67d9c084be57025",
+      "compiler_bytes": 728824,
+      "compiler_file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=62d3a5ad8ffc7d93dd2c0accd51321f43cde7cda, for GNU/Linux 3.2.0, not stripped"
+    },
+    "current": {
+      "source_commit": "f2e17f357bea63063c9f949536ffe2b71adddef0",
+      "source_tree": "763bac33850ddbb4b99faa26aa85483721876c75",
+      "uncommitted_native_source_paths": [],
+      "compiler_sha256": "42f7b41b6015afed55588200a93c5db3d0b0f69081240d2e808f2d165e5ad623",
+      "compiler_bytes": 728824,
+      "compiler_file": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=6b5c0747ba70cbab9e18a3c38ff78f255e7ce9e6, for GNU/Linux 3.2.0, not stripped"
+    }
+  },
+  "archive_sha256": "00b2899c94de48cd295b294b287e5a8d55510a7fe7ba0bbd2d1608a5011fe130",
+  "archive_comparisons": [
+    {
+      "source": "demos/graphics",
+      "source_sha256": "70e0b9681a642895fcc12fd6fac495e065c1ab34d3a43dff361bed911875635b",
+      "target": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "demos/graphics",
+      "source_sha256": "70e0b9681a642895fcc12fd6fac495e065c1ab34d3a43dff361bed911875635b",
+      "target": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "demos/sound",
+      "source_sha256": "4aa8f6784b8cc71ac3589b8c13a3aafdb2d27f07cc79956faefe6adb4f0f9c4c",
+      "target": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "demos/sound",
+      "source_sha256": "4aa8f6784b8cc71ac3589b8c13a3aafdb2d27f07cc79956faefe6adb4f0f9c4c",
+      "target": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "games/parcel",
+      "source_sha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "target": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "games/parcel:6:22: a literal list is outside the compact C89 profile\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "games/parcel:6:22: a literal list is outside the compact C89 profile\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "games/parcel",
+      "source_sha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "target": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "b8ebf523cab662755f39c2a1bf427ab9df536ce022cc53d2ea178e7cee7f4893",
+        "output_bytes": 53756
+      },
+      "current": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "b8ebf523cab662755f39c2a1bf427ab9df536ce022cc53d2ea178e7cee7f4893",
+        "output_bytes": 53756
+      }
+    },
+    {
+      "source": "network/ping",
+      "source_sha256": "b79a8ec615b73895335dc59140e79c622d3fa72ad4b1a3232f37ed518b2099ac",
+      "target": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "network/ping",
+      "source_sha256": "b79a8ec615b73895335dc59140e79c622d3fa72ad4b1a3232f37ed518b2099ac",
+      "target": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "pfs",
+      "source_sha256": "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b",
+      "target": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "pfs",
+      "source_sha256": "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b",
+      "target": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "samples/hello",
+      "source_sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+      "target": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "samples/hello:3:7: a literal list is outside the compact C89 profile\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "samples/hello:3:7: a literal list is outside the compact C89 profile\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "samples/hello",
+      "source_sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+      "target": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "1c59afad150c9ef101f3009613f46424d507a7ba46633798e232f3e99e6e488a",
+        "output_bytes": 40583
+      },
+      "current": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "1c59afad150c9ef101f3009613f46424d507a7ba46633798e232f3e99e6e488a",
+        "output_bytes": 40583
+      }
+    },
+    {
+      "source": "samples/square",
+      "source_sha256": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79",
+      "target": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "samples/square:2:1: clearscreen is outside the compact C89 profile\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "samples/square:2:1: clearscreen is outside the compact C89 profile\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "samples/square",
+      "source_sha256": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79",
+      "target": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "8ca1a902c8ae4000e87edfd2581caf5190cd4ad1fab9952144a8c6a791db23ff",
+        "output_bytes": 41275
+      },
+      "current": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "8ca1a902c8ae4000e87edfd2581caf5190cd4ad1fab9952144a8c6a791db23ff",
+        "output_bytes": 41275
+      }
+    },
+    {
+      "source": "samples/stars",
+      "source_sha256": "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e",
+      "target": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "samples/stars:2:3: cs is outside the compact C89 profile\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "samples/stars:2:3: cs is outside the compact C89 profile\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "samples/stars",
+      "source_sha256": "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e",
+      "target": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "7d5e5c199f4ad59550537c8e99e4848256c4850e074ecbb1386da54efb44f2f6",
+        "output_bytes": 46321
+      },
+      "current": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "7d5e5c199f4ad59550537c8e99e4848256c4850e074ecbb1386da54efb44f2f6",
+        "output_bytes": 46321
+      }
+    },
+    {
+      "source": "samples/webturtle",
+      "source_sha256": "7216f22eab05a89e4bffc4c8d73c8cbde36c2835cd9c4ee43a08158fef1ca5c5",
+      "target": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "samples/webturtle",
+      "source_sha256": "7216f22eab05a89e4bffc4c8d73c8cbde36c2835cd9c4ee43a08158fef1ca5c5",
+      "target": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "startup",
+      "source_sha256": "97019a7bcac0f2d469ce3223b5c9de85443573639693ce3bf695a7bb54f344ff",
+      "target": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "startup:6:25: int is outside the compact C89 profile\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "startup:6:25: int is outside the compact C89 profile\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "startup",
+      "source_sha256": "97019a7bcac0f2d469ce3223b5c9de85443573639693ce3bf695a7bb54f344ff",
+      "target": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "bd374907bcb1ac7eb4ecccda6ddfbc191e3b4b3746b549f9723378e9649fac57",
+        "output_bytes": 65735
+      },
+      "current": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "bd374907bcb1ac7eb4ecccda6ddfbc191e3b4b3746b549f9723378e9649fac57",
+        "output_bytes": 65735
+      }
+    },
+    {
+      "source": "tools/migrate",
+      "source_sha256": "68529da0a9f06d10e8552514d70e0b5dface5d00b2057e9844a80fdbd4d84ea4",
+      "target": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    },
+    {
+      "source": "tools/migrate",
+      "source_sha256": "68529da0a9f06d10e8552514d70e0b5dface5d00b2057e9844a80fdbd4d84ea4",
+      "target": "c99",
+      "identical": true,
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "output_sha256": null,
+        "output_bytes": null
+      }
+    }
+  ],
+  "compact_fixture_comparisons": [
+    {
+      "source": "compact-console.lgo",
+      "source_sha256": "44da86426cfd40d289083c6dcc087c7a9bd8e01771a443e0de981694eb0931c6",
+      "target": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "0704a8658fea57de4c234287f9cac71cb8446825b1183fef0525010cdeebc5ff",
+        "output_bytes": 15109
+      },
+      "current": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "0704a8658fea57de4c234287f9cac71cb8446825b1183fef0525010cdeebc5ff",
+        "output_bytes": 15109
+      }
+    },
+    {
+      "source": "compact-range-failure.lgo",
+      "source_sha256": "911b82caef7856e985474e30189be3a1352697e3bbd007a4a77dad88e302db0e",
+      "target": "c89",
+      "identical": true,
+      "baseline": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "f74fe826cf37becb117a866e9549aeebdbd387c5cf27abed9478d58e50eb5ed4",
+        "output_bytes": 11708
+      },
+      "current": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "f74fe826cf37becb117a866e9549aeebdbd387c5cf27abed9478d58e50eb5ed4",
+        "output_bytes": 11708
+      }
+    }
+  ],
+  "new_feature_admission": [
+    {
+      "source": "stars-random.lgo",
+      "source_sha256": "71e6709f6149671652b80915d38e0bc196bb544a29ea1194cfbdc95e78d40d02",
+      "target": "js",
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "stars-random.lgo:3:4: rerandom is outside the JavaScript profile\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "07aae36ff13d758e79dc7ff34bd443269adf7efc298fade2cb9f692e45366dc2",
+        "output_bytes": 27343
+      }
+    },
+    {
+      "source": "startup-sin.lgo",
+      "source_sha256": "d8101b4aa2108c49696ab83c510120cc6a65440226318fe77d5bc4c3ac884d4a",
+      "target": "js",
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "startup-sin.lgo:4:24: sin is outside the JavaScript profile\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "eea9eea8406a1b3a69b9501f942a14d61f04b00a653f6821766218172d2d22f7",
+        "output_bytes": 29580
+      }
+    },
+    {
+      "source": "startup-sin-angles.lgo",
+      "source_sha256": "cef6e333d1083a1088d45ba8b7ed504a2265ef0d4812d6d25c378bfb53063523",
+      "target": "js",
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "startup-sin-angles.lgo:4:29: sin is outside the JavaScript profile\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "1828e04087999dc2f852702f087661642fad3bba7735a50e351c7aa162add1be",
+        "output_bytes": 36108
+      }
+    },
+    {
+      "source": "random-reporter.lgo",
+      "source_sha256": "2d035e98bf579461fe479911758446b93f7059632ff7c1d3f1c6bfca332269fd",
+      "target": "js",
+      "baseline": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "random-reporter.lgo:1:7: random is outside the JavaScript profile\n",
+        "output_sha256": null,
+        "output_bytes": null
+      },
+      "current": {
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "output_sha256": "28125e3ff1b10b0521d37cc03d6d591084599170141e71abda487825500fbf9a",
+        "output_bytes": 25155
+      }
+    }
+  ],
+  "summary": {
+    "archive_comparisons": 22,
+    "archive_identical": 22,
+    "admitted_c99": 5,
+    "admitted_c89": 0,
+    "successful_compact_fixtures_identical": 2,
+    "new_js_sources_previously_refused_now_admitted": 4
+  }
+}
