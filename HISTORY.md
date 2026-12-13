@@ -40,6 +40,10 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 
 ## 14 December 2026
 
+- **Browser compiler distribution (CL00.2).** Two clean checkouts reproduced
+  the same 235,184-byte archive. The extracted worker matched all nine
+  generated files and all 24 positioned errors across the eleven-source
+  corpus. [Download, example and replay](docs/qualification/receipts/2026-12-14-browser-compiler/README.md)
 - **JavaScript WRAP and Stars (CL10.9).** [PR #101](https://github.com/CrispStrobe/CrispLogo/pull/101)
   adds wrapped movement to standalone JavaScript and browser workers.
   The unchanged Stars procedure drew 250 strokes with 50 pen-up moves.

@@ -62,7 +62,9 @@ Type program input in the graphics window and read printed output in the termina
 
 ## Compile a Logo program
 
-On Linux x86-64, [download the standalone `logoc` compiler](docs/qualification/receipts/2026-12-05-logoc-linux/README.md) and use the extracted `./logoc` in place of `./build-host/logoc` below. To run the generated C as a native application, compile it with Clang or GCC.
+For a browser or Node, [download the WebAssembly compiler and run an example](docs/qualification/receipts/2026-12-14-browser-compiler/README.md). It emits standalone JavaScript, C99 and compact C89. The browser package includes the new Stars and WRAP support.
+
+On Linux x86-64, [download the 5 December standalone `logoc` compiler](docs/qualification/receipts/2026-12-05-logoc-linux/README.md) and use the extracted `./logoc` in place of `./build-host/logoc` below. To run the generated C as a native application, compile it with Clang or GCC.
 
 ```sh
 ./build-host/logoc examples/portable/hello.lgo -o hello.c

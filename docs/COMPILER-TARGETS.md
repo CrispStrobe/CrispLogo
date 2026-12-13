@@ -339,6 +339,16 @@ CrispLLVM live input or qualify a new consumer UI.
 
 ### CL00.2 Current-source compiler distributions
 
+- [x] **Default browser compiler without optional providers.** Two independent
+  clean builds reproduced the [16-file archive](qualification/receipts/2026-12-14-browser-compiler/README.md)
+  from integrated revision `aeb1f429`. All nine outputs and 24 positioned
+  refusals matched native `logoc` after relocation. The package exposes
+  C89, C99 and JavaScript. The hosted variant with optional CrispLib
+  providers has a separate digest and test record.
+- [ ] **Linux x86-64 compiler.** Refresh the linked-input inventory,
+  four-file package and reproducibility checks for the selected revision.
+  Include a relocated native MCS-51 case before updating the download guide.
+
 **Prerequisite:** select an integrated source revision and enabled provider
 set with the applicable qualification receipts. **Deliver:** refresh the
 standalone Linux x86-64 `logoc` archive and the browser compiler archive,
