@@ -1,0 +1,52 @@
+{
+  "artifacts": [
+    {
+      "id": 16728587145,
+      "name": "crisplogo-ack-acbe69a1ca07e984b30b8042540095386f7e396d",
+      "bytes": 4692,
+      "sha256": "471dac9bf5f2c249974a3db48b755066064c3c69a37cd216933d4443da718e60",
+      "service_digest_matches": true,
+      "members": [
+        {
+          "path": "ack-em44-i386.json",
+          "bytes": 5735,
+          "sha256": "f51e5725b28c59195849b317d842fd85fc9c61ecbc023c1c1487ada7f33fc750"
+        },
+        {
+          "path": "crisplogo-revision.txt",
+          "bytes": 41,
+          "sha256": "08b00278ae50d5d05ca2e4e1e2bc9cb13b92059e671d1d9e049c90fb0f9da7d8"
+        },
+        {
+          "path": "ack-em22.json",
+          "bytes": 10652,
+          "sha256": "a4c58f1605ac9c078681906ca9e4b5badf94776b17e759694de3bbb9ed3a0a61"
+        },
+        {
+          "path": "ack-revision.txt",
+          "bytes": 41,
+          "sha256": "a13221e55b7534684c1ca2fe428088f4bd82d236811325f7ee9dcc62c8b16d9b"
+        }
+      ]
+    },
+    {
+      "id": 16727224714,
+      "name": "crisplogo-crispllvm-acbe69a1ca07e984b30b8042540095386f7e396d",
+      "bytes": 6959,
+      "sha256": "0412053df95fd25aceb7b25ec6286a59001e9c97d98af92ea7a73e4db4fa2809",
+      "service_digest_matches": true,
+      "members": [
+        {
+          "path": "crispllvm.json",
+          "bytes": 31050,
+          "sha256": "23d8f3a6fc4971c15304426478757f2560d08c50bc19187efc280e0dfe710372"
+        },
+        {
+          "path": "crisplogo-revision.txt",
+          "bytes": 41,
+          "sha256": "08b00278ae50d5d05ca2e4e1e2bc9cb13b92059e671d1d9e049c90fb0f9da7d8"
+        }
+      ]
+    }
+  ]
+}

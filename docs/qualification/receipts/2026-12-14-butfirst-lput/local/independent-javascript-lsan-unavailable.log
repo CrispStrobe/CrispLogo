@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/3085f858e342/tail-lput-evidence/local/independent_runtime.py", line 124, in <module>
+    (js if args.stage=='js' else c99)(args, observations)
+  File "/workspace/scratch/3085f858e342/tail-lput-evidence/local/independent_runtime.py", line 74, in js
+    check(a, 'tail-values', '\n'.join(lines)+'\n', '\n'.join(expected)+'\n', rows)
+  File "/workspace/scratch/3085f858e342/tail-lput-evidence/local/independent_runtime.py", line 38, in check
+    outputs[label + '_c99_asan_ubsan_4k'] = run([str(work / label)], work, data)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/3085f858e342/tail-lput-evidence/local/independent_runtime.py", line 13, in run
+    assert (p.returncode, p.stderr) == (0, b''), (command, p.returncode, p.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (['/tmp/tail-lput-runtime-raic6d6o/baseline'], -6, b'==13==LeakSanitizer has encountered a fatal error.\n==13==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==13==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n')

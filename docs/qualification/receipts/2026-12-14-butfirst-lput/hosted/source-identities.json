@@ -1,0 +1,32 @@
+{
+  "localImplementation": "47f4fc3568685fd8bba6390c4147a49bdb8f7f0f",
+  "publishedImplementation": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+  "baseline": "28557a3849e7ff4f14a741f663fb2b8401d7017d",
+  "implementationTree": "199c2a2388a3da6d4faafec7f3b9875bc63dd3af",
+  "testedPullRequestMerge": {
+    "sha": "acbe69a1ca07e984b30b8042540095386f7e396d",
+    "tree": {
+      "sha": "199c2a2388a3da6d4faafec7f3b9875bc63dd3af",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/trees/199c2a2388a3da6d4faafec7f3b9875bc63dd3af"
+    },
+    "parents": [
+      {
+        "sha": "28557a3849e7ff4f14a741f663fb2b8401d7017d",
+        "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/commits/28557a3849e7ff4f14a741f663fb2b8401d7017d",
+        "html_url": "https://github.com/CrispStrobe/CrispLogo/commit/28557a3849e7ff4f14a741f663fb2b8401d7017d"
+      },
+      {
+        "sha": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+        "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/commits/776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+        "html_url": "https://github.com/CrispStrobe/CrispLogo/commit/776033a4dc3819e582b6a195d8eb2c4d3ed1b055"
+      }
+    ]
+  },
+  "nativeAndToolchainSource": "acbe69a1ca07e984b30b8042540095386f7e396d",
+  "browserAndDesktopSource": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+  "mergedImplementation": {
+    "sha": "75268d34f42d467e90b9300c3a63c0201a3ed12a",
+    "tree": "199c2a2388a3da6d4faafec7f3b9875bc63dd3af",
+    "matchesTestedImplementationTree": true
+  }
+}

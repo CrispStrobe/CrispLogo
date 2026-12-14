@@ -17,8 +17,12 @@ Each archive identifies its source snapshot. JavaScript `FPUT` and extended
 C99 page literals are available in the current source build and the tested
 compiler package retained with the
 [FPUT/page-literal qualification](qualification/2026-12-14-fput-page.md).
-The current source additionally supports JavaScript `BUTFIRST`/`BF` and rich-C99
-`LPUT`; distribution snapshots retain the source versions in their manifests.
+JavaScript `BUTFIRST`/`BF` and rich-C99 `LPUT` are available in the current
+source and the exact tested browser compiler archive retained with the
+[BUTFIRST/LPUT qualification](qualification/2026-12-14-butfirst-lput.md).
+The unchanged startup insertion/sorting helpers and complete ten-piece
+`pfs.head` helper are covered there. Distribution snapshots retain the source
+versions in their manifests.
 The preceding [REVERSE/MIME qualification](qualification/2026-12-14-reverse-mime.md)
 retains its own tested compiler snapshot.
 The [FIRST/extension qualification](qualification/2026-12-14-first-extension.md)

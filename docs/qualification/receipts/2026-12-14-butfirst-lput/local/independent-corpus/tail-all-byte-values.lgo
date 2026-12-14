@@ -1,0 +1,9 @@
+make "original readword
+make "held (Bf :original)
+make "trash readword
+repeat 100 [make "garbage list "discard repcount]
+print :held
+print :original
+print count :held
+print wordp :held
+print listp :held

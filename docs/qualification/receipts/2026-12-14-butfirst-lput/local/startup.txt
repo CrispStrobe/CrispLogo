@@ -1,0 +1,12 @@
+test_archive_audit (__main__.StartupTests.test_archive_audit) ... ok
+test_archived_source_alone_defines_helpers_without_printing_or_drawing (__main__.StartupTests.test_archived_source_alone_defines_helpers_without_printing_or_drawing) ... ok
+test_divisors_and_insertion_sort (__main__.StartupTests.test_divisors_and_insertion_sort) ... ok
+test_first_archived_failure_reduced_to_numeric_fixture (__main__.StartupTests.test_first_archived_failure_reduced_to_numeric_fixture) ... ok
+test_nonboolean_while_condition_reports_error_before_body (__main__.StartupTests.test_nonboolean_while_condition_reports_error_before_body) ... ok
+test_signed_arcs_and_circles_match_each_interpreter_stroke (__main__.StartupTests.test_signed_arcs_and_circles_match_each_interpreter_stroke) ... ok
+test_while_rechecks_side_effects_preserves_repcount_and_unwinds_stop (__main__.StartupTests.test_while_rechecks_side_effects_preserves_repcount_and_unwinds_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.873s
+
+OK

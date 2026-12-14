@@ -1,0 +1,2 @@
+Command: python3 scripts/package_logoc_browser.py verify docs/qualification/receipts/2026-12-14-butfirst-lput/hosted/browser/pico-logo-browser-776033a4dc3819e582b6a195d8eb2c4d3ed1b055/dist/logoc-browser.tar.gz
+/workspace/scratch/3085f858e342/crisplogo/docs/qualification/receipts/2026-12-14-butfirst-lput/hosted/browser/pico-logo-browser-776033a4dc3819e582b6a195d8eb2c4d3ed1b055/dist/logoc-browser.tar.gz: verified 16 files from 776033a4dc3819e582b6a195d8eb2c4d3ed1b055

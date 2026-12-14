@@ -1,0 +1,197 @@
+; Copyright 2026 CrispStrobe contributors. SPDX-License-Identifier: MIT.
+; Optional workspace helpers for the device's startup file.
+
+to arc.walk :radius :sweep
+  if equal? :sweep 0 [stop]
+  localmake "pieces 1 + int ((abs :sweep) / 8)
+  localmake "halfturn :sweep / (2 * :pieces)
+  localmake "chord 2 * :radius * sin (abs :halfturn)
+  repeat :pieces [right :halfturn forward :chord right :halfturn]
+end
+
+to arcr :radius :degrees
+  arc.walk :radius :degrees
+end
+
+to arcl :radius :degrees
+  arc.walk :radius (0 - :degrees)
+end
+
+to circler :radius
+  arc.walk :radius 360
+end
+
+to circlel :radius
+  arc.walk :radius -360
+end
+
+to divisor? :factor :number
+  output equal? (remainder :number :factor) 0
+end
+
+to insert :value :ordered
+  localmake "prefix.items []
+  while [not empty? :ordered] [
+    if before? :value first :ordered [
+      output sentence (reverse :prefix.items) (fput :value :ordered)
+    ]
+    make "prefix.items fput (first :ordered) :prefix.items
+    make "ordered butfirst :ordered
+  ]
+  output reverse (fput :value :prefix.items)
+end
+
+to sort.into :words :ordered
+  while [not empty? :words] [
+    make "ordered insert (first :words) :ordered
+    make "words butfirst :words
+  ]
+  output :ordered
+end
+
+make "startup [buryall]
+
+make "input [007 07 7 10 2 Apple apple Z z a A]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [A a z Z apple Apple 2 10 7 07 007]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [007 007 007 007 007 007 007 007]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input []
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [2 10 2 007]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [A Z 10 007 07 007]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [z 10 7 7]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [07 apple]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [Z 2]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [Apple]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [10 a 07 A Apple 2]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [7 apple z Z 2 Z]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [007 apple 10 2 a a apple Apple 007]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input []
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [07 10 z A]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [2 2 apple 007 Z]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [7 007 07]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [Z]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [7 7 z 2 A 07]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input []
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [Apple 10 a apple Apple 07 a]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [Z 07 z Z 07 Apple 007 007 a]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [z 7 A]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [7]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [apple 07 a Z Apple 07 Z 2]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [7 2 z apple 007 apple]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [z]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [2 7]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [007 Z 007 2 007 z 2 10]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [07 2 A Z]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [Z 2 a]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [Z Apple apple 007 7 z 7 A]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [a z apple]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [07 A A A Z z z 2 apple]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [Apple 007 Apple Apple A Z z 7 z]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []
+make "input [A 007 A 07]
+print sort.into :input [10 Apple blue]
+print :input
+print sort.into :input []

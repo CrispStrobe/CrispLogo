@@ -40,6 +40,42 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 
 ## 14 December 2026
 
+- **JavaScript BUTFIRST and C99 page-list LPUT (CL10.16/CL11.16).**
+  [PR #109](https://github.com/CrispStrobe/CrispLogo/pull/109), merged at
+  `75268d34`, preserves
+  byte-word spelling, immutable list tails, returned values, one-time effects,
+  authored diagnostics and staged-input limits for BUTFIRST/BF. The full
+  unchanged startup compiles; its `insert` and `sort.into` helpers pass
+  independent ordering, duplicate and spelling vectors. Rich C99 appends one
+  element without flattening and executes all ten unchanged `pfs.head` pieces,
+  retaining results across collection under a 4 KiB heap. Local suites pass
+  85 CTest targets, 120 JavaScript, 122 C99, 22 compact, 27 drawing/startup and
+  61 CLI cases, four end-to-end goldens and three CrispLLVM package-admission
+  checks. Hosted CTest also passes SDL at 86/86. Both compiler-worker suites
+  pass 43/43 and the compiler package passes six checks. Chromium, Firefox
+  and WebKit match 37 generated-file hashes and six complete refusals each,
+  then replay tails, sorting, byte input and authored failures through the
+  packaged Wasm compiler. Twenty-one exports each load twice offline with zero
+  requests. The new C99 page/LPUT helpers execute in Node-hosted standalone
+  Wasm and released CrispLLVM, which passes 27/27; the three-engine C99
+  application reports retain their 30 established modules. ACK passes its
+  existing compact corpus. Independent corpora agree on 213 JavaScript-related and
+  135 LPUT output lines; the 35-case emission audit finds no unexpected changes.
+  Complete-source admission is now 5/11 in both profiles. Full `pfs` reaches
+  parenthesized `http.element` at 97:20. CL10.17 scopes combined startup drawing
+  execution; CL11.17 scopes the bounded pure markup helper. Seven applicable
+  hosted workflows pass. Five desktop hosts pass 81 application observations,
+  37 driver cases and 41 ABI inspections. Three Apple Silicon attempts were
+  cancelled before execution; the first two preserved annotations identify
+  hosted-runner acquisition failure and macOS ARM64 capacity constraints.
+  The third attempt has no assigned runner or test steps. The owner explicitly
+  authorized progress despite runner-capacity shortages, so this revision
+  merged with Apple Silicon execution still unvalidated. No workflow was
+  disabled, and these results do not claim six-host acceptance.
+  Published implementation `776033a4` and synthetic merge `acbe69a1` match the
+  tested local tree. The exact 236,674-byte compiler package and original
+  reports are retained; existing distribution and consumer pins are unchanged.
+  [Qualification, original receipts and tested compiler](docs/qualification/2026-12-14-butfirst-lput.md)
 - **JavaScript FPUT and bounded C99 page literals (CL10.15/CL11.15).**
   [PR #108](https://github.com/CrispStrobe/CrispLogo/pull/108) merged as
   `f17f2234`. FPUT preserves nested elements, word spelling, returned values,

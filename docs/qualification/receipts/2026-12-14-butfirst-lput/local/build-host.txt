@@ -1,0 +1,9 @@
+[1/9] Generating embedded_js_runtime.h
+[2/9] Generating embedded_runtime.h
+[3/9] Building C object CMakeFiles/logoc.dir/compiler/main.c.o
+[4/9] Building C object CMakeFiles/logoc.dir/compiler/compact.c.o
+[5/9] Building C object CMakeFiles/logoc.dir/compiler/js_emit.c.o
+[6/9] Building C object CMakeFiles/logoc.dir/compiler/mcs51.c.o
+[7/9] Building C object CMakeFiles/logoc.dir/compiler/emit.c.o
+[8/9] Building C object CMakeFiles/logoc.dir/compiler/frontend.c.o
+[9/9] Linking C executable logoc

@@ -1,0 +1,60 @@
+{
+  "timestamp_utc": "2026-12-14T07:51:36.701252+00:00",
+  "stage": "js",
+  "compiler_sha256": "7e5e1e1bca5d6bd23bcb14c745bf9717028d2abef470a05c0aa3a5cb837cf1e1",
+  "baseline_sha256": "a99cd31784b49660e7df2b7ed2930f476fe6052f82d5d5d38622f57b80fc80a6",
+  "interpreter_sha256": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32",
+  "source_hashes": {
+    "js_emit.c": "f5d8abfa3d4df883f599ed9baafd3692eac872c9a6bf251fb6dd4e8135e9ea4d",
+    "js_runtime.mjs": "15b8e55e6724b25e9f42d6f6ac6e1afc961f7061158923f93863ff27c1b9ab91"
+  },
+  "checks": [
+    {
+      "name": "tail-values",
+      "source_sha256": "59cb703eece10fe82ca8e8d56920b762c8e26bcf76975a34e04262a47c87219f",
+      "expected_sha256": "46811fd2ceb2b9e14fc206d72effaebcfd9fba1fca81a7f5feacc1ec7754ca23",
+      "lines": 100,
+      "input_bytes": 0,
+      "outputs": {
+        "interpreter": "46811fd2ceb2b9e14fc206d72effaebcfd9fba1fca81a7f5feacc1ec7754ca23",
+        "baseline_c99_asan_ubsan_4k": "46811fd2ceb2b9e14fc206d72effaebcfd9fba1fca81a7f5feacc1ec7754ca23",
+        "candidate_c99_asan_ubsan_4k": "46811fd2ceb2b9e14fc206d72effaebcfd9fba1fca81a7f5feacc1ec7754ca23",
+        "js_replay_1": "46811fd2ceb2b9e14fc206d72effaebcfd9fba1fca81a7f5feacc1ec7754ca23",
+        "js_replay_2": "46811fd2ceb2b9e14fc206d72effaebcfd9fba1fca81a7f5feacc1ec7754ca23",
+        "js_replay_3": "46811fd2ceb2b9e14fc206d72effaebcfd9fba1fca81a7f5feacc1ec7754ca23"
+      }
+    },
+    {
+      "name": "startup-sort-vectors",
+      "source_sha256": "a82ab38361f76e48d593e17cafa74c60b8c000530006b3b55404e66aa09e1a25",
+      "expected_sha256": "62206b7dc30c406ad4f1c6fc0e439bf474120431815ba57be7c07cc6887cff3e",
+      "lines": 108,
+      "input_bytes": 0,
+      "outputs": {
+        "interpreter": "62206b7dc30c406ad4f1c6fc0e439bf474120431815ba57be7c07cc6887cff3e",
+        "baseline_c99_asan_ubsan_4k": "62206b7dc30c406ad4f1c6fc0e439bf474120431815ba57be7c07cc6887cff3e",
+        "candidate_c99_asan_ubsan_4k": "62206b7dc30c406ad4f1c6fc0e439bf474120431815ba57be7c07cc6887cff3e",
+        "js_replay_1": "62206b7dc30c406ad4f1c6fc0e439bf474120431815ba57be7c07cc6887cff3e",
+        "js_replay_2": "62206b7dc30c406ad4f1c6fc0e439bf474120431815ba57be7c07cc6887cff3e",
+        "js_replay_3": "62206b7dc30c406ad4f1c6fc0e439bf474120431815ba57be7c07cc6887cff3e"
+      }
+    },
+    {
+      "name": "tail-all-byte-values",
+      "source_sha256": "f8033103b9af854d889163c8461e4e61b78e77d254f27142d11184c3a16c6406",
+      "expected_sha256": "b1f3db45006b2ffb4b0a93dfc5925668e1b1c2138fe3ac3f0a24575e66683771",
+      "lines": 5,
+      "input_bytes": 264,
+      "outputs": {
+        "interpreter": "b1f3db45006b2ffb4b0a93dfc5925668e1b1c2138fe3ac3f0a24575e66683771",
+        "baseline_c99_asan_ubsan_4k": "b1f3db45006b2ffb4b0a93dfc5925668e1b1c2138fe3ac3f0a24575e66683771",
+        "candidate_c99_asan_ubsan_4k": "b1f3db45006b2ffb4b0a93dfc5925668e1b1c2138fe3ac3f0a24575e66683771",
+        "js_replay_1": "b1f3db45006b2ffb4b0a93dfc5925668e1b1c2138fe3ac3f0a24575e66683771",
+        "js_replay_2": "b1f3db45006b2ffb4b0a93dfc5925668e1b1c2138fe3ac3f0a24575e66683771",
+        "js_replay_3": "b1f3db45006b2ffb4b0a93dfc5925668e1b1c2138fe3ac3f0a24575e66683771"
+      }
+    }
+  ],
+  "total_lines": 213,
+  "passed": true
+}

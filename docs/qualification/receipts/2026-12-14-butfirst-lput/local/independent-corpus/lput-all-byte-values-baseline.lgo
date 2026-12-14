@@ -1,0 +1,12 @@
+to append.kept :value :original
+  output reverse fput :value reverse :original
+end
+make "value readword
+make "original sentence [head] []
+make "held append.kept :value :original
+make "value readword
+make "original []
+repeat 100 [make "garbage word "x repcount]
+print :held
+print count item 2 :held
+print wordp item 2 :held

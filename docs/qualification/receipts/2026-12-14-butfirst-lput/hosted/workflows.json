@@ -1,0 +1,113 @@
+{
+  "source": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+  "tree": "199c2a2388a3da6d4faafec7f3b9875bc63dd3af",
+  "recordedAt": "2026-12-14T08:47:33.963Z",
+  "workflow_runs": [
+    {
+      "id": 49239292759,
+      "name": "Standalone browser qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 463,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239292759/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239292759/logs",
+      "workflow_id": 440179959
+    },
+    {
+      "id": 49239292711,
+      "name": "CI",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 462,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239292711/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239292711/logs",
+      "workflow_id": 439990184
+    },
+    {
+      "id": 49239291851,
+      "name": "CrispLib GCD",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 87,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291851/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291851/logs",
+      "workflow_id": 441955566
+    },
+    {
+      "id": 49239291915,
+      "name": "CrispLib population count",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 86,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291915/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291915/logs",
+      "workflow_id": 442048986
+    },
+    {
+      "id": 49239291929,
+      "name": "CrispLib calendar",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 87,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291929/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291929/logs",
+      "workflow_id": 441935859
+    },
+    {
+      "id": 49239291822,
+      "name": "CrispLib hexadecimal encoder",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 101,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291822/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291822/logs",
+      "workflow_id": 442022491
+    },
+    {
+      "id": 49239291913,
+      "name": "ACK and CrispLLVM compatibility",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 35,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291913/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291913/logs",
+      "workflow_id": 452479130
+    },
+    {
+      "id": 49239291828,
+      "name": "CI",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 461,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291828/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291828/logs",
+      "workflow_id": 439990184
+    },
+    {
+      "id": 49239292016,
+      "name": "Standalone browser qualification",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 462,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239292016/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239292016/logs",
+      "workflow_id": 440179959
+    },
+    {
+      "id": 49239291830,
+      "name": "Native desktop compiler",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 222,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291830/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291830/logs",
+      "workflow_id": 441448781,
+      "run_attempt": 3
+    }
+  ],
+  "applicableWorkflows": 8,
+  "successfulApplicableWorkflows": 7,
+  "desktopAttempt": 3,
+  "mergeStatus": "Merged at 75268d34 with Apple Silicon unvalidated after three attempts without runner execution, under explicit owner instruction to proceed despite runner capacity.",
+  "finalSnapshot": "workflows-final.json"
+}

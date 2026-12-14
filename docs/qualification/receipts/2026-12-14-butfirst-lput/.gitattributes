@@ -1,0 +1,5 @@
+# Retained evidence is byte-exact, including Windows CRLF and runtime byte inputs.
+* -text
+hosted/desktop/desktop-windows-*-receipts/** whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Empty final Logo words intentionally leave spaces in these exact transcripts.
+local/independent-corpus/*.stdout whitespace=-blank-at-eol
