@@ -951,6 +951,12 @@ and filesystem behavior remain separate tasks.
 
 ### CL10.17 JavaScript complete startup drawing qualification
 
+**Status: complete.** Merged [PR #111](https://github.com/CrispStrobe/CrispLogo/pull/111)
+adds ten unchanged-startup drawing cases, independent direct-circle geometry,
+per-canvas raster comparison, repeated execution and cancellation/restart.
+The [qualification record](qualification/2026-12-14-startup-drawing-http-element.md)
+retains the exact native, package and hosted execution results.
+
 **Prerequisite:** CL10.16 admits the full unchanged startup and qualifies
 its insertion/sorting helpers. **Deliver:** execute the unchanged `arc.walk`,
 `arcr`, `arcl`, `circler` and `circlel` helpers through JavaScript using the
@@ -964,6 +970,14 @@ qualification for already admitted syntax; new turtle APIs and consumer
 adoption remain separate tasks.
 
 ### CL11.17 C99 pure HTTP.ELEMENT page helper
+
+**Status: complete.** Merged [PR #111](https://github.com/CrispStrobe/CrispLogo/pull/111)
+adds the bounded raw-markup reporter and qualifies unchanged `pfs.parentlink`.
+Its 255-byte result limit and the enclosing WORD limit are preserved, with
+independent boundary, byte-input, ownership and staging checks. The
+[qualification record](qualification/2026-12-14-startup-drawing-http-element.md)
+retains execution evidence; full `pfs` now reaches its quoted UTF-8 literal
+at 131:16.
 
 **Prerequisite:** CL11.16 completes `pfs.head`; full `pfs` reaches the
 parenthesized `http.element` at 97:20. **Deliver:** admit the pure raw-markup
@@ -991,6 +1005,46 @@ sources and record the next actual blocker.
 HTTP serving, sockets, filesystems, general Unicode/escape support and the
 remaining page helpers retain their own scope.
 
+### CL11.18 C99 quoted UTF-8 page literals
+
+The initial [archived-byte inventory](qualification/receipts/2026-12-14-startup-drawing-http-element/utf8-literal-inventory.json)
+finds 30 quoted bar literals, three containing UTF-8 bytes. The largest
+payload is 232 bytes; long-literal arena use is 2,888 bytes and the longest
+literal-bearing physical line is 253 bytes. These fit the existing limits.
+This static inventory does not establish successful compiler admission.
+
+**Prerequisite:** CL11.17 advances the unchanged full `pfs` source to the
+ellipsis in its quoted script literal at 131:16. **Deliver:** a bounded
+decision and implementation for valid UTF-8 bytes within complete quoted
+bar words, sufficient for the unchanged `pfs.script` helper. Keep Logo's
+existing byte-word model, with no Unicode normalization or character-based
+indexing. Inventory all required literal lengths and cumulative arena use
+before considering a capacity change; retain the 240-byte payload,
+4,096-byte program arena and physical-line limits unless a separately
+measured budget justifies an adjustment.
+
+**Done when** unchanged script pieces and focused multibyte vectors agree
+with the interpreter on exact emitted/runtime bytes through native C99 and
+the selected Wasm/CrispLLVM route. Exercise byte-count boundaries, one-byte
+overflows, malformed UTF-8, quoted-literal delimiter/escape restrictions,
+authored diagnostics, ownership and previous-output preservation. Audit all
+eleven sources and record the next actual refusal. General Unicode names,
+escape syntax, JavaScript/compact adoption, browser script execution, HTTP
+serving and filesystem access remain outside this task.
+
+### CL11.19 C99 directory and file entry qualification
+
+**Prerequisite:** CL11.17 admits the pure operations used by `pfs.direntry`
+and `pfs.fileentry`. **Deliver:** execute those unchanged helpers and their
+required `pfs.join` dependency, with independently specified row markup.
+**Done when** root/non-root directories, ordinary and numeric-word names,
+empty inputs and raw punctuation match the interpreter and selected Wasm
+route; repeated calls and collection retain the results. Derive and check
+the separate HTTP.ELEMENT and enclosing WORD size boundaries, including the
+first overflow, without changing capacities. Preserve archived source bytes
+and raw unescaped attribute behavior. Full page assembly, directory listing,
+downloads, deletion and HTTP requests retain separate scope.
+
 ### CL12.11 Conditional compact profile extension
 
 **Prerequisite:** an actual consumer workload is blocked by the documented
@@ -1008,7 +1062,7 @@ EM route requires a measured deficiency in the existing C89 route.
 
 ### Remaining reviewed-source coverage
 
-The source-built compiler with CL10.3–16 and CL11.11–16 was audited on 14 December with
+The source-built compiler with CL10.3–17 and CL11.11–17 was audited on 14 December with
 `python3 scripts/audit_compiler_examples.py --target c99` and `--target js`.
 The denominator is the eleven unchanged members of the admitted source ZIP.
 This is compile admission, not execution of every admitted program.
@@ -1022,7 +1076,8 @@ This is compile admission, not execution of every admitted program.
 [FIRST/extension audit](qualification/2026-12-14-first-extension.md#reviewed-source-audit) ·
 [REVERSE/MIME audit](qualification/2026-12-14-reverse-mime.md#reviewed-source-audit) ·
 [FPUT/page audit](qualification/2026-12-14-fput-page.md#reviewed-source-audit) ·
-[BUTFIRST/LPUT audit](qualification/2026-12-14-butfirst-lput.md#reviewed-source-audit).
+[BUTFIRST/LPUT audit](qualification/2026-12-14-butfirst-lput.md#reviewed-source-audit) ·
+[Startup/markup audit](qualification/2026-12-14-startup-drawing-http-element.md#reviewed-source-audit).
 
 | Source | C99 admission / first refusal | JavaScript admission / first refusal |
 | --- | --- | --- |
@@ -1030,12 +1085,12 @@ This is compile admission, not execution of every admitted program.
 | `demos/sound` | `PLAYING?`, 39:6 | Same |
 | `games/parcel` | Admitted | Admitted |
 | `network/ping` | `FOREACH`, 6:3 | Same |
-| `pfs` | Parenthesized `http.element`, 97:20 — CL11.17 | Same frontend refusal; quoted bar words, `LPUT`, word `LAST`/`BUTLAST`/`MEMBER` and direct self-returns remain C99-only |
+| `pfs` | Non-ASCII quoted script literal, 131:16 — CL11.18 | Same frontend refusal; quoted bar words, `HTTP.ELEMENT`, `LPUT`, word `LAST`/`BUTLAST`/`MEMBER` and direct self-returns remain C99-only |
 | `samples/hello` | Admitted | Admitted |
 | `samples/square` | Admitted | Admitted |
 | `samples/stars` | Admitted | Admitted |
-| `samples/webturtle` | Parenthesized `http.element`, 17:7 | Same |
-| `startup` | Admitted | Admitted; insertion/sorting execution qualified by CL10.16; combined drawing execution is CL10.17 |
+| `samples/webturtle` | `HTTP.PATH`, 36:13 | Same frontend refusal; `HTTP.ELEMENT` remains C99-only |
+| `startup` | Admitted | Admitted; CL10.16 qualifies insertion/sorting and CL10.17 adds complete startup drawing execution |
 | `tools/migrate` | `DIR?`, 12:10 | Same |
 
 Thus C99 and JavaScript each admit 5/11 in this selected corpus. Preserve

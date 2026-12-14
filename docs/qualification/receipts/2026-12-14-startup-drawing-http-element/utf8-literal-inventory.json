@@ -1,0 +1,256 @@
+{
+  "source_sha256": "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b",
+  "method": "Static complete quoted-bar spans on non-comment physical lines; byte inventory, not successful compiler admission or a heap measurement. Long literals use payload+NUL only when payload exceeds 127 bytes.",
+  "literals": [
+    {
+      "line": 66,
+      "column": 25,
+      "payload_bytes": 13,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 41
+    },
+    {
+      "line": 81,
+      "column": 22,
+      "payload_bytes": 151,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 152,
+      "physical_line_bytes": 176
+    },
+    {
+      "line": 82,
+      "column": 16,
+      "payload_bytes": 190,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 191,
+      "physical_line_bytes": 211
+    },
+    {
+      "line": 83,
+      "column": 16,
+      "payload_bytes": 221,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 222,
+      "physical_line_bytes": 242
+    },
+    {
+      "line": 84,
+      "column": 16,
+      "payload_bytes": 156,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 157,
+      "physical_line_bytes": 177
+    },
+    {
+      "line": 85,
+      "column": 16,
+      "payload_bytes": 207,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 208,
+      "physical_line_bytes": 228
+    },
+    {
+      "line": 86,
+      "column": 16,
+      "payload_bytes": 232,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 233,
+      "physical_line_bytes": 253
+    },
+    {
+      "line": 87,
+      "column": 16,
+      "payload_bytes": 224,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 225,
+      "physical_line_bytes": 245
+    },
+    {
+      "line": 88,
+      "column": 16,
+      "payload_bytes": 230,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 231,
+      "physical_line_bytes": 251
+    },
+    {
+      "line": 89,
+      "column": 16,
+      "payload_bytes": 123,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 144
+    },
+    {
+      "line": 90,
+      "column": 16,
+      "payload_bytes": 174,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 175,
+      "physical_line_bytes": 195
+    },
+    {
+      "line": 98,
+      "column": 18,
+      "payload_bytes": 19,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 64
+    },
+    {
+      "line": 98,
+      "column": 53,
+      "payload_bytes": 6,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 64
+    },
+    {
+      "line": 106,
+      "column": 12,
+      "payload_bytes": 50,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 80
+    },
+    {
+      "line": 106,
+      "column": 72,
+      "payload_bytes": 5,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 80
+    },
+    {
+      "line": 114,
+      "column": 12,
+      "payload_bytes": 45,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 80
+    },
+    {
+      "line": 114,
+      "column": 72,
+      "payload_bytes": 5,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 80
+    },
+    {
+      "line": 119,
+      "column": 23,
+      "payload_bytes": 141,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 142,
+      "physical_line_bytes": 167
+    },
+    {
+      "line": 120,
+      "column": 17,
+      "payload_bytes": 124,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 147
+    },
+    {
+      "line": 129,
+      "column": 22,
+      "payload_bytes": 117,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 142
+    },
+    {
+      "line": 130,
+      "column": 16,
+      "payload_bytes": 183,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 184,
+      "physical_line_bytes": 204
+    },
+    {
+      "line": 131,
+      "column": 16,
+      "payload_bytes": 166,
+      "non_ascii": true,
+      "long_literal_arena_bytes": 167,
+      "physical_line_bytes": 187
+    },
+    {
+      "line": 132,
+      "column": 16,
+      "payload_bytes": 80,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 101
+    },
+    {
+      "line": 133,
+      "column": 16,
+      "payload_bytes": 231,
+      "non_ascii": true,
+      "long_literal_arena_bytes": 232,
+      "physical_line_bytes": 252
+    },
+    {
+      "line": 134,
+      "column": 16,
+      "payload_bytes": 198,
+      "non_ascii": true,
+      "long_literal_arena_bytes": 199,
+      "physical_line_bytes": 219
+    },
+    {
+      "line": 135,
+      "column": 16,
+      "payload_bytes": 169,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 170,
+      "physical_line_bytes": 190
+    },
+    {
+      "line": 148,
+      "column": 26,
+      "payload_bytes": 58,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 176
+    },
+    {
+      "line": 148,
+      "column": 112,
+      "payload_bytes": 61,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 176
+    },
+    {
+      "line": 153,
+      "column": 22,
+      "payload_bytes": 15,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 52
+    },
+    {
+      "line": 215,
+      "column": 6,
+      "payload_bytes": 37,
+      "non_ascii": false,
+      "long_literal_arena_bytes": 0,
+      "physical_line_bytes": 45
+    }
+  ],
+  "quoted_literals": 30,
+  "non_ascii_literals": 3,
+  "maximum_payload_bytes": 232,
+  "long_literal_arena_bytes": 2888,
+  "maximum_literal_line_bytes": 253,
+  "limits": {
+    "quoted_payload_bytes": 240,
+    "long_literal_arena_bytes": 4096,
+    "physical_line_bytes": 255
+  }
+}

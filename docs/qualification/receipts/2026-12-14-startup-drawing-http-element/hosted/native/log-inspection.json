@@ -1,0 +1,32 @@
+{
+  "job_id": 151517292800,
+  "encoding": "UTF-8 re-encoding of connector-decoded GitHub job log",
+  "uncompressed_bytes": 348785,
+  "sha256": "603da0dcbd2bec91c65cc748e6b9016858da3907ed54288e3284e1510d6d5fff",
+  "interesting_lines": [
+    "2026-12-14T09:03:25.6027210Z 100% tests passed out of 86",
+    "2026-12-14T09:03:38.3210818Z Ran 7 tests in 0.000s",
+    "2026-12-14T09:03:38.3714949Z Ran 4 tests in 0.006s",
+    "2026-12-14T09:03:46.1972707Z 100% tests passed out of 1",
+    "2026-12-14T09:04:13.4894659Z {\"fixture\":\"startup-drawing\",\"replay\":0,\"events\":687,\"strokes\":145,\"nativeDelta\":5.960464477539063e-8,\"geometryDelta\":0.00004614889621734619}",
+    "2026-12-14T09:04:13.4910833Z {\"fixture\":\"startup-drawing\",\"replay\":1,\"events\":687,\"strokes\":145,\"nativeDelta\":5.960464477539063e-8,\"geometryDelta\":0.00004614889621734619}",
+    "2026-12-14T09:04:15.1338834Z \u2714 RANDOM reads numeric words and resets seeded state after a failed run (78.112753ms)",
+    "2026-12-14T09:04:15.1340872Z \u2139 SIN raw C99 comparison: 226 angles, two runs, maximum absolute delta 2.9802322387695312e-8, tolerance 5.960464477539063e-8",
+    "2026-12-14T09:04:15.1341972Z \u2139 SIN numeric-word console comparison: maximum absolute delta 0",
+    "2026-12-14T09:04:15.1371294Z \u2714 FPUT retains nested failures and required-output checks at the failed input (278.212288ms)",
+    "2026-12-14T09:04:15.1376279Z \u2714 BUTFIRST retains nested failures and required-output checks at the failed input (138.751081ms)",
+    "2026-12-14T09:04:15.1389412Z \u2714 a failed export preserves the last good file and removes temporary output (4.717284ms)",
+    "2026-12-14T09:05:03.3505214Z test_readword_callback_outcomes_release_prior_input_and_allow_restart (__main__.CompilerTests.test_readword_callback_outcomes_release_prior_input_and_allow_restart) ... ok",
+    "2026-12-14T09:05:19.6123110Z Ran 131 tests in 53.490s",
+    "2026-12-14T09:05:21.9839666Z Ran 6 tests in 2.315s",
+    "2026-12-14T09:05:24.5814635Z Ran 9 tests in 2.548s",
+    "2026-12-14T09:05:25.8426814Z Ran 7 tests in 1.215s",
+    "2026-12-14T09:05:26.4895021Z Ran 5 tests in 0.602s",
+    "2026-12-14T09:05:37.0790341Z 100% tests passed out of 1",
+    "2026-12-14T09:05:40.1425372Z Ran 22 tests in 3.005s",
+    "2026-12-14T09:05:40.4254310Z Ran 61 tests in 0.116s",
+    "2026-12-14T09:05:43.7388765Z test_existing_output_is_preserved_and_failed_build_leaves_no_archive (__main__.PackageTests.test_existing_output_is_preserved_and_failed_build_leaves_no_archive) ... ok",
+    "2026-12-14T09:05:44.2583632Z Ran 11 tests in 3.665s",
+    "2026-12-14T09:05:45.4364757Z Ran 7 tests in 1.044s"
+  ]
+}

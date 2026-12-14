@@ -1,0 +1,25 @@
+{
+  "observedOn": "2026-12-14",
+  "repository": "CrispStrobe/brickwright",
+  "files": [
+    {
+      "artifact": "interpreter",
+      "path": "pico-logo-browser.lock.json",
+      "url": "https://github.com/CrispStrobe/brickwright/blob/main/pico-logo-browser.lock.json",
+      "revision": "7b9519e3cd0ae07a7d1cd9ec80775d30af6254b4"
+    },
+    {
+      "artifact": "generalCompiler",
+      "path": "crisplogo-compiler.lock.json",
+      "url": "https://github.com/CrispStrobe/brickwright/blob/main/crisplogo-compiler.lock.json",
+      "revision": "8cbc25a8b578d63c6765de0e4d55624f8d30ee95"
+    },
+    {
+      "artifact": "circuitCompiler",
+      "path": "overlay/scratch-gui/static/ack-circuit/logo/build.json",
+      "url": "https://github.com/CrispStrobe/brickwright/blob/main/overlay/scratch-gui/static/ack-circuit/logo/build.json",
+      "revision": "3ce85fae1feb00a73d9cd7b5ba60c7b4f567babd"
+    }
+  ],
+  "changed": false
+}

@@ -5,14 +5,15 @@ current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
-This queue was reconciled on **14 December 2026** through CL10.16/CL11.16,
-JavaScript BUTFIRST and C99 page-list
-LPUT. Their [qualification record](docs/qualification/2026-12-14-butfirst-lput.md)
-retains native, three-engine browser, extracted-package and hosted toolchain
-acceptance. PR #109 merged at `75268d34` with five desktop hosts validated.
+This queue was reconciled on **14 December 2026** through CL10.17/CL11.17,
+complete JavaScript startup drawing execution and bounded C99 raw markup.
+Their [qualification record](docs/qualification/2026-12-14-startup-drawing-http-element.md)
+retains the current implementation and execution evidence. The preceding
+PR #109 merged at `75268d34` with five desktop hosts validated.
 All three Apple Silicon attempts ended before runner execution. The owner
 authorized progress despite runner-capacity shortages; Apple Silicon remains
-unvalidated for this revision, and its workflow remains enabled. Each linked
+unvalidated for #109, and its workflow remains enabled. PR #111 subsequently
+passed all six desktop hosts, including Apple Silicon. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
 a supplier dependency or hardware work; its description says which.
@@ -96,7 +97,7 @@ the word-reporter qualification also retains its separately tested archive.
 JavaScript `WRAP`, palette commands, `INT`, `ABS`, `SETPOS`, `RANDOM`/`RERANDOM`, `SIN`,
 `REMAINDER`, `WHILE`, `BEFORE?`/`BEFOREP`, `FIRST`, `REVERSE`, `FPUT` and `BUTFIRST`/`BF`, and rich-C99 word
 `LAST`/`BUTLAST`/`MEMBER`, bounded direct `OUTPUT` self-calls and complete
-quoted ASCII bar literals and list `LPUT` are implemented
+quoted ASCII bar literals, list `LPUT` and pure `HTTP.ELEMENT` are implemented
 with interpreter/C99 parity regressions. See
 [the language-slice record](docs/qualification/2026-12-13-language-slices.md)
 and [HISTORY.md](HISTORY.md) for CL10.3–11 and CL11.11.
@@ -162,15 +163,28 @@ desktop baseline passes on five hosts. All three Apple Silicon attempts ended
 without an assigned runner or executed test steps. The implementation merged
 with this explicit validation gap under the owner's capacity instruction.
 
-- [ ] **[CL10.17 · JavaScript startup drawings](docs/COMPILER-TARGETS.md#cl1017-javascript-complete-startup-drawing-qualification).**
-  Execute the admitted, unchanged arc and circle helpers. Compare signed and
-  zero sweeps with interpreter/C99 geometry and raster, then qualify repeated
-  runs and cancellation/restart in Node and the extracted browser route.
-- [ ] **[CL11.17 · C99 pure HTTP.ELEMENT helper](docs/COMPILER-TARGETS.md#cl1117-c99-pure-httpelement-page-helper).**
-  Full `pfs` now reaches parenthesized `http.element` at 97:20. Define the
-  exact argument forms, raw markup/attribute behavior and bounded output needed by unchanged
-  `pfs.parentlink` before implementing that pure markup reporter. Full page
-  assembly, HTTP serving and filesystem behavior retain separate scope.
+The [startup/markup record](docs/qualification/2026-12-14-startup-drawing-http-element.md)
+covers **CL10.17/CL11.17** in
+merged [PR #111](https://github.com/CrispStrobe/CrispLogo/pull/111). Ten unchanged-startup
+drawing cases compare 687 events between JavaScript and native C99, with
+interpreter checks for 145 strokes and ten final poses, independent circle
+geometry and ten separate raster canvases.
+Rich C99 adds raw `HTTP.ELEMENT` and unchanged `pfs.parentlink`, preserving
+word-only tags/attributes, ordered effects, owned results and both 255-byte
+boundaries. Native CTest, JavaScript, C99, compact, compiler-worker and
+standalone-Wasm suites pass; exact hosted results and limitations are retained
+in the record. All eight hosted groups pass, including three browser engines,
+36 released-CrispLLVM outcomes and all six desktop hosts. The 35-case emission
+audit finds no unexpected changes.
+
+- [ ] **[CL11.18 · C99 quoted UTF-8 page literals](docs/COMPILER-TARGETS.md#cl1118-c99-quoted-utf-8-page-literals).**
+  Full `pfs` now reaches the ellipsis at 131:16. Inventory payload and arena
+  use, then admit the bounded valid UTF-8 bytes required by unchanged
+  `pfs.script`, preserving byte-word semantics, diagnostics and resource limits.
+- [ ] **[CL11.19 · C99 directory/file rows](docs/COMPILER-TARGETS.md#cl1119-c99-directory-and-file-entry-qualification).**
+  Execute unchanged `pfs.direntry`, `pfs.fileentry` and required `pfs.join`.
+  Independently check exact raw markup, retained ownership and the separate
+  reporter/WORD boundaries. Filesystem and HTTP actions remain separate.
 
 The [current eleven-source matrix](docs/COMPILER-TARGETS.md#remaining-reviewed-source-coverage)
 admits **5/11 C99** and **5/11 JavaScript** programs. It records the other

@@ -1,0 +1,188 @@
+{"fixture":"startup-drawing","replay":0,"events":687,"strokes":145,"nativeDelta":5.960464477539063e-8,"geometryDelta":0.00004614889621734619}
+{"fixture":"startup-drawing","replay":1,"events":687,"strokes":145,"nativeDelta":5.960464477539063e-8,"geometryDelta":0.00004614889621734619}
+Reviewed JavaScript archive audit:
+[
+  {
+    "source": "demos/graphics",
+    "admitted": false,
+    "diagnostic": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)"
+  },
+  {
+    "source": "demos/sound",
+    "admitted": false,
+    "diagnostic": "demos/sound:39:6: unsupported or unknown procedure (playing?)"
+  },
+  {
+    "source": "games/parcel",
+    "admitted": true
+  },
+  {
+    "source": "network/ping",
+    "admitted": false,
+    "diagnostic": "network/ping:6:3: unsupported or unknown procedure (foreach)"
+  },
+  {
+    "source": "pfs",
+    "admitted": false,
+    "diagnostic": "pfs:131:16: escaped or non-ASCII words are outside the compiler pilot (\"|<script>function fail(){busy=false;status('That did not finish. Please try again.',false)}function done(t){status(t+' Refreshing\u2026',true);location.reload()}</script>|)"
+  },
+  {
+    "source": "samples/hello",
+    "admitted": true
+  },
+  {
+    "source": "samples/square",
+    "admitted": true
+  },
+  {
+    "source": "samples/stars",
+    "admitted": true
+  },
+  {
+    "source": "samples/webturtle",
+    "admitted": false,
+    "diagnostic": "samples/webturtle:36:13: unsupported or unknown procedure (http.path)"
+  },
+  {
+    "source": "startup",
+    "admitted": true
+  },
+  {
+    "source": "tools/migrate",
+    "admitted": false,
+    "diagnostic": "tools/migrate:12:10: unsupported or unknown procedure (dir?)"
+  }
+]
+
+✔ console semantics in the interpreter and two fresh runs of a relocated module (21.462592ms)
+✔ Logo float spelling and a numeric word used both as text and number (16.006277ms)
+✔ the fractional square produces the interpreter framebuffer and seven ordered edges (20.040172ms)
+✔ Stars palette state and event order match C99 and the interpreter framebuffer (163.966395ms)
+✔ Stars SETPOS preserves C99 event order and interpreter pixels with pen-up gaps (153.124096ms)
+✔ SETPOS rounds coordinates to binary32, keeps signed zero and ignores unused list tails (144.163705ms)
+✔ SETPOS validates the first two list items before requiring a turtle host (1353.534838ms)
+✔ SETPOS bounds and nonfinite coordinates match C99 with missing-host precedence (1652.097422ms)
+✔ SETPOS reports computed nonfinite list words using the C99 and interpreter conversion (411.829361ms)
+✔ SETPOS evaluates coordinate reporters once and restarts after either event is rejected (147.431751ms)
+✔ palette errors precede missing-host errors and retain the authored alias (1165.127647ms)
+✔ palette inputs run once and a rejected event leaves the module reusable (9.269731ms)
+✔ startup INT matches binary32 truncation, nonfinite values and input effects in C99 (181.321127ms)
+✔ INT truncates runtime words after binary32 rounding without integer-width narrowing (114.362834ms)
+✔ INT invalid inputs keep their authored location after one effectful reporter call (832.553833ms)
+✔ parenthesized INT shares the interpreter staging limit and releases completed inputs (122.700305ms)
+✔ startup ABS matches binary32 magnitude, nonfinite values and input effects in C99 (132.114114ms)
+✔ ABS takes the magnitude of runtime words after binary32 rounding without integer-width narrowing (117.547474ms)
+✔ ABS invalid inputs keep their authored location after one effectful reporter call (653.484291ms)
+✔ parenthesized ABS shares the interpreter staging limit and releases completed inputs (122.906605ms)
+✔ seeded Stars coordinates match the interpreter and C99 in repeated relocated modules (167.073044ms)
+✔ RERANDOM preserves fixed PCG32 vectors, numeric words and finite seed wrapping (1534.689723ms)
+✔ RANDOM truncates bounds after binary32 conversion and consumes even unit-bound draws (90.928848ms)
+✔ host entropy, seeded transitions and fresh runs preserve the C99 contract (97.127653ms)
+✔ random bounds and seeds preserve one-time input effects and authored errors (1821.016322ms)
+✔ RANDOM and RERANDOM evaluate effectful inputs in source order only once (116.797024ms)
+✔ parenthesized random inputs retain the shared staging bound and release completed calls (261.752434ms)
+✔ RANDOM reads numeric words and resets seeded state after a failed run (127.627846ms)
+✔ every relocated JavaScript runtime carries the translated PCG implementation notice (7.691686ms)
+✔ startup SIN matches the native chord expression, nonfinite results and input effects (127.204089ms)
+✔ SIN preserves degree conversion across quadrant, large and binary32 boundary angles (180.84074ms)
+ℹ SIN raw C99 comparison: 226 angles, two runs, maximum absolute delta 2.9802322387695312e-8, tolerance 5.960464477539063e-8
+✔ SIN runtime numeric words agree with interpreter and C99 after binary32 rounding (126.252159ms)
+ℹ SIN numeric-word console comparison: maximum absolute delta 0
+✔ SIN keeps negative zero through raw turtle distance evaluation (121.80678ms)
+✔ SIN invalid inputs keep their authored location after one effectful reporter call (667.714335ms)
+✔ parenthesized SIN shares the interpreter staging limit and releases completed inputs (105.951715ms)
+✔ startup REMAINDER matches interpreter and C99 signed binary32 truncation (149.329215ms)
+✔ REMAINDER converts runtime words and handles finite binary32 boundary operands (139.344639ms)
+✔ REMAINDER reports authored errors after both inputs execute exactly once (1522.452669ms)
+✔ REMAINDER normalizes negative exact multiples to positive zero in raw turtle events (90.885393ms)
+✔ parenthesized REMAINDER shares the staging limit and releases completed inputs (116.457357ms)
+✔ WHILE matches the interpreter and C99 through dynamic scopes, nested loops and procedure exits (201.273865ms)
+✔ WHILE predicates inherit the enclosing REPCOUNT and reevaluate after the final body (148.303522ms)
+✔ WHILE consumes each runtime predicate and body input once and preserves the final false effect (172.783213ms)
+✔ WHILE rejects non-Boolean predicates at the loop after one effectful reporter call (1109.688474ms)
+✔ WHILE keeps predicate failures at their expression and diagnoses a missing root result at the loop (213.285073ms)
+✔ WHILE does not relax the compiled required-output check for a nested predicate input (109.877581ms)
+✔ empty WHILE polls before the predicate and a cancelled or rejected run can finish on restart (16.917078ms)
+✔ WHILE cancellation precedes predicate input and a Boolean failure allows a successful fresh run (7.488445ms)
+✔ WHILE keeps literal-block refusals atomic and rejects an empty or multi-expression predicate (11.714802ms)
+✔ BEFORE? and BEFOREP match interpreter and C99 word ordering and input effects (128.09282ms)
+✔ BEFOREP compares complete runtime byte words without numeric or case folding (146.558132ms)
+✔ BEFOREP validates the left word first after both effectful inputs run once (414.463393ms)
+✔ BEFORE? preserves unassigned locals and an input failure before word validation (282.591042ms)
+✔ BEFORE? retains the compiled required-output check at an empty input procedure (235.633867ms)
+✔ parenthesized BEFOREP shares the staging bound across calls and releases inputs (255.27957ms)
+✔ FIRST matches interpreter and C99 word spelling, list shape, ownership and input effects (222.067523ms)
+✔ FIRST retains the first byte of runtime words after subsequent input (119.475079ms)
+✔ FIRST reports empty words, lists and unassigned locals after one effectful input (572.773786ms)
+✔ FIRST retains nested input failure and required-output diagnostics (179.59295ms)
+✔ FIRST distinguishes blank input and EOF, then restarts with a nonempty word (203.552184ms)
+✔ parenthesized FIRST shares the staging bound across calls and releases inputs (201.502941ms)
+✔ REVERSE matches interpreter and C99 spelling, outer list order, ownership and input effects (188.188725ms)
+✔ REVERSE preserves complete runtime byte words and their originals after subsequent input (111.366009ms)
+✔ REVERSE reports an unassigned local after evaluating its input once (102.534389ms)
+✔ REVERSE retains nested input failure and required-output diagnostics (181.080848ms)
+✔ REVERSE retains the empty word or list distinction for blank input and EOF across fresh runs (308.415172ms)
+✔ parenthesized REVERSE shares the staging bound across calls and releases inputs (202.004172ms)
+✔ FPUT matches interpreter and C99 element spelling, nested structure, ownership and input order (156.604965ms)
+✔ FPUT retains runtime byte words after subsequent input and distinguishes blank input from EOF (358.21343ms)
+✔ FPUT validates the container first after evaluating both inputs exactly once (843.81511ms)
+✔ FPUT retains nested failures and required-output checks at the failed input (535.320727ms)
+✔ parenthesized FPUT shares the staging bound across calls and releases inputs (229.447474ms)
+✔ FPUT preserves existing list depth and occurrence-cell bounds, including shared sublists (62.526077ms)
+✔ BUTFIRST and BF match interpreter and C99 tail spelling, shape, ownership and input effects (168.029598ms)
+✔ BUTFIRST retains runtime byte tails and their originals after subsequent input (106.131055ms)
+✔ BUTFIRST and BF reject empty words, lists and unassigned locals after one input effect (1361.979377ms)
+✔ BUTFIRST retains nested failures and required-output checks at the failed input (207.399987ms)
+✔ BUTFIRST distinguishes blank input and EOF, then restarts with a nonempty word (281.500274ms)
+✔ parenthesized BUTFIRST and BF share the staging bound across calls and release inputs (201.465088ms)
+✔ BUTFIRST measures retained tails within the existing depth and occurrence-cell bounds (70.507079ms)
+✔ unchanged archived startup sorts independent ordering, duplicate and spelling vectors (217.827132ms)
+✔ complete archived startup draws signed arcs, circles, zero sweeps and pen-up gaps (293.404497ms)
+✔ archived startup cancellation, host rejection and authored errors leave fresh reruns intact (151.456062ms)
+✔ reviewed example archive admits unchanged startup and Stars (71.924755ms)
+✔ CS FS and FULLSCREEN emit the same ordered turtle state as generated C99 (95.426111ms)
+✔ Stars WINDOW and an offscreen WINDOW preserve the complete C99 turtle trace (96.601106ms)
+✔ WRAP preserves raw strokes, folded poses and the complete PicoCalc canvas (116.014029ms)
+✔ archived Stars draws only on invocation and matches all interpreter strokes and pen-up moves (132.509628ms)
+✔ WRAP uses odd integer centres and asymmetric edges, homing only offscreen WINDOW poses (92.558811ms)
+✔ large pen-up moves and signed zero retain binary32 behaviour across viewport sizes (253.289853ms)
+✔ a missing or invalid viewport fails at the first wrapped move before drawing (408.291048ms)
+✔ WRAP host rejection and loop cancellation stop in place and leave a fresh module run (99.185076ms)
+✔ FULLSCREEN without a turtle host reports its source position (6.116795ms)
+✔ WINDOW without a turtle host reports its source position (7.344263ms)
+✔ WRAP without a turtle host reports its source position (6.705476ms)
+✔ a runtime failure retains the authored Unicode filename and byte column (5.69478ms)
+✔ a failed export preserves the last good file and removes temporary output (7.064829ms)
+✔ the shipped Hello and Square sources run unchanged (15.2932ms)
+✔ literal lists retain nested words and compare structurally (7.980865ms)
+✔ computed LIST and SENTENCE run the same fixture in the interpreter, rich C99 and JavaScript (119.688539ms)
+✔ LIST and SE omit unassigned locals and preserve aliases after rebinding their source (8.694621ms)
+✔ numeric list items retain their formatted spelling and convert back through ITEM (7.454846ms)
+✔ both list reporters accept sixteen explicit inputs and reject the seventeenth without replacing output (23.544445ms)
+✔ explicit list calls share eight pending input frames across procedures (15.644669ms)
+✔ computed list depth, flat length and repeated sublists fail at the authored constructor (27.16175ms)
+✔ MEMBER?, LOWERCASE and NOT preserve word, number and nested list semantics (8.267549ms)
+✔ bad Parcel reporter inputs retain the authored spelling and location (22.481811ms)
+✔ the unchanged archived Parcel game matches the interpreter in all four transcripts (20.112134ms)
+✔ READWORD distinguishes blank lines, byte words, and EOF on a reused module (5.812815ms)
+✔ numbers read at runtime follow the interpreter at binary32 rounding boundaries (9.568495ms)
+✔ READWORD checks the input limit, invalid bytes and Stop at the authored reporter (7.100021ms)
+✔ ITEM selects words and sublists and preserves the interpreter’s numeric conversions (18.437319ms)
+✔ ITEM evaluates its index and collection once, from left to right (7.511685ms)
+✔ ITEM reports the offending input at the authored call inside a procedure (87.251725ms)
+✔ quoted numbers use the interpreter conversion at binary32 rounding boundaries (8.462898ms)
+✔ host cancellation, refusal and callback errors each leave the module reusable (6.217584ms)
+✔ COUNT and type predicates agree with the interpreter for numbers, words and nested lists (9.152189ms)
+✔ an unassigned local retains its distinct Logo type and authored diagnostic (17.76497ms)
+✔ a reporter argument executes exactly once before COUNT inspects it (9.599301ms)
+✔ FOREVER restores the enclosing REPCOUNT and forwards it into called procedures (9.280088ms)
+✔ empty FOREVER polls for cancellation and each invocation starts afresh (6.631087ms)
+✔ FOREVER counter exhaustion is diagnosed only at the REPCOUNT read (8.615144ms)
+ℹ tests 122
+ℹ suites 0
+ℹ pass 122
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28487.049699

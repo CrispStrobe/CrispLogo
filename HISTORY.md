@@ -40,6 +40,27 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 
 ## 14 December 2026
 
+- **Complete startup drawings and pure C99 markup (CL10.17/CL11.17).**
+  [PR #111](https://github.com/CrispStrobe/CrispLogo/pull/111), merged at
+  `684e9bec`, qualifies ten
+  unchanged-startup drawing cases, 687 events and 145 strokes against
+  independent circle geometry and ten separate PicoCalc raster canvases.
+  Rich C99 adds bounded `HTTP.ELEMENT` and unchanged `pfs.parentlink`, retaining
+  raw word/list formatting, attribute order, authored errors, ownership,
+  staging and the existing 255-byte result/WORD limits. Local validation
+  passes 85 CTest targets, 122 JavaScript, 131 C99, 22 compact, 39 standalone
+  Wasm applications, both 48-case compiler-worker suites and six package
+  checks. All eight hosted workflow groups pass: native CI includes SDL at
+  86/86; three browser engines match 41 compiler outputs and pass startup
+  replay; 22 exports load twice offline with zero requests; released CrispLLVM
+  passes 36 outcomes; ACK, all four suppliers and all six desktop hosts pass.
+  The exact 237,370-byte pinned compiler archive is retained. Independent review passes
+  34 differential vectors and exact markup/navigation transcripts; the
+  35-case emission audit finds zero unexpected changes and preserves every
+  previous output on refusal. Full `pfs` now reaches the UTF-8 script literal
+  at 131:16; webturtle reaches `HTTP.PATH` at 36:13. Admission remains 5/11
+  for C99 and JavaScript. No capacities, dependencies or consumer pins change.
+  [Qualification, source identities and original reports](docs/qualification/2026-12-14-startup-drawing-http-element.md)
 - **JavaScript BUTFIRST and C99 page-list LPUT (CL10.16/CL11.16).**
   [PR #109](https://github.com/CrispStrobe/CrispLogo/pull/109), merged at
   `75268d34`, preserves

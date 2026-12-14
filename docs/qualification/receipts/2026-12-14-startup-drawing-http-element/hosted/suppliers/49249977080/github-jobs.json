@@ -1,0 +1,105 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 151517291441,
+      "run_id": 49249977080,
+      "workflow_name": "CrispLib population count",
+      "head_branch": "work/startup-drawing-http-element-20261214",
+      "run_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977080",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWF2Pgc8AAAAjRyJjsQ",
+      "head_sha": "1e34c1c322ffc6209d4af832d63a7692b28ba3f2",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/jobs/151517291441",
+      "html_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49249977080/job/151517291441",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-14T09:02:17Z",
+      "started_at": "2026-12-14T09:07:46Z",
+      "completed_at": "2026-12-14T09:08:54Z",
+      "name": "popcount16",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-14T09:07:47Z",
+          "completed_at": "2026-12-14T09:07:48Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-14T09:07:48Z",
+          "completed_at": "2026-12-14T09:07:50Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-14T09:07:50Z",
+          "completed_at": "2026-12-14T09:07:51Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-14T09:07:51Z",
+          "completed_at": "2026-12-14T09:07:52Z"
+        },
+        {
+          "name": "Execute the interpreter, C89, C99, WASI and packaged Chromium workers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-14T09:07:52Z",
+          "completed_at": "2026-12-14T09:08:51Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-14T09:08:51Z",
+          "completed_at": "2026-12-14T09:08:51Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-14T09:08:51Z",
+          "completed_at": "2026-12-14T09:08:52Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-14T09:08:52Z",
+          "completed_at": "2026-12-14T09:08:52Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-14T09:08:52Z",
+          "completed_at": "2026-12-14T09:08:52Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/check-runs/151517291441",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000591797,
+      "runner_name": "GitHub Actions 1000591797",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

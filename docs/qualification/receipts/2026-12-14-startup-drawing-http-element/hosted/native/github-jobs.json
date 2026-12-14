@@ -1,0 +1,404 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 151517292800,
+      "run_id": 49249977117,
+      "workflow_name": "CI",
+      "head_branch": "work/startup-drawing-http-element-20261214",
+      "run_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977117",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWF2Pgc8AAAAjRyJpAA",
+      "head_sha": "1e34c1c322ffc6209d4af832d63a7692b28ba3f2",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/jobs/151517292800",
+      "html_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49249977117/job/151517292800",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-14T09:02:17Z",
+      "started_at": "2026-12-14T09:02:35Z",
+      "completed_at": "2026-12-14T09:05:50Z",
+      "name": "Host tests + e2e",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-14T09:02:36Z",
+          "completed_at": "2026-12-14T09:02:37Z"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-14T09:02:37Z",
+          "completed_at": "2026-12-14T09:02:40Z"
+        },
+        {
+          "name": "Install host build and desktop test dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-14T09:02:40Z",
+          "completed_at": "2026-12-14T09:03:04Z"
+        },
+        {
+          "name": "Configure and build unit tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-14T09:03:04Z",
+          "completed_at": "2026-12-14T09:03:20Z"
+        },
+        {
+          "name": "Run unit tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-14T09:03:20Z",
+          "completed_at": "2026-12-14T09:03:25Z"
+        },
+        {
+          "name": "Check out the CrispLib integer square-root provider",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-14T09:03:25Z",
+          "completed_at": "2026-12-14T09:03:26Z"
+        },
+        {
+          "name": "Replay integer square root in the interpreter and both C profiles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-14T09:03:26Z",
+          "completed_at": "2026-12-14T09:03:28Z"
+        },
+        {
+          "name": "Check out the ceiling-division provider and replay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-14T09:03:28Z",
+          "completed_at": "2026-12-14T09:03:29Z"
+        },
+        {
+          "name": "Replay ceiling division through interpreted Logo, both C profiles and JavaScript",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-14T09:03:29Z",
+          "completed_at": "2026-12-14T09:03:34Z"
+        },
+        {
+          "name": "Check out the packed BCD provider and replay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-14T09:03:34Z",
+          "completed_at": "2026-12-14T09:03:35Z"
+        },
+        {
+          "name": "Replay packed BCD through interpreted Logo, both C profiles and JavaScript",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-14T09:03:35Z",
+          "completed_at": "2026-12-14T09:03:38Z"
+        },
+        {
+          "name": "Check the generated Pico 2 image and linker inventory verifiers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-14T09:03:38Z",
+          "completed_at": "2026-12-14T09:03:38Z"
+        },
+        {
+          "name": "Check out the qualified Base64 provider and vectors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-14T09:03:38Z",
+          "completed_at": "2026-12-14T09:03:38Z"
+        },
+        {
+          "name": "Run Base64 vectors through the installed CrispLogo frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-14T09:03:38Z",
+          "completed_at": "2026-12-14T09:03:43Z"
+        },
+        {
+          "name": "Check per-program Base64 staging in a reused Logo session",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-14T09:03:43Z",
+          "completed_at": "2026-12-14T09:03:46Z"
+        },
+        {
+          "name": "Check out the CRC-8/SMBUS provider and shared vectors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-14T09:03:46Z",
+          "completed_at": "2026-12-14T09:03:46Z"
+        },
+        {
+          "name": "Exercise CRC-8/SMBUS in the interpreter and both C compilers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-14T09:03:46Z",
+          "completed_at": "2026-12-14T09:03:51Z"
+        },
+        {
+          "name": "Build host REPL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-14T09:03:51Z",
+          "completed_at": "2026-12-14T09:03:56Z"
+        },
+        {
+          "name": "Run the relocated SDL desktop interpreter on X11",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-14T09:03:56Z",
+          "completed_at": "2026-12-14T09:03:57Z"
+        },
+        {
+          "name": "Upload the tested SDL desktop interpreter",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-14T09:03:57Z",
+          "completed_at": "2026-12-14T09:03:58Z"
+        },
+        {
+          "name": "Run standalone JavaScript exports in Node and Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-14T09:03:58Z",
+          "completed_at": "2026-12-14T09:04:26Z"
+        },
+        {
+          "name": "Compile and run original Logo programs as C99 applications",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-14T09:04:26Z",
+          "completed_at": "2026-12-14T09:05:26Z"
+        },
+        {
+          "name": "Check out the qualified Base64 encoder provider and vectors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-14T09:05:26Z",
+          "completed_at": "2026-12-14T09:05:27Z"
+        },
+        {
+          "name": "Run standalone and combined Base64 encoder vectors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-14T09:05:27Z",
+          "completed_at": "2026-12-14T09:05:34Z"
+        },
+        {
+          "name": "Check per-program encoder and decoder staging in a reused Logo session",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-14T09:05:34Z",
+          "completed_at": "2026-12-14T09:05:37Z"
+        },
+        {
+          "name": "Compile and run compact Logo programs as strict C89",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-14T09:05:37Z",
+          "completed_at": "2026-12-14T09:05:40Z"
+        },
+        {
+          "name": "Run end-to-end golden tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-14T09:05:40Z",
+          "completed_at": "2026-12-14T09:05:40Z"
+        },
+        {
+          "name": "Verify explicit host execution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-14T09:05:40Z",
+          "completed_at": "2026-12-14T09:05:40Z"
+        },
+        {
+          "name": "Run pinned PLE programs through the native file CLI",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-14T09:05:40Z",
+          "completed_at": "2026-12-14T09:05:40Z"
+        },
+        {
+          "name": "Verify minimal Linux host packaging",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-14T09:05:40Z",
+          "completed_at": "2026-12-14T09:05:44Z"
+        },
+        {
+          "name": "Reproduce and play the interpreted Parcel download",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-14T09:05:44Z",
+          "completed_at": "2026-12-14T09:05:45Z"
+        },
+        {
+          "name": "Package the tested host interpreter",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-14T09:05:45Z",
+          "completed_at": "2026-12-14T09:05:45Z"
+        },
+        {
+          "name": "Upload the tested native package",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-14T09:05:45Z",
+          "completed_at": "2026-12-14T09:05:46Z"
+        },
+        {
+          "name": "Verify default example-source distribution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-14T09:05:46Z",
+          "completed_at": "2026-12-14T09:05:46Z"
+        },
+        {
+          "name": "Upload the verified example sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-14T09:05:46Z",
+          "completed_at": "2026-12-14T09:05:47Z"
+        },
+        {
+          "name": "Post Check out the qualified Base64 encoder provider and vectors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 64,
+          "started_at": "2026-12-14T09:05:47Z",
+          "completed_at": "2026-12-14T09:05:47Z"
+        },
+        {
+          "name": "Post Check out the CRC-8/SMBUS provider and shared vectors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 65,
+          "started_at": "2026-12-14T09:05:47Z",
+          "completed_at": "2026-12-14T09:05:47Z"
+        },
+        {
+          "name": "Post Check out the qualified Base64 provider and vectors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 66,
+          "started_at": "2026-12-14T09:05:47Z",
+          "completed_at": "2026-12-14T09:05:47Z"
+        },
+        {
+          "name": "Post Check out the packed BCD provider and replay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 67,
+          "started_at": "2026-12-14T09:05:47Z",
+          "completed_at": "2026-12-14T09:05:47Z"
+        },
+        {
+          "name": "Post Check out the ceiling-division provider and replay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 68,
+          "started_at": "2026-12-14T09:05:47Z",
+          "completed_at": "2026-12-14T09:05:47Z"
+        },
+        {
+          "name": "Post Check out the CrispLib integer square-root provider",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 69,
+          "started_at": "2026-12-14T09:05:47Z",
+          "completed_at": "2026-12-14T09:05:48Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 70,
+          "started_at": "2026-12-14T09:05:48Z",
+          "completed_at": "2026-12-14T09:05:48Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 71,
+          "started_at": "2026-12-14T09:05:48Z",
+          "completed_at": "2026-12-14T09:05:48Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/check-runs/151517292800",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000591769,
+      "runner_name": "GitHub Actions 1000591769",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 151517295328,
+      "run_id": 49249977117,
+      "workflow_name": "CI",
+      "head_branch": "work/startup-drawing-http-element-20261214",
+      "run_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977117",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWF2Pgc8AAAAjRyJy4A",
+      "head_sha": "1e34c1c322ffc6209d4af832d63a7692b28ba3f2",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/jobs/151517295328",
+      "html_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49249977117/job/151517295328",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-14T09:02:18Z",
+      "started_at": "2026-12-14T09:02:18Z",
+      "completed_at": "2026-12-14T09:02:17Z",
+      "name": "Firmware (${{ matrix.preset }})",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/check-runs/151517295328",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}

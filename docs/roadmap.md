@@ -4,7 +4,7 @@ The [fork’s example distribution record](EXAMPLE-PROVENANCE.md) lists the prog
 
 The fork also has a [native Logo compiler](LOGO-COMPILER.md) and a [milestone table for the compiler backends](CRISPLOGO-PLAN.md#cl10--cl11--shared-logo-frontend-and-executable-compiler-targets).
 
-For current work, use the [13 December execution queue](../PLAN.md),
+For current work, use the [14 December execution queue](../PLAN.md),
 [scoped compiler and ACK/CrispLLVM follow-ups](COMPILER-TARGETS.md#scoped-follow-up-tasks)
 and [consumer/product tasks](CRISPLOGO-PLAN.md#2-scoped-delivery-and-acceptance).
 They distinguish completed implementation, pending evidence/package refresh,
