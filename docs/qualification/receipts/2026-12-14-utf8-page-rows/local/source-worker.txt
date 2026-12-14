@@ -1,0 +1,67 @@
+✔ c89 worker and native compiler emit identical source for compact-console.lgo (101.330048ms)
+✔ c99 worker and native compiler emit identical source for square.lgo (110.390459ms)
+✔ c99 worker and native compiler emit identical source for pfs-parent.lgo (143.747861ms)
+✔ c99 worker and native compiler emit identical source for pfs-ext.lgo (115.233702ms)
+✔ c99 worker and native compiler emit identical source for pfs-mime.lgo (183.987726ms)
+✔ c99 worker and native compiler emit identical source for bar-word.lgo (84.733943ms)
+✔ c99 worker and native compiler emit identical source for pfs-page.lgo (78.959865ms)
+✔ c99 worker and native compiler emit identical source for pfs-head.lgo (216.741448ms)
+✔ c99 worker and native compiler emit identical source for list-lput.lgo (198.694509ms)
+✔ c99 worker and native compiler emit identical source for http-element.lgo (227.304809ms)
+✔ c99 worker and native compiler emit identical source for http-element-boundary.lgo (188.659111ms)
+✔ c99 worker and native compiler emit identical source for pfs-parentlink.lgo (240.600863ms)
+✔ c99 worker and native compiler emit identical source for pfs-script.lgo (215.91261ms)
+✔ c99 worker and native compiler emit identical source for utf8-word.lgo (216.201534ms)
+✔ c99 worker and native compiler emit identical source for pfs-rows.lgo (259.402391ms)
+✔ c99 worker and native compiler emit identical source for page-literal-boundary.lgo (112.612955ms)
+✔ c99 worker and native compiler emit identical source for word-member.lgo (83.564765ms)
+✔ js worker and native compiler emit identical source for semantics.lgo (92.320805ms)
+✔ js worker and native compiler emit identical source for parcel.lgo (98.853836ms)
+✔ js worker and native compiler emit identical source for stars-palette.lgo (93.806841ms)
+✔ js worker and native compiler emit identical source for stars-setpos.lgo (93.874015ms)
+✔ js worker and native compiler emit identical source for stars-random.lgo (89.758129ms)
+{"fixture":"wrap-viewport.lgo","replay":0,"events":34,"maximumDelta":0,"tolerance":0.0001}
+{"fixture":"wrap-viewport.lgo","replay":1,"events":34,"maximumDelta":0,"tolerance":0.0001}
+✔ js worker and native compiler emit identical source for wrap-viewport.lgo (218.164327ms)
+{"fixture":"stars.lgo","replay":0,"events":857,"maximumDelta":0,"tolerance":0.0001}
+{"fixture":"stars.lgo","replay":1,"events":857,"maximumDelta":0,"tolerance":0.0001}
+✔ js worker and native compiler emit identical source for stars.lgo (221.153278ms)
+✔ js worker and native compiler emit identical source for startup-sin.lgo (85.414561ms)
+✔ js worker and native compiler emit identical source for startup-remainder.lgo (83.398697ms)
+✔ js worker and native compiler emit identical source for startup-while.lgo (234.567819ms)
+✔ js worker and native compiler emit identical source for startup-before.lgo (212.679252ms)
+✔ js worker and native compiler emit identical source for startup-first.lgo (249.343887ms)
+✔ js worker and native compiler emit identical source for startup-reverse.lgo (327.3568ms)
+✔ js worker and native compiler emit identical source for startup-fput.lgo (289.545654ms)
+✔ js worker and native compiler emit identical source for startup-butfirst.lgo (297.448095ms)
+✔ js worker and native compiler emit identical source for startup-sort.lgo (240.900266ms)
+{"fixture":"startup-drawing.lgo","replay":0,"events":687,"maximumDelta":5.960464477539063e-8,"tolerance":0.0002}
+{"fixture":"startup-drawing.lgo","replay":1,"events":687,"maximumDelta":5.960464477539063e-8,"tolerance":0.0002}
+✔ js worker and native compiler emit identical source for startup-drawing.lgo (313.169856ms)
+✔ js worker and native compiler emit identical source for startup.lgo (97.796278ms)
+{"fixture":"startup-sin-angles.lgo","replay":0,"events":453,"maximumDelta":2.9802322387695312e-8,"tolerance":5.960464477539063e-8}
+{"fixture":"startup-sin-angles.lgo","replay":1,"events":453,"maximumDelta":2.9802322387695312e-8,"tolerance":5.960464477539063e-8}
+✔ js worker and native compiler emit identical source for startup-sin-angles.lgo (209.343989ms)
+✔ js worker and native compiler emit identical source for startup-int.lgo (89.821662ms)
+✔ js worker and native compiler emit identical source for startup-abs.lgo (96.94753ms)
+✔ packaged complete startup preserves cancellation, rejection and authored helper diagnostics (173.977153ms)
+✔ packaged JavaScript preserves numeric, word, loop, palette and SETPOS runtime diagnostics (1734.553284ms)
+✔ packaged REVERSE preserves runtime bytes, authored errors and the shared staging bound (294.11323ms)
+✔ packaged FPUT preserves owned bytes, ordered effects and the shared staging bound (986.695532ms)
+✔ packaged BUTFIRST preserves owned bytes, authored errors and shared staged inputs (709.113222ms)
+✔ packaged rich-C99 reporter refusals preserve the target boundary and previous output (307.268255ms)
+✔ packaged empty WHILE polls for cancellation and reuses the same module after failure (75.751907ms)
+✔ packaged RANDOM restores host entropy and reports host refusal at the authored call (77.961376ms)
+✔ diagnostics retain the authored source position and a new run can compile (443.392594ms)
+✔ quoted bar word bounds and profile refusals match the native compiler (2423.902073ms)
+✔ quoted bar word arena accepts its exact budget and rejects overflow without replacing output (228.00025ms)
+✔ cancellation and deadlines retire the worker before a fresh job (90.881189ms)
+✔ invalid inputs are rejected before creating a worker (1.629883ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14210.618888

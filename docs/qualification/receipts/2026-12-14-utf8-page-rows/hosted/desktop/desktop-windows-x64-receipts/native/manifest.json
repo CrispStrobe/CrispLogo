@@ -1,0 +1,25 @@
+{
+  "compiler_sha256": "23ae24355b1b091f939aa67587ad531cdf0ab85255928ccfcf92724dbcbc31ff",
+  "programs": {
+    "hello": {
+      "c_sha256": "b81ee367ad6bf3c8a905ab3e58b821a24c48d5917a4c7653c67b6d63bedc8c05",
+      "source": "hello.lgo",
+      "source_sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883"
+    },
+    "parcel": {
+      "c_sha256": "b86ea4fa2f4fda0e9df99525afa79c9d9f9e4a57f135cbc109f3482aab70cf2f",
+      "source": "parcel.lgo",
+      "source_sha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f"
+    },
+    "runtime-error": {
+      "c_sha256": "bb0f5762c9fafb68aa2ba5913ccdf3039313223ca9072f9c34c818e38f03b3ed",
+      "source": "runtime-error.lgo",
+      "source_sha256": "8aebe0eb74a8724fd00a7dedc0910bbfc9a85c4fa66ea7e1799ff828959fb80c"
+    },
+    "squares": {
+      "c_sha256": "75d63e8cf75ec551c46d91b7b395de08e75fc7158a17faebfc30c85ed6e7749f",
+      "source": "squares.lgo",
+      "source_sha256": "f10fc526123f9685200dcba8ad129d8d14104a8379970e19aa10e5a0d5f57be5"
+    }
+  }
+}

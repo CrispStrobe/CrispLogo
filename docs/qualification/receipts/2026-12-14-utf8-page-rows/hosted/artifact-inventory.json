@@ -1,0 +1,317 @@
+{
+  "desktop": [
+    {
+      "id": 16738672670,
+      "name": "desktop-generated-c99",
+      "archive_path": "desktop/desktop-generated-c99.zip",
+      "bytes": 49048,
+      "sha256": "712192eeffca058e186763b5246cf25d11f69939ebb7ac2a9730e7528e268d61",
+      "github_size_matches": true,
+      "github_digest_matches": true,
+      "verified_before_extraction": true,
+      "members": [
+        {
+          "name": "manifest.json",
+          "bytes": 1042,
+          "sha256": "602fe104543989ed87a6d4d5df23be52dc60f5831184688cfa4a3ee90f201853"
+        },
+        {
+          "name": "parcel.c",
+          "bytes": 53763,
+          "sha256": "b86ea4fa2f4fda0e9df99525afa79c9d9f9e4a57f135cbc109f3482aab70cf2f"
+        },
+        {
+          "name": "hello.c",
+          "bytes": 40588,
+          "sha256": "b81ee367ad6bf3c8a905ab3e58b821a24c48d5917a4c7653c67b6d63bedc8c05"
+        },
+        {
+          "name": "runtime-error.c",
+          "bytes": 40721,
+          "sha256": "bb0f5762c9fafb68aa2ba5913ccdf3039313223ca9072f9c34c818e38f03b3ed"
+        },
+        {
+          "name": "squares.c",
+          "bytes": 43323,
+          "sha256": "75d63e8cf75ec551c46d91b7b395de08e75fc7158a17faebfc30c85ed6e7749f"
+        }
+      ]
+    },
+    {
+      "id": 16739541359,
+      "name": "desktop-linux-receipts",
+      "archive_path": "desktop/desktop-linux-receipts.zip",
+      "bytes": 4089,
+      "sha256": "0c5e0913358ab9c5cd38de049d22759921b589d0541a14062e4e6d2b6459a4c0",
+      "github_size_matches": true,
+      "github_digest_matches": true,
+      "verified_before_extraction": true,
+      "members": [
+        {
+          "name": "abi.json",
+          "bytes": 7476,
+          "sha256": "ea74acefaeacd36d26b40e752541b8cb89e585f9f9118fa9305641708d5f3138"
+        },
+        {
+          "name": "applications/report.json",
+          "bytes": 5558,
+          "sha256": "aa04c7eeea6da7b544faa9576e01e57f9221e1bd1599da3b52fa38a4ed48cb09"
+        },
+        {
+          "name": "driver/report.json",
+          "bytes": 4131,
+          "sha256": "2bed22cf62cf3c8600a093e0c71dd8d9ce64070bf4344c0f4fb84afc08e049ec"
+        },
+        {
+          "name": "source.txt",
+          "bytes": 41,
+          "sha256": "6fb694047eafd0628a0b462fe86945349a382142fd53e1c86ea62f833898d6b3"
+        }
+      ]
+    },
+    {
+      "id": 16739247046,
+      "name": "desktop-macos-x86_64-receipts",
+      "archive_path": "desktop/desktop-macos-x86_64-receipts.zip",
+      "bytes": 7261,
+      "sha256": "8f1861331ba7c170a9cc412709ee433f00f262d315b76ee0ef9155d104bf988d",
+      "github_size_matches": true,
+      "github_digest_matches": true,
+      "verified_before_extraction": true,
+      "members": [
+        {
+          "name": "abi.json",
+          "bytes": 7229,
+          "sha256": "c8673278938e36198aa77a4105db381c0d13a9a8a5c0a02df2a9aff45def58da"
+        },
+        {
+          "name": "driver/report.json",
+          "bytes": 4122,
+          "sha256": "b979c2fa6f53185ca0cfcf0b6afed3fb9aa492f198f8f37c265b59e7a0681f8c"
+        },
+        {
+          "name": "native/manifest.json",
+          "bytes": 1042,
+          "sha256": "eab9cf8a4713d2bca468c660fc567a5a90b302a8d6fdd01acb38095ddc74db5c"
+        },
+        {
+          "name": "native/report.json",
+          "bytes": 5777,
+          "sha256": "36012c86ccac242f46eb3cf169a817704d0c38871c9c6c1928907745efb44bbc"
+        },
+        {
+          "name": "source.txt",
+          "bytes": 41,
+          "sha256": "6fb694047eafd0628a0b462fe86945349a382142fd53e1c86ea62f833898d6b3"
+        },
+        {
+          "name": "transferred/manifest.json",
+          "bytes": 1042,
+          "sha256": "602fe104543989ed87a6d4d5df23be52dc60f5831184688cfa4a3ee90f201853"
+        },
+        {
+          "name": "transferred/report.json",
+          "bytes": 5777,
+          "sha256": "5101a0b921c59f55508043ea7de227b5ce1a987ce9f86e343d88b09eebbc01ea"
+        }
+      ]
+    },
+    {
+      "id": 16740140546,
+      "name": "desktop-windows-arm64-receipts",
+      "archive_path": "desktop/desktop-windows-arm64-receipts.zip",
+      "bytes": 9633,
+      "sha256": "d4b93df7fdc5ba580d17d9e093d1a66a699f26035fbf3e8616e0ecc4e99e8e9e",
+      "github_size_matches": true,
+      "github_digest_matches": true,
+      "verified_before_extraction": true,
+      "members": [
+        {
+          "name": "abi.json",
+          "bytes": 45754,
+          "sha256": "1335012fda3f53121d6b05c399865ddfe1bc588002f296177c4ffe051782cb82"
+        },
+        {
+          "name": "driver/report.json",
+          "bytes": 4869,
+          "sha256": "a51d4accbeb0bdb40c7cbd7f550ef22c56e6d331db9400ecd145646f105baeac"
+        },
+        {
+          "name": "native/manifest.json",
+          "bytes": 1067,
+          "sha256": "eaeeaa81f96c6afd46c4286e93d6e0f069468a97d1c3b5b6f24ce92fc1af5a1c"
+        },
+        {
+          "name": "native/report.json",
+          "bytes": 5861,
+          "sha256": "76b6144e0ab7b73689a5fb7c3b5579b9de07da2687cda213176254702b371594"
+        },
+        {
+          "name": "source.txt",
+          "bytes": 41,
+          "sha256": "6fb694047eafd0628a0b462fe86945349a382142fd53e1c86ea62f833898d6b3"
+        },
+        {
+          "name": "transferred/manifest.json",
+          "bytes": 1042,
+          "sha256": "602fe104543989ed87a6d4d5df23be52dc60f5831184688cfa4a3ee90f201853"
+        },
+        {
+          "name": "transferred/report.json",
+          "bytes": 5861,
+          "sha256": "157c15755480293e99956f514933456932c44bdba105204bd3825fe2ade1ba81"
+        }
+      ]
+    },
+    {
+      "id": 16740042490,
+      "name": "desktop-windows-x64-receipts",
+      "archive_path": "desktop/desktop-windows-x64-receipts.zip",
+      "bytes": 9675,
+      "sha256": "474eef28469f4402f355e4458ae99040d302e546d5aa8edcef33f25d548e5536",
+      "github_size_matches": true,
+      "github_digest_matches": true,
+      "verified_before_extraction": true,
+      "members": [
+        {
+          "name": "abi.json",
+          "bytes": 45875,
+          "sha256": "f6518341692fb04f197a640818a5cd0f30804b4cfe2c175464aea4db15dfafad"
+        },
+        {
+          "name": "native/manifest.json",
+          "bytes": 1067,
+          "sha256": "0b7c96ff1fc1434df68fe6c615617cc9e193cd9c2919fc31957a593289da65be"
+        },
+        {
+          "name": "driver/report.json",
+          "bytes": 4877,
+          "sha256": "9c8cdbff3d91c165c1b0eb0f735ea59f5630afd65f4bcaa296a8688eca45145d"
+        },
+        {
+          "name": "native/report.json",
+          "bytes": 5859,
+          "sha256": "adb60f5423bd23912a8354c4500410f3aefc6b560dc24beddd695d9466c1f714"
+        },
+        {
+          "name": "source.txt",
+          "bytes": 41,
+          "sha256": "6fb694047eafd0628a0b462fe86945349a382142fd53e1c86ea62f833898d6b3"
+        },
+        {
+          "name": "transferred/manifest.json",
+          "bytes": 1042,
+          "sha256": "602fe104543989ed87a6d4d5df23be52dc60f5831184688cfa4a3ee90f201853"
+        },
+        {
+          "name": "transferred/report.json",
+          "bytes": 5859,
+          "sha256": "93b12a238e2de7f23c71f6310a352b054a87f5f00fdd89f75edef77d6fe38d71"
+        }
+      ]
+    },
+    {
+      "id": 16740042437,
+      "name": "desktop-linux-arm64-receipts",
+      "archive_path": "desktop/desktop-linux-arm64-receipts.zip",
+      "bytes": 7164,
+      "sha256": "94937d2530379eda3b7c9e017fc330cc9140007dc1251c9b22da0dc3bc28df2e",
+      "github_size_matches": true,
+      "github_digest_matches": true,
+      "verified_before_extraction": true,
+      "members": [
+        {
+          "name": "abi.json",
+          "bytes": 12912,
+          "sha256": "f3f9431eb167d0f27d9eebfaeb145bab05e25dc7d397b7523971633bb4bc82d2"
+        },
+        {
+          "name": "driver/report.json",
+          "bytes": 4132,
+          "sha256": "e2ca2e61bde086a9d0cd3d4baf1f12e7f38a641066ab1238e69a81a3defbb861"
+        },
+        {
+          "name": "native/manifest.json",
+          "bytes": 1042,
+          "sha256": "2918fe4e4ef6e8e240b2039d216c6d312c40f5240603c1e04e0589c245d2d7f7"
+        },
+        {
+          "name": "native/report.json",
+          "bytes": 5558,
+          "sha256": "0fb4b164af2c9d2eb669c72f95bde863dcd483a23b04deb03cfe975a6f5d04e7"
+        },
+        {
+          "name": "source.txt",
+          "bytes": 41,
+          "sha256": "6fb694047eafd0628a0b462fe86945349a382142fd53e1c86ea62f833898d6b3"
+        },
+        {
+          "name": "transferred/manifest.json",
+          "bytes": 1042,
+          "sha256": "602fe104543989ed87a6d4d5df23be52dc60f5831184688cfa4a3ee90f201853"
+        },
+        {
+          "name": "transferred/report.json",
+          "bytes": 5558,
+          "sha256": "189e017783a7b0381f4cfec6ddc54299e6164f2d57132276e02d18f5fcdd1d0a"
+        }
+      ]
+    }
+  ],
+  "toolchains": [
+    {
+      "id": 16740125974,
+      "name": "crisplogo-crispllvm-a68a5abbcbf09682fa00ae07c6ee997ec3060c00",
+      "archive_path": "toolchains/crisplogo-crispllvm-a68a5abbcbf09682fa00ae07c6ee997ec3060c00.zip",
+      "bytes": 12413,
+      "sha256": "e01aad4420e880200aedcae39b1f0f44daa6c73b670ca40ba9afb6bb37158ee9",
+      "github_size_matches": true,
+      "github_digest_matches": true,
+      "verified_before_extraction": true,
+      "members": [
+        {
+          "name": "crispllvm.json",
+          "bytes": 63487,
+          "sha256": "fdde9f3a9308f07ce9658c3e48df4fcbc19512b586c270630233eb7c16d32fa6"
+        },
+        {
+          "name": "crisplogo-revision.txt",
+          "bytes": 41,
+          "sha256": "c49c91ba785c08a3c002194aec06b766cb3f793d9e7b90df3791cf5fc0303193"
+        }
+      ]
+    },
+    {
+      "id": 16740800055,
+      "name": "crisplogo-ack-a68a5abbcbf09682fa00ae07c6ee997ec3060c00",
+      "archive_path": "toolchains/crisplogo-ack-a68a5abbcbf09682fa00ae07c6ee997ec3060c00.zip",
+      "bytes": 4693,
+      "sha256": "902030edbfb1e7477b5f93dfd04c0a6404225b4a8ff93a5f563f25257aaf2bd6",
+      "github_size_matches": true,
+      "github_digest_matches": true,
+      "verified_before_extraction": true,
+      "members": [
+        {
+          "name": "ack-em22.json",
+          "bytes": 10652,
+          "sha256": "209a0983cf5ca06e8a00fa8ddf42d77519af7e26b5e01c07f015f7ca59de2265"
+        },
+        {
+          "name": "ack-em44-i386.json",
+          "bytes": 5735,
+          "sha256": "40eba801f7a206b7aae2306846040e47822ac5db55564d4eca5947e4791ca912"
+        },
+        {
+          "name": "ack-revision.txt",
+          "bytes": 41,
+          "sha256": "a13221e55b7534684c1ca2fe428088f4bd82d236811325f7ee9dcc62c8b16d9b"
+        },
+        {
+          "name": "crisplogo-revision.txt",
+          "bytes": 41,
+          "sha256": "c49c91ba785c08a3c002194aec06b766cb3f793d9e7b90df3791cf5fc0303193"
+        }
+      ]
+    }
+  ]
+}

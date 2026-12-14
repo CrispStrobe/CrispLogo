@@ -9,6 +9,13 @@ The [14 December word-reporter qualification](qualification/2026-12-14-word-repo
 adds the unchanged parent-path helper and word `MEMBER` to the released
 CrispLLVM corpus: all 17 cases pass, alongside fresh ACK and desktop-baseline
 results from the same implementation tree.
+The [UTF-8/page-row qualification](qualification/2026-12-14-utf8-page-rows.md#hosted-qualification)
+extends the released-CrispLLVM corpus to **51 outcomes**: 50 exact native/WASI
+comparisons and one positioned refusal preserving the previous output.
+This includes unchanged script and row helpers, raw high-byte output and
+twelve separate row-size boundaries. Its retained desktop receipts cover
+the established desktop corpus; rendered CrispLLVM browser integration
+remains its own task.
 
 CrispLogo works with both toolchains through explicit compiler profiles.
 Choose compact C89 for ACK's small data models and rich C99 for CrispLLVM's

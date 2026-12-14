@@ -1,0 +1,1 @@
+chromium 158.0.8127.0 45 compiled Wasm applications passed, including rendered SVG, restart, output and import checks

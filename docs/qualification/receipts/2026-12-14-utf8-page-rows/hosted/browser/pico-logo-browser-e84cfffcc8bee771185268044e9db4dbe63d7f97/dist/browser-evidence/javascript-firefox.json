@@ -1,0 +1,1357 @@
+{
+  "engine": "firefox",
+  "version": "153.0",
+  "policy": "default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'",
+  "moduleSHA256": {
+    "hello": "ac13648025bbd798edba05926db884e6cdabad50549439d64661aeec9b88f276",
+    "square": "e12b85734f8defa2e1f118f4bf64f57e11961fe5279182d89b46d4307645fcaa",
+    "stars": "a2abf80d2b070bd550b6657e1b965e2c6beff1d56599d93350a2809f58647c7c",
+    "wrap-viewport": "8af087d30be13d9bd1cff3abb66dc4e57eeb837992e7768e1da9d39dc80536a1",
+    "wrap-probe": "eb64ce33a625fce4daafda4cf7f3316883dde20bae5b52c1ddb0cdc87b7cbcc3",
+    "parcel": "d120866ffef910b689a9a33e98b676a0834368f13e06b53984742c117f86305b",
+    "semantics": "7d00118ca2b007c6a6cb451aeea6b4fafd6b6faafe123497c845f7803f93c0fa",
+    "predicates": "58ad0c6a3e7d89a42f71602fb5abc871c15c20ea5e03cbea079179406bab0ba9",
+    "item": "8f7958aaa9eae97567639f2d39c6de78aa974eb87cd50e132b1970ab9e71b4d1",
+    "computed-lists": "232c396faabaff1473a64384a708cb640d94d23822a72028cdfbbf4a8d10d385",
+    "item-failure": "28401dd5ab68d1add17d51551a92088f070ee222cbfdb47fb3e823db69914a17",
+    "squares": "92fc2d3cd5403a0258674387c310b969367b57e251b60acc8088f37d91daa37e",
+    "fullscreen": "cad1082cbff010b6816b1028dfd36a80a0138fa1c5b7c94b88c1b489a8e8a6be",
+    "window": "7bd87834e80f217ae3dc7cc068d56835f4a7ad972c9a9d737fd58903b071f0ab",
+    "palette": "a665ff332ea89560134992262517b4aa69e0d838d02586b90dfb921b5a83029d",
+    "setpos": "91ccfe6e3f88bcf6bd00fcca77c44d92ebbd2abf63d589d36e5ef47f48e7900e",
+    "random": "291d89b0e67a5ea2d7c0265d940f1d82c7cd0b2d4e643477c65ec5e9321152d9",
+    "random-host": "ac4be2228b8dca202a160a8f82f1756d2fee3c50c9843e690c140898c365f9ac",
+    "random-failure": "2609d32494f53f879db65b551de0d2afd492ddef39c40b16ae1e2a5a00b31d98",
+    "rerandom-failure": "1cb0f26f86986794432a137a4fdd502e3123ec38b0fab28d1859394d17867477",
+    "startup-sin": "f31226e3274b9bea26343657947bc0e858392a903177620a5d30f2888b2a0f74",
+    "startup-remainder": "c250551d00316e9a756ba92846d7acbb9442f89f287793a1c3a8eb2a4fd3680f",
+    "startup-while": "c42f1d29c743c80eed5d73adf67a695a50d7b30ed9bddf49ede27065af9603a4",
+    "startup-before": "31bbc3d30652f04c26a0ddfc503689c2e1882f8cb6ed775ceaf3c75c91895fe0",
+    "startup-first": "f02b5e5f97566c6302a9472e30ed188c6473e4886fcbaaf1627648de76b1cfde",
+    "startup-reverse": "ea9dd740f3e99c8ab67f8d9797eb7aa9bc095e0b2483b913a18a93a60ad95524",
+    "startup-fput": "2883d126e258c1f2d6f6eda6e6e124a1539ac78c975209ce7a394afcdf6a9b38",
+    "startup-butfirst": "ba0bad2c346bffb70841a1ff0e08d45f9324d03b4c85b0c43a760c970a55dff1",
+    "startup-sort": "3eb29b003c59b9c194c17caa2d14cdf1980cb43ed93d5324b6e0dc20f047ce44",
+    "startup-drawing": "53c050837f4078934986b97587003822e11afd4828c1e557638cdad7d98dcdf3",
+    "startup-arc-failure": "964ea6b29ae5d0608b3ba76a845cc97e41d2d95ecacce076812b4c015850309e",
+    "startup-drawing-loop": "e2d10a1ab3d186dd5ee6ea01f2d03464484dbc28e20697faed6d3116af0a203a",
+    "butfirst-bytes": "5eb72fc1a027d027f085750e5f5cd45bf3cea3354ac6b254b395a13faae9f8f4",
+    "butfirst-list-failure": "b19f12975b1e85c310c7ea029b9bb54ecb5f7880e726b7f3d883406fca536fe9",
+    "butfirst-word-failure": "20620ac2e41a3b08cabf37042c7b2797f426347b3ca94bef6931cdcf472dbed6",
+    "butfirst-unset-failure": "369e0502c3b66d5dccc1331ae05c9eb0dc279ba245acd7b1463354cbb8783cfc",
+    "fput-bytes": "5fff70c89562aa800102103c27f9c1fed80a9630ab51d129bff8f94896960c0f",
+    "fput-failure": "06cae0cf9824e64db095cbbaed2ec43bfa68a9490da9861f54cea6600370e05f",
+    "fput-element-failure": "ff7544e82b3e499949088e8882e381aa2e3b8859dc90e063a3a68304b5f8298e",
+    "reverse-bytes": "7244eb84f5a5cebc8015c98537195b94848f5156e775a20d24ee3af17afadaf0",
+    "reverse-failure": "0604964e6000ab26ad37a55b51a6eda96d630fb70981122113814bcb397b48d0",
+    "first-list-failure": "5aab5f056f63f5127b09f8c2e5a31353b859e336c1b78a780a118978414d1463",
+    "first-word-failure": "a1cc19d092ad5d950bef706aeea481fb6d5d50df9b3336576657cc689b49b8d6",
+    "before-failure": "b658f584459f686bdb656b01e98c4873ff6ca983aeed20320b980ada4baef258",
+    "before-right-failure": "aac5dc0328ff690d2188d600c05f7d32e0853980b7a3ba54466179b8e024865e",
+    "while-failure": "4d260c3e1674b534e32789add7ad8cfba045b25c976c967c7962253fd5329dec",
+    "while-no-output-failure": "0d77f3481756f12a81c3346e20488c131159bc6c3f866609509810c4ffea7c46",
+    "while-nested-no-output-failure": "cdad64c3e3207c930bf24c7ae7129c3a539b293c64b192460aa54006ad00b416",
+    "while-input": "727dbeb3407eef1bea89629ef65187d1b7359e57d57af529cec0edad8f4f24cf",
+    "while-loop": "49c84a94258a73179a80de9d6714e9c91b92f0c97f39c02c341afae2c94949af",
+    "remainder-failure": "3b03fe8e0466f2ebb38209e90b769f104ee63f576268111315ca04468821be69",
+    "remainder-zero-failure": "dd7ab01f142f3e94f7eec4901fe17bca7d5615c6eabbd5b81a5f2ff6bd53fd99",
+    "startup-sin-angles": "6231d2be0bf54c4c650aecc7e2f3f3c356392e65d69c76ee949a15aed41e1853",
+    "sin-failure": "6c54b79ba4f95323f16568b28b6a29985599a1c1c5bf6cc40cc51ce2ec9ea63b",
+    "startup-int": "86191ef59c7a099963c8ff2f5bb6d7cd6140593c16e9657fd22b5369503062f4",
+    "int-failure": "86e5f2bd07cc090b7d5f9c5ded650c051aa1c29b5b4690597bc357b522795293",
+    "startup-abs": "65f22c697310953d2a7507105f68ec93e6e4b0b746587b281fd4c95a67931f3a",
+    "abs-failure": "f91586d31daa9a3627f2bc10d57a90dbd15aa24c9f67cebbac19e43821b2ffd7",
+    "background-failure": "a693cdff09fca0e0ca474027e01bbb7e87c267906de0d50bffd901bc61dbbe67",
+    "pen-failure": "5c5e964e4ba649e16e8367bef08367ddcafe2b4d45ca6b96a60f52a253b19190",
+    "setpos-failure": "890e4251942299b72a098e8d3f8be6149a4a6f0bc439cb5fd4f1b9956402e945",
+    "setpos-short-failure": "a58f231a1f04598a0234cab5c44ddf47177c814378664d3c8bde5a31feda9dcd",
+    "setpos-bounds-failure": "8cc5221a842f38ecc5c442ec5125a215a072eaeb307940ba8a8c191a90d9f1c1",
+    "failure": "be0d9b5cf9cc00a6d43ccc357f69013ceab6bc50482668eec58351a11090ade2",
+    "occupied": "aaed222362c00973163eb20bcd3b88fe0e9a78f46a7ac21a4f8dcef959f25f98"
+  },
+  "archivedExamples": {
+    "hello": "Hello from Pico Logo\n",
+    "square": "Square complete\n",
+    "squareSegments": 4,
+    "parcel": [
+      "balanced",
+      "eof",
+      "invalid",
+      "uneven"
+    ]
+  },
+  "predicates": "3\ntrue\n9\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\n3\n4\ntrue\nfalse\ntrue\nfalse\n",
+  "item": "2\n003\nblue [gold]\n\nO\n2\n6\ngold\ntrue\ntrue\nfalse\ntrue\n6\n",
+  "itemDiagnostic": {
+    "file": "item-failure.lgo",
+    "line": 2,
+    "column": 9,
+    "message": "Too few items in [] in probe"
+  },
+  "computedLists": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n",
+  "startupInt": "3\n3\n-3\n0\n0\n7\n2\ntrue\ntrue\n0\n0\n3.75\n-2.25\n1\ninf\n-inf\nnan\n",
+  "startupAbs": "3\n3.75\n3.75\n0.5\n7.5\ntrue\ntrue\n0\n3.75\n-2.25\n6\ninf\ninf\nnan\n",
+  "startupSin": "24\n0\n1\n-1\n0.5\n0\ntrue\ntrue\n30\n-90\n-0.5\nnan\nnan\nnan\n",
+  "startupRemainder": "true\nfalse\n-2\n2\n0\n2\n0\n9\n1\n0\n-17.75\n-5.25\n-2\n",
+  "startupWhile": "skip\nword.true\ncheck 3\n3\ncheck 2\n2\ncheck 1\n1\ncheck 0\n0\n99\n4\nouter 1\ninner 1\nrepeat 1\nrepeat 2\nafter 1\nouter 1\ninner 1\nrepeat 1\nrepeat 2\nafter 1\ncaller 1\nouter 2\ninner 2\nrepeat 1\nrepeat 2\nafter 2\nouter 2\ninner 2\nrepeat 1\nrepeat 2\nafter 2\ncaller 2\noutside -1\nstop 1\nstop 2\n3\n3\n",
+  "whileLifecycle": [
+    {
+      "status": 2,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "while-input.lgo",
+          "line": 2,
+          "column": 1,
+          "message": "Stopped!"
+        }
+      ]
+    },
+    {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "while-input.lgo",
+          "line": 2,
+          "column": 1,
+          "message": "while is not true or false"
+        }
+      ]
+    },
+    {
+      "status": 0,
+      "text": "done\n",
+      "diagnostics": []
+    },
+    {
+      "status": 2,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "while-input.lgo",
+          "line": 2,
+          "column": 1,
+          "message": "Stopped!"
+        }
+      ]
+    },
+    {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "while-input.lgo",
+          "line": 2,
+          "column": 1,
+          "message": "while is not true or false"
+        }
+      ]
+    },
+    {
+      "status": 0,
+      "text": "done\n",
+      "diagnostics": []
+    }
+  ],
+  "whileStopped": {
+    "status": "AbortError",
+    "text": "while\n",
+    "freshWorker": true,
+    "restarted": {
+      "status": 0,
+      "text": "skip\nword.true\ncheck 3\n3\ncheck 2\n2\ncheck 1\n1\ncheck 0\n0\n99\n4\nouter 1\ninner 1\nrepeat 1\nrepeat 2\nafter 1\nouter 1\ninner 1\nrepeat 1\nrepeat 2\nafter 1\ncaller 1\nouter 2\ninner 2\nrepeat 1\nrepeat 2\nafter 2\nouter 2\ninner 2\nrepeat 1\nrepeat 2\nafter 2\ncaller 2\noutside -1\nstop 1\nstop 2\n3\n3\n"
+    }
+  },
+  "startupReverse": "tebahplA\n700\n7\n321-\n0\n52.0\n6e1\nfni\nfni-\nnan\ntrue\n0\n\ntrue\n0\n\ntwo 007\ntail [007 [Blue]]\ntrue\nhead [007 [Blue]] []\nignored 0.333333\ntail two 007\ntail [kept [Blue [gold]]]\nfalse\nfalse\n9\ntrue\n2\nvisited\n[two] one\n1\nreplace\n[later] [007 [Blue gold]]\nchanged\ntail [007 [Blue [gold]]]\n[007 [Blue [gold]]] tail\n007\n9\n700\ntail [007 [Blue [gold]]]\n",
+  "reverseCompiler": "wasm",
+  "reverseNativeSHA256": "aa127b05b4d43fd219979ad6f85a413da30545119098e0fd4a24145293fa4f59",
+  "sameModuleReverseReplays": 2,
+  "reverseByteWorker": {
+    "status": 0,
+    "text": "true\nfalse\nA\u0001ÿ\ntrue\nfalse\n\nfalse\ntrue\n\n"
+  },
+  "reverseByteReplays": [
+    {
+      "status": 0,
+      "text": "true\nfalse\nA\u0001ÿ\ntrue\nfalse\n\nfalse\ntrue\n\n",
+      "diagnostics": []
+    },
+    {
+      "status": 0,
+      "text": "true\nfalse\nA\u0001ÿ\ntrue\nfalse\n\nfalse\ntrue\n\n",
+      "diagnostics": []
+    }
+  ],
+  "startupFput": "head\nhead tail end\n007 tail\n7 tail\n0 tail\n0.333333\n1e6\ninf\n-inf\nnan\n[]\n[a b] tail\n[[a] []] [b] tail\n[007 [Blue]] tail [gold]\n[a b]\ntrue\ntrue\n1\n0\n1\n\ntrue\n9\nfalse\ntrue\ntrue\n2\nleft\nright\n[one [two]] three\n2\nreplace\n[007 [Blue gold]] later\nchanged\nnew a b\na b\n[007 [Blue [gold]]] tail\n[[007 [Blue [gold]]] tail] end\n007\n9\n[007 [Blue [gold]]] tail\n",
+  "fputCompiler": "wasm",
+  "fputNativeSHA256": "a4f4484f223148e1f33cfd4ceafdef203cefaf7abe896880f161d04368d48851",
+  "sameModuleFputReplays": 2,
+  "fputByteWorker": {
+    "status": 0,
+    "text": "true\nfalse\nÿ\u0001A\ntrue\nfalse\n\nfalse\ntrue\n[]\n"
+  },
+  "fputByteReplays": [
+    {
+      "status": 0,
+      "text": "true\nfalse\nÿ\u0001A\ntrue\nfalse\n\nfalse\ntrue\n[]\n",
+      "diagnostics": []
+    },
+    {
+      "status": 0,
+      "text": "true\nfalse\nÿ\u0001A\ntrue\nfalse\n\nfalse\ntrue\n[]\n",
+      "diagnostics": []
+    }
+  ],
+  "startupButfirst": "lphabet\n07\n\n123\n\n.25\ne6\nnf\ninf\nan\ntrue\nfalse\n0\ntrue\nfalse\n0\n\n007 two\n[007 [Blue]] tail\ntrue\n0\n0.333333 ignored\n007 Blue [gold]\n[007 [Blue [gold]]]\ntrue\nfalse\n9\n9\ntrue\n2\nvisited\n[two]\n1\nreplace\n[007 [Blue gold]] [later]\nchanged\n[007 [Blue]] tail\ndrop [007 [Blue]] tail\n007 [Blue [gold]] []\n[Blue [gold]] []\n007\n9\n07\n007 [Blue [gold]] []\n",
+  "startupSort": "buryall\nb\na b c\n0 A a\na b z\nA a a b\n007 01 1 2\n007 7 7 70\nblue green red\n10 2 2 Apple Zebra apple\n+0 -0 0 000 007 01 07 1 1.0 10 1e1 7\nA A Z a z z\na b\n\nsame same same same\n0 000 007 07 1 7\nA ALPHA B Beta alpha b beta\n 0 a\n0 007 07 7 A Z a z\nz 007 Z 07 a 7\n0 A\n0 007 07 7 A Z a z\n0 007 007 07 A Z a\n7\n007\n",
+  "startupLifecycle": {
+    "cancel": {
+      "status": 2,
+      "text": "",
+      "strokes": 3,
+      "diagnostics": [
+        {
+          "file": "startup-drawing.lgo",
+          "line": 9,
+          "column": 3,
+          "message": "Stopped!"
+        }
+      ]
+    },
+    "reject": {
+      "status": 1,
+      "text": "",
+      "strokes": 1,
+      "diagnostics": [
+        {
+          "file": "startup-drawing.lgo",
+          "line": 9,
+          "column": 35,
+          "message": "Turtle host rejected event in arc.walk"
+        }
+      ]
+    },
+    "fresh": {
+      "status": 0,
+      "text": "",
+      "strokes": 145,
+      "diagnostics": []
+    }
+  },
+  "startupStopped": {
+    "status": "AbortError",
+    "strokes": 1,
+    "freshWorker": true,
+    "restarted": {
+      "status": 0,
+      "events": 687
+    }
+  },
+  "startupDrawingCompiler": "wasm",
+  "sameModuleStartupDrawingReplays": 2,
+  "retiredStartupDeliveries": 4,
+  "butfirstCompiler": "wasm",
+  "tailReplays": {
+    "startup-butfirst": [
+      {
+        "status": 0,
+        "text": "lphabet\n07\n\n123\n\n.25\ne6\nnf\ninf\nan\ntrue\nfalse\n0\ntrue\nfalse\n0\n\n007 two\n[007 [Blue]] tail\ntrue\n0\n0.333333 ignored\n007 Blue [gold]\n[007 [Blue [gold]]]\ntrue\nfalse\n9\n9\ntrue\n2\nvisited\n[two]\n1\nreplace\n[007 [Blue gold]] [later]\nchanged\n[007 [Blue]] tail\ndrop [007 [Blue]] tail\n007 [Blue [gold]] []\n[Blue [gold]] []\n007\n9\n07\n007 [Blue [gold]] []\n",
+        "diagnostics": []
+      },
+      {
+        "status": 0,
+        "text": "lphabet\n07\n\n123\n\n.25\ne6\nnf\ninf\nan\ntrue\nfalse\n0\ntrue\nfalse\n0\n\n007 two\n[007 [Blue]] tail\ntrue\n0\n0.333333 ignored\n007 Blue [gold]\n[007 [Blue [gold]]]\ntrue\nfalse\n9\n9\ntrue\n2\nvisited\n[two]\n1\nreplace\n[007 [Blue gold]] [later]\nchanged\n[007 [Blue]] tail\ndrop [007 [Blue]] tail\n007 [Blue [gold]] []\n[Blue [gold]] []\n007\n9\n07\n007 [Blue [gold]] []\n",
+        "diagnostics": []
+      }
+    ],
+    "startup-sort": [
+      {
+        "status": 0,
+        "text": "buryall\nb\na b c\n0 A a\na b z\nA a a b\n007 01 1 2\n007 7 7 70\nblue green red\n10 2 2 Apple Zebra apple\n+0 -0 0 000 007 01 07 1 1.0 10 1e1 7\nA A Z a z z\na b\n\nsame same same same\n0 000 007 07 1 7\nA ALPHA B Beta alpha b beta\n 0 a\n0 007 07 7 A Z a z\nz 007 Z 07 a 7\n0 A\n0 007 07 7 A Z a z\n0 007 007 07 A Z a\n7\n007\n",
+        "diagnostics": []
+      },
+      {
+        "status": 0,
+        "text": "buryall\nb\na b c\n0 A a\na b z\nA a a b\n007 01 1 2\n007 7 7 70\nblue green red\n10 2 2 Apple Zebra apple\n+0 -0 0 000 007 01 07 1 1.0 10 1e1 7\nA A Z a z z\na b\n\nsame same same same\n0 000 007 07 1 7\nA ALPHA B Beta alpha b beta\n 0 a\n0 007 07 7 A Z a z\nz 007 Z 07 a 7\n0 A\n0 007 07 7 A Z a z\n0 007 007 07 A Z a\n7\n007\n",
+        "diagnostics": []
+      }
+    ],
+    "butfirst-bytes": [
+      {
+        "status": 0,
+        "text": "later\nxÿ\nxÿ\n",
+        "diagnostics": []
+      },
+      {
+        "status": 0,
+        "text": "later\nxÿ\nxÿ\n",
+        "diagnostics": []
+      }
+    ]
+  },
+  "butfirstByteWorker": {
+    "status": 0,
+    "text": "later\nxÿ\nxÿ\n"
+  },
+  "startupFirst": "A\n0\n7\n-\n0\n0\n1\ni\n-\nn\n007\n007 [Blue]\ntrue\n0\n007\n0\n0.333333\n007\nkept [Blue [gold]]\nfalse\nfalse\ntrue\n2\nvisited\none\n1\nreplace\n007 [Blue gold]\nchanged\n007 [Blue [gold]]\n007\n9\n0\ntrue\n",
+  "firstCompiler": "wasm",
+  "firstNativeSHA256": "dc6f4ffc54a90c194ddbb718ed6ff9a0ec8f71042376ccc87a9a334cb18f02e1",
+  "sameModuleFirstReplays": 2,
+  "whileNativeSHA256": "703d29aea98689eeb0793045b25b819f740ebccdb0c9e2821fd7ecc7f9746c8b",
+  "sine": {
+    "angles": 226,
+    "events": 453,
+    "maximumDelta": 2.9802322387695312e-8,
+    "tolerance": 5.960464477539063e-8,
+    "nativeTraceSHA256": "f9b1242ed7f08136121d52acdfb7dc1daf617365fb4eb815ef3abcbd34686f5a"
+  },
+  "random": "-234 89\n-165 -45\n422\n73\n854\n488\n306\n736\n809\n790\n",
+  "randomHost": [
+    {
+      "status": 0,
+      "text": "7\n926\n",
+      "draws": 1,
+      "diagnostics": []
+    },
+    {
+      "status": 0,
+      "text": "6\n926\n",
+      "draws": 1,
+      "diagnostics": []
+    },
+    {
+      "status": 0,
+      "text": "5\n926\n",
+      "draws": 1,
+      "diagnostics": []
+    }
+  ],
+  "randomWorker": {
+    "status": 0,
+    "text": "7\n926\n",
+    "draws": 1,
+    "diagnostics": []
+  },
+  "randomHostFailures": [
+    {
+      "status": 1,
+      "text": "",
+      "draws": 0,
+      "diagnostics": [
+        {
+          "file": "random-host.lgo",
+          "line": 1,
+          "column": 7,
+          "message": "Random host unavailable"
+        }
+      ]
+    },
+    {
+      "status": 1,
+      "text": "",
+      "draws": 1,
+      "diagnostics": [
+        {
+          "file": "random-host.lgo",
+          "line": 1,
+          "column": 7,
+          "message": "Random host rejected draw"
+        }
+      ]
+    },
+    {
+      "status": 1,
+      "text": "",
+      "draws": 1,
+      "diagnostics": [
+        {
+          "file": "random-host.lgo",
+          "line": 1,
+          "column": 7,
+          "message": "Random host rejected draw"
+        }
+      ]
+    }
+  ],
+  "drawings": {
+    "wrap-viewport": {
+      "events": 34,
+      "strokes": 5,
+      "penUpMoves": 12,
+      "maximumDelta": 0,
+      "tolerance": 0.0001,
+      "nativeTraceSHA256": "e7352660f7f8f53bff6f702740072fab5c425b3549c7b906bd79d9f3e97ff3f8"
+    },
+    "stars": {
+      "events": 857,
+      "strokes": 250,
+      "penUpMoves": 50,
+      "maximumDelta": 0,
+      "tolerance": 0.0001,
+      "nativeTraceSHA256": "5859fccf6ab10da2196c341713e4405be30b28f9bbb2e5da27fccb254ab09686"
+    },
+    "startup-drawing": {
+      "events": 687,
+      "strokes": 145,
+      "penUpMoves": 39,
+      "maximumDelta": 5.960464477539063e-8,
+      "tolerance": 0.0002,
+      "geometryDelta": 0.00004614889621734619,
+      "headingTolerance": 0.001,
+      "nativeTraceSHA256": "9f75f51a602d9d45426fbdf4a70c9ed80a4cd5f63bfe292304ae57d508a78d5e"
+    }
+  },
+  "wrapLifecycle": {
+    "workerInvalid": {
+      "status": 1,
+      "events": [
+        "wrap"
+      ],
+      "diagnostics": [
+        {
+          "file": "wrap-probe.lgo",
+          "line": 2,
+          "column": 13,
+          "message": "WRAP movement requires a turtle viewport"
+        }
+      ]
+    },
+    "missing": {
+      "status": 1,
+      "events": [
+        "wrap"
+      ],
+      "diagnostics": [
+        {
+          "file": "wrap-probe.lgo",
+          "line": 2,
+          "column": 13,
+          "message": "WRAP movement requires a turtle viewport"
+        }
+      ]
+    },
+    "invalid": {
+      "status": 1,
+      "events": [
+        "wrap"
+      ],
+      "diagnostics": [
+        {
+          "file": "wrap-probe.lgo",
+          "line": 2,
+          "column": 13,
+          "message": "WRAP movement requires a turtle viewport"
+        }
+      ]
+    },
+    "rejected": {
+      "status": 1,
+      "events": [
+        "wrap",
+        "line"
+      ],
+      "diagnostics": [
+        {
+          "file": "wrap-probe.lgo",
+          "line": 2,
+          "column": 13,
+          "message": "Turtle host rejected event"
+        }
+      ]
+    },
+    "cancelled": {
+      "status": 2,
+      "events": [
+        "wrap"
+      ],
+      "diagnostics": [
+        {
+          "file": "wrap-probe.lgo",
+          "line": 2,
+          "column": 3,
+          "message": "Stopped!"
+        }
+      ]
+    },
+    "fresh": {
+      "status": 0,
+      "events": [
+        "wrap",
+        "line",
+        "pose",
+        "line",
+        "pose"
+      ],
+      "diagnostics": []
+    }
+  },
+  "wrapCompiler": "wasm",
+  "sameModuleWrapReplays": 2,
+  "sameModuleStarsReplays": 2,
+  "paletteEvents": [
+    {
+      "kind": "clear",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "fullscreen",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "background",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 248
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 248
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 2,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 248
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 2,
+      "x2": 0,
+      "y2": 2,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 248
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 2,
+      "x2": 0,
+      "y2": 2,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 248
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 2,
+      "x2": 0,
+      "y2": 4,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 248
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 4,
+      "x2": 0,
+      "y2": 4,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 248
+    },
+    {
+      "kind": "background",
+      "x1": 0,
+      "y1": 4,
+      "x2": 0,
+      "y2": 4,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 4,
+      "x2": 0,
+      "y2": 4,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 4,
+      "x2": 0,
+      "y2": 6,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 6,
+      "x2": 0,
+      "y2": 6,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 6,
+      "x2": 0,
+      "y2": 6,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 6,
+      "x2": 0,
+      "y2": 8,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 8,
+      "x2": 0,
+      "y2": 8,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 0,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 8,
+      "x2": 0,
+      "y2": 8,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 250
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 8,
+      "x2": 0,
+      "y2": 10,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 10,
+      "x2": 0,
+      "y2": 10,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 255,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 10,
+      "x2": 0,
+      "y2": 10,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "clear",
+      "x1": 0,
+      "y1": 10,
+      "x2": 0,
+      "y2": 10,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "line",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 1,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 1,
+      "x2": 0,
+      "y2": 1,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 250
+    }
+  ],
+  "setposEvents": [
+    {
+      "kind": "clear",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "pose",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "fullscreen",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "window",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 255
+    },
+    {
+      "kind": "background",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 254,
+      "bg_colour": 0
+    },
+    {
+      "kind": "pen",
+      "x1": 0,
+      "y1": 0,
+      "x2": 0,
+      "y2": 0,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "pose",
+      "x1": -12.5,
+      "y1": 9.25,
+      "x2": -12.5,
+      "y2": 9.25,
+      "heading": 0,
+      "pen_down": false,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "line",
+      "x1": -12.5,
+      "y1": 9.25,
+      "x2": 4.5,
+      "y2": -6.75,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "pose",
+      "x1": 4.5,
+      "y1": -6.75,
+      "x2": 4.5,
+      "y2": -6.75,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "line",
+      "x1": 4.5,
+      "y1": -6.75,
+      "x2": 8,
+      "y2": 2,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "pose",
+      "x1": 8,
+      "y1": 2,
+      "x2": 8,
+      "y2": 2,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "pose",
+      "x1": 7,
+      "y1": -2.5,
+      "x2": 7,
+      "y2": -2.5,
+      "heading": 0,
+      "pen_down": false,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "line",
+      "x1": 7,
+      "y1": -2.5,
+      "x2": 10.25,
+      "y2": 3.5,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    },
+    {
+      "kind": "pose",
+      "x1": 10.25,
+      "y1": 3.5,
+      "x2": 10.25,
+      "y2": 3.5,
+      "heading": 0,
+      "pen_down": true,
+      "visible": true,
+      "pen_colour": 249,
+      "bg_colour": 0
+    }
+  ],
+  "languageFailures": {
+    "int": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "int-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "InT doesn't like [blue] as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "abs": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "abs-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "AbS doesn't like [blue] as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "sin": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "sin-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "SiN doesn't like [blue] as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "remainder": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "remainder-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "ReMaInDeR doesn't like [blue] as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "remainder-zero": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "remainder-zero-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "Can't divide by zero in probe"
+        }
+      ],
+      "events": []
+    },
+    "before": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "before-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "BeFoRe? doesn't like [blue] as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "before-right": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "before-right-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "BeFoReP doesn't like [gold] as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "first-list": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "first-list-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "Too few items in [] in probe"
+        }
+      ],
+      "events": []
+    },
+    "first-word": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "first-word-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "Too few items in  in probe"
+        }
+      ],
+      "events": []
+    },
+    "reverse": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "reverse-failure.lgo",
+          "line": 3,
+          "column": 9,
+          "message": "ReVeRsE doesn't like  as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "fput": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "fput-failure.lgo",
+          "line": 3,
+          "column": 9,
+          "message": "FpUt doesn't like 42 as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "fput-element": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "fput-element-failure.lgo",
+          "line": 3,
+          "column": 9,
+          "message": "FpUt doesn't like  as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "butfirst-list": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "butfirst-list-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "BuTfIrSt doesn't like [] as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "butfirst-word": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "butfirst-word-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "bF doesn't like  as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "butfirst-unset": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "butfirst-unset-failure.lgo",
+          "line": 3,
+          "column": 9,
+          "message": "bF doesn't like  as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "startup-arc": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "startup-arc-failure.lgo",
+          "line": 6,
+          "column": 31,
+          "message": "abs doesn't like [bad] as input in arc.walk"
+        }
+      ],
+      "events": []
+    },
+    "while": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "while-failure.lgo",
+          "line": 2,
+          "column": 3,
+          "message": "while is not true or false in probe"
+        }
+      ],
+      "events": []
+    },
+    "while-no-output": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "while-no-output-failure.lgo",
+          "line": 5,
+          "column": 3,
+          "message": "while is not true or false in probe"
+        }
+      ],
+      "events": []
+    },
+    "while-nested-no-output": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "while-nested-no-output-failure.lgo",
+          "line": 5,
+          "column": 14,
+          "message": "empty didn't output in probe"
+        }
+      ],
+      "events": []
+    },
+    "random": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "random-failure.lgo",
+          "line": 2,
+          "column": 9,
+          "message": "RaNdOm doesn't like 0.5 as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "rerandom": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "rerandom-failure.lgo",
+          "line": 2,
+          "column": 4,
+          "message": "ReRaNdOm doesn't like blue as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "background": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "background-failure.lgo",
+          "line": 2,
+          "column": 3,
+          "message": "SeTbG doesn't like 255 as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "pen": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "pen-failure.lgo",
+          "line": 2,
+          "column": 3,
+          "message": "SeTpC doesn't like 65536 as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "setpos": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "setpos-failure.lgo",
+          "line": 2,
+          "column": 3,
+          "message": "SeTpOs doesn't like [blue 2] as input in probe"
+        }
+      ],
+      "events": []
+    },
+    "setpos-short": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "setpos-short-failure.lgo",
+          "line": 2,
+          "column": 3,
+          "message": "Too few items in [1] in probe"
+        }
+      ],
+      "events": []
+    },
+    "setpos-bounds": {
+      "status": 1,
+      "text": "",
+      "diagnostics": [
+        {
+          "file": "setpos-bounds-failure.lgo",
+          "line": 2,
+          "column": 3,
+          "message": "Turtle out of bounds in probe"
+        }
+      ],
+      "events": []
+    }
+  },
+  "console": "5\n90\n0\n-1\n120\n9\n3\ndone\n",
+  "diagnostic": {
+    "file": "failure.lgo",
+    "line": 2,
+    "column": 9,
+    "message": "Can't divide by zero"
+  },
+  "turtleEvents": 26,
+  "segments": 7,
+  "stopped": "AbortError",
+  "staleDeliveries": 3,
+  "sameModuleDrawingReplays": 2,
+  "sameModulePaletteReplays": 2,
+  "sameModuleSetposReplays": 2,
+  "sameModuleRandomReplays": 2,
+  "sameModuleWhileReplays": 2,
+  "retiredWhileDeliveries": 3
+}

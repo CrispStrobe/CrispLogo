@@ -1,0 +1,352 @@
+{
+  "observed_at_utc": "2026-12-14T10:30:08.988687+00:00",
+  "head": "e84cfffcc8bee771185268044e9db4dbe63d7f97",
+  "tested_local_commit": "1da1ba1ee613f0601ed4ce280f9b6dbbf2c6b2ca",
+  "tree": "37aba34a579cfa7e6ca0593e7176b564b3cd586e",
+  "same_tree_verified": true,
+  "scope": "PR #113 executions only; queued or missing cells are gaps, not passing results",
+  "pins": {
+    "ack_revision": "9314c7160650612a94a2ef047fa7de18faf96174",
+    "crispllvm_version": "0.6.1",
+    "crispllvm_archive_sha256": "67b42b0f7b1151ef65936c572721d9c8b9358fe3ef4592053cbe106125a03966",
+    "crispllvm_manifest_sha256": "3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55"
+  },
+  "qualification_shape": {
+    "crispllvm_outcomes": 51,
+    "native_wasi_comparisons": 50,
+    "compile_refusals": 1,
+    "new_shared_fixtures": 3,
+    "row_boundaries": 12,
+    "ack_em22_cases": 6,
+    "ack_em44_cases": 2,
+    "ack_i386_cases": 2,
+    "desktop_hosts": 6,
+    "desktop_programs_per_build": 4,
+    "desktop_application_observations_per_build": 9
+  },
+  "source_sha256": {
+    ".github/workflows/toolchain-compatibility.yml": "ee5939324bc705e40f25686ff69f61b857800aba9d71581486f1608d909cc245",
+    ".github/workflows/compiler-desktop.yml": "5db1550737dbf7c65fe59bff282ffe46e759a46d5a4b0137c28333b04fc486f4",
+    "scripts/qualify_crispllvm.mjs": "aed01c74fa5c55d1d66f2f012d9e0592390baf99fb6bc5b74fcda6ea8e712e60",
+    "scripts/qualify_compact_ack.py": "b94478d5c22f9dc6b05637bbd30f0e734c8cea9f6e624156f390ea52ddd4f8eb",
+    "scripts/qualify_compact_em22.py": "cef78585371d459ce23fb2aeaae95ae36286df83d743923b69a578a4ed662fbf",
+    "scripts/qualify_desktop_applications.py": "cfda133e926c19cf062781ad5d606566aa46b09d5e7000f7079a20d6025b9545",
+    "scripts/qualify_desktop_driver.py": "26288a8e2b2b0b1f8e0a401b8baa000c62c29e80599c5ea801c9fcc97e61a86c",
+    "tests/fixtures/compiler/pfs-rows-boundaries.json": "1dbbc426fbbad8e28cb29b3c072b24e35d0b2c830c6883f441da870a6adf2181"
+  },
+  "workflows": {
+    "toolchains": {
+      "id": 49263598653,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49263598653",
+      "status": "completed",
+      "conclusion": "success",
+      "metadata_files": {
+        "run": "toolchains/github-run-snapshot-04.json",
+        "jobs": "toolchains/github-jobs-snapshot-04.json",
+        "artifacts": "toolchains/github-artifacts-snapshot-04.json"
+      },
+      "jobs": [
+        {
+          "id": 151563532920,
+          "name": "C99 on released CrispLLVM with input and callbacks",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000592060",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 151563533924,
+          "name": "Compact C89 on ACK EM22, EM44 and i386",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000592061",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "id": 49263598598,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49263598598",
+      "status": "queued",
+      "conclusion": null,
+      "metadata_files": {
+        "run": "desktop/github-run-snapshot-04.json",
+        "jobs": "desktop/github-jobs-snapshot-04.json",
+        "artifacts": "desktop/github-artifacts-snapshot-04.json"
+      },
+      "jobs": [
+        {
+          "id": 151563533595,
+          "name": "Prepare and execute C99 on Linux x86-64",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000592040",
+          "labels": [
+            "ubuntu-24.04"
+          ]
+        },
+        {
+          "id": 151564850491,
+          "name": "Execute transferred C99 and native logoc on Linux ARM64",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000592064",
+          "labels": [
+            "ubuntu-24.04-arm"
+          ]
+        },
+        {
+          "id": 151564850572,
+          "name": "Execute transferred C99 and native logoc on Windows x64",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000592065",
+          "labels": [
+            "windows-2022"
+          ]
+        },
+        {
+          "id": 151564850594,
+          "name": "Execute transferred C99 and native logoc on Windows ARM64",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000592054",
+          "labels": [
+            "windows-11-arm"
+          ]
+        },
+        {
+          "id": 151564850607,
+          "name": "Execute transferred C99 and native logoc on Apple Silicon",
+          "status": "queued",
+          "conclusion": null,
+          "runner_name": "",
+          "labels": [
+            "macos-15"
+          ]
+        },
+        {
+          "id": 151564850724,
+          "name": "Execute transferred C99 and native logoc on Intel macOS",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_name": "GitHub Actions 1000592047",
+          "labels": [
+            "macos-15-intel"
+          ]
+        }
+      ]
+    }
+  },
+  "pending_jobs": [
+    {
+      "group": "desktop",
+      "id": 151564850607,
+      "name": "Execute transferred C99 and native logoc on Apple Silicon",
+      "status": "queued",
+      "conclusion": null,
+      "runner_name": "",
+      "labels": [
+        "macos-15"
+      ]
+    }
+  ],
+  "unsuccessful_jobs": [],
+  "artifacts": {
+    "desktop": [
+      {
+        "id": 16738672670,
+        "name": "desktop-generated-c99",
+        "bytes": 49048,
+        "sha256": "712192eeffca058e186763b5246cf25d11f69939ebb7ac2a9730e7528e268d61"
+      },
+      {
+        "id": 16739541359,
+        "name": "desktop-linux-receipts",
+        "bytes": 4089,
+        "sha256": "0c5e0913358ab9c5cd38de049d22759921b589d0541a14062e4e6d2b6459a4c0"
+      },
+      {
+        "id": 16739247046,
+        "name": "desktop-macos-x86_64-receipts",
+        "bytes": 7261,
+        "sha256": "8f1861331ba7c170a9cc412709ee433f00f262d315b76ee0ef9155d104bf988d"
+      },
+      {
+        "id": 16740140546,
+        "name": "desktop-windows-arm64-receipts",
+        "bytes": 9633,
+        "sha256": "d4b93df7fdc5ba580d17d9e093d1a66a699f26035fbf3e8616e0ecc4e99e8e9e"
+      },
+      {
+        "id": 16740042490,
+        "name": "desktop-windows-x64-receipts",
+        "bytes": 9675,
+        "sha256": "474eef28469f4402f355e4458ae99040d302e546d5aa8edcef33f25d548e5536"
+      },
+      {
+        "id": 16740042437,
+        "name": "desktop-linux-arm64-receipts",
+        "bytes": 7164,
+        "sha256": "94937d2530379eda3b7c9e017fc330cc9140007dc1251c9b22da0dc3bc28df2e"
+      }
+    ],
+    "toolchains": [
+      {
+        "id": 16740125974,
+        "name": "crisplogo-crispllvm-a68a5abbcbf09682fa00ae07c6ee997ec3060c00",
+        "bytes": 12413,
+        "sha256": "e01aad4420e880200aedcae39b1f0f44daa6c73b670ca40ba9afb6bb37158ee9"
+      },
+      {
+        "id": 16740800055,
+        "name": "crisplogo-ack-a68a5abbcbf09682fa00ae07c6ee997ec3060c00",
+        "bytes": 4693,
+        "sha256": "902030edbfb1e7477b5f93dfd04c0a6404225b4a8ff93a5f563f25257aaf2bd6"
+      }
+    ]
+  },
+  "desktop": {
+    "hosts": {
+      "linux-arm64": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "application_observations": 18,
+        "driver_observations": 7,
+        "abi_binaries": 9,
+        "compiler_sha256": "df9da1cea92d0d308811ffd69ff44c6a0df1250bbadfeec13360151accf19f74",
+        "binary_architectures": [
+          "aarch64"
+        ]
+      },
+      "linux-x86_64": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "application_observations": 9,
+        "driver_observations": 7,
+        "abi_binaries": 5,
+        "compiler_sha256": "aaff78fd9e25afa64fd7b99fb2f86aeda657bc22963e15d2c6520b37066956e1",
+        "binary_architectures": [
+          "x86_64"
+        ]
+      },
+      "macos-x86_64": {
+        "system": "Darwin",
+        "machine": "x86_64",
+        "application_observations": 18,
+        "driver_observations": 7,
+        "abi_binaries": 9,
+        "compiler_sha256": "4d1c71c47faed07a1e6ce3072c50d5685599dac2ede4c7d88c15721f310c4baf",
+        "binary_architectures": [
+          "x86_64"
+        ]
+      },
+      "windows-arm64": {
+        "system": "Windows",
+        "machine": "ARM64",
+        "application_observations": 18,
+        "driver_observations": 8,
+        "abi_binaries": 9,
+        "compiler_sha256": "4b197c7588b01c6f923f1e28d0106a17f7ed76d0858b70c0b79943842629c72b",
+        "binary_architectures": [
+          "ARM64"
+        ]
+      },
+      "windows-x64": {
+        "system": "Windows",
+        "machine": "AMD64",
+        "application_observations": 18,
+        "driver_observations": 8,
+        "abi_binaries": 9,
+        "compiler_sha256": "23ae24355b1b091f939aa67587ad531cdf0ab85255928ccfcf92724dbcbc31ff",
+        "binary_architectures": [
+          "AMD64"
+        ]
+      }
+    },
+    "application_observations": 81,
+    "driver_observations": 37,
+    "abi_binaries": 41,
+    "scope": "Existing hello, squares, runtime-error, and parcel corpus; new UTF-8/row fixtures run in other qualification routes",
+    "missing_hosts": [
+      "macos-arm64"
+    ]
+  },
+  "crispllvm": {
+    "schema": "crisplogo-crispllvm-qualification/1",
+    "environment": "Node/WASI; generated C99 applications",
+    "package": "0.6.1",
+    "adapter": "0.8.0",
+    "manifestSha256": "3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55",
+    "packageSourceRevision": "3092ee5f34b8a6a2df91f9eff43df1aa3d7ce6c3",
+    "logocSha256": "b68c2317cfe3ce87bc09aed3ce9991fe7b2fedaa20e7d7b4b2d86b094207875c",
+    "sourceRevision": "a68a5abbcbf09682fa00ae07c6ee997ec3060c00",
+    "qualificationSha256": "aed01c74fa5c55d1d66f2f012d9e0592390baf99fb6bc5b74fcda6ea8e712e60",
+    "nativeCompiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "node": "v22.12.0",
+    "nodeOptions": [],
+    "host": {
+      "platform": "linux",
+      "arch": "x64"
+    },
+    "pass": true,
+    "passed": 51,
+    "total": 51,
+    "native_wasi_exact_comparisons": 50,
+    "new_fixture_byte_comparisons": 3,
+    "row_boundaries_verified": 12,
+    "compile_refusals": 1
+  },
+  "ack": {
+    "source_revision": "a68a5abbcbf09682fa00ae07c6ee997ec3060c00",
+    "supplier_revision": "9314c7160650612a94a2ef047fa7de18faf96174",
+    "em22_cases": [
+      "bounds",
+      "compact-console",
+      "compact-range-failure",
+      "depth",
+      "underflow",
+      "wide-product"
+    ],
+    "em44_cases": [
+      "compact-console",
+      "compact-range-failure"
+    ],
+    "i386_cases": [
+      "compact-console",
+      "compact-range-failure"
+    ],
+    "i386_runner": "qemu-i386 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+    "mixed_model_rejection": {
+      "image_created": false,
+      "status": 2,
+      "stderr": "external-em: module declares word/pointer 4/4 but em22 requires 2/2\n"
+    },
+    "startup_control": {
+      "c_runtime": 23,
+      "runtime_omitted": {
+        "image_created": false,
+        "link_status": 1,
+        "stderr": "Unresolved references\n  Procedures:\n    _m_a_i_n\n  Data:\n"
+      }
+    },
+    "em22_abi": {
+      "CBinding": 6,
+      "CFrame": 4,
+      "CHAR_BIT": 8,
+      "CValue": 4,
+      "int": 2,
+      "long": 4,
+      "pointer": 2,
+      "size_t": 2
+    }
+  },
+  "missing_toolchain_receipts": [],
+  "verified_artifact_count": 8,
+  "collection_complete": false,
+  "result": "available receipts verified; explicit gaps remain"
+}

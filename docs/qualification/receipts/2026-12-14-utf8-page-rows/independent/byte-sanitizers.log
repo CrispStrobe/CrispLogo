@@ -1,0 +1,18 @@
+asan-ubsan-bounds-signed utf8-word PASS
+asan-ubsan-bounds-signed pfs-script PASS
+asan-ubsan-bounds-signed bare-first PASS
+asan-ubsan-bounds-signed bare-item PASS
+asan-ubsan-bounds-signed long-first PASS
+asan-ubsan-bounds-signed long-item PASS
+asan-ubsan-bounds-unsigned utf8-word PASS
+asan-ubsan-bounds-unsigned pfs-script PASS
+asan-ubsan-bounds-unsigned bare-first PASS
+asan-ubsan-bounds-unsigned bare-item PASS
+asan-ubsan-bounds-unsigned long-first PASS
+asan-ubsan-bounds-unsigned long-item PASS
+{
+  "passed": true,
+  "passed_runs": 24,
+  "expected_runs": 24,
+  "compiler_sha256": "0d39481c7bb78ecfdb6f9f470e118d9432c0088fb50995c6069143de200e596a"
+}

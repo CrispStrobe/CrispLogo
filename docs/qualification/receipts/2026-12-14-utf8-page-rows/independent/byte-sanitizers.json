@@ -1,0 +1,1599 @@
+{
+  "purpose": "Focused B130/CL11.18 byte selection and page ownership checks; not a full suite or fuzz campaign.",
+  "source_commit": "e84cfffcc8bee771185268044e9db4dbe63d7f97",
+  "source_tree": "37aba34a579cfa7e6ca0593e7176b564b3cd586e",
+  "local_commit": "1da1ba1ee613f0601ed4ce280f9b6dbbf2c6b2ca",
+  "local_tree": "37aba34a579cfa7e6ca0593e7176b564b3cd586e",
+  "compiler": "/tmp/crisplogo-03e0374778c6/build-host/logoc",
+  "compiler_sha256": "0d39481c7bb78ecfdb6f9f470e118d9432c0088fb50995c6069143de200e596a",
+  "oracle": "/tmp/crisplogo-03e0374778c6/build-host/logo",
+  "oracle_sha256": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32",
+  "cc": "/usr/bin/x86_64-linux-gnu-gcc-14",
+  "cc_version": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+  "script_sha256": "ad496fd5b575a31f55554b93a08a6b1ed87736236e9838f23f50387686990a8d",
+  "heap_limit_bytes": 4096,
+  "cases": [
+    {
+      "name": "utf8-word",
+      "source_sha256": "38785ffc5983e2dc30d7c26d488ae69125e745841d0096c86566854a55df76f6",
+      "maximum_physical_line_bytes": 84,
+      "expected_stdout_bytes": 194,
+      "expected_stdout_sha256": "dd8e4880dbf9c9db0645178e59ee305c276478737fe4819ebd455908d9b2114a",
+      "oracle": {
+        "command": [
+          "/tmp/crisplogo-03e0374778c6/build-host/logo",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/input.lgo"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word",
+        "exit_status": 0,
+        "seconds": 0.002,
+        "stdout_bytes": 194,
+        "stdout_sha256": "dd8e4880dbf9c9db0645178e59ee305c276478737fe4819ebd455908d9b2114a",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/interpreter.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/interpreter.stderr.bin"
+      },
+      "oracle_matches_expected": true,
+      "logoc": {
+        "command": [
+          "/tmp/crisplogo-03e0374778c6/build-host/logoc",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/input.lgo",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/generated.c"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word",
+        "exit_status": 0,
+        "seconds": 0.001,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/logoc.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/logoc.stderr.bin"
+      },
+      "generated_sha256": "c2ff37dab5ee81169110cb18164cde4ac19396ee0ed9b60d0f3d239844e77ff8",
+      "defines_readword": false,
+      "defines_bounded_heap": true
+    },
+    {
+      "name": "pfs-script",
+      "source_sha256": "3f2eeb0bfd46db826b2e08a8d6b40470aee6792ebcb881fa8601feff2b4e8e83",
+      "maximum_physical_line_bytes": 252,
+      "expected_stdout_bytes": 1160,
+      "expected_stdout_sha256": "6df928982dd1e6248dae11865e27e7ba2c9d478e168971a656958ebd57a2735a",
+      "oracle": {
+        "command": [
+          "/tmp/crisplogo-03e0374778c6/build-host/logo",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/input.lgo"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script",
+        "exit_status": 0,
+        "seconds": 0.002,
+        "stdout_bytes": 1160,
+        "stdout_sha256": "6df928982dd1e6248dae11865e27e7ba2c9d478e168971a656958ebd57a2735a",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/interpreter.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/interpreter.stderr.bin"
+      },
+      "oracle_matches_expected": true,
+      "logoc": {
+        "command": [
+          "/tmp/crisplogo-03e0374778c6/build-host/logoc",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/input.lgo",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/generated.c"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script",
+        "exit_status": 0,
+        "seconds": 0.001,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/logoc.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/logoc.stderr.bin"
+      },
+      "generated_sha256": "852ea99cfcdfedefe889e9dbc56034c9d0f772e393c8eed81745106340304c2e",
+      "defines_readword": false,
+      "defines_bounded_heap": true
+    },
+    {
+      "name": "bare-first",
+      "source_sha256": "8129771213b6f63f3587d6d63ce3d250f186a13575576e7665d014e4884e2d6b",
+      "maximum_physical_line_bytes": 17,
+      "expected_stdout_bytes": 2,
+      "expected_stdout_sha256": "f10786134e99f65ded2ff0730385c8b27aca0fa4c58db499d8e5a23382462ed4",
+      "oracle": {
+        "command": [
+          "/tmp/crisplogo-03e0374778c6/build-host/logo",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/input.lgo"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first",
+        "exit_status": 0,
+        "seconds": 0.002,
+        "stdout_bytes": 2,
+        "stdout_sha256": "f10786134e99f65ded2ff0730385c8b27aca0fa4c58db499d8e5a23382462ed4",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/interpreter.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/interpreter.stderr.bin"
+      },
+      "oracle_matches_expected": true,
+      "logoc": {
+        "command": [
+          "/tmp/crisplogo-03e0374778c6/build-host/logoc",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/input.lgo",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/generated.c"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first",
+        "exit_status": 0,
+        "seconds": 0.001,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/logoc.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/logoc.stderr.bin"
+      },
+      "generated_sha256": "48247230ad9b08d37de77b9ea67027444dd80bf3b45f5d1e769c878adb2eb348",
+      "defines_readword": false,
+      "defines_bounded_heap": true
+    },
+    {
+      "name": "bare-item",
+      "source_sha256": "072e13d83732319593fc43f8035a9993adf67b61edda0ec4f5397b62c89ba9cd",
+      "maximum_physical_line_bytes": 18,
+      "expected_stdout_bytes": 2,
+      "expected_stdout_sha256": "42ffe4cb4547fcbf4739b4a2dde92b86cbf2e6bfab1caa16599b4e133e5e305b",
+      "oracle": {
+        "command": [
+          "/tmp/crisplogo-03e0374778c6/build-host/logo",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/input.lgo"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item",
+        "exit_status": 0,
+        "seconds": 0.002,
+        "stdout_bytes": 2,
+        "stdout_sha256": "42ffe4cb4547fcbf4739b4a2dde92b86cbf2e6bfab1caa16599b4e133e5e305b",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/interpreter.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/interpreter.stderr.bin"
+      },
+      "oracle_matches_expected": true,
+      "logoc": {
+        "command": [
+          "/tmp/crisplogo-03e0374778c6/build-host/logoc",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/input.lgo",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/generated.c"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item",
+        "exit_status": 0,
+        "seconds": 0.003,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/logoc.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/logoc.stderr.bin"
+      },
+      "generated_sha256": "103f29a5cdd2883cec7a25c845c41cfc696e8ee25f9853ceb135720c14a53bc8",
+      "defines_readword": false,
+      "defines_bounded_heap": true
+    },
+    {
+      "name": "long-first",
+      "source_sha256": "f431e0ce64c7967dbed7045ddfba3ab194dd445c1d0dd0a1ab3ad9c26a20f2dd",
+      "maximum_physical_line_bytes": 255,
+      "expected_stdout_bytes": 2,
+      "expected_stdout_sha256": "f10786134e99f65ded2ff0730385c8b27aca0fa4c58db499d8e5a23382462ed4",
+      "oracle": {
+        "command": [
+          "/tmp/crisplogo-03e0374778c6/build-host/logo",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/input.lgo"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first",
+        "exit_status": 0,
+        "seconds": 0.001,
+        "stdout_bytes": 2,
+        "stdout_sha256": "f10786134e99f65ded2ff0730385c8b27aca0fa4c58db499d8e5a23382462ed4",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/interpreter.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/interpreter.stderr.bin"
+      },
+      "oracle_matches_expected": true,
+      "logoc": {
+        "command": [
+          "/tmp/crisplogo-03e0374778c6/build-host/logoc",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/input.lgo",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/generated.c"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first",
+        "exit_status": 0,
+        "seconds": 0.001,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/logoc.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/logoc.stderr.bin"
+      },
+      "generated_sha256": "bc34615d91f9318cd649ec98123f03138b704bc686187d766cf24527b3941c50",
+      "defines_readword": false,
+      "defines_bounded_heap": true
+    },
+    {
+      "name": "long-item",
+      "source_sha256": "48913656c7aca5b5c4323d7465930843a7685c01604b963a94cd12e83cb47f40",
+      "maximum_physical_line_bytes": 251,
+      "expected_stdout_bytes": 2,
+      "expected_stdout_sha256": "94ce19e2f2f6acdb9b1226b1259c511ab0168f1585e6bd618a3274981b9b5853",
+      "oracle": {
+        "command": [
+          "/tmp/crisplogo-03e0374778c6/build-host/logo",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/input.lgo"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item",
+        "exit_status": 0,
+        "seconds": 0.002,
+        "stdout_bytes": 2,
+        "stdout_sha256": "94ce19e2f2f6acdb9b1226b1259c511ab0168f1585e6bd618a3274981b9b5853",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/interpreter.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/interpreter.stderr.bin"
+      },
+      "oracle_matches_expected": true,
+      "logoc": {
+        "command": [
+          "/tmp/crisplogo-03e0374778c6/build-host/logoc",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/input.lgo",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/generated.c"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item",
+        "exit_status": 0,
+        "seconds": 0.001,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/logoc.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/logoc.stderr.bin"
+      },
+      "generated_sha256": "a04a8f04b3aa596b07cc85373d23ef948a21858f5fcd3dc73fa7362e552f4d3e",
+      "defines_readword": false,
+      "defines_bounded_heap": true
+    }
+  ],
+  "configurations": [
+    {
+      "name": "ubsan-bounds-signed",
+      "flags": [
+        "-std=c99",
+        "-pedantic-errors",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O1",
+        "-g1",
+        "-DLOGO_LIST_HEAP_BYTES=4096",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=undefined,bounds",
+        "-fsigned-char"
+      ],
+      "environment": {
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1:abort_on_error=1"
+      }
+    },
+    {
+      "name": "ubsan-bounds-unsigned",
+      "flags": [
+        "-std=c99",
+        "-pedantic-errors",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O1",
+        "-g1",
+        "-DLOGO_LIST_HEAP_BYTES=4096",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=undefined,bounds",
+        "-funsigned-char"
+      ],
+      "environment": {
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1:abort_on_error=1"
+      }
+    },
+    {
+      "name": "asan-ubsan-bounds-signed",
+      "flags": [
+        "-std=c99",
+        "-pedantic-errors",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O1",
+        "-g1",
+        "-DLOGO_LIST_HEAP_BYTES=4096",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined,bounds",
+        "-fsigned-char"
+      ],
+      "environment": {
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1:abort_on_error=1"
+      }
+    },
+    {
+      "name": "asan-ubsan-bounds-unsigned",
+      "flags": [
+        "-std=c99",
+        "-pedantic-errors",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O1",
+        "-g1",
+        "-DLOGO_LIST_HEAP_BYTES=4096",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined,bounds",
+        "-funsigned-char"
+      ],
+      "environment": {
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1:abort_on_error=1"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "case": "utf8-word",
+      "configuration": "ubsan-bounds-signed",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=undefined,bounds",
+          "-fsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/ubsan-bounds-signed"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word",
+        "exit_status": 0,
+        "seconds": 0.717,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/ubsan-bounds-signed-build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/ubsan-bounds-signed-build.stderr.bin"
+      },
+      "executable_sha256": "d9bfdcec5c3e47631f2158eacd8a0928f479061f629a28d1eba6170e6b1efe56",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/ubsan-bounds-signed"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word",
+        "exit_status": 0,
+        "seconds": 0.002,
+        "stdout_bytes": 194,
+        "stdout_sha256": "dd8e4880dbf9c9db0645178e59ee305c276478737fe4819ebd455908d9b2114a",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/ubsan-bounds-signed-run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/ubsan-bounds-signed-run.stderr.bin"
+      },
+      "matches_exact_stdout": true,
+      "passed": true
+    },
+    {
+      "case": "pfs-script",
+      "configuration": "ubsan-bounds-signed",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=undefined,bounds",
+          "-fsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/ubsan-bounds-signed"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script",
+        "exit_status": 0,
+        "seconds": 0.648,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/ubsan-bounds-signed-build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/ubsan-bounds-signed-build.stderr.bin"
+      },
+      "executable_sha256": "dd9d9638aa857975ca0858b3c601bb4777a9e589518406e9b601b0973189dc0f",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/ubsan-bounds-signed"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script",
+        "exit_status": 0,
+        "seconds": 0.002,
+        "stdout_bytes": 1160,
+        "stdout_sha256": "6df928982dd1e6248dae11865e27e7ba2c9d478e168971a656958ebd57a2735a",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/ubsan-bounds-signed-run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/ubsan-bounds-signed-run.stderr.bin"
+      },
+      "matches_exact_stdout": true,
+      "passed": true
+    },
+    {
+      "case": "bare-first",
+      "configuration": "ubsan-bounds-signed",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=undefined,bounds",
+          "-fsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/ubsan-bounds-signed"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first",
+        "exit_status": 0,
+        "seconds": 0.299,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/ubsan-bounds-signed-build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/ubsan-bounds-signed-build.stderr.bin"
+      },
+      "executable_sha256": "212f40fac6a0c6187c4b7c9e50e0ec8062443c0533d0f4b28e789f4a9de8826c",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/ubsan-bounds-signed"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first",
+        "exit_status": 0,
+        "seconds": 0.002,
+        "stdout_bytes": 2,
+        "stdout_sha256": "f10786134e99f65ded2ff0730385c8b27aca0fa4c58db499d8e5a23382462ed4",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/ubsan-bounds-signed-run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/ubsan-bounds-signed-run.stderr.bin"
+      },
+      "matches_exact_stdout": true,
+      "passed": true
+    },
+    {
+      "case": "bare-item",
+      "configuration": "ubsan-bounds-signed",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=undefined,bounds",
+          "-fsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/ubsan-bounds-signed"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item",
+        "exit_status": 0,
+        "seconds": 0.268,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/ubsan-bounds-signed-build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/ubsan-bounds-signed-build.stderr.bin"
+      },
+      "executable_sha256": "f5e0323caf7a2b79f782340500276433061d7a4a20178385e5c9389f521d438e",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/ubsan-bounds-signed"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item",
+        "exit_status": 0,
+        "seconds": 0.003,
+        "stdout_bytes": 2,
+        "stdout_sha256": "42ffe4cb4547fcbf4739b4a2dde92b86cbf2e6bfab1caa16599b4e133e5e305b",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/ubsan-bounds-signed-run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/ubsan-bounds-signed-run.stderr.bin"
+      },
+      "matches_exact_stdout": true,
+      "passed": true
+    },
+    {
+      "case": "long-first",
+      "configuration": "ubsan-bounds-signed",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=undefined,bounds",
+          "-fsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/ubsan-bounds-signed"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first",
+        "exit_status": 0,
+        "seconds": 0.249,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/ubsan-bounds-signed-build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/ubsan-bounds-signed-build.stderr.bin"
+      },
+      "executable_sha256": "93c8ae2cbcce69f2730cd5052462a1b66639b57f05526e5148b3dcc1e7bb598a",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/ubsan-bounds-signed"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first",
+        "exit_status": 0,
+        "seconds": 0.003,
+        "stdout_bytes": 2,
+        "stdout_sha256": "f10786134e99f65ded2ff0730385c8b27aca0fa4c58db499d8e5a23382462ed4",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/ubsan-bounds-signed-run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/ubsan-bounds-signed-run.stderr.bin"
+      },
+      "matches_exact_stdout": true,
+      "passed": true
+    },
+    {
+      "case": "long-item",
+      "configuration": "ubsan-bounds-signed",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=undefined,bounds",
+          "-fsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/ubsan-bounds-signed"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item",
+        "exit_status": 0,
+        "seconds": 0.291,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/ubsan-bounds-signed-build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/ubsan-bounds-signed-build.stderr.bin"
+      },
+      "executable_sha256": "97c61aee7592c12f9c0d2ccf6a6d1f65ca328679c9c2c3ec47c294b0961fa91c",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/ubsan-bounds-signed"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item",
+        "exit_status": 0,
+        "seconds": 0.002,
+        "stdout_bytes": 2,
+        "stdout_sha256": "94ce19e2f2f6acdb9b1226b1259c511ab0168f1585e6bd618a3274981b9b5853",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/ubsan-bounds-signed-run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/ubsan-bounds-signed-run.stderr.bin"
+      },
+      "matches_exact_stdout": true,
+      "passed": true
+    },
+    {
+      "case": "utf8-word",
+      "configuration": "ubsan-bounds-unsigned",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=undefined,bounds",
+          "-funsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/ubsan-bounds-unsigned"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word",
+        "exit_status": 0,
+        "seconds": 0.665,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/ubsan-bounds-unsigned-build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/ubsan-bounds-unsigned-build.stderr.bin"
+      },
+      "executable_sha256": "274de72cbe71a9a36cb27ccd34f5864167e82c3792270a20711594f7a2effa4e",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/ubsan-bounds-unsigned"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word",
+        "exit_status": 0,
+        "seconds": 0.005,
+        "stdout_bytes": 194,
+        "stdout_sha256": "dd8e4880dbf9c9db0645178e59ee305c276478737fe4819ebd455908d9b2114a",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/ubsan-bounds-unsigned-run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/ubsan-bounds-unsigned-run.stderr.bin"
+      },
+      "matches_exact_stdout": true,
+      "passed": true
+    },
+    {
+      "case": "pfs-script",
+      "configuration": "ubsan-bounds-unsigned",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=undefined,bounds",
+          "-funsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/ubsan-bounds-unsigned"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script",
+        "exit_status": 0,
+        "seconds": 0.712,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/ubsan-bounds-unsigned-build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/ubsan-bounds-unsigned-build.stderr.bin"
+      },
+      "executable_sha256": "efd7dc11c19aa2465aa5952d367da6afda9056758503c9d23be80783a18df75a",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/ubsan-bounds-unsigned"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script",
+        "exit_status": 0,
+        "seconds": 0.003,
+        "stdout_bytes": 1160,
+        "stdout_sha256": "6df928982dd1e6248dae11865e27e7ba2c9d478e168971a656958ebd57a2735a",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/ubsan-bounds-unsigned-run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/ubsan-bounds-unsigned-run.stderr.bin"
+      },
+      "matches_exact_stdout": true,
+      "passed": true
+    },
+    {
+      "case": "bare-first",
+      "configuration": "ubsan-bounds-unsigned",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=undefined,bounds",
+          "-funsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/ubsan-bounds-unsigned"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first",
+        "exit_status": 0,
+        "seconds": 0.269,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/ubsan-bounds-unsigned-build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/ubsan-bounds-unsigned-build.stderr.bin"
+      },
+      "executable_sha256": "0dc76c8ea022c5cf65b26567f72912430c8cc355ba3ccd4a4e14856f692aed56",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/ubsan-bounds-unsigned"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first",
+        "exit_status": 0,
+        "seconds": 0.002,
+        "stdout_bytes": 2,
+        "stdout_sha256": "f10786134e99f65ded2ff0730385c8b27aca0fa4c58db499d8e5a23382462ed4",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/ubsan-bounds-unsigned-run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/ubsan-bounds-unsigned-run.stderr.bin"
+      },
+      "matches_exact_stdout": true,
+      "passed": true
+    },
+    {
+      "case": "bare-item",
+      "configuration": "ubsan-bounds-unsigned",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=undefined,bounds",
+          "-funsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/ubsan-bounds-unsigned"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item",
+        "exit_status": 0,
+        "seconds": 0.232,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/ubsan-bounds-unsigned-build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/ubsan-bounds-unsigned-build.stderr.bin"
+      },
+      "executable_sha256": "0cf9eeed0850ed80c18398e18f0e4dbc915ca724ab06153f075d3f03685b0dd2",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/ubsan-bounds-unsigned"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item",
+        "exit_status": 0,
+        "seconds": 0.003,
+        "stdout_bytes": 2,
+        "stdout_sha256": "42ffe4cb4547fcbf4739b4a2dde92b86cbf2e6bfab1caa16599b4e133e5e305b",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/ubsan-bounds-unsigned-run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/ubsan-bounds-unsigned-run.stderr.bin"
+      },
+      "matches_exact_stdout": true,
+      "passed": true
+    },
+    {
+      "case": "long-first",
+      "configuration": "ubsan-bounds-unsigned",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=undefined,bounds",
+          "-funsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/ubsan-bounds-unsigned"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first",
+        "exit_status": 0,
+        "seconds": 0.265,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/ubsan-bounds-unsigned-build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/ubsan-bounds-unsigned-build.stderr.bin"
+      },
+      "executable_sha256": "1f72f23e9799a8cc1c54002f392feb26e4f0726c595ea42639b4b98fad11d81b",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/ubsan-bounds-unsigned"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first",
+        "exit_status": 0,
+        "seconds": 0.003,
+        "stdout_bytes": 2,
+        "stdout_sha256": "f10786134e99f65ded2ff0730385c8b27aca0fa4c58db499d8e5a23382462ed4",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/ubsan-bounds-unsigned-run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/ubsan-bounds-unsigned-run.stderr.bin"
+      },
+      "matches_exact_stdout": true,
+      "passed": true
+    },
+    {
+      "case": "long-item",
+      "configuration": "ubsan-bounds-unsigned",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=undefined,bounds",
+          "-funsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/ubsan-bounds-unsigned"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item",
+        "exit_status": 0,
+        "seconds": 0.25,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/ubsan-bounds-unsigned-build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/ubsan-bounds-unsigned-build.stderr.bin"
+      },
+      "executable_sha256": "1cd337b8fabdca1fb7fad4c9a3fdaf6690251b4199eaf4b10af8c9be57078679",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/ubsan-bounds-unsigned"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item",
+        "exit_status": 0,
+        "seconds": 0.002,
+        "stdout_bytes": 2,
+        "stdout_sha256": "94ce19e2f2f6acdb9b1226b1259c511ab0168f1585e6bd618a3274981b9b5853",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/ubsan-bounds-unsigned-run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/ubsan-bounds-unsigned-run.stderr.bin"
+      },
+      "matches_exact_stdout": true,
+      "passed": true
+    },
+    {
+      "case": "utf8-word",
+      "configuration": "asan-ubsan-bounds-signed",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=address,undefined,bounds",
+          "-fsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-signed/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-signed",
+        "exit_status": 0,
+        "seconds": 1.296,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-signed/build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-signed/build.stderr.bin"
+      },
+      "passed": true,
+      "executable_sha256": "81b5b98daa6a662aaa7bfae8e55ffdbf9a5badeebcabd34d2c6e92b739b47126",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-signed/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-signed",
+        "exit_status": 0,
+        "seconds": 0.083,
+        "stdout_bytes": 194,
+        "stdout_sha256": "dd8e4880dbf9c9db0645178e59ee305c276478737fe4819ebd455908d9b2114a",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-signed/run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-signed/run.stderr.bin"
+      },
+      "matches_exact_stdout": true
+    },
+    {
+      "case": "pfs-script",
+      "configuration": "asan-ubsan-bounds-signed",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=address,undefined,bounds",
+          "-fsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-signed/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-signed",
+        "exit_status": 0,
+        "seconds": 1.184,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-signed/build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-signed/build.stderr.bin"
+      },
+      "passed": true,
+      "executable_sha256": "adb0311c6a5e5bc33a99b76620894636ab2fec5be5cd27fdaace824e2fb3d1c8",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-signed/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-signed",
+        "exit_status": 0,
+        "seconds": 0.008,
+        "stdout_bytes": 1160,
+        "stdout_sha256": "6df928982dd1e6248dae11865e27e7ba2c9d478e168971a656958ebd57a2735a",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-signed/run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-signed/run.stderr.bin"
+      },
+      "matches_exact_stdout": true
+    },
+    {
+      "case": "bare-first",
+      "configuration": "asan-ubsan-bounds-signed",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=address,undefined,bounds",
+          "-fsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-signed/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-signed",
+        "exit_status": 0,
+        "seconds": 0.408,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-signed/build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-signed/build.stderr.bin"
+      },
+      "passed": true,
+      "executable_sha256": "46eb346dc5785072ca973a8c5de11b7e59efca3cf6c4ed930507fef9d4ab45b5",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-signed/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-signed",
+        "exit_status": 0,
+        "seconds": 0.005,
+        "stdout_bytes": 2,
+        "stdout_sha256": "f10786134e99f65ded2ff0730385c8b27aca0fa4c58db499d8e5a23382462ed4",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-signed/run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-signed/run.stderr.bin"
+      },
+      "matches_exact_stdout": true
+    },
+    {
+      "case": "bare-item",
+      "configuration": "asan-ubsan-bounds-signed",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=address,undefined,bounds",
+          "-fsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-signed/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-signed",
+        "exit_status": 0,
+        "seconds": 0.342,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-signed/build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-signed/build.stderr.bin"
+      },
+      "passed": true,
+      "executable_sha256": "9e36cfbd8db9258915b663a2547528fd66b1038a8c0169fbf92f5681e5a5626c",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-signed/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-signed",
+        "exit_status": 0,
+        "seconds": 0.008,
+        "stdout_bytes": 2,
+        "stdout_sha256": "42ffe4cb4547fcbf4739b4a2dde92b86cbf2e6bfab1caa16599b4e133e5e305b",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-signed/run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-signed/run.stderr.bin"
+      },
+      "matches_exact_stdout": true
+    },
+    {
+      "case": "long-first",
+      "configuration": "asan-ubsan-bounds-signed",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=address,undefined,bounds",
+          "-fsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-signed/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-signed",
+        "exit_status": 0,
+        "seconds": 0.479,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-signed/build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-signed/build.stderr.bin"
+      },
+      "passed": true,
+      "executable_sha256": "23029ac88ff04dca9c2bd5eb8bbdb1dacd144d9839f058892ba7f0800268c82e",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-signed/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-signed",
+        "exit_status": 0,
+        "seconds": 0.007,
+        "stdout_bytes": 2,
+        "stdout_sha256": "f10786134e99f65ded2ff0730385c8b27aca0fa4c58db499d8e5a23382462ed4",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-signed/run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-signed/run.stderr.bin"
+      },
+      "matches_exact_stdout": true
+    },
+    {
+      "case": "long-item",
+      "configuration": "asan-ubsan-bounds-signed",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=address,undefined,bounds",
+          "-fsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-signed/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-signed",
+        "exit_status": 0,
+        "seconds": 0.391,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-signed/build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-signed/build.stderr.bin"
+      },
+      "passed": true,
+      "executable_sha256": "5f1027c201b262f0398e5488c65b7dced4d52cb4844b79690dcc9a00e765069b",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-signed/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-signed",
+        "exit_status": 0,
+        "seconds": 0.006,
+        "stdout_bytes": 2,
+        "stdout_sha256": "94ce19e2f2f6acdb9b1226b1259c511ab0168f1585e6bd618a3274981b9b5853",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-signed/run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-signed/run.stderr.bin"
+      },
+      "matches_exact_stdout": true
+    },
+    {
+      "case": "utf8-word",
+      "configuration": "asan-ubsan-bounds-unsigned",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=address,undefined,bounds",
+          "-funsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/utf8-word/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-unsigned/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-unsigned",
+        "exit_status": 0,
+        "seconds": 0.86,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-unsigned/build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-unsigned/build.stderr.bin"
+      },
+      "passed": true,
+      "executable_sha256": "23c12e9e6ee9036e401d6dcb505cc07b58fc9a1f3de1104048e96a90440c8064",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-unsigned/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-unsigned",
+        "exit_status": 0,
+        "seconds": 0.005,
+        "stdout_bytes": 194,
+        "stdout_sha256": "dd8e4880dbf9c9db0645178e59ee305c276478737fe4819ebd455908d9b2114a",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-unsigned/run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/utf8-word/asan-ubsan-bounds-unsigned/run.stderr.bin"
+      },
+      "matches_exact_stdout": true
+    },
+    {
+      "case": "pfs-script",
+      "configuration": "asan-ubsan-bounds-unsigned",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=address,undefined,bounds",
+          "-funsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/pfs-script/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-unsigned/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-unsigned",
+        "exit_status": 0,
+        "seconds": 0.888,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-unsigned/build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-unsigned/build.stderr.bin"
+      },
+      "passed": true,
+      "executable_sha256": "0c238053276b9bc49ab61cf8214d235234c7fa57eb84729095a7cf555c226932",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-unsigned/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-unsigned",
+        "exit_status": 0,
+        "seconds": 0.006,
+        "stdout_bytes": 1160,
+        "stdout_sha256": "6df928982dd1e6248dae11865e27e7ba2c9d478e168971a656958ebd57a2735a",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-unsigned/run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/pfs-script/asan-ubsan-bounds-unsigned/run.stderr.bin"
+      },
+      "matches_exact_stdout": true
+    },
+    {
+      "case": "bare-first",
+      "configuration": "asan-ubsan-bounds-unsigned",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=address,undefined,bounds",
+          "-funsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-first/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-unsigned/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-unsigned",
+        "exit_status": 0,
+        "seconds": 0.287,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-unsigned/build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-unsigned/build.stderr.bin"
+      },
+      "passed": true,
+      "executable_sha256": "25547d092df3308d921e95776bf79edc38f6915a6ad6848621c35af3cca067a5",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-unsigned/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-unsigned",
+        "exit_status": 0,
+        "seconds": 0.004,
+        "stdout_bytes": 2,
+        "stdout_sha256": "f10786134e99f65ded2ff0730385c8b27aca0fa4c58db499d8e5a23382462ed4",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-unsigned/run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-first/asan-ubsan-bounds-unsigned/run.stderr.bin"
+      },
+      "matches_exact_stdout": true
+    },
+    {
+      "case": "bare-item",
+      "configuration": "asan-ubsan-bounds-unsigned",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=address,undefined,bounds",
+          "-funsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/bare-item/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-unsigned/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-unsigned",
+        "exit_status": 0,
+        "seconds": 0.372,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-unsigned/build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-unsigned/build.stderr.bin"
+      },
+      "passed": true,
+      "executable_sha256": "da4762738858f009e3db6fe748abcb8d8d05790b6b4288fa3b672a5db357e4c4",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-unsigned/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-unsigned",
+        "exit_status": 0,
+        "seconds": 0.006,
+        "stdout_bytes": 2,
+        "stdout_sha256": "42ffe4cb4547fcbf4739b4a2dde92b86cbf2e6bfab1caa16599b4e133e5e305b",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-unsigned/run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/bare-item/asan-ubsan-bounds-unsigned/run.stderr.bin"
+      },
+      "matches_exact_stdout": true
+    },
+    {
+      "case": "long-first",
+      "configuration": "asan-ubsan-bounds-unsigned",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=address,undefined,bounds",
+          "-funsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-first/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-unsigned/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-unsigned",
+        "exit_status": 0,
+        "seconds": 0.303,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-unsigned/build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-unsigned/build.stderr.bin"
+      },
+      "passed": true,
+      "executable_sha256": "730fb34c72a5ad68d03d12228718f23009fae2263d5949190706bbe8ed7e7afa",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-unsigned/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-unsigned",
+        "exit_status": 0,
+        "seconds": 0.008,
+        "stdout_bytes": 2,
+        "stdout_sha256": "f10786134e99f65ded2ff0730385c8b27aca0fa4c58db499d8e5a23382462ed4",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-unsigned/run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-first/asan-ubsan-bounds-unsigned/run.stderr.bin"
+      },
+      "matches_exact_stdout": true
+    },
+    {
+      "case": "long-item",
+      "configuration": "asan-ubsan-bounds-unsigned",
+      "build": {
+        "command": [
+          "/usr/bin/x86_64-linux-gnu-gcc-14",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O1",
+          "-g1",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-fsanitize=address,undefined,bounds",
+          "-funsigned-char",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers/long-item/generated.c",
+          "-lm",
+          "-o",
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-unsigned/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-unsigned",
+        "exit_status": 0,
+        "seconds": 0.384,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-unsigned/build.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-unsigned/build.stderr.bin"
+      },
+      "passed": true,
+      "executable_sha256": "39f6e065e96bac43c479968098f3d311e3f07b3ae28d442e7bd358cd9978b254",
+      "execution": {
+        "command": [
+          "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-unsigned/application"
+        ],
+        "cwd": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-unsigned",
+        "exit_status": 0,
+        "seconds": 0.004,
+        "stdout_bytes": 2,
+        "stdout_sha256": "94ce19e2f2f6acdb9b1226b1259c511ab0168f1585e6bd618a3274981b9b5853",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-unsigned/run.stdout.bin",
+        "stderr_file": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-asan/long-item/asan-ubsan-bounds-unsigned/run.stderr.bin"
+      },
+      "matches_exact_stdout": true
+    }
+  ],
+  "compiler_unchanged": true,
+  "passed_runs": 24,
+  "expected_runs": 24,
+  "passed": true,
+  "replay_script_sha256": "ac8c06dd1c35c2515c8ad24a4c7919dea059c1898b50235b6ac2863482599268",
+  "initial_attempt_report": "/tmp/crisplogo-03e-evidence/independent/byte-sanitizers-lsan-attempt.json",
+  "initial_attempt_report_sha256": "0c7ff14b004cf59287431a2fb6ba62d06082d793d087ee448506ff3b1fe60e5e",
+  "leak_sanitizer_coverage": {
+    "established": false,
+    "reason": "All initial ASan runs hit LeakSanitizer fatal refusal: LeakSanitizer does not work under ptrace.",
+    "replay": "Only leak detection is disabled; AddressSanitizer, UBSan and bounds instrumentation remain enabled."
+  }
+}

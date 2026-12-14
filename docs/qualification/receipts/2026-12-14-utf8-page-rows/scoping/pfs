@@ -1,0 +1,219 @@
+; Pico-Logo File Server -- browse, download, upload and delete files over WiFi.
+;
+; On a WiFi board (Pico 2 W or Pico Plus 2 W):
+;   wifi.connect "your-ssid "your-password
+;   load "pfs
+;   pfs
+; then, from a computer or phone on the same network:
+;   * open  http://picologo.local/  in a browser to browse the file system:
+;       click a folder to descend, "Parent directory" to go back up,
+;       a file to download it (served with its content type so pages and
+;       images open in the browser), the Upload button to send a file into
+;       the current folder, and the x next to a file to delete it.
+;   * curl  http://picologo.local/notes.txt -o notes.txt   to download a file
+;   * curl -T game http://picologo.local/game              to upload a file
+;   * curl -X DELETE http://picologo.local/game            to delete a file
+;
+; See docs/http-server-design.md (P7). GET lists a directory (a page of
+; links) or streams a file; PUT stores the raw request body; DELETE removes
+; a file. The page is streamed as a list of small HTML pieces, so a folder
+; with many files fits even on the board without PSRAM, and files stream in
+; small chunks, so they may be any size and binary. Browser uploads use a
+; raw PUT via fetch() (see pfs.script), which sidesteps multipart/form-data.
+
+; --- paths ---------------------------------------------------------------
+
+; Drop one trailing "/" (so "/sub/" and "/sub" name the same directory),
+; but never strip the root "/" itself.
+to pfs.trim :path
+  if emptyp :path [op "/]
+  if not equalp last :path "/ [op :path]
+  if emptyp butfirst :path [op :path]
+  op butlast :path
+end
+
+; Join a directory and a bare entry name into an absolute path, avoiding a
+; doubled slash at the root.
+to pfs.join :dir :name
+  ifelse equalp :dir "/ [op word "/ :name] [op (word :dir "/ :name)]
+end
+
+; The parent of an absolute directory path ("/a/b" -> "/a", "/a" -> "/").
+to pfs.parent :dir
+  op pfs.trim reverse member "/ reverse :dir
+end
+
+; --- content types -------------------------------------------------------
+
+; The lowercased extension after the last dot, or the empty word if none.
+to pfs.ext :name
+  if emptyp member ". :name [op "]
+  localmake "rest butfirst member ". :name
+  if emptyp member ". :rest [op lowercase :rest]
+  op pfs.ext :rest
+end
+
+; A Content-Type for a file name, defaulting to a binary download.
+to pfs.mime :name
+  localmake "e pfs.ext :name
+  if emptyp :e [op "application/octet-stream]
+  if equalp :e "html [op "text/html]
+  if equalp :e "htm [op "text/html]
+  if equalp :e "css [op "text/css]
+  if equalp :e "js [op "application/javascript]
+  if equalp :e "json [op "application/json]
+  if equalp :e "txt [op "text/plain]
+  if equalp :e "svg [op "|image/svg+xml|]
+  if equalp :e "png [op "image/png]
+  if equalp :e "jpg [op "image/jpeg]
+  if equalp :e "jpeg [op "image/jpeg]
+  if equalp :e "gif [op "image/gif]
+  if equalp :e "bmp [op "image/bmp]
+  if equalp :e "ico [op "image/x-icon]
+  op "application/octet-stream
+end
+
+; --- page pieces ---------------------------------------------------------
+
+; The document shell and compact embedded CSS. It is split into small pieces so
+; the listing still streams on boards with the normal Logo word-size limit.
+to pfs.head
+  localmake "s (list "|<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pico Logo Files</title><style>|)
+  make "s lput "|:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101827;color:#e7edf7}*{box-sizing:border-box}body{margin:0;min-width:20rem}.app{max-width:58rem;margin:auto;padding:1rem}| :s
+  make "s lput "|.masthead{display:flex;gap:.8rem;align-items:center;padding:1rem;background:#1b3455;border:1px solid #41658d;border-radius:.8rem}.mark{padding:.65rem;border-radius:.55rem;background:#50d2a6;color:#06271f;font-weight:bold}| :s
+  make "s lput "|.eyebrow{margin:0;color:#9ce7d0;font-size:.75rem;font-weight:bold;letter-spacing:.1em}.masthead h1{margin:.1rem 0 0;font-size:1.3rem;overflow-wrap:anywhere}| :s
+  make "s lput "|.toolbar,.upload{margin-top:1rem;padding:1rem;background:#172235;border:1px solid #293b56;border-radius:.7rem}.toolbar a,.entry a{color:#edf5ff;text-decoration:none}.toolbar a{color:#9ce7d0;font-weight:bold}| :s
+  make "s lput "|.entries{margin:1rem 0;padding:0;list-style:none;border:1px solid #293b56;border-radius:.7rem;overflow:hidden}.entry{display:flex;gap:.65rem;align-items:center;padding:.65rem .8rem;background:#172235;border-bottom:1px solid #293b56}| :s
+  make "s lput "|.entry:last-child{border:0}.entry:hover{background:#1c2b43}.entry a{flex:1;min-width:0;overflow-wrap:anywhere}.badge{padding:.2rem .4rem;border-radius:.3rem;background:#263b59;color:#a9c9ec;font-size:.65rem;font-weight:bold}| :s
+  make "s lput "|.dir .badge{background:#164b4a;color:#9ce7d0}button{border:0;border-radius:.4rem;padding:.5rem .65rem;font:inherit;font-weight:bold;cursor:pointer}.delete{background:#422838;color:#ffb7c3}.primary{background:#50d2a6;color:#06271f}| :s
+  make "s lput "|button:disabled{opacity:.55;cursor:wait}.upload{display:grid;gap:.65rem}.upload-row{display:flex;flex-wrap:wrap;gap:.65rem}| :s
+  make "s lput "|.hint,#status{margin:0;color:#a9b9ce;font-size:.9rem}#status{min-height:1.25rem}@media(max-width:30rem){.app{padding:.7rem}.badge{display:none}}</style><body><main class=app>| :s
+  op :s
+end
+
+; A "Parent directory" list item, or nothing at the root.
+to pfs.parentlink :dir
+  if equalp :dir "/ [op []]
+  localmake "link (http.element "a [Parent directory] "href pfs.parent :dir)
+  op (list (word "|<nav class=toolbar>| (word :link "|</nav>|)))
+end
+
+; A folder row with a link that descends into it.
+to pfs.direntry :dir :name
+  localmake "target word (pfs.join :dir :name) "/
+  localmake "label word :name "/
+  localmake "link (http.element "a :label "href :target)
+  op (word "|<li class="entry dir"><span class=badge>DIR</span>| :link "|</li>|)
+end
+
+; A file row with a download link and delete action (pfs.script handles it).
+to pfs.fileentry :dir :name
+  localmake "target pfs.join :dir :name
+  localmake "link (http.element "a :name "href :target)
+  localmake "del (http.element "button "Delete "class "delete "data-f :name "type "button)
+  op (word "|<li class=entry><span class=badge>FILE</span>| :link :del "|</li>|)
+end
+
+; The upload control followed by the client script (a list of pieces).
+to pfs.uploadui
+  localmake "ui (list "|<section class=upload><div class=upload-row><input type=file id=f><button class=primary type=button onclick="up()">Upload file</button></div>|)
+  make "ui lput "|<p class=hint>One transfer at a time. Keep this page open until it finishes.</p><p id=status aria-live=polite></p></section>| :ui
+  op sentence :ui pfs.script
+end
+
+; The browser-side script: Upload PUTs the chosen file's raw bytes to the
+; current path, and clicking a file's delete button DELETEs it -- both via
+; fetch(), so no multipart form encoding is involved. Kept as short pieces so
+; each stays within a word, and joined only when streamed.
+to pfs.script
+  localmake "s (list "|<script>var busy=false;function base(){var b=location.pathname;if(b.charAt(b.length-1)!='/')b+='/';return b}</script>|)
+  make "s lput "|<script>function status(t,wait){document.getElementById('status').textContent=t;var x=document.querySelectorAll('button,input');for(var i=0;i<x.length;i++)x[i].disabled=wait}</script>| :s
+  make "s lput "|<script>function fail(){busy=false;status('That did not finish. Please try again.',false)}function done(t){status(t+' Refreshing…',true);location.reload()}</script>| :s
+  make "s lput "|<script>function uploaded(r){if(!r.ok)throw 0;done('Upload complete.')}</script>| :s
+  make "s lput "|<script>function up(){if(busy)return;var f=document.querySelector('#f').files[0];if(!f)return;busy=true;status('Uploading…',true);fetch(base()+encodeURIComponent(f.name),{method:'PUT',body:f}).then(uploaded).catch(fail)}</script>| :s
+  make "s lput "|<script>function remove(n){busy=true;status('Deleting '+n+'…',true);fetch(base()+encodeURIComponent(n),{method:'DELETE'}).then(function(r){if(!r.ok)throw 0;done('Deleted.')}).catch(fail)}</script>| :s
+  make "s lput "|<script>document.addEventListener('click',function(e){var n=e.target.getAttribute('data-f');if(!n)return;if(busy)return;if(confirm('Delete '+n+'?'))remove(n)});</script>| :s
+  op :s
+end
+
+; The full HTML page for one directory, as a list of pieces streamed by
+; http.respond. Listing needs the prefix, so set it around the scan and put
+; it back (the server may be serving while you work at the prompt).
+to pfs.page :dir
+  localmake "save prefix
+  setprefix :dir
+  localmake "subs directories
+  localmake "fils files
+  pfs.restore :save
+  localmake "title (word "|<header class=masthead><div><p class=eyebrow>Pico Logo</p>| (http.element "h1 :dir) "|</div></header><section aria-label="Files"><ul class=entries>|)
+  localmake "head sentence pfs.head :title
+  localmake "up (pfs.parentlink :dir)
+  localmake "dl (map [[d] pfs.direntry :dir :d] :subs)
+  localmake "fl (map [[f] pfs.fileentry :dir :f] :fils)
+  localmake "ui fput "|</ul></section>| pfs.uploadui
+  op (sentence :head :up :dl :fl :ui)
+end
+
+; Restore a saved prefix, treating an empty one as the root.
+to pfs.restore :save
+  ifelse emptyp :save [setprefix "/] [setprefix :save]
+end
+
+; --- request handling ----------------------------------------------------
+
+; Serve one file with its content type (so pages and images open in-browser).
+to pfs.sendfile :path
+  localmake "type pfs.mime :path
+  (http.respondfile 200 :path "Content-Type :type)
+end
+
+; Answer a GET: a directory page (root or a real folder), else the file, else 404.
+to pfs.get
+  localmake "p pfs.trim http.path
+  if equalp :p "/ [(http.respond 200 pfs.page "/ "Content-Type "text/html) stop]
+  if dir? :p [(http.respond 200 pfs.page :p "Content-Type "text/html) stop]
+  if file? :p [pfs.sendfile :p stop]
+  http.respond 404 [not found]
+end
+
+; Store an uploaded body, then confirm. Uploads are unauthenticated -- anyone
+; on the network can write files. To restrict who may upload, guard with a
+; shared secret by adding, as the first line of this procedure:
+;   if not equal? http.reqheader "X-Key "mysecret [http.respond 403 [no] stop]
+; and send  -H "X-Key: mysecret"  with the upload.
+to pfs.put
+  http.savebody http.path
+  http.respond 201 [saved]
+end
+
+; Delete a file, or 404 when it is missing (guard as in pfs.put to restrict).
+to pfs.delete
+  ifelse file? http.path [erasefile http.path http.respond 200 [deleted]] [http.respond 404 [not found]]
+end
+
+; Route each request by method.
+to pfs.handle
+  ; Directory pages create temporary lists. Pico Logo collects explicitly, so
+  ; reclaim the previous response before building the next one.
+  recycle
+  if equalp http.method "GET [pfs.get stop]
+  if equalp http.method "PUT [pfs.put stop]
+  if equalp http.method "DELETE [pfs.delete stop]
+  http.respond 405 [method not allowed]
+end
+
+; Start serving. Connect to WiFi first, then run `pfs`.
+to pfs
+  ct ts
+  cleardemons
+  if not wifi? [pr [Connect to WiFi first, e.g. wifi.connect "ssid "password] stop]
+  ; A previous handler error closes the listener, but explicitly closing here
+  ; also makes a manual restart release any stale device listener first.
+  http.unlisten
+  http.listen 80
+  when [http.request?] [pfs.handle]
+  pr "|The Pico-Logo File Server is running.|
+  pr sentence [Open] (word "http:// wifi.hostname ".local "/)
+end
+
+make "startup [pfs]

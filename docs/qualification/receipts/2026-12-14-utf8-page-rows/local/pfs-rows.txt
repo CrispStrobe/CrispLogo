@@ -1,0 +1,11 @@
+test_archived_helpers_and_retained_rows_under_a_four_kib_heap (__main__.PfsRowTests.test_archived_helpers_and_retained_rows_under_a_four_kib_heap) ... ok
+test_delete_button_has_its_own_element_boundary (__main__.PfsRowTests.test_delete_button_has_its_own_element_boundary) ... ok
+test_join_and_directory_suffix_word_bounds_precede_markup (__main__.PfsRowTests.test_join_and_directory_suffix_word_bounds_precede_markup) ... ok
+test_readword_inputs_preserve_empty_numeric_and_raw_bytes (__main__.PfsRowTests.test_readword_inputs_preserve_empty_numeric_and_raw_bytes) ... ok
+test_recorded_row_bounds_follow_the_independent_byte_formula (__main__.PfsRowTests.test_recorded_row_bounds_follow_the_independent_byte_formula) ... ok
+test_separate_row_word_and_link_element_boundaries (__main__.PfsRowTests.test_separate_row_word_and_link_element_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 7.804s
+
+OK

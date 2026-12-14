@@ -1,0 +1,2 @@
+# Preserve original receipt bytes, including CRLF and selected UTF-8 bytes.
+* -text

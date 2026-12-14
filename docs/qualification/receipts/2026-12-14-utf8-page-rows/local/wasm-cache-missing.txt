@@ -1,0 +1,49 @@
+emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)
+Node v24.24.0
+Application flags: -std=c99 -O2 -sSTANDALONE_WASM=1 -sSUPPORT_LONGJMP=wasm -sALLOW_MEMORY_GROWTH=0 -sINITIAL_MEMORY=2097152 -sSTACK_SIZE=262144
+Traceback (most recent call last):
+  File "/tmp/crisplogo-03e0374778c6/tests/test_compiled_wasm.py", line 421, in <module>
+    main()
+  File "/tmp/crisplogo-03e0374778c6/tests/test_compiled_wasm.py", line 375, in main
+    require_success([emcc, *FLAGS, *sources, "-o", "program.wasm"], work)
+  File "/tmp/crisplogo-03e0374778c6/tests/test_compiled_wasm.py", line 114, in require_success
+    raise RuntimeError(f"{args} failed ({result.returncode}): {result.stderr.decode(errors='replace')}")
+RuntimeError: ['/workspace/scratch/4334039f326c/crispbasic/.build/emsdk/upstream/emscripten/emcc', '-std=c99', '-O2', '-sSTANDALONE_WASM=1', '-sSUPPORT_LONGJMP=wasm', '-sALLOW_MEMORY_GROWTH=0', '-sINITIAL_MEMORY=2097152', '-sSTACK_SIZE=262144', 'program.c', '-o', 'program.wasm'] failed (1): Traceback (most recent call last):
+  File "/workspace/scratch/4334039f326c/crispbasic/.build/emsdk/upstream/emscripten/emcc.py", line 1611, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4334039f326c/crispbasic/.build/emsdk/upstream/emscripten/emcc.py", line 1604, in main
+    ret = run(args)
+          ^^^^^^^^^
+  File "/workspace/scratch/4334039f326c/crispbasic/.build/emsdk/upstream/emscripten/emcc.py", line 662, in run
+    return link.run(linker_inputs, options, state, newargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4334039f326c/crispbasic/.build/emsdk/upstream/emscripten/tools/link.py", line 3076, in run
+    phase_calculate_system_libraries(linker_arguments, newargs)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4334039f326c/crispbasic/.build/emsdk/upstream/emscripten/tools/link.py", line 1839, in phase_calculate_system_libraries
+    extra_files_to_link += system_libs.calculate(newargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4334039f326c/crispbasic/.build/emsdk/upstream/emscripten/tools/system_libs.py", line 2405, in calculate
+    libs_to_link = get_libs_to_link(args)
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4334039f326c/crispbasic/.build/emsdk/upstream/emscripten/tools/system_libs.py", line 2286, in get_libs_to_link
+    add_library('crt1')
+  File "/workspace/scratch/4334039f326c/crispbasic/.build/emsdk/upstream/emscripten/tools/system_libs.py", line 2277, in add_library
+    libs_to_link.append((lib.get_link_flag(), need_whole_archive))
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4334039f326c/crispbasic/.build/emsdk/upstream/emscripten/tools/system_libs.py", line 443, in get_link_flag
+    fullpath = self.build()
+               ^^^^^^^^^^^^
+  File "/workspace/scratch/4334039f326c/crispbasic/.build/emsdk/upstream/emscripten/tools/system_libs.py", line 430, in build
+    return cache.get(self.get_path(), self.do_build, force=USE_NINJA == 2, quiet=USE_NINJA)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4334039f326c/crispbasic/.build/emsdk/upstream/emscripten/tools/cache.py", line 155, in get
+    raise Exception(f'FROZEN_CACHE is set, but cache file is missing: "{shortname}" (in cache root path "{cachedir}")')
+Exception: FROZEN_CACHE is set, but cache file is missing: "sysroot/lib/wasm32-emscripten/crt1.o" (in cache root path "/workspace/scratch/173188aaffbc/emscripten-cache")
+

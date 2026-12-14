@@ -1,0 +1,67 @@
+{
+  "result": "passed",
+  "runId": 49263598597,
+  "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49263598597",
+  "jobId": 151563534373,
+  "runnerId": 1000592062,
+  "runnerLabels": [
+    "ubuntu-latest"
+  ],
+  "completedSteps": 43,
+  "publishedHead": "e84cfffcc8bee771185268044e9db4dbe63d7f97",
+  "testedCommit": "a68a5abbcbf09682fa00ae07c6ee997ec3060c00",
+  "testedTree": "37aba34a579cfa7e6ca0593e7176b564b3cd586e",
+  "sameTreeVerified": true,
+  "gitCheckouts": [
+    "a68a5abbcbf09682fa00ae07c6ee997ec3060c00",
+    "a279b2f86c4a05dee4a5251c2d9fde16ddc32c91",
+    "d5c90cdcff5355a69f3b9c2fd8bc149874656f22",
+    "504dbbd69b1f0a4dc94400414e5323ede0fb11c8",
+    "dc122a08157162e4c28feb6228358ab18c97e432",
+    "6853a00c06262bc176011669f12f6dbfca8ca506",
+    "f133c3a42a11b3b842c02f140a96178932be84e6"
+  ],
+  "ctest": {
+    "nativeWithSdl": 86,
+    "providerSessionReplays": [
+      1,
+      1
+    ]
+  },
+  "c99": {
+    "compiler": 141,
+    "pfsRows": 6,
+    "turtle": 6,
+    "stars": 9,
+    "startup": 7,
+    "wrap": 5
+  },
+  "compact": 22,
+  "javascript": 122,
+  "nativeJavascriptBrowser": 1,
+  "hostCli": 61,
+  "ple": 4,
+  "hostPackaging": 11,
+  "parcelPackaging": 7,
+  "e2e": [
+    "basics",
+    "errors",
+    "help",
+    "procedures"
+  ],
+  "sdlX11": "Relocated logo-sdl passed X11 drawing and resize, XTEST keyboard input, F5 and busy quit.",
+  "skippedJobs": [
+    {
+      "id": 151563536872,
+      "name": "Firmware (${{ matrix.preset }})"
+    }
+  ],
+  "log": {
+    "bytes": 350643,
+    "sha256": "707365c73bebe2b9232e95b350ef680ae82d7ab69dea52cc0cb366bad7864dea",
+    "gzipBytes": 63426,
+    "gzipSha256": "496de3c091bdecacc7540548fe74937456c0926ed59a8e7136ffe2bc08543ee0"
+  },
+  "nativeArtifacts": "GitHub metadata retained; artifact binaries not downloaded",
+  "scope": "The native Linux job executed; firmware remained skipped for this run."
+}

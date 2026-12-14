@@ -1,0 +1,12 @@
+9
+<section class=upload><div class=upload-row><input type=file id=f><button class=primary type=button onclick="up()">Upload file</button></div>
+<p class=hint>One transfer at a time. Keep this page open until it finishes.</p><p id=status aria-live=polite></p></section>
+<script>var busy=false;function base(){var b=location.pathname;if(b.charAt(b.length-1)!='/')b+='/';return b}</script>
+<script>function status(t,wait){document.getElementById('status').textContent=t;var x=document.querySelectorAll('button,input');for(var i=0;i<x.length;i++)x[i].disabled=wait}</script>
+<script>function fail(){busy=false;status('That did not finish. Please try again.',false)}function done(t){status(t+' Refreshing…',true);location.reload()}</script>
+<script>function uploaded(r){if(!r.ok)throw 0;done('Upload complete.')}</script>
+<script>function up(){if(busy)return;var f=document.querySelector('#f').files[0];if(!f)return;busy=true;status('Uploading…',true);fetch(base()+encodeURIComponent(f.name),{method:'PUT',body:f}).then(uploaded).catch(fail)}</script>
+<script>function remove(n){busy=true;status('Deleting '+n+'…',true);fetch(base()+encodeURIComponent(n),{method:'DELETE'}).then(function(r){if(!r.ok)throw 0;done('Deleted.')}).catch(fail)}</script>
+<script>document.addEventListener('click',function(e){var n=e.target.getAttribute('data-f');if(!n)return;if(busy)return;if(confirm('Delete '+n+'?'))remove(n)});</script>
+true
+9
