@@ -82,6 +82,21 @@ LG_INLINE LgValue lg_fput(LgRun *run, const char *op, LgValue first, LgValue lis
     return lg_build_list(run, true, 2, parts);
 }
 
+LG_INLINE LgValue lg_lput(LgRun *run, const char *op, LgValue last, LgValue list)
+{
+    char buf[LG_TEXT_CAPACITY];
+    if (list.kind != LG_LIST)
+        lg_fail(run, "%s doesn't like %s as input", op, lg_text(list, buf));
+    if (last.kind == LG_NUMBER) last = lg_number_word(run, last.as.number);
+    if (last.kind != LG_LIST && last.kind != LG_WORD)
+        lg_fail(run, "%s doesn't like %s as input", op, lg_text(last, buf));
+    // Splice a singleton suffix. Its element stays nested and both inputs
+    // retain their storage; the result owns a fresh outer list.
+    LgValue suffix[] = { last, lg_none() };
+    LgValue parts[] = { list, lg_list(suffix) };
+    return lg_build_list(run, true, 2, parts);
+}
+
 LG_INLINE LgValue lg_reverse(LgRun *run, const char *op, LgValue object)
 {
     size_t length = lg_length(run, op, object);

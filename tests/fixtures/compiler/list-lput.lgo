@@ -1,0 +1,36 @@
+; Appending one value preserves its spelling and nested list boundaries.
+to seen :tag :value
+  make "order word :order :tag
+  output :value
+end
+to later :value
+  repeat 120 [make "trash (list repcount "009)]
+  output :value
+end
+to append.return :item :items
+  output lput :item :items
+end
+
+print lput "x []
+print lput [] []
+print count first lput " []
+print lput 7 [008]
+print lput "007 [1]
+print lput [a [b] []] [head]
+print lput 1.234567 []
+make "original (list "007 (list "nest 3))
+make "saved append.return (list "end (word "00 8)) :original
+print :original
+print :saved
+make "original []
+make "leaf item 2 item 3 :saved
+make "nested item 2 :saved
+make "saved []
+print later :leaf
+print :nested
+make "order "
+print (lput (seen "A (list "kept 2)) (seen "B (later (list "left 4))))
+print :order
+print lput "tail (sentence [A] [B])
+print equal? item 2 (lput 7 [x]) "007
+print equal? item 2 (lput "007 [x]) "007

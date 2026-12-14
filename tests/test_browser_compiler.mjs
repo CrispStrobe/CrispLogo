@@ -23,6 +23,8 @@ const cases = [
     {profile: 'c99', filename: 'pfs-mime.lgo', result: 'pfsMimeC99Sha256', path: './fixtures/compiler/pfs-mime.lgo'},
     {profile: 'c99', filename: 'bar-word.lgo', result: 'barWordC99Sha256', path: './fixtures/compiler/bar-word.lgo'},
     {profile: 'c99', filename: 'pfs-page.lgo', result: 'pfsPageC99Sha256', path: './fixtures/compiler/pfs-page.lgo'},
+    {profile: 'c99', filename: 'pfs-head.lgo', result: 'pfsHeadC99Sha256', path: './fixtures/compiler/pfs-head.lgo'},
+    {profile: 'c99', filename: 'list-lput.lgo', result: 'listLputC99Sha256', path: './fixtures/compiler/list-lput.lgo'},
     {profile: 'c99', filename: 'page-literal-boundary.lgo', result: 'pageLiteralBoundaryC99Sha256', path: './fixtures/compiler/page-literal-boundary.lgo'},
     {profile: 'c99', filename: 'word-member.lgo', result: 'wordMemberC99Sha256', path: './fixtures/compiler/word-member.lgo'},
     {profile: 'c99', filename: 'stars.lgo', result: 'starsC99Sha256', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
@@ -31,6 +33,7 @@ const cases = [
     {profile: 'js', filename: 'semantics.lgo', result: 'jsSha256', path: './fixtures/compiler/semantics.lgo'},
     {profile: 'js', filename: 'squares.lgo', result: 'squaresJsSha256', path: '../examples/compiler/squares.lgo'},
     {profile: 'c99', filename: 'startup.lgo', result: 'startupC99Sha256', path: '../logo/startup'},
+    {profile: 'js', filename: 'startup.lgo', result: 'startupJsSha256', path: '../logo/startup'},
     {profile: 'js', filename: 'computed-lists.lgo', result: 'computedListsJsSha256', path: './fixtures/compiler/computed-lists.lgo'},
     {profile: 'js', filename: 'parcel.lgo', result: 'parcelJsSha256', path: '../logo/games/parcel'},
     {profile: 'js', filename: 'fullscreen.lgo', result: 'fullscreenJsSha256', path: './fixtures/compiler/stars-fullscreen.lgo'},
@@ -45,6 +48,8 @@ const cases = [
     {profile: 'js', filename: 'startup-first.lgo', result: 'firstJsSha256', path: './fixtures/compiler/startup-first.lgo'},
     {profile: 'js', filename: 'startup-reverse.lgo', result: 'reverseJsSha256', path: './fixtures/compiler/startup-reverse.lgo'},
     {profile: 'js', filename: 'startup-fput.lgo', result: 'fputJsSha256', path: './fixtures/compiler/startup-fput.lgo'},
+    {profile: 'js', filename: 'startup-butfirst.lgo', result: 'butfirstJsSha256', path: './fixtures/compiler/startup-butfirst.lgo'},
+    {profile: 'js', filename: 'startup-sort.lgo', result: 'sortJsSha256', path: './fixtures/compiler/startup-sort.lgo'},
     {profile: 'js', filename: 'startup-sin-angles.lgo', result: 'sinAnglesJsSha256', path: './fixtures/compiler/startup-sin-angles.lgo'},
     {profile: 'js', filename: 'startup-int.lgo', result: 'intJsSha256', path: './fixtures/compiler/startup-int.lgo'},
     {profile: 'js', filename: 'startup-abs.lgo', result: 'absJsSha256', path: './fixtures/compiler/startup-abs.lgo'}
@@ -57,6 +62,8 @@ const failures = [
             'print "|' + 'y'.repeat(239) + '|\nprint "|' + 'z'.repeat(128) + '|\n'},
     {profile: 'c89', filename: 'page-compact.lgo', source: 'print "|' + 'x'.repeat(240) + '|\n'},
     {profile: 'js', filename: 'page-javascript.lgo', source: 'print "|' + 'x'.repeat(240) + '|\n'},
+    {profile: 'js', filename: 'lput-javascript.lgo', source: 'print LpUt "tail [head]\n'},
+    {profile: 'c89', filename: 'lput-compact.lgo', source: 'print LpUt "tail [head]\n'},
 ];
 const expected = {};
 const expectedDiagnostics = {};

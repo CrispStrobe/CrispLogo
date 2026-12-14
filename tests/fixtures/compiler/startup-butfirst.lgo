@@ -1,0 +1,74 @@
+; Copyright 2026 CrispLogo contributors. MIT; see LICENSE.
+; BUTFIRST and BF preserve tail spelling, shape, ownership and input effects.
+to seen :label :value
+  make "calls :calls + 1
+  print :label
+  output :value
+end
+
+to replace.key
+  make "key [changed]
+  print "replace
+  output [later]
+end
+
+to tail :value
+  output bF :value
+end
+
+to keep.nested
+  localmake "temporary (list "discard "007 [Blue [gold]] [])
+  output butfirst :temporary
+end
+
+print butfirst "Alphabet
+print BuTfIrSt "007
+print bF 007
+print bf -123
+print bf -0
+print bf 0.25
+print bf 1000000
+print bf product 1e30 1e30
+print bf difference 0 product 1e30 1e30
+print bf product 0 product 1e30 1e30
+print wordp bf "a
+print listp bf "a
+print count bf "a
+print listp bf [a]
+print wordp bf [a]
+print count bf [a]
+print bf [a]
+print bf [one 007 two]
+print bf [[gone [nested]] [007 [Blue]] tail]
+print listp first bf [gone []]
+print count first bf [gone []]
+print bf (list "skip quotient 1 3 "ignored)
+print bf (sentence [skip 007] [Blue [gold]])
+print bf list "head list "007 [Blue [gold]]
+print equalp bf "007 "07
+print equalp bf "007 "7
+print sum bf "007 2
+print sum first bf [drop 007] 2
+print numberp bf "x1n2147483648
+print sum bf "x1n2147483648 2
+
+make "calls 0
+print (BuTfIrSt seen "visited [one [two]])
+print :calls
+
+make "key [007 [Blue gold]]
+make "saved bf (list "drop :key replace.key)
+print :saved
+print :key
+
+make "original [drop [007 [Blue]] tail]
+print bf :original
+print :original
+make "owned keep.nested
+repeat 5 [make "discard list [unused] [new]]
+print :owned
+print tail :owned
+print first :owned
+print sum first :owned 2
+print bf first :owned
+print :owned
