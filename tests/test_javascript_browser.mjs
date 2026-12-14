@@ -160,7 +160,8 @@ try {
   const page = await context.newPage();
   await page.goto(origin);
   await page.locator('body[data-finished="yes"]').waitFor({timeout: 20000});
-  const {result, error} = JSON.parse(await page.locator('body').innerText());
+  // Keep the exact diagnostic text; rendered innerText collapses whitespace.
+  const {result, error} = JSON.parse(await page.locator('body').textContent());
   assert.ok(!error, error);
   const expected = {status: 0, text: '5\n90\n0\n-1\n120\n9\n3\ndone\n'};
   assert.deepEqual(result.consoleResult, expected);
