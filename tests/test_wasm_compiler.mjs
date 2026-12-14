@@ -377,7 +377,8 @@ test('quoted bar word arena accepts its exact budget and rejects overflow withou
     const native = spawnSync(nativeCompiler, ['--target', 'c99', filename, '-o', 'previous.c'],
         {cwd: work, encoding: 'utf8', timeout: 10000});
     assert.equal(native.status, 1, native.stderr);
-    assert.equal(native.stderr, 'arena.lgo:18:7: compiler quoted bar word storage exhausted\n');
+    assert.equal(native.stderr, 'arena.lgo:18:7: compiler quoted bar word storage exhausted ("|' +
+        'c'.repeat(128) + '|)\n');
     assert.equal(await readFile(join(work, 'previous.c'), 'utf8'), previous);
     await assert.rejects(compileLogo(overflow, {profile: 'c99', filename}), {message: native.stderr.trim()});
     assert.equal(await compileLogo(full, {profile: 'c99', filename}), previous);
