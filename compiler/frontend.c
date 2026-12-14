@@ -267,11 +267,7 @@ static bool fixed_parenthesized_reporter(LcOp op)
 
 typedef enum { COMMAND, REPORTER, PAREN_COMMAND, PAREN_REPORTER } CallForm;
 
-// 'tail' is propagated only to the first primary of an OUTPUT input. The
-// evaluator can reuse a self-call's frame there before it sees a following
-// infix operator. Ordinary call inputs, grouped expressions, negated operands,
-// and the right-hand operand of an infix operator are outside that context.
-static int call(Parser *p, CallForm form, unsigned depth, bool tail)
+static int call(Parser *p, CallForm form, unsigned depth)
 {
     Token token = p->token;
     int arity, callee = -1;
@@ -289,8 +285,6 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
         callee = find_proc(p->program, name);
         if (callee < 0)
             fail_at(p, token, "unsupported or unknown procedure");
-        if (callee == p->proc && tail)
-            fail_at(p, token, "direct self-call in OUTPUT tail position is outside the compiler pilot");
         op = LC_CALL;
         arity = p->program->procs[callee].arity;
     }
@@ -330,7 +324,14 @@ static int call(Parser *p, CallForm form, unsigned depth, bool tail)
                 fail_at(p, p->token, op == LC_MAKE_WORD ? "too many inputs to WORD" :
                                           "too many inputs to parenthesized list reporter");
         }
+        Token input_start = p->token;
         int input = expression(p, 1, depth + 1, op == LC_OUTPUT);
+        // A grouped self-call keeps its activation; a direct OUTPUT self-call
+        // discards that activation's bindings before entering the next call.
+        const LcNode *value = &p->program->nodes[input];
+        if (op == LC_OUTPUT && input_start.type == TOKEN_WORD &&
+            value->op == LC_CALL && value->proc == p->proc)
+            node->op = LC_OUTPUT_SELF;
         *next = input;
         next = &p->program->nodes[input].next;
     }
@@ -437,12 +438,12 @@ static int literal_list(Parser *p, unsigned depth)
 
 static int infix(TokenType type, LcOp *op);
 
-static int primary(Parser *p, unsigned depth, bool tail)
+static int primary(Parser *p, unsigned depth)
 {
     check_depth(p, depth);
     Token token = p->token;
     if (token.type == TOKEN_WORD)
-        return call(p, REPORTER, depth, tail);
+        return call(p, REPORTER, depth);
     if (token.type == TOKEN_LEFT_BRACKET)
         return literal_list(p, depth);
     advance(p);
@@ -471,7 +472,7 @@ static int primary(Parser *p, unsigned depth, bool tail)
                             builtin->op == LC_BASE64_PUT || builtin->op == LC_BASE64_READ ||
                             builtin->op == LC_BASE64_ENCODE_PUT || builtin->op == LC_BASE64_ENCODE_READ ||
                             builtin->op == LC_JSON_PUT || builtin->op == LC_JSON_TOKENS || builtin->op == LC_JSON_FIELD))
-                inner = call(p, PAREN_REPORTER, depth + 1, false);
+                inner = call(p, PAREN_REPORTER, depth + 1);
             else if (prim && (prim->default_args != 0 ||
                               !infix(lexer_peek_token(&p->lexer).type, &op)))
                 fail_at(p, p->token, "parenthesized primitive calls are outside the compiler pilot");
@@ -484,7 +485,7 @@ static int primary(Parser *p, unsigned depth, bool tail)
     }
     if (token.type == TOKEN_UNARY_MINUS || token.type == TOKEN_MINUS) {
         int index = add_node(p, token, LC_NEG);
-        p->program->nodes[index].first = primary(p, depth + 1, false);
+        p->program->nodes[index].first = primary(p, depth + 1);
         return index;
     }
     if (token.type == TOKEN_COLON || token.type == TOKEN_QUOTED) {
@@ -530,10 +531,20 @@ static int infix(TokenType type, LcOp *op)
 
 static int expression(Parser *p, int min_precedence, unsigned depth, bool tail)
 {
-    int left = primary(p, depth, tail);
+    Token first = p->token;
+    int left = primary(p, depth);
+    // The evaluator may transfer a direct OUTPUT self-call before reading an
+    // infix suffix. Admit only the complete self-call, not a suffix whose
+    // evaluation would differ. Groups, negation and other call inputs are
+    // outside this tail context and keep ordinary expression semantics.
+    const LcNode *value = &p->program->nodes[left];
+    bool self_tail = tail && first.type == TOKEN_WORD &&
+                     value->op == LC_CALL && value->proc == p->proc;
     LcOp op;
     int precedence;
     while ((precedence = infix(p->token.type, &op)) >= min_precedence) {
+        if (self_tail)
+            fail_at(p, first, "direct OUTPUT self-call followed by an infix operator is outside the compiler pilot");
         Token token = p->token;
         int index = add_node(p, token, op);
         copy_text(p, token, 0, false, p->program->nodes[index].text);
@@ -555,12 +566,12 @@ static int statements(Parser *p, bool in_block, unsigned depth)
             advance(p);
             if (!keyword(p->token, "rerandom"))
                 fail_at(p, p->token, "parenthesized command is outside the compiler pilot");
-            *next = call(p, PAREN_COMMAND, depth, false);
+            *next = call(p, PAREN_COMMAND, depth);
             advance(p);  // call stopped at the closing parenthesis
         } else {
             if (p->token.type != TOKEN_WORD)
                 fail_at(p, p->token, "expected a command in the compiler subset");
-            *next = call(p, COMMAND, depth, false);
+            *next = call(p, COMMAND, depth);
         }
         next = &p->program->nodes[*next].next;
     }

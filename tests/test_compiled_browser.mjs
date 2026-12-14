@@ -23,6 +23,9 @@ const consoleCases = {
   'computed-lists': [0, await readFile(new URL('./fixtures/compiler/computed-lists.stdout', import.meta.url), 'utf8'), ''],
   'word-member': [0, await readFile(new URL('./fixtures/compiler/word-member.stdout', import.meta.url), 'utf8'), ''],
   'pfs-parent': [0, await readFile(new URL('./fixtures/compiler/pfs-parent.stdout', import.meta.url), 'utf8'), ''],
+  'pfs-ext': [0, await readFile(new URL('./fixtures/compiler/pfs-ext.stdout', import.meta.url), 'utf8'), ''],
+  'pfs-ext-depth': [1, 'start\n', 'program.lgo:6:6: Too many nested operations in pfs.ext\n'],
+  'pfs-ext-cancel': [0, 'cancelled\nrestarted\n', ''],
   'archived-parcel-prompts': [0, 'Four parcels weigh 2 3 4 5. Balance the two shelves.\n' +
     [2, 3, 4, 5].map(n => `Parcel weight ${n} Choose blue or gold.\n`).join(''), ''],
   'semantics': [0, '5\n90\n0\n-1\n120\n9\n3\ndone\n', ''],

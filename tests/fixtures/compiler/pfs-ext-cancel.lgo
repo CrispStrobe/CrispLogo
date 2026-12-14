@@ -1,0 +1,12 @@
+; Reuse the ordinary cancellation host with the unchanged recursive helper.
+to pfs.ext :name
+  if emptyp member ". :name [op "]
+  localmake "rest butfirst member ". :name
+  if emptyp member ". :rest [op lowercase :rest]
+  op pfs.ext :rest
+end
+
+print "start
+make "extension pfs.ext "............TXT
+if not equalp :extension "txt [print "wrong]
+print "done

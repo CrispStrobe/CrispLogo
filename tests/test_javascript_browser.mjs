@@ -53,6 +53,9 @@ const sources = {
   'startup-remainder': await fixture('./fixtures/compiler/startup-remainder.lgo'),
   'startup-while': await fixture('./fixtures/compiler/startup-while.lgo'),
   'startup-before': await fixture('./fixtures/compiler/startup-before.lgo'),
+  'startup-first': await fixture('./fixtures/compiler/startup-first.lgo'),
+  'first-list-failure': 'to probe\n  print FiRsT []\nend\nprobe\n',
+  'first-word-failure': 'to probe\n  print FiRsT "\nend\nprobe\n',
   'before-failure': 'to probe\n  print BeFoRe? [blue] [gold]\nend\nprobe\n',
   'before-right-failure': 'to probe\n  print BeFoReP "a [gold]\nend\nprobe\n',
   'while-failure': 'to probe\n  WhIlE [1] [print "unreachable]\nend\nprobe\n',
@@ -79,14 +82,15 @@ const sources = {
 const assets = new Map();
 const hashes = {};
 const turtleTraces = {};
-let whileNative, beforeNative;
+let whileNative, beforeNative, firstNative;
 const work = await mkdtemp(join(tmpdir(), 'Logo JavaScript browser '));
 try {
   for (const [name, source] of Object.entries(sources)) {
     await writeFile(join(work, name + '.lgo'), source);
     execFileSync(compiler, ['--target', 'js', name + '.lgo', '-o', name + '.mjs'], {cwd: work});
     let bytes = await readFile(join(work, name + '.mjs'));
-    if (packaged && ['stars', 'wrap-viewport', 'wrap-probe', 'startup-before', 'before-failure', 'before-right-failure'].includes(name)) {
+    if (packaged && ['stars', 'wrap-viewport', 'wrap-probe', 'startup-before', 'before-failure', 'before-right-failure',
+      'startup-first', 'first-list-failure', 'first-word-failure'].includes(name)) {
       const generated = await packaged.compileLogo(source, {profile: 'js', filename: name + '.lgo'});
       assert.equal(generated, bytes.toString('utf8'));
       bytes = Buffer.from(generated);
@@ -114,6 +118,11 @@ try {
   execFileSync(process.env.CC || 'cc', ['-std=c99', 'startup-before.c', '-lm', '-o', beforeBinary], {cwd: work});
   beforeNative = execFileSync(beforeBinary, {encoding: 'utf8'});
   assert.equal(beforeNative, await fixture('./fixtures/compiler/startup-before.stdout'));
+  execFileSync(compiler, ['--target', 'c99', 'startup-first.lgo', '-o', 'startup-first.c'], {cwd: work});
+  const firstBinary = join(work, 'startup-first');
+  execFileSync(process.env.CC || 'cc', ['-std=c99', 'startup-first.c', '-lm', '-o', firstBinary], {cwd: work});
+  firstNative = execFileSync(firstBinary, {encoding: 'utf8'});
+  assert.equal(firstNative, await fixture('./fixtures/compiler/startup-first.stdout'));
 } finally { await rm(work, {recursive: true, force: true}); }
 for (const name of ['js-application', 'js-application-worker']) {
   assets.set('/' + name + '.mjs', await fixture('../compiler/' + name + '.mjs'));
@@ -151,7 +160,8 @@ try {
   const page = await context.newPage();
   await page.goto(origin);
   await page.locator('body[data-finished="yes"]').waitFor({timeout: 20000});
-  const {result, error} = JSON.parse(await page.locator('body').innerText());
+  // Keep the exact diagnostic text; rendered innerText collapses whitespace.
+  const {result, error} = JSON.parse(await page.locator('body').textContent());
   assert.ok(!error, error);
   const expected = {status: 0, text: '5\n90\n0\n-1\n120\n9\n3\ndone\n'};
   assert.deepEqual(result.consoleResult, expected);
@@ -166,6 +176,9 @@ try {
   assert.deepEqual(result.startupRemainder, {status: 0, text: await fixture('./fixtures/compiler/startup-remainder.stdout')});
   assert.deepEqual(result.startupWhile, {status: 0, text: whileNative});
   assert.deepEqual(result.startupBefore, {status: 0, text: beforeNative});
+  assert.deepEqual(result.startupFirst, {status: 0, text: firstNative});
+  assert.deepEqual(result.firstReplays, Array.from({length: 2}, () =>
+    ({status: 0, text: firstNative, diagnostics: []})));
   assert.deepEqual(result.beforeReplays, Array.from({length: 2}, () =>
     ({status: 0, text: beforeNative, diagnostics: []})));
   assert.deepEqual(result.whileReplays, Array.from({length: 2}, () =>
@@ -250,6 +263,8 @@ try {
     ['remainder-zero', 9, "Can't divide by zero in probe"],
     ['before', 9, "BeFoRe? doesn't like [blue] as input in probe"],
     ['before-right', 9, "BeFoReP doesn't like [gold] as input in probe"],
+    ['first-list', 9, 'Too few items in [] in probe'],
+    ['first-word', 9, 'Too few items in  in probe'],
     ['while', 3, 'while is not true or false in probe'],
     ['while-no-output', 3, 'while is not true or false in probe', 5],
     ['while-nested-no-output', 14, "empty didn't output in probe", 5],
@@ -311,6 +326,8 @@ try {
     computedLists: result.computedLists.text, startupInt: result.startupInt.text, startupAbs: result.startupAbs.text,
     startupSin: result.startupSin.text, startupRemainder: result.startupRemainder.text,
     startupWhile: result.startupWhile.text, whileLifecycle: result.whileLifecycle, whileStopped: result.whileStopped,
+    startupFirst: result.startupFirst.text, firstCompiler: packaged ? 'wasm' : 'native',
+    firstNativeSHA256: createHash('sha256').update(firstNative).digest('hex'), sameModuleFirstReplays: 2,
     whileNativeSHA256: createHash('sha256').update(whileNative).digest('hex'),
     sine: {angles: 226, events: sinNative.length,
       maximumDelta: sinMaximumDelta, tolerance: sinTolerance,

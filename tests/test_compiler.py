@@ -80,6 +80,128 @@ class CompilerTests(unittest.TestCase):
             self.assertIn(helper + end, source)
         self.differential(source, fixture.with_suffix(".stdout").read_bytes())
 
+    def test_archived_pfs_ext(self):
+        archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+        with zipfile.ZipFile(archive) as reviewed:
+            original = reviewed.read("pfs")
+        self.assertEqual(original, (ROOT / "logo/pfs").read_bytes())
+        start = original.index(b"to pfs.ext ")
+        helper, end, _ = original[start:].partition(b"\nend\n")
+        self.assertTrue(end)
+        fixture = FIXTURE.parent / "pfs-ext.lgo"
+        for name in ("pfs-ext", "pfs-ext-depth", "pfs-ext-cancel"):
+            self.assertIn(helper + end, (FIXTURE.parent / (name + ".lgo")).read_bytes())
+        self.differential(fixture.read_bytes(), fixture.with_suffix(".stdout").read_bytes())
+
+    def test_pfs_ext_results_own_bytes_across_calls_and_collection(self):
+        helper = (FIXTURE.parent / "pfs-ext.lgo").read_text().split("\n\n", 1)[0] + "\n"
+        filename = b"P" * 240 + b".Some.\x81LONGEXT\xff"
+        self.assertEqual(len(filename), 255)
+        self.differential(
+            helper + 'to churn :value\nrepeat 100 [make "trash word "unused repcount]\n'
+            'output :value\nend\n'
+            'make "saved pfs.ext readword\n'
+            'print word pfs.ext "A.B.Left churn pfs.ext "C.D.Right\n'
+            'repeat 100 [make "trash word "unused repcount]\nprint :saved\n',
+            b'leftright\n\x81longext\xff\n', stdin=filename + b'\r\n',
+            flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+
+    def test_pfs_ext_retains_the_existing_32_call_budget(self):
+        helper = (FIXTURE.parent / "pfs-ext.lgo").read_text().split("\n\n", 1)[0] + "\n"
+        self.differential(helper + 'print pfs.ext "' + '.' * 32 + 'TXT\n', 'txt\n')
+        self.source.write_bytes((FIXTURE.parent / "pfs-ext-depth.lgo").read_bytes())
+        oracle = execute([ORACLE, self.source], self.cwd)
+        self.assertEqual((oracle.returncode, oracle.stdout, oracle.stderr),
+                         (0, b"start\ntxt\nunreachable\n", b""))
+        app = self.moved / "bounded"
+        self.build(self.generate(), app)
+        result = execute([app], self.moved)
+        self.assertEqual((result.returncode, result.stdout), (1, b"start\n"))
+        self.assertEqual(result.stderr,
+                         f"{self.source}:6:6: Too many nested operations in pfs.ext\n".encode())
+
+    def test_output_self_call_discards_locals_and_keeps_real_outer_bindings(self):
+        helper = ('to inspect.p :n :saved\n'
+                  'if :n < 1 [make "created :saved output :x]\n'
+                  'localmake "x "inner\noutput inspect.p 0 :x\nend\n')
+        program = ('make "x "outer\nprint inspect.p 1 "unused\n'
+                   'print :created\nprint :x\n')
+        self.differential(helper + program, 'outer\ninner\nouter\n')
+        # A parenthesized call is ordinary recursion and retains its caller's
+        # local x, so the two source forms must remain observably different.
+        grouped = helper.replace('output inspect.p 0 :x', 'output (inspect.p 0 :x)')
+        self.differential(grouped + program, 'inner\ninner\nouter\n')
+        self.differential(
+            helper + 'to enclosing\nlocalmake "x "enclosing\n'
+            'output inspect.p 1 "unused\nend\n'
+            'make "x "outer\nprint enclosing\nprint :created\nprint :x\n',
+            'enclosing\ninner\nouter\n')
+
+    def test_output_self_call_evaluates_inputs_once_in_order(self):
+        self.differential(
+            'to seen :value\nmake "calls :calls + 1\nprint :value\noutput :value\nend\n'
+            'to swap.p :n :a :b\nif :n < 1 [output word :a :b]\n'
+            'output swap.p (:n - 1) seen :b seen :a\nend\n'
+            'to next.p :n :value\nif :n < 1 [output :value]\n'
+            'output next.p (:n - 1) readword\nend\n'
+            'make "calls 0\nprint swap.p 2 "left "right\nprint :calls\n'
+            'print next.p 2 "start\nprint readword\n',
+            'right\nleft\nleft\nright\nleftright\n4\nTwo\nunused\n',
+            stdin=b'one\nTwo\nunused\n')
+
+    def test_output_self_call_unwinds_loops_and_restores_entry_repcount(self):
+        for body in ('repeat 2 [output loop.p 0 repcount]',
+                     'forever [output loop.p 0 repcount]',
+                     'repeat 2 [while [true] [output loop.p 0 repcount]]'):
+            with self.subTest(body=body):
+                self.differential(
+                    'to loop.p :n :mark\nif :n < 1 [output list :mark repcount]\n'
+                    + body + '\nend\nrepeat 3 [print loop.p 1 "unused]\n'
+                    'print loop.p 1 "unused\n',
+                    '1 1\n1 2\n1 3\n1 -1\n')
+
+    def test_output_self_call_propagates_stop_and_missing_output_to_outer_call(self):
+        for body in ('if :n < 1 [stop]\noutput quiet.p 0\n',
+                     'if :n > 0 [output quiet.p 0]\n'):
+            with self.subTest(body=body):
+                helper = 'to quiet.p :n\n' + body + 'end\n'
+                self.differential(helper + 'quiet.p 1\nprint "after\n', 'after\n')
+                result, _ = self.differential(helper + 'print quiet.p 1\n', '', status=1)
+                line = len(helper.splitlines()) + 1
+                self.assertEqual(result.stderr,
+                    f"{self.source}:{line}:7: quiet.p didn't output\n".encode())
+
+    def test_output_self_call_preserves_authored_failure_location(self):
+        source = ('to fail.p :n :value\n'
+                  'if :n < 1 [output LaSt :value]\n'
+                  'output fail.p 0 "\nend\nprint fail.p 1 "unused\n')
+        result, oracle = self.differential(source, '', status=1)
+        cause = 'Too few items in  in fail.p\n'
+        self.assertEqual(oracle.stderr, f'{self.source}:5: {cause}'.encode())
+        self.assertEqual(result.stderr, f'{self.source}:2:19: {cause}'.encode())
+
+    def test_output_self_call_refuses_infix_suffix_and_other_profiles_atomically(self):
+        helper = ('to count.p\nif :n = 0 [output 10]\nmake "n :n - 1\n'
+                  'output count.p + 1\nend\n')
+        main = 'make "n 2\nprint count.p\n'
+        self.source.write_text(helper + main)
+        oracle = execute([ORACLE, self.source], self.cwd)
+        self.assertEqual((oracle.returncode, oracle.stdout, oracle.stderr), (0, b'10\n', b''))
+        self.refusal(helper + main, 4, 8)
+        self.differential(helper.replace('output count.p + 1', 'output (count.p) + 1') + main,
+                          '12\n')
+        for target in ('c89', 'mcs51', 'js'):
+            with self.subTest(target=target):
+                self.source.write_text('to quiet.p :n\nif :n < 1 [stop]\n'
+                                       'output quiet.p (:n - 1)\nend\n')
+                sentinel = b'previous successful build\n'
+                self.generated.write_bytes(sentinel)
+                result = execute([COMPILER, '--target', target, self.source,
+                                  '-o', self.generated], self.cwd)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(b':3:1: direct OUTPUT self-call is outside the ', result.stderr)
+                self.assertEqual(self.generated.read_bytes(), sentinel)
+
     def test_word_member_returns_first_matching_suffix_with_original_spelling(self):
         fixture = FIXTURE.parent / "word-member.lgo"
         self.differential(fixture.read_bytes(), fixture.with_suffix(".stdout").read_bytes())
@@ -543,10 +665,13 @@ class CompilerTests(unittest.TestCase):
     def test_compiled_list_bounds_and_cleanup(self):
         # Byte and nesting limits produce distinct errors. Calling the same
         # application again must begin with zero retained allocations.
+        extension = (FIXTURE.parent / "pfs-ext.lgo").read_text().split("\n\n", 1)[0] + "\n"
         for setup, body, cause in (
             ('make "value [a]\n', 'repeat 20 [make "value se :value :value]\n', "Out of space"),
             ('make "value []\n', 'repeat 64 [make "value (list :value)]\n',
              "Compiled list nesting limit exceeded"),
+            (extension, 'make "value pfs.ext "' + '.' * 33 + 'TXT\n',
+             "Too many nested operations"),
         ):
             self.source.write_text(setup + body)
             self.generate()
@@ -1176,6 +1301,7 @@ int main(void) {
             "forever": ('to spin\nforever [if repcount = 20 [stop]]\nend\n'
                         'print "start\nspin\nprint "done\n'),
             "recursion": recursion + 'print "start\nmake "result count.p 12\nprint "done\n',
+            "output-self": (FIXTURE.parent / "pfs-ext-cancel.lgo").read_text(),
         }
         for name, program in programs.items():
             with self.subTest(program=name):

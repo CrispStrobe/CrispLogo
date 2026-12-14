@@ -437,6 +437,7 @@ function createRuntime(host, file) {
             const list = Array.isArray(value);
             switch (op) {
             case "item": return item(spelling, value, object);
+            case "first": return item(spelling, 1, value);
             case "not": return String(!truth(spelling, value));
             case "member?": return String(member(spelling, value, object));
             case "before?":

@@ -235,6 +235,12 @@ def main():
          (0, (fixtures / "word-member.stdout").read_bytes(), b"")),
         ("pfs-parent", (fixtures / "pfs-parent.lgo").read_bytes(),
          (0, (fixtures / "pfs-parent.stdout").read_bytes(), b"")),
+        ("pfs-ext", (fixtures / "pfs-ext.lgo").read_bytes(),
+         (0, (fixtures / "pfs-ext.stdout").read_bytes(), b"")),
+        ("pfs-ext-depth", (fixtures / "pfs-ext-depth.lgo").read_bytes(),
+         (1, b"start\n", b"program.lgo:6:6: Too many nested operations in pfs.ext\n")),
+        ("pfs-ext-cancel", (fixtures / "pfs-ext-cancel.lgo").read_bytes(),
+         (0, b"cancelled\nrestarted\n", b"")),
         ("archived-parcel-prompts", parcel_prompts, (0, prompt_output, b"")),
         ("archived-parcel", parcel_game, None),
         ("terminal-readword", b'repeat 2 [print list? readword]\n', None),
@@ -281,6 +287,12 @@ def main():
                     expected_native = (1, b"1\n2\n", b"program.lgo:9: Can't divide by zero in weigh\n")
                 elif name == "cancel-restart":
                     expected_native = (0, b"start\ndone\n", b"")
+                elif name == "pfs-ext-depth":
+                    # The interpreter reuses its frame; the compiled profile
+                    # deliberately keeps its existing 32-call resource bound.
+                    expected_native = (0, b"start\ntxt\nunreachable\n", b"")
+                elif name == "pfs-ext-cancel":
+                    expected_native = (0, b"start\ndone\n", b"")
                 if observations(native) != expected_native:
                     raise AssertionError(f"{label} interpreter: {observations(native)!r}")
 
@@ -294,6 +306,9 @@ def main():
             if name == "cancel-restart":
                 sources = ["restart.c"]
                 (work / "restart.c").write_text(RESTART_HOST, encoding="ascii")
+            if name == "pfs-ext-cancel":
+                sources = ["restart.c"]
+                (work / "restart.c").write_bytes((fixtures / "crispllvm-cancel-host.c").read_bytes())
             require_success([emcc, *FLAGS, *sources, "-o", "program.wasm"], work)
             relocated = work / "relocated λ"
             relocated.mkdir()

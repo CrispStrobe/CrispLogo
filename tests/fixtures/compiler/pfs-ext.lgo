@@ -1,0 +1,25 @@
+; The helper is an unchanged excerpt from the admitted pfs source.
+to pfs.ext :name
+  if emptyp member ". :name [op "]
+  localmake "rest butfirst member ". :name
+  if emptyp member ". :rest [op lowercase :rest]
+  op pfs.ext :rest
+end
+
+print pfs.ext "README
+print pfs.ext "index.HTML
+print pfs.ext ".profile
+print pfs.ext "name.
+print pfs.ext "a..b.CsS
+print pfs.ext "...JSON
+print pfs.ext ".
+print pfs.ext "..
+print pfs.ext "
+print pfs.ext "Dir.Name/File.TXT
+print pfs.ext 123
+print pfs.ext "001.002
+print pfs.ext pfs.ext "a.b.C
+print word pfs.ext "left.Js pfs.ext "right.SvG
+make "saved pfs.ext "one.two.MiXeD
+repeat 40 [make "trash word "unused repcount]
+print :saved

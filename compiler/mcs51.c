@@ -221,6 +221,12 @@ bool lc_emit_mcs51(FILE *out, const LcProgram *program, const char *filename, FI
     bool checked = false, circuit = false, printing = false, remainder = false;
     for (int i = 1; i <= program->node_count; ++i) {
         LcOp op = program->nodes[i].op;
+        if (op == LC_OUTPUT_SELF) {
+            const LcNode *node = &program->nodes[i];
+            fprintf(errors, "%s:%u:%u: direct OUTPUT self-call is outside the MCS-51 profile\n",
+                    filename, node->line, node->column);
+            return false;
+        }
         checked |= op == LC_ADD || op == LC_SUB || op == LC_CIRCUIT;
         circuit |= op == LC_CIRCUIT;
         printing |= op == LC_PRINT;
