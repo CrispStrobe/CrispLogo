@@ -3,7 +3,8 @@
 [Download logoc-browser.tar.gz](../2026-12-14-js-wrap/package/logoc-browser.tar.gz) (235,184 bytes).
 This package compiles Logo locally in a module worker in browsers or Node.
 It includes the default compiler without optional CrispLib providers.
-For MCS-51, build the native compiler from source.
+For MCS-51, use the [native Linux compiler](../2026-12-14-logoc-linux/README.md)
+or build the native compiler from source.
 
 ## Use the package
 

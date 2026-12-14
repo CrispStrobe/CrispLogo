@@ -1,5 +1,9 @@
 # Standalone Logo compiler for Linux x86-64
 
+This is the historical 5 December package. The [14 December
+package](../2026-12-14-logoc-linux/README.md) includes the later compiler
+changes and native MCS-51 emission.
+
 [Download logoc-linux-x86_64.zip](logoc-linux-x86_64.zip). Extract the four
 files together. The static compiler translates a Logo file to C99, compact
 C89 or JavaScript. To build and run a native C application, install a C
@@ -54,7 +58,7 @@ and CMake 4.5.1 with Ninja 1.13.2 produced the same receipt.
 Verify a download against this checkout with Python 3:
 
 ```sh
-python3 scripts/package_logoc_linux.py verify logoc-linux-x86_64.zip
+python3 scripts/package_logoc_linux.py verify --release 2026-12-05 logoc-linux-x86_64.zip
 ```
 
 The [Linux package workflow](../../../../.github/workflows/compact-linux-package.yml)
@@ -62,14 +66,14 @@ contains the Debian package pins, downloads and build commands. It checks out
 the compiler source revision separately and passes the pinned Clang, LLD,
 musl, compiler-rt and readelf files to the [qualification
 script](../../../../scripts/qualify_logoc_musl.py). With its
-`logoc-replay/` directory available, reproduce the archive and run the package
-tests from the repository root:
+`historical-logoc-replay/` directory available, reproduce the archive and
+compare its bytes from the repository root:
 
 ```sh
-python3 scripts/package_logoc_linux.py build --replay logoc-replay --output rebuilt.zip
-python3 scripts/package_logoc_linux.py verify rebuilt.zip
-LOGOC_MUSL_REPLAY=logoc-replay LOGOC_REFERENCE=release-logoc/build-host/logoc \
-  python3 tests/test_logoc_linux_package.py -v
+python3 scripts/package_logoc_linux.py build --release 2026-12-05 \
+  --replay historical-logoc-replay --output rebuilt.zip
+python3 scripts/package_logoc_linux.py verify --release 2026-12-05 rebuilt.zip
+cmp rebuilt.zip docs/qualification/receipts/2026-12-05-logoc-linux/logoc-linux-x86_64.zip
 ```
 
 The replay preserves the [compile commands](compile.json), [driver

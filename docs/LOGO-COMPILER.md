@@ -8,6 +8,12 @@ and loops. A small runtime implements Logo values, dynamic bindings, console
 output, drawing and cancellation. The generated program carries the MIT
 notice and the same number formatter as the interpreter.
 
+Linux x86-64 users can [download the standalone compiler](qualification/receipts/2026-12-14-logoc-linux/README.md)
+and use the extracted `./logoc` in the commands below. It includes the
+default C99, compact C89, JavaScript and MCS-51 emitters without optional
+CrispLib providers. The [browser compiler](qualification/receipts/2026-12-14-browser-compiler/README.md)
+exposes C99, compact C89 and JavaScript.
+
 ## Export a standalone JavaScript module
 
 From the repository root, compile Hello and give its output to Node.
