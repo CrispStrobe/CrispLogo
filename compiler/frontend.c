@@ -96,6 +96,32 @@ static void copy_text(Parser *p, Token token, size_t skip, bool binding, char *d
     dest[len] = '\0';
 }
 
+// Only expression literals of the form "|...| are admitted here. The lexer
+// already protects their delimiters; bindings and data-list atoms continue
+// through copy_text with their existing refusal of escape/bar syntax.
+static void copy_quoted_word(Parser *p, Token token, LcNode *node)
+{
+    if (token.length < 2 || token.start[1] != '|') {
+        copy_text(p, token, 1, false, node->text);
+        return;
+    }
+    if (token.length < 3 || token.start[token.length - 1] != '|')
+        fail_at(p, token, "quoted bar word requires one complete |...| run");
+    size_t len = token.length - 3;
+    if (len >= LC_MAX_TEXT)
+        fail_at(p, token, "word exceeds compiler capacity");
+    for (size_t i = 0; i < len; ++i) {
+        char c = token.start[i + 2];
+        if (c == '|')
+            fail_at(p, token, "quoted bar word requires one complete |...| run");
+        if ((unsigned char)c < ' ' || (unsigned char)c > '~' || c == '\\')
+            fail_at(p, token, "escaped or non-ASCII words are outside the compiler pilot");
+        node->text[i] = c;
+    }
+    node->text[len] = '\0';
+    node->bar_literal = true;
+}
+
 static int find_proc(const LcProgram *program, const char *name)
 {
     for (int i = 0; i < program->proc_count; ++i)
@@ -404,8 +430,8 @@ static int call(Parser *p, CallForm form, unsigned depth)
 }
 
 // In a data list every non-bracket token is a word, including numbers,
-// operators, parentheses, and a leading quote or colon. Escape/bar syntax
-// is outside this profile, so the original token bytes are the element value.
+// operators, parentheses, and a leading quote or colon. Data-list escape/bar
+// syntax remains outside this profile; original token bytes are element values.
 static int literal_list(Parser *p, unsigned depth)
 {
     check_depth(p, depth);
@@ -491,8 +517,9 @@ static int primary(Parser *p, unsigned depth)
     if (token.type == TOKEN_COLON || token.type == TOKEN_QUOTED) {
         bool binding = token.type == TOKEN_COLON;
         int index = add_node(p, token, binding ? LC_VAR : LC_WORD);
-        char *text = p->program->nodes[index].text;
-        copy_text(p, token, 1, binding, text);
+        LcNode *node = &p->program->nodes[index];
+        if (binding) copy_text(p, token, 1, true, node->text);
+        else copy_quoted_word(p, token, node);
         return index;
     }
     if (token.type == TOKEN_NUMBER) {

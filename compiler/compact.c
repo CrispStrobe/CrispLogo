@@ -35,6 +35,11 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
                     filename, node->line, node->column);
             return false;
         }
+        if (node->bar_literal) {
+            fprintf(errors, "%s:%u:%u: quoted bar word is outside the compact C89 profile\n",
+                    filename, node->line, node->column);
+            return false;
+        }
         switch (node->op) {
         case LC_GCD: break;
         case LC_NUMBER:

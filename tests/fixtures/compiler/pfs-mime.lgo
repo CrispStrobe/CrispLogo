@@ -1,0 +1,71 @@
+; Both helpers are unchanged excerpts from the admitted pfs source.
+to pfs.ext :name
+  if emptyp member ". :name [op "]
+  localmake "rest butfirst member ". :name
+  if emptyp member ". :rest [op lowercase :rest]
+  op pfs.ext :rest
+end
+
+to pfs.mime :name
+  localmake "e pfs.ext :name
+  if emptyp :e [op "application/octet-stream]
+  if equalp :e "html [op "text/html]
+  if equalp :e "htm [op "text/html]
+  if equalp :e "css [op "text/css]
+  if equalp :e "js [op "application/javascript]
+  if equalp :e "json [op "application/json]
+  if equalp :e "txt [op "text/plain]
+  if equalp :e "svg [op "|image/svg+xml|]
+  if equalp :e "png [op "image/png]
+  if equalp :e "jpg [op "image/jpeg]
+  if equalp :e "jpeg [op "image/jpeg]
+  if equalp :e "gif [op "image/gif]
+  if equalp :e "bmp [op "image/bmp]
+  if equalp :e "ico [op "image/x-icon]
+  op "application/octet-stream
+end
+
+print pfs.mime "file.html
+print pfs.mime "Dir.Name/File.HtMl
+print pfs.mime "file.htm
+print pfs.mime "Dir.Name/File.HtM
+print pfs.mime "file.css
+print pfs.mime "Dir.Name/File.CsS
+print pfs.mime "file.js
+print pfs.mime "Dir.Name/File.Js
+print pfs.mime "file.json
+print pfs.mime "Dir.Name/File.JsOn
+print pfs.mime "file.txt
+print pfs.mime "Dir.Name/File.TxT
+print pfs.mime "file.svg
+print pfs.mime "Dir.Name/File.SvG
+print pfs.mime "file.png
+print pfs.mime "Dir.Name/File.PnG
+print pfs.mime "file.jpg
+print pfs.mime "Dir.Name/File.JpG
+print pfs.mime "file.jpeg
+print pfs.mime "Dir.Name/File.JpEg
+print pfs.mime "file.gif
+print pfs.mime "Dir.Name/File.GiF
+print pfs.mime "file.bmp
+print pfs.mime "Dir.Name/File.BmP
+print pfs.mime "file.ico
+print pfs.mime "Dir.Name/File.IcO
+print pfs.mime "README
+print pfs.mime "
+print pfs.mime ".
+print pfs.mime "..
+print pfs.mime "name.
+print pfs.mime ".profile
+print pfs.mime "a..b.unknown
+print pfs.mime "file.zip
+print pfs.mime "123
+print pfs.mime "001.002
+print pfs.mime ".SVG
+print pfs.mime "...JSON
+print pfs.mime "A.PNG.B.Js
+print pfs.mime 123
+make "saved pfs.mime "first.SVG
+repeat 40 [make "trash word "unused repcount]
+print pfs.mime "second.TXT
+print :saved

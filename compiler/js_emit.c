@@ -86,6 +86,7 @@ static const char *inspection_op(LcOp op)
     case LC_COUNT: return "count";
     case LC_ITEM: return "item";
     case LC_FIRST: return "first";
+    case LC_REVERSE: return "reverse";
     case LC_LOWERCASE: return "lowercase";
     case LC_MEMBER_P: return "member?";
     case LC_BEFORE_P: return "before?";
@@ -254,7 +255,7 @@ static void expression(JsEmitter *e, int id, int loop, bool needs_value)
         repeat_counter(e->out, loop);
         fputc(')', e->out);
         break;
-    case LC_ITEM: case LC_FIRST: case LC_COUNT: case LC_EMPTY_P: case LC_WORD_P: case LC_NUMBER_P: case LC_LIST_P:
+    case LC_ITEM: case LC_FIRST: case LC_REVERSE: case LC_COUNT: case LC_EMPTY_P: case LC_WORD_P: case LC_NUMBER_P: case LC_LIST_P:
     case LC_LOWERCASE: case LC_MEMBER_P: case LC_BEFORE_P: case LC_NOT:
         fprintf(e->out, "r.inspect(\"%s\", ", inspection);
         js_string(e->out, n->text);
@@ -407,7 +408,12 @@ bool lc_emit_js(FILE *out, const LcProgram *program, const char *filename, FILE 
 {
     for (int i = 1; i <= program->node_count; ++i) {
         const LcNode *n = &program->nodes[i];
-        if (!supported(n->op) || (n->stages_inputs && !builds_list(n->op) && n->op != LC_FIRST && n->op != LC_INT && n->op != LC_ABS && n->op != LC_SIN && n->op != LC_REMAINDER && n->op != LC_BEFORE_P && n->op != LC_RANDOM && n->op != LC_RERANDOM)) {
+        if (n->bar_literal) {
+            fprintf(errors, "%s:%u:%u: quoted bar word is outside the JavaScript profile\n",
+                    filename, n->line, n->column);
+            return false;
+        }
+        if (!supported(n->op) || (n->stages_inputs && !builds_list(n->op) && n->op != LC_FIRST && n->op != LC_REVERSE && n->op != LC_INT && n->op != LC_ABS && n->op != LC_SIN && n->op != LC_REMAINDER && n->op != LC_BEFORE_P && n->op != LC_RANDOM && n->op != LC_RERANDOM)) {
             fprintf(errors, "%s:%u:%u: %s is outside the JavaScript profile\n",
                     filename, n->line, n->column,
                     n->op == LC_OUTPUT_SELF ? "direct OUTPUT self-call" : n->text);

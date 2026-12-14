@@ -1,0 +1,69 @@
+; Copyright 2026 CrispLogo contributors. MIT; see LICENSE.
+; REVERSE changes outer order, preserving word spelling and nested values.
+to seen :label :value
+  make "calls :calls + 1
+  print :label
+  output :value
+end
+
+to replace.key
+  make "key [changed]
+  print "replace
+  output [later]
+end
+
+to turn :value
+  output reverse :value
+end
+
+to keep.nested
+  localmake "temporary list (list "007 [Blue [gold]]) "tail
+  output reverse :temporary
+end
+
+print reverse "Alphabet
+print ReVeRsE "007
+print reverse 007
+print reverse -123
+print reverse -0
+print reverse 0.25
+print reverse 1000000
+print reverse 1e30 * 1e30
+print reverse 0 - (1e30 * 1e30)
+print reverse 0 * (1e30 * 1e30)
+print wordp reverse "
+print count reverse "
+print reverse "
+print listp reverse []
+print count reverse []
+print reverse []
+print reverse [007 two]
+print reverse [[007 [Blue]] tail]
+print listp first reverse [head []]
+print reverse reverse [head [007 [Blue]] []]
+print reverse (list quotient 1 3 "ignored)
+print reverse (sentence [007 two] "tail)
+print reverse list list "kept [Blue [gold]] "tail
+print equalp reverse 7 "007
+print equalp first reverse [007 7] "007
+print sum reverse "700 2
+print numberp first reverse [9 1n2147483648]
+print sum first reverse [9 1n2147483648] 2
+
+make "calls 0
+print (ReVeRsE seen "visited [one [two]])
+print :calls
+
+make "key [007 [Blue gold]]
+make "saved reverse (list :key replace.key)
+print :saved
+print :key
+
+make "owned keep.nested
+repeat 5 [make "discard list [unused] [new]]
+print :owned
+print turn :owned
+print first first turn :owned
+print sum first first turn :owned 2
+print reverse first first turn :owned
+print :owned

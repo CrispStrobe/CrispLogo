@@ -20,6 +20,8 @@ const cases = [
     {profile: 'c99', filename: 'square.lgo', result: 'c99Sha256', path: '../web/examples/square.lgo'},
     {profile: 'c99', filename: 'pfs-parent.lgo', result: 'pfsParentC99Sha256', path: './fixtures/compiler/pfs-parent.lgo'},
     {profile: 'c99', filename: 'pfs-ext.lgo', result: 'pfsExtC99Sha256', path: './fixtures/compiler/pfs-ext.lgo'},
+    {profile: 'c99', filename: 'pfs-mime.lgo', result: 'pfsMimeC99Sha256', path: './fixtures/compiler/pfs-mime.lgo'},
+    {profile: 'c99', filename: 'bar-word.lgo', result: 'barWordC99Sha256', path: './fixtures/compiler/bar-word.lgo'},
     {profile: 'c99', filename: 'word-member.lgo', result: 'wordMemberC99Sha256', path: './fixtures/compiler/word-member.lgo'},
     {profile: 'c99', filename: 'stars.lgo', result: 'starsC99Sha256', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
     {profile: 'js', filename: 'stars.lgo', result: 'starsJsSha256', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
@@ -39,6 +41,7 @@ const cases = [
     {profile: 'js', filename: 'startup-while.lgo', result: 'whileJsSha256', path: './fixtures/compiler/startup-while.lgo'},
     {profile: 'js', filename: 'startup-before.lgo', result: 'beforeJsSha256', path: './fixtures/compiler/startup-before.lgo'},
     {profile: 'js', filename: 'startup-first.lgo', result: 'firstJsSha256', path: './fixtures/compiler/startup-first.lgo'},
+    {profile: 'js', filename: 'startup-reverse.lgo', result: 'reverseJsSha256', path: './fixtures/compiler/startup-reverse.lgo'},
     {profile: 'js', filename: 'startup-sin-angles.lgo', result: 'sinAnglesJsSha256', path: './fixtures/compiler/startup-sin-angles.lgo'},
     {profile: 'js', filename: 'startup-int.lgo', result: 'intJsSha256', path: './fixtures/compiler/startup-int.lgo'},
     {profile: 'js', filename: 'startup-abs.lgo', result: 'absJsSha256', path: './fixtures/compiler/startup-abs.lgo'}
