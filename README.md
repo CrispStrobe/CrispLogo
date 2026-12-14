@@ -4,7 +4,6 @@ CrispLogo is a portable Logo interpreter and compiler derived from [Blair Leduc�
 
 This fork lives at **`CrispStrobe/CrispLogo`**. Its interpreter is `logo` and its compiler is `logoc`. The language follows the Pico Logo dialect, modeled on Apple Logo II. The [Pico Logo Reference](reference/Pico_Logo_Reference.md) documents the interpreter’s commands. Each compiler target supports a defined subset.
 
-To count set bits in two bytes with `clpopcount16 high low`, see [the CrispLib reporter and build example](docs/CRISPLIB-POPCOUNT16.md).
 
 ## Draw in a browser
 
@@ -118,6 +117,8 @@ Set `CRISPLIB_BASE64_ROOT` to a matching CrispLib checkout when configuring the 
 
 Stage up to 124 ASCII codes at consecutive indices from zero. Read field −1 for the output length or a zero-based index for a decoded byte. A capacity of 0 through 93 is valid. Index zero starts a new input, and `clb64put (0 - 1) 0` starts an empty one. Each program begins with an empty buffer. For example, staging the four codes 81, 81, 61, 61 (`QQ==`) makes `clb64read 1 0` report 65. The [CrispLib guide](https://github.com/CrispStrobe/CrispLib/blob/work/base64-consumers/docs/base64-basic-logo.md) describes return codes and includes runnable programs for both languages.
 
+To count set bits in two bytes with `clpopcount16 high low`, see [the CrispLib reporter and build example](docs/CRISPLIB-POPCOUNT16.md).
+
 ### CRC-8/SMBUS
 
 `crispcrc8 state octet` updates an eight-bit checksum with one byte.
@@ -126,6 +127,18 @@ example, `print crispcrc8 0 65` prints 192 for the ASCII letter A. The
 host interpreter, both C compiler profiles and the optional browser
 runtime support this reporter. See the [build instructions and complete
 check string](docs/LOGO-COMPILER.md#crc-8smbus).
+
+The optional [CrispLib hexadecimal encoder](docs/CRISPLIB-HEX-ENCODE.md) exposes
+`clhexeput` and `clhexeread` in the interpreter, browser worker and compiled Logo.
+
+### Circuit peripherals
+
+Brickwright's **Run in Circuit** action uses compact C89 compilation with
+`LOGO_ENABLE_CIRCUIT=ON`. Write `(clcircuit service a b c d)` to call the
+linked CrispLib Circuit provider. The reporter takes five integers and returns
+the provider result. Use zero for unused arguments. The ordinary Logo
+interpreter and other code generation profiles continue to use their existing
+primitive sets. See the [CrispLib circuit ABI](https://github.com/CrispStrobe/CrispLib/blob/main/include/crisp/circuit.h).
 
 ## Use a PicoCalc
 
@@ -140,15 +153,3 @@ To install the fork on a device, follow the [firmware build instructions](CONTRI
 - Blair Leduc created Pico Logo. CrispStrobe maintains this portable fork. The [MIT license](LICENSE) carries the upstream copyright and permission notice. Native, browser and board builds have additional component notices, including those for the wireless firmware. See the [runtime and board dependency inventory](docs/EXAMPLE-PROVENANCE.md#runtime-and-board-dependencies).
 
 Raspberry Pi is a trademark of Raspberry Pi Ltd.
-
-The optional [CrispLib hexadecimal encoder](docs/CRISPLIB-HEX-ENCODE.md) exposes
-`clhexeput` and `clhexeread` in the interpreter, browser worker and compiled Logo.
-
-### Circuit peripherals
-
-Brickwright's **Run in Circuit** action uses compact C89 compilation with
-`LOGO_ENABLE_CIRCUIT=ON`. Write `(clcircuit service a b c d)` to call the
-linked CrispLib Circuit provider. The reporter takes five integers and returns
-the provider result. Use zero for unused arguments. The ordinary Logo
-interpreter and other code generation profiles continue to use their existing
-primitive sets. See the [CrispLib circuit ABI](https://github.com/CrispStrobe/CrispLib/blob/main/include/crisp/circuit.h).
