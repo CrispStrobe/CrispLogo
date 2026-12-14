@@ -3,13 +3,18 @@
   "implementation_revision": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
   "implementation_tree": "199c2a2388a3da6d4faafec7f3b9875bc63dd3af",
   "scope": "All retained receipt files, excluding this inventory itself. Original archives and extracted files are retained byte for byte.",
-  "file_count": 132,
-  "total_bytes": 2583860,
+  "file_count": 134,
+  "total_bytes": 2591998,
   "files": [
     {
       "path": ".gitattributes",
       "bytes": 339,
       "sha256": "0d6611cbd0e0004c633e6dc2c514180c1320ab62527d6aabb3ede50cfd652f0c"
+    },
+    {
+      "path": "hosted/apple-final-attempt.json",
+      "bytes": 1958,
+      "sha256": "f08d4d4d63723d853d1dcaf3396db4fb6fdfa1e793f7c33c80e4f7afcc2030e3"
     },
     {
       "path": "hosted/apple-initial-annotations.json",
@@ -363,8 +368,8 @@
     },
     {
       "path": "hosted/desktop-retry.json",
-      "bytes": 11815,
-      "sha256": "9adc7ebe535151909397552ab95bece676dcd6ac66d06749f4b4b8c08d867a33"
+      "bytes": 13571,
+      "sha256": "ec60788f2ccd77f4431cd1bacca6fc3614b9bb53f44d59f4f82facd4a97586e2"
     },
     {
       "path": "hosted/native/host-tests.log.gz",
@@ -378,8 +383,8 @@
     },
     {
       "path": "hosted/source-identities.json",
-      "bytes": 1343,
-      "sha256": "10488aa1c0406161bae979d4dbf6b53ca5a0df0a45d0aa613519d1a8703ccd1e"
+      "bytes": 1531,
+      "sha256": "be96e33c5091b5a9dab267975eebeb468dd0004199704d555cc2060682ab5d8c"
     },
     {
       "path": "hosted/toolchains/artifact-verification.json",
@@ -437,9 +442,14 @@
       "sha256": "0f219df80921eee01191d584d19115d0232b1441d1e788366f055bbe081613d9"
     },
     {
+      "path": "hosted/workflows-final.json",
+      "bytes": 4106,
+      "sha256": "4724779af395e1396883c379a8d63f0ee4b1cb9eaa58c9a9be1e8a404f2690fe"
+    },
+    {
       "path": "hosted/workflows.json",
-      "bytes": 4354,
-      "sha256": "d07a2a8dbe9d7d9c2712e3a488cf920797180ccd6b18943bbac61595123a97c4"
+      "bytes": 4484,
+      "sha256": "cae149b10312d15553cba0721e9e60c7a732dc705ee12cddfd31c955745fd2ac"
     },
     {
       "path": "local/baseline-emission.json",

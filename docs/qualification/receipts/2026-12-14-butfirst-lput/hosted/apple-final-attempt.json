@@ -1,0 +1,45 @@
+{
+  "captured_at_utc": "2026-12-14T08:47:33.963Z",
+  "source_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291830/attempts/3/jobs",
+  "workflow_run": {
+    "id": 49239291830,
+    "run_attempt": 3,
+    "status": "completed",
+    "conclusion": "failure",
+    "head_sha": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+    "updated_at": "2026-12-14T08:45:10Z",
+    "html_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49239291830"
+  },
+  "job": {
+    "id": 151499643772,
+    "run_id": 49239291830,
+    "workflow_name": "Native desktop compiler",
+    "head_branch": "work/startup-tail-page-list-20261214",
+    "run_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291830",
+    "run_attempt": 3,
+    "node_id": "CR_kwDOWF2Pgc8AAAAjRhUbfA",
+    "head_sha": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+    "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/jobs/151499643772",
+    "html_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49239291830/job/151499643772",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "created_at": "2026-12-14T08:30:08Z",
+    "started_at": "2026-12-14T08:30:08Z",
+    "completed_at": "2026-12-14T08:45:09Z",
+    "name": "Execute transferred C99 and native logoc on Apple Silicon",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/check-runs/151499643772",
+    "labels": [
+      "macos-15"
+    ],
+    "runner_id": 0,
+    "runner_name": "",
+    "runner_group_id": 0,
+    "runner_group_name": ""
+  },
+  "annotation_fetch": {
+    "available": false,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+  },
+  "observation": "The third Apple Silicon job completed cancelled without execution steps and with runner_id 0 and an empty runner_name. No Apple Silicon test execution is established by this attempt."
+}

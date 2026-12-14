@@ -9,10 +9,10 @@ This queue was reconciled on **14 December 2026** through CL10.16/CL11.16,
 JavaScript BUTFIRST and C99 page-list
 LPUT. Their [qualification record](docs/qualification/2026-12-14-butfirst-lput.md)
 retains native, three-engine browser, extracted-package and hosted toolchain
-acceptance. Five desktop hosts pass. PR #109 remains unmerged while its third
-Apple Silicon attempt waits for a runner after two acquisition failures.
-Close that implementation and its qualification follow-up before starting
-another language slice. Each linked
+acceptance. PR #109 merged at `75268d34` with five desktop hosts validated.
+All three Apple Silicon attempts ended before runner execution. The owner
+authorized progress despite runner-capacity shortages; Apple Silicon remains
+unvalidated for this revision, and its workflow remains enabled. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
 a supplier dependency or hardware work; its description says which.
@@ -158,8 +158,9 @@ all ten pieces of the unchanged `pfs.head` helper, retaining results under a
 compiler-worker suites, all three browser engines, 21 offline exports, all
 27 released-CrispLLVM outcomes, ACK and the four supplier workflows pass.
 The original reports and exact tested compiler package are retained. The
-desktop baseline passes on five hosts. Two Apple Silicon attempts failed to
-acquire a hosted runner; a third attempt is queued on unchanged source.
+desktop baseline passes on five hosts. All three Apple Silicon attempts ended
+without an assigned runner or executed test steps. The implementation merged
+with this explicit validation gap under the owner's capacity instruction.
 
 - [ ] **[CL10.17 · JavaScript startup drawings](docs/COMPILER-TARGETS.md#cl1017-javascript-complete-startup-drawing-qualification).**
   Execute the admitted, unchanged arc and circle helpers. Compare signed and

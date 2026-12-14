@@ -41,7 +41,8 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 ## 14 December 2026
 
 - **JavaScript BUTFIRST and C99 page-list LPUT (CL10.16/CL11.16).**
-  [PR #109](https://github.com/CrispStrobe/CrispLogo/pull/109) preserves
+  [PR #109](https://github.com/CrispStrobe/CrispLogo/pull/109), merged at
+  `75268d34`, preserves
   byte-word spelling, immutable list tails, returned values, one-time effects,
   authored diagnostics and staged-input limits for BUTFIRST/BF. The full
   unchanged startup compiles; its `insert` and `sort.into` helpers pass
@@ -64,11 +65,13 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
   parenthesized `http.element` at 97:20. CL10.17 scopes combined startup drawing
   execution; CL11.17 scopes the bounded pure markup helper. Seven applicable
   hosted workflows pass. Five desktop hosts pass 81 application observations,
-  37 driver cases and 41 ABI inspections. Two Apple Silicon attempts were
-  cancelled before execution; GitHub's annotations identify hosted-runner
-  acquisition failure and macOS ARM64 capacity constraints. A third attempt
-  is queued on unchanged source. PR #109 remains unmerged while this gate is
-  outstanding.
+  37 driver cases and 41 ABI inspections. Three Apple Silicon attempts were
+  cancelled before execution; the first two preserved annotations identify
+  hosted-runner acquisition failure and macOS ARM64 capacity constraints.
+  The third attempt has no assigned runner or test steps. The owner explicitly
+  authorized progress despite runner-capacity shortages, so this revision
+  merged with Apple Silicon execution still unvalidated. No workflow was
+  disabled, and these results do not claim six-host acceptance.
   Published implementation `776033a4` and synthetic merge `acbe69a1` match the
   tested local tree. The exact 236,674-byte compiler package and original
   reports are retained; existing distribution and consumer pins are unchanged.

@@ -16,9 +16,12 @@ tree; their original source IDs are preserved in the
 
 **Seven applicable hosted workflow groups pass.** Native CI, packaged browser
 execution, ACK/CrispLLVM and the four supplier workflows are successful.
-Five native desktop hosts also pass. Two Apple Silicon attempts failed to
-acquire a hosted runner; a third attempt is queued on the unchanged source.
-PR #109 remains unmerged while that desktop gate is outstanding. The
+Five native desktop hosts also pass. All three Apple Silicon attempts ended
+before any test steps executed; the final job has no assigned runner.
+PR #109 merged as
+[`75268d34`](https://github.com/CrispStrobe/CrispLogo/commit/75268d34f42d467e90b9300c3a63c0201a3ed12a)
+under the owner's explicit instruction that runner capacity must not block
+ongoing work. Apple Silicon remains unvalidated for this revision. The
 [workflow snapshot](receipts/2026-12-14-butfirst-lput/hosted/workflows.json)
 records the current outcomes; Apple Silicon is excluded from completed totals.
 The [receipt inventory](receipts/2026-12-14-butfirst-lput/receipt-inventory.json)
@@ -261,7 +264,7 @@ Every available host identifies implementation head `776033a4`.
 | macOS Intel | 4 | 18 | 7 | 9 |
 | Windows x64 | 4 | 18 | 8 | 9 |
 | Windows ARM64 | 4 | 18 | 8 | 9 |
-| macOS Apple Silicon | Retry pending | — | — | — |
+| macOS Apple Silicon | Unvalidated: no runner acquired in three attempts | — | — | — |
 
 The first Apple Silicon job was observed queued and later concluded cancelled,
 with no steps or downloadable job log. GitHub's original
@@ -270,12 +273,18 @@ report failure to acquire a hosted runner after multiple attempts and macOS
 ARM64 capacity constraints. The first retry was also cancelled before
 execution, with the same failure and capacity notice in its
 [annotations](receipts/2026-12-14-butfirst-lput/hosted/apple-retry-annotations.json).
-A second retry of only that job is queued on unchanged source. The
+A second retry also ended cancelled, with `runner_id: 0`, an empty runner
+name and no steps. Its
+[original job metadata](receipts/2026-12-14-butfirst-lput/hosted/apple-final-attempt.json)
+establishes that tests never ran. The final attempt's annotations could not
+be retrieved through the available connector; no annotation result is inferred.
+The
 [retry record](receipts/2026-12-14-butfirst-lput/hosted/desktop-retry.json)
-retains both completed attempts, the annotation digests and the current job
-identity. The implementation and evidence remain available for review; merge
-is held until this gate passes. This record does not claim all-six-host
-acceptance for this implementation.
+retains all three completed attempts and the two available annotation digests.
+On 14 December the owner explicitly authorized progress without blocking on
+runner capacity. The implementation merged with this recorded validation gap;
+the Apple Silicon workflow remains enabled. This record does not claim
+all-six-host acceptance for this implementation.
 
 The [desktop verification](receipts/2026-12-14-butfirst-lput/hosted/desktop/desktop-verification.json)
 checks original ZIP/extraction bytes, source IDs, reference-C hashes, driver

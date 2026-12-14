@@ -308,8 +308,44 @@
     "original_job_id": 151490335152,
     "request_accepted": true,
     "production_source_changed": false,
-    "status": "queued",
+    "status": "completed",
     "new_job_id": 151499643772,
-    "conclusion": null
+    "conclusion": "cancelled",
+    "run_attempt": 3,
+    "job": {
+      "id": 151499643772,
+      "run_id": 49239291830,
+      "workflow_name": "Native desktop compiler",
+      "head_branch": "work/startup-tail-page-list-20261214",
+      "run_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291830",
+      "run_attempt": 3,
+      "node_id": "CR_kwDOWF2Pgc8AAAAjRhUbfA",
+      "head_sha": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/jobs/151499643772",
+      "html_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49239291830/job/151499643772",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-14T08:30:08Z",
+      "started_at": "2026-12-14T08:30:08Z",
+      "completed_at": "2026-12-14T08:45:09Z",
+      "name": "Execute transferred C99 and native logoc on Apple Silicon",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/check-runs/151499643772",
+      "labels": [
+        "macos-15"
+      ],
+      "runner_id": 0,
+      "runner_name": "",
+      "runner_group_id": 0,
+      "runner_group_name": ""
+    },
+    "observation": "The third Apple Silicon job completed cancelled without execution steps and with runner_id 0 and an empty runner_name. No Apple Silicon test execution is established by this attempt.",
+    "metadata": "apple-final-attempt.json"
+  },
+  "acceptance": {
+    "decision": "Merged with Apple Silicon execution unvalidated",
+    "authority": "Repository owner explicitly instructed on 14 December 2026 that hosted-runner capacity must not block ongoing work.",
+    "merged_commit": "75268d34f42d467e90b9300c3a63c0201a3ed12a",
+    "workflow_unchanged": true
   }
 }

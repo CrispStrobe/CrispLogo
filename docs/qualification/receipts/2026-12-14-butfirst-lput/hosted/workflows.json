@@ -1,7 +1,7 @@
 {
   "source": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
   "tree": "199c2a2388a3da6d4faafec7f3b9875bc63dd3af",
-  "recordedAt": "2026-12-14 08:31:04 UTC",
+  "recordedAt": "2026-12-14T08:47:33.963Z",
   "workflow_runs": [
     {
       "id": 49239292759,
@@ -96,16 +96,18 @@
     {
       "id": 49239291830,
       "name": "Native desktop compiler",
-      "status": "queued",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "failure",
       "run_number": 222,
       "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291830/jobs",
       "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49239291830/logs",
-      "workflow_id": 441448781
+      "workflow_id": 441448781,
+      "run_attempt": 3
     }
   ],
   "applicableWorkflows": 8,
   "successfulApplicableWorkflows": 7,
   "desktopAttempt": 3,
-  "mergeStatus": "Held pending Apple Silicon execution after two hosted-runner acquisition failures; no code or workflow changes."
+  "mergeStatus": "Merged at 75268d34 with Apple Silicon unvalidated after three attempts without runner execution, under explicit owner instruction to proceed despite runner capacity.",
+  "finalSnapshot": "workflows-final.json"
 }
