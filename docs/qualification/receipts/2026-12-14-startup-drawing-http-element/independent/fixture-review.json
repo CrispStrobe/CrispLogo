@@ -1,0 +1,307 @@
+{
+  "compiler_sha256": "f0d7bd72914f6df5bcd6b604c610b2359f7f2763dff2f4742d9d7b166abc8659",
+  "oracle_sha256": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32",
+  "fixtures": {
+    "http-element": {
+      "source_sha256": "ac7d80ced87a4aeb5f8201563a30ee3433a35407d24e4aef220bfdc898d5c65f",
+      "expected_sha256": "ff5c3b2e050b2712b1995359b34cc7523930aef751c0b2a36ffc8bd4aaeb9d47",
+      "expected_status": 0,
+      "expected_error": "",
+      "expected_stdout_latin1": "<h1>Hi</h1>\n<h1>Pico Logo Turtle</h1>\n<a href=/a>Parent directory</a>\n<p><a href=/left>left</a></p>\n<odd name data key=two words title=say \"hi\"><b>& raw</b></odd name>\n<007 id=001>009</007>\n<></>\n< =></>\n<p>a [b c] [] \"007 001</p>\n<p> x </p>\n<p>7 -2.5</p>\n<x a=0 b=1 c=2 d=3 e=4 f=5 g=6>y</x>\n<i>x</i>suffix\n<tag id=008>007 [nested 3]</tag>\nABCD\n<b>007</b>\n<a>old</a> tail\n<a>old</a>\n",
+      "oracle": {
+        "command": [
+          "/workspace/scratch/173188aaffbc/crisplogo-http-element/build-host/logo",
+          "/workspace/scratch/173188aaffbc/review-http/fixture-http-element/probe.lgo"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/fixture-http-element",
+        "status": 0,
+        "stdout_latin1": "<h1>Hi</h1>\n<h1>Pico Logo Turtle</h1>\n<a href=/a>Parent directory</a>\n<p><a href=/left>left</a></p>\n<odd name data key=two words title=say \"hi\"><b>& raw</b></odd name>\n<007 id=001>009</007>\n<></>\n< =></>\n<p>a [b c] [] \"007 001</p>\n<p> x </p>\n<p>7 -2.5</p>\n<x a=0 b=1 c=2 d=3 e=4 f=5 g=6>y</x>\n<i>x</i>suffix\n<tag id=008>007 [nested 3]</tag>\nABCD\n<b>007</b>\n<a>old</a> tail\n<a>old</a>\n",
+        "stderr_latin1": "",
+        "stdout_sha256": "ff5c3b2e050b2712b1995359b34cc7523930aef751c0b2a36ffc8bd4aaeb9d47",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compile": {
+        "command": [
+          "/workspace/scratch/173188aaffbc/crisplogo-http-element/build-host/logoc",
+          "/workspace/scratch/173188aaffbc/review-http/fixture-http-element/probe.lgo",
+          "-o",
+          "/workspace/scratch/173188aaffbc/review-http/fixture-http-element/probe.c"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/fixture-http-element",
+        "status": 0,
+        "stdout_latin1": "",
+        "stderr_latin1": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "generated_sha256": "98259973474566ab682415f314395cb2edc4bf90693f0d355024fc7486668cde",
+      "build": {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O2",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "/workspace/scratch/173188aaffbc/review-http/fixture-http-element/probe.c",
+          "-lm",
+          "-o",
+          "/workspace/scratch/173188aaffbc/review-http/fixture-http-element/probe"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/fixture-http-element",
+        "status": 0,
+        "stdout_latin1": "",
+        "stderr_latin1": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native": {
+        "command": [
+          "/workspace/scratch/173188aaffbc/review-http/fixture-http-element/probe"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/fixture-http-element",
+        "status": 0,
+        "stdout_latin1": "<h1>Hi</h1>\n<h1>Pico Logo Turtle</h1>\n<a href=/a>Parent directory</a>\n<p><a href=/left>left</a></p>\n<odd name data key=two words title=say \"hi\"><b>& raw</b></odd name>\n<007 id=001>009</007>\n<></>\n< =></>\n<p>a [b c] [] \"007 001</p>\n<p> x </p>\n<p>7 -2.5</p>\n<x a=0 b=1 c=2 d=3 e=4 f=5 g=6>y</x>\n<i>x</i>suffix\n<tag id=008>007 [nested 3]</tag>\nABCD\n<b>007</b>\n<a>old</a> tail\n<a>old</a>\n",
+        "stderr_latin1": "",
+        "stdout_sha256": "ff5c3b2e050b2712b1995359b34cc7523930aef751c0b2a36ffc8bd4aaeb9d47",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "passed": true,
+      "independent_expected_matches_checked_in": true
+    },
+    "pfs-parentlink": {
+      "source_sha256": "86e339709c2e1398fe7bc5d084df44eeaf5c76a56ccd0d82a4ef152fa667e07f",
+      "expected_sha256": "8a3a3943fccaa0551e14eb2efd61052a0a5478a2ec5a3eba55a718988cdcf413",
+      "expected_status": 0,
+      "expected_error": "",
+      "expected_stdout_latin1": "0\n\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/b>Parent directory</a></nav>\n<nav class=toolbar><a href=foo>Parent directory</a></nav>\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/b/>Parent directory</a></nav>\n1\n<nav class=toolbar><a href=/sd>Parent directory</a></nav>\n<nav class=toolbar><a href=/sd>Parent directory</a></nav>\n<nav class=toolbar><a href=/alpha>Parent directory</a></nav>\n<nav class=toolbar><a href=/alpha>Parent directory</a></nav>\n",
+      "oracle": {
+        "command": [
+          "/workspace/scratch/173188aaffbc/crisplogo-http-element/build-host/logo",
+          "/workspace/scratch/173188aaffbc/review-http/fixture-pfs-parentlink/probe.lgo"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/fixture-pfs-parentlink",
+        "status": 0,
+        "stdout_latin1": "0\n\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/b>Parent directory</a></nav>\n<nav class=toolbar><a href=foo>Parent directory</a></nav>\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/b/>Parent directory</a></nav>\n1\n<nav class=toolbar><a href=/sd>Parent directory</a></nav>\n<nav class=toolbar><a href=/sd>Parent directory</a></nav>\n<nav class=toolbar><a href=/alpha>Parent directory</a></nav>\n<nav class=toolbar><a href=/alpha>Parent directory</a></nav>\n",
+        "stderr_latin1": "",
+        "stdout_sha256": "8a3a3943fccaa0551e14eb2efd61052a0a5478a2ec5a3eba55a718988cdcf413",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compile": {
+        "command": [
+          "/workspace/scratch/173188aaffbc/crisplogo-http-element/build-host/logoc",
+          "/workspace/scratch/173188aaffbc/review-http/fixture-pfs-parentlink/probe.lgo",
+          "-o",
+          "/workspace/scratch/173188aaffbc/review-http/fixture-pfs-parentlink/probe.c"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/fixture-pfs-parentlink",
+        "status": 0,
+        "stdout_latin1": "",
+        "stderr_latin1": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "generated_sha256": "77b961536649b30fd7a47de733182323708a3d750279bcde5bc8d82e311d119e",
+      "build": {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O2",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "/workspace/scratch/173188aaffbc/review-http/fixture-pfs-parentlink/probe.c",
+          "-lm",
+          "-o",
+          "/workspace/scratch/173188aaffbc/review-http/fixture-pfs-parentlink/probe"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/fixture-pfs-parentlink",
+        "status": 0,
+        "stdout_latin1": "",
+        "stderr_latin1": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native": {
+        "command": [
+          "/workspace/scratch/173188aaffbc/review-http/fixture-pfs-parentlink/probe"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/fixture-pfs-parentlink",
+        "status": 0,
+        "stdout_latin1": "0\n\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/b>Parent directory</a></nav>\n<nav class=toolbar><a href=foo>Parent directory</a></nav>\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/b/>Parent directory</a></nav>\n1\n<nav class=toolbar><a href=/sd>Parent directory</a></nav>\n<nav class=toolbar><a href=/sd>Parent directory</a></nav>\n<nav class=toolbar><a href=/alpha>Parent directory</a></nav>\n<nav class=toolbar><a href=/alpha>Parent directory</a></nav>\n",
+        "stderr_latin1": "",
+        "stdout_sha256": "8a3a3943fccaa0551e14eb2efd61052a0a5478a2ec5a3eba55a718988cdcf413",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "passed": true,
+      "independent_expected_matches_checked_in": true
+    }
+  },
+  "helper_boundaries": [
+    {
+      "source_sha256": "2ec67568d4e637daac9b241d0ae0c3a4c3698fa23519bfb63478b4cebbfa7e25",
+      "expected_sha256": "44731804a40d102d4ab71a343ff67ca83fe22d429783618323e4f7bdf59d4999",
+      "expected_status": 0,
+      "expected_error": "",
+      "expected_stdout_latin1": "<nav class=toolbar><a href=/pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp>Parent directory</a></nav>\n",
+      "oracle": {
+        "command": [
+          "/workspace/scratch/173188aaffbc/crisplogo-http-element/build-host/logo",
+          "/workspace/scratch/173188aaffbc/review-http/parent-boundary-201/probe.lgo"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/parent-boundary-201",
+        "status": 0,
+        "stdout_latin1": "<nav class=toolbar><a href=/pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp>Parent directory</a></nav>\n",
+        "stderr_latin1": "",
+        "stdout_sha256": "44731804a40d102d4ab71a343ff67ca83fe22d429783618323e4f7bdf59d4999",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compile": {
+        "command": [
+          "/workspace/scratch/173188aaffbc/crisplogo-http-element/build-host/logoc",
+          "/workspace/scratch/173188aaffbc/review-http/parent-boundary-201/probe.lgo",
+          "-o",
+          "/workspace/scratch/173188aaffbc/review-http/parent-boundary-201/probe.c"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/parent-boundary-201",
+        "status": 0,
+        "stdout_latin1": "",
+        "stderr_latin1": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "generated_sha256": "1aef354aff82ff1e297469db1f7ef2fafc144eccc7e1e276f784bf6f9cd60f26",
+      "build": {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O2",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "/workspace/scratch/173188aaffbc/review-http/parent-boundary-201/probe.c",
+          "-lm",
+          "-o",
+          "/workspace/scratch/173188aaffbc/review-http/parent-boundary-201/probe"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/parent-boundary-201",
+        "status": 0,
+        "stdout_latin1": "",
+        "stderr_latin1": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native": {
+        "command": [
+          "/workspace/scratch/173188aaffbc/review-http/parent-boundary-201/probe"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/parent-boundary-201",
+        "status": 0,
+        "stdout_latin1": "<nav class=toolbar><a href=/pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp>Parent directory</a></nav>\n",
+        "stderr_latin1": "",
+        "stdout_sha256": "44731804a40d102d4ab71a343ff67ca83fe22d429783618323e4f7bdf59d4999",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "passed": true,
+      "parent_path_bytes": 201,
+      "navigation_word_bytes": 255
+    },
+    {
+      "source_sha256": "2ec67568d4e637daac9b241d0ae0c3a4c3698fa23519bfb63478b4cebbfa7e25",
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_status": 1,
+      "expected_error": "Out of space in pfs.parentlink",
+      "expected_stdout_latin1": "",
+      "oracle": {
+        "command": [
+          "/workspace/scratch/173188aaffbc/crisplogo-http-element/build-host/logo",
+          "/workspace/scratch/173188aaffbc/review-http/parent-boundary-202/probe.lgo"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/parent-boundary-202",
+        "status": 1,
+        "stdout_latin1": "",
+        "stderr_latin1": "/workspace/scratch/173188aaffbc/review-http/parent-boundary-202/probe.lgo:17: Out of space in pfs.parentlink\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "672c308cd7181f78550cabb3c4ef6848d990a8323686d0367756aa8d20fe8282"
+      },
+      "compile": {
+        "command": [
+          "/workspace/scratch/173188aaffbc/crisplogo-http-element/build-host/logoc",
+          "/workspace/scratch/173188aaffbc/review-http/parent-boundary-202/probe.lgo",
+          "-o",
+          "/workspace/scratch/173188aaffbc/review-http/parent-boundary-202/probe.c"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/parent-boundary-202",
+        "status": 0,
+        "stdout_latin1": "",
+        "stderr_latin1": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "generated_sha256": "1566bb5e4c72709dab03c3e4561513a7094d7c66332f0396a94c0784da6ce999",
+      "build": {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-pedantic-errors",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-O2",
+          "-DLOGO_LIST_HEAP_BYTES=4096",
+          "/workspace/scratch/173188aaffbc/review-http/parent-boundary-202/probe.c",
+          "-lm",
+          "-o",
+          "/workspace/scratch/173188aaffbc/review-http/parent-boundary-202/probe"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/parent-boundary-202",
+        "status": 0,
+        "stdout_latin1": "",
+        "stderr_latin1": "",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native": {
+        "command": [
+          "/workspace/scratch/173188aaffbc/review-http/parent-boundary-202/probe"
+        ],
+        "cwd": "/workspace/scratch/173188aaffbc/review-http/parent-boundary-202",
+        "status": 1,
+        "stdout_latin1": "",
+        "stderr_latin1": "/workspace/scratch/173188aaffbc/review-http/parent-boundary-202/probe.lgo:15:13: Out of space in pfs.parentlink\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "766efaa5bd427e528ee5ae32a5dfa6c89ee89049c8e93a2fdeab7b2b9189c8fd"
+      },
+      "passed": true,
+      "parent_path_bytes": 202,
+      "navigation_word_bytes": 256
+    }
+  ],
+  "passed": true,
+  "archived_helpers": [
+    {
+      "name": "pfs.trim",
+      "sha256": "43607c909140bded93d6d086026bb1eed7ac5e93fecb9e3af29fd8381ecb1b6d",
+      "bytes": 146,
+      "unchanged_in_fixture": true
+    },
+    {
+      "name": "pfs.parent",
+      "sha256": "1010ac807ff7f35f1261b6b3e715d4025df494a2158f2ae5701172683f07f68e",
+      "bytes": 68,
+      "unchanged_in_fixture": true
+    },
+    {
+      "name": "pfs.parentlink",
+      "sha256": "2878c71faf3adbf5ea458ac5cf12a41c425e827e8631aaee60b06e60a9e501f4",
+      "bytes": 197,
+      "unchanged_in_fixture": true
+    }
+  ]
+}

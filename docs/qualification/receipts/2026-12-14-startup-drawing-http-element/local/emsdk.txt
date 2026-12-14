@@ -1,0 +1,9 @@
+Setting up EMSDK environment (suppress these messages with EMSDK_QUIET=1)
+Adding directories to PATH:
+PATH += /workspace/scratch/4334039f326c/crispbasic/.build/emsdk
+PATH += /workspace/scratch/4334039f326c/crispbasic/.build/emsdk/upstream/emscripten
+
+Setting environment variables:
+PATH = /workspace/scratch/4334039f326c/crispbasic/.build/emsdk:/workspace/scratch/4334039f326c/crispbasic/.build/emsdk/upstream/emscripten:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback
+EMSDK = /workspace/scratch/4334039f326c/crispbasic/.build/emsdk
+EMSDK_NODE = /workspace/scratch/4334039f326c/crispbasic/.build/emsdk/node/24.19.0_64bit/bin/node

@@ -1,0 +1,612 @@
+{
+  "head": "1e34c1c322ffc6209d4af832d63a7692b28ba3f2",
+  "tree": "9c7e138ba9b5913d95d35464f79bb8802d1a80f1",
+  "syntheticMerge": "2c8232d0f48c0eba037e7604685e349dc3d05496",
+  "scope": "PR #111 executions only; no post-merge runs",
+  "sameTreeVerified": true,
+  "browser": {
+    "engines": {
+      "chromium": {
+        "version": "151.0.7922.34",
+        "compilerOutputs": 41,
+        "javascriptModules": 65,
+        "compiledWasmModules": 30,
+        "literalDiagnostics": 6,
+        "startupDrawing": {
+          "events": 687,
+          "strokes": 145,
+          "penUpMoves": 39,
+          "maximumDelta": 5.960464477539063e-08,
+          "tolerance": 0.0002,
+          "geometryDelta": 4.614889621734619e-05,
+          "headingTolerance": 0.001,
+          "nativeTraceSHA256": "9f75f51a602d9d45426fbdf4a70c9ed80a4cd5f63bfe292304ae57d508a78d5e"
+        },
+        "startupStopped": {
+          "status": "AbortError",
+          "strokes": 1,
+          "freshWorker": true,
+          "restarted": {
+            "status": 0,
+            "events": 687
+          }
+        },
+        "startupLifecycle": {
+          "cancel": {
+            "status": 2,
+            "text": "",
+            "strokes": 3,
+            "diagnostics": [
+              {
+                "file": "startup-drawing.lgo",
+                "line": 9,
+                "column": 3,
+                "message": "Stopped!"
+              }
+            ]
+          },
+          "reject": {
+            "status": 1,
+            "text": "",
+            "strokes": 1,
+            "diagnostics": [
+              {
+                "file": "startup-drawing.lgo",
+                "line": 9,
+                "column": 35,
+                "message": "Turtle host rejected event in arc.walk"
+              }
+            ]
+          },
+          "fresh": {
+            "status": 0,
+            "text": "",
+            "strokes": 145,
+            "diagnostics": []
+          }
+        },
+        "sameModuleStartupDrawingReplays": 2,
+        "retiredStartupDeliveries": 4
+      },
+      "firefox": {
+        "version": "153.0",
+        "compilerOutputs": 41,
+        "javascriptModules": 65,
+        "compiledWasmModules": 30,
+        "literalDiagnostics": 6,
+        "startupDrawing": {
+          "events": 687,
+          "strokes": 145,
+          "penUpMoves": 39,
+          "maximumDelta": 5.960464477539063e-08,
+          "tolerance": 0.0002,
+          "geometryDelta": 4.614889621734619e-05,
+          "headingTolerance": 0.001,
+          "nativeTraceSHA256": "9f75f51a602d9d45426fbdf4a70c9ed80a4cd5f63bfe292304ae57d508a78d5e"
+        },
+        "startupStopped": {
+          "status": "AbortError",
+          "strokes": 1,
+          "freshWorker": true,
+          "restarted": {
+            "status": 0,
+            "events": 687
+          }
+        },
+        "startupLifecycle": {
+          "cancel": {
+            "status": 2,
+            "text": "",
+            "strokes": 3,
+            "diagnostics": [
+              {
+                "file": "startup-drawing.lgo",
+                "line": 9,
+                "column": 3,
+                "message": "Stopped!"
+              }
+            ]
+          },
+          "reject": {
+            "status": 1,
+            "text": "",
+            "strokes": 1,
+            "diagnostics": [
+              {
+                "file": "startup-drawing.lgo",
+                "line": 9,
+                "column": 35,
+                "message": "Turtle host rejected event in arc.walk"
+              }
+            ]
+          },
+          "fresh": {
+            "status": 0,
+            "text": "",
+            "strokes": 145,
+            "diagnostics": []
+          }
+        },
+        "sameModuleStartupDrawingReplays": 2,
+        "retiredStartupDeliveries": 4
+      },
+      "webkit": {
+        "version": "26.5",
+        "compilerOutputs": 41,
+        "javascriptModules": 65,
+        "compiledWasmModules": 30,
+        "literalDiagnostics": 6,
+        "startupDrawing": {
+          "events": 687,
+          "strokes": 145,
+          "penUpMoves": 39,
+          "maximumDelta": 5.960464477539063e-08,
+          "tolerance": 0.0002,
+          "geometryDelta": 4.614889621734619e-05,
+          "headingTolerance": 0.001,
+          "nativeTraceSHA256": "9f75f51a602d9d45426fbdf4a70c9ed80a4cd5f63bfe292304ae57d508a78d5e"
+        },
+        "startupStopped": {
+          "status": "AbortError",
+          "strokes": 1,
+          "freshWorker": true,
+          "restarted": {
+            "status": 0,
+            "events": 687
+          }
+        },
+        "startupLifecycle": {
+          "cancel": {
+            "status": 2,
+            "text": "",
+            "strokes": 3,
+            "diagnostics": [
+              {
+                "file": "startup-drawing.lgo",
+                "line": 9,
+                "column": 3,
+                "message": "Stopped!"
+              }
+            ]
+          },
+          "reject": {
+            "status": 1,
+            "text": "",
+            "strokes": 1,
+            "diagnostics": [
+              {
+                "file": "startup-drawing.lgo",
+                "line": 9,
+                "column": 35,
+                "message": "Turtle host rejected event in arc.walk"
+              }
+            ]
+          },
+          "fresh": {
+            "status": 0,
+            "text": "",
+            "strokes": 145,
+            "diagnostics": []
+          }
+        },
+        "sameModuleStartupDrawingReplays": 2,
+        "retiredStartupDeliveries": 4
+      }
+    },
+    "packages": {
+      "logoc-browser.tar.gz": {
+        "bytes": 237370,
+        "sha256": "474fa026c0285026dc2e64470499d09d79e6d8131c2b236d83d75a7d39ebc799",
+        "members": 16,
+        "receiptSha256": "a44fb71f40b11b15bc3d6ed0ac3994e4928b793797659e9000de9545dd2751db",
+        "source": {
+          "dirty": false,
+          "repository": "https://github.com/CrispStrobe/CrispLogo",
+          "revision": "1e34c1c322ffc6209d4af832d63a7692b28ba3f2",
+          "tree": "9c7e138ba9b5913d95d35464f79bb8802d1a80f1"
+        },
+        "emcc": "4.0.23"
+      },
+      "pico-logo-browser.tar.gz": {
+        "bytes": 178449,
+        "sha256": "4da4f084d4428ac7456189166fddafda7eb83760254b04639916fd634e214780",
+        "members": 23,
+        "receiptSha256": "cd74c6b10327a7f0cdcc881d15eea0755345fc3f776e3c81ced537f79d0f558b",
+        "source": {
+          "dirty": false,
+          "repository": "https://github.com/CrispStrobe/pico-logo",
+          "revision": "1e34c1c322ffc6209d4af832d63a7692b28ba3f2",
+          "tree": "9c7e138ba9b5913d95d35464f79bb8802d1a80f1"
+        },
+        "emcc": "4.0.23"
+      }
+    },
+    "allThreeEngineModuleHashesAgree": true,
+    "startupVectorCount": 10,
+    "nodeSuites": {
+      "testCounts": [
+        68,
+        48,
+        48
+      ],
+      "passCounts": [
+        68,
+        48,
+        48
+      ],
+      "failureCounts": [
+        0,
+        0,
+        0
+      ],
+      "order": [
+        "interpreter API/worker",
+        "compiler source build",
+        "compiler extracted relocated package"
+      ]
+    },
+    "standaloneWasm": {
+      "passed": 39,
+      "applications": [
+        "archived-hello",
+        "literal-lists",
+        "computed-lists",
+        "word-member",
+        "pfs-parent",
+        "pfs-ext",
+        "pfs-mime",
+        "bar-word",
+        "pfs-page",
+        "pfs-head",
+        "list-lput",
+        "http-element",
+        "http-element-boundary",
+        "pfs-parentlink",
+        "http-element-odd",
+        "http-element-number",
+        "http-element-overflow",
+        "pfs-parentlink-input",
+        "http-element-cancel",
+        "page-literal-boundary",
+        "pfs-ext-depth",
+        "pfs-ext-cancel",
+        "archived-parcel-prompts",
+        "archived-parcel",
+        "terminal-readword",
+        "predicates",
+        "parcel-block",
+        "item",
+        "boundary-n",
+        "boundary-item",
+        "block-runtime-error",
+        "semantics",
+        "runtime-error",
+        "turtle-svg",
+        "archived-stars",
+        "archived-square",
+        "wrap-viewport",
+        "turtle-reset",
+        "cancel-restart"
+      ]
+    },
+    "offline": {
+      "browser": "151.0.7922.34",
+      "diagnostic": "lesson.lgo:2:3: unsupported or unknown procedure (unknown.operation)",
+      "retainedAfterFailedEdit": true,
+      "compilerWasmRequests": 23,
+      "offlineLoadsPerExport": 2,
+      "offlineNetworkRequests": 0,
+      "rejectedConnectivityProbes": 22,
+      "exportCount": 22
+    },
+    "interpreterHarness": {
+      "passed": 13,
+      "failed": 0,
+      "externalRequests": 0
+    },
+    "scopeNote": "The 30 compiled-Wasm browser modules do not include the new HTTP.ELEMENT modules; those execute in the 39 standalone-Wasm applications and released CrispLLVM suite."
+  },
+  "desktop": {
+    "hosts": {
+      "linux-arm64": {
+        "system": "Linux",
+        "machine": "aarch64",
+        "driverObservations": 7,
+        "applicationObservations": 18,
+        "abiBinaries": 9,
+        "compilerSha256": "db3039a4d58fc0a9c9279a2b34a2f7b261ba67374fa88f3f6a715d1624f608b6",
+        "binaryArchitectures": [
+          "aarch64"
+        ]
+      },
+      "linux-x86_64": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "driverObservations": 7,
+        "applicationObservations": 9,
+        "abiBinaries": 5,
+        "compilerSha256": "f36be9ab1c5077784696ab81ba96f9926c4c86a4a32ded50098ae3a6f3639a12",
+        "binaryArchitectures": [
+          "x86_64"
+        ]
+      },
+      "macos-arm64": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "driverObservations": 7,
+        "applicationObservations": 18,
+        "abiBinaries": 9,
+        "compilerSha256": "c1d7d80571bf3ccbad2a23d8871104c7a28e0fb8d76a46982c187466675b1ebe",
+        "binaryArchitectures": [
+          "arm64"
+        ],
+        "nativeHardwareVerified": true
+      },
+      "macos-x86_64": {
+        "system": "Darwin",
+        "machine": "x86_64",
+        "driverObservations": 7,
+        "applicationObservations": 18,
+        "abiBinaries": 9,
+        "compilerSha256": "2a97d568165d9f9d32951ddad7d277c0fc0424588f7da252ba04b839ff0ed46a",
+        "binaryArchitectures": [
+          "x86_64"
+        ]
+      },
+      "windows-arm64": {
+        "system": "Windows",
+        "machine": "ARM64",
+        "driverObservations": 8,
+        "applicationObservations": 18,
+        "abiBinaries": 9,
+        "compilerSha256": "3e864555c7cd3351549120813aa28f0a63ffe0f0504af311501b38c3f8359a95",
+        "binaryArchitectures": [
+          "ARM64"
+        ]
+      },
+      "windows-x64": {
+        "system": "Windows",
+        "machine": "AMD64",
+        "driverObservations": 8,
+        "applicationObservations": 18,
+        "abiBinaries": 9,
+        "compilerSha256": "4b218c6ebfd93a1deec11723039f1e05d5d6b240ea7eb9e73d77969d21fa892e",
+        "binaryArchitectures": [
+          "AMD64"
+        ]
+      }
+    },
+    "applicationObservations": 99,
+    "driverObservations": 44,
+    "abiBinaries": 50,
+    "applicationObservationsAgreeAfterCrLfNormalization": true
+  },
+  "crispllvm": {
+    "schema": "crisplogo-crispllvm-qualification/1",
+    "environment": "Node/WASI; generated C99 applications",
+    "package": "0.6.1",
+    "adapter": "0.8.0",
+    "manifestSha256": "3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55",
+    "packageSourceRevision": "3092ee5f34b8a6a2df91f9eff43df1aa3d7ce6c3",
+    "logocSha256": "5b46b34f913f30e73a0eab3f7cf0638ff5381084c5ba90802a890400317710fe",
+    "sourceRevision": "2c8232d0f48c0eba037e7604685e349dc3d05496",
+    "qualificationSha256": "bcc090ae00d17e9bec2151f27f43fef4b8c8d7569f832624b37776f837876de1",
+    "nativeCompiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "node": "v22.12.0",
+    "nodeOptions": [],
+    "host": {
+      "platform": "linux",
+      "arch": "x64"
+    },
+    "pass": true,
+    "passed": 36,
+    "total": 36,
+    "nativeWasmExactComparisons": 35,
+    "compileRefusals": 1,
+    "httpOutcomes": [
+      "http-element",
+      "http-element-boundary",
+      "pfs-parentlink",
+      "http-element-odd",
+      "http-element-number",
+      "http-element-overflow",
+      "pfs-parentlink-boundary",
+      "pfs-parentlink-overflow",
+      "http-element-cancel"
+    ],
+    "fixtureStdoutAndSourceHashesMatchHead": true
+  },
+  "ack": {
+    "sourceRevision": "2c8232d0f48c0eba037e7604685e349dc3d05496",
+    "ackRevision": "9314c7160650612a94a2ef047fa7de18faf96174",
+    "em22Cases": [
+      "bounds",
+      "compact-console",
+      "compact-range-failure",
+      "depth",
+      "underflow",
+      "wide-product"
+    ],
+    "em44Cases": [
+      "compact-console",
+      "compact-range-failure"
+    ],
+    "i386Cases": [
+      "compact-console",
+      "compact-range-failure"
+    ],
+    "mixedModelRejection": {
+      "image_created": false,
+      "status": 2,
+      "stderr": "external-em: module declares word/pointer 4/4 but em22 requires 2/2\n"
+    },
+    "startupControl": {
+      "c_runtime": 23,
+      "runtime_omitted": {
+        "image_created": false,
+        "link_status": 1,
+        "stderr": "Unresolved references\n  Procedures:\n    _m_a_i_n\n  Data:\n"
+      }
+    },
+    "em22Abi": {
+      "CBinding": 6,
+      "CFrame": 4,
+      "CHAR_BIT": 8,
+      "CValue": 4,
+      "int": 2,
+      "long": 4,
+      "pointer": 2,
+      "size_t": 2
+    }
+  },
+  "workflows": [
+    {
+      "name": "CrispLib hexadecimal encoder",
+      "id": 49249977004,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49249977004",
+      "jobs": [
+        {
+          "id": 151517291431,
+          "name": "hex-encode",
+          "conclusion": "success",
+          "runner_id": 1000591776
+        }
+      ]
+    },
+    {
+      "name": "ACK and CrispLLVM compatibility",
+      "id": 49249977069,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49249977069",
+      "jobs": [
+        {
+          "id": 151517292198,
+          "name": "C99 on released CrispLLVM with input and callbacks",
+          "conclusion": "success",
+          "runner_id": 1000591786
+        },
+        {
+          "id": 151517292680,
+          "name": "Compact C89 on ACK EM22, EM44 and i386",
+          "conclusion": "success",
+          "runner_id": 1000591800
+        }
+      ]
+    },
+    {
+      "name": "Native desktop compiler",
+      "id": 49249977074,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49249977074",
+      "jobs": [
+        {
+          "id": 151517292544,
+          "name": "Prepare and execute C99 on Linux x86-64",
+          "conclusion": "success",
+          "runner_id": 1000591779
+        },
+        {
+          "id": 151518714007,
+          "name": "Execute transferred C99 and native logoc on Windows ARM64",
+          "conclusion": "success",
+          "runner_id": 1000591784
+        },
+        {
+          "id": 151518714043,
+          "name": "Execute transferred C99 and native logoc on Apple Silicon",
+          "conclusion": "success",
+          "runner_id": 1000591802
+        },
+        {
+          "id": 151518714073,
+          "name": "Execute transferred C99 and native logoc on Windows x64",
+          "conclusion": "success",
+          "runner_id": 1000591783
+        },
+        {
+          "id": 151518714085,
+          "name": "Execute transferred C99 and native logoc on Intel macOS",
+          "conclusion": "success",
+          "runner_id": 1000591785
+        },
+        {
+          "id": 151518714111,
+          "name": "Execute transferred C99 and native logoc on Linux ARM64",
+          "conclusion": "success",
+          "runner_id": 1000591796
+        }
+      ]
+    },
+    {
+      "name": "CrispLib population count",
+      "id": 49249977080,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49249977080",
+      "jobs": [
+        {
+          "id": 151517291441,
+          "name": "popcount16",
+          "conclusion": "success",
+          "runner_id": 1000591797
+        }
+      ]
+    },
+    {
+      "name": "CrispLib calendar",
+      "id": 49249977089,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49249977089",
+      "jobs": [
+        {
+          "id": 151517292290,
+          "name": "calendar",
+          "conclusion": "success",
+          "runner_id": 1000591791
+        }
+      ]
+    },
+    {
+      "name": "CrispLib GCD",
+      "id": 49249977094,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49249977094",
+      "jobs": [
+        {
+          "id": 151517291765,
+          "name": "gcd",
+          "conclusion": "success",
+          "runner_id": 1000591788
+        }
+      ]
+    },
+    {
+      "name": "CI",
+      "id": 49249977117,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49249977117",
+      "jobs": [
+        {
+          "id": 151517292800,
+          "name": "Host tests + e2e",
+          "conclusion": "success",
+          "runner_id": 1000591769
+        },
+        {
+          "id": 151517295328,
+          "name": "Firmware (${{ matrix.preset }})",
+          "conclusion": "skipped",
+          "runner_id": null
+        }
+      ]
+    },
+    {
+      "name": "Standalone browser qualification",
+      "id": 49250231269,
+      "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49250231269",
+      "jobs": [
+        {
+          "id": 151518151130,
+          "name": "Pinned WASM and real browser",
+          "conclusion": "success",
+          "runner_id": 1000591777
+        }
+      ]
+    }
+  ],
+  "successfulExecutedJobs": 14,
+  "result": "passed"
+}

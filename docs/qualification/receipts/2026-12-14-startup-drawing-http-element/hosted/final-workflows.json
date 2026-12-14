@@ -1,0 +1,104 @@
+{
+  "workflow_runs": [
+    {
+      "id": 49250231269,
+      "name": "Standalone browser qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 466,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49250231269/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49250231269/logs",
+      "workflow_id": 440179959
+    },
+    {
+      "id": 49250231076,
+      "name": "CI",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 465,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49250231076/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49250231076/logs",
+      "workflow_id": 439990184
+    },
+    {
+      "id": 49249977004,
+      "name": "CrispLib hexadecimal encoder",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 103,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977004/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977004/logs",
+      "workflow_id": 442022491
+    },
+    {
+      "id": 49249977094,
+      "name": "CrispLib GCD",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 89,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977094/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977094/logs",
+      "workflow_id": 441955566
+    },
+    {
+      "id": 49249977093,
+      "name": "Standalone browser qualification",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 465,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977093/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977093/logs",
+      "workflow_id": 440179959
+    },
+    {
+      "id": 49249977080,
+      "name": "CrispLib population count",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 88,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977080/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977080/logs",
+      "workflow_id": 442048986
+    },
+    {
+      "id": 49249977089,
+      "name": "CrispLib calendar",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 89,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977089/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977089/logs",
+      "workflow_id": 441935859
+    },
+    {
+      "id": 49249977074,
+      "name": "Native desktop compiler",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 223,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977074/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977074/logs",
+      "workflow_id": 441448781
+    },
+    {
+      "id": 49249977117,
+      "name": "CI",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 464,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977117/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977117/logs",
+      "workflow_id": 439990184
+    },
+    {
+      "id": 49249977069,
+      "name": "ACK and CrispLLVM compatibility",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 37,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977069/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49249977069/logs",
+      "workflow_id": 452479130
+    }
+  ]
+}

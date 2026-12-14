@@ -1,0 +1,139 @@
+{
+  "target": "macos-arm64",
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "kernel_release": "24.6.0",
+    "compiler": {
+      "command": "/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+      "version": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+      "default_target": "arm64-apple-darwin24.6.0",
+      "resource_dir": "/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17"
+    },
+    "macos_version": "15.8.3",
+    "macos_build": "24H241",
+    "hardware_arm64": "1",
+    "proc_translated": "0",
+    "sdk_version": "15.5",
+    "sdk_path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk"
+  },
+  "binaries": [
+    {
+      "path": "build-host/logoc",
+      "bytes": 591048,
+      "sha256": "c1d7d80571bf3ccbad2a23d8871104c7a28e0fb8d76a46982c187466675b1ebe",
+      "format": "Mach-O",
+      "architectures": [
+        "arm64"
+      ],
+      "header": "/Users/runner/work/CrispLogo/CrispLogo/build-host/logoc:\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\nMH_MAGIC_64    ARM64        ALL  0x00     EXECUTE    18       1608   NOUNDEFS DYLDLINK TWOLEVEL PIE",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)"
+      ]
+    },
+    {
+      "path": "macos/transferred/relocated applications/hello",
+      "bytes": 34040,
+      "sha256": "9f9526b98f075ab1e12ca9dcf27912c82d3406ec66852bd33fc8bed54eb32051",
+      "format": "Mach-O",
+      "architectures": [
+        "arm64"
+      ],
+      "header": "/Users/runner/work/CrispLogo/CrispLogo/macos/transferred/relocated applications/hello:\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\nMH_MAGIC_64    ARM64        ALL  0x00     EXECUTE    17       1216   NOUNDEFS DYLDLINK TWOLEVEL PIE",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)"
+      ]
+    },
+    {
+      "path": "macos/transferred/relocated applications/parcel",
+      "bytes": 51976,
+      "sha256": "5a1f0658d415f5fa9cd23b31c8d93b413651c6386ad7db004a194bc67760907d",
+      "format": "Mach-O",
+      "architectures": [
+        "arm64"
+      ],
+      "header": "/Users/runner/work/CrispLogo/CrispLogo/macos/transferred/relocated applications/parcel:\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\nMH_MAGIC_64    ARM64        ALL  0x00     EXECUTE    17       1216   NOUNDEFS DYLDLINK TWOLEVEL PIE",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)"
+      ]
+    },
+    {
+      "path": "macos/transferred/relocated applications/runtime-error",
+      "bytes": 33984,
+      "sha256": "43be3fe7f675af714cb9b4300b34268f302d5e48fa648717eb529283f4f12330",
+      "format": "Mach-O",
+      "architectures": [
+        "arm64"
+      ],
+      "header": "/Users/runner/work/CrispLogo/CrispLogo/macos/transferred/relocated applications/runtime-error:\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\nMH_MAGIC_64    ARM64        ALL  0x00     EXECUTE    17       1216   NOUNDEFS DYLDLINK TWOLEVEL PIE",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)"
+      ]
+    },
+    {
+      "path": "macos/transferred/relocated applications/squares",
+      "bytes": 34760,
+      "sha256": "f2ddeb018322c95cf1a6945ba8df2ddd364056c10a0c1cdc7ec83ce9c16900cb",
+      "format": "Mach-O",
+      "architectures": [
+        "arm64"
+      ],
+      "header": "/Users/runner/work/CrispLogo/CrispLogo/macos/transferred/relocated applications/squares:\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\nMH_MAGIC_64    ARM64        ALL  0x00     EXECUTE    17       1136   NOUNDEFS DYLDLINK TWOLEVEL PIE",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)"
+      ]
+    },
+    {
+      "path": "macos/native/relocated applications/hello",
+      "bytes": 34040,
+      "sha256": "9f9526b98f075ab1e12ca9dcf27912c82d3406ec66852bd33fc8bed54eb32051",
+      "format": "Mach-O",
+      "architectures": [
+        "arm64"
+      ],
+      "header": "/Users/runner/work/CrispLogo/CrispLogo/macos/native/relocated applications/hello:\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\nMH_MAGIC_64    ARM64        ALL  0x00     EXECUTE    17       1216   NOUNDEFS DYLDLINK TWOLEVEL PIE",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)"
+      ]
+    },
+    {
+      "path": "macos/native/relocated applications/parcel",
+      "bytes": 51976,
+      "sha256": "5a1f0658d415f5fa9cd23b31c8d93b413651c6386ad7db004a194bc67760907d",
+      "format": "Mach-O",
+      "architectures": [
+        "arm64"
+      ],
+      "header": "/Users/runner/work/CrispLogo/CrispLogo/macos/native/relocated applications/parcel:\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\nMH_MAGIC_64    ARM64        ALL  0x00     EXECUTE    17       1216   NOUNDEFS DYLDLINK TWOLEVEL PIE",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)"
+      ]
+    },
+    {
+      "path": "macos/native/relocated applications/runtime-error",
+      "bytes": 33984,
+      "sha256": "43be3fe7f675af714cb9b4300b34268f302d5e48fa648717eb529283f4f12330",
+      "format": "Mach-O",
+      "architectures": [
+        "arm64"
+      ],
+      "header": "/Users/runner/work/CrispLogo/CrispLogo/macos/native/relocated applications/runtime-error:\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\nMH_MAGIC_64    ARM64        ALL  0x00     EXECUTE    17       1216   NOUNDEFS DYLDLINK TWOLEVEL PIE",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)"
+      ]
+    },
+    {
+      "path": "macos/native/relocated applications/squares",
+      "bytes": 34760,
+      "sha256": "f2ddeb018322c95cf1a6945ba8df2ddd364056c10a0c1cdc7ec83ce9c16900cb",
+      "format": "Mach-O",
+      "architectures": [
+        "arm64"
+      ],
+      "header": "/Users/runner/work/CrispLogo/CrispLogo/macos/native/relocated applications/squares:\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\nMH_MAGIC_64    ARM64        ALL  0x00     EXECUTE    17       1136   NOUNDEFS DYLDLINK TWOLEVEL PIE",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)
+Node v24.24.0
+Application flags: -std=c99 -O2 -sSTANDALONE_WASM=1 -sSUPPORT_LONGJMP=wasm -sALLOW_MEMORY_GROWTH=0 -sINITIAL_MEMORY=2097152 -sSTACK_SIZE=262144
+archived-hello: passed, 12738 bytes, sha256 e3de98e018d6174cc18e45d5485e073932e7da3fb320d937b9089bc69103999e
+literal-lists: passed, 16110 bytes, sha256 c6d31b6a84347d334f1dd0656ec3a20e47ad2406a2191fc9ca719a59e8063bb8
+computed-lists: passed, 57318 bytes, sha256 7c72e2c22ef32e501598c32c26277a3b9043e92595d5e5c27e31eef8ecb5d4ad
+word-member: passed, 48972 bytes, sha256 8dfaf30a85727c6b2d92a23f243f7b40d8feb8190e1df91309cfbaba057b26ad
+pfs-parent: passed, 53224 bytes, sha256 fa80158a20dc5dfec457c68b7eb27f969d3c91db0df728eb9016d4a5759ea9f0
+pfs-ext: passed, 40627 bytes, sha256 9edd6d29794fba44a31a1d41f212a52615b241a9c187c44c97d2a386989e35ed
+pfs-mime: passed, 86731 bytes, sha256 64c7eba1b757db76ca91cb685b052d16aa21a6796d9f22ed8e0948aaf9776d34
+bar-word: passed, 47496 bytes, sha256 ca3b1072cad4b0e710e8a70d23f02024817270ee2bbdeb46af948765ddbccdf5
+pfs-page: passed, 46698 bytes, sha256 9d034f515fa814af3ebb3e82f04032761080d97f346c75b16f715f2a6be49b0d
+pfs-head: passed, 59217 bytes, sha256 415159712df94ee34a0eb04a45f5df4d4111ac2e4ab50feca8671e532214d441
+list-lput: passed, 63205 bytes, sha256 77de7cab3de339b643414f423dc13cf94d88d5e9a2308372a5d85fc43dcf9ac0
+http-element: passed, 62027 bytes, sha256 9674cb6410671c8b3340c9164150547e881d056c30d3b68e211891730f08b664
+http-element-boundary: passed, 51872 bytes, sha256 39ab71a782dc9a1789dadfcbdf5d16b317d02a9a1b1dbc5e232cb1cc72b6a60f
+pfs-parentlink: passed, 68920 bytes, sha256 5d10be27a4a5823cc375b170bdb889068d3a4d93043f9d89aac8be1ea65bcf4f
+http-element-odd: passed, 14167 bytes, sha256 2abe3bffdf37f053fa36cf46530d81d78973161fb2ed1d43263aac0e9bb9cf12
+http-element-number: passed, 16555 bytes, sha256 111c76a6060fee9cc9ac7e32551672b276116d2656442d634844df6586c5ab2c
+http-element-overflow: passed, 24964 bytes, sha256 f0ae3bd0ede6be82b84898f193b15f692be13e521e527a8a3e4e90746464d1c4
+pfs-parentlink-input: passed, 54407 bytes, sha256 c72b4e15321f7bdef7f693c06e9acc5d088d49e054047831e91906eb3a9df4cb
+http-element-cancel: passed, 43325 bytes, sha256 2cd3c35d91d5a8bb83cf9699be1c8abf95c4d3367125bb964a6dbfddeda5a5d6
+page-literal-boundary: passed, 64310 bytes, sha256 35e615a45cc23cb96be5d97ea1792c57c259d2bf37f17d2c914d499c87d77a6c
+pfs-ext-depth: passed, 29894 bytes, sha256 f4eb4e276aea1a7d30e71afc15f891266df6a8213b7e91f2e49a828a7dec1e54
+pfs-ext-cancel: passed, 46894 bytes, sha256 3c1038a628dfcca14dabf0495eff7f4235af0add8217916e518fbdc706c9a0ca
+archived-parcel-prompts: passed, 42681 bytes, sha256 03bb0a74012f57dc1615bef206ee73d7d5a61482800a46cb2d354e2bee520af5
+archived-parcel balanced: matched interpreter, 276 stdout bytes
+archived-parcel uneven: matched interpreter, 275 stdout bytes
+archived-parcel invalid: matched interpreter, 135 stdout bytes
+archived-parcel eof: matched interpreter, 106 stdout bytes
+archived-parcel: passed, 57225 bytes, sha256 2748d2b91b4e6c592dd553d138c600958970c36a1fa0b8e2def7a59066a29970
+terminal-readword: passed, 24074 bytes, sha256 f5dbac3d6961b945610ea71867d6cfd668b44463ea20c4f34c0266ad565a3216
+predicates: passed, 38264 bytes, sha256 997687dceea7ab4c9a0c8a6a3a0a1024965f767622aa81923ce60dac93bb2b55
+parcel-block: passed, 33180 bytes, sha256 5f27387e18e65aeaf4fe087dfcdd9c3134df2dd74c8506f3095a80f444d30a92
+item: passed, 38907 bytes, sha256 061c538c3c15e12602691d53cc3b8822ee55d1fef1b88720d3a29a005a4890dc
+boundary-n: passed, 32490 bytes, sha256 ef30dcec1617bbea6dd98b241a74be791387fe354e02cd22f14919028dab7598
+boundary-item: passed, 31970 bytes, sha256 26214f1dc227bbd4071a1b222c255851596fd0caca5745d90db2d8e554214446
+block-runtime-error: passed, 31682 bytes, sha256 80a181e0050013963878f770621cc07ee33b8ed642c0ea60e43d90298a741f11
+semantics: passed, 38212 bytes, sha256 3e81c869d00766f30b341720ead29bde6f0f7b0bda0ad4b628d2e580165cf6b7
+runtime-error: passed, 30601 bytes, sha256 b50e54a572fa6dd53c2a87f059bfe437f43c7a5da585cdc90fa17d65d93d8d09
+SVG: 7 ordered segments, native/Wasm byte-identical: True
+turtle-svg: passed, 52373 bytes, sha256 aa572d24b2ec3ade10530a18be564bd427246708003dede4dbb74ff2bd3ddb12
+SVG: 250 ordered segments, native/Wasm byte-identical: True
+archived-stars: passed, 60271 bytes, sha256 d915df52a8c63120868f7e8738bd51507f94a8be60342a8fd0a012d766f3923d
+SVG: 4 ordered segments, native/Wasm byte-identical: True
+archived-square: passed, 50928 bytes, sha256 de072b6c31640d4de65e28a773febec674ed2b1628c2aaa6273cdd08aaa1a5b4
+SVG: 20 ordered segments, native/Wasm byte-identical: True
+wrap-viewport: passed, 46655 bytes, sha256 b445dd82fe81749c1b6ad337ed572bc4f4b4867d40fc5a1295ae4e2fe95575bb
+SVG: 2 ordered segments, native/Wasm byte-identical: True
+turtle-reset: passed, 50794 bytes, sha256 e3f789b7892192fa69e3c23adf2f019a67154dbade43df8ae9af79c500e1b3e0
+cancel-restart: passed, 22909 bytes, sha256 764a3559b77f0de27c814569dbddadbaa81e0e04c7736af74b186819a4c15764

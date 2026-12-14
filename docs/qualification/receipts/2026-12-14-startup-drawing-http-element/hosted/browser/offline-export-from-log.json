@@ -1,0 +1,155 @@
+{
+  "derivation": "JSON parsed from original timestamped browser job log; not separately uploaded artifact",
+  "sourceLog": "job.log.gz",
+  "report": {
+    "browser": "151.0.7922.34",
+    "exports": {
+      "original": {
+        "sha256": "d3d8be21f21efef6e6e895f983fe67cd49f141eb4b5ecc0b37cf0922762bbe64",
+        "stdin": "",
+        "stdout": "42\n"
+      },
+      "literal": {
+        "sha256": "0a1330198b0bf555bdac552727542607395c79073eff3d5652e194ae40792fae",
+        "stdin": "",
+        "stdout": "48\n"
+      },
+      "computed-lists": {
+        "sha256": "a3cfb676cd376da6e5e4ac0ddd9f8359d8cf69e0bca44ba844725510671454e3",
+        "stdin": "",
+        "stdout": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n"
+      },
+      "startup-int": {
+        "sha256": "b005b3892d0b452ab733b3d8cdfbdbd09e1deded5fdf72bbef3fbd114059816b",
+        "stdin": "",
+        "stdout": "3\n3\n-3\n0\n0\n7\n2\ntrue\ntrue\n0\n0\n3.75\n-2.25\n1\ninf\n-inf\nnan\n"
+      },
+      "startup-abs": {
+        "sha256": "489497466e59bc95b7ec1f94b6bd10d6e9e24ad6dca909095b8817083027b18a",
+        "stdin": "",
+        "stdout": "3\n3.75\n3.75\n0.5\n7.5\ntrue\ntrue\n0\n3.75\n-2.25\n6\ninf\ninf\nnan\n"
+      },
+      "startup-sin": {
+        "sha256": "325bcbf96b90af385ba852acf38aafb807c13ca30e5e3901bec6f8304bbef2e9",
+        "stdin": "",
+        "stdout": "24\n0\n1\n-1\n0.5\n0\ntrue\ntrue\n30\n-90\n-0.5\nnan\nnan\nnan\n"
+      },
+      "startup-remainder": {
+        "sha256": "74a91d9a6ccef83832c7ceab11c170f0f97fb0b22adda5ad43c7e0e02be082b0",
+        "stdin": "",
+        "stdout": "true\nfalse\n-2\n2\n0\n2\n0\n9\n1\n0\n-17.75\n-5.25\n-2\n"
+      },
+      "startup-while": {
+        "sha256": "556600d7713249491d23bc5b269d996cd6fb130fdff9204bd508d7ae1e494316",
+        "stdin": "",
+        "stdout": "skip\nword.true\ncheck 3\n3\ncheck 2\n2\ncheck 1\n1\ncheck 0\n0\n99\n4\nouter 1\ninner 1\nrepeat 1\nrepeat 2\nafter 1\nouter 1\ninner 1\nrepeat 1\nrepeat 2\nafter 1\ncaller 1\nouter 2\ninner 2\nrepeat 1\nrepeat 2\nafter 2\nouter 2\ninner 2\nrepeat 1\nrepeat 2\nafter 2\ncaller 2\noutside -1\nstop 1\nstop 2\n3\n3\n"
+      },
+      "startup-before": {
+        "sha256": "bc1aa15b6e1716a05c19f8eedc6db79366ed9f86dc963904ef6d2d444fbc1bdd",
+        "stdin": "",
+        "stdout": "false\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\ntrue\nfalse\ntrue\ntrue\nfalse\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\nleft\nright\ntrue\nreplace\ntrue\n9\ntrue\n"
+      },
+      "startup-first": {
+        "sha256": "ddaecc3a184c418aa06bb9bb0293f30e4dea565fd65d92ab515eef948e19106b",
+        "stdin": "",
+        "stdout": "A\n0\n7\n-\n0\n0\n1\ni\n-\nn\n007\n007 [Blue]\ntrue\n0\n007\n0\n0.333333\n007\nkept [Blue [gold]]\nfalse\nfalse\ntrue\n2\nvisited\none\n1\nreplace\n007 [Blue gold]\nchanged\n007 [Blue [gold]]\n007\n9\n0\ntrue\n"
+      },
+      "startup-reverse": {
+        "sha256": "b59f849337aea5fd4d2bc924f3e2a03140f39466a684b3891117922cccb4d548",
+        "stdin": "",
+        "stdout": "tebahplA\n700\n7\n321-\n0\n52.0\n6e1\nfni\nfni-\nnan\ntrue\n0\n\ntrue\n0\n\ntwo 007\ntail [007 [Blue]]\ntrue\nhead [007 [Blue]] []\nignored 0.333333\ntail two 007\ntail [kept [Blue [gold]]]\nfalse\nfalse\n9\ntrue\n2\nvisited\n[two] one\n1\nreplace\n[later] [007 [Blue gold]]\nchanged\ntail [007 [Blue [gold]]]\n[007 [Blue [gold]]] tail\n007\n9\n700\ntail [007 [Blue [gold]]]\n"
+      },
+      "startup-fput": {
+        "sha256": "94e50b41791014ee7d16d666eb6b7151010180a9b3beaf0c5eb4e778620403bd",
+        "stdin": "",
+        "stdout": "head\nhead tail end\n007 tail\n7 tail\n0 tail\n0.333333\n1e6\ninf\n-inf\nnan\n[]\n[a b] tail\n[[a] []] [b] tail\n[007 [Blue]] tail [gold]\n[a b]\ntrue\ntrue\n1\n0\n1\n\ntrue\n9\nfalse\ntrue\ntrue\n2\nleft\nright\n[one [two]] three\n2\nreplace\n[007 [Blue gold]] later\nchanged\nnew a b\na b\n[007 [Blue [gold]]] tail\n[[007 [Blue [gold]]] tail] end\n007\n9\n[007 [Blue [gold]]] tail\n"
+      },
+      "startup-butfirst": {
+        "sha256": "9062b25be069ea47a6593ca343b2459eea03ab964876fd7a975ed1858569bb8b",
+        "stdin": "",
+        "stdout": "lphabet\n07\n\n123\n\n.25\ne6\nnf\ninf\nan\ntrue\nfalse\n0\ntrue\nfalse\n0\n\n007 two\n[007 [Blue]] tail\ntrue\n0\n0.333333 ignored\n007 Blue [gold]\n[007 [Blue [gold]]]\ntrue\nfalse\n9\n9\ntrue\n2\nvisited\n[two]\n1\nreplace\n[007 [Blue gold]] [later]\nchanged\n[007 [Blue]] tail\ndrop [007 [Blue]] tail\n007 [Blue [gold]] []\n[Blue [gold]] []\n007\n9\n07\n007 [Blue [gold]] []\n"
+      },
+      "startup-sort": {
+        "sha256": "fb3b349c3ca08774a25830020db09b8fccf1a60cf1114fb789fa5f5feeed7a98",
+        "stdin": "",
+        "stdout": "buryall\nb\na b c\n0 A a\na b z\nA a a b\n007 01 1 2\n007 7 7 70\nblue green red\n10 2 2 Apple Zebra apple\n+0 -0 0 000 007 01 07 1 1.0 10 1e1 7\nA A Z a z z\na b\n\nsame same same same\n0 000 007 07 1 7\nA ALPHA B Beta alpha b beta\n 0 a\n0 007 07 7 A Z a z\nz 007 Z 07 a 7\n0 A\n0 007 07 7 A Z a z\n0 007 007 07 A Z a\n7\n007\n"
+      },
+      "startup-drawing": {
+        "sha256": "5743876a53b01e41bc8a92c4f0ef013a96c2afb10f373b0442dcce722f7f16c7",
+        "stdin": "",
+        "stdout": "",
+        "drawing": {
+          "strokes": 145,
+          "wraps": 10,
+          "last": [
+            "wrap",
+            5,
+            -7,
+            37
+          ]
+        }
+      },
+      "stars-random": {
+        "sha256": "697d48f43f3509bfbd0e6946082e2ae2d45aa2c0483e8228bd217edadad47661",
+        "stdin": "",
+        "stdout": "-234 89\n-165 -45\n422\n73\n854\n488\n306\n736\n809\n790\n"
+      },
+      "wrap-viewport": {
+        "sha256": "011244a4f04613a2fa29f4994058b923e23931952a21f9e27efc1f83c172fb29",
+        "stdin": "",
+        "stdout": "",
+        "drawing": {
+          "strokes": 5,
+          "wraps": 3,
+          "last": [
+            "pose",
+            60,
+            -52,
+            45
+          ]
+        }
+      },
+      "stars": {
+        "sha256": "e15ed2f73b476c6a318ead4c185228cfa8bd7f9cac0a6727ce9230f301f4e507",
+        "stdin": "",
+        "stdout": "",
+        "drawing": {
+          "strokes": 250,
+          "wraps": 1,
+          "last": [
+            "wrap",
+            36,
+            -35,
+            36000
+          ]
+        }
+      },
+      "parcel": {
+        "sha256": "039ce72ada513c343a3d0425a02f8e6ae40ef1a36812069f648a34dec9f89af3",
+        "stdin": "bLuE\ngold\ngold\nBLUE\n",
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n"
+      },
+      "procedure": {
+        "sha256": "7a26525d811c5f17fb3614de38eb5296252c4f62c82811d137a6a45156347b1d",
+        "stdin": "",
+        "stdout": "26\n"
+      },
+      "ceildiv": {
+        "sha256": "4550c40cf6f9db055f3ee73fc6600ed5ff29e41409eaea59de511f722d282dd1",
+        "stdin": "",
+        "stdout": "256\n16\n"
+      },
+      "bcd_decode": {
+        "sha256": "bf9db7d01d26e9ca798ecfa9e352efd002b5b4f7f15b4e16f0a105d961f50c38",
+        "stdin": "",
+        "stdout": "1439\n"
+      }
+    },
+    "diagnostic": "lesson.lgo:2:3: unsupported or unknown procedure (unknown.operation)",
+    "retainedAfterFailedEdit": true,
+    "compilerWasmRequests": 23,
+    "offlineLoadsPerExport": 2,
+    "offlineNetworkRequests": 0,
+    "rejectedConnectivityProbes": 22
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "artifacts": [
+    {
+      "id": 16734400313,
+      "name": "crisplogo-sdl-linux-x86_64-2c8232d0f48c0eba037e7604685e349dc3d05496",
+      "size_in_bytes": 265539,
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16734400313",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16734400313/zip",
+      "expired": false,
+      "created_at": "2026-12-14T09:03:58Z",
+      "expires_at": "2026-12-28T09:03:57Z",
+      "updated_at": "2026-12-14T09:03:58Z",
+      "digest": "sha256:7c9bf207574251bae055dd6a8e40f284b47ceecfddee75f19690b98a7e419225",
+      "workflow_run": {
+        "id": 49249977117,
+        "repository_id": 1482526593,
+        "head_repository_id": 1482526593,
+        "head_branch": "work/startup-drawing-http-element-20261214",
+        "head_sha": "1e34c1c322ffc6209d4af832d63a7692b28ba3f2"
+      }
+    },
+    {
+      "id": 16733920549,
+      "name": "pico-logo-example-sources-2c8232d0f48c0eba037e7604685e349dc3d05496",
+      "size_in_bytes": 13950,
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16733920549",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16733920549/zip",
+      "expired": false,
+      "created_at": "2026-12-14T09:05:47Z",
+      "expires_at": "2026-12-28T09:05:46Z",
+      "updated_at": "2026-12-14T09:05:47Z",
+      "digest": "sha256:0cf9f56418fdda84eca29a9128070c22ab5d3a22bc0fe7322db72a702b691d18",
+      "workflow_run": {
+        "id": 49249977117,
+        "repository_id": 1482526593,
+        "head_repository_id": 1482526593,
+        "head_branch": "work/startup-drawing-http-element-20261214",
+        "head_sha": "1e34c1c322ffc6209d4af832d63a7692b28ba3f2"
+      }
+    },
+    {
+      "id": 16732962764,
+      "name": "pico-logo-linux-x86_64-2c8232d0f48c0eba037e7604685e349dc3d05496",
+      "size_in_bytes": 258513,
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16732962764",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16732962764/zip",
+      "expired": false,
+      "created_at": "2026-12-14T09:05:46Z",
+      "expires_at": "2026-12-28T09:05:45Z",
+      "updated_at": "2026-12-14T09:05:46Z",
+      "digest": "sha256:e52649d6556fa28a3744bde59f6cefc757eb6b42d58cab229aea7c45e502db88",
+      "workflow_run": {
+        "id": 49249977117,
+        "repository_id": 1482526593,
+        "head_repository_id": 1482526593,
+        "head_branch": "work/startup-drawing-http-element-20261214",
+        "head_sha": "1e34c1c322ffc6209d4af832d63a7692b28ba3f2"
+      }
+    }
+  ]
+}
