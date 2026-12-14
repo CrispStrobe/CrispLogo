@@ -1,0 +1,42 @@
+{
+  "runId": 49214207909,
+  "jobId": 151400722472,
+  "jobConclusion": "success",
+  "headCommit": "c64f7074b959754d553dac0ac2e3ec6c0a531329",
+  "testedSyntheticMerge": "b3ca03f754beb99c3820e15cb15ee778ce1c25e5",
+  "githubArtifactId": 16716984931,
+  "githubDigest": "sha256:31a2ab4a994c7edbcc43bebeb039103675d7de370455f12965da93c0a029de36",
+  "archiveBytes": 3957,
+  "archiveDigestMatches": true,
+  "members": [
+    {
+      "path": "crispllvm.json",
+      "bytes": 14319,
+      "sha256": "dd842e7798ed9cb9157392d7490ea8fbba4bd4d503d83bf65116385d62f573b7"
+    },
+    {
+      "path": "crisplogo-revision.txt",
+      "bytes": 41,
+      "sha256": "e00234ec5e0d554284e4b85a651f093a02f897cac17affd66a1ff8e27a0cff96"
+    }
+  ],
+  "qualificationSha256": "cbdec34cfb33ebe1dcf50c8cd21cfd2da23ec89ab0bea1b332607cc695543435",
+  "newCases": [
+    {
+      "case": "word-member",
+      "sourceSha256": "285a473dfed002a20c8ef4bc2c08230dd9ee222e2804bd3ee0d650f8064ac6b0",
+      "expectedStdoutSha256": "2551c2b42bffcfcb4282f668ad4a13f47a941700ddd2b4f748d5f92e3426240f",
+      "expectedOutputLines": 17,
+      "nativeAndWasmMatch": true
+    },
+    {
+      "case": "pfs-parent",
+      "sourceSha256": "b880e31e421d663ac88acb354479528214cbe6587c134fd2ee69557eafde74ba",
+      "expectedStdoutSha256": "e1002f1d9596d436e921267e357946f02b5cf9482c2e582974a36064fd735afb",
+      "expectedOutputLines": 12,
+      "nativeAndWasmMatch": true
+    }
+  ],
+  "passed": 17,
+  "total": 17
+}

@@ -13,6 +13,10 @@ and use the extracted `./logoc` in the commands below. It includes the
 default C99, compact C89, JavaScript and MCS-51 emitters without optional
 CrispLib providers. The [browser compiler](qualification/receipts/2026-12-14-browser-compiler/README.md)
 exposes C99, compact C89 and JavaScript.
+Each archive identifies its source snapshot. The JavaScript word-order and
+C99 word-suffix additions below require a source build or the compiler from
+their [qualification record](qualification/2026-12-14-word-reporters.md);
+the earlier distribution archives retain their recorded feature sets.
 
 ## Export a standalone JavaScript module
 
@@ -91,6 +95,18 @@ words and arithmetic-produced infinity or NaN retain the authored reporter
 spelling and source position. Parenthesized `(remainder a b)` is supported.
 [Native, packaged-compiler and browser evidence](qualification/2026-12-13-js-remainder.md).
 
+`BEFORE? a b` (also `BEFOREP`) compares two words in case-sensitive lexical
+order. Numeric values use Logo's printed spelling; quoted numeric words keep
+their spelling. For example, `before? 10 2` and `before? "007 "02` both
+report true. Equal words report false, and an empty word precedes a nonempty
+word. Both input expressions run once, left to right, before their values
+are checked in that order. Lists and unassigned locals report the authored
+reporter's spelling and location. Parenthesized `(beforep a b)` is supported.
+As with other compiled reporters, a procedure used as an input must return a
+value before word validation runs; a missing output is diagnosed at that
+procedure call. This retains the C99 rule even where the interpreter's error
+precedence differs. [Comparison and execution evidence](qualification/2026-12-14-word-reporters.md).
+
 `RANDOM n` converts its bound to binary32, requires a finite value between
 1 and 2,147,483,647, then truncates it. It consumes one uint32 draw and
 reduces it modulo that integer, even when the bound is 1. The result is
@@ -156,7 +172,7 @@ combines these reporters with dynamic variables, nesting and structural equality
 The JavaScript profile allows 64 list levels and 65,535 elements per result,
 counting a nested list’s contents each time it appears. A stored procedure
 can have eight parenthesized `INT`, `ABS`, `SIN`, `REMAINDER`, `RANDOM`,
-`RERANDOM` or list calls waiting for inputs across its call chain.
+`RERANDOM`, `BEFORE?`/`BEFOREP` or list calls waiting for inputs across its call chain.
 Crossing a limit reports the position of the call in the Logo source.
 
 `WHILE [predicate] [instructions]` is supported with a literal single-expression
@@ -430,6 +446,7 @@ returned text as a UTF-8 `.mjs` file.
 | Indexing | `ITEM index object` selects a one-based list element or one character of a word. Nested lists and the spelling of words such as `003` survive selection. A numeric object supplies its printed spelling. The interpreter truncates a representable fractional index toward zero. |
 | Word construction | `WORD a b` concatenates the spelling of two words or numbers. `(WORD ...)` accepts zero to sixteen inputs. Quoted words keep leading zeros, while numbers use Logo’s printed spelling. The rich C99 host accepts results up to 255 bytes and reports `Out of space` above that limit. |
 | Input and words | `READWORD/RW` reads one line. A blank line returns an empty word, while EOF before any input returns an empty list. `LOWERCASE` folds ASCII capitals. `MEMBER?/MEMBERP` tests list elements or a case-insensitive substring of a word. `NOT` negates a Logo boolean. |
+| Word suffixes | `MEMBER needle word` returns the suffix beginning at the first nonempty, ASCII-case-insensitive match, preserving the container's spelling. For example, `member "bl "aBlue` returns `Blue`. Numeric inputs use their Logo spelling; quoted numeric words keep leading zeros. No match or an empty needle returns an empty word. A list or unassigned local used as the needle cannot match a word. A list container receives a positioned profile refusal; other invalid containers retain the authored input error. `(MEMBER needle word)` is supported. The result owns its storage and survives later inputs, procedure returns and heap collection. This C99 word operation is separate from the Boolean `MEMBER?` reporter and general list `MEMBER`. |
 | Control | `PRINT/PR`, `OUTPUT/OP`, procedure `STOP`, and literal instruction blocks for `IF`, `IFELSE`, `REPEAT` and `FOREVER`. Only the selected arm of `IFELSE` executes. |
 | Turtle | `FORWARD/FD`, `BACK/BK`, `RIGHT/RT`, `LEFT/LT`, `PENUP/PU`, `PENDOWN/PD`, `CLEARSCREEN/CS`, `HIDETURTLE/HT` and `SHOWTURTLE/ST`. The turtle starts visible at the origin, heading north, pen down. Clearing removes strokes, homes the turtle and preserves pen and visibility. |
 

@@ -5,8 +5,8 @@ current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
-This queue was reconciled on **14 December 2026** through the current
-native and browser compiler distributions. The [qualification record](docs/qualification/2026-12-14-js-wrap.md)
+This queue was reconciled on **14 December 2026** through the CL10.12/CL11.12
+word reporters. The [qualification record](docs/qualification/2026-12-14-word-reporters.md)
 links the native, browser, package and hosted toolchain results. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
@@ -46,7 +46,11 @@ a supplier dependency or hardware work; its description says which.
   package and native MCS-51 emission have landed. Follow-ups qualify new
   packages, hosts or current-source firmware rather than reopen those slices.
 
-## 1. Ship current compiler packages
+## 1. Qualified compiler package snapshots
+
+These distributions retain their recorded source versions. Later compiler
+features require their own admitted package before a consumer-pin update;
+the word-reporter qualification also retains its separately tested archive.
 
 - [x] **[CL00.2 · Default browser compiler](docs/qualification/receipts/2026-12-14-browser-compiler/README.md).**
   Two clean builds reproduced the same archive. The relocated package
@@ -63,8 +67,9 @@ a supplier dependency or hardware work; its description says which.
   Check Brickwright's current state first. Treat the interpreter lock and
   compiler package as separate artifacts; adopt only needed qualified
   updates, staged files and notices. Preserve a newer valid consumer pin.
-  The [13 December inventory](docs/qualification/2026-12-13-js-random-sin.md#consumer-and-supplier-pin-handoff)
-  also identifies the separate, newer circuit-enabled compiler.
+  The [14 December inventory](docs/qualification/2026-12-14-word-reporters.md#consumer-inventory-and-follow-up-boundaries)
+  identifies the separate circuit compiler, the older interpreter's missing
+  runtime notices and the actual compact ACK consumer route.
 - [ ] **[CL11.8 · CrispLLVM in a real browser](docs/COMPILER-TARGETS.md#cl118-crispllvm-browser-application-acceptance).**
   Compile edited Logo through the admitted worker and released toolchain,
   render Square and a pen-up gap, and verify errors, Stop/restart, stale-run
@@ -84,7 +89,7 @@ a supplier dependency or hardware work; its description says which.
 ## 3. Implement the next measured language slices
 
 JavaScript `WRAP`, palette commands, `INT`, `ABS`, `SETPOS`, `RANDOM`/`RERANDOM`, `SIN`,
-`REMAINDER` and `WHILE`, and rich-C99 word `LAST`/`BUTLAST`,
+`REMAINDER`, `WHILE` and `BEFORE?`/`BEFOREP`, and rich-C99 word `LAST`/`BUTLAST`/`MEMBER`,
 are implemented with interpreter/C99 parity regressions. See
 [the language-slice record](docs/qualification/2026-12-13-language-slices.md)
 and [HISTORY.md](HISTORY.md) for CL10.3–11 and CL11.11.
@@ -99,16 +104,19 @@ including the B128 direct-predicate correction.
 The [WRAP record](docs/qualification/2026-12-14-js-wrap.md) adds the complete
 seeded Stars drawing, the PicoCalc canvas comparison and the viewport tests
 in Chromium, Firefox and WebKit.
+The [word-reporter record](docs/qualification/2026-12-14-word-reporters.md)
+closes CL10.12/CL11.12 with ordered word comparison, owned word suffixes and
+the unchanged parent-path helper. All three browser engines, the 17-case
+CrispLLVM corpus, ACK and the six-host desktop baseline replay passed.
 
-- [ ] **[CL10.12 · JavaScript startup word ordering](docs/COMPILER-TARGETS.md#cl1012-javascript-startup-word-ordering).**
-  The next startup refusal is `BEFORE?` at 35:8. Implement case-sensitive
-  comparison of Logo word spellings with input effects and authored errors,
-  then re-audit before selecting the next list operation. Complete startup
-  and sorting-helper execution remain separate.
-- [ ] **[CL11.12 · C99 parent-path helper](docs/COMPILER-TARGETS.md#cl1112-c99-archived-parent-path-helper).**
-  Implement the word `MEMBER` behavior needed by unchanged `pfs.parent`,
-  then compare root/nested paths and record the next full-server refusal.
-  General list support, filesystems and HTTP retain separate scope.
+- [ ] **[CL10.13 · JavaScript startup FIRST](docs/COMPILER-TARGETS.md#cl1013-javascript-startup-first-reporter).**
+  Startup now reaches `FIRST` at 35:23. Admit the existing word/list
+  operation with independent native and packaged-browser comparisons,
+  then record the next refusal. Complete sorting helpers remain separate.
+- [ ] **[CL11.13 · C99 extension-helper tail call](docs/COMPILER-TARGETS.md#cl1113-c99-archived-extension-helper-tail-call).**
+  Full `pfs` now reaches its `pfs.ext` direct `OUTPUT` self-call at 53:6.
+  Define the bounded call rule, execute the unchanged helper and re-audit.
+  General tail-call optimization, filesystems and HTTP retain separate scope.
 
 The [current eleven-source matrix](docs/COMPILER-TARGETS.md#remaining-reviewed-source-coverage)
 admits **5/11 C99** and **4/11 JavaScript** programs. It records the other

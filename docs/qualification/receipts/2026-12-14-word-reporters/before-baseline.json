@@ -1,0 +1,28 @@
+{
+  "baselineCommit": "26ea8d122f10953ce2fa0272ed431871cc6650c0",
+  "baselineProductionInputsUnchanged": true,
+  "unrelatedWorkingChanges": [
+    "docs/COMPILER-TARGETS.md",
+    "docs/LOGO-COMPILER.md",
+    "docs/TOOLCHAIN-COMPATIBILITY.md"
+  ],
+  "compilerSha256": "b4d635e63dfea9a561b5d460203b5fd15c260de4a8f12ad57bfba5e4ac5f77ea",
+  "cases": [
+    {
+      "source": "startup-before.lgo",
+      "sourceSha256": "3125e4068c8d951f3af8d54e5999f7fb1b9588d0d1e22fc76d9cf9f5f96c8f0b",
+      "status": 1,
+      "stdout": "",
+      "stderr": "startup-before.lgo:15:10: beforep is outside the JavaScript profile\n",
+      "previousOutputPreserved": true
+    },
+    {
+      "source": "startup.lgo",
+      "sourceSha256": "97019a7bcac0f2d469ce3223b5c9de85443573639693ce3bf695a7bb54f344ff",
+      "status": 1,
+      "stdout": "",
+      "stderr": "startup.lgo:35:8: before? is outside the JavaScript profile\n",
+      "previousOutputPreserved": true
+    }
+  ]
+}

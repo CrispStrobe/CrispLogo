@@ -1,0 +1,570 @@
+{
+  "baselineCommit": "26ea8d122f10953ce2fa0272ed431871cc6650c0",
+  "localCommit": "b5d9aae22f27e84e0af15afec8575f608088789d",
+  "publishedCommit": "c64f7074b959754d553dac0ac2e3ec6c0a531329",
+  "tree": "4796bd8cb1b66730cb244c2a656689e237d31fae",
+  "sourceArchiveSha256": "00b2899c94de48cd295b294b287e5a8d55510a7fe7ba0bbd2d1608a5011fe130",
+  "results": [
+    {
+      "profile": "c89",
+      "source": "demos/graphics",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "demos/sound",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "games/parcel",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "games/parcel:6:22: a literal list is outside the compact C89 profile\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "games/parcel:6:22: a literal list is outside the compact C89 profile\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "network/ping",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "pfs",
+      "identical": false,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "pfs:53:6: direct self-call in OUTPUT tail position is outside the compiler pilot (pfs.ext)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "samples/hello",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "samples/hello:3:7: a literal list is outside the compact C89 profile\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "samples/hello:3:7: a literal list is outside the compact C89 profile\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "samples/square",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "samples/square:2:1: clearscreen is outside the compact C89 profile\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "samples/square:2:1: clearscreen is outside the compact C89 profile\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "samples/stars",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "samples/stars:2:3: cs is outside the compact C89 profile\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "samples/stars:2:3: cs is outside the compact C89 profile\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "samples/webturtle",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "startup",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "startup:6:25: int is outside the compact C89 profile\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "startup:6:25: int is outside the compact C89 profile\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c89",
+      "source": "tools/migrate",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c99",
+      "source": "demos/graphics",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c99",
+      "source": "demos/sound",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c99",
+      "source": "games/parcel",
+      "identical": true,
+      "baseline": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "b8ebf523cab662755f39c2a1bf427ab9df536ce022cc53d2ea178e7cee7f4893"
+      },
+      "current": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "b8ebf523cab662755f39c2a1bf427ab9df536ce022cc53d2ea178e7cee7f4893"
+      }
+    },
+    {
+      "profile": "c99",
+      "source": "network/ping",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c99",
+      "source": "pfs",
+      "identical": false,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "pfs:53:6: direct self-call in OUTPUT tail position is outside the compiler pilot (pfs.ext)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c99",
+      "source": "samples/hello",
+      "identical": true,
+      "baseline": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "1c59afad150c9ef101f3009613f46424d507a7ba46633798e232f3e99e6e488a"
+      },
+      "current": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "1c59afad150c9ef101f3009613f46424d507a7ba46633798e232f3e99e6e488a"
+      }
+    },
+    {
+      "profile": "c99",
+      "source": "samples/square",
+      "identical": true,
+      "baseline": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "8ca1a902c8ae4000e87edfd2581caf5190cd4ad1fab9952144a8c6a791db23ff"
+      },
+      "current": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "8ca1a902c8ae4000e87edfd2581caf5190cd4ad1fab9952144a8c6a791db23ff"
+      }
+    },
+    {
+      "profile": "c99",
+      "source": "samples/stars",
+      "identical": true,
+      "baseline": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "7d5e5c199f4ad59550537c8e99e4848256c4850e074ecbb1386da54efb44f2f6"
+      },
+      "current": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "7d5e5c199f4ad59550537c8e99e4848256c4850e074ecbb1386da54efb44f2f6"
+      }
+    },
+    {
+      "profile": "c99",
+      "source": "samples/webturtle",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "c99",
+      "source": "startup",
+      "identical": false,
+      "baseline": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "bd374907bcb1ac7eb4ecccda6ddfbc191e3b4b3746b549f9723378e9649fac57"
+      },
+      "current": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "795c03ccd122c041c621f06cd6335dc7dbf0cf91ebf89cddbae0116c66795fd6"
+      }
+    },
+    {
+      "profile": "c99",
+      "source": "tools/migrate",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "js",
+      "source": "demos/graphics",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "js",
+      "source": "demos/sound",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "js",
+      "source": "games/parcel",
+      "identical": false,
+      "baseline": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "36db336b51d8dfdc14134ff27c878a1a58823b2910ea01855bb0b51e5ff264bb"
+      },
+      "current": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "c698485f10452cac6ce982ece113c0805e6f6fe443fba8f7022074cafabb15c6"
+      }
+    },
+    {
+      "profile": "js",
+      "source": "network/ping",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "js",
+      "source": "pfs",
+      "identical": false,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "pfs:53:6: direct self-call in OUTPUT tail position is outside the compiler pilot (pfs.ext)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "js",
+      "source": "samples/hello",
+      "identical": false,
+      "baseline": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "7688e32390ce8da638f242fa825750e919542431d8603044cc3e45c6cc53c5f1"
+      },
+      "current": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "35275d9da19dc0e9ccbd18d97a53cf4fa386ffa20fc0e19db3a5695c5c3ea7ae"
+      }
+    },
+    {
+      "profile": "js",
+      "source": "samples/square",
+      "identical": false,
+      "baseline": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "431d017eb4ed1e466165d3145962a557dd6f85e8d90823e9426086dca8c25862"
+      },
+      "current": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "5b1e8da27f751329725e04cdb3978b8eb55efcc726c168ffcde06898e0711091"
+      }
+    },
+    {
+      "profile": "js",
+      "source": "samples/stars",
+      "identical": false,
+      "baseline": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "34585e8a4dcf289e2f6f6e0c0525b615006facba827cb2c9401fc764b6691018"
+      },
+      "current": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "outputSha256": "6c032e7e470e9e53956ca447e13179c22afc6e71e9baa07f366d978856352a2a"
+      }
+    },
+    {
+      "profile": "js",
+      "source": "samples/webturtle",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "js",
+      "source": "startup",
+      "identical": false,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "startup:35:8: before? is outside the JavaScript profile\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "startup:35:23: first is outside the JavaScript profile\n",
+        "outputSha256": null
+      }
+    },
+    {
+      "profile": "js",
+      "source": "tools/migrate",
+      "identical": true,
+      "baseline": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "outputSha256": null
+      },
+      "current": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+        "outputSha256": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "runId": 49214207909,
+  "jobId": 151400722830,
+  "jobConclusion": "success",
+  "headCommit": "c64f7074b959754d553dac0ac2e3ec6c0a531329",
+  "testedSyntheticMerge": "b3ca03f754beb99c3820e15cb15ee778ce1c25e5",
+  "supplierRevision": "9314c7160650612a94a2ef047fa7de18faf96174",
+  "githubArtifactId": 16718465792,
+  "githubDigest": "sha256:b69566188be8df9240208c8dc5369ebe4e74ce1fd33b9a7edd171e484bddb407",
+  "archiveBytes": 4693,
+  "archiveDigestMatches": true,
+  "members": [
+    {
+      "path": "ack-em44-i386.json",
+      "bytes": 5735,
+      "sha256": "7dd67bc045b9514638aaf98dd7fcf8a01ecdcbad460b12533af351a3f614e220"
+    },
+    {
+      "path": "ack-em22.json",
+      "bytes": 10652,
+      "sha256": "2b1419c3bda32126cf744865a2674c161c9643b8d825d8cc1f4f6eeb019db823"
+    },
+    {
+      "path": "ack-revision.txt",
+      "bytes": 41,
+      "sha256": "a13221e55b7534684c1ca2fe428088f4bd82d236811325f7ee9dcc62c8b16d9b"
+    },
+    {
+      "path": "crisplogo-revision.txt",
+      "bytes": 41,
+      "sha256": "e00234ec5e0d554284e4b85a651f093a02f897cac17affd66a1ff8e27a0cff96"
+    }
+  ],
+  "compilerSourceHashesMatched": 7,
+  "logocSha256": "5c27ae34924c9f92c312416364b7866f8331764817f15c9bfde2006cfc3f70bd",
+  "em44AndLinux386Cases": 2,
+  "em22Cases": 6,
+  "allRequiredObservationsMatch": true,
+  "em22MeasuredLimitsAndNoTrapFlagsVerified": true,
+  "missingRuntimeAndMixedModelRejectionsVerified": true
+}

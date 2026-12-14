@@ -1,0 +1,111 @@
+{
+  "browser": "151.0.7922.34",
+  "exports": {
+    "original": {
+      "sha256": "9a5952fe7d0265a0bf054c84879b051e66bcc32c17179e8262946d5b45d223ea",
+      "stdin": "",
+      "stdout": "42\n"
+    },
+    "literal": {
+      "sha256": "4592c98ebd4aca22d6981fcfc5a20c3c82f6c8d209c4e35d64103f3d10e661fd",
+      "stdin": "",
+      "stdout": "48\n"
+    },
+    "computed-lists": {
+      "sha256": "071364b8e946891b06926c218d5c610a95cfc375319d7d7ddfa9943bc18a4b50",
+      "stdin": "",
+      "stdout": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n"
+    },
+    "startup-int": {
+      "sha256": "92548317365cb92def9a12a08a1d1187b8ab0130c6fb2428afdca9560b7e7f68",
+      "stdin": "",
+      "stdout": "3\n3\n-3\n0\n0\n7\n2\ntrue\ntrue\n0\n0\n3.75\n-2.25\n1\ninf\n-inf\nnan\n"
+    },
+    "startup-abs": {
+      "sha256": "775c9196b83b247d6db0700f90eaa355807de96323b91d4b960d6ea0b4d95346",
+      "stdin": "",
+      "stdout": "3\n3.75\n3.75\n0.5\n7.5\ntrue\ntrue\n0\n3.75\n-2.25\n6\ninf\ninf\nnan\n"
+    },
+    "startup-sin": {
+      "sha256": "88f7d15c4fa9cd8afe1c9aac8e52fee30817d34411783c30abd022deac908ea0",
+      "stdin": "",
+      "stdout": "24\n0\n1\n-1\n0.5\n0\ntrue\ntrue\n30\n-90\n-0.5\nnan\nnan\nnan\n"
+    },
+    "startup-remainder": {
+      "sha256": "647abbd098c9a2ee84a767c28347343ca849becef8727df4e45c890d4808afcc",
+      "stdin": "",
+      "stdout": "true\nfalse\n-2\n2\n0\n2\n0\n9\n1\n0\n-17.75\n-5.25\n-2\n"
+    },
+    "startup-while": {
+      "sha256": "b785fca49c78bf8e29620005ed0f86a08ff1a9a971b6e32c37dffdc82abe4a53",
+      "stdin": "",
+      "stdout": "skip\nword.true\ncheck 3\n3\ncheck 2\n2\ncheck 1\n1\ncheck 0\n0\n99\n4\nouter 1\ninner 1\nrepeat 1\nrepeat 2\nafter 1\nouter 1\ninner 1\nrepeat 1\nrepeat 2\nafter 1\ncaller 1\nouter 2\ninner 2\nrepeat 1\nrepeat 2\nafter 2\nouter 2\ninner 2\nrepeat 1\nrepeat 2\nafter 2\ncaller 2\noutside -1\nstop 1\nstop 2\n3\n3\n"
+    },
+    "startup-before": {
+      "sha256": "6e1a4c2f8307ae608a98a7dfcac91eff92bc5e0c76802083c4a59c9a6caac70e",
+      "stdin": "",
+      "stdout": "false\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\ntrue\nfalse\ntrue\ntrue\nfalse\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\nleft\nright\ntrue\nreplace\ntrue\n9\ntrue\n"
+    },
+    "stars-random": {
+      "sha256": "c4a48d9c84443cc18ad1501fabb8c1979ffc07db259b0d03c8273bcdd470e914",
+      "stdin": "",
+      "stdout": "-234 89\n-165 -45\n422\n73\n854\n488\n306\n736\n809\n790\n"
+    },
+    "wrap-viewport": {
+      "sha256": "8709ce73887a1f341614dca08a4193fba093b3caa019bbce71f12bc4bed3ef5d",
+      "stdin": "",
+      "stdout": "",
+      "drawing": {
+        "strokes": 5,
+        "wraps": 3,
+        "last": [
+          "pose",
+          60,
+          -52,
+          45
+        ]
+      }
+    },
+    "stars": {
+      "sha256": "9f8464eb0e0da54684b2124a2aba1bc45fdf05a3ec2209d0e8f447b861da1c1b",
+      "stdin": "",
+      "stdout": "",
+      "drawing": {
+        "strokes": 250,
+        "wraps": 1,
+        "last": [
+          "wrap",
+          36,
+          -35,
+          36000
+        ]
+      }
+    },
+    "parcel": {
+      "sha256": "064fa4213efbf1d6ff7cc2818970c5f27d725647dab15edba93f461b2a200872",
+      "stdin": "bLuE\ngold\ngold\nBLUE\n",
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n"
+    },
+    "procedure": {
+      "sha256": "d9c986a68aa22e2b8de104702b62ebea1d3f62135450628b2737eab702f5faf8",
+      "stdin": "",
+      "stdout": "26\n"
+    },
+    "ceildiv": {
+      "sha256": "cdee78fc919da8a8df9ecb989baa22e261a23958b16db1628c1add56947eb7a9",
+      "stdin": "",
+      "stdout": "256\n16\n"
+    },
+    "bcd_decode": {
+      "sha256": "7828a0e7cfb43a156641f9e6a06ff9aea1d557aaf4b5f28d1b306b77582e451d",
+      "stdin": "",
+      "stdout": "1439\n"
+    }
+  },
+  "diagnostic": "lesson.lgo:2:3: unsupported or unknown procedure (unknown.operation)",
+  "retainedAfterFailedEdit": true,
+  "compilerWasmRequests": 17,
+  "offlineLoadsPerExport": 2,
+  "offlineNetworkRequests": 0,
+  "rejectedConnectivityProbes": 16
+}

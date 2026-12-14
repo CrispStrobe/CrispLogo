@@ -1,0 +1,5 @@
+# Preserve original receipt bytes across platforms, including Windows CRLF.
+* -text whitespace=cr-at-eol
+# Keep captured log whitespace exactly as emitted by the test runners.
+*.log -whitespace
+member-baseline.txt -whitespace

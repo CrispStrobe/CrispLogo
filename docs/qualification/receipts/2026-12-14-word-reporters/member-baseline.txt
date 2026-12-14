@@ -1,0 +1,185 @@
+test_archived_pfs_parent (member_tests.CompilerTests.test_archived_pfs_parent) ... FAIL
+test_word_member_parenthesized_staging_and_other_profile_refusals (member_tests.CompilerTests.test_word_member_parenthesized_staging_and_other_profile_refusals) ... FAIL
+test_word_member_preserves_input_order_and_nonword_needle_semantics (member_tests.CompilerTests.test_word_member_preserves_input_order_and_nonword_needle_semantics) ... FAIL
+test_word_member_refuses_list_containers_after_evaluating_both_inputs (member_tests.CompilerTests.test_word_member_refuses_list_containers_after_evaluating_both_inputs) ... 
+  test_word_member_refuses_list_containers_after_evaluating_both_inputs (member_tests.CompilerTests.test_word_member_refuses_list_containers_after_evaluating_both_inputs) (group='[]') ... FAIL
+  test_word_member_refuses_list_containers_after_evaluating_both_inputs (member_tests.CompilerTests.test_word_member_refuses_list_containers_after_evaluating_both_inputs) (group='[a b]') ... FAIL
+  test_word_member_refuses_list_containers_after_evaluating_both_inputs (member_tests.CompilerTests.test_word_member_refuses_list_containers_after_evaluating_both_inputs) (group='list 1 2') ... FAIL
+test_word_member_results_own_bytes_after_input_and_procedure_collection (member_tests.CompilerTests.test_word_member_results_own_bytes_after_input_and_procedure_collection) ... FAIL
+test_word_member_returns_first_matching_suffix_with_original_spelling (member_tests.CompilerTests.test_word_member_returns_first_matching_suffix_with_original_spelling) ... FAIL
+test_word_member_type_errors_preserve_effects_authored_spelling_and_location (member_tests.CompilerTests.test_word_member_type_errors_preserve_effects_authored_spelling_and_location) ... 
+  test_word_member_type_errors_preserve_effects_authored_spelling_and_location (member_tests.CompilerTests.test_word_member_type_errors_preserve_effects_authored_spelling_and_location) (expression='MeMbEr "a :unset') ... FAIL
+  test_word_member_type_errors_preserve_effects_authored_spelling_and_location (member_tests.CompilerTests.test_word_member_type_errors_preserve_effects_authored_spelling_and_location) (expression='MeMbEr :unset :unset') ... FAIL
+  test_word_member_type_errors_preserve_effects_authored_spelling_and_location (member_tests.CompilerTests.test_word_member_type_errors_preserve_effects_authored_spelling_and_location) (expression='MeMbEr seen "a seen :unset') ... FAIL
+  test_word_member_type_errors_preserve_effects_authored_spelling_and_location (member_tests.CompilerTests.test_word_member_type_errors_preserve_effects_authored_spelling_and_location) (expression='MeMbEr seen [a] seen :unset') ... FAIL
+
+======================================================================
+FAIL: test_archived_pfs_parent (member_tests.CompilerTests.test_archived_pfs_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 81, in test_archived_pfs_parent
+    self.differential(source, fixture.with_suffix(".stdout").read_bytes())
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 399, in differential
+    moved_c = self.generate()
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 386, in generate
+    self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+AssertionError: 1 != 0 : /tmp/logo compiler jlx4ikma/example.lgo:10:23: unsupported or unknown procedure (member)
+
+
+======================================================================
+FAIL: test_word_member_parenthesized_staging_and_other_profile_refusals (member_tests.CompilerTests.test_word_member_parenthesized_staging_and_other_profile_refusals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 151, in test_word_member_parenthesized_staging_and_other_profile_refusals
+    self.differential('to p\noutput ' + nested(8) + '\nend\nprint p\n'
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 399, in differential
+    moved_c = self.generate()
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 386, in generate
+    self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+AssertionError: 1 != 0 : /tmp/logo compiler 26lujzuc/example.lgo:2:9: parenthesized primitive calls are outside the compiler pilot (member)
+
+
+======================================================================
+FAIL: test_word_member_preserves_input_order_and_nonword_needle_semantics (member_tests.CompilerTests.test_word_member_preserves_input_order_and_nonword_needle_semantics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 96, in test_word_member_preserves_input_order_and_nonword_needle_semantics
+    self.differential(
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 399, in differential
+    moved_c = self.generate()
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 386, in generate
+    self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+AssertionError: 1 != 0 : /tmp/logo compiler fep3shoc/example.lgo:7:7: unsupported or unknown procedure (member)
+
+
+======================================================================
+FAIL: test_word_member_refuses_list_containers_after_evaluating_both_inputs (member_tests.CompilerTests.test_word_member_refuses_list_containers_after_evaluating_both_inputs) (group='[]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 141, in test_word_member_refuses_list_containers_after_evaluating_both_inputs
+    self.build(self.generate(), exe)
+               ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 386, in generate
+    self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+AssertionError: 1 != 0 : /tmp/logo compiler i43_zvqx/example.lgo:5:9: unsupported or unknown procedure (MeMbEr)
+
+
+======================================================================
+FAIL: test_word_member_refuses_list_containers_after_evaluating_both_inputs (member_tests.CompilerTests.test_word_member_refuses_list_containers_after_evaluating_both_inputs) (group='[a b]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 141, in test_word_member_refuses_list_containers_after_evaluating_both_inputs
+    self.build(self.generate(), exe)
+               ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 386, in generate
+    self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+AssertionError: 1 != 0 : /tmp/logo compiler i43_zvqx/example.lgo:5:9: unsupported or unknown procedure (MeMbEr)
+
+
+======================================================================
+FAIL: test_word_member_refuses_list_containers_after_evaluating_both_inputs (member_tests.CompilerTests.test_word_member_refuses_list_containers_after_evaluating_both_inputs) (group='list 1 2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 141, in test_word_member_refuses_list_containers_after_evaluating_both_inputs
+    self.build(self.generate(), exe)
+               ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 386, in generate
+    self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+AssertionError: 1 != 0 : /tmp/logo compiler i43_zvqx/example.lgo:5:9: unsupported or unknown procedure (MeMbEr)
+
+
+======================================================================
+FAIL: test_word_member_results_own_bytes_after_input_and_procedure_collection (member_tests.CompilerTests.test_word_member_results_own_bytes_after_input_and_procedure_collection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 110, in test_word_member_results_own_bytes_after_input_and_procedure_collection
+    self.differential(
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 399, in differential
+    moved_c = self.generate()
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 386, in generate
+    self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+AssertionError: 1 != 0 : /tmp/logo compiler orae5_na/example.lgo:6:12: unsupported or unknown procedure (member)
+
+
+======================================================================
+FAIL: test_word_member_returns_first_matching_suffix_with_original_spelling (member_tests.CompilerTests.test_word_member_returns_first_matching_suffix_with_original_spelling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 84, in test_word_member_returns_first_matching_suffix_with_original_spelling
+    self.differential(
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 399, in differential
+    moved_c = self.generate()
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 386, in generate
+    self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+AssertionError: 1 != 0 : /tmp/logo compiler 2pymm904/example.lgo:1:7: unsupported or unknown procedure (member)
+
+
+======================================================================
+FAIL: test_word_member_type_errors_preserve_effects_authored_spelling_and_location (member_tests.CompilerTests.test_word_member_type_errors_preserve_effects_authored_spelling_and_location) (expression='MeMbEr "a :unset')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 130, in test_word_member_type_errors_preserve_effects_authored_spelling_and_location
+    result, oracle = self.differential(source, output, status=1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 399, in differential
+    moved_c = self.generate()
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 386, in generate
+    self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+AssertionError: 1 != 0 : /tmp/logo compiler iititp4u/example.lgo:7:9: unsupported or unknown procedure (MeMbEr)
+
+
+======================================================================
+FAIL: test_word_member_type_errors_preserve_effects_authored_spelling_and_location (member_tests.CompilerTests.test_word_member_type_errors_preserve_effects_authored_spelling_and_location) (expression='MeMbEr :unset :unset')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 130, in test_word_member_type_errors_preserve_effects_authored_spelling_and_location
+    result, oracle = self.differential(source, output, status=1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 399, in differential
+    moved_c = self.generate()
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 386, in generate
+    self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+AssertionError: 1 != 0 : /tmp/logo compiler iititp4u/example.lgo:7:9: unsupported or unknown procedure (MeMbEr)
+
+
+======================================================================
+FAIL: test_word_member_type_errors_preserve_effects_authored_spelling_and_location (member_tests.CompilerTests.test_word_member_type_errors_preserve_effects_authored_spelling_and_location) (expression='MeMbEr seen "a seen :unset')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 130, in test_word_member_type_errors_preserve_effects_authored_spelling_and_location
+    result, oracle = self.differential(source, output, status=1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 399, in differential
+    moved_c = self.generate()
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 386, in generate
+    self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+AssertionError: 1 != 0 : /tmp/logo compiler iititp4u/example.lgo:7:9: unsupported or unknown procedure (MeMbEr)
+
+
+======================================================================
+FAIL: test_word_member_type_errors_preserve_effects_authored_spelling_and_location (member_tests.CompilerTests.test_word_member_type_errors_preserve_effects_authored_spelling_and_location) (expression='MeMbEr seen [a] seen :unset')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 130, in test_word_member_type_errors_preserve_effects_authored_spelling_and_location
+    result, oracle = self.differential(source, output, status=1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 399, in differential
+    moved_c = self.generate()
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/568778f7f380/crisplogo-member/tests/test_compiler.py", line 386, in generate
+    self.assertEqual(result.returncode, 0, result.stderr.decode(errors="replace"))
+AssertionError: 1 != 0 : /tmp/logo compiler iititp4u/example.lgo:7:9: unsupported or unknown procedure (MeMbEr)
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.040s
+
+FAILED (failures=12)

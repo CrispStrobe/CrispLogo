@@ -1,0 +1,15 @@
+{
+  "runId": 49214207786,
+  "jobId": 151400722261,
+  "jobConclusion": "success",
+  "headCommit": "c64f7074b959754d553dac0ac2e3ec6c0a531329",
+  "testedSyntheticMerge": "b3ca03f754beb99c3820e15cb15ee778ce1c25e5",
+  "logBytes": 336443,
+  "logSha256": "9b7b6d7b56225b5dae659969c419d652e0652ce3d04161d4c56342da5aff44c6",
+  "compressedBytes": 60883,
+  "compressedSha256": "c479c28473c8c533db3e75eec1a2be68303784e5c682a1d372c7799f9e8a24fe",
+  "nativeCtestTargets": 86,
+  "javascriptTests": 94,
+  "c99Tests": 90,
+  "compactTests": 22
+}

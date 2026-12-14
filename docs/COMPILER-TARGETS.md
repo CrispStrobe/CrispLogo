@@ -547,7 +547,8 @@ one reporter admits the entire startup file.
 **Implemented:** word `LAST`, `BUTLAST` and `BL` compile the unchanged
 `pfs.trim` helper. Lists receive an explicit positioned profile refusal.
 [Language-slice record](qualification/2026-12-13-language-slices.md).
-The full server next refuses `MEMBER` at 43:23, scoped as CL11.12 below.
+That slice first exposed `MEMBER` at 43:23, subsequently implemented by
+CL11.12 below.
 
 **Prerequisite:** extract the unchanged `pfs.trim` helper from reviewed
 `pfs`; its baseline first refusal was `LAST` at 30:17.
@@ -700,7 +701,7 @@ interpreter/C99/Node comparisons, all three Linux browser engines, both
 19-test compiler worker runs, package verification and eleven offline
 exports pass. B128 fixes the direct no-output predicate diagnostic in both
 emitters; nested required-output checks retain their documented profile
-distinction. Startup now reaches `BEFORE?` at 35:8 (CL10.12).
+distinction. That slice first exposed `BEFORE?` at 35:8 (CL10.12).
 [Original evidence and source identities](qualification/2026-12-13-js-while.md).
 
 **Prerequisite:** CL10.10 and the unchanged startup source reaching `WHILE`
@@ -719,6 +720,13 @@ task does not imply their admission or complete startup execution.
 
 ### CL10.12 JavaScript startup word ordering
 
+**Implemented and qualified:** [PR #105](https://github.com/CrispStrobe/CrispLogo/pull/105)
+adds `BEFORE?`/`BEFOREP` with ordered input evaluation,
+Logo number spelling and positioned validation. The
+[qualification record](qualification/2026-12-14-word-reporters.md) tracks
+native, worker and three-engine packaged-browser acceptance. Unchanged startup now
+reaches `FIRST` at 35:23; CL10.13 scopes that next operation.
+
 **Prerequisite:** CL10.11 and unchanged startup now reaching `BEFORE?`
 at 35:8. **Deliver:** the existing interpreter/C99 two-input
 `BEFORE?`/`BEFOREP` comparison of printed Logo word spellings, preserving
@@ -734,6 +742,12 @@ word comparison alone does not admit those operations.
 
 ### CL11.12 C99 archived parent-path helper
 
+**Implemented and qualified:** [PR #105](https://github.com/CrispStrobe/CrispLogo/pull/105)
+admits word `MEMBER` and the unchanged `pfs.parent`
+helper. The [qualification record](qualification/2026-12-14-word-reporters.md)
+tracks the native, Wasm and released-toolchain comparisons. The full server
+now reaches the direct `OUTPUT` self-call in `pfs.ext` at 53:6, scoped below.
+
 **Prerequisite:** CL11.11 and full `pfs` now reaching `MEMBER` at 43:23.
 **Deliver:** the word-suffix operation required by the unchanged `pfs.parent`
 helper, preserving the distinction from boolean `MEMBER?`. **Done when**
@@ -743,6 +757,35 @@ input order, owned result storage and authored diagnostics. Define explicit
 refusals for other input forms. Re-run all eleven reviewed sources and
 record the next refusal. HTTP/filesystem behavior and general list `MEMBER`
 remain outside this helper slice.
+
+### CL10.13 JavaScript startup FIRST reporter
+
+**Prerequisite:** CL10.12 and unchanged startup reaching `FIRST` at 35:23.
+**Deliver:** expose the existing interpreter/C99 first-element operation in
+JavaScript using the admitted word/list value model. **Done when** Node and
+the extracted browser compiler agree with independent native oracles for
+ordinary and numeric words, leading-zero spellings, flat and nested lists,
+computed lists and empty-input errors. Preserve one-time input evaluation,
+owned values, authored aliases/locations and the existing staged-input
+limit for parenthesized calls. Re-audit all eleven sources and record the
+next refusal. `BUTFIRST`, `FPUT`, `REVERSE`, complete sorting-helper execution
+and full startup admission remain separate measured slices.
+
+### CL11.13 C99 archived extension helper tail call
+
+**Prerequisite:** CL11.12 and unchanged `pfs` reaching the direct `OUTPUT`
+self-call in `pfs.ext` at 53:6. **Deliver:** admit that bounded helper through
+an explicitly documented procedure-call rule. Decide whether to retain the
+existing call-depth bound or lower this tail call iteratively; a change to
+general recursion limits needs its own measured justification.
+**Done when** the unchanged helper agrees with the interpreter for names
+without dots, leading/trailing dots, repeated dots, mixed-case extensions,
+empty words and nested calls, including a deliberate depth/resource limit
+case. Preserve dynamic bindings, return ownership, one-time input effects,
+source diagnostics and cancellation. Execute the helper natively and through
+the selected Wasm/CrispLLVM route, then re-audit the complete server and
+record its next refusal. HTTP, filesystems, general tail-call optimization
+and unrestricted dynamic evaluation remain outside this helper slice.
 
 ### CL12.11 Conditional compact profile extension
 
@@ -761,7 +804,7 @@ EM route requires a measured deficiency in the existing C89 route.
 
 ### Remaining reviewed-source coverage
 
-The source-built compiler with CL10.3–11 and CL11.11 was audited on 14 December with
+The source-built compiler with CL10.3–12 and CL11.11–12 was audited on 14 December with
 `python3 scripts/audit_compiler_examples.py --target c99` and `--target js`.
 The denominator is the eleven unchanged members of the admitted source ZIP.
 This is compile admission, not execution of every admitted program.
@@ -770,7 +813,8 @@ This is compile admission, not execution of every admitted program.
 [RANDOM/SIN audit](qualification/2026-12-13-js-random-sin.md#complete-reviewed-source-audit) ·
 [REMAINDER audit](qualification/2026-12-13-js-remainder.md#complete-reviewed-source-audit) ·
 [WHILE audit](qualification/2026-12-13-js-while.md#complete-source-audit-and-remaining-work) ·
-[WRAP audit](qualification/2026-12-14-js-wrap.md#archive-audit).
+[WRAP audit](qualification/2026-12-14-js-wrap.md#archive-audit) ·
+[Word-reporter audit](qualification/2026-12-14-word-reporters.md#reviewed-source-audit).
 
 | Source | C99 admission / first refusal | JavaScript admission / first refusal |
 | --- | --- | --- |
@@ -778,12 +822,12 @@ This is compile admission, not execution of every admitted program.
 | `demos/sound` | `PLAYING?`, 39:6 | Same |
 | `games/parcel` | Admitted | Admitted |
 | `network/ping` | `FOREACH`, 6:3 | Same |
-| `pfs` | `MEMBER`, 43:23 — CL11.12 | Same frontend refusal; word `LAST`/`BUTLAST` remain C99-only |
+| `pfs` | Direct `OUTPUT` self-call in `pfs.ext`, 53:6 — CL11.13 | Same frontend refusal; word `LAST`/`BUTLAST`/`MEMBER` remain C99-only |
 | `samples/hello` | Admitted | Admitted |
 | `samples/square` | Admitted | Admitted |
 | `samples/stars` | Admitted | Admitted |
 | `samples/webturtle` | Parenthesized `http.element`, 17:7 | Same |
-| `startup` | Admitted | `BEFORE?`, 35:8 — CL10.12 |
+| `startup` | Admitted | `FIRST`, 35:23 — CL10.13 |
 | `tools/migrate` | `DIR?`, 12:10 | Same |
 
 Thus C99 admits 5/11 and JavaScript 4/11 in this selected corpus. Preserve

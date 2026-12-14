@@ -1,0 +1,141 @@
+{
+  "source": "b5d9aae22f27e84e0af15afec8575f608088789d",
+  "results": [
+    {
+      "suite": "ctest",
+      "command": [
+        "ctest",
+        "--preset=tests"
+      ],
+      "exitCode": 0,
+      "seconds": 7.792
+    },
+    {
+      "suite": "javascript",
+      "command": [
+        "node",
+        "--test",
+        "tests/test_js_export.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 17.538
+    },
+    {
+      "suite": "c99",
+      "command": [
+        "python3",
+        "tests/test_compiler.py",
+        "--compiler",
+        "build-host/logoc",
+        "--oracle",
+        "build-host/logo",
+        "--cc",
+        "cc"
+      ],
+      "exitCode": 0,
+      "seconds": 40.316
+    },
+    {
+      "suite": "compact",
+      "command": [
+        "python3",
+        "tests/test_compact_compiler.py",
+        "--compiler",
+        "build-host/logoc",
+        "--oracle",
+        "build-host/logo",
+        "--cc",
+        "cc"
+      ],
+      "exitCode": 0,
+      "seconds": 4.916
+    },
+    {
+      "suite": "turtle",
+      "command": [
+        "python3",
+        "tests/test_compiler_turtle.py",
+        "--compiler",
+        "build-host/logoc",
+        "--cc",
+        "cc"
+      ],
+      "exitCode": 0,
+      "seconds": 3.002
+    },
+    {
+      "suite": "stars",
+      "command": [
+        "python3",
+        "tests/test_compiler_stars.py",
+        "--compiler",
+        "build-host/logoc",
+        "--oracle",
+        "build-tests/tests/stars_oracle",
+        "--cc",
+        "cc"
+      ],
+      "exitCode": 0,
+      "seconds": 4.542
+    },
+    {
+      "suite": "startup",
+      "command": [
+        "python3",
+        "tests/test_compiler_startup.py",
+        "--compiler",
+        "build-host/logoc",
+        "--oracle",
+        "build-tests/tests/stars_oracle",
+        "--cc",
+        "cc"
+      ],
+      "exitCode": 0,
+      "seconds": 2.583
+    },
+    {
+      "suite": "wrap",
+      "command": [
+        "python3",
+        "tests/test_compiler_wrap.py",
+        "--compiler",
+        "build-host/logoc",
+        "--oracle",
+        "build-tests/tests/wrap_oracle",
+        "--cc",
+        "cc"
+      ],
+      "exitCode": 0,
+      "seconds": 1.377
+    },
+    {
+      "suite": "e2e",
+      "command": [
+        "bash",
+        "tests/e2e/run_e2e.sh"
+      ],
+      "exitCode": 0,
+      "seconds": 0.167
+    },
+    {
+      "suite": "host-cli",
+      "command": [
+        "python3",
+        "tests/test_host_cli.py",
+        "build-host/logo"
+      ],
+      "exitCode": 0,
+      "seconds": 0.32
+    },
+    {
+      "suite": "crispllvm-admission",
+      "command": [
+        "node",
+        "--test",
+        "tests/test_qualify_crispllvm.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.417
+    }
+  ]
+}

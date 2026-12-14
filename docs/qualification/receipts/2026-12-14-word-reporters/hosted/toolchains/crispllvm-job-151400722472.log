@@ -1,0 +1,471 @@
+﻿2026-12-14T04:43:25.4182320Z Current runner version: '2.338.2'
+2026-12-14T04:43:25.4203968Z ##[group]Runner Image Provisioner
+2026-12-14T04:43:25.4204687Z Hosted Compute Agent
+2026-12-14T04:43:25.4205136Z Version: 20261111.635
+2026-12-14T04:43:25.4205602Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T04:43:25.4206134Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T04:43:25.4206660Z Worker ID: {e5319915-672c-4717-823c-229eb979170d}
+2026-12-14T04:43:25.4207170Z Region: us-east-1
+2026-12-14T04:43:25.4207550Z Cloud: AWS
+2026-12-14T04:43:25.4207955Z ##[endgroup]
+2026-12-14T04:43:25.4208976Z ##[group]Operating System
+2026-12-14T04:43:25.4209482Z Ubuntu
+2026-12-14T04:43:25.4209840Z 24.04.5
+2026-12-14T04:43:25.4210305Z LTS
+2026-12-14T04:43:25.4210679Z ##[endgroup]
+2026-12-14T04:43:25.4211067Z ##[group]Runner Image
+2026-12-14T04:43:25.4211519Z Image: ubuntu-24.04
+2026-12-14T04:43:25.4211909Z Version: 20261129.29.1
+2026-12-14T04:43:25.4212878Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-14T04:43:25.4214238Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-14T04:43:25.4214941Z ##[endgroup]
+2026-12-14T04:43:25.4215749Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T04:43:25.4217380Z Contents: read
+2026-12-14T04:43:25.4217785Z Metadata: read
+2026-12-14T04:43:25.4218195Z ##[endgroup]
+2026-12-14T04:43:25.4219903Z Secret source: Actions
+2026-12-14T04:43:25.4220565Z Cache mode: write
+2026-12-14T04:43:25.4221128Z Prepare workflow directory
+2026-12-14T04:43:25.4514442Z Prepare all required actions
+2026-12-14T04:43:25.4591010Z Getting action download info
+2026-12-14T04:43:25.7148442Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-14T04:43:26.9804996Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-14T04:43:27.0844884Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-14T04:43:27.3465749Z Complete job name: C99 on released CrispLLVM with input and callbacks
+2026-12-14T04:43:27.4278059Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-14T04:43:27.4280240Z with:
+2026-12-14T04:43:27.4281381Z   persist-credentials: false
+2026-12-14T04:43:27.4282773Z   repository: CrispStrobe/CrispLogo
+2026-12-14T04:43:27.4293681Z   token: ***
+2026-12-14T04:43:27.4294832Z   ssh-strict: true
+2026-12-14T04:43:27.4295958Z   ssh-user: git
+2026-12-14T04:43:27.4296996Z   clean: true
+2026-12-14T04:43:27.4298086Z   sparse-checkout-cone-mode: true
+2026-12-14T04:43:27.4299296Z   fetch-depth: 1
+2026-12-14T04:43:27.4300306Z   fetch-tags: false
+2026-12-14T04:43:27.4301641Z   show-progress: true
+2026-12-14T04:43:27.4302795Z   lfs: false
+2026-12-14T04:43:27.4304019Z   submodules: false
+2026-12-14T04:43:27.4305128Z   set-safe-directory: true
+2026-12-14T04:43:27.4306768Z env:
+2026-12-14T04:43:27.4307843Z   PACK_VERSION: 0.6.1
+2026-12-14T04:43:27.4309757Z   PACK_ARCHIVE_SHA256: 67b42b0f7b1151ef65936c572721d9c8b9358fe3ef4592053cbe106125a03966
+2026-12-14T04:43:27.4312898Z   PACK_MANIFEST_SHA256: 3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55
+2026-12-14T04:43:27.4315118Z ##[endgroup]
+2026-12-14T04:43:30.0071402Z Syncing repository: CrispStrobe/CrispLogo
+2026-12-14T04:43:30.0072826Z ##[group]Getting Git version info
+2026-12-14T04:43:30.0073212Z Working directory is '/home/runner/work/CrispLogo/CrispLogo'
+2026-12-14T04:43:30.0074246Z [command]/usr/bin/git version
+2026-12-14T04:43:30.3081837Z git version 2.56.1
+2026-12-14T04:43:30.3096900Z ##[endgroup]
+2026-12-14T04:43:30.3109843Z Temporarily overriding HOME='/home/runner/work/_temp/3d121ad8-51c6-42a8-8fb3-0870c0aecb58' before making global git config changes
+2026-12-14T04:43:30.3110895Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T04:43:30.3114366Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CrispLogo/CrispLogo
+2026-12-14T04:43:30.3501458Z Deleting the contents of '/home/runner/work/CrispLogo/CrispLogo'
+2026-12-14T04:43:30.3504367Z ##[group]Initializing the repository
+2026-12-14T04:43:30.3508338Z [command]/usr/bin/git init /home/runner/work/CrispLogo/CrispLogo
+2026-12-14T04:43:30.4422761Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T04:43:30.4423685Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T04:43:30.4424317Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T04:43:30.4424862Z hint: call:
+2026-12-14T04:43:30.4425145Z hint:
+2026-12-14T04:43:30.4425491Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T04:43:30.4425812Z hint:
+2026-12-14T04:43:30.4426193Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T04:43:30.4426638Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T04:43:30.4427068Z hint:
+2026-12-14T04:43:30.4427319Z hint: 	git branch -m <name>
+2026-12-14T04:43:30.4427572Z hint:
+2026-12-14T04:43:30.4427942Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T04:43:30.4433585Z Initialized empty Git repository in /home/runner/work/CrispLogo/CrispLogo/.git/
+2026-12-14T04:43:30.4443725Z [command]/usr/bin/git remote add origin https://github.com/CrispStrobe/CrispLogo
+2026-12-14T04:43:30.4487688Z ##[endgroup]
+2026-12-14T04:43:30.4488567Z ##[group]Disabling automatic garbage collection
+2026-12-14T04:43:30.4491087Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T04:43:30.4517349Z ##[endgroup]
+2026-12-14T04:43:30.4518003Z ##[group]Setting up auth
+2026-12-14T04:43:30.4523005Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T04:43:30.4549791Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T04:43:30.8492239Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T04:43:30.8519303Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T04:43:30.8677826Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T04:43:30.8705875Z ##[endgroup]
+2026-12-14T04:43:30.8706454Z ##[group]Fetching the repository
+2026-12-14T04:43:30.8719770Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b3ca03f754beb99c3820e15cb15ee778ce1c25e5:refs/remotes/pull/105/merge
+2026-12-14T04:43:31.6925614Z From https://github.com/CrispStrobe/CrispLogo
+2026-12-14T04:43:31.6926394Z  * [new ref]         b3ca03f754beb99c3820e15cb15ee778ce1c25e5 -> pull/105/merge
+2026-12-14T04:43:31.6930386Z ##[endgroup]
+2026-12-14T04:43:31.6930942Z ##[group]Determining the checkout info
+2026-12-14T04:43:31.6932496Z ##[endgroup]
+2026-12-14T04:43:31.6938445Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T04:43:31.6995244Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T04:43:31.7016698Z ##[group]Checking out the ref
+2026-12-14T04:43:31.7019964Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/105/merge
+2026-12-14T04:43:31.7745592Z Note: switching to 'refs/remotes/pull/105/merge'.
+2026-12-14T04:43:31.7746422Z 
+2026-12-14T04:43:31.7747467Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T04:43:31.7748315Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T04:43:31.7748836Z state without impacting any branches by switching back to a branch.
+2026-12-14T04:43:31.7749452Z 
+2026-12-14T04:43:31.7749690Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T04:43:31.7750278Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T04:43:31.7750597Z 
+2026-12-14T04:43:31.7750739Z   git switch -c <new-branch-name>
+2026-12-14T04:43:31.7750936Z 
+2026-12-14T04:43:31.7751094Z Or undo this operation with:
+2026-12-14T04:43:31.7751299Z 
+2026-12-14T04:43:31.7751410Z   git switch -
+2026-12-14T04:43:31.7751611Z 
+2026-12-14T04:43:31.7751884Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T04:43:31.7752270Z 
+2026-12-14T04:43:31.7752579Z HEAD is now at b3ca03f Merge c64f7074b959754d553dac0ac2e3ec6c0a531329 into 26ea8d122f10953ce2fa0272ed431871cc6650c0
+2026-12-14T04:43:31.7758629Z ##[endgroup]
+2026-12-14T04:43:31.7803083Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T04:43:31.7826268Z b3ca03f754beb99c3820e15cb15ee778ce1c25e5
+2026-12-14T04:43:31.7839561Z ##[group]Removing auth
+2026-12-14T04:43:31.7840587Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T04:43:31.7866890Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T04:43:31.8031482Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T04:43:31.8051729Z http.https://github.com/.extraheader
+2026-12-14T04:43:31.8056824Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T04:43:31.8081148Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T04:43:31.8229993Z ##[endgroup]
+2026-12-14T04:43:31.8429831Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-14T04:43:31.8430218Z with:
+2026-12-14T04:43:31.8430601Z   node-version: 22.12.0
+2026-12-14T04:43:31.8430877Z   always-auth: false
+2026-12-14T04:43:31.8431101Z   check-latest: false
+2026-12-14T04:43:31.8433007Z   token: ***
+2026-12-14T04:43:31.8433243Z env:
+2026-12-14T04:43:31.8433701Z   PACK_VERSION: 0.6.1
+2026-12-14T04:43:31.8434218Z   PACK_ARCHIVE_SHA256: 67b42b0f7b1151ef65936c572721d9c8b9358fe3ef4592053cbe106125a03966
+2026-12-14T04:43:31.8434687Z   PACK_MANIFEST_SHA256: 3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55
+2026-12-14T04:43:31.8435030Z ##[endgroup]
+2026-12-14T04:43:31.9553188Z Attempting to download 22.12.0...
+2026-12-14T04:43:31.9713995Z (node:2182) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T04:43:31.9715378Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T04:43:32.4662815Z Acquiring 22.12.0 - x64 from https://github.com/actions/node-versions/releases/download/22.12.0-12152383658/node-22.12.0-linux-x64.tar.gz
+2026-12-14T04:43:32.7643944Z Extracting ...
+2026-12-14T04:43:32.7720030Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/e172590f-36a6-4385-8e39-dca220309df9 -f /home/runner/work/_temp/514985c4-aa7f-4edd-b7ae-65e8e7cb33a3
+2026-12-14T04:43:33.7401573Z Adding to the cache ...
+2026-12-14T04:43:34.7825988Z ##[group]Environment details
+2026-12-14T04:43:35.0916863Z node: v22.12.0
+2026-12-14T04:43:35.0917330Z npm: 10.9.0
+2026-12-14T04:43:35.0917727Z yarn: 1.22.22
+2026-12-14T04:43:35.0918324Z ##[endgroup]
+2026-12-14T04:43:35.1055371Z ##[group]Run node --test tests/test_qualify_crispllvm.mjs
+2026-12-14T04:43:35.1055815Z [36;1mnode --test tests/test_qualify_crispllvm.mjs[0m
+2026-12-14T04:43:35.4873640Z shell: /usr/bin/bash -e {0}
+2026-12-14T04:43:35.4873989Z env:
+2026-12-14T04:43:35.4874335Z   PACK_VERSION: 0.6.1
+2026-12-14T04:43:35.4874722Z   PACK_ARCHIVE_SHA256: 67b42b0f7b1151ef65936c572721d9c8b9358fe3ef4592053cbe106125a03966
+2026-12-14T04:43:35.4875392Z   PACK_MANIFEST_SHA256: 3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55
+2026-12-14T04:43:35.4875802Z ##[endgroup]
+2026-12-14T04:43:35.5238161Z TAP version 13
+2026-12-14T04:43:35.6331990Z # Subtest: a different manifest pin rejects the package and removes an old receipt
+2026-12-14T04:43:35.6336411Z ok 1 - a different manifest pin rejects the package and removes an old receipt
+2026-12-14T04:43:35.6337177Z   ---
+2026-12-14T04:43:35.6337652Z   duration_ms: 29.404199
+2026-12-14T04:43:35.6338034Z   ...
+2026-12-14T04:43:35.6340384Z # Subtest: a package without buffered input is rejected before loading its adapter
+2026-12-14T04:43:35.6341173Z ok 2 - a package without buffered input is rejected before loading its adapter
+2026-12-14T04:43:35.6341773Z   ---
+2026-12-14T04:43:35.6342297Z   duration_ms: 26.747066
+2026-12-14T04:43:35.6342700Z   ...
+2026-12-14T04:43:35.6343452Z # Subtest: a changed adapter cannot execute under an otherwise matching manifest
+2026-12-14T04:43:35.6344283Z ok 3 - a changed adapter cannot execute under an otherwise matching manifest
+2026-12-14T04:43:35.6344898Z   ---
+2026-12-14T04:43:35.6345233Z   duration_ms: 27.107778
+2026-12-14T04:43:35.6345651Z   ...
+2026-12-14T04:43:35.6391181Z 1..3
+2026-12-14T04:43:35.6391577Z # tests 3
+2026-12-14T04:43:35.6392060Z # suites 0
+2026-12-14T04:43:35.6392364Z # pass 3
+2026-12-14T04:43:35.6392674Z # fail 0
+2026-12-14T04:43:35.6392967Z # cancelled 0
+2026-12-14T04:43:35.6393588Z # skipped 0
+2026-12-14T04:43:35.6393940Z # todo 0
+2026-12-14T04:43:35.6394258Z # duration_ms 124.845118
+2026-12-14T04:43:35.6454501Z ##[group]Run sudo apt-get update
+2026-12-14T04:43:35.6454836Z [36;1msudo apt-get update[0m
+2026-12-14T04:43:35.6455111Z [36;1msudo apt-get install -y ninja-build[0m
+2026-12-14T04:43:35.6455420Z [36;1mcmake --preset=host[0m
+2026-12-14T04:43:35.6455768Z [36;1mcmake --build --preset=host --target logo logoc --parallel 2[0m
+2026-12-14T04:43:35.6485460Z shell: /usr/bin/bash -e {0}
+2026-12-14T04:43:35.6485746Z env:
+2026-12-14T04:43:35.6486067Z   PACK_VERSION: 0.6.1
+2026-12-14T04:43:35.6486419Z   PACK_ARCHIVE_SHA256: 67b42b0f7b1151ef65936c572721d9c8b9358fe3ef4592053cbe106125a03966
+2026-12-14T04:43:35.6486935Z   PACK_MANIFEST_SHA256: 3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55
+2026-12-14T04:43:35.6487298Z ##[endgroup]
+2026-12-14T04:43:35.8345415Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-14T04:43:35.8545926Z Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-14T04:43:35.8583762Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-14T04:43:35.8649617Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-14T04:43:35.9035359Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-14T04:43:35.9054871Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-14T04:43:36.0218124Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+2026-12-14T04:43:36.0517410Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+2026-12-14T04:43:36.0597539Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+2026-12-14T04:43:36.0728461Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+2026-12-14T04:43:36.0814857Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+2026-12-14T04:43:36.0949495Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+2026-12-14T04:43:36.1000957Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+2026-12-14T04:43:36.1021928Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+2026-12-14T04:43:36.1037859Z Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-14T04:43:36.1064304Z Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1312 kB]
+2026-12-14T04:43:36.1184218Z Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main Translation-en [259 kB]
+2026-12-14T04:43:36.1216510Z Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1294 kB]
+2026-12-14T04:43:36.1309115Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [273 kB]
+2026-12-14T04:43:36.1342681Z Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+2026-12-14T04:43:36.1346099Z Get:24 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-14T04:43:36.1386806Z Get:25 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [865 kB]
+2026-12-14T04:43:36.1446591Z Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+2026-12-14T04:43:36.1511836Z Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-14T04:43:36.1551189Z Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+2026-12-14T04:43:36.1559139Z Get:26 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [942 kB]
+2026-12-14T04:43:48.9315582Z Fetched 14.5 MB in 1s (11.2 MB/s)
+2026-12-14T04:43:50.1935202Z Reading package lists...
+2026-12-14T04:43:50.2233503Z Reading package lists...
+2026-12-14T04:43:50.5145771Z Building dependency tree...
+2026-12-14T04:43:50.5151874Z Reading state information...
+2026-12-14T04:43:50.6852572Z The following NEW packages will be installed:
+2026-12-14T04:43:50.6853899Z   ninja-build
+2026-12-14T04:43:50.7028688Z 0 upgraded, 1 newly installed, 0 to remove and 165 not upgraded.
+2026-12-14T04:43:50.7029276Z Need to get 129 kB of archives.
+2026-12-14T04:43:50.7029742Z After this operation, 364 kB of additional disk space will be used.
+2026-12-14T04:43:50.7030151Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-14T04:43:50.7171204Z Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 ninja-build amd64 1.11.1-2 [129 kB]
+2026-12-14T04:43:51.6787990Z Fetched 129 kB in 0s (4924 kB/s)
+2026-12-14T04:43:51.7288991Z Selecting previously unselected package ninja-build.
+2026-12-14T04:43:51.9844322Z (Reading database ... 
+2026-12-14T04:43:51.9844865Z (Reading database ... 5%
+2026-12-14T04:43:51.9845506Z (Reading database ... 10%
+2026-12-14T04:43:51.9845768Z (Reading database ... 15%
+2026-12-14T04:43:51.9846022Z (Reading database ... 20%
+2026-12-14T04:43:51.9846276Z (Reading database ... 25%
+2026-12-14T04:43:51.9846520Z (Reading database ... 30%
+2026-12-14T04:43:51.9846817Z (Reading database ... 35%
+2026-12-14T04:43:51.9847059Z (Reading database ... 40%
+2026-12-14T04:43:51.9847298Z (Reading database ... 45%
+2026-12-14T04:43:51.9847567Z (Reading database ... 50%
+2026-12-14T04:43:52.0881300Z (Reading database ... 55%
+2026-12-14T04:43:52.4679251Z (Reading database ... 60%
+2026-12-14T04:43:52.6217898Z (Reading database ... 65%
+2026-12-14T04:43:52.7643159Z (Reading database ... 70%
+2026-12-14T04:43:52.8258897Z (Reading database ... 75%
+2026-12-14T04:43:53.3155911Z (Reading database ... 80%
+2026-12-14T04:43:53.8351783Z (Reading database ... 85%
+2026-12-14T04:43:54.6379543Z (Reading database ... 90%
+2026-12-14T04:43:55.4908866Z (Reading database ... 95%
+2026-12-14T04:43:55.4909479Z (Reading database ... 100%
+2026-12-14T04:43:55.4909886Z (Reading database ... 216822 files and directories currently installed.)
+2026-12-14T04:43:55.4959019Z Preparing to unpack .../ninja-build_1.11.1-2_amd64.deb ...
+2026-12-14T04:43:55.4978977Z Unpacking ninja-build (1.11.1-2) ...
+2026-12-14T04:43:55.6772788Z Setting up ninja-build (1.11.1-2) ...
+2026-12-14T04:43:55.6791679Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-14T04:43:55.6814725Z Not building database; man-db/auto-update is not 'true'.
+2026-12-14T04:43:56.4731481Z 
+2026-12-14T04:43:56.4732263Z Running kernel seems to be up-to-date.
+2026-12-14T04:43:56.4732550Z 
+2026-12-14T04:43:56.4732722Z No services need to be restarted.
+2026-12-14T04:43:56.4732875Z 
+2026-12-14T04:43:56.4733049Z No containers need to be restarted.
+2026-12-14T04:43:56.4733239Z 
+2026-12-14T04:43:56.4733616Z No user sessions are running outdated binaries.
+2026-12-14T04:43:56.4733850Z 
+2026-12-14T04:43:56.4734100Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-14T04:43:59.1318945Z Preset CMake variables:
+2026-12-14T04:43:59.1319255Z 
+2026-12-14T04:43:59.1319360Z   BUILD_FOR_HOST="ON"
+2026-12-14T04:43:59.1319839Z   BUILD_TESTING="OFF"
+2026-12-14T04:43:59.1320138Z   CMAKE_BUILD_TYPE="Release"
+2026-12-14T04:43:59.1320271Z 
+2026-12-14T04:43:59.1320488Z -- The C compiler identification is GNU 13.3.0
+2026-12-14T04:43:59.2558055Z -- Detecting C compiler ABI info
+2026-12-14T04:43:59.3635157Z -- Detecting C compiler ABI info - done
+2026-12-14T04:43:59.3743466Z -- Check for working C compiler: /usr/bin/cc - skipped
+2026-12-14T04:43:59.3747340Z -- Detecting C compile features
+2026-12-14T04:43:59.3754300Z -- Detecting C compile features - done
+2026-12-14T04:43:59.3842430Z -- Configuring done (1.4s)
+2026-12-14T04:43:59.3930475Z -- Generating done (0.0s)
+2026-12-14T04:43:59.3931922Z -- Build files have been written to: /home/runner/work/CrispLogo/CrispLogo/build-host
+2026-12-14T04:43:59.4248342Z [1/91] Generating help data from reference document
+2026-12-14T04:43:59.5915300Z [2/91] Building C object CMakeFiles/logo_core.dir/core/error.c.o
+2026-12-14T04:43:59.6149511Z [3/91] Building C object CMakeFiles/logo_core.dir/core/demons.c.o
+2026-12-14T04:43:59.6787098Z [4/91] Building C object CMakeFiles/logo_core.dir/core/eval.c.o
+2026-12-14T04:43:59.7754635Z [5/91] Building C object CMakeFiles/logo_core.dir/core/eval_expr.c.o
+2026-12-14T04:43:59.8169950Z [6/91] Building C object CMakeFiles/logo_core.dir/core/eval_ops.c.o
+2026-12-14T04:43:59.8692835Z [7/91] Building C object CMakeFiles/logo_core.dir/core/eval_steps.c.o
+2026-12-14T04:43:59.9898362Z [8/91] Building C object CMakeFiles/logo_core.dir/core/frame.c.o
+2026-12-14T04:44:00.0119087Z [9/91] Building C object CMakeFiles/logo_core.dir/core/frame_arena.c.o
+2026-12-14T04:44:00.0279166Z [10/91] Building C object CMakeFiles/logo_core.dir/core/frame_sync.c.o
+2026-12-14T04:44:00.1245086Z [11/91] Building C object CMakeFiles/logo_core.dir/core/lexer.c.o
+2026-12-14T04:44:00.1677199Z [12/91] Building C object CMakeFiles/logo_core.dir/core/format.c.o
+2026-12-14T04:44:00.3045023Z [13/91] Building C object CMakeFiles/logo_core.dir/core/primitives_arithmetic.c.o
+2026-12-14T04:44:00.3403634Z [14/91] Building C object CMakeFiles/logo_core.dir/core/primitives_conditionals.c.o
+2026-12-14T04:44:00.3997454Z [15/91] Building C object CMakeFiles/logo_core.dir/core/primitives_control_flow.c.o
+2026-12-14T04:44:00.4125588Z [16/91] Building C object CMakeFiles/logo_core.dir/core/memory.c.o
+2026-12-14T04:44:00.4126695Z [17/91] Building C object CMakeFiles/logo_core.dir/core/primitives_control_reset.c.o
+2026-12-14T04:44:00.4459547Z [18/91] Building C object CMakeFiles/logo_core.dir/core/primitives_debug.c.o
+2026-12-14T04:44:00.4474280Z [19/91] Building C object CMakeFiles/logo_core.dir/core/primitives_debug_control.c.o
+2026-12-14T04:44:00.4681860Z [20/91] Building C object CMakeFiles/logo_core.dir/core/primitives_events.c.o
+2026-12-14T04:44:00.4954384Z [21/91] Building C object CMakeFiles/logo_core.dir/core/primitives_exceptions.c.o
+2026-12-14T04:44:00.5676476Z [22/91] Building C object CMakeFiles/logo_core.dir/core/primitives_editor.c.o
+2026-12-14T04:44:00.6154925Z [23/91] Building C object CMakeFiles/logo_core.dir/core/primitives_files.c.o
+2026-12-14T04:44:00.6959542Z [24/91] Building C object CMakeFiles/logo_core.dir/core/primitives_files_directory.c.o
+2026-12-14T04:44:00.7382327Z [25/91] Building C object CMakeFiles/logo_core.dir/core/primitives_files_load_save.c.o
+2026-12-14T04:44:00.7587857Z [26/91] Building C object CMakeFiles/logo_core.dir/core/primitives_hardware.c.o
+2026-12-14T04:44:00.8626984Z [27/91] Building C object CMakeFiles/logo_core.dir/core/primitives_speech.c.o
+2026-12-14T04:44:00.8714773Z [28/91] Building C object CMakeFiles/logo_core.dir/core/primitives_sound.c.o
+2026-12-14T04:44:00.9131512Z [29/91] Building C object CMakeFiles/logo_core.dir/core/notation.c.o
+2026-12-14T04:44:01.0101210Z [30/91] Building C object CMakeFiles/logo_core.dir/core/speech_synth.c.o
+2026-12-14T04:44:01.0421442Z [31/91] Building C object CMakeFiles/logo_core.dir/core/primitives_logical.c.o
+2026-12-14T04:44:01.0711505Z [32/91] Building C object CMakeFiles/logo_core.dir/core/phonemes.c.o
+2026-12-14T04:44:01.0946080Z [33/91] Building C object CMakeFiles/logo_core.dir/core/primitives_bitwise.c.o
+2026-12-14T04:44:01.1487064Z [34/91] Building C object CMakeFiles/logo_core.dir/core/primitives_outside_world.c.o
+2026-12-14T04:44:01.1818523Z [35/91] Building C object CMakeFiles/logo_core.dir/core/primitives_procedures.c.o
+2026-12-14T04:44:01.1900549Z [36/91] Building C object CMakeFiles/logo_core.dir/core/primitives_properties.c.o
+2026-12-14T04:44:01.2551206Z [37/91] Building C object CMakeFiles/logo_core.dir/core/primitives_text.c.o
+2026-12-14T04:44:01.3106747Z [38/91] Building C object CMakeFiles/logo_core.dir/core/primitives_time.c.o
+2026-12-14T04:44:01.3991742Z [39/91] Building C object CMakeFiles/logo_core.dir/core/primitives_json.c.o
+2026-12-14T04:44:01.4317599Z [40/91] Building C object CMakeFiles/logo_core.dir/core/primitives_variables.c.o
+2026-12-14T04:44:01.7032656Z [41/91] Building C object CMakeFiles/logo_core.dir/core/primitives_words_lists.c.o
+2026-12-14T04:44:01.7519350Z [42/91] Building C object CMakeFiles/logo_core.dir/core/primitives_turtle.c.o
+2026-12-14T04:44:01.8560209Z [43/91] Building C object CMakeFiles/logo_core.dir/core/primitives_workspace.c.o
+2026-12-14T04:44:01.9244353Z [44/91] Building C object CMakeFiles/logo_core.dir/core/primitives_wifi.c.o
+2026-12-14T04:44:01.9631384Z [45/91] Building C object CMakeFiles/logo_core.dir/core/primitives_network.c.o
+2026-12-14T04:44:02.0565324Z [46/91] Building C object CMakeFiles/logo_core.dir/core/primitives_list_processing.c.o
+2026-12-14T04:44:02.1118320Z [47/91] Building C object CMakeFiles/logo_core.dir/core/primitives_http.c.o
+2026-12-14T04:44:02.1891039Z [48/91] Building C object CMakeFiles/logo_core.dir/core/primitives_httpd.c.o
+2026-12-14T04:44:02.2363134Z [49/91] Building C object CMakeFiles/logo_core.dir/core/primitives.c.o
+2026-12-14T04:44:02.2567357Z [50/91] Building C object CMakeFiles/logo_core.dir/core/httpd.c.o
+2026-12-14T04:44:02.2568891Z [51/91] Building C object CMakeFiles/logo_core.dir/core/parse_list.c.o
+2026-12-14T04:44:02.3059610Z [52/91] Building C object CMakeFiles/logo_core.dir/core/properties.c.o
+2026-12-14T04:44:02.3299283Z [53/91] Building C object CMakeFiles/logo_core.dir/core/random.c.o
+2026-12-14T04:44:02.3614739Z [54/91] Building C object CMakeFiles/logo_core.dir/core/procedures.c.o
+2026-12-14T04:44:02.4663067Z [55/91] Building C object CMakeFiles/logo_core.dir/core/repl.c.o
+2026-12-14T04:44:02.5330930Z [56/91] Building C object CMakeFiles/logo_core.dir/core/token_source.c.o
+2026-12-14T04:44:02.5537747Z [57/91] Building C object CMakeFiles/logo_core.dir/core/syntax_highlight.c.o
+2026-12-14T04:44:02.6335838Z [58/91] Building C object CMakeFiles/logo_core.dir/core/value.c.o
+2026-12-14T04:44:02.6555644Z [59/91] Building C object CMakeFiles/logo_core.dir/core/help.c.o
+2026-12-14T04:44:02.6644057Z [60/91] Building C object CMakeFiles/logo_core.dir/core/variables.c.o
+2026-12-14T04:44:02.6681535Z [61/91] Building C object CMakeFiles/logo_core.dir/help_data.c.o
+2026-12-14T04:44:02.6839490Z [62/91] Building C object CMakeFiles/logo_devices.dir/devices/hardware.c.o
+2026-12-14T04:44:02.6861831Z [63/91] Building C object CMakeFiles/logo_devices.dir/devices/console.c.o
+2026-12-14T04:44:02.7020871Z [64/91] Building C object CMakeFiles/logo_devices.dir/devices/storage.c.o
+2026-12-14T04:44:02.7750790Z [65/91] Building C object CMakeFiles/logo_devices.dir/devices/storage_router.c.o
+2026-12-14T04:44:02.8815023Z [66/91] Building C object CMakeFiles/logo_devices.dir/devices/lfs_storage.c.o
+2026-12-14T04:44:02.9441774Z [67/91] Building C object CMakeFiles/logo_devices.dir/devices/lfs_backup.c.o
+2026-12-14T04:44:02.9947728Z [68/91] Building C object CMakeFiles/logo_devices.dir/devices/stream.c.o
+2026-12-14T04:44:03.0044992Z [69/91] Building C object CMakeFiles/logo_devices.dir/devices/io.c.o
+2026-12-14T04:44:03.0236664Z [70/91] Building C object CMakeFiles/logo_devices.dir/third_party/littlefs/lfs_util.c.o
+2026-12-14T04:44:03.9717958Z [71/91] Building C object CMakeFiles/logo_devices.dir/third_party/littlefs/lfs.c.o
+2026-12-14T04:44:04.0702544Z [72/91] Building C object CMakeFiles/logo_session.dir/devices/host/host_session.c.o
+2026-12-14T04:44:04.1529221Z [73/91] Building C object CMakeFiles/logo_session.dir/devices/host/host_batch.c.o
+2026-12-14T04:44:04.2266745Z [74/91] Building C object CMakeFiles/logo.dir/devices/host/host_console.c.o
+2026-12-14T04:44:04.3361973Z [75/91] Building C object CMakeFiles/logo.dir/devices/host/host_hardware.c.o
+2026-12-14T04:44:04.3775944Z [76/91] Building C object CMakeFiles/logo.dir/devices/host/host_main.c.o
+2026-12-14T04:44:04.4710215Z [77/91] Building C object CMakeFiles/logo.dir/devices/host/host_storage.c.o
+2026-12-14T04:44:13.2264056Z [78/91] Linking C static library liblogo_core.a
+2026-12-14T04:44:13.2934323Z [79/91] Linking C static library liblogo_devices.a
+2026-12-14T04:44:13.3048268Z [80/91] Generating embedded_compact_runtime.h
+2026-12-14T04:44:13.3286539Z [81/91] Generating embedded_js_runtime.h
+2026-12-14T04:44:13.3340597Z [82/91] Generating embedded_runtime.h
+2026-12-14T04:44:13.3825318Z [83/91] Building C object CMakeFiles/logoc.dir/compiler/main.c.o
+2026-12-14T04:44:13.3923813Z [84/91] Linking C static library liblogo_session.a
+2026-12-14T04:44:13.6798431Z [85/91] Building C object CMakeFiles/logoc.dir/compiler/emit.c.o
+2026-12-14T04:44:13.7298442Z [86/91] Building C object CMakeFiles/logoc.dir/compiler/frontend.c.o
+2026-12-14T04:44:13.8096520Z [87/91] Building C object CMakeFiles/logoc.dir/compiler/compact.c.o
+2026-12-14T04:44:13.8654103Z [88/91] Building C object CMakeFiles/logoc.dir/compiler/js_emit.c.o
+2026-12-14T04:44:13.8933621Z [89/91] Linking C executable logo
+2026-12-14T04:44:14.0099614Z [90/91] Building C object CMakeFiles/logoc.dir/compiler/mcs51.c.o
+2026-12-14T04:44:14.0351889Z [91/91] Linking C executable logoc
+2026-12-14T04:44:14.0397065Z ##[group]Run mkdir -p download package evidence
+2026-12-14T04:44:14.0397429Z [36;1mmkdir -p download package evidence[0m
+2026-12-14T04:44:14.0397791Z [36;1marchive="crispllvm-wasm-minimal-$PACK_VERSION.tar.gz"[0m
+2026-12-14T04:44:14.0398210Z [36;1mgh release download "v$PACK_VERSION" --repo CrispStrobe/CrispLLVM \[0m
+2026-12-14T04:44:14.0398569Z [36;1m  --dir download --pattern "$archive"[0m
+2026-12-14T04:44:14.0398937Z [36;1mecho "$PACK_ARCHIVE_SHA256  download/$archive" | sha256sum --check -[0m
+2026-12-14T04:44:14.0399362Z [36;1mtar -xzf "download/$archive" -C package[0m
+2026-12-14T04:44:14.0399773Z [36;1mecho "$PACK_MANIFEST_SHA256  package/manifest.json" | sha256sum --check -[0m
+2026-12-14T04:44:14.0429186Z shell: /usr/bin/bash -e {0}
+2026-12-14T04:44:14.0429473Z env:
+2026-12-14T04:44:14.0429684Z   PACK_VERSION: 0.6.1
+2026-12-14T04:44:14.0430086Z   PACK_ARCHIVE_SHA256: 67b42b0f7b1151ef65936c572721d9c8b9358fe3ef4592053cbe106125a03966
+2026-12-14T04:44:14.0430649Z   PACK_MANIFEST_SHA256: 3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55
+2026-12-14T04:44:14.0433056Z   GH_TOKEN: ***
+2026-12-14T04:44:14.0433411Z ##[endgroup]
+2026-12-14T04:44:17.1836233Z download/crispllvm-wasm-minimal-0.6.1.tar.gz: OK
+2026-12-14T04:44:17.7831980Z package/manifest.json: OK
+2026-12-14T04:44:17.7871523Z ##[group]Run node scripts/qualify_crispllvm.mjs --compiler build-host/logoc \
+2026-12-14T04:44:17.7872239Z [36;1mnode scripts/qualify_crispllvm.mjs --compiler build-host/logoc \[0m
+2026-12-14T04:44:17.7872902Z [36;1m  --package package --manifest-sha256 "$PACK_MANIFEST_SHA256" \[0m
+2026-12-14T04:44:17.7874385Z [36;1m  --cc cc --report evidence/crispllvm.json[0m
+2026-12-14T04:44:17.7874907Z [36;1mgit rev-parse HEAD > evidence/crisplogo-revision.txt[0m
+2026-12-14T04:44:17.7915254Z shell: /usr/bin/bash -e {0}
+2026-12-14T04:44:17.7915624Z env:
+2026-12-14T04:44:17.7915917Z   PACK_VERSION: 0.6.1
+2026-12-14T04:44:17.7916421Z   PACK_ARCHIVE_SHA256: 67b42b0f7b1151ef65936c572721d9c8b9358fe3ef4592053cbe106125a03966
+2026-12-14T04:44:17.7917067Z   PACK_MANIFEST_SHA256: 3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55
+2026-12-14T04:44:17.7917455Z ##[endgroup]
+2026-12-14T04:44:20.7686795Z PASS semantics
+2026-12-14T04:44:21.9202266Z PASS computed-lists
+2026-12-14T04:44:22.7788344Z PASS word-member
+2026-12-14T04:44:23.7769145Z PASS pfs-parent
+2026-12-14T04:44:25.0529511Z PASS parcel-balanced
+2026-12-14T04:44:26.3566643Z PASS parcel-uneven
+2026-12-14T04:44:27.6213893Z PASS parcel-invalid
+2026-12-14T04:44:28.8770740Z PASS parcel-eof
+2026-12-14T04:44:29.3514646Z PASS input-original
+2026-12-14T04:44:29.8189763Z PASS input-changed
+2026-12-14T04:44:30.2797693Z PASS source-changed
+2026-12-14T04:44:30.6322754Z PASS located-error
+2026-12-14T04:44:31.0604333Z PASS input-too-long
+2026-12-14T04:44:31.4973667Z PASS input-nul
+2026-12-14T04:44:31.9924618Z PASS square-callbacks
+2026-12-14T04:44:32.3126223Z PASS cancel-restart
+2026-12-14T04:44:32.3250774Z PASS dynamic-run-refused
+2026-12-14T04:44:32.3276116Z CrispLogo / CrispLLVM 0.6.1: 17/17 required checks passed
+2026-12-14T04:44:32.3723683Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-14T04:44:32.3724037Z with:
+2026-12-14T04:44:32.3724375Z   name: crisplogo-crispllvm-b3ca03f754beb99c3820e15cb15ee778ce1c25e5
+2026-12-14T04:44:32.3724713Z   path: evidence/
+2026-12-14T04:44:32.3724943Z   if-no-files-found: warn
+2026-12-14T04:44:32.3725204Z   retention-days: 30
+2026-12-14T04:44:32.3725435Z   compression-level: 6
+2026-12-14T04:44:32.3725671Z   overwrite: false
+2026-12-14T04:44:32.3725914Z   include-hidden-files: false
+2026-12-14T04:44:32.3726182Z env:
+2026-12-14T04:44:32.3726416Z   PACK_VERSION: 0.6.1
+2026-12-14T04:44:32.3726758Z   PACK_ARCHIVE_SHA256: 67b42b0f7b1151ef65936c572721d9c8b9358fe3ef4592053cbe106125a03966
+2026-12-14T04:44:32.3727254Z   PACK_MANIFEST_SHA256: 3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55
+2026-12-14T04:44:32.3727652Z ##[endgroup]
+2026-12-14T04:44:32.5012188Z (node:3256) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T04:44:32.5012941Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T04:44:32.5062154Z With the provided path, there will be 2 files uploaded
+2026-12-14T04:44:32.5071616Z Artifact name is valid!
+2026-12-14T04:44:32.5072331Z Root directory input is valid!
+2026-12-14T04:44:32.8278213Z Beginning upload of artifact content to blob storage
+2026-12-14T04:44:32.8430405Z (node:3256) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T04:44:32.9085605Z Uploaded bytes 3957
+2026-12-14T04:44:32.9281121Z Finished uploading artifact content to blob storage!
+2026-12-14T04:44:32.9282126Z SHA256 digest of uploaded artifact zip is 31a2ab4a994c7edbcc43bebeb039103675d7de370455f12965da93c0a029de36
+2026-12-14T04:44:32.9282673Z Finalizing artifact upload
+2026-12-14T04:44:33.2519753Z Artifact crisplogo-crispllvm-b3ca03f754beb99c3820e15cb15ee778ce1c25e5.zip successfully finalized. Artifact ID 16716984931
+2026-12-14T04:44:33.2521042Z Artifact crisplogo-crispllvm-b3ca03f754beb99c3820e15cb15ee778ce1c25e5 has been successfully uploaded! Final size is 3957 bytes. Artifact ID is 16716984931
+2026-12-14T04:44:33.2525291Z Artifact download URL: https://github.com/CrispStrobe/CrispLogo/actions/runs/49214207909/artifacts/16716984931
+2026-12-14T04:44:33.2666487Z Post job cleanup.
+2026-12-14T04:44:33.3635773Z (node:3270) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T04:44:33.3636678Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T04:44:33.3763192Z Post job cleanup.
+2026-12-14T04:44:33.4500518Z [command]/usr/bin/git version
+2026-12-14T04:44:33.4532510Z git version 2.56.1
+2026-12-14T04:44:33.4559350Z Temporarily overriding HOME='/home/runner/work/_temp/e6a4f165-014a-407f-8299-73b3e6cbcf53' before making global git config changes
+2026-12-14T04:44:33.4560421Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T04:44:33.4563131Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CrispLogo/CrispLogo
+2026-12-14T04:44:33.4597871Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T04:44:33.4623109Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T04:44:33.4803631Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T04:44:33.4826940Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T04:44:33.5128393Z Cleaning up orphan processes
+2026-12-14T04:44:33.5444569Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

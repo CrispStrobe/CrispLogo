@@ -2,9 +2,13 @@
 
 The [13 December execution record](qualification/2026-12-13-toolchains.md)
 contains the completed source-build, runtime and native regression receipts.
-The [current hosted qualification](qualification/2026-12-13-language-slices.md#hosted-ack-and-crispllvm)
+The [earlier hosted qualification](qualification/2026-12-13-language-slices.md#hosted-ack-and-crispllvm)
 also retains the original ACK and CrispLLVM reports, verified supplier
 identities and browser evidence from the language-slice revision (CL11.7).
+The [14 December word-reporter qualification](qualification/2026-12-14-word-reporters.md#hosted-qualification)
+adds the unchanged parent-path helper and word `MEMBER` to the released
+CrispLLVM corpus: all 17 cases pass, alongside fresh ACK and desktop-baseline
+results from the same implementation tree.
 
 CrispLogo works with both toolchains through explicit compiler profiles.
 Choose compact C89 for ACK's small data models and rich C99 for CrispLLVM's
@@ -140,8 +144,7 @@ defines its prerequisite, deliverable, completion evidence and boundary.
 
 | Gap | Scoped task |
 | --- | --- |
-| Complete the final Apple Silicon desktop receipt set; the other five sets and hosted toolchain/browser reports are retained | [CL11.2](COMPILER-TARGETS.md#desktop-and-distribution) |
-| Ship current-source compiler packages and reconcile consumer pins | [CL00.2](COMPILER-TARGETS.md#cl002-current-source-compiler-distributions), [CL04.1](CRISPLOGO-PLAN.md#cl041-reconcile-and-refresh-consumer-pins) |
+| Adopt the qualified compiler and interpreter packages in the consumer, preserving the separate circuit compiler | [CL04.1](CRISPLOGO-PLAN.md#cl041-reconcile-and-refresh-consumer-pins) |
 | Actual CrispLLVM browser rendering/lifecycle and edited-source save/reopen | [CL11.8](COMPILER-TARGETS.md#cl118-crispllvm-browser-application-acceptance), [CL04.2](CRISPLOGO-PLAN.md#cl042-qualify-the-edited-source-consumer-route) |
 | Prompt-by-prompt CrispLLVM input when the runner exposes it | [CL11.9](COMPILER-TARGETS.md#cl119-crispllvm-live-terminal-input) |
 | Optional reporter combinations on their specific supplier/profile routes | [CL08.1](COMPILER-TARGETS.md#cl081-optional-crisplib-provider-matrix) |

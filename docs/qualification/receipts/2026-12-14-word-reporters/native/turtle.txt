@@ -1,0 +1,11 @@
+test_clear_visibility_and_pen_state (__main__.DrawingTests.test_clear_visibility_and_pen_state) ... ok
+test_palette_strokes_and_mutable_background_slot (__main__.DrawingTests.test_palette_strokes_and_mutable_background_slot) ... ok
+test_rejection_and_fresh_turtle_on_same_host (__main__.DrawingTests.test_rejection_and_fresh_turtle_on_same_host) ... ok
+test_relocated_svg_and_observable_pose (__main__.DrawingTests.test_relocated_svg_and_observable_pose) ... ok
+test_turtle_capability_and_rejection (__main__.DrawingTests.test_turtle_capability_and_rejection) ... ok
+test_unchanged_shipped_square (__main__.DrawingTests.test_unchanged_shipped_square) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.925s
+
+OK

@@ -1,0 +1,522 @@
+{
+  "schema": "crisplogo-word-reporters-qualification-v1",
+  "recordedDate": "2026-12-14",
+  "timeZone": "Europe/Berlin",
+  "source": {
+    "repository": "https://github.com/CrispStrobe/CrispLogo",
+    "pullRequest": 105,
+    "baselineCommit": "26ea8d122f10953ce2fa0272ed431871cc6650c0",
+    "localCommit": "b5d9aae22f27e84e0af15afec8575f608088789d",
+    "publishedCommit": "c64f7074b959754d553dac0ac2e3ec6c0a531329",
+    "identicalTree": "4796bd8cb1b66730cb244c2a656689e237d31fae",
+    "nativeWorkingTreeNote": "Documentation drafts were uncommitted; all production and test files equal the published source tree.",
+    "mergedCommit": "037006bffc1160968b460f1a36765f5b66c04ce8",
+    "toolchainTestMerge": "b3ca03f754beb99c3820e15cb15ee778ce1c25e5"
+  },
+  "configuration": {
+    "os": "Linux x86_64",
+    "node": "v24.24.0",
+    "cCompiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "cmake": "4.5.1",
+    "optionalCrispLibProviders": false,
+    "sdlTestTarget": false,
+    "localBrowserExecution": false,
+    "unavailableTools": [
+      "Emscripten",
+      "Chromium executable",
+      "Graphify"
+    ]
+  },
+  "nativeBinaries": {
+    "build-host/logoc": {
+      "bytes": 732920,
+      "sha256": "2def085a698897878786ab883eef90b70137050d6c98b6df596bd3cc332bb8d0"
+    },
+    "build-host/logo": {
+      "bytes": 589248,
+      "sha256": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32"
+    }
+  },
+  "review": {
+    "method": "independent source review and selected test replay",
+    "featureTests": 13,
+    "archiveAuditTests": 1,
+    "blockers": 0
+  },
+  "hosted": {
+    "nativeRun": 49214207786,
+    "browserRun": 49214208997,
+    "desktopRun": 49214207826,
+    "toolchainRun": 49214207909,
+    "applicablePremergeWorkflowsPassed": 8,
+    "nativeTests": {
+      "ctest": 86,
+      "javascript": 94,
+      "c99": 90,
+      "compact": 22
+    },
+    "compilerWorkerTests": {
+      "sourceBuilt": 24,
+      "relocated": 24
+    },
+    "crispllvmCases": 17,
+    "desktopTargets": 6,
+    "offlineExports": 16,
+    "offlineLoadsPerExport": 2,
+    "offlineNetworkRequests": 0
+  },
+  "files": {
+    ".gitattributes": {
+      "bytes": 226,
+      "sha256": "1ba355e21f2819c32f237917b0a44dd81860ae845043d0a64ce18a1ea1cad8af"
+    },
+    "audit-c89.json": {
+      "bytes": 1677,
+      "sha256": "eabd9183211739c85c6cecbce6644ff00557662ea72dcc7397f82d17e64ea62f"
+    },
+    "audit-c99.json": {
+      "bytes": 1252,
+      "sha256": "c346a2adee0c8cf84296c7ba377abe7f780b34b9842d9f7a4cc2e2f39952e252"
+    },
+    "audit-js.json": {
+      "bytes": 1329,
+      "sha256": "a64db5b7005ec112ab3becb083b62fb377f76ba977bb594319c32b4587a047e4"
+    },
+    "baseline.json": {
+      "bytes": 760,
+      "sha256": "e1265c3f5286d22dfd46dbc45eebfb811bdc5ae9ff7a226766eaeebecda28a27"
+    },
+    "before-baseline.json": {
+      "bytes": 951,
+      "sha256": "403913faa2753f9c29f9473ae4d4f05f3ee14eed5d8fdc11e3a3f0f1e25971b9"
+    },
+    "emission-comparison.json": {
+      "bytes": 16185,
+      "sha256": "78e6bd6f7cd1e478f0f9f8c50a62fa8aff2bae960b6bc6492c726cae7ae3c8c1"
+    },
+    "hosted/browser/artifacts.json": {
+      "bytes": 828,
+      "sha256": "a68996f10426bc942d52e0a5b8e7dea0a2ff784416759b36cbb0018274a0c862"
+    },
+    "hosted/browser/compiler-build.json": {
+      "bytes": 1030,
+      "sha256": "dd8ab4fa94e96ba30665fb100f4e98ec568784db3fb5bbcbe5145d94586cb36e"
+    },
+    "hosted/browser/compiler-manifest.json": {
+      "bytes": 3227,
+      "sha256": "3d05025e604512ef2e337668a3a6a2dd8e930a964e8fda272d55938427fe6a38"
+    },
+    "hosted/browser/dist/browser-evidence/browser.json": {
+      "bytes": 171641,
+      "sha256": "095617770ddadb6bdc268f51ff8fb78e5050a8f12012b98f941abdccbddfc65a"
+    },
+    "hosted/browser/dist/browser-evidence/browser.png": {
+      "bytes": 55803,
+      "sha256": "44d5439c1fd3d6b1746bbda968a5a8e8a41e420219b407b773201ca6f46d4588"
+    },
+    "hosted/browser/dist/browser-evidence/compiled-chromium.json": {
+      "bytes": 9746,
+      "sha256": "83e2dcf80e9c5f8c89070b3e45e5bcb35069180d576af6bc9d4874f9349fb399"
+    },
+    "hosted/browser/dist/browser-evidence/compiled-firefox.json": {
+      "bytes": 9737,
+      "sha256": "e4c3f15561a6cf2788e3fea15f7373f7899d9d8bdb42d087fd949377dfe42c39"
+    },
+    "hosted/browser/dist/browser-evidence/compiled-webkit.json": {
+      "bytes": 9735,
+      "sha256": "5039ba13e1e10565a573aadab21eb1460236b349f9a037e5b901b2f993e912f9"
+    },
+    "hosted/browser/dist/browser-evidence/compiler-chromium.json": {
+      "bytes": 2189,
+      "sha256": "92f72eb4dbc320127f5a250ba703c23f01ccc94e88e00d9be5469cee587c134f"
+    },
+    "hosted/browser/dist/browser-evidence/compiler-firefox.json": {
+      "bytes": 2180,
+      "sha256": "50ce8e0a6e70e363341cfeeaad454e183bd30cba6a95de74560a5fead2dd3cb8"
+    },
+    "hosted/browser/dist/browser-evidence/compiler-webkit.json": {
+      "bytes": 2178,
+      "sha256": "c4983906d32427892c58f74b3860bf490b03c4da4204dacee8638505aae4b838"
+    },
+    "hosted/browser/dist/browser-evidence/javascript-chromium.json": {
+      "bytes": 25170,
+      "sha256": "36d651a9de48d33ed48d405258169469d11b67b51c981124cd0515a39ac1e132"
+    },
+    "hosted/browser/dist/browser-evidence/javascript-firefox.json": {
+      "bytes": 25161,
+      "sha256": "a00b3b73d5467d1b7f34fcdf0ca4d67d86836a59d18e49392eff9cb70c05070a"
+    },
+    "hosted/browser/dist/browser-evidence/javascript-webkit.json": {
+      "bytes": 25159,
+      "sha256": "d289e85e0a41a069749527b423dbce82990d4b9285c3191cf3ca519bc764cbcf"
+    },
+    "hosted/browser/dist/logoc-browser.tar.gz": {
+      "bytes": 235853,
+      "sha256": "5bae895de5eac9627a0658ecd5705eef7ae00479ac4cf8d2adb524e9e4bea67c"
+    },
+    "hosted/browser/dist/pico-logo-browser.tar.gz": {
+      "bytes": 178453,
+      "sha256": "c7771078e0a0332c8e7b1afd22df0f653f40c6b98ec95907858972d892224ac0"
+    },
+    "hosted/browser/edited-offline-export.json": {
+      "bytes": 4325,
+      "sha256": "ec435acd50442c7637d1df0797bf002f27a3ab5df684d04d4289f47ee9c76230"
+    },
+    "hosted/browser/job.log.gz": {
+      "bytes": 68391,
+      "sha256": "1ff19234a3846a82ed89dc6c61bb6632624f56fae6c12e84a4706b7a6ef222c1"
+    },
+    "hosted/browser/original-artifact.zip": {
+      "bytes": 506756,
+      "sha256": "1ba6ffe567b9d5e9b588d92e0f47d698f8dba80f882658a8ec484126381d0f23"
+    },
+    "hosted/browser/verification.json": {
+      "bytes": 3554,
+      "sha256": "daeae2364c4c43ed34c1882f43d90bfb2f8855db0aa9f257e808fd098c879adb"
+    },
+    "hosted/browser/web/runtime/build.json": {
+      "bytes": 18257,
+      "sha256": "977c2120ab20f8859b3b338535b8fd1a3f187748346b27ca09b1912dcf18c5dc"
+    },
+    "hosted/desktop/archives/desktop-generated-c99.zip": {
+      "bytes": 49077,
+      "sha256": "57cb2905e07b18208df751cdbedde8405ddd6483062c928afa9c60555e488b25"
+    },
+    "hosted/desktop/archives/desktop-linux-arm64-receipts.zip": {
+      "bytes": 7177,
+      "sha256": "60945370b24df328f52f5217220954b548784fb98446df5b8a25179e7aba329d"
+    },
+    "hosted/desktop/archives/desktop-linux-receipts.zip": {
+      "bytes": 4085,
+      "sha256": "a5c6eaf116e262a3adb8813ebe0aa1a427a71f2a973d81f8b3a24c0570af0d4b"
+    },
+    "hosted/desktop/archives/desktop-macos-arm64-receipts.zip": {
+      "bytes": 7261,
+      "sha256": "e5a979e472fd5e3bebf8f41677cc9209550edfddc2fe2a49ad38bcdf0fb494bc"
+    },
+    "hosted/desktop/archives/desktop-macos-x86_64-receipts.zip": {
+      "bytes": 7273,
+      "sha256": "cfa52a5d64472dadabf0c0235e2040d7800bc65ffe1bf15602ddae392d536e9c"
+    },
+    "hosted/desktop/archives/desktop-windows-arm64-receipts.zip": {
+      "bytes": 9648,
+      "sha256": "5225157ef337fba61beeb6c6fbaed9dd9226acc282ec1e771d0fdedbb5dc559b"
+    },
+    "hosted/desktop/archives/desktop-windows-x64-receipts.zip": {
+      "bytes": 9689,
+      "sha256": "c1a51289b828062baf57c5f4d3a5b6fc528fa17cade31ed65c1d62f005f80635"
+    },
+    "hosted/desktop/generated/manifest.json": {
+      "bytes": 1042,
+      "sha256": "c1ec20fd26575066c2d08501b72ddeae240b4ce7efa608313e099c3989b73250"
+    },
+    "hosted/desktop/linux-arm64/abi.json": {
+      "bytes": 12912,
+      "sha256": "613ea24aa9c4afdbfb1acea24ce297bde85b98426fc64da9a5da7233802d42a5"
+    },
+    "hosted/desktop/linux-arm64/driver/report.json": {
+      "bytes": 4132,
+      "sha256": "d60be560cbebb8ad8df00b3c32ce45b941f32adecb84c6706736f499c477e6aa"
+    },
+    "hosted/desktop/linux-arm64/native/manifest.json": {
+      "bytes": 1042,
+      "sha256": "c4ddc9c65999e01265510ecb90fc542388f9c045c4690a39d63cb34811f8bbe2"
+    },
+    "hosted/desktop/linux-arm64/native/report.json": {
+      "bytes": 5558,
+      "sha256": "115cb994212f345786b79bb6218560d2828e9292d7d2b5b72af23e3d4c2f908e"
+    },
+    "hosted/desktop/linux-arm64/source.txt": {
+      "bytes": 41,
+      "sha256": "b6a0b13edf57b77a0f3f40b3bea714f9c44ce4dcc8c9c1fa12b861050dda1334"
+    },
+    "hosted/desktop/linux-arm64/transferred/manifest.json": {
+      "bytes": 1042,
+      "sha256": "c1ec20fd26575066c2d08501b72ddeae240b4ce7efa608313e099c3989b73250"
+    },
+    "hosted/desktop/linux-arm64/transferred/report.json": {
+      "bytes": 5558,
+      "sha256": "1e4a6bd96a0c7d49573bb96ee32f9f91722f74415529bd5e9c7b6790aeca9bdd"
+    },
+    "hosted/desktop/linux-x86_64/abi.json": {
+      "bytes": 7474,
+      "sha256": "bb8a16d8750c021251f77c18608ff69967bb1133d7bfc668c3643e024bf19502"
+    },
+    "hosted/desktop/linux-x86_64/applications/report.json": {
+      "bytes": 5558,
+      "sha256": "c2bb745eabb841261a915df818c27b0ccf62695ccc7933d652c773e10495a94f"
+    },
+    "hosted/desktop/linux-x86_64/driver/report.json": {
+      "bytes": 4129,
+      "sha256": "0fe468682ef14aa6379b8fce4599acdecca3b1e14e875765c369f8caa9a12929"
+    },
+    "hosted/desktop/linux-x86_64/source.txt": {
+      "bytes": 41,
+      "sha256": "b6a0b13edf57b77a0f3f40b3bea714f9c44ce4dcc8c9c1fa12b861050dda1334"
+    },
+    "hosted/desktop/macos-arm64/abi.json": {
+      "bytes": 7052,
+      "sha256": "cb8e4d17567d5c9c61a80ff5622997c35f9b6d079ddbc757f1d67092ef08e9a8"
+    },
+    "hosted/desktop/macos-arm64/driver/report.json": {
+      "bytes": 4121,
+      "sha256": "049617357965f1313302038f9c0699b1d99f61e28a4f7471b60b64913625839a"
+    },
+    "hosted/desktop/macos-arm64/native/manifest.json": {
+      "bytes": 1042,
+      "sha256": "ba13d927960adf95921af5ddbffcbbe43a56ed324d21d3ee2b24a2a82eef28a1"
+    },
+    "hosted/desktop/macos-arm64/native/report.json": {
+      "bytes": 5777,
+      "sha256": "51f732584c947da23d1c707527c3bb70b19b1405cfaa39f00de3e08debd163cb"
+    },
+    "hosted/desktop/macos-arm64/source.txt": {
+      "bytes": 41,
+      "sha256": "b6a0b13edf57b77a0f3f40b3bea714f9c44ce4dcc8c9c1fa12b861050dda1334"
+    },
+    "hosted/desktop/macos-arm64/transferred/manifest.json": {
+      "bytes": 1042,
+      "sha256": "c1ec20fd26575066c2d08501b72ddeae240b4ce7efa608313e099c3989b73250"
+    },
+    "hosted/desktop/macos-arm64/transferred/report.json": {
+      "bytes": 5777,
+      "sha256": "603a127d935d937d81c74fed2d45e6535eb2e4ece5051f33fd97028c06ef9c86"
+    },
+    "hosted/desktop/macos-x86_64/abi.json": {
+      "bytes": 7229,
+      "sha256": "734583439d2e576b37c22479e3e13ffb7da80b43120150f07bac74a99048d0b6"
+    },
+    "hosted/desktop/macos-x86_64/driver/report.json": {
+      "bytes": 4122,
+      "sha256": "e79b7fd0fe856c918b0eac6cfc9be466abc9d882a88ac07064b90e316b6f7737"
+    },
+    "hosted/desktop/macos-x86_64/native/manifest.json": {
+      "bytes": 1042,
+      "sha256": "4b952fb65db1e83f0a03ec26aa659695f3a34605d5b644e2a75cb77f3e52b0f2"
+    },
+    "hosted/desktop/macos-x86_64/native/report.json": {
+      "bytes": 5777,
+      "sha256": "4dc7436faa2851202ca42eeba56e61f2bd3e8764e7f6cb6aef7721f56f1cf4b9"
+    },
+    "hosted/desktop/macos-x86_64/source.txt": {
+      "bytes": 41,
+      "sha256": "b6a0b13edf57b77a0f3f40b3bea714f9c44ce4dcc8c9c1fa12b861050dda1334"
+    },
+    "hosted/desktop/macos-x86_64/transferred/manifest.json": {
+      "bytes": 1042,
+      "sha256": "c1ec20fd26575066c2d08501b72ddeae240b4ce7efa608313e099c3989b73250"
+    },
+    "hosted/desktop/macos-x86_64/transferred/report.json": {
+      "bytes": 5777,
+      "sha256": "4e26e9bd4b063f8cc3f3ce5e1beb50aa3f7b0fd1511d52b627f99272126d0832"
+    },
+    "hosted/desktop/verification.json": {
+      "bytes": 19989,
+      "sha256": "1e74650bba5c17398fdf3adcdb9a5f00bc8a5dc073eed2162b98d5fd705420a6"
+    },
+    "hosted/desktop/windows-arm64/abi.json": {
+      "bytes": 45754,
+      "sha256": "6db506b6a916f51ee64e1505b42a73a286826ee0c6370fcc08091e81dabe935b"
+    },
+    "hosted/desktop/windows-arm64/driver/report.json": {
+      "bytes": 4869,
+      "sha256": "7e0e75f3a5533d7c9f499004e038a9670b537469f04bc77ac01ed8b6cdfedb5c"
+    },
+    "hosted/desktop/windows-arm64/native/manifest.json": {
+      "bytes": 1067,
+      "sha256": "fc7caac1c087746d070bf0f037745aa56b442d6743425a2db06ce4daf2d723a1"
+    },
+    "hosted/desktop/windows-arm64/native/report.json": {
+      "bytes": 5861,
+      "sha256": "accc3be56f4b88afd04f9cc4e39e0e569fbcdfadda23c93acdbddfe488ebc75c"
+    },
+    "hosted/desktop/windows-arm64/source.txt": {
+      "bytes": 41,
+      "sha256": "b6a0b13edf57b77a0f3f40b3bea714f9c44ce4dcc8c9c1fa12b861050dda1334"
+    },
+    "hosted/desktop/windows-arm64/transferred/manifest.json": {
+      "bytes": 1042,
+      "sha256": "c1ec20fd26575066c2d08501b72ddeae240b4ce7efa608313e099c3989b73250"
+    },
+    "hosted/desktop/windows-arm64/transferred/report.json": {
+      "bytes": 5861,
+      "sha256": "af78fac022dd98d7609d67e12430672e06d214616afb670b6c2a6d1089ef04a9"
+    },
+    "hosted/desktop/windows-x64/abi.json": {
+      "bytes": 45875,
+      "sha256": "bad7d99f44c36982d8cece0c97188f0e9db1edee9d9cc78e7c5f3dffa526bea3"
+    },
+    "hosted/desktop/windows-x64/driver/report.json": {
+      "bytes": 4877,
+      "sha256": "cada5313d6a265845472d721c97d2b3c4287cce3ca9239e93effeb262fe0f19f"
+    },
+    "hosted/desktop/windows-x64/native/manifest.json": {
+      "bytes": 1067,
+      "sha256": "b2e7d0706e0de42c470ee075d5bcb21cbd3c441da5ea69c28d70eba01776c5c3"
+    },
+    "hosted/desktop/windows-x64/native/report.json": {
+      "bytes": 5859,
+      "sha256": "b41d827e191ad7a951868f82e908721c9627224891ab1357e819d243b133c934"
+    },
+    "hosted/desktop/windows-x64/source.txt": {
+      "bytes": 41,
+      "sha256": "b6a0b13edf57b77a0f3f40b3bea714f9c44ce4dcc8c9c1fa12b861050dda1334"
+    },
+    "hosted/desktop/windows-x64/transferred/manifest.json": {
+      "bytes": 1042,
+      "sha256": "c1ec20fd26575066c2d08501b72ddeae240b4ce7efa608313e099c3989b73250"
+    },
+    "hosted/desktop/windows-x64/transferred/report.json": {
+      "bytes": 5859,
+      "sha256": "e9ecb14666104b6763c04c960382df36d9bd1fe4cd6be6a05d7f30223261a652"
+    },
+    "hosted/native-job.log.gz": {
+      "bytes": 60883,
+      "sha256": "c479c28473c8c533db3e75eec1a2be68303784e5c682a1d372c7799f9e8a24fe"
+    },
+    "hosted/native-verification.json": {
+      "bytes": 528,
+      "sha256": "9bd7a4cd49bff58ac1e0696c0be3aaf37a788a9d1d9ae05a141c042ca46f8d3e"
+    },
+    "hosted/test-merge.json": {
+      "bytes": 2887,
+      "sha256": "b5be1e200680f308769cee005e7895ae3d9af9b50037890fe14459e093ce1ad8"
+    },
+    "hosted/toolchains/README.md": {
+      "bytes": 3251,
+      "sha256": "8195f068018377e48de5be1fa424caadf1cbcebd01f9f0a44e3c3132d5b65c31"
+    },
+    "hosted/toolchains/ack/ack-em22.json": {
+      "bytes": 10652,
+      "sha256": "2b1419c3bda32126cf744865a2674c161c9643b8d825d8cc1f4f6eeb019db823"
+    },
+    "hosted/toolchains/ack/ack-em44-i386.json": {
+      "bytes": 5735,
+      "sha256": "7dd67bc045b9514638aaf98dd7fcf8a01ecdcbad460b12533af351a3f614e220"
+    },
+    "hosted/toolchains/ack/ack-revision.txt": {
+      "bytes": 41,
+      "sha256": "a13221e55b7534684c1ca2fe428088f4bd82d236811325f7ee9dcc62c8b16d9b"
+    },
+    "hosted/toolchains/ack/crisplogo-revision.txt": {
+      "bytes": 41,
+      "sha256": "e00234ec5e0d554284e4b85a651f093a02f897cac17affd66a1ff8e27a0cff96"
+    },
+    "hosted/toolchains/ack-artifact.json": {
+      "bytes": 841,
+      "sha256": "ab185315c1edc2788240ae574b701a039c75f425fa94ab88cb75a932066ec88b"
+    },
+    "hosted/toolchains/ack-log-excerpt-metadata.json": {
+      "bytes": 435,
+      "sha256": "dd93c8f747e0093ead90905fa4f5c6d7909a6a45de1e9439b9f87ead9d0bdff5"
+    },
+    "hosted/toolchains/ack-qualification-log-excerpt.log": {
+      "bytes": 7352,
+      "sha256": "f65b0cb16129e2cb91c0dade34da9850059e26ad37e0c95ccfec6ae105743684"
+    },
+    "hosted/toolchains/ack-verification.json": {
+      "bytes": 1404,
+      "sha256": "538a12fb572af70cbc1c2eb329398b4466c0f308fb5cafe30e6b4f1ab3c82c7b"
+    },
+    "hosted/toolchains/artifacts.json": {
+      "bytes": 1744,
+      "sha256": "8e47eeedbed1bb2bf524920be7fcd5e0224af1c461f55d5252d1ac281d186247"
+    },
+    "hosted/toolchains/crispllvm/crispllvm.json": {
+      "bytes": 14319,
+      "sha256": "dd842e7798ed9cb9157392d7490ea8fbba4bd4d503d83bf65116385d62f573b7"
+    },
+    "hosted/toolchains/crispllvm/crisplogo-revision.txt": {
+      "bytes": 41,
+      "sha256": "e00234ec5e0d554284e4b85a651f093a02f897cac17affd66a1ff8e27a0cff96"
+    },
+    "hosted/toolchains/crispllvm-artifact.json": {
+      "bytes": 847,
+      "sha256": "fb1f95868c9fe385c4664d748980d3c70982195253119b3f2c7b93b1e768aea9"
+    },
+    "hosted/toolchains/crispllvm-job-151400722472.log": {
+      "bytes": 38930,
+      "sha256": "f1ea1fedaccb7556fe353220bc8f8d71670b5139de3c89b4f30f9c6be48dab1e"
+    },
+    "hosted/toolchains/crispllvm-verification.json": {
+      "bytes": 1455,
+      "sha256": "e9369e8c7f30a0405a6581e899a23c61aea42738847e97aec1334f63a72d5d45"
+    },
+    "hosted/toolchains/crisplogo-ack-16718465792.zip": {
+      "bytes": 4693,
+      "sha256": "b69566188be8df9240208c8dc5369ebe4e74ce1fd33b9a7edd171e484bddb407"
+    },
+    "hosted/toolchains/crisplogo-crispllvm-16716984931.zip": {
+      "bytes": 3957,
+      "sha256": "31a2ab4a994c7edbcc43bebeb039103675d7de370455f12965da93c0a029de36"
+    },
+    "hosted/toolchains/jobs.json": {
+      "bytes": 4335,
+      "sha256": "3103ae3d83edd69db28917f0eeb583efd0aff72c68d6df62d0f1c2749dbcbdc9"
+    },
+    "hosted/toolchains/source-identity.json": {
+      "bytes": 549,
+      "sha256": "2ea7af7ec7c9573685d1c60b197ab451b3a5457ade912afb86b545aa12bab024"
+    },
+    "hosted/toolchains/workflow-run.json": {
+      "bytes": 365,
+      "sha256": "f927b6e5fc44e5f689039b22a131ad04e6a263093d3168dcaf06f1276d474401"
+    },
+    "hosted/workflow-runs.json": {
+      "bytes": 3762,
+      "sha256": "3a9c4a0e474272ad63092c4c9abeabbb900c8e70a8f3a0e5c32ff0db77bbec02"
+    },
+    "member-baseline.txt": {
+      "bytes": 15220,
+      "sha256": "cfb078048aeb5deeca3576ec7f22744620348f580cb476043edf0622278ab0de"
+    },
+    "native/c99.txt": {
+      "bytes": 12100,
+      "sha256": "046cfcd43c24e5773d67b3b981a96fa45e9da5da003bea0e714d8209f49aa4f5"
+    },
+    "native/compact.txt": {
+      "bytes": 2939,
+      "sha256": "58e8d8fb64a4eb2fd5c11d0ad6b22f8742edc2de1561e9d9c7cca38d52b9a201"
+    },
+    "native/crispllvm-admission.txt": {
+      "bytes": 383,
+      "sha256": "dbbb0758fc84cffbd858d677c1e46866ccfbc84d53ab8f82e8bd63f0a2c87bfc"
+    },
+    "native/ctest.txt": {
+      "bytes": 9343,
+      "sha256": "b1e8679d6d08d5acf1b4a7973092ab0951ba018926f66239ee48d1be9d08d397"
+    },
+    "native/e2e.txt": {
+      "bytes": 50,
+      "sha256": "57309405decf0620cabc53164567f0cf329a9c9df9493d25ebd1757684f424e0"
+    },
+    "native/host-cli.txt": {
+      "bytes": 7088,
+      "sha256": "901d3073129dddcf6f31d637c4f119215b5e599c92d2dcedf4ce20a6cc6e3ea2"
+    },
+    "native/javascript.txt": {
+      "bytes": 10843,
+      "sha256": "cebbded9ba5961f0611d95ec2ca443664d2d7146371f7d3f0a66780aebe39d2b"
+    },
+    "native/stars.txt": {
+      "bytes": 1285,
+      "sha256": "de9a33bb3cca9e4481230992ffa1c2aa8f45e9f3c3221d85d0afa5d1b9eb40c8"
+    },
+    "native/startup.txt": {
+      "bytes": 1043,
+      "sha256": "0fbecb108aac4724b0a2eb08e99e679a3b484069fd64eb7422b939fecc400c06"
+    },
+    "native/turtle.txt": {
+      "bytes": 756,
+      "sha256": "7cc7e7e6aaa7d354bfa091936baaeee2890571cda14ac185b673879ea203ea1d"
+    },
+    "native/wrap.txt": {
+      "bytes": 103,
+      "sha256": "722698ce6f008bbe0f87a04d7daf3c011103e2e0d828b18aa06ed7a27c0b07f8"
+    },
+    "native-results.json": {
+      "bytes": 2719,
+      "sha256": "4efc117305217adb1165992d68510b8267cdc3c7fe45c91ef75e210d934e3f50"
+    }
+  }
+}

@@ -40,6 +40,22 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 
 ## 14 December 2026
 
+- **JavaScript word ordering and C99 word suffixes (CL10.12/CL11.12).**
+  [PR #105](https://github.com/CrispStrobe/CrispLogo/pull/105) implements
+  `BEFORE?`/`BEFOREP` with Logo spelling, ordered effects and authored errors,
+  and word `MEMBER` with owned result storage. The unchanged `pfs.parent`
+  helper matches 12 path cases. Integrated tests pass 85 local CTest targets,
+  94 JavaScript, 90 C99 and 22 compact tests; hosted CTest also passes its
+  86th SDL target. Source-built and relocated compiler workers each pass
+  24 checks. Chromium, Firefox and WebKit reproduce 24 compiler outputs,
+  run the new fixtures and preserve diagnostics. Sixteen edited exports each
+  run twice offline with zero requests. The released CrispLLVM corpus passes
+  all 17 cases, including both new C99 fixtures; ACK and all six native
+  desktop baseline targets pass. Verified original artifacts and the tested
+  compiler package are retained. The next refusals are startup `FIRST` at
+  35:23 (CL10.13) and `pfs.ext`'s direct `OUTPUT` self-call at 53:6 (CL11.13).
+  Complete-source admission remains 4/11 JavaScript and 5/11 C99.
+  [Qualification, source identities and consumer inventory](docs/qualification/2026-12-14-word-reporters.md)
 - **Native Linux compiler distribution (CL00.2).** Two clean builds at
   `d61cc856` reproduced the 620,496-byte static compiler and 636,448-byte ZIP.
   The updated inventory covers 222 linker inputs. All 33 relocated corpus

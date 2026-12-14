@@ -1,0 +1,83 @@
+{
+  "runId": 49214208997,
+  "jobId": 151400726448,
+  "jobConclusion": "success",
+  "sourceRevision": "c64f7074b959754d553dac0ac2e3ec6c0a531329",
+  "sourceTree": "4796bd8cb1b66730cb244c2a656689e237d31fae",
+  "artifactId": 16718481740,
+  "artifactBytes": 506756,
+  "artifactSha256": "1ba6ffe567b9d5e9b588d92e0f47d698f8dba80f882658a8ec484126381d0f23",
+  "githubDigestMatches": true,
+  "package": {
+    "bytes": 235853,
+    "sha256": "5bae895de5eac9627a0658ecd5705eef7ae00479ac4cf8d2adb524e9e4bea67c",
+    "manifestSha256": "3d05025e604512ef2e337668a3a6a2dd8e930a964e8fda272d55938427fe6a38",
+    "buildSha256": "dd8ab4fa94e96ba30665fb100f4e98ec568784db3fb5bbcbe5145d94586cb36e",
+    "members": 16,
+    "verifiedLocally": true
+  },
+  "workerSuites": {
+    "sourceBuilt": 24,
+    "relocated": 24
+  },
+  "packageTests": 6,
+  "offlineExports": 16,
+  "offlineLoadsPerExport": 2,
+  "offlineNetworkRequests": 0,
+  "browserEngines": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "nativeIdenticalCompilerOutputs": 24,
+      "beforeJsSha256": "f04bda20b195c8104f434a64dedfb9aa04677aeaa62af34d812e049023f42b3e",
+      "pfsParentC99Sha256": "baa9b9a556ce3b5313a86b9e45097d38807f10b5c24dbc61e2372bd783ae0ad1",
+      "wordMemberC99Sha256": "bcda18fb8ba57505bfe193e71e791050d5bba3c29a3404b0aa0c92b44d494240",
+      "beforeTranscriptAndReplay": "Asserted by the passing test_javascript_browser.mjs harness; original JSON retains module hashes and input-error observations.",
+      "newC99Modules": {
+        "word-member": {
+          "bytes": 49126,
+          "sha256": "b840febccf0edc6c309a73b1e7beb2cdaecc1540e948733872ede70b56cbb81a"
+        },
+        "pfs-parent": {
+          "bytes": 53648,
+          "sha256": "7944ad9a0be37a9cd8b866a3f98604eefeeeaf69d1883e000d49770f03d4ef1c"
+        }
+      }
+    },
+    "firefox": {
+      "version": "153.0",
+      "nativeIdenticalCompilerOutputs": 24,
+      "beforeJsSha256": "f04bda20b195c8104f434a64dedfb9aa04677aeaa62af34d812e049023f42b3e",
+      "pfsParentC99Sha256": "baa9b9a556ce3b5313a86b9e45097d38807f10b5c24dbc61e2372bd783ae0ad1",
+      "wordMemberC99Sha256": "bcda18fb8ba57505bfe193e71e791050d5bba3c29a3404b0aa0c92b44d494240",
+      "beforeTranscriptAndReplay": "Asserted by the passing test_javascript_browser.mjs harness; original JSON retains module hashes and input-error observations.",
+      "newC99Modules": {
+        "word-member": {
+          "bytes": 49126,
+          "sha256": "b840febccf0edc6c309a73b1e7beb2cdaecc1540e948733872ede70b56cbb81a"
+        },
+        "pfs-parent": {
+          "bytes": 53648,
+          "sha256": "7944ad9a0be37a9cd8b866a3f98604eefeeeaf69d1883e000d49770f03d4ef1c"
+        }
+      }
+    },
+    "webkit": {
+      "version": "26.5",
+      "nativeIdenticalCompilerOutputs": 24,
+      "beforeJsSha256": "f04bda20b195c8104f434a64dedfb9aa04677aeaa62af34d812e049023f42b3e",
+      "pfsParentC99Sha256": "baa9b9a556ce3b5313a86b9e45097d38807f10b5c24dbc61e2372bd783ae0ad1",
+      "wordMemberC99Sha256": "bcda18fb8ba57505bfe193e71e791050d5bba3c29a3404b0aa0c92b44d494240",
+      "beforeTranscriptAndReplay": "Asserted by the passing test_javascript_browser.mjs harness; original JSON retains module hashes and input-error observations.",
+      "newC99Modules": {
+        "word-member": {
+          "bytes": 49126,
+          "sha256": "b840febccf0edc6c309a73b1e7beb2cdaecc1540e948733872ede70b56cbb81a"
+        },
+        "pfs-parent": {
+          "bytes": 53648,
+          "sha256": "7944ad9a0be37a9cd8b866a3f98604eefeeeaf69d1883e000d49770f03d4ef1c"
+        }
+      }
+    }
+  }
+}
