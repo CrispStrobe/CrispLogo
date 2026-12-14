@@ -1,0 +1,15 @@
+test_build_reproduces_zip_and_failed_rebuild_preserves_it (__main__.LinuxCompilerPackageTests.test_build_reproduces_zip_and_failed_rebuild_preserves_it) ... ok
+test_current_source_corpus_and_native_profiles (__main__.LinuxCompilerPackageTests.test_current_source_corpus_and_native_profiles) ... ok
+test_failed_qualification_preserves_existing_receipt (__main__.LinuxCompilerPackageTests.test_failed_qualification_preserves_existing_receipt) ... ok
+test_historical_archive_requires_its_explicit_release (__main__.LinuxCompilerPackageTests.test_historical_archive_requires_its_explicit_release) ... ok
+test_published_build_records_match_receipt (__main__.LinuxCompilerPackageTests.test_published_build_records_match_receipt) ... ok
+test_refuses_an_extra_member (__main__.LinuxCompilerPackageTests.test_refuses_an_extra_member) ... ok
+test_refuses_modified_payload_and_mode (__main__.LinuxCompilerPackageTests.test_refuses_modified_payload_and_mode) ... ok
+test_relocated_compiler_builds_and_runs_hello (__main__.LinuxCompilerPackageTests.test_relocated_compiler_builds_and_runs_hello) ... ok
+test_relocated_compiler_emits_and_runs_mcs51 (__main__.LinuxCompilerPackageTests.test_relocated_compiler_emits_and_runs_mcs51) ... ok
+test_reviewed_archive_and_permissions (__main__.LinuxCompilerPackageTests.test_reviewed_archive_and_permissions) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.889s
+
+OK

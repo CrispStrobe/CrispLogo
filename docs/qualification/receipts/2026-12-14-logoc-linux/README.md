@@ -121,6 +121,11 @@ executable and preservation of existing archives/reports on failure.
 Fresh historical builds also reproduced the original
 [5 December ZIP](../2026-12-05-logoc-linux/README.md) byte for byte.
 
+The [hosted replay](../2026-12-14-logoc-linux-hosted/README.md) independently
+reproduced both compiler archives and complete build receipts. Its original
+acceptance report, package test output and artifact identities are retained.
+PR #104's distribution, host CI and hexadecimal-provider workflows passed.
+
 ## Verify or reproduce
 
 Verify this download from the repository root with Python 3:
