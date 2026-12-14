@@ -96,6 +96,25 @@ static void copy_text(Parser *p, Token token, size_t skip, bool binding, char *d
     dest[len] = '\0';
 }
 
+// Validate one non-ASCII UTF-8 scalar without decoding or normalizing its bytes.
+// Reject stray/truncated continuations, overlong forms, surrogates and values
+// beyond U+10FFFF. The caller retains the interpreter's byte-word semantics.
+static size_t utf8_sequence_bytes(const unsigned char *text, size_t length)
+{
+    unsigned char first = text[0];
+    size_t count = first >= 0xc2 && first <= 0xdf ? 2 :
+                   first >= 0xe0 && first <= 0xef ? 3 :
+                   first >= 0xf0 && first <= 0xf4 ? 4 : 0;
+    if (!count || count > length) return 0;
+    for (size_t i = 1; i < count; ++i)
+        if (text[i] < 0x80 || text[i] > 0xbf) return 0;
+    if ((first == 0xe0 && text[1] < 0xa0) ||
+        (first == 0xed && text[1] >= 0xa0) ||
+        (first == 0xf0 && text[1] < 0x90) ||
+        (first == 0xf4 && text[1] >= 0x90)) return 0;
+    return count;
+}
+
 // Only expression literals of the form "|...| are admitted here. The lexer
 // already protects their delimiters; bindings and data-list atoms continue
 // through copy_text with their existing refusal of escape/bar syntax.
@@ -111,11 +130,16 @@ static void copy_quoted_word(Parser *p, Token token, LcNode *node)
     if (len > LOGO_COMPILER_MAX_BAR_WORD_BYTES)
         fail_at(p, token, "quoted bar word exceeds compiler literal capacity");
     for (size_t i = 0; i < len; ++i) {
-        char c = token.start[i + 2];
+        unsigned char c = (unsigned char)token.start[i + 2];
         if (c == '|')
             fail_at(p, token, "quoted bar word requires one complete |...| run");
-        if ((unsigned char)c < ' ' || (unsigned char)c > '~' || c == '\\')
-            fail_at(p, token, "escaped or non-ASCII words are outside the compiler pilot");
+        if (c < ' ' || c == 0x7f || c == '\\')
+            fail_at(p, token, "escaped or control bytes are outside quoted bar words");
+        if (c >= 0x80) {
+            size_t bytes = utf8_sequence_bytes((const unsigned char *)token.start + i + 2, len - i);
+            if (!bytes) fail_at(p, token, "quoted bar word requires valid UTF-8");
+            i += bytes - 1;
+        }
     }
     char *text = node->text;
     if (len >= LC_MAX_TEXT) {

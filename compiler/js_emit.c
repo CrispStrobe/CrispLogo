@@ -28,7 +28,7 @@ static void line(JsEmitter *e, const char *format, ...)
     fputc('\n', e->out);
 }
 
-// Logo words in the shared frontend are ASCII. Keep UTF-8 in source filenames,
+// Logo words admitted by the JavaScript profile are ASCII. Keep UTF-8 in source filenames,
 // including a relocated browser/desktop project's diagnostic label.
 static void js_string(FILE *out, const char *text)
 {

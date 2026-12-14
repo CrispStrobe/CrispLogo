@@ -1,0 +1,126 @@
+[
+  {
+    "name": "pfs-dir-root-limit",
+    "tail": "make \"dir readword\nmake \"name readword\nprint pfs.direntry :dir :name\n",
+    "stdin": "/\nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n",
+    "stdout": "<li class=\"entry dir\"><span class=badge>DIR</span><a href=/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/</a></li>\n",
+    "status": 0
+  },
+  {
+    "name": "pfs-dir-root-overflow",
+    "tail": "make \"dir readword\nmake \"name readword\nprint pfs.direntry :dir :name\n",
+    "stdin": "/\nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n",
+    "stdout": "",
+    "status": 1,
+    "diagnostic": {
+      "line": 10,
+      "column": 7,
+      "cause": "Out of space in pfs.direntry"
+    }
+  },
+  {
+    "name": "pfs-dir-word-limit",
+    "tail": "make \"dir readword\nmake \"name readword\nprint pfs.direntry :dir :name\n",
+    "stdin": "/a\nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n",
+    "stdout": "<li class=\"entry dir\"><span class=badge>DIR</span><a href=/a/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/</a></li>\n",
+    "status": 0
+  },
+  {
+    "name": "pfs-dir-word-overflow",
+    "tail": "make \"dir readword\nmake \"name readword\nprint pfs.direntry :dir :name\n",
+    "stdin": "/ab\nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n",
+    "stdout": "",
+    "status": 1,
+    "diagnostic": {
+      "line": 10,
+      "column": 7,
+      "cause": "Out of space in pfs.direntry"
+    }
+  },
+  {
+    "name": "pfs-dir-link-limit",
+    "tail": "make \"dir readword\nmake \"name readword\nprint (http.element \"a (word :name \"/) \"href (word (pfs.join :dir :name) \"/))\nprint pfs.direntry :dir :name\n",
+    "stdin": "/ab\nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n",
+    "stdout": "<a href=/ab/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/</a>\n",
+    "status": 1,
+    "diagnostic": {
+      "line": 10,
+      "column": 7,
+      "cause": "Out of space in pfs.direntry"
+    }
+  },
+  {
+    "name": "pfs-dir-link-overflow",
+    "tail": "make \"dir readword\nmake \"name readword\nprint pfs.direntry :dir :name\n",
+    "stdin": "/abc\nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n",
+    "stdout": "",
+    "status": 1,
+    "diagnostic": {
+      "line": 9,
+      "column": 20,
+      "cause": "File http.element is too big in pfs.direntry"
+    }
+  },
+  {
+    "name": "pfs-file-root-limit",
+    "tail": "make \"dir readword\nmake \"name readword\nprint pfs.fileentry :dir :name\n",
+    "stdin": "/\nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n",
+    "stdout": "<li class=entry><span class=badge>FILE</span><a href=/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</a><button class=delete data-f=nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn type=button>Delete</button></li>\n",
+    "status": 0
+  },
+  {
+    "name": "pfs-file-root-overflow",
+    "tail": "make \"dir readword\nmake \"name readword\nprint pfs.fileentry :dir :name\n",
+    "stdin": "/\nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n",
+    "stdout": "",
+    "status": 1,
+    "diagnostic": {
+      "line": 17,
+      "column": 7,
+      "cause": "Out of space in pfs.fileentry"
+    }
+  },
+  {
+    "name": "pfs-file-word-limit",
+    "tail": "make \"dir readword\nmake \"name readword\nprint pfs.fileentry :dir :name\n",
+    "stdin": "/ab\nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n",
+    "stdout": "<li class=entry><span class=badge>FILE</span><a href=/ab/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</a><button class=delete data-f=nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn type=button>Delete</button></li>\n",
+    "status": 0
+  },
+  {
+    "name": "pfs-file-word-overflow",
+    "tail": "make \"dir readword\nmake \"name readword\nprint pfs.fileentry :dir :name\n",
+    "stdin": "/abc\nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n",
+    "stdout": "",
+    "status": 1,
+    "diagnostic": {
+      "line": 17,
+      "column": 7,
+      "cause": "Out of space in pfs.fileentry"
+    }
+  },
+  {
+    "name": "pfs-file-link-limit",
+    "tail": "make \"dir readword\nmake \"name readword\nprint (http.element \"a :name \"href (pfs.join :dir :name))\nprint pfs.fileentry :dir :name\n",
+    "stdin": "/ab\nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n",
+    "stdout": "<a href=/ab/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</a>\n",
+    "status": 1,
+    "diagnostic": {
+      "line": 17,
+      "column": 7,
+      "cause": "Out of space in pfs.fileentry"
+    }
+  },
+  {
+    "name": "pfs-file-link-overflow",
+    "tail": "make \"dir readword\nmake \"name readword\nprint pfs.fileentry :dir :name\n",
+    "stdin": "/abc\nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n",
+    "stdout": "",
+    "status": 1,
+    "diagnostic": {
+      "line": 15,
+      "column": 20,
+      "cause": "File http.element is too big in pfs.fileentry"
+    }
+  }
+]

@@ -494,7 +494,7 @@ returned text as a UTF-8 `.mjs` file.
 | --- | --- |
 | Procedures | Definitions precede top-level executable statements. Required parameters, forward calls between those definitions, and bounded recursion. Names and variable bindings are ASCII case-insensitive. |
 | Variables | `:name`, literal-name `MAKE`, `LOCAL` and `LOCALMAKE`. The initializer of `LOCALMAKE` evaluates in the existing environment before declaring the local. A procedure can read or update the nearest binding in a caller. Globals and locals preserve their different initial binding behavior. |
-| Values | Finite decimal, E-notation and N-notation literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Rich C99 also admits a complete quoted ASCII bar word under the bounded literal contract below. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
+| Values | Finite decimal, E-notation and N-notation literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Rich C99 also admits a complete quoted UTF-8 bar word under the bounded literal contract below. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
 | Literal lists | Empty and nested lists are immutable values. In a procedure, a literal list may span physical lines. They can be passed, returned, stored in variables, printed and compared structurally. Within a list, `007`, `:name` and `"word` retain their exact spelling. |
 | Computed lists | `LIST` retains each input as one element. `SENTENCE` (alias `SE`) splices each list input one level. Both take two inputs by default and zero through sixteen in parentheses. Inputs evaluate in order. Numeric inputs become words in their printed Logo spelling. |
 | Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus on literals, variables and reporter expressions, grouped expressions and `REPCOUNT`. |
@@ -557,12 +557,20 @@ an unsupported form. A failed compile preserves an existing output file.
 
 Rich C99 accepts a quoted expression literal consisting of one complete
 vertical-bar run: `"|image/svg+xml|`. The enclosing quote and bars do not
-become data. Its decoded payload may contain zero through 240 printable
-ASCII bytes, including spaces, quotes, semicolons, brackets, parentheses
-and arithmetic punctuation. Those characters retain their spelling and
+become data. Its payload may contain zero through 240 bytes of valid UTF-8,
+including printable ASCII spaces, quotes, semicolons, brackets, parentheses
+and arithmetic punctuation. Those bytes retain their spelling and
 do not split the token. Adjacent closing brackets or parentheses still
 terminate the surrounding expression. `"|007|` stays the word `007`, with
 normal numeric-word conversion only when used as a numeric input.
+
+This remains a byte-word model: `count "|ä|` reports 2, and `FIRST`, `ITEM`,
+`BUTFIRST`, `LAST`, `BUTLAST` and `REVERSE` operate on individual bytes.
+A selected or reversed word can therefore contain an incomplete UTF-8
+encoding; hosts receive those exact bytes. There is no Unicode normalization
+or case folding. For example, precomposed `é` and `e` followed by a combining
+accent remain different words. C output uses fixed three-digit octal escapes,
+so the C compiler's source encoding cannot change a literal's bytes.
 
 Payloads through 127 bytes use the existing inline storage. Longer payloads
 share a 4,096-byte program-owned buffer, including one terminating NUL per
@@ -573,17 +581,25 @@ line limit can further restrict a literal's enclosing expression.
 [Measured storage decision](qualification/2026-12-14-page-literal-budget.md).
 
 Backslashes, nested or concatenated bar runs, text before or after a bar
-run, control bytes and non-ASCII source text remain refused. A bar word
+run, ASCII control bytes and malformed UTF-8 remain refused. UTF-8 validation
+rejects stray or truncated continuation bytes, overlong encodings, surrogates
+and values beyond U+10FFFF at the authored literal's byte position. A bar word
 must close on its physical line. The interpreter permits broader forms,
 including an unmatched bar; the compiler's complete-run rule is a profile
 restriction. Data-list atoms and binding names retain their previous
 escape restrictions. JavaScript, compact C89 and MCS-51 explicitly refuse
 this C99 literal form, including inside unused procedures. This enables
 the unchanged `pfs.ext` and `pfs.mime` pair, including SVG's MIME type, and
-the complete ten-piece `pfs.head` helper through rich-C99 `LPUT`. Pure
-`HTTP.ELEMENT` additionally enables unchanged `pfs.parentlink`. Complete page
-assembly, non-ASCII source literals and filesystem/HTTP operations retain
-separate scope.
+the complete ten-piece `pfs.head` and seven-piece `pfs.script` helpers through
+rich-C99 `LPUT`. Pure `HTTP.ELEMENT` additionally enables unchanged
+`pfs.parentlink`, `pfs.direntry` and `pfs.fileentry`, with the latter two using
+unchanged `pfs.join`. Returned rows preserve raw markup and unescaped
+attributes. If N is the filename byte length, directory/file rows at the
+root occupy 71 + 2N and 120 + 3N bytes respectively. A non-root directory
+adds its own byte length to either result. Both enclosing `WORD` results
+and inner `HTTP.ELEMENT` results independently retain their 255-byte limit.
+Complete page assembly, general Unicode names, browser script execution and
+filesystem/HTTP operations retain separate scope.
 
 `LPUT element list` appends exactly one element: `lput [red blue] [green]`
 reports `[green [red blue]]`. A number becomes a word in its printed Logo

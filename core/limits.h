@@ -21,9 +21,9 @@
 extern "C" {
 #endif
 
-// Hosted compiler storage for complete quoted ASCII bar expressions.
-// The reviewed pfs page needs 232 payload bytes in one literal and 2,290
-// bytes for all twelve long ASCII literals, including their NUL terminators.
+// Hosted compiler storage for complete quoted UTF-8 bar expressions.
+// The reviewed pfs page needs 232 payload bytes in one literal and 2,888
+// bytes for all fifteen long literals, including their NUL terminators.
 // Keep short words and binding names in their existing 128-byte node fields;
 // only longer bar literals use this program-owned arena. These constants
 // allocate no interpreter or Pico SRAM. Overflow is a positioned compile

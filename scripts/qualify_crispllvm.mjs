@@ -78,11 +78,14 @@ async function openPackage(directory, pin) {
 
 function cases() {
     const fixture = path => read(`tests/fixtures/compiler/${path}`);
+    const bytes = path => readFileSync(join(ROOT, 'tests/fixtures/compiler', path));
     const parcel = read('logo/games/parcel');
     const inputProgram = 'print word "chosen: readword\n';
     const parentlink = fixture('pfs-parentlink.lgo').split('\nprint count', 1)[0] +
         '\nprint pfs.parentlink readword\n';
     const parentAtLimit = '/' + 'a'.repeat(200);
+    const rowHelpers = fixture('pfs-rows.lgo').split('\n; Qualification vectors\n', 1)[0];
+    const rowBoundaries = JSON.parse(fixture('pfs-rows-boundaries.json'));
     return [
         { name: 'semantics', source: fixture('semantics.lgo'), stdout: '5\n90\n0\n-1\n120\n9\n3\ndone\n' },
         { name: 'computed-lists', source: fixture('computed-lists.lgo'), stdout: fixture('computed-lists.stdout') },
@@ -97,6 +100,14 @@ function cases() {
         { name: 'http-element', source: fixture('http-element.lgo'), stdout: fixture('http-element.stdout') },
         { name: 'http-element-boundary', source: fixture('http-element-boundary.lgo'), stdout: fixture('http-element-boundary.stdout') },
         { name: 'pfs-parentlink', source: fixture('pfs-parentlink.lgo'), stdout: fixture('pfs-parentlink.stdout') },
+        { name: 'pfs-script', source: fixture('pfs-script.lgo'), stdout: bytes('pfs-script.stdout') },
+        { name: 'utf8-word', source: fixture('utf8-word.lgo'), stdout: bytes('utf8-word.stdout') },
+        { name: 'pfs-rows', source: fixture('pfs-rows.lgo'), stdout: bytes('pfs-rows.stdout') },
+        ...rowBoundaries.map(test => ({
+            name: test.name, source: rowHelpers + '\n' + test.tail, stdin: test.stdin,
+            stdout: test.stdout, exitCode: test.status,
+            stderr: test.diagnostic ? `${test.name}.lgo:${test.diagnostic.line}:${test.diagnostic.column}: ${test.diagnostic.cause}\n` : '',
+        })),
         { name: 'http-element-odd', source: 'print (HtTp.ElEmEnT "a "x "href)\n', stdout: '',
             stderr: 'http-element-odd.lgo:1:8: Not enough inputs to HtTp.ElEmEnT\n', exitCode: 1 },
         { name: 'http-element-number', source: 'print Http.Element "a 7\n', stdout: '',
@@ -198,7 +209,11 @@ async function main() {
                 const input = test.stdin ?? '';
                 result.stdinSha256 = digest(typeof input === 'string' ? Buffer.from(input) : input);
                 result.native = execute(join(cwd, 'native'), [], cwd, input);
-                const expected = { stdout: test.stdout, stderr: test.stderr ?? '', exitCode: test.exitCode ?? 0 };
+                // Native and WASI observations retain every output byte as
+                // Latin-1. Encode text expectations as UTF-8 and preserve raw
+                // fixture buffers, including deliberately split-byte words.
+                const expected = { stdout: Buffer.from(test.stdout).toString('latin1'),
+                    stderr: Buffer.from(test.stderr ?? '').toString('latin1'), exitCode: test.exitCode ?? 0 };
                 assert.deepEqual(result.native, expected, 'native result differs from the required observation');
                 const built = await adapter.buildProject(toolchain, {
                     target: 'wasm32-wasi-console', opt: '-O2', files, units: [unit], exports: [],

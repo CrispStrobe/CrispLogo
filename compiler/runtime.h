@@ -700,9 +700,9 @@ LG_INLINE LgValue lg_item(LgRun *run, const char *op, LgValue position, LgValue 
     const char *word = lg_text(object, buf);
     size_t offset = (size_t)index - 1u;
     if (offset >= strlen(word)) lg_fail(run, "Too few items in %s", word);
-    // READWORD can supply tabs and bytes outside printable ASCII. A selected
-    // byte must outlive the current call, including after its source is freed.
-#ifdef LOGO_READWORD
+    // READWORD and UTF-8 literals can supply bytes outside printable ASCII.
+    // A selected byte must outlive this call, including after its source is freed.
+#ifdef LOGO_COMPUTED_LISTS
     unsigned char ch = (unsigned char)word[offset];
     if (ch < ' ' || ch > '~') return lg_owned_word(run, word + offset, 1);
 #endif

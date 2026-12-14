@@ -28,6 +28,9 @@ const cases = [
     {profile: 'c99', filename: 'http-element.lgo', result: 'httpElementC99Sha256', path: './fixtures/compiler/http-element.lgo'},
     {profile: 'c99', filename: 'http-element-boundary.lgo', result: 'httpElementBoundaryC99Sha256', path: './fixtures/compiler/http-element-boundary.lgo'},
     {profile: 'c99', filename: 'pfs-parentlink.lgo', result: 'pfsParentlinkC99Sha256', path: './fixtures/compiler/pfs-parentlink.lgo'},
+    {profile: 'c99', filename: 'pfs-script.lgo', result: 'pfsScriptC99Sha256', path: './fixtures/compiler/pfs-script.lgo'},
+    {profile: 'c99', filename: 'utf8-word.lgo', result: 'utf8WordC99Sha256', path: './fixtures/compiler/utf8-word.lgo'},
+    {profile: 'c99', filename: 'pfs-rows.lgo', result: 'pfsRowsC99Sha256', path: './fixtures/compiler/pfs-rows.lgo'},
     {profile: 'c99', filename: 'page-literal-boundary.lgo', result: 'pageLiteralBoundaryC99Sha256', path: './fixtures/compiler/page-literal-boundary.lgo'},
     {profile: 'c99', filename: 'word-member.lgo', result: 'wordMemberC99Sha256', path: './fixtures/compiler/word-member.lgo'},
     {profile: 'c99', filename: 'stars.lgo', result: 'starsC99Sha256', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
@@ -61,6 +64,11 @@ const cases = [
 const failures = [
     {profile: 'c99', filename: 'page-overflow.lgo',
         source: 'print "before\n  print "|' + 'x'.repeat(241) + '|\n'},
+    {profile: 'c99', filename: 'utf8-overflow.lgo',
+        source: 'print "before\n  print "|' + '…'.repeat(80) + 'x|\n'},
+    {profile: 'c99', filename: 'utf8-delimiter.lgo', source: 'print "|ä|suffix\n'},
+    {profile: 'js', filename: 'utf8-javascript.lgo', source: 'print "|…|\n'},
+    {profile: 'c89', filename: 'utf8-compact.lgo', source: 'print "|…|\n'},
     {profile: 'c99', filename: 'page-arena.lgo',
         source: ('print "|' + 'x'.repeat(240) + '|\n').repeat(16) +
             'print "|' + 'y'.repeat(239) + '|\nprint "|' + 'z'.repeat(128) + '|\n'},

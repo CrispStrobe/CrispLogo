@@ -44,6 +44,9 @@ for (const [profile, filename, fixture, invocation = ''] of [
     ['c99', 'http-element.lgo', 'fixtures/compiler/http-element.lgo'],
     ['c99', 'http-element-boundary.lgo', 'fixtures/compiler/http-element-boundary.lgo'],
     ['c99', 'pfs-parentlink.lgo', 'fixtures/compiler/pfs-parentlink.lgo'],
+    ['c99', 'pfs-script.lgo', 'fixtures/compiler/pfs-script.lgo'],
+    ['c99', 'utf8-word.lgo', 'fixtures/compiler/utf8-word.lgo'],
+    ['c99', 'pfs-rows.lgo', 'fixtures/compiler/pfs-rows.lgo'],
     ['c99', 'page-literal-boundary.lgo', 'fixtures/compiler/page-literal-boundary.lgo'],
     ['c99', 'word-member.lgo', 'fixtures/compiler/word-member.lgo'],
     ['js', 'semantics.lgo', 'fixtures/compiler/semantics.lgo'],
@@ -77,11 +80,12 @@ for (const [profile, filename, fixture, invocation = ''] of [
         execFileSync(nativeCompiler, ['--target', profile, filename, '-o', output], {cwd: work});
         const generated = await compileLogo(source, {profile, filename});
         assert.equal(generated, await readFile(join(work, output), 'utf8'));
-        if (['pfs-head.lgo', 'list-lput.lgo', 'http-element.lgo', 'http-element-boundary.lgo', 'pfs-parentlink.lgo'].includes(filename)) {
+        if (['pfs-head.lgo', 'list-lput.lgo', 'http-element.lgo', 'http-element-boundary.lgo', 'pfs-parentlink.lgo',
+            'pfs-script.lgo', 'utf8-word.lgo', 'pfs-rows.lgo'].includes(filename)) {
             await writeFile(join(work, 'packaged.c'), generated);
             execFileSync(process.env.CC || 'cc', ['-std=c99', 'packaged.c', '-lm', '-o', 'packaged'], {cwd: work});
-            assert.equal(execFileSync(join(work, 'packaged'), {encoding: 'utf8'}), await readFile(new URL(
-                'fixtures/compiler/' + filename.replace('.lgo', '.stdout'), import.meta.url), 'utf8'));
+            assert.deepEqual(execFileSync(join(work, 'packaged')), await readFile(new URL(
+                'fixtures/compiler/' + filename.replace('.lgo', '.stdout'), import.meta.url)));
         }
         if (['startup-int.lgo', 'startup-abs.lgo', 'startup-sin.lgo', 'startup-remainder.lgo', 'startup-while.lgo', 'startup-before.lgo', 'startup-first.lgo', 'startup-reverse.lgo', 'startup-fput.lgo', 'startup-sin-angles.lgo',
             'startup-butfirst.lgo', 'startup-sort.lgo', 'startup-drawing.lgo',
@@ -456,12 +460,15 @@ test('quoted bar word bounds and profile refusals match the native compiler', as
         ['c99', 'print "|unclosed\n'],
         ['c99', 'print "|a||b|\n'],
         ['c99', 'print "|a\\b|\n'],
-        ['c99', 'print "|non-ASCII ä|\n'],
+        ['c99', 'print "|control\tbyte|\n'],
+        ['c99', 'print "|' + '…'.repeat(80) + 'x|\n'],
         ['c99', 'print "|' + 'x'.repeat(241) + '|\n'],
         ['c99', 'print "' + 'x'.repeat(128) + '\n'],
         ['c99', 'print ["|a b|]\n'],
         ['c89', 'print "|007|\n'],
         ['js', 'print "|007|\n'],
+        ['c89', 'print "|ä|\n'],
+        ['js', 'print "|ä|\n'],
         ['c89', 'print "|' + 'x'.repeat(240) + '|\n'],
         ['js', 'print "|' + 'x'.repeat(240) + '|\n'],
         ['js', 'to unused\n  print "|' + 'x'.repeat(240) + '|\nend\nprint "ok\n'],
@@ -483,6 +490,16 @@ test('quoted bar word bounds and profile refusals match the native compiler', as
             await readFile(join(work, 'limit.c'), 'utf8'));
         execFileSync(process.env.CC || 'cc', ['-std=c99', 'limit.c', '-lm', '-o', 'limit'], {cwd: work});
         assert.equal(execFileSync(join(work, 'limit'), {encoding: 'utf8'}), 'z'.repeat(length) + '\n');
+    }
+    for (const payload of ['ä'.repeat(63) + 'x', 'ä'.repeat(64), '…'.repeat(80), '😀'.repeat(60)]) {
+        const source = 'print "|' + payload + '|\nprint count "|' + payload + '|\n';
+        await writeFile(join(work, 'utf8-limit.lgo'), source);
+        execFileSync(nativeCompiler, ['--target', 'c99', 'utf8-limit.lgo', '-o', 'limit.c'], {cwd: work});
+        assert.equal(await compileLogo(source, {profile: 'c99', filename: 'utf8-limit.lgo'}),
+            await readFile(join(work, 'limit.c'), 'utf8'));
+        execFileSync(process.env.CC || 'cc', ['-std=c99', 'limit.c', '-lm', '-o', 'limit'], {cwd: work});
+        assert.equal(execFileSync(join(work, 'limit'), {encoding: 'utf8'}),
+            payload + '\n' + Buffer.byteLength(payload) + '\n');
     }
 });
 
