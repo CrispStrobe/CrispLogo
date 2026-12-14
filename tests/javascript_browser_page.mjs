@@ -13,6 +13,8 @@ import {runLogo as runBefore} from './startup-before.mjs';
 import {runLogo as runFirst} from './startup-first.mjs';
 import {runLogo as runReverse} from './startup-reverse.mjs';
 import {runLogo as runReverseBytes} from './reverse-bytes.mjs';
+import {runLogo as runFput} from './startup-fput.mjs';
+import {runLogo as runFputBytes} from './fput-bytes.mjs';
 import {runLogo as runWhileInput} from './while-input.mjs';
 import parcelInputs from './parcel-inputs.mjs';
 
@@ -49,6 +51,21 @@ async function replay() {
   const startupBefore = await consoleRun('startup-before');
   const startupFirst = await consoleRun('startup-first');
   const startupReverse = await consoleRun('startup-reverse');
+  const startupFput = await consoleRun('startup-fput');
+  const fputReplays = [], fputByteReplays = [];
+  const fputInput = new Uint8Array([0x81, 0xff, 1, 65, 13, 10, 10]);
+  const fputByteWorker = await consoleRun('fput-bytes', fputInput);
+  for (let replay = 0; replay < 2; replay++) {
+    let text = '', offset = 0, byteText = '';
+    const diagnostics = [], byteDiagnostics = [];
+    const status = runFput({write: part => { text += part; },
+      diagnostic: event => diagnostics.push(event)});
+    fputReplays.push({status, text, diagnostics});
+    const byteStatus = runFputBytes({write: part => { byteText += part; },
+      readByte: () => offset < fputInput.length ? fputInput[offset++] : -1,
+      diagnostic: event => byteDiagnostics.push(event)});
+    fputByteReplays.push({status: byteStatus, text: byteText, diagnostics: byteDiagnostics});
+  }
   const reverseReplays = [];
   const reverseInput = new Uint8Array([0x81, 0xff, 1, 65, 13, 10, 10]);
   const reverseByteWorker = await consoleRun('reverse-bytes', reverseInput);
@@ -148,7 +165,7 @@ async function replay() {
     worker.postMessage({url: new URL('./random-host.mjs', location.href).href, stdin: new Uint8Array()});
   });
   const languageFailures = {};
-  for (const name of ['int', 'abs', 'sin', 'remainder', 'remainder-zero', 'before', 'before-right', 'first-list', 'first-word', 'reverse', 'while', 'while-no-output',
+  for (const name of ['int', 'abs', 'sin', 'remainder', 'remainder-zero', 'before', 'before-right', 'first-list', 'first-word', 'reverse', 'fput', 'fput-element', 'while', 'while-no-output',
     'while-nested-no-output', 'random', 'rerandom', 'background', 'pen', 'setpos', 'setpos-short', 'setpos-bounds']) {
     let text = '';
     const diagnostics = [], events = [];
@@ -285,6 +302,7 @@ async function replay() {
   return {consoleResult, predicates, item, computedLists, startupInt, startupAbs, startupSin, startupRemainder, startupWhile,
     whileReplays, whileLifecycle, whileStopped, startupBefore, beforeReplays, startupFirst, firstReplays,
     startupReverse, reverseReplays, reverseByteWorker, reverseByteReplays, startupSinAngles,
+    startupFput, fputReplays, fputByteWorker, fputByteReplays,
     random, randomReplays, randomHost, randomHostFailures, randomWorker, palette, setpos, languageFailures,
     drawings, wrapLifecycle,
     itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics,

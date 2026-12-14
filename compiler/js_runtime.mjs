@@ -443,6 +443,14 @@ function createRuntime(host, file) {
                 if (word) return logoText(value).split("").reverse().join("");
                 if (list) return Object.freeze([...value].reverse());
                 break;
+            case "fput":
+                // Match the interpreter's container-first validation. The
+                // singleton prefix preserves an element that is itself a list.
+                if (!Array.isArray(object))
+                    fail(spelling + " doesn't like " + logoText(object) + " as input");
+                if (word || list)
+                    return buildList(true, [word ? logoText(value) : value], object);
+                break;
             case "not": return String(!truth(spelling, value));
             case "member?": return String(member(spelling, value, object));
             case "before?":

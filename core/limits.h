@@ -21,6 +21,16 @@
 extern "C" {
 #endif
 
+// Hosted compiler storage for complete quoted ASCII bar expressions.
+// The reviewed pfs page needs 232 payload bytes in one literal and 2,290
+// bytes for all twelve long ASCII literals, including their NUL terminators.
+// Keep short words and binding names in their existing 128-byte node fields;
+// only longer bar literals use this program-owned arena. These constants
+// allocate no interpreter or Pico SRAM. Overflow is a positioned compile
+// refusal and leaves a previous generated output intact.
+#define LOGO_COMPILER_MAX_BAR_WORD_BYTES 240
+#define LOGO_COMPILER_LITERAL_POOL_BYTES 4096
+
 // Maximum number of user-defined procedures (slots in `procedures[]`).
 //
 // COST: one slot is an 80-byte `UserProcedure` in .bss, 64 bytes of which

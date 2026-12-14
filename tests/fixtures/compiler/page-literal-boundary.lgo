@@ -1,0 +1,26 @@
+; Long bar literals retain bytes, word type and lifetime at the 240-byte limit.
+to page.word
+output "|<tag attr="value">[]();:+-*/=</tag> <tag attr="value">[]();:+-*/=</tag> <tag attr="value">[]();:+-*/=</tag> <tag attr="value">[]();:+-*/=</tag> <tag attr="value">[]();:+-*/=</tag> <tag attr="value">[]();:+-*/=</tag> <tag attr="value">[]();:|
+end
+
+print "|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|
+print "|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb|
+make "s page.word
+print :s
+print count :s
+make "n "|000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007|
+print :n
+print count :n
+print word? :n
+print list? :n
+print number? :n
+print equal? :n 7
+print equal? :n "7
+print sum :n 2
+print first :n
+print last :n
+print count butfirst :n
+print count butlast :n
+print reverse :n
+repeat 100 [make "trash word "unused repcount]
+print :s

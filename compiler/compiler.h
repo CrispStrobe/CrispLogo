@@ -5,6 +5,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
+#include "core/limits.h"
 
 // Hosted compiler capacities. Index 0 is the empty node, procedure -1 is main.
 enum {
@@ -37,10 +38,14 @@ typedef struct {
     unsigned line, column;             // 1-based authored byte positions
     int first, next;                   // first operand/list item and next sibling (0 = none)
     int body, else_body;               // first statements in literal control-flow blocks
-    int proc;                          // callee index for LC_CALL
+    union {
+        int proc;                      // callee index for LC_CALL
+        unsigned literal_offset;       // arena offset for a long LC_WORD
+    };
     bool stages_inputs;           // explicit-arity primitive call inside a stored procedure
     bool n_literal;               // compact C89 admits only decimal and E literal spellings
     bool bar_literal;             // whole quoted ASCII bar word; rich C99 only
+    bool long_literal;            // word bytes live in the program's bounded arena
     float number;
     char text[LC_MAX_TEXT];            // word or name; normalized for bindings
 } LcNode;
@@ -56,6 +61,8 @@ typedef struct {
     LcNode nodes[LC_MAX_NODES + 1];
     LcProc procs[LC_MAX_PROCS];
     int node_count, proc_count, main_body;
+    unsigned literal_bytes;
+    char literal_text[LOGO_COMPILER_LITERAL_POOL_BYTES];
 } LcProgram;
 
 // Caller supplies a zero-initialized program and a NUL-terminated source.

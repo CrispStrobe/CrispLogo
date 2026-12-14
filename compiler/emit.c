@@ -229,7 +229,8 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         break;
     case LC_WORD:
         fputs("lg_word(", e->out);
-        string_literal(e->out, n->text);
+        string_literal(e->out, n->long_literal ?
+                       e->program->literal_text + n->literal_offset : n->text);
         fputc(')', e->out);
         break;
     case LC_LIST:

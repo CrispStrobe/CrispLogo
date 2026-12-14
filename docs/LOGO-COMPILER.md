@@ -13,9 +13,12 @@ and use the extracted `./logoc` in the commands below. It includes the
 default C99, compact C89, JavaScript and MCS-51 emitters without optional
 CrispLib providers. The [browser compiler](qualification/receipts/2026-12-14-browser-compiler/README.md)
 exposes C99, compact C89 and JavaScript.
-Each archive identifies its source snapshot. JavaScript `REVERSE` and the
-C99 MIME-helper literal require the current source build or the browser
-package retained in their [qualification record](qualification/2026-12-14-reverse-mime.md).
+Each archive identifies its source snapshot. JavaScript `FPUT` and extended
+C99 page literals require the current source build; their execution and
+package evidence is recorded in the
+[FPUT/page-literal qualification](qualification/2026-12-14-fput-page.md).
+The preceding [REVERSE/MIME qualification](qualification/2026-12-14-reverse-mime.md)
+retains its own tested compiler snapshot.
 The [FIRST/extension qualification](qualification/2026-12-14-first-extension.md)
 retains its own tested compiler and preceding word-reporter features;
 the earlier distribution archives retain their recorded feature sets.
@@ -129,6 +132,18 @@ input reporters retain authored diagnostics. Parenthesized `(reverse value)`
 uses the same staged-input bound and compiled required-output rule as `FIRST`.
 Runtime words from `READWORD` reverse bytes, including values above 127.
 
+`FPUT element list` returns a new list with one element prepended. For
+example, `fput [red blue] [green]` gives `[[red blue] green]`, and
+`fput "007 []` preserves `007` while `fput 007 []` stores the word `7`.
+Empty words and empty lists remain distinct elements. The container and
+nested values remain unchanged, including after a producing procedure exits.
+Both inputs evaluate once, from left to right. Validation checks the list
+container first, then the element; an unassigned local is not a valid
+element. Errors retain the authored spelling and location. Parenthesized
+`(fput element list)` shares the existing staged-input budget and required-output
+rule. Result construction enforces the same list depth and occurrence-cell
+limits as `LIST` and `SENTENCE`.
+
 `RANDOM n` converts its bound to binary32, requires a finite value between
 1 and 2,147,483,647, then truncates it. It consumes one uint32 draw and
 reduces it modulo that integer, even when the bound is 1. The result is
@@ -194,7 +209,7 @@ combines these reporters with dynamic variables, nesting and structural equality
 The JavaScript profile allows 64 list levels and 65,535 elements per result,
 counting a nested list’s contents each time it appears. A stored procedure
 can have eight parenthesized `INT`, `ABS`, `SIN`, `REMAINDER`, `RANDOM`,
-`RERANDOM`, `BEFORE?`/`BEFOREP`, `FIRST`, `REVERSE` or list calls waiting for inputs across its call chain.
+`RERANDOM`, `BEFORE?`/`BEFOREP`, `FIRST`, `REVERSE`, `FPUT` or list calls waiting for inputs across its call chain.
 Crossing a limit reports the position of the call in the Logo source.
 
 `WHILE [predicate] [instructions]` is supported with a literal single-expression
@@ -519,12 +534,20 @@ an unsupported form. A failed compile preserves an existing output file.
 
 Rich C99 accepts a quoted expression literal consisting of one complete
 vertical-bar run: `"|image/svg+xml|`. The enclosing quote and bars do not
-become data. Its decoded payload may contain zero through 127 printable
+become data. Its decoded payload may contain zero through 240 printable
 ASCII bytes, including spaces, quotes, semicolons, brackets, parentheses
 and arithmetic punctuation. Those characters retain their spelling and
 do not split the token. Adjacent closing brackets or parentheses still
 terminate the surrounding expression. `"|007|` stays the word `007`, with
 normal numeric-word conversion only when used as a numeric input.
+
+Payloads through 127 bytes use the existing inline storage. Longer payloads
+share a 4,096-byte program-owned buffer, including one terminating NUL per
+occurrence; repeated literals each consume their own space. Overflow reports
+the authored literal without replacing a previous output file. Names and
+ordinary words retain their 127-byte limit. The unchanged 255-byte physical
+line limit can further restrict a literal's enclosing expression.
+[Measured storage decision](qualification/2026-12-14-page-literal-budget.md).
 
 Backslashes, nested or concatenated bar runs, text before or after a bar
 run, control bytes and non-ASCII source text remain refused. A bar word
@@ -533,9 +556,9 @@ including an unmatched bar; the compiler's complete-run rule is a profile
 restriction. Data-list atoms and binding names retain their previous
 escape restrictions. JavaScript, compact C89 and MCS-51 explicitly refuse
 this C99 literal form, including inside unused procedures. This enables
-the unchanged `pfs.ext` and `pfs.mime` pair, including SVG's MIME type;
-the server's larger page literals and filesystem/HTTP operations remain
-outside this helper slice.
+the unchanged `pfs.ext` and `pfs.mime` pair, including SVG's MIME type, and
+the first `pfs.head` page expression. `LPUT`, complete page construction and
+filesystem/HTTP operations retain separate scope.
 
 Rich C99 supports an unparenthesized direct self-call as the complete input
 to `OUTPUT`/`OP`, such as `op pfs.ext :rest`. Inputs run once, left to right,
@@ -560,7 +583,7 @@ compact C89 compilers both support that form.
 
 The hosted frontend caps source at 1 MiB, physical lines at 255 bytes,
 the source for each procedure definition at the interpreter's 4 KiB buffer, procedures at
-128, required inputs at eight per procedure, words and names at 127 bytes,
+128, required inputs at eight per procedure, ordinary words and names at 127 bytes,
 numeric literals at 63 bytes,
 operations at 8,192 and nesting at 64. Compiled execution caps simultaneous
 procedure frames at 32, globals at 254 and executed local declarations per frame at 128, including parameters. Repeating a local declaration consumes this budget while preserving its current value. Names start with an ASCII letter, accept letters, digits, dots and underscores, and can end in a single `?`. Resource exhaustion produces a diagnostic.

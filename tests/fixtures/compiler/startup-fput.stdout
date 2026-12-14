@@ -1,0 +1,41 @@
+head
+head tail end
+007 tail
+7 tail
+0 tail
+0.333333
+1e6
+inf
+-inf
+nan
+[]
+[a b] tail
+[[a] []] [b] tail
+[007 [Blue]] tail [gold]
+[a b]
+true
+true
+1
+0
+1
+
+true
+9
+false
+true
+true
+2
+left
+right
+[one [two]] three
+2
+replace
+[007 [Blue gold]] later
+changed
+new a b
+a b
+[007 [Blue [gold]]] tail
+[[007 [Blue [gold]]] tail] end
+007
+9
+[007 [Blue [gold]]] tail

@@ -1,0 +1,14 @@
+; The unchanged first pfs.head expression from the reviewed MIT archive.
+; LPUT and the remaining page construction are deliberately separate.
+to pfs.head
+  localmake "s (list "|<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pico Logo Files</title><style>|)
+  op :s
+end
+
+make "saved pfs.head
+print :saved
+print item 1 :saved
+print count :saved
+print count first :saved
+repeat 100 [make "trash word "unused repcount]
+print :saved

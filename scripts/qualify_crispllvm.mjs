@@ -88,6 +88,8 @@ function cases() {
         { name: 'pfs-ext', source: fixture('pfs-ext.lgo'), stdout: fixture('pfs-ext.stdout') },
         { name: 'pfs-mime', source: fixture('pfs-mime.lgo'), stdout: fixture('pfs-mime.stdout') },
         { name: 'bar-word', source: fixture('bar-word.lgo'), stdout: fixture('bar-word.stdout') },
+        { name: 'pfs-page', source: fixture('pfs-page.lgo'), stdout: fixture('pfs-page.stdout') },
+        { name: 'page-literal-boundary', source: fixture('page-literal-boundary.lgo'), stdout: fixture('page-literal-boundary.stdout') },
         { name: 'pfs-ext-depth', source: fixture('pfs-ext-depth.lgo'), stdout: 'start\n',
             stderr: 'pfs-ext-depth.lgo:6:6: Too many nested operations in pfs.ext\n', exitCode: 1 },
         { name: 'pfs-ext-cancel', source: fixture('pfs-ext-cancel.lgo'),
