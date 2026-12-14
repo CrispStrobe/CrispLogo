@@ -117,6 +117,7 @@ def edit_and_download(browser, origin, work, compiler, oracle, ceildiv_fixture, 
     drawings = {
         "wrap-viewport": {"strokes": 5, "wraps": 3, "last": ["pose", 60, -52, 45]},
         "stars": {"strokes": 250, "wraps": 1, "last": ["wrap", 36, -35, 36000]},
+        "startup-drawing": {"strokes": 145, "wraps": 10, "last": ["wrap", 5, -7, 37]},
     }
     transcripts = json.loads(fixture.with_name("parcel-transcripts.json").read_text(encoding="utf-8"))
     balanced = next(row for row in transcripts if row["name"] == "balanced")
@@ -145,6 +146,7 @@ def edit_and_download(browser, origin, work, compiler, oracle, ceildiv_fixture, 
                  fixture.with_name("startup-butfirst.stdout").read_text(encoding="utf-8")),
                 ("startup-sort", fixture.with_name("startup-sort.lgo").read_text(encoding="utf-8"), "",
                  fixture.with_name("startup-sort.stdout").read_text(encoding="utf-8")),
+                ("startup-drawing", fixture.with_name("startup-drawing.lgo").read_text(encoding="utf-8"), "", ""),
                 ("stars-random", fixture.with_name("stars-random.lgo").read_text(encoding="utf-8"), "",
                  fixture.with_name("stars-random.stdout").read_text(encoding="utf-8")),
                 ("wrap-viewport", fixture.with_name("wrap-viewport.lgo").read_text(encoding="utf-8"), "", ""),

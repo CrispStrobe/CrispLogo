@@ -1,0 +1,35 @@
+; These three helpers are unchanged excerpts from the admitted pfs source.
+to pfs.trim :path
+  if emptyp :path [op "/]
+  if not equalp last :path "/ [op :path]
+  if emptyp butfirst :path [op :path]
+  op butlast :path
+end
+
+to pfs.parent :dir
+  op pfs.trim reverse member "/ reverse :dir
+end
+
+to pfs.parentlink :dir
+  if equalp :dir "/ [op []]
+  localmake "link (http.element "a [Parent directory] "href pfs.parent :dir)
+  op (list (word "|<nav class=toolbar>| (word :link "|</nav>|)))
+end
+
+print count pfs.parentlink "/
+print pfs.parentlink "/
+print pfs.parentlink "/a
+print pfs.parentlink "/a/b
+print pfs.parentlink "/a/b/
+print pfs.parentlink "foo/bar
+print pfs.parentlink "
+print pfs.parentlink "//
+print pfs.parentlink "/a//b
+print pfs.parentlink "/a/b//
+make "saved pfs.parentlink "/sd/one
+make "held first :saved
+repeat 100 [make "trash pfs.parentlink "/elsewhere/two]
+print count :saved
+print first :saved
+print :held
+repeat 2 [print pfs.parentlink "/alpha/beta]

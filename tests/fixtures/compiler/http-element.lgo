@@ -1,0 +1,36 @@
+; HTTP.ELEMENT is raw markup: tags/attributes are words, content uses PRINT.
+to seen :tag :value
+  make "order word :order :tag
+  output :value
+end
+to later :value
+  repeat 120 [make "trash (list repcount "009)]
+  output :value
+end
+
+print http.element "h1 "Hi
+print (Http.Element "h1 [Pico Logo Turtle])
+print (http.element "a [Parent directory] "href "/a)
+print http.element "p (http.element "a "left "href "/left)
+print (http.element "|odd name| "|<b>& raw</b>| "|data key| "|two words| "title "|say "hi"|)
+print (http.element "007 "009 "id "001)
+print http.element " []
+print (http.element " " " " )
+print http.element "p [a [b c] [] "007 001]
+print http.element "p (list " "x " )
+print http.element "p (list 7 -2.5)
+print (http.element "x "y "a "0 "b "1 "c "2 "d "3 "e "4 "f "5 "g "6)
+print word http.element "i "x "suffix
+make "order "
+make "saved (http.element (seen "A "tag) (seen "B (later (list "007 (list "nested 3)))) (seen "C "id) (seen "D (word "00 8)))
+print :saved
+print :order
+make "original word "00 7
+make "saved http.element "b :original
+make "original "changed
+print later :saved
+make "values (list (http.element "a "old) (later "tail))
+print :values
+make "held first :values
+make "values []
+print later :held

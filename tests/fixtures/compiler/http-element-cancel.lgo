@@ -1,0 +1,6 @@
+; Retain one element while temporary elements churn, then restart the same run.
+make "saved http.element "p "retained
+print "start
+repeat 300 [make "trash http.element "i "temporary]
+if not equalp :saved "|<p>retained</p>| [print "wrong]
+print "done

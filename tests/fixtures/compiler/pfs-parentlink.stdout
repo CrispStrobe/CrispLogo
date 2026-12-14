@@ -1,0 +1,15 @@
+0
+
+<nav class=toolbar><a href=/>Parent directory</a></nav>
+<nav class=toolbar><a href=/a>Parent directory</a></nav>
+<nav class=toolbar><a href=/a/b>Parent directory</a></nav>
+<nav class=toolbar><a href=foo>Parent directory</a></nav>
+<nav class=toolbar><a href=/>Parent directory</a></nav>
+<nav class=toolbar><a href=/>Parent directory</a></nav>
+<nav class=toolbar><a href=/a/>Parent directory</a></nav>
+<nav class=toolbar><a href=/a/b/>Parent directory</a></nav>
+1
+<nav class=toolbar><a href=/sd>Parent directory</a></nav>
+<nav class=toolbar><a href=/sd>Parent directory</a></nav>
+<nav class=toolbar><a href=/alpha>Parent directory</a></nav>
+<nav class=toolbar><a href=/alpha>Parent directory</a></nav>

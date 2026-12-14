@@ -1,0 +1,13 @@
+; The normal host retains at most 255 bytes, despite its 1024-byte builder.
+make "body "
+repeat 31 [make "body word :body "abcdefgh]
+make "saved Http.Element "p :body
+print count :saved
+print :saved
+make "attribute butlast butlast butlast :body
+make "withattr (http.element "p [] "x :attribute)
+print count :withattr
+print :withattr
+repeat 100 [make "trash http.element "i :body]
+print :saved
+print :withattr

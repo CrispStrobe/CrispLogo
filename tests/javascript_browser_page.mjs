@@ -17,6 +17,7 @@ import {runLogo as runFput} from './startup-fput.mjs';
 import {runLogo as runFputBytes} from './fput-bytes.mjs';
 import {runLogo as runButfirst} from './startup-butfirst.mjs';
 import {runLogo as runSort} from './startup-sort.mjs';
+import {runLogo as drawStartup} from './startup-drawing.mjs';
 import {runLogo as runButfirstBytes} from './butfirst-bytes.mjs';
 import {runLogo as runWhileInput} from './while-input.mjs';
 import parcelInputs from './parcel-inputs.mjs';
@@ -186,7 +187,7 @@ async function replay() {
   });
   const languageFailures = {};
   for (const name of ['int', 'abs', 'sin', 'remainder', 'remainder-zero', 'before', 'before-right', 'first-list', 'first-word', 'reverse', 'fput', 'fput-element',
-    'butfirst-list', 'butfirst-word', 'butfirst-unset', 'while', 'while-no-output',
+    'butfirst-list', 'butfirst-word', 'butfirst-unset', 'startup-arc', 'while', 'while-no-output',
     'while-nested-no-output', 'random', 'rerandom', 'background', 'pen', 'setpos', 'setpos-short', 'setpos-bounds']) {
     let text = '';
     const diagnostics = [], events = [];
@@ -214,7 +215,8 @@ async function replay() {
     fresh: observeWrap(viewport)
   };
   const drawings = {};
-  for (const [name, program, size] of [['wrap-viewport', drawWrap, viewport], ['stars', drawStars]]) {
+  for (const [name, program, size] of [['wrap-viewport', drawWrap, viewport], ['stars', drawStars],
+    ['startup-drawing', drawStartup]]) {
     const events = [];
     const status = await run(name, {turtle: event => events.push(event)}, undefined, size);
     drawings[name] = {status, events};
@@ -223,6 +225,19 @@ async function replay() {
       if (program({viewport: size, turtle: e => replayed.push(e)}) !== 0 ||
           JSON.stringify(replayed) !== JSON.stringify(events)) throw new Error('Inconsistent replay of ' + name);
     }
+  }
+  const startupLifecycle = {};
+  for (const action of ['cancel', 'reject', 'fresh']) {
+    const diagnostics = [], events = [];
+    let text = '', strokes = 0;
+    const status = drawStartup({write: part => { text += part; },
+      turtle: event => { events.push(event); if (event.kind === 'line') strokes++;
+        return !(action === 'reject' && event.kind === 'line'); },
+      cancelled: () => action === 'cancel' && strokes === 3,
+      diagnostic: error => diagnostics.push(error)});
+    if (action === 'fresh' && JSON.stringify(events) !== JSON.stringify(drawings['startup-drawing'].events))
+      throw new Error('Startup drawing state leaked after cancellation or rejection');
+    startupLifecycle[action] = {status, text, strokes, diagnostics};
   }
   const paletteEvents = [];
   const paletteStatus = await run('palette', {turtle: event => paletteEvents.push(event)});
@@ -320,13 +335,36 @@ async function replay() {
   }
   whileLateError.call(whileRetired, new ErrorEvent('error', {message: 'retired WHILE worker error'}));
   const whileStopped = {status: await whileBusy, text: whileText, freshWorker, restarted: await afterWhile};
+  let startupStrokes = 0, enterStartup;
+  const startupEntered = new Promise(resolve => { enterStartup = resolve; });
+  const startupBusy = run('startup-drawing-loop', {turtle: event => {
+    if (event.kind === 'line' && ++startupStrokes === 1) enterStartup();
+  }}).then(status => status, error => error.name);
+  await Promise.race([startupEntered, startupBusy.then(status => {
+    throw new Error('Startup drawing exited before Stop: ' + status);
+  })]);
+  const startupRetired = workers.at(-1), startupLateMessage = startupRetired.onmessage,
+    startupLateError = startupRetired.onerror;
+  if (!runner.stop() || !startupRetired.terminated) throw new Error('Stop did not terminate startup drawing');
+  const restartedEvents = [];
+  const afterStartup = run('startup-drawing', {turtle: event => restartedEvents.push(event)});
+  const startupFreshWorker = workers.at(-1) !== startupRetired;
+  for (const data of [{type: 'turtle', value: {kind: 'line', stale: true}},
+    {type: 'diagnostic', value: {message: 'STALE'}}, {type: 'done', status: -1}]) {
+    startupLateMessage.call(startupRetired, new MessageEvent('message', {data}));
+  }
+  startupLateError.call(startupRetired, new ErrorEvent('error', {message: 'retired startup worker error'}));
+  const startupStopped = {status: await startupBusy, strokes: startupStrokes, freshWorker: startupFreshWorker,
+    restarted: {status: await afterStartup, events: restartedEvents.length}};
+  if (JSON.stringify(restartedEvents) !== JSON.stringify(drawings['startup-drawing'].events))
+    throw new Error('Restarted startup drawing retained stale deliveries or turtle state');
   return {consoleResult, predicates, item, computedLists, startupInt, startupAbs, startupSin, startupRemainder, startupWhile,
     whileReplays, whileLifecycle, whileStopped, startupBefore, beforeReplays, startupFirst, firstReplays,
     startupReverse, reverseReplays, reverseByteWorker, reverseByteReplays, startupSinAngles,
     startupFput, fputReplays, fputByteWorker, fputByteReplays,
     startupButfirst, startupSort, butfirstByteWorker, tailReplays,
     random, randomReplays, randomHost, randomHostFailures, randomWorker, palette, setpos, languageFailures,
-    drawings, wrapLifecycle,
+    drawings, wrapLifecycle, startupLifecycle, startupStopped,
     itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics,
     stopped, marker, parcel, badInput};
 }

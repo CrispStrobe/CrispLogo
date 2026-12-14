@@ -25,6 +25,9 @@ const cases = [
     {profile: 'c99', filename: 'pfs-page.lgo', result: 'pfsPageC99Sha256', path: './fixtures/compiler/pfs-page.lgo'},
     {profile: 'c99', filename: 'pfs-head.lgo', result: 'pfsHeadC99Sha256', path: './fixtures/compiler/pfs-head.lgo'},
     {profile: 'c99', filename: 'list-lput.lgo', result: 'listLputC99Sha256', path: './fixtures/compiler/list-lput.lgo'},
+    {profile: 'c99', filename: 'http-element.lgo', result: 'httpElementC99Sha256', path: './fixtures/compiler/http-element.lgo'},
+    {profile: 'c99', filename: 'http-element-boundary.lgo', result: 'httpElementBoundaryC99Sha256', path: './fixtures/compiler/http-element-boundary.lgo'},
+    {profile: 'c99', filename: 'pfs-parentlink.lgo', result: 'pfsParentlinkC99Sha256', path: './fixtures/compiler/pfs-parentlink.lgo'},
     {profile: 'c99', filename: 'page-literal-boundary.lgo', result: 'pageLiteralBoundaryC99Sha256', path: './fixtures/compiler/page-literal-boundary.lgo'},
     {profile: 'c99', filename: 'word-member.lgo', result: 'wordMemberC99Sha256', path: './fixtures/compiler/word-member.lgo'},
     {profile: 'c99', filename: 'stars.lgo', result: 'starsC99Sha256', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
@@ -50,6 +53,7 @@ const cases = [
     {profile: 'js', filename: 'startup-fput.lgo', result: 'fputJsSha256', path: './fixtures/compiler/startup-fput.lgo'},
     {profile: 'js', filename: 'startup-butfirst.lgo', result: 'butfirstJsSha256', path: './fixtures/compiler/startup-butfirst.lgo'},
     {profile: 'js', filename: 'startup-sort.lgo', result: 'sortJsSha256', path: './fixtures/compiler/startup-sort.lgo'},
+    {profile: 'js', filename: 'startup-drawing.lgo', result: 'startupDrawingJsSha256', path: './fixtures/compiler/startup-drawing.lgo'},
     {profile: 'js', filename: 'startup-sin-angles.lgo', result: 'sinAnglesJsSha256', path: './fixtures/compiler/startup-sin-angles.lgo'},
     {profile: 'js', filename: 'startup-int.lgo', result: 'intJsSha256', path: './fixtures/compiler/startup-int.lgo'},
     {profile: 'js', filename: 'startup-abs.lgo', result: 'absJsSha256', path: './fixtures/compiler/startup-abs.lgo'}

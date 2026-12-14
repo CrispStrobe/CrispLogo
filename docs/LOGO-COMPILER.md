@@ -23,6 +23,11 @@ source and the exact tested browser compiler archive retained with the
 The unchanged startup insertion/sorting helpers and complete ten-piece
 `pfs.head` helper are covered there. Distribution snapshots retain the source
 versions in their manifests.
+The current source also admits the pure rich-C99 `HTTP.ELEMENT` reporter
+and the unchanged `pfs.parentlink` helper. Its bounded raw-markup contract is
+described below. The complete unchanged startup drawing helpers have native
+and packaged-JavaScript regression coverage, including independent circle
+geometry, per-canvas raster comparison and cancellation/restart.
 The preceding [REVERSE/MIME qualification](qualification/2026-12-14-reverse-mime.md)
 retains its own tested compiler snapshot.
 The [FIRST/extension qualification](qualification/2026-12-14-first-extension.md)
@@ -495,6 +500,7 @@ returned text as a UTF-8 `.mjs` file.
 | Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus on literals, variables and reporter expressions, grouped expressions and `REPCOUNT`. |
 | Numeric reporters | `INT` truncates toward zero, `ABS` reports magnitude and `SIN` takes degrees. `REMAINDER` truncates two finite inputs, preserves the dividend’s sign for a nonzero result and reports division by zero if the truncated divisor is zero. |
 | Word and list operations | `FIRST`, `BUTFIRST/BF` and `REVERSE` work on words or lists. `LAST` and `BUTLAST/BL` accept words, including numeric word spellings; empty words preserve the interpreter's errors, and a one-character `BUTLAST` returns the empty word. Lists receive a positioned profile refusal for these two reporters. `FPUT` prepends and `LPUT` appends one value to a list, preserving nested lists. `BEFORE?/BEFOREP` compares two words’ printed spellings in case-sensitive lexical order. |
+| Raw markup | `HTTP.ELEMENT tag content` builds a word; parentheses admit up to seven name/value attribute pairs. Tags and attributes must be words; content is a word or list formatted like `PRINT`. The retained result is limited to 255 bytes. This is a pure formatter; network and filesystem primitives are outside this operation. |
 | Random values | One-input `RANDOM n` draws from the host until `RERANDOM` selects seed zero or `(rerandom seed)` selects an explicit seed. Each run owns its PCG32 state. The finite bound must be at least 1 and fit a signed integer before truncation. |
 | Predicates and counts | `EQUAL?`, `NOTEQUAL?`, `EMPTY?`, `LIST?`, `WORD?` and `NUMBER?` also accept the corresponding names ending in `P`. `COUNT` counts immediate list elements or the characters of a word. A number is counted using its printed Logo spelling. |
 | Indexing | `ITEM index object` selects a one-based list element or one character of a word. Nested lists and the spelling of words such as `003` survive selection. A numeric object supplies its printed spelling. The interpreter truncates a representable fractional index toward zero. |
@@ -574,8 +580,9 @@ restriction. Data-list atoms and binding names retain their previous
 escape restrictions. JavaScript, compact C89 and MCS-51 explicitly refuse
 this C99 literal form, including inside unused procedures. This enables
 the unchanged `pfs.ext` and `pfs.mime` pair, including SVG's MIME type, and
-the complete ten-piece `pfs.head` helper through rich-C99 `LPUT`. The remaining
-page helpers, including `HTTP.ELEMENT`, and filesystem/HTTP operations retain
+the complete ten-piece `pfs.head` helper through rich-C99 `LPUT`. Pure
+`HTTP.ELEMENT` additionally enables unchanged `pfs.parentlink`. Complete page
+assembly, non-ASCII source literals and filesystem/HTTP operations retain
 separate scope.
 
 `LPUT element list` appends exactly one element: `lput [red blue] [green]`
@@ -589,6 +596,34 @@ Parenthesized calls use the existing shared input-staging bound; results use
 the existing heap and list-depth bounds. This operation is admitted only by
 the rich-C99 profile. JavaScript, compact C89 and MCS-51 still refuse it with
 a positioned diagnostic and preserve previous output files.
+
+`HTTP.ELEMENT tag content` builds raw markup. For example,
+`(http.element "a [Parent directory] "href "/sd)` reports
+`<a href=/sd>Parent directory</a>`. The ordinary form takes two inputs;
+parentheses admit up to sixteen inputs, or seven attribute name/value pairs.
+Tags and attributes must be words, including empty words or numeric words
+such as `"007`. A bare scalar number is rejected. Content accepts a word or
+list: the outer list brackets are omitted, nested brackets and element
+spacing are retained, and numeric list elements use their Logo spelling.
+The formatter preserves raw tag, content and attribute bytes and attribute
+order; it does not add HTML escaping or attribute quotes.
+
+Every input evaluates once from left to right. Validation checks the tag,
+then the content, then whether attribute pairs are complete, then the
+attribute types. Errors preserve the authored spelling and position. The
+owned result survives later calls and collection, and parenthesized calls
+share the existing staged-input budget. Procedure arguments retain the
+compiled profile's required-output rule.
+
+The selected oracle is the default host interpreter without auxiliary word
+storage. Although its element scratch buffer is 1,024 bytes, it can retain
+word results only through **255 bytes**. Rich C99 preserves that effective
+bound; a 256-byte element reports `File <authored spelling> is too big`.
+The enclosing `WORD` operations in `pfs.parentlink` separately report
+`Out of space`: a parent path of P bytes produces a navigation word of
+54 + P bytes, so P = 201 fits and P = 202 fails. No capacity is increased.
+JavaScript, compact C89 and MCS-51 continue to refuse `HTTP.ELEMENT` with a
+positioned profile diagnostic while preserving previous output files.
 
 Rich C99 supports an unparenthesized direct self-call as the complete input
 to `OUTPUT`/`OP`, such as `op pfs.ext :rest`. Inputs run once, left to right,

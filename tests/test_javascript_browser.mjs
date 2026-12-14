@@ -9,6 +9,7 @@ import {join, resolve} from 'node:path';
 import {parseArgs} from 'node:util';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {assertTurtleTrace} from './wrap_checks.mjs';
+import {assertStartupGeometry, assertStartupTrace} from './startup_checks.mjs';
 
 const {values} = parseArgs({options: {
   compiler: {type: 'string'}, engine: {type: 'string', default: 'chromium'},
@@ -58,6 +59,9 @@ const sources = {
   'startup-fput': await fixture('./fixtures/compiler/startup-fput.lgo'),
   'startup-butfirst': await fixture('./fixtures/compiler/startup-butfirst.lgo'),
   'startup-sort': await fixture('./fixtures/compiler/startup-sort.lgo'),
+  'startup-drawing': await fixture('./fixtures/compiler/startup-drawing.lgo'),
+  'startup-arc-failure': archived('startup').toString('utf8') + '\narcr 12 [bad]\n',
+  'startup-drawing-loop': archived('startup').toString('utf8') + '\ncs window\nrepeat 2000000000 [circler 12]\n',
   'butfirst-bytes': 'make "original readword\nmake "held bF :original\nprint readword\nprint :held\nprint :original\n',
   'butfirst-list-failure': 'to probe\n  print BuTfIrSt []\nend\nprobe\n',
   'butfirst-word-failure': 'to probe\n  print bF "\nend\nprobe\n',
@@ -107,7 +111,8 @@ try {
       'startup-first', 'first-list-failure', 'first-word-failure', 'startup-reverse',
       'reverse-bytes', 'reverse-failure', 'startup-fput', 'fput-bytes', 'fput-failure', 'fput-element-failure',
       'startup-butfirst', 'startup-sort', 'butfirst-bytes', 'butfirst-list-failure',
-      'butfirst-word-failure', 'butfirst-unset-failure'].includes(name)) {
+      'butfirst-word-failure', 'butfirst-unset-failure', 'startup-drawing', 'startup-arc-failure',
+      'startup-drawing-loop'].includes(name)) {
       const generated = await packaged.compileLogo(source, {profile: 'js', filename: name + '.lgo'});
       assert.equal(generated, bytes.toString('utf8'));
       bytes = Buffer.from(generated);
@@ -116,7 +121,7 @@ try {
     assets.set('/' + name + '.mjs', bytes);
   }
   const traceHost = fileURLToPath(new URL('./fixtures/compiler/stars-trace-host.c', import.meta.url));
-  for (const name of ['palette', 'setpos', 'startup-sin-angles', 'wrap-viewport', 'stars']) {
+  for (const name of ['palette', 'setpos', 'startup-sin-angles', 'wrap-viewport', 'stars', 'startup-drawing']) {
     execFileSync(compiler, ['--target', 'c99', name + '.lgo', '-o', name + '.c'], {cwd: work});
     const binary = join(work, name);
     execFileSync(process.env.CC || 'cc', ['-std=c99', '-DLOGO_NO_MAIN', '-include', name + '.c',
@@ -289,17 +294,31 @@ try {
   assert.deepEqual(result.randomWorker, result.randomHost[0]);
   assert.deepEqual(result.palette, {status: 0, events: turtleTraces.palette});
   const drawings = {};
-  for (const name of ['wrap-viewport', 'stars']) {
+  for (const name of ['wrap-viewport', 'stars', 'startup-drawing']) {
     const {status, events} = result.drawings[name];
     assert.equal(status, 0);
-    const maximumDelta = assertTurtleTrace(events, turtleTraces[name]);
+    const startup = name === 'startup-drawing';
+    const maximumDelta = (startup ? assertStartupTrace : assertTurtleTrace)(events, turtleTraces[name]);
+    if (startup) assertStartupGeometry(turtleTraces[name]);
     drawings[name] = {events: events.length, strokes: events.filter(e => e.kind === 'line').length,
       penUpMoves: events.filter(e => e.kind === 'pose' && !e.pen_down).length,
-      maximumDelta, tolerance: 0.0001,
+      maximumDelta, tolerance: startup ? 0.0002 : 0.0001,
+      ...(startup ? {geometryDelta: assertStartupGeometry(events), headingTolerance: 0.001} : {}),
       nativeTraceSHA256: createHash('sha256').update(JSON.stringify(turtleTraces[name])).digest('hex')};
   }
   assert.equal(drawings.stars.strokes, 250);
   assert.equal(drawings.stars.penUpMoves, 50);
+  assert.deepEqual(result.startupLifecycle, {
+    cancel: {status: 2, text: '', strokes: 3, diagnostics: [{
+      file: 'startup-drawing.lgo', line: 9, column: 3, message: 'Stopped!',
+    }]},
+    reject: {status: 1, text: '', strokes: 1, diagnostics: [{
+      file: 'startup-drawing.lgo', line: 9, column: 35, message: 'Turtle host rejected event in arc.walk',
+    }]},
+    fresh: {status: 0, text: '', strokes: 145, diagnostics: []},
+  });
+  assert.deepEqual(result.startupStopped, {status: 'AbortError', strokes: 1, freshWorker: true,
+    restarted: {status: 0, events: drawings['startup-drawing'].events}});
   const badViewport = {status: 1, events: ['wrap'], diagnostics: [
     {file: 'wrap-probe.lgo', line: 2, column: 13, message: 'WRAP movement requires a turtle viewport'}
   ]};
@@ -321,6 +340,7 @@ try {
     [event.pen_colour, event.bg_colour]),
   [[255, 248], [249, 248], [0, 250], [0, 250], [255, 250], [249, 250]]);
   for (const [name, column, message, line = 2] of [
+    ['startup-arc', 31, "abs doesn't like [bad] as input in arc.walk", 6],
     ['int', 9, "InT doesn't like [blue] as input in probe"],
     ['abs', 9, "AbS doesn't like [blue] as input in probe"],
     ['sin', 9, "SiN doesn't like [blue] as input in probe"],
@@ -404,6 +424,9 @@ try {
     fputNativeSHA256: createHash('sha256').update(fputNative).digest('hex'), sameModuleFputReplays: 2,
     fputByteWorker: result.fputByteWorker, fputByteReplays: result.fputByteReplays,
     startupButfirst: result.startupButfirst.text, startupSort: result.startupSort.text,
+    startupLifecycle: result.startupLifecycle, startupStopped: result.startupStopped,
+    startupDrawingCompiler: packaged ? 'wasm' : 'native', sameModuleStartupDrawingReplays: 2,
+    retiredStartupDeliveries: 4,
     butfirstCompiler: packaged ? 'wasm' : 'native', tailReplays: result.tailReplays,
     butfirstByteWorker: result.butfirstByteWorker,
     startupFirst: result.startupFirst.text, firstCompiler: packaged ? 'wasm' : 'native',
