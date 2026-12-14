@@ -1,5 +1,15 @@
 # CrispLogo work plan
 
+## NES and Amiga native compilation — 14 December 2026
+
+Open **NES-04, AMIGA-07, RETRO-02/04** supplier tasks in the [shared NES/Amiga roadmap](https://github.com/CrispStrobe/brickwright/blob/main/docs/NES-AMIGA-ROADMAP.md). Reuse native/browser logoc, compact C89 console, rich C99 and existing turtle host callbacks, and the ACK/CrispLLVM/CrispLib integrations. Compact C89 is console-only today; its CP/M footprint and stack reservation already show why a standard NES must not inherit the whole runtime.
+
+- [ ] **NES-04 — Explicit compact NES subset (P1; NES-01/03).** Inventory generated C89 runtime, signed16 checked values, word storage, stack/recursion, static state and dependencies against 2 KiB CPU RAM; choose a measured smaller profile, not silently reduced existing semantics. Route through qualified MOS NROM compiler and CrispLib tile/text/controller/tone API. First 42->48 original console/tile fixture; turtle/tile movement only if documented and fits, otherwise refuse. Use exact coordinate/integer limits and original source map; compare admitted behavior against interpreter/host exporter, measure PRG/CHR/RAM/ZP/stack/cycles, reject unsupported procedure/word/drawing or oversized image. Real .nes guest replay and native/browser supplier and consumer qualification.
+- [ ] **AMIGA-07 — Base-68000 and rich turtle (P1; AMIGA-02/04/05).** Compile existing compact C89 subset via qualified ACK first; optional M68k Clang rich C99 only after runtime/ABI/math support and bounded memory. Use existing turtle event/host-callback semantics with OCS graphics/input/tone provider; preserve wrap/fence/coordinate/pen and timing behavior within explicit profile. Bare artifact and later true OS HUNK are separate. Reuse turtle transcript and pixel/event fixtures, 42->48 source edit, memory/stack/endian and failure checks; compare interpreter/desktop oracle and actual emulated guest.
+- [ ] **RETRO-02/04 — Debug and packages.** Compose existing original-source/generated-C mapping with compiler relocated metadata; verify actual source step/breakpoint and invalid map rejection in Code, bounded Stop/reset and artifact export. Publish immutable supplier, exact licenses/linked runtime and actual guest/cross-host/browser receipts, not source generation alone. Optional resident Logo interpreter/expanded RAM belongs to AMIGA-09 or measured cartridge profile; it does not gate compiled output.
+
+Preserve CL10/CL11 compiler corpus, modern compiled app and existing circuit/EM targets. Do not require all future interpreter features on the first guest.
+
 Check [open PRs](https://github.com/CrispStrobe/CrispLogo/pulls) and the
 current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and

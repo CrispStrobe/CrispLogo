@@ -1,5 +1,9 @@
 # Compiler target roadmap
 
+## Planned NES and Amiga profiles (not yet supported)
+
+[NES-04 / AMIGA-07 in PLAN](../PLAN.md#nes-and-amiga-native-compilation--14-december-2026) and the [shared roadmap](https://github.com/CrispStrobe/brickwright/blob/main/docs/NES-AMIGA-ROADMAP.md) reuse existing compact C89 and rich C99/turtle host generation. A named smaller NES profile must fit real NROM RAM/ROM/stack and tile/palette constraints, not just compile the desktop console runtime. Amiga starts with base-68000 bare compact output and qualified graphics/turtle provider; HUNK and richer C99 require separate runtime and memory evidence. These are new open targets, not claims about current output or interpreter support.
+
 The hosted C11 `logoc` has four emitters: rich C99, compact C89, static
 JavaScript and integer MCS-51 firmware C. They share parsing, procedure
 resolution and source locations, but admit different language profiles.
