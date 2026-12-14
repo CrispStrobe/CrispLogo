@@ -1,0 +1,11 @@
+to getpage
+output "|??/??=??(??) !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{}~ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{}~ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHI|
+end
+make "a getpage
+make "b "|IHGFEDCBA@?>=<;:9876543210/.-,+*)('&%$#"! ~}{zyxwvutsrqponmlkjihgfedcba`_^][ZYXWVUTSRQPONMLKJIHGFEDCBA@?>=<;:9876543210/.-,+*)('&%$#"! ~}{zyxwvutsrqponmlkjihgfedcba`_^][ZYXWVUTSRQPONMLKJIHGFEDCBA@?>=<;:9876543210/.-,+*)('&%$#"! )??(??=??/??|
+print :a
+print :b
+print count :a
+print equal? :a getpage
+repeat 100 [make "junk list repcount [x]]
+print :a

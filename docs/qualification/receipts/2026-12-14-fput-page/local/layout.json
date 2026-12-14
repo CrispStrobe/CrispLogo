@@ -1,0 +1,17 @@
+{
+  "baseline": {
+    "node": 168,
+    "procedure": 1168,
+    "program": 1525940,
+    "name": 128,
+    "number_offset": 36
+  },
+  "candidate": {
+    "node": 168,
+    "procedure": 1168,
+    "program": 1530040,
+    "name": 128,
+    "number_offset": 36
+  },
+  "program_increase": 4100
+}

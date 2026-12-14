@@ -1,0 +1,206 @@
+{
+  "base": "1b5770f8cad36d4376b3600b61604421f8e9f3e5",
+  "source_files": {
+    "compiler/compiler.h": {
+      "bytes": 3641,
+      "sha256": "2b70e69ced90a1bedac4ddb246abd74451cf8ed236c890738db434eb994d8860"
+    },
+    "compiler/emit.c": {
+      "bytes": 35236,
+      "sha256": "5673e5cb510e71af78583e6f64c5db742002281c500b9f3e204a241aea7c0a0f"
+    },
+    "compiler/frontend.c": {
+      "bytes": 34348,
+      "sha256": "0f218641f8cb5e488639e9a9bec7ceb64df677b479afb51f9bb7e6b9fc928bde"
+    },
+    "compiler/js_emit.c": {
+      "bytes": 15455,
+      "sha256": "35443b14e5e863a6ad66dad9df0a9af2c12ee932067edd277da888e23d97980d"
+    },
+    "compiler/js_runtime.mjs": {
+      "bytes": 25918,
+      "sha256": "3c1788887f3a2d213c92e037b8862dc3e4de2eccafac83369eaafe2c205bbfcf"
+    },
+    "core/limits.h": {
+      "bytes": 25601,
+      "sha256": "b7c361b2314486f82e707c8d949a7700391559bc60702e2afecce22072cb44fd"
+    },
+    "scripts/qualify_crispllvm.mjs": {
+      "bytes": 13884,
+      "sha256": "7bb4214bdb2935fd2d3880277dca8665894e96933cc5fed986be6f469f160ad4"
+    },
+    "tests/fixtures/compiler/page-literal-boundary.lgo": {
+      "bytes": 1302,
+      "sha256": "c7e2902069cd39e0a381db70b09b7aebf3cbec15bf151eb4bf6783a2e52c2b62"
+    },
+    "tests/fixtures/compiler/page-literal-boundary.stdout": {
+      "bytes": 1382,
+      "sha256": "16cf95e19c338bc6331e23bed9502608e878497e19fd601e7fade5b1b80fcfc7"
+    },
+    "tests/fixtures/compiler/pfs-page.lgo": {
+      "bytes": 503,
+      "sha256": "1c76bf8fe5fa5b0868c4791d522591bbb33fd4ed122b597e1a7055fdf8e737cf"
+    },
+    "tests/fixtures/compiler/pfs-page.stdout": {
+      "bytes": 462,
+      "sha256": "9d0354cbc6451549930724cb0e7b353af7c1a5d9e5671450a77852d20b35829e"
+    },
+    "tests/fixtures/compiler/startup-fput.lgo": {
+      "bytes": 1559,
+      "sha256": "36c0ce728a10643c2f35f52fa9d518e6fc17cf33bac592d62c3dfda97d9a8129"
+    },
+    "tests/fixtures/compiler/startup-fput.stdout": {
+      "bytes": 343,
+      "sha256": "a4f4484f223148e1f33cfd4ceafdef203cefaf7abe896880f161d04368d48851"
+    },
+    "tests/javascript_browser_page.mjs": {
+      "bytes": 16527,
+      "sha256": "d4243c435ece3c8310e5e3de84573429c3170a48499b7c488fbe50e99b36ff24"
+    },
+    "tests/test_browser_compiler.mjs": {
+      "bytes": 10421,
+      "sha256": "bb7f2b6e068b523c30a100b87281d9896205ad5eb0bf0ece7695c22a7b245976"
+    },
+    "tests/test_browser_js_export.py": {
+      "bytes": 15536,
+      "sha256": "4e6cf5fecf4f7fc0c59c639dc29f15dde4cc8043f9179e5833b5345581213a62"
+    },
+    "tests/test_compiled_browser.mjs": {
+      "bytes": 15260,
+      "sha256": "e9787a41a7f39783fffcdffad5067c9e8f7712d6dc69a580c994450d453c012f"
+    },
+    "tests/test_compiled_wasm.py": {
+      "bytes": 19971,
+      "sha256": "cc5e0dc72a4945c3d7492f1fcd15c4a1093d2a3eacd477c179be0f412025bfdd"
+    },
+    "tests/test_compiler.py": {
+      "bytes": 86118,
+      "sha256": "6575c1fcf887a6331d2ee1fd034f3375dd30028c685975d70621b19292be9391"
+    },
+    "tests/test_javascript_browser.mjs": {
+      "bytes": 26274,
+      "sha256": "3b62ea1e02e84f1de7a1f43a9a92ca2d3b74af07755551b265019cd7c250761d"
+    },
+    "tests/test_js_export.mjs": {
+      "bytes": 110997,
+      "sha256": "0a28a5546e514f34d98b0c0355f6e4c2c89154a6b9dccd427df945b650152fd0"
+    },
+    "tests/test_wasm_compiler.mjs": {
+      "bytes": 25831,
+      "sha256": "fbe783c53c0b737ff7aa5fbda1f0b25096fea2e9b881023f543ba643ba969e21"
+    }
+  },
+  "local_receipts": {
+    "local/audit-c99.json": {
+      "bytes": 1212,
+      "sha256": "9585993491e75fe1d214176d0fbd14c51df0a73afdfe64a9662ad77198021f34"
+    },
+    "local/audit-js.json": {
+      "bytes": 1292,
+      "sha256": "9cf9c6d626b1e01e77af6d4e39898367082a8f43352d30e231a2f7693bb15e3d"
+    },
+    "local/c99.txt": {
+      "bytes": 15535,
+      "sha256": "4e68ac91c40dff135338c9583126505a84517eb02de46dc7e4abe8e6b3e77e64"
+    },
+    "local/compact.txt": {
+      "bytes": 2939,
+      "sha256": "7cd38d5b9e502777ccba23009bc84516cc51b745fb2f708c0516f8d88b1425ce"
+    },
+    "local/compiler-emission-preservation.json": {
+      "bytes": 32358,
+      "sha256": "1aba7576290b6309860d37c2eaebad1d99bb6d403d9e345e35604a2138b25073"
+    },
+    "local/crispllvm-admission.txt": {
+      "bytes": 383,
+      "sha256": "eb998cef04914500ed80cf96f9cdb153dac1cb31d02ac25d43407539a1a665fb"
+    },
+    "local/ctest.txt": {
+      "bytes": 9329,
+      "sha256": "ebde90cc58c2b75fb94d4c9649d79ecf087d5096ad64076ed95f922cbe1cfeca"
+    },
+    "local/e2e.txt": {
+      "bytes": 50,
+      "sha256": "57309405decf0620cabc53164567f0cf329a9c9df9493d25ebd1757684f424e0"
+    },
+    "local/fput-corpus/cases.json": {
+      "bytes": 15083,
+      "sha256": "0ebc58849ee4c33d67634d6b92d7891eb34298fccc71420f2e01a3a8977f9673"
+    },
+    "local/fput-corpus/expected.stdout": {
+      "bytes": 1953,
+      "sha256": "80f589396c3b9cb157639e69afede9e27ffe8d05bf34c1649b769a0735926da9"
+    },
+    "local/fput-corpus/generated-cases.lgo": {
+      "bytes": 8121,
+      "sha256": "4c6d31162286ae6aa7a67eb6518200a641e02f7434ef9c8784747b62b66c8723"
+    },
+    "local/fput-corpus/observe.mjs": {
+      "bytes": 370,
+      "sha256": "5c1714242964d6635e3f1f7afb7960a43a80b9e19ff6fa0863cc610214914b4d"
+    },
+    "local/fput-corpus/report.json": {
+      "bytes": 1220,
+      "sha256": "7e0889336b65c7615fa1379fcbf891dafe87d17b6c06b8ebfcd38d9087cf582e"
+    },
+    "local/host-cli.txt": {
+      "bytes": 7088,
+      "sha256": "fc3b813694d41dc91d47a9a54930d3e760e3070b75415367a54c9a3789ad45ec"
+    },
+    "local/javascript-chromium.json": {
+      "bytes": 29774,
+      "sha256": "febe3edf98507fc7e80f387fa111680852532beea635d7a16d4bde6b775f11e3"
+    },
+    "local/javascript.txt": {
+      "bytes": 12626,
+      "sha256": "8e20cf0c8d26135023649190f7d089b10dfbead6b37d3c56ff0df8693ba5b7c1"
+    },
+    "local/layout.json": {
+      "bytes": 284,
+      "sha256": "e332b17d68eabff88bd1c6d4af323f46ab16dd3dcb6677fdb4c5fe603f4af039"
+    },
+    "local/literal-independent/expected.stdout": {
+      "bytes": 732,
+      "sha256": "9684678fccf3ec5ace303d4c3a6d21d8e4a44d9e5661d224119a615d981c9fb9"
+    },
+    "local/literal-independent/literal-all-ascii.lgo": {
+      "bytes": 642,
+      "sha256": "bfb7e53f9b3b53ac21c887b609b0b2c2f9fc07fd2d5438d47ec8cd28dec07e04"
+    },
+    "local/literal-independent/report.json": {
+      "bytes": 764,
+      "sha256": "72bbf93e4de9318046fd33ca8817e962dad212837f8f40aacb7190edb5e63913"
+    },
+    "local/stars.txt": {
+      "bytes": 1285,
+      "sha256": "df1712c42481eeff9b2c6275c70de6f8810f6ed1884d24034e7ca8199c694d84"
+    },
+    "local/startup.txt": {
+      "bytes": 1043,
+      "sha256": "5a22369b41f44afd6db7b105cdec433558d11e97a86eacd4b5c26373a16d9d2e"
+    },
+    "local/turtle.txt": {
+      "bytes": 756,
+      "sha256": "99fc5972a7bacad963ae921870ed13340cc429f88e175e7e55bb318a48317f09"
+    },
+    "local/wrap.txt": {
+      "bytes": 103,
+      "sha256": "ee6c2122aba46e0a9eabf7ad6681146854bcf698bac4ffd1169ed7d854a6e14b"
+    }
+  },
+  "tools": {
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "node": "v24.24.0",
+    "python": "Python 3.12.16",
+    "cmake": "cmake version 4.5.1"
+  },
+  "compiler": {
+    "bytes": 737016,
+    "sha256": "a99cd31784b49660e7df2b7ed2930f476fe6052f82d5d5d38622f57b80fc80a6"
+  },
+  "interpreter": {
+    "bytes": 589248,
+    "sha256": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32"
+  },
+  "note": "Local runs use the source files identified above. Hosted commit/tree identities are recorded separately after publication."
+}

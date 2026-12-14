@@ -1,0 +1,384 @@
+make "base [007]
+make "front [-123]
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [007 :x x.y]
+make "front -2006
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [a? "007 -0]
+make "front "000
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base ["007 MiXeD 000]
+make "front (list "x.y [x.y [MiXeD [[1n3 "007] -0 000] ["007 007] -123] "007])
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base []
+make "front [x.y a? :x]
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [:x MiXeD :x]
+make "front 7461
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [007 a? 007 007]
+make "front "MiXeD
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [MiXeD]
+make "front (list "x.y [000 [MiXeD] -0 a?])
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base []
+make "front [007 1n3 1n3 [[007] 007]]
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [[[-123 MiXeD] -0 -0]]
+make "front 6739
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [007]
+make "front "-0
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [1n3 000]
+make "front (list "000 [])
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [007]
+make "front []
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base []
+make "front 1250
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [MiXeD [a? 1n3] a?]
+make "front "000
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [007 a? 1n3]
+make "front (list "-123 [[a? :x []] 000 a?])
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [007]
+make "front [1n3 1n3]
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base []
+make "front -727
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base []
+make "front "-0
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [MiXeD a?]
+make "front (list "007 [007 007 x.y 1n3])
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [[] MiXeD 007]
+make "front [-0 1n3 -0]
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base []
+make "front -2023
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [-123 "007 MiXeD]
+make "front "MiXeD
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base []
+make "front (list "-0 [000 1n3])
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [-0 1n3 [000 "007]]
+make "front [[x.y [x.y ["007 007 a?]]] 1n3]
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [-123 -0]
+make "front -917
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [x.y -0]
+make "front "
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [[007 -0 -123] [-123] [1n3 a?] -123]
+make "front (list "007 [1n3 [[1n3 [:x x.y 007] []]]])
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base []
+make "front [x.y "007]
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [007]
+make "front 7330
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [[[] 1n3 1n3 -123]]
+make "front "007
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [x.y x.y 000 000]
+make "front (list "1n3 [a? 1n3 a?])
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base []
+make "front [-123 x.y x.y -0]
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [a?]
+make "front -4184
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [[[[1n3 007 1n3 "007] [000 -123] 000 1n3] x.y -0 -0] MiXeD a? [:x 000 "007 [x.y "007 x.y [:x]]]]
+make "front "a?
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [007 [MiXeD -0] a?]
+make "front (list "-0 [[MiXeD] MiXeD])
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base []
+make "front [MiXeD :x x.y]
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base []
+make "front -8766
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [-123]
+make "front "1n3
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [1n3]
+make "front (list "a? [:x 000 -0 007])
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [:x MiXeD [1n3 :x]]
+make "front [[]]
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base []
+make "front 670
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [:x [[000] []]]
+make "front "000
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base []
+make "front (list "MiXeD [[-123] ["007 [:x [MiXeD "007] [x.y :x -0] a?] 1n3] :x])
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [a? 007 x.y x.y]
+make "front [[] :x]
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [1n3]
+make "front 536
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [[] [-123 [x.y [x.y -123] x.y "007] -0 x.y]]
+make "front "1n3
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held
+make "base [x.y]
+make "front (list "000 [[x.y [[-123 MiXeD MiXeD] MiXeD [1n3] -123] [007 1n3 a? a?] [[]]] "007 [a? [007 [a? MiXeD]] 007 007]])
+make "held FpUt :front :base
+make "front [replacement]
+make "base []
+print :held
+print first :held
+print count :held

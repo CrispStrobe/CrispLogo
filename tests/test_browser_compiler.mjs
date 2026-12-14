@@ -1,6 +1,6 @@
 // Copyright 2026 CrispStrobe contributors. MIT; see LICENSE.
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
@@ -22,6 +22,8 @@ const cases = [
     {profile: 'c99', filename: 'pfs-ext.lgo', result: 'pfsExtC99Sha256', path: './fixtures/compiler/pfs-ext.lgo'},
     {profile: 'c99', filename: 'pfs-mime.lgo', result: 'pfsMimeC99Sha256', path: './fixtures/compiler/pfs-mime.lgo'},
     {profile: 'c99', filename: 'bar-word.lgo', result: 'barWordC99Sha256', path: './fixtures/compiler/bar-word.lgo'},
+    {profile: 'c99', filename: 'pfs-page.lgo', result: 'pfsPageC99Sha256', path: './fixtures/compiler/pfs-page.lgo'},
+    {profile: 'c99', filename: 'page-literal-boundary.lgo', result: 'pageLiteralBoundaryC99Sha256', path: './fixtures/compiler/page-literal-boundary.lgo'},
     {profile: 'c99', filename: 'word-member.lgo', result: 'wordMemberC99Sha256', path: './fixtures/compiler/word-member.lgo'},
     {profile: 'c99', filename: 'stars.lgo', result: 'starsC99Sha256', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
     {profile: 'js', filename: 'stars.lgo', result: 'starsJsSha256', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
@@ -42,11 +44,22 @@ const cases = [
     {profile: 'js', filename: 'startup-before.lgo', result: 'beforeJsSha256', path: './fixtures/compiler/startup-before.lgo'},
     {profile: 'js', filename: 'startup-first.lgo', result: 'firstJsSha256', path: './fixtures/compiler/startup-first.lgo'},
     {profile: 'js', filename: 'startup-reverse.lgo', result: 'reverseJsSha256', path: './fixtures/compiler/startup-reverse.lgo'},
+    {profile: 'js', filename: 'startup-fput.lgo', result: 'fputJsSha256', path: './fixtures/compiler/startup-fput.lgo'},
     {profile: 'js', filename: 'startup-sin-angles.lgo', result: 'sinAnglesJsSha256', path: './fixtures/compiler/startup-sin-angles.lgo'},
     {profile: 'js', filename: 'startup-int.lgo', result: 'intJsSha256', path: './fixtures/compiler/startup-int.lgo'},
     {profile: 'js', filename: 'startup-abs.lgo', result: 'absJsSha256', path: './fixtures/compiler/startup-abs.lgo'}
 ];
+const failures = [
+    {profile: 'c99', filename: 'page-overflow.lgo',
+        source: 'print "before\n  print "|' + 'x'.repeat(241) + '|\n'},
+    {profile: 'c99', filename: 'page-arena.lgo',
+        source: ('print "|' + 'x'.repeat(240) + '|\n').repeat(16) +
+            'print "|' + 'y'.repeat(239) + '|\nprint "|' + 'z'.repeat(128) + '|\n'},
+    {profile: 'c89', filename: 'page-compact.lgo', source: 'print "|' + 'x'.repeat(240) + '|\n'},
+    {profile: 'js', filename: 'page-javascript.lgo', source: 'print "|' + 'x'.repeat(240) + '|\n'},
+];
 const expected = {};
+const expectedDiagnostics = {};
 const work = await mkdtemp(join(tmpdir(), 'logo-browser-compiler-'));
 try {
     for (const testCase of cases) {
@@ -57,12 +70,19 @@ try {
         execFileSync(compiler, ['--target', testCase.profile, testCase.filename, '-o', 'program.c'], {cwd: work});
         expected[testCase.result] = createHash('sha256').update(await readFile(join(work, 'program.c'))).digest('hex');
     }
+    for (const {profile, filename, source} of failures) {
+        await writeFile(join(work, filename), source);
+        const result = spawnSync(compiler, ['--target', profile, filename, '-o', 'program.c'],
+            {cwd: work, encoding: 'utf8', timeout: 10000});
+        assert.equal(result.status, 1, result.stderr);
+        expectedDiagnostics[filename] = result.stderr.trim();
+    }
 } finally {
     await rm(work, {recursive: true, force: true});
 }
 
 // Load the test as an ordinary module, so page and worker scripts both obey the response policy.
-async function exercise(cases) {
+async function exercise({cases, failures}) {
     const {compileLogo} = await import('./compile-logo.mjs');
     if (location.pathname.startsWith('/denied/')) {
         await compileLogo('print 42');
@@ -71,19 +91,24 @@ async function exercise(cases) {
     const hashes = {};
     const compilerError = await compileLogo('print 1\nunknown_command\n', {filename: 'edit.lgo'})
         .then(() => '', error => error.message);
+    const diagnostics = {};
+    for (const {profile, filename, source} of failures) {
+        diagnostics[filename] = await compileLogo(source, {profile, filename})
+            .then(() => null, error => error.message);
+    }
     for (const {source, profile, filename, result} of cases) {
         const generated = await compileLogo(source, {profile, filename});
         const bytes = new TextEncoder().encode(generated);
         const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
         hashes[result] = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
     }
-    return {compilerError, hashes};
+    return {compilerError, hashes, diagnostics};
 }
 
 const assets = new Map([
     ['', ['text/html', '<!doctype html><title>Compiler check</title><output></output><script type="module" src="./exercise.mjs"></script>']],
     ['exercise.mjs', ['text/javascript',
-        '(' + exercise.toString() + ')(' + JSON.stringify(cases) + ').then(value => ({value}), ' +
+        '(' + exercise.toString() + ')(' + JSON.stringify({cases, failures}) + ').then(value => ({value}), ' +
         'error => ({error: error.message})).then(result => document.querySelector("output").textContent = JSON.stringify(result));']]
 ]);
 for (const file of ['compile-logo.mjs', 'compiler-worker.mjs', 'logoc.mjs', 'logoc.wasm']) {
@@ -114,11 +139,13 @@ try {
     const allowed = await run('allowed');
     assert.ok(allowed.value, allowed.error);
     assert.deepEqual(allowed.value.hashes, expected, 'browser exports must match native output byte for byte');
+    assert.deepEqual(allowed.value.diagnostics, expectedDiagnostics, 'browser literal refusals must match native diagnostics');
     assert.match(allowed.value.compilerError, /edit\.lgo:2:1:/);
     const denied = await run('denied');
     assert.match(denied.error || '', /wasm|webassembly|content security policy/i, 'removing wasm-unsafe-eval must block compilation');
     process.stdout.write(JSON.stringify({engine: values.engine, version: browser.version(),
         ...expected, authoredDiagnostic: allowed.value.compilerError,
+        literalDiagnostics: allowed.value.diagnostics,
         blockedWithoutWasmPermission: true}) + '\n');
 } finally {
     await browser.close();

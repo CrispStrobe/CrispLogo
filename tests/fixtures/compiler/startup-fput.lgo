@@ -1,0 +1,66 @@
+; Copyright 2026 CrispLogo contributors. MIT; see LICENSE.
+; FPUT prepends one element, preserving its spelling and nested structure.
+to seen :label :value
+  make "calls :calls + 1
+  print :label
+  output :value
+end
+
+to replace.key
+  make "key [changed]
+  print "replace
+  output [later]
+end
+
+to keep.nested
+  localmake "temporary list "007 [Blue [gold]]
+  output fput :temporary [tail]
+end
+
+print fput "head []
+print fput "head [tail end]
+print FpUt "007 [tail]
+print fput 007 [tail]
+print fput -0 [tail]
+print fput quotient 1 3 []
+print fput 1000000 []
+print fput 1e30 * 1e30 []
+print fput 0 - (1e30 * 1e30) []
+print fput 0 * (1e30 * 1e30) []
+print fput [] []
+print fput [a b] [tail]
+print fput [[a] []] [[b] tail]
+print fput (list "007 [Blue]) (list "tail [gold])
+print fput sentence [a] [b] []
+print listp first fput [] []
+print wordp first fput " []
+print count fput " []
+print count first fput " []
+print count fput [] []
+print fput " []
+print listp fput 42 []
+print sum first fput "007 [] 2
+print equalp first fput "007 [] "7
+print equalp first fput 007 [] "7
+print numberp first fput "1n2147483648 []
+print sum first fput "1n2147483648 [] 2
+
+make "calls 0
+print (FpUt seen "left [one [two]] seen "right [three])
+print :calls
+
+make "key [007 [Blue gold]]
+make "saved fput :key replace.key
+print :saved
+print :key
+
+make "original [a b]
+print fput "new :original
+print :original
+make "owned keep.nested
+repeat 5 [make "discard list [unused] [new]]
+print :owned
+print fput :owned [end]
+print first first :owned
+print sum first first :owned 2
+print :owned

@@ -1,0 +1,23 @@
+{
+  "payload_bytes": 240,
+  "source_max_line": 251,
+  "source_sha256": "bfb7e53f9b3b53ac21c887b609b0b2c2f9fc07fd2d5438d47ec8cd28dec07e04",
+  "expected_sha256": "9684678fccf3ec5ace303d4c3a6d21d8e4a44d9e5661d224119a615d981c9fb9",
+  "emitted_sha256": "0c33d1cd4e70df51093f1d770e4cc51b40042785aaf94dd1f10c4706373ccfe1",
+  "compiler_sha256": "a99cd31784b49660e7df2b7ed2930f476fe6052f82d5d5d38622f57b80fc80a6",
+  "oracle": {
+    "status": 0,
+    "stdout_sha256": "9684678fccf3ec5ace303d4c3a6d21d8e4a44d9e5661d224119a615d981c9fb9",
+    "stderr": ""
+  },
+  "c99": {
+    "status": 0,
+    "stdout_sha256": "9684678fccf3ec5ace303d4c3a6d21d8e4a44d9e5661d224119a615d981c9fb9",
+    "stderr": ""
+  },
+  "c_flags": [
+    "-std=c99",
+    "-pedantic-errors",
+    "-trigraphs"
+  ]
+}

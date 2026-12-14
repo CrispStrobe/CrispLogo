@@ -107,6 +107,24 @@ class CompilerTests(unittest.TestCase):
             self.assertIn(helper + end, source)
         self.differential(source, fixture.with_suffix(".stdout").read_bytes())
 
+    def test_archived_pfs_first_page_expression(self):
+        archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+        with zipfile.ZipFile(archive) as reviewed:
+            original = reviewed.read("pfs")
+        self.assertEqual(original, (ROOT / "logo/pfs").read_bytes())
+        start = original.index(b"to pfs.head\n")
+        first_expression = b"".join(original[start:].splitlines(keepends=True)[:2])
+        fixture = FIXTURE.parent / "pfs-page.lgo"
+        self.assertIn(first_expression, fixture.read_bytes())
+        self.differential(fixture.read_bytes(), fixture.with_suffix(".stdout").read_bytes(),
+                          flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+
+    def test_page_literal_boundaries_preserve_exact_words_and_lifetime(self):
+        fixture = FIXTURE.parent / "page-literal-boundary.lgo"
+        expected = fixture.with_suffix(".stdout").read_bytes()
+        self.differential(fixture.read_bytes(), expected, flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+        self.differential(fixture.read_bytes().replace(b"\n", b"\r\n").rstrip(b"\r\n"), expected)
+
     def test_quoted_bar_words_preserve_spelling_and_token_boundaries(self):
         fixture = FIXTURE.parent / "bar-word.lgo"
         expected = fixture.with_suffix(".stdout").read_bytes()
@@ -127,12 +145,59 @@ class CompilerTests(unittest.TestCase):
             '[007 c[d]] a b\na b [007 c[d]]\n', flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
 
     def test_quoted_bar_word_capacity_counts_decoded_bytes(self):
-        values = [b"", b"a", b"x" * 125, b"y" * 126, b"z" * 127]
+        values = [b"", b"a", b"x" * 125, b"y" * 126, b"z" * 127,
+                  b"A" * 128, b"B" * 239, b"C" * 240]
         source = b"".join(b'print "|' + value + b'|\n' for value in values)
         self.differential(source, b"".join(value + b"\n" for value in values))
-        self.refusal(b'print "before\n  print "|' + b"x" * 128 + b'|\n', 2, 9)
+        self.refusal(b'print "before\n  print "|' + b"x" * 241 + b'|\n', 2, 9)
         result = self.compile_logo()
-        self.assertIn(b"word exceeds compiler capacity", result.stderr)
+        self.assertIn(b"quoted bar word exceeds compiler literal capacity", result.stderr)
+
+    def test_long_literal_arena_fills_exactly_and_keeps_short_words_inline(self):
+        values = [bytes([ord('A') + index]) * 240 for index in range(16)] + [b"z" * 239]
+        self.assertEqual(sum(len(value) + 1 for value in values), 4096)
+        # An already full arena must not reduce the admission budget of old
+        # short bar words. Every long occurrence, including repeats, owns space.
+        values += [b"short", b"y" * 127]
+        source = b"".join(b'print "|' + value + b'|\n' for value in values)
+        self.differential(source, b"".join(value + b"\n" for value in values))
+        self.refusal(source + b'  print "|' + b"x" * 128 + b'|\n', 20, 9)
+        self.assertIn(b"compiler quoted bar word storage exhausted", self.compile_logo().stderr)
+        self.differential(b'print "|' + b"x" * 240 + b'|\n', b"x" * 240 + b"\n")
+
+    def test_page_literals_do_not_enlarge_names_ordinary_words_or_list_atoms(self):
+        name = b"a" * 127
+        self.differential(b'make "' + name + b' 42\nprint :' + name + b'\n', b"42\n")
+        for source, column in (
+            (b'make "' + name + b'a 42\n', 6),
+            (b'print :' + name + b'a\n', 7),
+            (b'to ' + name + b'a\nend\n', 4),
+            (b'to p :' + name + b'a\nend\n', 6),
+            (b'print "' + b"x" * 128 + b'\n', 7),
+            (b'print [' + b"x" * 128 + b']\n', 8),
+        ):
+            with self.subTest(source=source):
+                self.refusal(source, 1, column)
+                self.assertIn(b"word exceeds compiler capacity", self.compile_logo().stderr)
+
+    def test_long_literals_keep_physical_line_limits_and_multiline_positions(self):
+        line = b'      print "|' + b"x" * 240 + b'|'
+        self.assertEqual(len(line), 255)
+        self.differential(line + b'\r\n', b"x" * 240 + b"\n")
+        self.refusal(b'print "before\n ' + line + b'\n', 2, 256)
+        self.assertIn(b"source line exceeds native file limit", self.compile_logo().stderr)
+        source = (b'to probe\n  repeat 1 [\n  print "|' + b"x" * 241 +
+                  b'|\n  ]\nend\nprobe\n')
+        self.refusal(source, 3, 9)
+        self.assertIn(b"quoted bar word exceeds compiler literal capacity", self.compile_logo().stderr)
+
+    def test_long_literal_runtime_diagnostic_keeps_spelling_and_authored_position(self):
+        value = 'not numeric ' * 12
+        result, oracle = self.differential(
+            'to probe\n  print ReMaInDeR "|' + value + '| 1\nend\nprobe\n', '', status=1)
+        cause = f"ReMaInDeR doesn't like {value} as input in probe\n"
+        self.assertEqual(oracle.stderr, f'{self.source}:4: {cause}'.encode())
+        self.assertEqual(result.stderr, f'{self.source}:2:9: {cause}'.encode())
 
     def test_quoted_bar_words_refuse_other_escape_forms_atomically(self):
         for spelling, reason in (
@@ -186,6 +251,8 @@ class CompilerTests(unittest.TestCase):
             for source, line, column in (
                 ('print "before\n  print "|007|\n', 2, 9),
                 ('to unused\n  print "|a b|\nend\nprint "previous\n', 2, 9),
+                ('print "before\n  print "|' + 'x' * 240 + '|\n', 2, 9),
+                ('to unused\n  print "|' + 'x' * 240 + '|\nend\nprint "previous\n', 2, 9),
             ):
                 with self.subTest(target=target, source=source):
                     self.source.write_text(source)

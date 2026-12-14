@@ -1310,7 +1310,135 @@ test('parenthesized REVERSE shares the staging bound across calls and releases i
   }]});
 });
 
-test('reviewed example archive advances startup beyond REVERSE and admits Stars', () => {
+test('FPUT matches interpreter and C99 element spelling, nested structure, ownership and input order', async t => {
+  const source = fixture('tests/fixtures/compiler/startup-fput.lgo');
+  const expected = fixture('tests/fixtures/compiler/startup-fput.stdout');
+  await compareConsole(t, source, expected);
+  const native = c99Console(t, source);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+});
+
+test('FPUT retains runtime byte words after subsequent input and distinguishes blank input from EOF', async t => {
+  const cases = [['007', 'one'], ['\x80x\xff', 'two'], ['\tvalue', 'three'],
+    ['a'.repeat(253) + 'Bc', 'four'], ['', 'five']];
+  const source = 'repeat ' + cases.length + ' [make "original readword make "held fput :original [tail] ' +
+    'print readword print :held print :original]\n';
+  const input = Buffer.from(cases.flat().join('\n') + '\n', 'latin1');
+  const expected = cases.map(([word, label]) => label + '\n' + word + ' tail\n' + word + '\n').join('');
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'program.lgo'), source);
+  const interpreted = processResult(oracle, ['program.lgo'], {cwd, input, encoding: 'latin1'});
+  assert.deepEqual([interpreted.status, interpreted.stderr, interpreted.stdout], [0, '', expected]);
+  const native = c99Console(t, source, input, {encoding: 'latin1'});
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+  const runLogo = await application(t, source);
+  for (let replay = 0; replay < 2; replay++) {
+    const run = observe(runLogo, {readByte: byteReader(input)});
+    assert.deepEqual([run.status, run.diagnostics, run.output], [0, [], expected]);
+  }
+  const emptySource = 'make "result fput readword []\nprint count :result\n' +
+    'print wordp first :result\nprint listp first :result\nprint :result\n';
+  const emptyRun = await application(t, emptySource);
+  writeFileSync(join(cwd, 'program.lgo'), emptySource);
+  for (const [bytes, output] of [['\n', '1\ntrue\nfalse\n\n'], ['', '1\nfalse\ntrue\n[]\n']]) {
+    const reference = processResult(oracle, ['program.lgo'], {cwd, input: bytes});
+    const compiled = c99Console(t, emptySource, bytes);
+    assert.deepEqual([reference.status, reference.stderr, reference.stdout], [0, '', output]);
+    assert.deepEqual([compiled.status, compiled.stderr, compiled.stdout], [0, '', output]);
+    assert.deepEqual(observe(emptyRun, {readByte: byteReader(Buffer.from(bytes))}),
+      {status: 0, output, events: [], diagnostics: []});
+  }
+});
+
+test('FPUT validates the container first after evaluating both inputs exactly once', async t => {
+  for (const [element, container, invalid] of [
+    ['"head', '42', '42'], ['[]', '"tail', 'tail'], ['[nested]', '"', ''],
+    [':unset', '42', '42'], [':unset', '[]', ''], ['"head', ':unset', ''],
+  ]) {
+    const source = 'to seen :label :value\n  print :label\n  output :value\nend\n' +
+      'to probe\n  local "unset\n  print FpUt seen "left ' + element + ' seen "right ' + container +
+      '\n  print "unreachable\nend\nprobe\n';
+    const message = "FpUt doesn't like " + invalid + ' as input in probe';
+    const interpreted = processResult(oracle, ['--batch'], {input: source});
+    assert.deepEqual([interpreted.status, interpreted.stdout, interpreted.stderr],
+      [1, 'left\nright\n', '<stdin>:10: ' + message + '\n']);
+    const native = c99Console(t, source);
+    assert.deepEqual([native.status, native.stdout, native.stderr],
+      [1, 'left\nright\n', 'program.lgo:7:9: ' + message + '\n']);
+    const runLogo = await application(t, source, 'edited ü.lgo');
+    for (let replay = 0; replay < 2; replay++) {
+      assert.deepEqual(observe(runLogo), {status: 1, output: 'left\nright\n', events: [],
+        diagnostics: [{file: 'edited ü.lgo', line: 7, column: 9, message}]});
+    }
+  }
+});
+
+test('FPUT retains nested failures and required-output checks at the failed input', async t => {
+  for (const [element, container, printed, cause, token] of [
+    ['quotient 1 0', 'seen', '', "Can't divide by zero", 'quotient'],
+    ['seen', 'quotient 1 0', 'seen\n', "Can't divide by zero", 'quotient'],
+    ['empty', 'seen', 'called\n', "empty didn't output", 'empty'],
+    ['seen', 'empty', 'seen\ncalled\n', "empty didn't output", 'empty'],
+  ]) {
+    const source = 'to seen\n  print "seen\n  output []\nend\n' +
+      'to empty\n  print "called\nend\n' +
+      'to probe\n  print FpUt ' + element + ' ' + container + '\n  print "unreachable\nend\nprobe\n';
+    const message = cause + ' in probe';
+    const column = source.split('\n')[8].indexOf(token) + 1;
+    // Compiled expressions retain the established strict required-output rule.
+    if (token !== 'empty') {
+      const interpreted = processResult(oracle, ['--batch'], {input: source});
+      assert.deepEqual([interpreted.status, interpreted.stdout], [1, printed]);
+      assert.ok(interpreted.stderr.includes(message), interpreted.stderr);
+    }
+    const native = c99Console(t, source);
+    assert.deepEqual([native.status, native.stdout, native.stderr],
+      [1, printed, 'program.lgo:9:' + column + ': ' + message + '\n']);
+    assert.deepEqual(observe(await application(t, source)), {status: 1, output: printed, events: [],
+      diagnostics: [{file: 'program.lgo', line: 9, column, message}]});
+  }
+});
+
+test('parenthesized FPUT shares the staging bound across calls and releases inputs', async t => {
+  const nested = (count, expression) => '(fput "x '.repeat(count) + expression + ')'.repeat(count);
+  const source = depth => 'to inside\n  output ' + nested(depth, '[]') + '\nend\n' +
+    'to outside\n  print ' + nested(4, 'inside') + '\nend\nrepeat 2 [outside]\n';
+  const expected = 'x x x x x x x x\nx x x x x x x x\n';
+  await compareConsole(t, source(4), expected);
+  const native = c99Console(t, source(4));
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+  const overflowing = source(5);
+  const interpreted = processResult(oracle, ['--batch'], {input: overflowing});
+  assert.equal(interpreted.status, 1);
+  assert.match(interpreted.stderr, /Too many nested operations in inside/);
+  const column = overflowing.split('\n')[1].lastIndexOf('fput ') + 1;
+  const failure = c99Console(t, overflowing);
+  assert.deepEqual([failure.status, failure.stdout, failure.stderr],
+    [1, '', 'program.lgo:2:' + column + ': Too many nested operations in inside\n']);
+  assert.deepEqual(observe(await application(t, overflowing)), {status: 1, output: '', events: [], diagnostics: [{
+    file: 'program.lgo', line: 2, column, message: 'Too many nested operations in inside',
+  }]});
+});
+
+test('FPUT preserves existing list depth and occurrence-cell bounds, including shared sublists', async t => {
+  for (const [source, output, message] of [
+    ['make "v []\nrepeat 63 [make "v fput :v []]\nprint count :v\nmake "v FpUt :v []\n',
+      '1\n', 'Compiled list nesting limit exceeded'],
+    ['make "v []\nrepeat 16 [make "v se fput "x :v :v]\nprint count :v\nmake "v FpUt "x :v\n',
+      '65535\n', 'Out of space'],
+    ['make "v [x]\nrepeat 15 [make "v fput :v :v]\nprint count :v\nmake "v FpUt :v :v\n',
+      '16\n', 'Out of space'],
+  ]) {
+    const runLogo = await application(t, source);
+    for (let replay = 0; replay < 2; replay++) {
+      assert.deepEqual(observe(runLogo), {status: 1, output, events: [], diagnostics: [{
+        file: 'program.lgo', line: 4, column: 9, message,
+      }]});
+    }
+  }
+});
+
+test('reviewed example archive advances startup beyond FPUT and admits Stars', () => {
   const result = processResult('python3', [join(root, 'scripts/audit_compiler_examples.py'),
     '--compiler', compiler, '--target', 'js'], {cwd: root, timeout: 60000});
   assert.equal(result.status, 0, result.stderr);
@@ -1320,7 +1448,7 @@ test('reviewed example archive advances startup beyond REVERSE and admits Stars'
   // A later reporter slice may change this refusal or admit startup, but
   // must never regress to rejecting the supported numeric, loop or word/list reporters.
   assert.ok(startup && (startup.admitted ||
-    !/\b(abs|sin|remainder|while|before\?|beforep|first|reverse) is outside the JavaScript profile/.test(startup.diagnostic)), result.stdout);
+    !/\b(abs|sin|remainder|while|before\?|beforep|first|reverse|fput) is outside the JavaScript profile/.test(startup.diagnostic)), result.stdout);
   const stars = rows.find(row => row.source === 'samples/stars');
   assert.equal(stars?.admitted, true, result.stdout);
   console.log('Reviewed JavaScript archive audit:\n' + result.stdout);

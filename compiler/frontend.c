@@ -108,17 +108,27 @@ static void copy_quoted_word(Parser *p, Token token, LcNode *node)
     if (token.length < 3 || token.start[token.length - 1] != '|')
         fail_at(p, token, "quoted bar word requires one complete |...| run");
     size_t len = token.length - 3;
-    if (len >= LC_MAX_TEXT)
-        fail_at(p, token, "word exceeds compiler capacity");
+    if (len > LOGO_COMPILER_MAX_BAR_WORD_BYTES)
+        fail_at(p, token, "quoted bar word exceeds compiler literal capacity");
     for (size_t i = 0; i < len; ++i) {
         char c = token.start[i + 2];
         if (c == '|')
             fail_at(p, token, "quoted bar word requires one complete |...| run");
         if ((unsigned char)c < ' ' || (unsigned char)c > '~' || c == '\\')
             fail_at(p, token, "escaped or non-ASCII words are outside the compiler pilot");
-        node->text[i] = c;
     }
-    node->text[len] = '\0';
+    char *text = node->text;
+    if (len >= LC_MAX_TEXT) {
+        LcProgram *program = p->program;
+        if (len + 1 > sizeof program->literal_text - program->literal_bytes)
+            fail_at(p, token, "compiler quoted bar word storage exhausted");
+        node->long_literal = true;
+        node->literal_offset = program->literal_bytes;
+        text = program->literal_text + node->literal_offset;
+        program->literal_bytes += (unsigned)(len + 1);
+    }
+    memcpy(text, token.start + 2, len);
+    text[len] = '\0';
     node->bar_literal = true;
 }
 
