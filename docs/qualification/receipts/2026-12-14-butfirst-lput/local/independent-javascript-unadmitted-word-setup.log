@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/3085f858e342/tail-lput-evidence/local/independent_runtime.py", line 124, in <module>
+    (js if args.stage=='js' else c99)(args, observations)
+  File "/workspace/scratch/3085f858e342/tail-lput-evidence/local/independent_runtime.py", line 74, in js
+    check(a, 'tail-values', '\n'.join(lines)+'\n', '\n'.join(expected)+'\n', rows)
+  File "/workspace/scratch/3085f858e342/tail-lput-evidence/local/independent_runtime.py", line 40, in check
+    run([a.compiler, '--target', 'js', path.name, '-o', 'app.mjs'], work)
+  File "/workspace/scratch/3085f858e342/tail-lput-evidence/local/independent_runtime.py", line 13, in run
+    assert (p.returncode, p.stderr) == (0, b''), (command, p.returncode, p.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (['/workspace/scratch/3085f858e342/crisplogo-js/build-host/logoc', '--target', 'js', 'tail-values.lgo', '-o', 'app.mjs'], 1, b'tail-values.lgo:6:26: word is outside the JavaScript profile\n')

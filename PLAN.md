@@ -5,10 +5,14 @@ current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
-This queue was reconciled on **14 December 2026** through the CL10.15/CL11.15
-FPUT and page-literal slices. Their
-[qualification record](docs/qualification/2026-12-14-fput-page.md)
-links the native, browser, package and hosted toolchain results. Each linked
+This queue was reconciled on **14 December 2026** through CL10.16/CL11.16,
+JavaScript BUTFIRST and C99 page-list
+LPUT. Their [qualification record](docs/qualification/2026-12-14-butfirst-lput.md)
+retains native, three-engine browser, extracted-package and hosted toolchain
+acceptance. Five desktop hosts pass. PR #109 remains unmerged while its third
+Apple Silicon attempt waits for a runner after two acquisition failures.
+Close that implementation and its qualification follow-up before starting
+another language slice. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
 a supplier dependency or hardware work; its description says which.
@@ -90,9 +94,9 @@ the word-reporter qualification also retains its separately tested archive.
 ## 3. Implement the next measured language slices
 
 JavaScript `WRAP`, palette commands, `INT`, `ABS`, `SETPOS`, `RANDOM`/`RERANDOM`, `SIN`,
-`REMAINDER`, `WHILE`, `BEFORE?`/`BEFOREP`, `FIRST`, `REVERSE` and `FPUT`, and rich-C99 word
+`REMAINDER`, `WHILE`, `BEFORE?`/`BEFOREP`, `FIRST`, `REVERSE`, `FPUT` and `BUTFIRST`/`BF`, and rich-C99 word
 `LAST`/`BUTLAST`/`MEMBER`, bounded direct `OUTPUT` self-calls and complete
-quoted ASCII bar literals are implemented
+quoted ASCII bar literals and list `LPUT` are implemented
 with interpreter/C99 parity regressions. See
 [the language-slice record](docs/qualification/2026-12-13-language-slices.md)
 and [HISTORY.md](HISTORY.md) for CL10.3–11 and CL11.11.
@@ -142,19 +146,33 @@ passed before merge: both 36-case worker suites, three browser engines,
 19 offline exports, 24 CrispLLVM outcomes, ACK and all six desktop hosts.
 The record retains original evidence and the exact tested compiler package.
 
-- [ ] **[CL10.16 · JavaScript startup BUTFIRST](docs/COMPILER-TARGETS.md#cl1016-javascript-startup-butfirst-reporter).**
-  Startup now reaches `BUTFIRST` at 39:19. Preserve word/list tail semantics,
-  spelling, returned ownership, errors and staged-input limits. If the full
-  source becomes admitted, qualify its unchanged insertion/sorting helpers
-  against independent ordering and duplicate vectors.
-- [ ] **[CL11.16 · C99 page-list LPUT](docs/COMPILER-TARGETS.md#cl1116-c99-archived-page-list-lput).**
-  Full `pfs` now reaches `LPUT` at 82:11. Preserve one-element append,
-  returned list ownership, input order and resource limits; qualify the
-  unchanged `pfs.head` helper. Other page helpers, HTTP, filesystems and
-  general escape/Unicode support retain separate scope.
+The [BUTFIRST/LPUT record](docs/qualification/2026-12-14-butfirst-lput.md)
+covers **CL10.16/CL11.16** in
+[PR #109](https://github.com/CrispStrobe/CrispLogo/pull/109). JavaScript preserves
+byte-word and immutable list tails, including the `BF` alias, authored errors
+and shared staging limits. The complete unchanged startup now compiles; its
+`insert` and `sort.into` helpers pass independent ordering, duplicate and
+spelling vectors. Rich C99 appends one element without flattening and executes
+all ten pieces of the unchanged `pfs.head` helper, retaining results under a
+4 KiB heap. Native CI passes 86 CTest targets, including SDL. Both 43-case
+compiler-worker suites, all three browser engines, 21 offline exports, all
+27 released-CrispLLVM outcomes, ACK and the four supplier workflows pass.
+The original reports and exact tested compiler package are retained. The
+desktop baseline passes on five hosts. Two Apple Silicon attempts failed to
+acquire a hosted runner; a third attempt is queued on unchanged source.
+
+- [ ] **[CL10.17 · JavaScript startup drawings](docs/COMPILER-TARGETS.md#cl1017-javascript-complete-startup-drawing-qualification).**
+  Execute the admitted, unchanged arc and circle helpers. Compare signed and
+  zero sweeps with interpreter/C99 geometry and raster, then qualify repeated
+  runs and cancellation/restart in Node and the extracted browser route.
+- [ ] **[CL11.17 · C99 pure HTTP.ELEMENT helper](docs/COMPILER-TARGETS.md#cl1117-c99-pure-httpelement-page-helper).**
+  Full `pfs` now reaches parenthesized `http.element` at 97:20. Define the
+  exact argument forms, raw markup/attribute behavior and bounded output needed by unchanged
+  `pfs.parentlink` before implementing that pure markup reporter. Full page
+  assembly, HTTP serving and filesystem behavior retain separate scope.
 
 The [current eleven-source matrix](docs/COMPILER-TARGETS.md#remaining-reviewed-source-coverage)
-admits **5/11 C99** and **4/11 JavaScript** programs. It records the other
+admits **5/11 C99** and **5/11 JavaScript** programs. It records the other
 first refusals explicitly; compile admission alone is not execution coverage.
 
 ## 4. Supplier and target follow-ups

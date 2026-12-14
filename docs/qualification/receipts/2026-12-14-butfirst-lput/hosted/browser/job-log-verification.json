@@ -1,0 +1,22 @@
+{
+  "runId": 49239292759,
+  "jobId": 151481634966,
+  "source": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+  "tree": "199c2a2388a3da6d4faafec7f3b9875bc63dd3af",
+  "logBytes": 425542,
+  "logSha256": "4219b41244375cb4bb9a4e4d8837c60f94365a95206b765fd5a5eac3f55043f3",
+  "countLines": [
+    "\u2139 tests 68",
+    "\u2139 pass 68",
+    "Ran 19 tests",
+    "\u2139 tests 43",
+    "\u2139 pass 43",
+    "Ran 6 tests",
+    "\u2139 tests 43",
+    "\u2139 pass 43"
+  ],
+  "offlineLines": [
+    "2026-12-14T07:57:56.6455210Z   \"offlineLoadsPerExport\": 2,",
+    "2026-12-14T07:57:56.6455584Z   \"offlineNetworkRequests\": 0,"
+  ]
+}

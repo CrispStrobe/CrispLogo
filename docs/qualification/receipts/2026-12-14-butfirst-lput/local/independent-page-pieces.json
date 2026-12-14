@@ -1,0 +1,31 @@
+{
+  "helper_identical_to_reviewed_archive": true,
+  "helper_sha256": "3a387fea4be6413cde65be1466e477fd0740e6b6d860428e155a538ad4f1bd73",
+  "piece_lengths": [
+    151,
+    190,
+    221,
+    156,
+    207,
+    232,
+    224,
+    230,
+    123,
+    174
+  ],
+  "piece_sha256": [
+    "c7abce97473f9138c9d64ab595065b2c47f92e09408160bf8d9eba41067a470e",
+    "b738788f8b02a2af4ad9dd5f1fc09a28c7846df9eb9317a34c556441b1f58fd0",
+    "f8e79024c2d92ecb53548f5064484c633934cd6a31f7a3cb615b00b528722bd9",
+    "deef648e650cad864c7e8d713b7a718b5e41c9245bb0e3acfbad432304ddc34d",
+    "3340113534b3f55eb0517104846063b4c046ebcbab2b0fcf8e75629238615b24",
+    "5bf382703dfba0c6260003c42bbd22cac997c58f7fe0a04bf939bd06d8771a18",
+    "26a900d520e44971b224bde15006c240e62b8a5bca5253718ac85ddcf8e6ad91",
+    "31ad6c4ef6ef9a94e0ed9447aaa04815d538aa8d631ebf432dbb8b7fc8ae639f",
+    "70c19f0797c614f946797186b9d03de81ab60bc7c18c0a6a3d135418ee6088e8",
+    "04cebd7e6864ef35eb1952bc639b494326c92224aee53e82ba91c816b7473dfe"
+  ],
+  "all_ten_ordered_pieces_exact": true,
+  "output_sha256": "5ec13a4703563e9f2419c3a451fe9d8d14fa9f09105a7fbd2c5ce184642ade7a",
+  "long_literal_arena_bytes": 1794
+}

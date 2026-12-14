@@ -1,0 +1,55 @@
+{
+  "reviewed_at_utc": "2026-12-14T07:53:16.232220+00:00",
+  "integrated_commit": "47f4fc3568685fd8bba6390c4147a49bdb8f7f0f",
+  "blocking_findings": [],
+  "source_review": "Minimal new operation mappings and immutable/bounded runtime operations; existing allocation, depth and staging capacities remain unchanged. Authored spelling is retained by the existing fixed-parenthesized-reporter path.",
+  "integration_review": "Worker/native exact emission comparisons, generated-C execution, browser worker/direct repeated replay, raw-byte ownership, error spelling/position, cross-procedure staging, offline exports and released-CrispLLVM inputs consistently reference the new fixtures.",
+  "compiler_comparison": {
+    "unchanged-refusal": 20,
+    "byte-identical-output": 6,
+    "expected-runtime-only-change": 5,
+    "expected-pfs-lput-advancement": 3,
+    "expected-startup-admission": 1
+  },
+  "unexpected_compiler_changes": 0,
+  "runtime_probes": {
+    "independent-javascript.json": {
+      "passed": true,
+      "tested_production_sources_match_integrated_checkout": {
+        "js_emit.c": true,
+        "js_runtime.mjs": true
+      },
+      "total_expected_lines": 213
+    },
+    "independent-c99.json": {
+      "passed": true,
+      "tested_production_sources_match_integrated_checkout": {
+        "compiler.h": true,
+        "frontend.c": true,
+        "emit.c": true,
+        "sequence_runtime.h": true
+      },
+      "total_expected_lines": 135
+    }
+  },
+  "sanitizers": {
+    "AddressSanitizer": true,
+    "UndefinedBehaviorSanitizer": true,
+    "C99_list_heap_bytes": 4096,
+    "LeakSanitizer": false,
+    "leak_sanitizer_reason": "Executor ptrace restriction also rejects unchanged baseline; original failure logs retained. No leak-detection pass is claimed."
+  },
+  "corpus_setup_correction": "Initial JavaScript corpus used the still-unadmitted WORD constructor. It was replaced with already-supported LIST/FIRST/REVERSE operations; this was a probe setup error, not a product defect.",
+  "pfs_helper": "independent-page-pieces.json proves the complete helper is byte-identical to the reviewed archive, and all ten stdout pieces match exactly in order, with 1,794 bytes of long-literal arena use.",
+  "next_pfs_refusal": "pfs:97:20: parenthesized primitive calls are outside the compiler pilot (http.element)",
+  "retained_reports": [
+    "compiler-emission-preservation.json",
+    "independent-javascript.json",
+    "independent-c99.json",
+    "independent-page-pieces.json"
+  ],
+  "reproduction_scripts": [
+    "compare_compilers.py",
+    "independent_runtime.py"
+  ]
+}

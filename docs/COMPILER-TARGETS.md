@@ -902,6 +902,13 @@ escape/Unicode support remain separate tasks.
 
 ### CL10.16 JavaScript startup BUTFIRST reporter
 
+**Implemented:** JavaScript now admits `BUTFIRST` and `BF`, including staged
+parenthesized calls, byte-word tails and immutable nested-list tails. The
+complete unchanged startup source is admitted; its unchanged `insert` and
+`sort.into` helpers have independent ordering, duplicate and spelling vectors.
+The [qualification record](qualification/2026-12-14-butfirst-lput.md) records
+the tested compiler, execution evidence and remaining drawing acceptance.
+
 **Prerequisite:** CL10.15 and unchanged startup reaching `BUTFIRST` at 39:19.
 **Deliver:** expose the existing interpreter/C99 word and list tail operation,
 including the `BF` alias, through the admitted JavaScript value model.
@@ -918,6 +925,14 @@ separate scope.
 
 ### CL11.16 C99 archived page-list LPUT
 
+**Implemented:** rich C99 appends one element with the existing bounded list
+builder. The complete unchanged `pfs.head` helper produces all ten pieces
+in order and retains them across collection under a 4 KiB heap. No compiler
+capacity or runtime heap limit increases. The
+[qualification record](qualification/2026-12-14-butfirst-lput.md) preserves
+the independent transcript and cross-host checks. Full `pfs` now reaches
+parenthesized `http.element` at 97:20; CL11.17 scopes that pure reporter.
+
 **Prerequisite:** CL11.15 and unchanged `pfs` reaching `LPUT` at 82:11.
 **Deliver:** bounded rich-C99 `LPUT value list`, appending one word, number
 or nested-list value without flattening it, and execute the unchanged
@@ -933,6 +948,48 @@ refusals on unadmitted target profiles and previous output after failed
 compilation. Re-audit all eleven sources and record the next actual refusal.
 `HTTP.ELEMENT`, UTF-8/other escaped literals, complete page assembly, HTTP
 and filesystem behavior remain separate tasks.
+
+### CL10.17 JavaScript complete startup drawing qualification
+
+**Prerequisite:** CL10.16 admits the full unchanged startup and qualifies
+its insertion/sorting helpers. **Deliver:** execute the unchanged `arc.walk`,
+`arcr`, `arcl`, `circler` and `circlel` helpers through JavaScript using the
+existing host interface. **Done when** the interpreter, native C99, Node and
+the extracted browser compiler agree on the selected positive, negative and
+zero-sweep vectors, independently expected drawing geometry and raster,
+pen-up motion, repeated same-module runs and cancellation/restart. Reuse the
+existing C99 startup corpus and its stated binary32 tolerances, preserving
+authored diagnostics and all archived source bytes. This is execution
+qualification for already admitted syntax; new turtle APIs and consumer
+adoption remain separate tasks.
+
+### CL11.17 C99 pure HTTP.ELEMENT page helper
+
+**Prerequisite:** CL11.16 completes `pfs.head`; full `pfs` reaches the
+parenthesized `http.element` at 97:20. **Deliver:** admit the pure raw-markup
+reporter needed by unchanged `pfs.parentlink`, preserving the interpreter's
+word-only tag and attributes, word-or-list content formatted like `PRINT`,
+attribute order and original numeric-word spelling. Do not add HTML escaping,
+attribute quoting or automatic scalar-number conversion. The ordinary form
+takes two inputs; the bounded parenthesized form allows up to sixteen inputs
+(seven name/value pairs), within the existing shared staged-call budget.
+**Done when** the unchanged helper and focused tag/content/attribute vectors
+agree with the interpreter and selected Wasm/CrispLLVM route on exact bytes,
+odd-pair and scalar-number errors, one-time ordered effects, ownership and
+authored positions. Include the root path's empty list and other paths'
+one-element navigation list, repeated calls and collection.
+
+State the selected oracle memory configuration: the interpreter's nominal
+element buffer is 1,024 bytes, but its default host configuration can retain
+word results only through 255 bytes without auxiliary storage. The enclosing
+`WORD` calls in `pfs.parentlink` separately retain their 255-byte limit; a
+parent path of P bytes produces a navigation word of 54 + P bytes. Exercise
+the reporter and complete-helper boundaries separately, including one-byte
+overflow, before considering any storage increase. Preserve other-profile
+refusals and previous outputs after failed compilation. Re-audit all eleven
+sources and record the next actual blocker.
+HTTP serving, sockets, filesystems, general Unicode/escape support and the
+remaining page helpers retain their own scope.
 
 ### CL12.11 Conditional compact profile extension
 
@@ -951,7 +1008,7 @@ EM route requires a measured deficiency in the existing C89 route.
 
 ### Remaining reviewed-source coverage
 
-The source-built compiler with CL10.3–15 and CL11.11–15 was audited on 14 December with
+The source-built compiler with CL10.3–16 and CL11.11–16 was audited on 14 December with
 `python3 scripts/audit_compiler_examples.py --target c99` and `--target js`.
 The denominator is the eleven unchanged members of the admitted source ZIP.
 This is compile admission, not execution of every admitted program.
@@ -964,7 +1021,8 @@ This is compile admission, not execution of every admitted program.
 [Word-reporter audit](qualification/2026-12-14-word-reporters.md#reviewed-source-audit) ·
 [FIRST/extension audit](qualification/2026-12-14-first-extension.md#reviewed-source-audit) ·
 [REVERSE/MIME audit](qualification/2026-12-14-reverse-mime.md#reviewed-source-audit) ·
-[FPUT/page audit](qualification/2026-12-14-fput-page.md#reviewed-source-audit).
+[FPUT/page audit](qualification/2026-12-14-fput-page.md#reviewed-source-audit) ·
+[BUTFIRST/LPUT audit](qualification/2026-12-14-butfirst-lput.md#reviewed-source-audit).
 
 | Source | C99 admission / first refusal | JavaScript admission / first refusal |
 | --- | --- | --- |
@@ -972,15 +1030,15 @@ This is compile admission, not execution of every admitted program.
 | `demos/sound` | `PLAYING?`, 39:6 | Same |
 | `games/parcel` | Admitted | Admitted |
 | `network/ping` | `FOREACH`, 6:3 | Same |
-| `pfs` | `LPUT`, 82:11 — CL11.16 | Same frontend refusal; quoted bar words, word `LAST`/`BUTLAST`/`MEMBER` and direct self-returns remain C99-only |
+| `pfs` | Parenthesized `http.element`, 97:20 — CL11.17 | Same frontend refusal; quoted bar words, `LPUT`, word `LAST`/`BUTLAST`/`MEMBER` and direct self-returns remain C99-only |
 | `samples/hello` | Admitted | Admitted |
 | `samples/square` | Admitted | Admitted |
 | `samples/stars` | Admitted | Admitted |
 | `samples/webturtle` | Parenthesized `http.element`, 17:7 | Same |
-| `startup` | Admitted | `BUTFIRST`, 39:19 — CL10.16 |
+| `startup` | Admitted | Admitted; insertion/sorting execution qualified by CL10.16; combined drawing execution is CL10.17 |
 | `tools/migrate` | `DIR?`, 12:10 | Same |
 
-Thus C99 admits 5/11 and JavaScript 4/11 in this selected corpus. Preserve
+Thus C99 and JavaScript each admit 5/11 in this selected corpus. Preserve
 the remaining named refusals in the compatibility matrix. Before extending
 one, select the required source/helper and host capability, then give it a
 separate acceptance task; do not automatically add networking, filesystem,

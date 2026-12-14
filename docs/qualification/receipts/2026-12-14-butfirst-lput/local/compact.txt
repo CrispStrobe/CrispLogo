@@ -1,0 +1,27 @@
+test_argument_shadowing_and_caller_local (__main__.CompactCompilerTests.test_argument_shadowing_and_caller_local) ... ok
+test_compact_n_notation_preserves_the_integer_profile (__main__.CompactCompilerTests.test_compact_n_notation_preserves_the_integer_profile) ... ok
+test_compact_output_cannot_alias_source (__main__.CompactCompilerTests.test_compact_output_cannot_alias_source) ... ok
+test_compact_refusal_preserves_previous_application (__main__.CompactCompilerTests.test_compact_refusal_preserves_previous_application) ... ok
+test_exact_division_fractional_result_and_zero_divisor (__main__.CompactCompilerTests.test_exact_division_fractional_result_and_zero_divisor) ... ok
+test_existing_names_can_be_updated_at_global_capacity (__main__.CompactCompilerTests.test_existing_names_can_be_updated_at_global_capacity) ... ok
+test_explicit_c99_preserves_default_output (__main__.CompactCompilerTests.test_explicit_c99_preserves_default_output) ... ok
+test_invalid_and_missing_target_arguments (__main__.CompactCompilerTests.test_invalid_and_missing_target_arguments) ... ok
+test_left_to_right_effects_and_nested_repeat (__main__.CompactCompilerTests.test_left_to_right_effects_and_nested_repeat) ... ok
+test_legacy_source_named_target (__main__.CompactCompilerTests.test_legacy_source_named_target) ... ok
+test_live_local_bindings_across_calls (__main__.CompactCompilerTests.test_live_local_bindings_across_calls) ... ok
+test_mcs51_matches_integer_control_flow (__main__.CompactCompilerTests.test_mcs51_matches_integer_control_flow) ... ok
+test_mcs51_rejects_dynamic_variables_and_missing_outputs (__main__.CompactCompilerTests.test_mcs51_rejects_dynamic_variables_and_missing_outputs) ... ok
+test_mcs51_unused_bindings_preserve_initializer_effects (__main__.CompactCompilerTests.test_mcs51_unused_bindings_preserve_initializer_effects) ... ok
+test_numeric_bounds_and_word_comparisons (__main__.CompactCompilerTests.test_numeric_bounds_and_word_comparisons) ... ok
+test_original_console_program (__main__.CompactCompilerTests.test_original_console_program) ... ok
+test_range_failures_precede_later_operations (__main__.CompactCompilerTests.test_range_failures_precede_later_operations) ... ok
+test_repeated_local_declarations_at_per_frame_capacity (__main__.CompactCompilerTests.test_repeated_local_declarations_at_per_frame_capacity) ... ok
+test_sixteen_live_procedure_frames (__main__.CompactCompilerTests.test_sixteen_live_procedure_frames) ... ok
+test_unary_minus_checks_reported_word_at_operator (__main__.CompactCompilerTests.test_unary_minus_checks_reported_word_at_operator) ... ok
+test_unary_minus_on_procedure_call (__main__.CompactCompilerTests.test_unary_minus_on_procedure_call) ... ok
+test_uncalled_procedures_must_obey_compact_profile (__main__.CompactCompilerTests.test_uncalled_procedures_must_obey_compact_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 6.967s
+
+OK

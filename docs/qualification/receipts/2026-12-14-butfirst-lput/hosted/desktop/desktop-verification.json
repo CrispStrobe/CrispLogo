@@ -1,0 +1,665 @@
+{
+  "archives": {
+    "desktop-generated-c99": {
+      "bytes": 49075,
+      "matches_service_size_and_digest": true,
+      "members": {
+        "hello.c": {
+          "bytes": 40579,
+          "crc32": "461bc009",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "d7da73c7703ea8e409d643900a858726d49b422ae806e7dffceea62652d866b3"
+        },
+        "manifest.json": {
+          "bytes": 1042,
+          "crc32": "75e63237",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "0a15cc599b5f134e61d15cc05f0206cc23eb4907f186b707b132af043bb6af9a"
+        },
+        "parcel.c": {
+          "bytes": 53754,
+          "crc32": "82a74745",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "2220c3bec5106358c999f69c1027dd5c9baa683aa25433fff922d42c4ec1beac"
+        },
+        "runtime-error.c": {
+          "bytes": 40712,
+          "crc32": "af7b048c",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "1cfcefc2a702dc4a513d21e838f023757bb605198b2b0a8d2053c9c8033b9bd8"
+        },
+        "squares.c": {
+          "bytes": 43314,
+          "crc32": "ffb4381a",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "c8113fa680d1dcc6f2fe86d4dbc1ed293b059a389848816ced7cc780434aa6be"
+        }
+      },
+      "service_artifact_id": 16728566426,
+      "sha256": "50c161b8f12ded24b7ab894f44c6447d624111a3b333999268e6dd377d67aed3"
+    },
+    "desktop-linux-arm64-receipts": {
+      "bytes": 7170,
+      "matches_service_size_and_digest": true,
+      "members": {
+        "abi.json": {
+          "bytes": 12912,
+          "crc32": "3b23ecf5",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "c6b3038371a47e285c907d63e9e9663bd60d4b251965a848f080a11945d48d22"
+        },
+        "driver/report.json": {
+          "bytes": 4132,
+          "crc32": "f68566a6",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "de4ada27b83fa05fd697e835a86418c3331b081a8a1e0cde6806c90909396363"
+        },
+        "native/manifest.json": {
+          "bytes": 1042,
+          "crc32": "6c963371",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "060c840c4880390b427b29ac3bf158ff28e16dfb630cf96558e9302544491388"
+        },
+        "native/report.json": {
+          "bytes": 5558,
+          "crc32": "eecb66d6",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "90d651a72f5f12576d9b33bc6861b04216a11ca17d361c9c343e502f37d614c9"
+        },
+        "source.txt": {
+          "bytes": 41,
+          "crc32": "81628c3d",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "e8f0585691075b51e382d80dac6b17b55118dd219d5e0eeabe529bffc7b001fc"
+        },
+        "transferred/manifest.json": {
+          "bytes": 1042,
+          "crc32": "75e63237",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "0a15cc599b5f134e61d15cc05f0206cc23eb4907f186b707b132af043bb6af9a"
+        },
+        "transferred/report.json": {
+          "bytes": 5558,
+          "crc32": "7896c39b",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "94ba6517891822e61499ddf2eceb5ccb6e08d7f78fa5aac2aa518923969fab0d"
+        }
+      },
+      "service_artifact_id": 16729160932,
+      "sha256": "75ba07fb757abdea57942d1f57c8aeac5dc8f784a84549b39f39b244b66eb0cc"
+    },
+    "desktop-linux-receipts": {
+      "bytes": 4084,
+      "matches_service_size_and_digest": true,
+      "members": {
+        "abi.json": {
+          "bytes": 7476,
+          "crc32": "31f5f496",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "7624658572f6c32ff6b911cb4b84a49340aad20504d2b0f456038c9cbdc91df9"
+        },
+        "applications/report.json": {
+          "bytes": 5558,
+          "crc32": "0c13a779",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "f416b984852feee27182d0fa040429b3113a04ed9688ba1dc0cc58d7e90d01cf"
+        },
+        "driver/report.json": {
+          "bytes": 4131,
+          "crc32": "9d9b51f1",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "44241eb7db8d4f223f15f03941ac8b9d4ab63b083c8104e5bb9165a49597b3b5"
+        },
+        "source.txt": {
+          "bytes": 41,
+          "crc32": "81628c3d",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "e8f0585691075b51e382d80dac6b17b55118dd219d5e0eeabe529bffc7b001fc"
+        }
+      },
+      "service_artifact_id": 16729085279,
+      "sha256": "2cffe4a17db7d735c62a9b82129afc31d7aaa1b461488323bc2e76b1b3bb8fdb"
+    },
+    "desktop-macos-x86_64-receipts": {
+      "bytes": 7276,
+      "matches_service_size_and_digest": true,
+      "members": {
+        "abi.json": {
+          "bytes": 7229,
+          "crc32": "44343c4e",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "ac568cdeb513a62231c274976f6e15dee2c5fe22793de28f275efc2322af45ba"
+        },
+        "driver/report.json": {
+          "bytes": 4122,
+          "crc32": "c68b8040",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "c8f7bd3fe66dfd7e10a566afe203a962174565d27f1cbebc4f4823d730ac8be8"
+        },
+        "native/manifest.json": {
+          "bytes": 1042,
+          "crc32": "cf6f769a",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "1a1cc43ee8df12ea46c910e3867293789434f758bcaa3039acbbc499c35462ed"
+        },
+        "native/report.json": {
+          "bytes": 5777,
+          "crc32": "2e1f8e0b",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "e11f4fca082bd905b9baf72210a6a52e3572cec39c95ec221ff05e4d51df85ef"
+        },
+        "source.txt": {
+          "bytes": 41,
+          "crc32": "81628c3d",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "e8f0585691075b51e382d80dac6b17b55118dd219d5e0eeabe529bffc7b001fc"
+        },
+        "transferred/manifest.json": {
+          "bytes": 1042,
+          "crc32": "75e63237",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "0a15cc599b5f134e61d15cc05f0206cc23eb4907f186b707b132af043bb6af9a"
+        },
+        "transferred/report.json": {
+          "bytes": 5777,
+          "crc32": "5450c63f",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "64b557f9195635bbef404260a703f17cb1fd206ded81e3288bb3fb611a825e5a"
+        }
+      },
+      "service_artifact_id": 16729150266,
+      "sha256": "33797faf2379c87669dddd6a67563c3f8bba9c9520ef588f102294c4aacac9f4"
+    },
+    "desktop-windows-arm64-receipts": {
+      "bytes": 9639,
+      "matches_service_size_and_digest": true,
+      "members": {
+        "abi.json": {
+          "bytes": 45754,
+          "crc32": "61ca1d20",
+          "crlf_pairs": 224,
+          "matches_extracted_bytes": true,
+          "sha256": "150fd4945896daddb7419d7e82a8f071398d1343d66ea4741fb2650bc1e291fb"
+        },
+        "driver/report.json": {
+          "bytes": 4869,
+          "crc32": "ef67c5cf",
+          "crlf_pairs": 129,
+          "matches_extracted_bytes": true,
+          "sha256": "5d4c1e5072d6052a4a31d04df046af605afab0fea775df87b2d820e8e95cd036"
+        },
+        "native/manifest.json": {
+          "bytes": 1067,
+          "crc32": "3d020f45",
+          "crlf_pairs": 25,
+          "matches_extracted_bytes": true,
+          "sha256": "779a1c8521ea5dcfaf129e8ce67c20cea33ce23d69f4ae5055e72763ef83aa5f"
+        },
+        "native/report.json": {
+          "bytes": 5861,
+          "crc32": "bd516fc1",
+          "crlf_pairs": 127,
+          "matches_extracted_bytes": true,
+          "sha256": "19e66ecc45ec333c4dd3979ad4ee0f7849e46f7983d5daa667587938abca971e"
+        },
+        "source.txt": {
+          "bytes": 41,
+          "crc32": "81628c3d",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "e8f0585691075b51e382d80dac6b17b55118dd219d5e0eeabe529bffc7b001fc"
+        },
+        "transferred/manifest.json": {
+          "bytes": 1042,
+          "crc32": "75e63237",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "0a15cc599b5f134e61d15cc05f0206cc23eb4907f186b707b132af043bb6af9a"
+        },
+        "transferred/report.json": {
+          "bytes": 5861,
+          "crc32": "c648158b",
+          "crlf_pairs": 127,
+          "matches_extracted_bytes": true,
+          "sha256": "03a18d670b595f61614c98155a757f45f82fc71a21aa624979d0cacab2cd3206"
+        }
+      },
+      "service_artifact_id": 16728263262,
+      "sha256": "a3686f279323bba47ea7effed640220dcd60311906661fbb91b780716f08b3a9"
+    },
+    "desktop-windows-x64-receipts": {
+      "bytes": 9683,
+      "matches_service_size_and_digest": true,
+      "members": {
+        "abi.json": {
+          "bytes": 45875,
+          "crc32": "aa24fe2e",
+          "crlf_pairs": 226,
+          "matches_extracted_bytes": true,
+          "sha256": "b2b8697a27be0d5bab94ca690170e59be3d05b77a37f83d991d52e1fc2e0f86a"
+        },
+        "driver/report.json": {
+          "bytes": 4877,
+          "crc32": "7fcb3676",
+          "crlf_pairs": 129,
+          "matches_extracted_bytes": true,
+          "sha256": "569c9ee9612d6022ab38bdc05de664d7d3b913cc63f93880509ed1f87c98d1c2"
+        },
+        "native/manifest.json": {
+          "bytes": 1067,
+          "crc32": "2d586505",
+          "crlf_pairs": 25,
+          "matches_extracted_bytes": true,
+          "sha256": "1cec320b37023dc34ef065b6149497824ecb7c2a4063808faf316514cc536fe6"
+        },
+        "native/report.json": {
+          "bytes": 5859,
+          "crc32": "33066616",
+          "crlf_pairs": 127,
+          "matches_extracted_bytes": true,
+          "sha256": "dc23c4bfdc1251e8473a9bbf4fd3bf36c039605f7bf3cc3a0828437e6bce49ab"
+        },
+        "source.txt": {
+          "bytes": 41,
+          "crc32": "81628c3d",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "e8f0585691075b51e382d80dac6b17b55118dd219d5e0eeabe529bffc7b001fc"
+        },
+        "transferred/manifest.json": {
+          "bytes": 1042,
+          "crc32": "75e63237",
+          "crlf_pairs": 0,
+          "matches_extracted_bytes": true,
+          "sha256": "0a15cc599b5f134e61d15cc05f0206cc23eb4907f186b707b132af043bb6af9a"
+        },
+        "transferred/report.json": {
+          "bytes": 5859,
+          "crc32": "e3cf3997",
+          "crlf_pairs": 127,
+          "matches_extracted_bytes": true,
+          "sha256": "b134cf0afc88f77bd9d6bd4b7a56655874a204adf512c9d8ace6fa19d80f7a0b"
+        }
+      },
+      "service_artifact_id": 16728362731,
+      "sha256": "f848f5734eb936995a58645ad115b6fd83a565a5f1f45a215b91911ae590575b"
+    }
+  },
+  "expected_source_sha": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+  "missing_platforms": [
+    "macos-arm64"
+  ],
+  "platforms": {
+    "linux-arm64": {
+      "abi_inspections": 9,
+      "applications": {
+        "native": {
+          "cases": [
+            "hello",
+            "runtime-error",
+            "squares",
+            "parcel-balanced",
+            "parcel-live-crlf",
+            "parcel-uneven",
+            "parcel-invalid",
+            "parcel-control-z",
+            "parcel-eof"
+          ],
+          "compiler_sha256": "ee646243677cb68ecdcb4cf5a1d3696e5b23e4f7cf4eed6923f023eb0f7c7527",
+          "manifest_sha256": "060c840c4880390b427b29ac3bf158ff28e16dfb630cf96558e9302544491388",
+          "observations": 9,
+          "recorded_binary_hashes_match_abi": true,
+          "svg_segments": 7
+        },
+        "transferred": {
+          "cases": [
+            "hello",
+            "runtime-error",
+            "squares",
+            "parcel-balanced",
+            "parcel-live-crlf",
+            "parcel-uneven",
+            "parcel-invalid",
+            "parcel-control-z",
+            "parcel-eof"
+          ],
+          "compiler_sha256": "5c9d4a8328e3dd15b1eeb8f2ffcd99700e4134e0f349a5746344254283d6eba3",
+          "manifest_sha256": "0a15cc599b5f134e61d15cc05f0206cc23eb4907f186b707b132af043bb6af9a",
+          "observations": 9,
+          "recorded_binary_hashes_match_abi": true,
+          "svg_segments": 7
+        }
+      },
+      "driver": {
+        "cases": [
+          "compile",
+          "positioned-error",
+          "same-file",
+          "hard-link",
+          "symbolic-link",
+          "failed-write",
+          "successful-replacement"
+        ],
+        "compiler_sha256": "ee646243677cb68ecdcb4cf5a1d3696e5b23e4f7cf4eed6923f023eb0f7c7527",
+        "count": 7,
+        "protected_files_preserved": true,
+        "temporary_output_files": 0
+      },
+      "machine": "aarch64",
+      "native_compiler_sha256": "ee646243677cb68ecdcb4cf5a1d3696e5b23e4f7cf4eed6923f023eb0f7c7527",
+      "regenerated_c_matches": 4,
+      "source_sha": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+      "system": "Linux"
+    },
+    "linux-x86_64": {
+      "abi_inspections": 5,
+      "applications": {
+        "applications": {
+          "cases": [
+            "hello",
+            "runtime-error",
+            "squares",
+            "parcel-balanced",
+            "parcel-live-crlf",
+            "parcel-uneven",
+            "parcel-invalid",
+            "parcel-control-z",
+            "parcel-eof"
+          ],
+          "compiler_sha256": "5c9d4a8328e3dd15b1eeb8f2ffcd99700e4134e0f349a5746344254283d6eba3",
+          "manifest_sha256": "0a15cc599b5f134e61d15cc05f0206cc23eb4907f186b707b132af043bb6af9a",
+          "observations": 9,
+          "recorded_binary_hashes_match_abi": true,
+          "svg_segments": 7
+        }
+      },
+      "driver": {
+        "cases": [
+          "compile",
+          "positioned-error",
+          "same-file",
+          "hard-link",
+          "symbolic-link",
+          "failed-write",
+          "successful-replacement"
+        ],
+        "compiler_sha256": "5c9d4a8328e3dd15b1eeb8f2ffcd99700e4134e0f349a5746344254283d6eba3",
+        "count": 7,
+        "protected_files_preserved": true,
+        "temporary_output_files": 0
+      },
+      "machine": "x86_64",
+      "native_compiler_sha256": "5c9d4a8328e3dd15b1eeb8f2ffcd99700e4134e0f349a5746344254283d6eba3",
+      "regenerated_c_matches": 0,
+      "source_sha": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+      "system": "Linux"
+    },
+    "macos-x86_64": {
+      "abi_inspections": 9,
+      "applications": {
+        "native": {
+          "cases": [
+            "hello",
+            "runtime-error",
+            "squares",
+            "parcel-balanced",
+            "parcel-live-crlf",
+            "parcel-uneven",
+            "parcel-invalid",
+            "parcel-control-z",
+            "parcel-eof"
+          ],
+          "compiler_sha256": "dc13d7498fd9248f1026bff503b42804562f0e7bf5d211f3071b4549d939c1fa",
+          "manifest_sha256": "1a1cc43ee8df12ea46c910e3867293789434f758bcaa3039acbbc499c35462ed",
+          "observations": 9,
+          "recorded_binary_hashes_match_abi": true,
+          "svg_segments": 7
+        },
+        "transferred": {
+          "cases": [
+            "hello",
+            "runtime-error",
+            "squares",
+            "parcel-balanced",
+            "parcel-live-crlf",
+            "parcel-uneven",
+            "parcel-invalid",
+            "parcel-control-z",
+            "parcel-eof"
+          ],
+          "compiler_sha256": "5c9d4a8328e3dd15b1eeb8f2ffcd99700e4134e0f349a5746344254283d6eba3",
+          "manifest_sha256": "0a15cc599b5f134e61d15cc05f0206cc23eb4907f186b707b132af043bb6af9a",
+          "observations": 9,
+          "recorded_binary_hashes_match_abi": true,
+          "svg_segments": 7
+        }
+      },
+      "driver": {
+        "cases": [
+          "compile",
+          "positioned-error",
+          "same-file",
+          "hard-link",
+          "symbolic-link",
+          "failed-write",
+          "successful-replacement"
+        ],
+        "compiler_sha256": "dc13d7498fd9248f1026bff503b42804562f0e7bf5d211f3071b4549d939c1fa",
+        "count": 7,
+        "protected_files_preserved": true,
+        "temporary_output_files": 0
+      },
+      "machine": "x86_64",
+      "native_compiler_sha256": "dc13d7498fd9248f1026bff503b42804562f0e7bf5d211f3071b4549d939c1fa",
+      "regenerated_c_matches": 4,
+      "source_sha": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+      "system": "Darwin"
+    },
+    "windows-arm64": {
+      "abi_inspections": 9,
+      "applications": {
+        "native": {
+          "cases": [
+            "hello",
+            "runtime-error",
+            "squares",
+            "parcel-balanced",
+            "parcel-live-crlf",
+            "parcel-uneven",
+            "parcel-invalid",
+            "parcel-control-z",
+            "parcel-eof"
+          ],
+          "compiler_sha256": "e601d4405b66ad413073dbecb2cde72684c7184aae6fff19e6cf53f4afc69a2d",
+          "manifest_sha256": "779a1c8521ea5dcfaf129e8ce67c20cea33ce23d69f4ae5055e72763ef83aa5f",
+          "observations": 9,
+          "recorded_binary_hashes_match_abi": true,
+          "svg_segments": 7
+        },
+        "transferred": {
+          "cases": [
+            "hello",
+            "runtime-error",
+            "squares",
+            "parcel-balanced",
+            "parcel-live-crlf",
+            "parcel-uneven",
+            "parcel-invalid",
+            "parcel-control-z",
+            "parcel-eof"
+          ],
+          "compiler_sha256": "5c9d4a8328e3dd15b1eeb8f2ffcd99700e4134e0f349a5746344254283d6eba3",
+          "manifest_sha256": "0a15cc599b5f134e61d15cc05f0206cc23eb4907f186b707b132af043bb6af9a",
+          "observations": 9,
+          "recorded_binary_hashes_match_abi": true,
+          "svg_segments": 7
+        }
+      },
+      "driver": {
+        "cases": [
+          "compile",
+          "positioned-error",
+          "same-file",
+          "hard-link",
+          "symbolic-link",
+          "case-only-alias",
+          "locked-replacement",
+          "successful-replacement"
+        ],
+        "compiler_sha256": "e601d4405b66ad413073dbecb2cde72684c7184aae6fff19e6cf53f4afc69a2d",
+        "count": 8,
+        "protected_files_preserved": true,
+        "temporary_output_files": 0
+      },
+      "machine": "ARM64",
+      "native_compiler_sha256": "e601d4405b66ad413073dbecb2cde72684c7184aae6fff19e6cf53f4afc69a2d",
+      "regenerated_c_matches": 4,
+      "source_sha": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+      "system": "Windows"
+    },
+    "windows-x64": {
+      "abi_inspections": 9,
+      "applications": {
+        "native": {
+          "cases": [
+            "hello",
+            "runtime-error",
+            "squares",
+            "parcel-balanced",
+            "parcel-live-crlf",
+            "parcel-uneven",
+            "parcel-invalid",
+            "parcel-control-z",
+            "parcel-eof"
+          ],
+          "compiler_sha256": "c292b4b43c07e396eb7dd376b5592533c4b70a6c3d2987885dc6cbe09c27d2a8",
+          "manifest_sha256": "1cec320b37023dc34ef065b6149497824ecb7c2a4063808faf316514cc536fe6",
+          "observations": 9,
+          "recorded_binary_hashes_match_abi": true,
+          "svg_segments": 7
+        },
+        "transferred": {
+          "cases": [
+            "hello",
+            "runtime-error",
+            "squares",
+            "parcel-balanced",
+            "parcel-live-crlf",
+            "parcel-uneven",
+            "parcel-invalid",
+            "parcel-control-z",
+            "parcel-eof"
+          ],
+          "compiler_sha256": "5c9d4a8328e3dd15b1eeb8f2ffcd99700e4134e0f349a5746344254283d6eba3",
+          "manifest_sha256": "0a15cc599b5f134e61d15cc05f0206cc23eb4907f186b707b132af043bb6af9a",
+          "observations": 9,
+          "recorded_binary_hashes_match_abi": true,
+          "svg_segments": 7
+        }
+      },
+      "driver": {
+        "cases": [
+          "compile",
+          "positioned-error",
+          "same-file",
+          "hard-link",
+          "symbolic-link",
+          "case-only-alias",
+          "locked-replacement",
+          "successful-replacement"
+        ],
+        "compiler_sha256": "c292b4b43c07e396eb7dd376b5592533c4b70a6c3d2987885dc6cbe09c27d2a8",
+        "count": 8,
+        "protected_files_preserved": true,
+        "temporary_output_files": 0
+      },
+      "machine": "AMD64",
+      "native_compiler_sha256": "c292b4b43c07e396eb7dd376b5592533c4b70a6c3d2987885dc6cbe09c27d2a8",
+      "regenerated_c_matches": 4,
+      "source_sha": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+      "system": "Windows"
+    }
+  },
+  "reference_manifest_sha256": "0a15cc599b5f134e61d15cc05f0206cc23eb4907f186b707b132af043bb6af9a",
+  "reference_programs": {
+    "hello": {
+      "c_sha256": "d7da73c7703ea8e409d643900a858726d49b422ae806e7dffceea62652d866b3",
+      "source": "hello.lgo",
+      "source_sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883"
+    },
+    "parcel": {
+      "c_sha256": "2220c3bec5106358c999f69c1027dd5c9baa683aa25433fff922d42c4ec1beac",
+      "source": "parcel.lgo",
+      "source_sha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f"
+    },
+    "runtime-error": {
+      "c_sha256": "1cfcefc2a702dc4a513d21e838f023757bb605198b2b0a8d2053c9c8033b9bd8",
+      "source": "runtime-error.lgo",
+      "source_sha256": "8aebe0eb74a8724fd00a7dedc0910bbfc9a85c4fa66ea7e1799ff828959fb80c"
+    },
+    "squares": {
+      "c_sha256": "c8113fa680d1dcc6f2fe86d4dbc1ed293b059a389848816ced7cc780434aa6be",
+      "source": "squares.lgo",
+      "source_sha256": "f10fc526123f9685200dcba8ad129d8d14104a8379970e19aa10e5a0d5f57be5"
+    }
+  },
+  "repository_fixture_inputs": {
+    "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip": {
+      "bytes": 44009,
+      "sha256": "00b2899c94de48cd295b294b287e5a8d55510a7fe7ba0bbd2d1608a5011fe130"
+    },
+    "examples/compiler/squares.lgo": {
+      "bytes": 292,
+      "sha256": "f10fc526123f9685200dcba8ad129d8d14104a8379970e19aa10e5a0d5f57be5"
+    },
+    "examples/compiler/svg_host.c": {
+      "bytes": 6070,
+      "sha256": "aa61de80916b3f36cbcb65df217e289d1a4a46392492a3f440353b54c85c8554"
+    },
+    "tests/fixtures/compiler/parcel-transcripts.json": {
+      "bytes": 1134,
+      "sha256": "80121b5afc3d28088638e4fed6c27ba6aa9e7a17f1561f5f425ce3e8169d9d14"
+    },
+    "tests/fixtures/compiler/squares-trace.json": {
+      "bytes": 219,
+      "sha256": "f386114bf6ed35b3d5e9e6e3a6bacd171a7c276df21e6c1c138eda16c8fa2fcd"
+    }
+  },
+  "scope": "Original ZIP/extraction bytes, source and manifest identities, recorded outcomes and ABI evidence; application binaries are not retained in these ZIPs.",
+  "service_artifact_comparison": "passed",
+  "six_platform_complete": false,
+  "totals": {
+    "abi_inspections": 41,
+    "application_observations": 81,
+    "driver_cases": 37,
+    "original_zip_archives": 6,
+    "platforms": 5,
+    "reference_c_files": 4,
+    "regenerated_c_matches": 16,
+    "verified_extracted_files": 37
+  },
+  "verified_available_receipts": true
+}

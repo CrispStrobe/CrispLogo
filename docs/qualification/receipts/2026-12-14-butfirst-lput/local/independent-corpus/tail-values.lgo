@@ -1,0 +1,217 @@
+to tail.kept :value
+  output (bF :value)
+end
+make "original "A
+make "held tail.kept :original
+repeat 24 [make "garbage list "unused repcount]
+print :held
+print :original
+make "original "007
+make "held tail.kept :original
+repeat 24 [make "garbage list "unused repcount]
+print :held
+print :original
+make "original "-0
+make "held tail.kept :original
+repeat 24 [make "garbage list "unused repcount]
+print :held
+print :original
+make "original "1n2147483648
+make "held tail.kept :original
+repeat 24 [make "garbage list "unused repcount]
+print :held
+print :original
+make "original first [007]
+make "held tail.kept :original
+repeat 24 [make "garbage list "unused repcount]
+print :held
+print :original
+make "original first reverse [123]
+make "held tail.kept :original
+repeat 24 [make "garbage list "unused repcount]
+print :held
+print :original
+make "original "BLUE
+make "held tail.kept :original
+repeat 24 [make "garbage list "unused repcount]
+print :held
+print :original
+make "original "true
+make "held tail.kept :original
+repeat 24 [make "garbage list "unused repcount]
+print :held
+print :original
+make "original "1e-3
+make "held tail.kept :original
+repeat 24 [make "garbage list "unused repcount]
+print :held
+print :original
+make "original "Case.Mix
+make "held tail.kept :original
+repeat 24 [make "garbage list "unused repcount]
+print :held
+print :original
+make "original 007
+make "held tail.kept :original
+repeat 24 [make "garbage list "unused repcount]
+print :held
+print :original
+make "original -42
+make "held tail.kept :original
+repeat 24 [make "garbage list "unused repcount]
+print :held
+print :original
+make "original -0
+make "held tail.kept :original
+repeat 24 [make "garbage list "unused repcount]
+print :held
+print :original
+make "original quotient 1 4
+make "held tail.kept :original
+repeat 24 [make "garbage list "unused repcount]
+print :held
+print :original
+make "original [[]]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [07 [[]]]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [007 Zebra]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [[]]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [[]]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [[]]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [[]]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [[] [] []]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [[]]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [true]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [[]]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [a true]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [false]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [[]]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [true a]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [Blue [Zebra]]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [07 false Blue]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [a 007]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [Zebra]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [[07 []] -0]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [false false]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [[a []] a false]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [a Blue]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original
+make "original [[true [1n3 [false]] 1n3] a a]
+make "held tail.kept sentence :original []
+repeat 24 [make "garbage list [unused] repcount]
+print :held
+print :original
+print bf fput [new [head]] :original

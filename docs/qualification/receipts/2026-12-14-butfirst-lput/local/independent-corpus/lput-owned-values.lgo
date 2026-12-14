@@ -1,0 +1,399 @@
+to append.kept :value :original
+  output (LpUt :value :original)
+end
+make "value "
+make "original sentence [Blue Blue] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value "007
+make "original sentence [[2 false Blue]] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value 007
+make "original sentence [] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value -0
+make "original sentence [[] 2 false] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value -13.25
+make "original sentence [] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value quotient 1 8
+make "original sentence [-0 -0] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value []
+make "original sentence [-0 07 2] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value [007 [Blue []] 1n3]
+make "original sentence [] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value fput "007 (list [] [x])
+make "original sentence [false [Blue Zebra] false] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value (word "00 "7)
+make "original sentence [[07 Zebra [007 Blue]]] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value (list "007 [Blue])
+make "original sentence [007] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value "
+make "original sentence [[] [Blue [07] [a true 1n3]] [[false]]] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value "007
+make "original sentence [] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value 007
+make "original sentence [] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value -0
+make "original sentence [] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value -13.25
+make "original sentence [[a] Zebra [007 -0]] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value quotient 1 8
+make "original sentence [[true Zebra]] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value []
+make "original sentence [[1n3 [Blue]] false a] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value [007 [Blue []] 1n3]
+make "original sentence [1n3] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value fput "007 (list [] [x])
+make "original sentence [[[true [007 Blue] false] -0] 2] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value (word "00 "7)
+make "original sentence [] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value (list "007 [Blue])
+make "original sentence [[Blue] [] true] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value "
+make "original sentence [true 2 [Zebra true]] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value "007
+make "original sentence [] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value 007
+make "original sentence [true -0] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value -0
+make "original sentence [[] 07] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value -13.25
+make "original sentence [] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value quotient 1 8
+make "original sentence [07 1n3] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value []
+make "original sentence [] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value [007 [Blue []] 1n3]
+make "original sentence [2] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value fput "007 (list [] [x])
+make "original sentence [] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value (word "00 "7)
+make "original sentence [a 007] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value (list "007 [Blue])
+make "original sentence [Blue] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value "
+make "original sentence [[]] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value "007
+make "original sentence [true] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value 007
+make "original sentence [[]] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value -0
+make "original sentence [1n3 [007]] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value -13.25
+make "original sentence [Blue] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value quotient 1 8
+make "original sentence [1n3] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value []
+make "original sentence [] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value [007 [Blue []] 1n3]
+make "original sentence [-0 [[]]] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value fput "007 (list [] [x])
+make "original sentence [Blue true] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value (word "00 "7)
+make "original sentence [] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held
+make "value (list "007 [Blue])
+make "original sentence [] []
+make "held append.kept :value :original
+print :held
+print :original
+make "value list [replacement] [discard]
+make "original sentence [changed] []
+repeat 24 [make "garbage list [noise] word "x repcount]
+print :held

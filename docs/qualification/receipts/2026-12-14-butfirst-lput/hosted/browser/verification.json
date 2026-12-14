@@ -1,0 +1,559 @@
+{
+  "source": {
+    "revision": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+    "tree": "199c2a2388a3da6d4faafec7f3b9875bc63dd3af",
+    "dirty": false,
+    "matching_local_source_tree_present": true,
+    "remote_commit_tree_lookup": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/commits/776033a4dc3819e582b6a195d8eb2c4d3ed1b055"
+  },
+  "passed": true,
+  "github_artifact": {
+    "id": 16728534696,
+    "size_in_bytes": 516531,
+    "service_digest": "sha256:4a624fcf948b6f77ceddbd408cda2e37cf29d7d6a6652c0e95cf86840de9e194",
+    "service_digest_matches_original_zip": true,
+    "workflow_run": {
+      "id": 49239292759,
+      "repository_id": 1482526593,
+      "head_repository_id": 1482526593,
+      "head_branch": "work/startup-tail-page-list-20261214",
+      "head_sha": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055"
+    }
+  },
+  "original_zip": {
+    "bytes": 516531,
+    "sha256": "4a624fcf948b6f77ceddbd408cda2e37cf29d7d6a6652c0e95cf86840de9e194",
+    "members": {
+      "dist/pico-logo-browser.tar.gz": {
+        "bytes": 178453,
+        "sha256": "4a7a44be18618c85657602a41a2dfc841df08e10bf5eb08eb3db8ac7f226d3c7"
+      },
+      "dist/logoc-browser.tar.gz": {
+        "bytes": 236674,
+        "sha256": "19fab05c49edfc9691c51568f8c4a8c3ff4e881f1fdaa8ba365fea86311be096"
+      },
+      "dist/browser-evidence/browser.json": {
+        "bytes": 171641,
+        "sha256": "44ecec02d6f957c73c1c9b8fd5cb61907de6e1c6933c9214f561822b6fb541d6"
+      },
+      "dist/browser-evidence/browser.png": {
+        "bytes": 55803,
+        "sha256": "44d5439c1fd3d6b1746bbda968a5a8e8a41e420219b407b773201ca6f46d4588"
+      },
+      "dist/browser-evidence/compiled-chromium.json": {
+        "bytes": 10679,
+        "sha256": "d193ffb35923bb5e0ad4b0a5d4e291faaff17bcdc187d3c5e2dafe4b7039a7cb"
+      },
+      "dist/browser-evidence/compiled-firefox.json": {
+        "bytes": 10670,
+        "sha256": "cde4f5f82fcc2227f92b8c10580594d1f274376f087825a9a95c6e2767c42add"
+      },
+      "dist/browser-evidence/compiled-webkit.json": {
+        "bytes": 10668,
+        "sha256": "748438be9e7f231400461a4241c40cbd8456a6520e4cb4d85e4458d7bfd9e67f"
+      },
+      "dist/browser-evidence/compiler-chromium.json": {
+        "bytes": 4254,
+        "sha256": "ec2c0f759cf5b7a08490cd7a41f6fc00f9ae6ddb22445d98a40df08dc33dfeaa"
+      },
+      "dist/browser-evidence/compiler-firefox.json": {
+        "bytes": 4245,
+        "sha256": "ce8bd0498307ecc4c85e7715906068c385557dcbd51ca9495fa2ca86e7d1bd54"
+      },
+      "dist/browser-evidence/compiler-webkit.json": {
+        "bytes": 4243,
+        "sha256": "4166f08f4b52a3c9a336ba8361eb9886a6c4a78128d846afb469a95f644cafdd"
+      },
+      "dist/browser-evidence/javascript-chromium.json": {
+        "bytes": 34140,
+        "sha256": "7194bd2f05a252e311787f63fd5a8ad02396906cf0acfdac077848804e6eb1f1"
+      },
+      "dist/browser-evidence/javascript-firefox.json": {
+        "bytes": 34131,
+        "sha256": "edaef40f7ae99bb5daf09e07076f310dea182b4eb453de30878bbc534719b4f3"
+      },
+      "dist/browser-evidence/javascript-webkit.json": {
+        "bytes": 34129,
+        "sha256": "7d4eaca2fcfbf2e79d9763ea0b75be6c019834ad2087da572bcf62963898d42a"
+      },
+      "web/runtime/build.json": {
+        "bytes": 18257,
+        "sha256": "25bc24062d039f080e1af81e47549ba319c24b9c8e53c8120cf5cf0729f62f0c"
+      }
+    },
+    "all_extracted_members_identical": true
+  },
+  "compiler_package": {
+    "bytes": 236674,
+    "sha256": "19fab05c49edfc9691c51568f8c4a8c3ff4e881f1fdaa8ba365fea86311be096",
+    "members": 16,
+    "manifest_payload_inventory_exact": true,
+    "build": {
+      "emccVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 4.0.23 (7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed)",
+      "linkFlags": [
+        "-sMODULARIZE=1",
+        "-sEXPORT_ES6=1",
+        "-sEXPORT_NAME=createLogoc",
+        "-sENVIRONMENT=web,worker,node",
+        "-sDYNAMIC_EXECUTION=0",
+        "-sALLOW_MEMORY_GROWTH=0",
+        "-sINITIAL_MEMORY=33554432",
+        "-sSTACK_SIZE=1048576",
+        "-sEXPORTED_RUNTIME_METHODS=callMain,FS"
+      ],
+      "outputs": {
+        "logoc.mjs": {
+          "sha256": "e21f2191b14a9e5dc4ca41407c1f74de5eeeb316b6b33098201a5f20a36e7382",
+          "size": 62172
+        },
+        "logoc.wasm": {
+          "sha256": "e96f81a4a4915a600789d68e68fb72a5238c045cead9461520b4d46c7b19a663",
+          "size": 531643
+        }
+      },
+      "profiles": [
+        "c89",
+        "c99",
+        "js"
+      ],
+      "schema": "logoc-wasm-build-v1",
+      "source": {
+        "dirty": false,
+        "repository": "https://github.com/CrispStrobe/CrispLogo",
+        "revision": "776033a4dc3819e582b6a195d8eb2c4d3ed1b055",
+        "tree": "199c2a2388a3da6d4faafec7f3b9875bc63dd3af"
+      }
+    },
+    "package_verifier_exit": 0
+  },
+  "interpreter_runtime_inventory": {
+    "source_inputs_matched": 111,
+    "outputs_matched": 2,
+    "package_members": 23
+  },
+  "compiler_reports": {
+    "engines": {
+      "chromium": "151.0.7922.34",
+      "firefox": "153.0",
+      "webkit": "26.5"
+    },
+    "hashes_per_engine": 37,
+    "hashes": {
+      "c89Sha256": "0704a8658fea57de4c234287f9cac71cb8446825b1183fef0525010cdeebc5ff",
+      "c99Sha256": "182d51e10166f79dccc6c8bf636be1ec2b51876ad96e485c1060bc50dee16281",
+      "pfsParentC99Sha256": "c2b6d72a615cebf2f19df2d5231209b17957f41a911409a748f6e22e1e0bd9f9",
+      "pfsExtC99Sha256": "7a214a25b79f6fbe7c7353a6a69dc1fcc244ebc75c6c44cf31769f08f2abf473",
+      "pfsMimeC99Sha256": "5c596aa8fc56e16ac72a112de879dd0c623a019fd7721ce3fb08cb2dc5865a00",
+      "barWordC99Sha256": "8634182cd2289ff996076be956dc1896aa36438573bd6012ffa053b68cc2df57",
+      "pfsPageC99Sha256": "4185d4316d4d75c2dc55d8f3f690edb13714da7c001b1121c3a96285ee7080f0",
+      "pfsHeadC99Sha256": "b147c87d0bdaa38ed87306c49bce361bc55483bee75585f0a1d5ba65967db1a2",
+      "listLputC99Sha256": "320fcd9b60b01c45e8c1cc21045a5c16a3318ceb0e0ddeceb34ecab44daba46b",
+      "pageLiteralBoundaryC99Sha256": "6deaf8576cfff4075ff7888e545ae9a6f5e4eef4db4219d5b4f0e05659e8e730",
+      "wordMemberC99Sha256": "70229a7eaf078450ac4c6f32a2cf1f9cf4086fb4f20df5263122c5198f614082",
+      "starsC99Sha256": "4e5c5e4b757aefff266ab7cbdd6e9a18001b0f2f7ded7c773fadcd8f4db473ba",
+      "starsJsSha256": "a2abf80d2b070bd550b6657e1b965e2c6beff1d56599d93350a2809f58647c7c",
+      "wrapJsSha256": "8af087d30be13d9bd1cff3abb66dc4e57eeb837992e7768e1da9d39dc80536a1",
+      "jsSha256": "7d00118ca2b007c6a6cb451aeea6b4fafd6b6faafe123497c845f7803f93c0fa",
+      "squaresJsSha256": "92fc2d3cd5403a0258674387c310b969367b57e251b60acc8088f37d91daa37e",
+      "startupC99Sha256": "a02b94b8280bac79dc1ed32dded9313394380ef93710543d4be019e9f9067414",
+      "startupJsSha256": "f0b06a68fbbb73df9fa98e0844c19785d23f82c4bab5171fb6177c69eb4665ad",
+      "computedListsJsSha256": "232c396faabaff1473a64384a708cb640d94d23822a72028cdfbbf4a8d10d385",
+      "parcelJsSha256": "d120866ffef910b689a9a33e98b676a0834368f13e06b53984742c117f86305b",
+      "fullscreenJsSha256": "cad1082cbff010b6816b1028dfd36a80a0138fa1c5b7c94b88c1b489a8e8a6be",
+      "windowJsSha256": "7bd87834e80f217ae3dc7cc068d56835f4a7ad972c9a9d737fd58903b071f0ab",
+      "paletteJsSha256": "6be0ba0802b3c65ab7f36fba9cb64beea70fee8f3a12b8af34a5fffc3117de74",
+      "setposJsSha256": "62df10b4ee36895110f61518cc0dc08d814007025f027075caa992dd0946f060",
+      "randomJsSha256": "cf68d42ad5cbe23db3257c18f766ecb9134485aff4d64b68822fc49280998be2",
+      "sinJsSha256": "f31226e3274b9bea26343657947bc0e858392a903177620a5d30f2888b2a0f74",
+      "remainderJsSha256": "c250551d00316e9a756ba92846d7acbb9442f89f287793a1c3a8eb2a4fd3680f",
+      "whileJsSha256": "c42f1d29c743c80eed5d73adf67a695a50d7b30ed9bddf49ede27065af9603a4",
+      "beforeJsSha256": "31bbc3d30652f04c26a0ddfc503689c2e1882f8cb6ed775ceaf3c75c91895fe0",
+      "firstJsSha256": "f02b5e5f97566c6302a9472e30ed188c6473e4886fcbaaf1627648de76b1cfde",
+      "reverseJsSha256": "ea9dd740f3e99c8ab67f8d9797eb7aa9bc095e0b2483b913a18a93a60ad95524",
+      "fputJsSha256": "2883d126e258c1f2d6f6eda6e6e124a1539ac78c975209ce7a394afcdf6a9b38",
+      "butfirstJsSha256": "ba0bad2c346bffb70841a1ff0e08d45f9324d03b4c85b0c43a760c970a55dff1",
+      "sortJsSha256": "3eb29b003c59b9c194c17caa2d14cdf1980cb43ed93d5324b6e0dc20f047ce44",
+      "sinAnglesJsSha256": "6231d2be0bf54c4c650aecc7e2f3f3c356392e65d69c76ee949a15aed41e1853",
+      "intJsSha256": "86191ef59c7a099963c8ff2f5bb6d7cd6140593c16e9657fd22b5369503062f4",
+      "absJsSha256": "65f22c697310953d2a7507105f68ec93e6e4b0b746587b281fd4c95a67931f3a"
+    },
+    "refusals_per_engine": 6,
+    "exact_cross_engine_identity": true,
+    "authored_diagnostics": {
+      "page-overflow.lgo": "page-overflow.lgo:2:9: quoted bar word exceeds compiler literal capacity (\"|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx|)",
+      "page-arena.lgo": "page-arena.lgo:18:7: compiler quoted bar word storage exhausted (\"|zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz|)",
+      "page-compact.lgo": "page-compact.lgo:1:7: quoted bar word is outside the compact C89 profile",
+      "page-javascript.lgo": "page-javascript.lgo:1:7: quoted bar word is outside the JavaScript profile",
+      "lput-javascript.lgo": "lput-javascript.lgo:1:7: LpUt is outside the JavaScript profile",
+      "lput-compact.lgo": "lput-compact.lgo:1:7: LpUt is outside the compact C89 profile"
+    },
+    "wasm_policy_refusal": true
+  },
+  "javascript_reports": {
+    "engines": {
+      "chromium": "151.0.7922.34",
+      "firefox": "153.0",
+      "webkit": "26.5"
+    },
+    "local_chromium_reference": "docs/qualification/receipts/2026-12-14-butfirst-lput/local/javascript-chromium.json",
+    "local_reference_sha256": "e3f26406cd041b5b43a8b5471e926960350217e46c4801fd085075c98036c6a2",
+    "local_browser_version": "158.0.8127.0",
+    "exact_local_comparison_except": [
+      "butfirstCompiler",
+      "engine",
+      "firstCompiler",
+      "fputCompiler",
+      "reverseCompiler",
+      "version",
+      "wrapCompiler"
+    ],
+    "compiler_route": "wasm",
+    "fixture_transcript_lines": {
+      "startup-butfirst": 44,
+      "startup-sort": 25
+    },
+    "transcript_sha256": {
+      "startup-butfirst": "127c150914d703f1f39e0cf5eb09a8934eab123a8ad7bdb6c8d34a9961db2caf",
+      "startup-sort": "efbfdebb80ddb845189da84fe75aa731d4a8a9afa99e1b7c1054d2a73eeda40a",
+      "butfirst-bytes": "fc732ab705b991748f9f9524f985a800f5b4617c415f8d0797522ce39ecd7839"
+    },
+    "same_module_replays_per_case_per_engine": 2,
+    "byte_worker_and_replays_exact": true,
+    "new_authored_failures_per_engine": 3,
+    "complete_module_hashes_transcripts_drawings_diagnostics_and_lifecycle_match_local": true
+  },
+  "compiled_browser_reports": {
+    "engines": {
+      "chromium": "151.0.7922.34",
+      "firefox": "153.0",
+      "webkit": "26.5"
+    },
+    "module_count": 30,
+    "modules": {
+      "terminal-readword": {
+        "bytes": 24248,
+        "sha256": "32334712cefe40c86b74ab9639dabf6428a64a9f21275323edcfa34753b61616"
+      },
+      "archived-hello": {
+        "bytes": 12703,
+        "sha256": "97c094e9af920f9adc58782701d96ab8123686d83684a86dbfd56ac2bc680b08"
+      },
+      "literal-lists": {
+        "bytes": 16159,
+        "sha256": "7b93d31e798fb5a1271c5528af7afc51c5346098ac6b0b34e0ff5699ae25db82"
+      },
+      "computed-lists": {
+        "bytes": 57587,
+        "sha256": "72fcef5f09d907e38411d4c5ba58266a467d561e74501d34f78f5401431bf6de"
+      },
+      "word-member": {
+        "bytes": 49126,
+        "sha256": "b840febccf0edc6c309a73b1e7beb2cdaecc1540e948733872ede70b56cbb81a"
+      },
+      "pfs-parent": {
+        "bytes": 53648,
+        "sha256": "7944ad9a0be37a9cd8b866a3f98604eefeeeaf69d1883e000d49770f03d4ef1c"
+      },
+      "pfs-ext": {
+        "bytes": 41108,
+        "sha256": "96d74741814456136bacc1327884b883cd59b98eb8829a145c536806631ccf4f"
+      },
+      "pfs-mime": {
+        "bytes": 87518,
+        "sha256": "f9ff8a5029432f71bbfe8cdcb6e7d5f74d1e8801e0129a8e0503e1b6c41bfbc0"
+      },
+      "bar-word": {
+        "bytes": 47927,
+        "sha256": "36f613d6398845211926743712775d3fdb9dc3df11936ee4180b220603d011d2"
+      },
+      "pfs-page": {
+        "bytes": 46979,
+        "sha256": "c556e6850abfca901cbf51ff78eab91c3473021611875c4ac904d1c0229aa056"
+      },
+      "page-literal-boundary": {
+        "bytes": 64853,
+        "sha256": "cec5add65d9348d4c8977528472d6dc018a51983a21179e748c90e5ef4a44862"
+      },
+      "pfs-ext-depth": {
+        "bytes": 29906,
+        "sha256": "b3dc6b2939f5e0179bececb6f85e28649bc1cdc0e9be75ed784edd36e954bdeb"
+      },
+      "pfs-ext-cancel": {
+        "bytes": 46911,
+        "sha256": "50007210b901bd0d1ea99c305d5ed0642a7889409f262fed1f0db3ecb11da592"
+      },
+      "archived-parcel-prompts": {
+        "bytes": 42868,
+        "sha256": "1aec46f8c20cc581767a6414df5503ee706d07ca06512e2e205e2f0f3e5ce31b"
+      },
+      "semantics": {
+        "bytes": 38375,
+        "sha256": "ada6936d2fc7423dff9f5380162d1b22414f7399067298ce1f0ec571deada461"
+      },
+      "predicates": {
+        "bytes": 38334,
+        "sha256": "e3f6788d9710c1dade56e445d86983405857fae49f969f311bd936dae05da446"
+      },
+      "parcel-block": {
+        "bytes": 33376,
+        "sha256": "23b469b1512c3d0cba189d5fde68695b10b51a16246d17446963aa47454aa47d"
+      },
+      "item": {
+        "bytes": 38902,
+        "sha256": "79bc4545f1e41f579c88d5c4b8fe730702333b6ce7faf15781da920292e34a4e"
+      },
+      "boundary-n": {
+        "bytes": 32650,
+        "sha256": "234333a8750c506cea583318623f29564a976f7eeada915243df5872d261a033"
+      },
+      "boundary-item": {
+        "bytes": 32173,
+        "sha256": "8b42309dcd5d31f09fda8249c801436c29264d6368ea135e4a878cd2fd806783"
+      },
+      "block-runtime-error": {
+        "bytes": 31772,
+        "sha256": "45252f5955b0dc7afb453f08ad6033ed542e483b686e198db506d9e9c6d1095a"
+      },
+      "runtime-error": {
+        "bytes": 30791,
+        "sha256": "a07482d1117f4450c816b4adaa36bcd88d881e3ac439da1359fae479a1d262cf"
+      },
+      "cancel-restart": {
+        "bytes": 22981,
+        "sha256": "cf2c80fe68f553b7c333f6d22e735e5ac152293b857d4001c0278b45374651f3"
+      },
+      "archived-square": {
+        "bytes": 51031,
+        "sha256": "7be2d02a00ac1690603f7f23f942ec1530e64a8b90b8dad49adb9ce2c10489f5"
+      },
+      "wrap-viewport": {
+        "bytes": 47097,
+        "sha256": "a3ae2cab986877c2645acaa833950fcc13bc8751d93eda82bc4c98f495b2aab1"
+      },
+      "turtle-reset": {
+        "bytes": 48745,
+        "sha256": "8ae19648c4391fe0ab6c6f65b51ed6c9493bf0f619c09d709bca68c671af66fe"
+      },
+      "turtle-svg": {
+        "bytes": 52377,
+        "sha256": "2447e6ea4da08534d5fdb758601b36b21119c9ebe3059b9ec7b5f27d3d83e647"
+      },
+      "archived-stars": {
+        "bytes": 60342,
+        "sha256": "5d10db323a4c0de2be24c6bb3457fe8d8cfd6c42e41cc0c181afd770d32afe0c"
+      },
+      "archived-parcel": {
+        "bytes": 57199,
+        "sha256": "38fb6612404f07bd41fa724690ad64d555f69884e9ba63196eaa35bd4a855b4b"
+      },
+      "occupied-loop": {
+        "bytes": 22696,
+        "sha256": "c1d2e67996e4d8173c1c437f23369634c7e5058ec89a5470af8dc031a8897142"
+      }
+    },
+    "exact_cross_engine_identity": true,
+    "new_helpers_present": false,
+    "coverage_boundary": "The three compiled-browser reports cover 30 established modules; pfs-head and list-lput have hosted standalone-Wasm Node evidence in the job log, not direct three-engine application execution."
+  },
+  "interpreter_browser": {
+    "passed": 13,
+    "failed": 0
+  },
+  "job_log": {
+    "run_id": 49239292759,
+    "job_id": 151481634966,
+    "uncompressed_bytes": 425542,
+    "uncompressed_sha256": "4219b41244375cb4bb9a4e4d8837c60f94365a95206b765fd5a5eac3f55043f3",
+    "worker_suites": [
+      {
+        "tests": 43,
+        "pass": 43,
+        "fail": 0,
+        "skipped": 0
+      },
+      {
+        "tests": 43,
+        "pass": 43,
+        "fail": 0,
+        "skipped": 0
+      }
+    ],
+    "compiler_package_tests": 6,
+    "provider_and_sdk_pins": {
+      "crisplib-ceildiv": "d5c90cdcff5355a69f3b9c2fd8bc149874656f22",
+      "crisplib-bcd-decode": "504dbbd69b1f0a4dc94400414e5323ede0fb11c8",
+      "emsdk": "7e1b0f258bba6269d03a505fb448f9eb91aa31ab"
+    },
+    "pin_provenance": "Published workflow plus original job-log checkout and CMake configuration records; provider pins are not fields in compiler/build.json.",
+    "standalone_c99_wasm_node": {
+      "pfs-head": {
+        "bytes": 59201,
+        "sha256": "ad4abf023d953ce7aefe16950a2b0b453d0015fe01c7ad01771ee656aa264e30",
+        "passed": true
+      },
+      "list-lput": {
+        "bytes": 63201,
+        "sha256": "7ed92ea9bc8f7565fc71891e7d48d02917f6e975ae03cba1916cd466b84fa2bc",
+        "passed": true
+      }
+    },
+    "offline": {
+      "export_count": 21,
+      "loads_per_export": 2,
+      "offline_network_requests": 0,
+      "rejected_connectivity_probes": 21,
+      "compiler_wasm_requests": 22,
+      "fixture_transcripts_verified": [
+        "computed-lists",
+        "startup-int",
+        "startup-abs",
+        "startup-sin",
+        "startup-remainder",
+        "startup-while",
+        "startup-before",
+        "startup-first",
+        "startup-reverse",
+        "startup-fput",
+        "startup-butfirst",
+        "startup-sort",
+        "stars-random"
+      ],
+      "record": {
+        "browser": "151.0.7922.34",
+        "exports": {
+          "original": {
+            "sha256": "d3d8be21f21efef6e6e895f983fe67cd49f141eb4b5ecc0b37cf0922762bbe64",
+            "stdin": "",
+            "stdout": "42\n"
+          },
+          "literal": {
+            "sha256": "0a1330198b0bf555bdac552727542607395c79073eff3d5652e194ae40792fae",
+            "stdin": "",
+            "stdout": "48\n"
+          },
+          "computed-lists": {
+            "sha256": "a3cfb676cd376da6e5e4ac0ddd9f8359d8cf69e0bca44ba844725510671454e3",
+            "stdin": "",
+            "stdout": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n"
+          },
+          "startup-int": {
+            "sha256": "b005b3892d0b452ab733b3d8cdfbdbd09e1deded5fdf72bbef3fbd114059816b",
+            "stdin": "",
+            "stdout": "3\n3\n-3\n0\n0\n7\n2\ntrue\ntrue\n0\n0\n3.75\n-2.25\n1\ninf\n-inf\nnan\n"
+          },
+          "startup-abs": {
+            "sha256": "489497466e59bc95b7ec1f94b6bd10d6e9e24ad6dca909095b8817083027b18a",
+            "stdin": "",
+            "stdout": "3\n3.75\n3.75\n0.5\n7.5\ntrue\ntrue\n0\n3.75\n-2.25\n6\ninf\ninf\nnan\n"
+          },
+          "startup-sin": {
+            "sha256": "325bcbf96b90af385ba852acf38aafb807c13ca30e5e3901bec6f8304bbef2e9",
+            "stdin": "",
+            "stdout": "24\n0\n1\n-1\n0.5\n0\ntrue\ntrue\n30\n-90\n-0.5\nnan\nnan\nnan\n"
+          },
+          "startup-remainder": {
+            "sha256": "74a91d9a6ccef83832c7ceab11c170f0f97fb0b22adda5ad43c7e0e02be082b0",
+            "stdin": "",
+            "stdout": "true\nfalse\n-2\n2\n0\n2\n0\n9\n1\n0\n-17.75\n-5.25\n-2\n"
+          },
+          "startup-while": {
+            "sha256": "556600d7713249491d23bc5b269d996cd6fb130fdff9204bd508d7ae1e494316",
+            "stdin": "",
+            "stdout": "skip\nword.true\ncheck 3\n3\ncheck 2\n2\ncheck 1\n1\ncheck 0\n0\n99\n4\nouter 1\ninner 1\nrepeat 1\nrepeat 2\nafter 1\nouter 1\ninner 1\nrepeat 1\nrepeat 2\nafter 1\ncaller 1\nouter 2\ninner 2\nrepeat 1\nrepeat 2\nafter 2\nouter 2\ninner 2\nrepeat 1\nrepeat 2\nafter 2\ncaller 2\noutside -1\nstop 1\nstop 2\n3\n3\n"
+          },
+          "startup-before": {
+            "sha256": "bc1aa15b6e1716a05c19f8eedc6db79366ed9f86dc963904ef6d2d444fbc1bdd",
+            "stdin": "",
+            "stdout": "false\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\ntrue\nfalse\ntrue\ntrue\nfalse\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\nleft\nright\ntrue\nreplace\ntrue\n9\ntrue\n"
+          },
+          "startup-first": {
+            "sha256": "ddaecc3a184c418aa06bb9bb0293f30e4dea565fd65d92ab515eef948e19106b",
+            "stdin": "",
+            "stdout": "A\n0\n7\n-\n0\n0\n1\ni\n-\nn\n007\n007 [Blue]\ntrue\n0\n007\n0\n0.333333\n007\nkept [Blue [gold]]\nfalse\nfalse\ntrue\n2\nvisited\none\n1\nreplace\n007 [Blue gold]\nchanged\n007 [Blue [gold]]\n007\n9\n0\ntrue\n"
+          },
+          "startup-reverse": {
+            "sha256": "b59f849337aea5fd4d2bc924f3e2a03140f39466a684b3891117922cccb4d548",
+            "stdin": "",
+            "stdout": "tebahplA\n700\n7\n321-\n0\n52.0\n6e1\nfni\nfni-\nnan\ntrue\n0\n\ntrue\n0\n\ntwo 007\ntail [007 [Blue]]\ntrue\nhead [007 [Blue]] []\nignored 0.333333\ntail two 007\ntail [kept [Blue [gold]]]\nfalse\nfalse\n9\ntrue\n2\nvisited\n[two] one\n1\nreplace\n[later] [007 [Blue gold]]\nchanged\ntail [007 [Blue [gold]]]\n[007 [Blue [gold]]] tail\n007\n9\n700\ntail [007 [Blue [gold]]]\n"
+          },
+          "startup-fput": {
+            "sha256": "94e50b41791014ee7d16d666eb6b7151010180a9b3beaf0c5eb4e778620403bd",
+            "stdin": "",
+            "stdout": "head\nhead tail end\n007 tail\n7 tail\n0 tail\n0.333333\n1e6\ninf\n-inf\nnan\n[]\n[a b] tail\n[[a] []] [b] tail\n[007 [Blue]] tail [gold]\n[a b]\ntrue\ntrue\n1\n0\n1\n\ntrue\n9\nfalse\ntrue\ntrue\n2\nleft\nright\n[one [two]] three\n2\nreplace\n[007 [Blue gold]] later\nchanged\nnew a b\na b\n[007 [Blue [gold]]] tail\n[[007 [Blue [gold]]] tail] end\n007\n9\n[007 [Blue [gold]]] tail\n"
+          },
+          "startup-butfirst": {
+            "sha256": "9062b25be069ea47a6593ca343b2459eea03ab964876fd7a975ed1858569bb8b",
+            "stdin": "",
+            "stdout": "lphabet\n07\n\n123\n\n.25\ne6\nnf\ninf\nan\ntrue\nfalse\n0\ntrue\nfalse\n0\n\n007 two\n[007 [Blue]] tail\ntrue\n0\n0.333333 ignored\n007 Blue [gold]\n[007 [Blue [gold]]]\ntrue\nfalse\n9\n9\ntrue\n2\nvisited\n[two]\n1\nreplace\n[007 [Blue gold]] [later]\nchanged\n[007 [Blue]] tail\ndrop [007 [Blue]] tail\n007 [Blue [gold]] []\n[Blue [gold]] []\n007\n9\n07\n007 [Blue [gold]] []\n"
+          },
+          "startup-sort": {
+            "sha256": "fb3b349c3ca08774a25830020db09b8fccf1a60cf1114fb789fa5f5feeed7a98",
+            "stdin": "",
+            "stdout": "buryall\nb\na b c\n0 A a\na b z\nA a a b\n007 01 1 2\n007 7 7 70\nblue green red\n10 2 2 Apple Zebra apple\n+0 -0 0 000 007 01 07 1 1.0 10 1e1 7\nA A Z a z z\na b\n\nsame same same same\n0 000 007 07 1 7\nA ALPHA B Beta alpha b beta\n 0 a\n0 007 07 7 A Z a z\nz 007 Z 07 a 7\n0 A\n0 007 07 7 A Z a z\n0 007 007 07 A Z a\n7\n007\n"
+          },
+          "stars-random": {
+            "sha256": "697d48f43f3509bfbd0e6946082e2ae2d45aa2c0483e8228bd217edadad47661",
+            "stdin": "",
+            "stdout": "-234 89\n-165 -45\n422\n73\n854\n488\n306\n736\n809\n790\n"
+          },
+          "wrap-viewport": {
+            "sha256": "011244a4f04613a2fa29f4994058b923e23931952a21f9e27efc1f83c172fb29",
+            "stdin": "",
+            "stdout": "",
+            "drawing": {
+              "strokes": 5,
+              "wraps": 3,
+              "last": [
+                "pose",
+                60,
+                -52,
+                45
+              ]
+            }
+          },
+          "stars": {
+            "sha256": "e15ed2f73b476c6a318ead4c185228cfa8bd7f9cac0a6727ce9230f301f4e507",
+            "stdin": "",
+            "stdout": "",
+            "drawing": {
+              "strokes": 250,
+              "wraps": 1,
+              "last": [
+                "wrap",
+                36,
+                -35,
+                36000
+              ]
+            }
+          },
+          "parcel": {
+            "sha256": "039ce72ada513c343a3d0425a02f8e6ae40ef1a36812069f648a34dec9f89af3",
+            "stdin": "bLuE\ngold\ngold\nBLUE\n",
+            "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n"
+          },
+          "procedure": {
+            "sha256": "7a26525d811c5f17fb3614de38eb5296252c4f62c82811d137a6a45156347b1d",
+            "stdin": "",
+            "stdout": "26\n"
+          },
+          "ceildiv": {
+            "sha256": "4550c40cf6f9db055f3ee73fc6600ed5ff29e41409eaea59de511f722d282dd1",
+            "stdin": "",
+            "stdout": "256\n16\n"
+          },
+          "bcd_decode": {
+            "sha256": "bf9db7d01d26e9ca798ecfa9e352efd002b5b4f7f15b4e16f0a105d961f50c38",
+            "stdin": "",
+            "stdout": "1439\n"
+          }
+        },
+        "diagnostic": "lesson.lgo:2:3: unsupported or unknown procedure (unknown.operation)",
+        "retainedAfterFailedEdit": true,
+        "compilerWasmRequests": 22,
+        "offlineLoadsPerExport": 2,
+        "offlineNetworkRequests": 0,
+        "rejectedConnectivityProbes": 21
+      }
+    }
+  }
+}
