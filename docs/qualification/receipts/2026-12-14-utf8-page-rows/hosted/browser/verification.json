@@ -1,0 +1,350 @@
+{
+  "runId": 49263598620,
+  "jobId": 151563532935,
+  "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49263598620",
+  "head": "e84cfffcc8bee771185268044e9db4dbe63d7f97",
+  "tree": "37aba34a579cfa7e6ca0593e7176b564b3cd586e",
+  "runnerId": 1000592038,
+  "runnerLabels": [
+    "ubuntu-latest"
+  ],
+  "scope": "PR #113 browser run on Linux only; no native Safari/mobile claim",
+  "artifact": {
+    "id": 16739094997,
+    "name": "pico-logo-browser-e84cfffcc8bee771185268044e9db4dbe63d7f97",
+    "bytes": 521102,
+    "sha256": "f93e78973ffa79605ae43bd7d3933c543f6b41046bc682c879d437781ca3670e",
+    "githubDigestMatches": true,
+    "members": [
+      {
+        "name": "dist/pico-logo-browser.tar.gz",
+        "bytes": 178451,
+        "sha256": "82b8822c2e4ee357e885bd0ebe2d2746a2021a9c0cb113eb75c69c450eb92b36"
+      },
+      {
+        "name": "dist/logoc-browser.tar.gz",
+        "bytes": 237655,
+        "sha256": "410cb9466278a49f1c6d03fa496c131fe5b5a00bd1e054f4f8594949b6bd5635"
+      },
+      {
+        "name": "dist/browser-evidence/browser.json",
+        "bytes": 171642,
+        "sha256": "3915254995dd9fb51c76670af5f47b018071bad7e0a7de8827ec57416e3417a8"
+      },
+      {
+        "name": "dist/browser-evidence/browser.png",
+        "bytes": 55803,
+        "sha256": "44d5439c1fd3d6b1746bbda968a5a8e8a41e420219b407b773201ca6f46d4588"
+      },
+      {
+        "name": "dist/browser-evidence/compiled-chromium.json",
+        "bytes": 12776,
+        "sha256": "69ed73e728ea734895b283cba8420420c15483aae62465ddc29f8c8b9d31fe92"
+      },
+      {
+        "name": "dist/browser-evidence/compiled-firefox.json",
+        "bytes": 12767,
+        "sha256": "5733bd3e1ef39ef7d8c99d37ecd796d85b4f1def58b8e6d9197a3e727cb5747d"
+      },
+      {
+        "name": "dist/browser-evidence/compiled-webkit.json",
+        "bytes": 12765,
+        "sha256": "9bbd06ad69e922c5a1d0d4b10138b804858e369ccd436e582350257cf3c3b7c3"
+      },
+      {
+        "name": "dist/browser-evidence/compiler-chromium.json",
+        "bytes": 5533,
+        "sha256": "1f8ebfce6372386f3cd2476c295015d579740b1b81abe3d7a1673eae6605f3c3"
+      },
+      {
+        "name": "dist/browser-evidence/compiler-firefox.json",
+        "bytes": 5524,
+        "sha256": "9d5f960a98f2c7d7c920ef875b2492e7b1b1836f91d98adc73a923b81447adca"
+      },
+      {
+        "name": "dist/browser-evidence/compiler-webkit.json",
+        "bytes": 5522,
+        "sha256": "88ccf2ed53bac9cb0ea39411f8a96d4b3f3da530da82aaa69a0ac2c6b3ed1ce6"
+      },
+      {
+        "name": "dist/browser-evidence/javascript-chromium.json",
+        "bytes": 35990,
+        "sha256": "b21f3eb62011677bc4347191fdf404031acbbcc2fa6bd4fc23fe759fff768889"
+      },
+      {
+        "name": "dist/browser-evidence/javascript-firefox.json",
+        "bytes": 35981,
+        "sha256": "8884b3b4b12c9ab11539da3bf0371ce35081b8303b5f5863830b1d9afbef150c"
+      },
+      {
+        "name": "dist/browser-evidence/javascript-webkit.json",
+        "bytes": 35979,
+        "sha256": "830c3ee98232e95dd56e0559faa909e1331d11401cf65b1393f553d641c0b166"
+      },
+      {
+        "name": "web/runtime/build.json",
+        "bytes": 18257,
+        "sha256": "b3d089951708568f52d40cc7d1cdd81d1f70717aeb752566d659ac43b0757269"
+      }
+    ]
+  },
+  "engines": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "compilerOutputs": 44,
+      "literalDiagnostics": 10,
+      "javascriptModules": 65,
+      "compiledWasmModules": 45,
+      "newCompiledModules": [
+        "pfs-script",
+        "utf8-word",
+        "pfs-rows",
+        "pfs-dir-root-limit",
+        "pfs-dir-root-overflow",
+        "pfs-dir-word-limit",
+        "pfs-dir-word-overflow",
+        "pfs-dir-link-limit",
+        "pfs-dir-link-overflow",
+        "pfs-file-root-limit",
+        "pfs-file-root-overflow",
+        "pfs-file-word-limit",
+        "pfs-file-word-overflow",
+        "pfs-file-link-limit",
+        "pfs-file-link-overflow"
+      ],
+      "startupDrawing": {
+        "events": 687,
+        "strokes": 145,
+        "penUpMoves": 39,
+        "maximumDelta": 5.960464477539063e-08,
+        "tolerance": 0.0002,
+        "geometryDelta": 4.614889621734619e-05,
+        "headingTolerance": 0.001,
+        "nativeTraceSHA256": "9f75f51a602d9d45426fbdf4a70c9ed80a4cd5f63bfe292304ae57d508a78d5e"
+      },
+      "startupStopped": {
+        "status": "AbortError",
+        "strokes": 1,
+        "freshWorker": true,
+        "restarted": {
+          "status": 0,
+          "events": 687
+        }
+      }
+    },
+    "firefox": {
+      "version": "153.0",
+      "compilerOutputs": 44,
+      "literalDiagnostics": 10,
+      "javascriptModules": 65,
+      "compiledWasmModules": 45,
+      "newCompiledModules": [
+        "pfs-script",
+        "utf8-word",
+        "pfs-rows",
+        "pfs-dir-root-limit",
+        "pfs-dir-root-overflow",
+        "pfs-dir-word-limit",
+        "pfs-dir-word-overflow",
+        "pfs-dir-link-limit",
+        "pfs-dir-link-overflow",
+        "pfs-file-root-limit",
+        "pfs-file-root-overflow",
+        "pfs-file-word-limit",
+        "pfs-file-word-overflow",
+        "pfs-file-link-limit",
+        "pfs-file-link-overflow"
+      ],
+      "startupDrawing": {
+        "events": 687,
+        "strokes": 145,
+        "penUpMoves": 39,
+        "maximumDelta": 5.960464477539063e-08,
+        "tolerance": 0.0002,
+        "geometryDelta": 4.614889621734619e-05,
+        "headingTolerance": 0.001,
+        "nativeTraceSHA256": "9f75f51a602d9d45426fbdf4a70c9ed80a4cd5f63bfe292304ae57d508a78d5e"
+      },
+      "startupStopped": {
+        "status": "AbortError",
+        "strokes": 1,
+        "freshWorker": true,
+        "restarted": {
+          "status": 0,
+          "events": 687
+        }
+      }
+    },
+    "webkit": {
+      "version": "26.5",
+      "compilerOutputs": 44,
+      "literalDiagnostics": 10,
+      "javascriptModules": 65,
+      "compiledWasmModules": 45,
+      "newCompiledModules": [
+        "pfs-script",
+        "utf8-word",
+        "pfs-rows",
+        "pfs-dir-root-limit",
+        "pfs-dir-root-overflow",
+        "pfs-dir-word-limit",
+        "pfs-dir-word-overflow",
+        "pfs-dir-link-limit",
+        "pfs-dir-link-overflow",
+        "pfs-file-root-limit",
+        "pfs-file-root-overflow",
+        "pfs-file-word-limit",
+        "pfs-file-word-overflow",
+        "pfs-file-link-limit",
+        "pfs-file-link-overflow"
+      ],
+      "startupDrawing": {
+        "events": 687,
+        "strokes": 145,
+        "penUpMoves": 39,
+        "maximumDelta": 5.960464477539063e-08,
+        "tolerance": 0.0002,
+        "geometryDelta": 4.614889621734619e-05,
+        "headingTolerance": 0.001,
+        "nativeTraceSHA256": "9f75f51a602d9d45426fbdf4a70c9ed80a4cd5f63bfe292304ae57d508a78d5e"
+      },
+      "startupStopped": {
+        "status": "AbortError",
+        "strokes": 1,
+        "freshWorker": true,
+        "restarted": {
+          "status": 0,
+          "events": 687
+        }
+      }
+    }
+  },
+  "allThreeEngineModuleHashesAgree": true,
+  "nodeSuites": {
+    "testCounts": [
+      68,
+      51,
+      51
+    ],
+    "passCounts": [
+      68,
+      51,
+      51
+    ],
+    "failureCounts": [
+      0,
+      0,
+      0
+    ],
+    "order": [
+      "interpreter API/worker",
+      "compiler source build",
+      "compiler relocated package"
+    ]
+  },
+  "standaloneWasm": {
+    "passed": 54,
+    "applications": [
+      "archived-hello",
+      "literal-lists",
+      "computed-lists",
+      "word-member",
+      "pfs-parent",
+      "pfs-ext",
+      "pfs-mime",
+      "bar-word",
+      "pfs-page",
+      "pfs-head",
+      "list-lput",
+      "http-element",
+      "http-element-boundary",
+      "pfs-parentlink",
+      "pfs-script",
+      "utf8-word",
+      "pfs-rows",
+      "http-element-odd",
+      "http-element-number",
+      "http-element-overflow",
+      "pfs-parentlink-input",
+      "http-element-cancel",
+      "page-literal-boundary",
+      "pfs-ext-depth",
+      "pfs-ext-cancel",
+      "archived-parcel-prompts",
+      "archived-parcel",
+      "terminal-readword",
+      "predicates",
+      "parcel-block",
+      "item",
+      "boundary-n",
+      "boundary-item",
+      "block-runtime-error",
+      "semantics",
+      "runtime-error",
+      "turtle-svg",
+      "archived-stars",
+      "archived-square",
+      "wrap-viewport",
+      "turtle-reset",
+      "cancel-restart",
+      "pfs-dir-root-limit",
+      "pfs-dir-root-overflow",
+      "pfs-dir-word-limit",
+      "pfs-dir-word-overflow",
+      "pfs-dir-link-limit",
+      "pfs-dir-link-overflow",
+      "pfs-file-root-limit",
+      "pfs-file-root-overflow",
+      "pfs-file-word-limit",
+      "pfs-file-word-overflow",
+      "pfs-file-link-limit",
+      "pfs-file-link-overflow"
+    ]
+  },
+  "offline": {
+    "browser": "151.0.7922.34",
+    "diagnostic": "lesson.lgo:2:3: unsupported or unknown procedure (unknown.operation)",
+    "retainedAfterFailedEdit": true,
+    "compilerWasmRequests": 23,
+    "offlineLoadsPerExport": 2,
+    "offlineNetworkRequests": 0,
+    "rejectedConnectivityProbes": 22,
+    "exportCount": 22
+  },
+  "interpreterHarness": {
+    "passed": 13,
+    "failed": 0,
+    "externalRequests": 0
+  },
+  "packages": {
+    "logoc-browser.tar.gz": {
+      "bytes": 237655,
+      "sha256": "410cb9466278a49f1c6d03fa496c131fe5b5a00bd1e054f4f8594949b6bd5635",
+      "members": 16,
+      "receiptSha256": "869e4caf0598075a14e9c91979517ca23eeff087168b6160e12a90d8f4709a50",
+      "source": {
+        "dirty": false,
+        "repository": "https://github.com/CrispStrobe/CrispLogo",
+        "revision": "e84cfffcc8bee771185268044e9db4dbe63d7f97",
+        "tree": "37aba34a579cfa7e6ca0593e7176b564b3cd586e"
+      },
+      "emcc": "4.0.23",
+      "allManifestFilesVerified": true
+    },
+    "pico-logo-browser.tar.gz": {
+      "bytes": 178451,
+      "sha256": "82b8822c2e4ee357e885bd0ebe2d2746a2021a9c0cb113eb75c69c450eb92b36",
+      "members": 23,
+      "receiptSha256": "b3d089951708568f52d40cc7d1cdd81d1f70717aeb752566d659ac43b0757269",
+      "source": {
+        "dirty": false,
+        "repository": "https://github.com/CrispStrobe/pico-logo",
+        "revision": "e84cfffcc8bee771185268044e9db4dbe63d7f97",
+        "tree": "37aba34a579cfa7e6ca0593e7176b564b3cd586e"
+      },
+      "emcc": "4.0.23",
+      "allManifestFilesVerified": true
+    }
+  },
+  "result": "passed"
+}

@@ -1,0 +1,1 @@
+/tmp/crisplogo-03e-evidence/local/logoc-browser.tar.gz: 238176 bytes, sha256 04592d9d6065dfb1cdab0b004bc3fa3190d7bf152163121abd4dfc262681c258

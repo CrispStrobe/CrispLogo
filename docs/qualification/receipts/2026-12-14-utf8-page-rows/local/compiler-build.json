@@ -1,0 +1,36 @@
+{
+  "emccVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+  "linkFlags": [
+    "-sMODULARIZE=1",
+    "-sEXPORT_ES6=1",
+    "-sEXPORT_NAME=createLogoc",
+    "-sENVIRONMENT=web,worker,node",
+    "-sDYNAMIC_EXECUTION=0",
+    "-sALLOW_MEMORY_GROWTH=0",
+    "-sINITIAL_MEMORY=33554432",
+    "-sSTACK_SIZE=1048576",
+    "-sEXPORTED_RUNTIME_METHODS=callMain,FS"
+  ],
+  "outputs": {
+    "logoc.mjs": {
+      "sha256": "f75bf9117fe6d2acff31224f4248aa723f0b42c6fe718e3c8268606529ce40c8",
+      "size": 65061
+    },
+    "logoc.wasm": {
+      "sha256": "46cea8cf9126e3518964edb82620641322e032db893db44da32edadceec16e3a",
+      "size": 539753
+    }
+  },
+  "profiles": [
+    "c89",
+    "c99",
+    "js"
+  ],
+  "schema": "logoc-wasm-build-v1",
+  "source": {
+    "dirty": false,
+    "repository": "https://github.com/CrispStrobe/CrispLogo",
+    "revision": "1da1ba1ee613f0601ed4ce280f9b6dbbf2c6b2ca",
+    "tree": "37aba34a579cfa7e6ca0593e7176b564b3cd586e"
+  }
+}

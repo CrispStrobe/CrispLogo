@@ -1007,6 +1007,16 @@ remaining page helpers retain their own scope.
 
 ### CL11.18 C99 quoted UTF-8 page literals
 
+**Status: complete.** Merged [PR #113](https://github.com/CrispStrobe/CrispLogo/pull/113)
+admits valid UTF-8 scalar encodings within complete C99 bar literals while
+retaining byte-word semantics and every existing capacity. All seven
+unchanged script pieces match independent bytes through native C99,
+standalone Wasm, three browser engines and released CrispLLVM. B130 adds
+owned high-byte FIRST/ITEM selection without READWORD; 24 focused sanitizer
+executions pass. The [qualification record](qualification/2026-12-14-utf8-page-rows.md)
+retains malformed/boundary checks and original reports. Full `pfs` now reaches
+`PREFIX` at 143:19.
+
 The initial [archived-byte inventory](qualification/receipts/2026-12-14-startup-drawing-http-element/utf8-literal-inventory.json)
 finds 30 quoted bar literals, three containing UTF-8 bytes. The largest
 payload is 232 bytes; long-literal arena use is 2,888 bytes and the longest
@@ -1034,6 +1044,16 @@ serving and filesystem access remain outside this task.
 
 ### CL11.19 C99 directory and file entry qualification
 
+**Status: complete.** Merged [PR #113](https://github.com/CrispStrobe/CrispLogo/pull/113)
+qualifies all three unchanged helpers without a production-code extension.
+Six native test groups cover 31 interpreter/C99 execution pairs, retained
+results under a 4 KiB heap and relocated applications. Twelve shared
+boundary vectors distinguish inner markup from enclosing WORD limits across
+native C99, standalone Wasm, three browser engines and released CrispLLVM.
+The [qualification record](qualification/2026-12-14-utf8-page-rows.md)
+derives the exact row lengths and retains independent raw-byte expectations,
+prior output and authored failure locations.
+
 **Prerequisite:** CL11.17 admits the pure operations used by `pfs.direntry`
 and `pfs.fileentry`. **Deliver:** execute those unchanged helpers and their
 required `pfs.join` dependency, with independently specified row markup.
@@ -1044,6 +1064,74 @@ the separate HTTP.ELEMENT and enclosing WORD size boundaries, including the
 first overflow, without changing capacities. Preserve archived source bytes
 and raw unescaped attribute behavior. Full page assembly, directory listing,
 downloads, deletion and HTTP requests retain separate scope.
+
+### CL11.20 C99 pure upload UI list qualification
+
+**Prerequisite:** CL11.18 qualifies the unchanged `pfs.script` pieces;
+existing rich C99 supports `LIST`, `LPUT` and `SENTENCE`. The unchanged
+`pfs.uploadui` has no filesystem or network dependency: it builds two
+control/notice words and appends the seven script words. The initial [native scoping probe](qualification/receipts/2026-12-14-utf8-page-rows/scoping/report.json)
+passes with a 4 KiB runtime heap; the two helpers use 1,094 bytes of
+the existing literal arena and retain the current payload and line limits.
+
+**Deliver:** preserved archive excerpts and an independent byte transcript
+for the complete nine-piece `pfs.uploadui` result, including the two authored
+HTML words, three UTF-8 ellipses, quotes and punctuation. Qualify this pure
+list composition through native C99 and the selected released
+Wasm/CrispLLVM route, including the admitted compiler package used for that
+route. Add only a measured semantic correction if these checks expose one.
+
+**Done when** all nine pieces have the expected types, order and exact
+bytes; two calls compose without flattening word contents or changing the
+saved first result; retained results survive repeated calls and collection
+under the stated fixed heap budget; and cancellation followed by a fresh
+run releases temporary state and returns the same list. Retain the source,
+compiler/package identities and original reports. Keep the existing
+240-byte literal, 4,096-byte compiler arena and physical-line limits. Audit
+the full reviewed source and retain its actual first refusal, currently
+`PREFIX` at 143:19. Executing the embedded browser script, sending uploads
+or deletions, HTTP serving, filesystems, full page assembly and adoption by
+JavaScript/compact profiles remain separate tasks.
+
+### CL11.21 C99 directory-page host contract
+
+**Prerequisite:** CL11.18/19 establish the current pure-page boundary, and
+the unchanged full source has reached `PREFIX` at 143:19. The contract can
+be specified while CL11.20's separate composition evidence is collected.
+Scope this decision to `pfs.page`, `pfs.restore` and their existing pure
+helper dependencies. A directory-page contract must account for both
+directory access and the two literal-template `MAP` expressions before
+implementation begins.
+
+**Deliver:** a source-backed design and acceptance matrix for one named
+read-only directory fixture or consumer host. Define the required
+`PREFIX`, `SETPREFIX`, zero-argument `DIRECTORIES` and `FILES` behavior,
+including root/empty/saved-prefix forms, directory existence, listing order,
+word ownership and limits, and error results. Record the interpreter's
+existing absent-I/O and failed-listing results and any consciously chosen
+profile boundary; distinguish an unsupported compiled host from a supported
+host with an empty directory in the acceptance matrix. Specify per-run state and cleanup
+when Stop or an error interrupts the sequence before `pfs.restore` runs.
+Scope compilation of the two one-parameter literal `MAP` templates
+separately from general runtime-evaluated templates. Specify how their
+bindings retain the surrounding `:dir` and how returned row words remain
+owned through list composition.
+
+**Done when** the selected host, its precise capability boundary, a measured
+entry/path/heap budget, and independent expected outcomes are recorded for
+root, nested and empty directories, numeric-word names, raw punctuation,
+missing directories, enumeration failures and cancellation/restart. Retain
+the produced-word and row-overflow limits from CL11.19 in that matrix. It
+distinguishes ordinary source-led prefix restoration—including the
+archived empty-prefix-to-root rule—from interrupted-run cleanup. It names
+the compiler changes, optional host changes and literal-template `MAP`
+changes as separately bounded implementation steps, each with executable
+acceptance criteria on its named native/Wasm route. Unsupported hosts keep
+an explicit capability refusal. This design task closes with a concrete
+contract and scoped implementation queue; it does not mark `pfs.page` or
+the full server executable. HTTP callbacks, opening/downloading files,
+file writes, deletion, sockets, Wi-Fi, event handlers and browser script
+execution remain outside the page contract.
 
 ### CL12.11 Conditional compact profile extension
 
@@ -1062,7 +1150,7 @@ EM route requires a measured deficiency in the existing C89 route.
 
 ### Remaining reviewed-source coverage
 
-The source-built compiler with CL10.3–17 and CL11.11–17 was audited on 14 December with
+The source-built compiler with CL10.3–17 and CL11.11–19 was audited on 14 December with
 `python3 scripts/audit_compiler_examples.py --target c99` and `--target js`.
 The denominator is the eleven unchanged members of the admitted source ZIP.
 This is compile admission, not execution of every admitted program.
@@ -1077,7 +1165,8 @@ This is compile admission, not execution of every admitted program.
 [REVERSE/MIME audit](qualification/2026-12-14-reverse-mime.md#reviewed-source-audit) ·
 [FPUT/page audit](qualification/2026-12-14-fput-page.md#reviewed-source-audit) ·
 [BUTFIRST/LPUT audit](qualification/2026-12-14-butfirst-lput.md#reviewed-source-audit) ·
-[Startup/markup audit](qualification/2026-12-14-startup-drawing-http-element.md#reviewed-source-audit).
+[Startup/markup audit](qualification/2026-12-14-startup-drawing-http-element.md#reviewed-source-audit) ·
+[UTF-8/page-row audit](qualification/2026-12-14-utf8-page-rows.md#reviewed-source-audit-and-remaining-scope).
 
 | Source | C99 admission / first refusal | JavaScript admission / first refusal |
 | --- | --- | --- |
@@ -1085,7 +1174,7 @@ This is compile admission, not execution of every admitted program.
 | `demos/sound` | `PLAYING?`, 39:6 | Same |
 | `games/parcel` | Admitted | Admitted |
 | `network/ping` | `FOREACH`, 6:3 | Same |
-| `pfs` | Non-ASCII quoted script literal, 131:16 — CL11.18 | Same frontend refusal; quoted bar words, `HTTP.ELEMENT`, `LPUT`, word `LAST`/`BUTLAST`/`MEMBER` and direct self-returns remain C99-only |
+| `pfs` | `PREFIX`, 143:19 — filesystem/page-host decision | Same frontend refusal; quoted bar words, `HTTP.ELEMENT`, `LPUT`, word `LAST`/`BUTLAST`/`MEMBER` and direct self-returns remain C99-only |
 | `samples/hello` | Admitted | Admitted |
 | `samples/square` | Admitted | Admitted |
 | `samples/stars` | Admitted | Admitted |

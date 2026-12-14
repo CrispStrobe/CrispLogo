@@ -5,9 +5,9 @@ current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
-This queue was reconciled on **14 December 2026** through CL10.17/CL11.17,
-complete JavaScript startup drawing execution and bounded C99 raw markup.
-Their [qualification record](docs/qualification/2026-12-14-startup-drawing-http-element.md)
+This queue was reconciled on **14 December 2026** through CL10.17/CL11.19,
+including bounded C99 UTF-8 literals and unchanged directory/file rows.
+Their [qualification record](docs/qualification/2026-12-14-utf8-page-rows.md)
 retains the current implementation and execution evidence. The preceding
 PR #109 merged at `75268d34` with five desktop hosts validated.
 All three Apple Silicon attempts ended before runner execution. The owner
@@ -97,7 +97,7 @@ the word-reporter qualification also retains its separately tested archive.
 JavaScript `WRAP`, palette commands, `INT`, `ABS`, `SETPOS`, `RANDOM`/`RERANDOM`, `SIN`,
 `REMAINDER`, `WHILE`, `BEFORE?`/`BEFOREP`, `FIRST`, `REVERSE`, `FPUT` and `BUTFIRST`/`BF`, and rich-C99 word
 `LAST`/`BUTLAST`/`MEMBER`, bounded direct `OUTPUT` self-calls and complete
-quoted ASCII bar literals, list `LPUT` and pure `HTTP.ELEMENT` are implemented
+quoted UTF-8 bar literals, list `LPUT` and pure `HTTP.ELEMENT` are implemented
 with interpreter/C99 parity regressions. See
 [the language-slice record](docs/qualification/2026-12-13-language-slices.md)
 and [HISTORY.md](HISTORY.md) for CL10.3–11 and CL11.11.
@@ -177,14 +177,31 @@ in the record. All eight hosted groups pass, including three browser engines,
 36 released-CrispLLVM outcomes and all six desktop hosts. The 35-case emission
 audit finds no unexpected changes.
 
-- [ ] **[CL11.18 · C99 quoted UTF-8 page literals](docs/COMPILER-TARGETS.md#cl1118-c99-quoted-utf-8-page-literals).**
-  Full `pfs` now reaches the ellipsis at 131:16. Inventory payload and arena
-  use, then admit the bounded valid UTF-8 bytes required by unchanged
-  `pfs.script`, preserving byte-word semantics, diagnostics and resource limits.
-- [ ] **[CL11.19 · C99 directory/file rows](docs/COMPILER-TARGETS.md#cl1119-c99-directory-and-file-entry-qualification).**
-  Execute unchanged `pfs.direntry`, `pfs.fileentry` and required `pfs.join`.
-  Independently check exact raw markup, retained ownership and the separate
-  reporter/WORD boundaries. Filesystem and HTTP actions remain separate.
+The [UTF-8/page-row record](docs/qualification/2026-12-14-utf8-page-rows.md)
+closes **CL11.18/CL11.19** in
+merged [PR #113](https://github.com/CrispStrobe/CrispLogo/pull/113). Complete C99 bar
+literals accept valid UTF-8 within the existing byte capacities. All seven
+unchanged `pfs.script` pieces and the unchanged `pfs.join`, `pfs.direntry`
+and `pfs.fileentry` helpers have independent byte oracles, owned-result
+checks and separate reporter/WORD boundary vectors. B130 fixes FIRST/ITEM
+selection of a high literal byte without enabling READWORD. Native, Wasm,
+three browser engines and all 51 released-CrispLLVM outcomes pass; the
+record retains original receipts: five desktop hosts passed, while Apple
+Silicon remained queued without a runner at merge.
+The 35-case emission audit finds no unexpected change, and 24 focused
+signed/unsigned-char sanitizer executions pass. Full `pfs` now reaches the
+filesystem-prefix operation at 143:19. Capacities and consumer pins stay
+unchanged.
+
+- [ ] **[CL11.20 · Pure upload UI list](docs/COMPILER-TARGETS.md#cl1120-c99-pure-upload-ui-list-qualification).**
+  Qualify unchanged `pfs.uploadui` plus `pfs.script` as nine exact word pieces,
+  including composition, retained ownership, fixed budgets and a fresh run
+  after cancellation through the selected native/Wasm/CrispLLVM route.
+- [ ] **[CL11.21 · Directory-page host contract](docs/COMPILER-TARGETS.md#cl1121-c99-directory-page-host-contract).**
+  Specify one bounded read-only directory host for `pfs.page`/`pfs.restore`:
+  prefix/listing semantics, literal-template MAP, path/entry/heap budgets,
+  errors, prefix restoration and interrupted-run cleanup. Close this design
+  with separate implementation tasks and executable acceptance criteria.
 
 The [current eleven-source matrix](docs/COMPILER-TARGETS.md#remaining-reviewed-source-coverage)
 admits **5/11 C99** and **5/11 JavaScript** programs. It records the other

@@ -1,0 +1,233 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 151563532935,
+      "run_id": 49263598620,
+      "workflow_name": "Standalone browser qualification",
+      "head_branch": "work/utf8-page-rows-20261214",
+      "run_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49263598620",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWF2Pgc8AAAAjSeP6hw",
+      "head_sha": "e84cfffcc8bee771185268044e9db4dbe63d7f97",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/jobs/151563532935",
+      "html_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49263598620/job/151563532935",
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-14T10:18:58Z",
+      "started_at": "2026-12-14T10:20:39Z",
+      "completed_at": null,
+      "name": "Pinned WASM and real browser",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-14T10:20:40Z",
+          "completed_at": "2026-12-14T10:20:41Z"
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-14T10:20:41Z",
+          "completed_at": "2026-12-14T10:20:43Z"
+        },
+        {
+          "name": "Check out the ceiling-division provider and replay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-14T10:20:43Z",
+          "completed_at": "2026-12-14T10:20:44Z"
+        },
+        {
+          "name": "Check out the packed BCD provider and replay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-14T10:20:44Z",
+          "completed_at": "2026-12-14T10:20:45Z"
+        },
+        {
+          "name": "Check out the pinned build-only SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-14T10:20:45Z",
+          "completed_at": "2026-12-14T10:20:45Z"
+        },
+        {
+          "name": "Install the pinned toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-14T10:20:45Z",
+          "completed_at": "2026-12-14T10:20:53Z"
+        },
+        {
+          "name": "Execute generated C99 applications as standalone Wasm in Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-14T10:20:53Z",
+          "completed_at": "2026-12-14T10:21:31Z"
+        },
+        {
+          "name": "Build twice and compare runtime bytes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-14T10:21:31Z",
+          "completed_at": "2026-12-14T10:21:40Z"
+        },
+        {
+          "name": "Verify the native WASM API and worker ownership",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-14T10:21:40Z",
+          "completed_at": "2026-12-14T10:21:41Z"
+        },
+        {
+          "name": "Verify and relocate the admitted package",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-14T10:21:41Z",
+          "completed_at": "2026-12-14T10:21:46Z"
+        },
+        {
+          "name": "Install pinned browser test tools",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-14T10:21:46Z",
+          "completed_at": "2026-12-14T10:22:28Z"
+        },
+        {
+          "name": "Compare the worker compiler with native logoc in Node and real browsers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-14T10:22:28Z",
+          "completed_at": "2026-12-14T10:22:59Z"
+        },
+        {
+          "name": "Edit Logo and replay its downloaded module in disconnected Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-14T10:22:59Z",
+          "completed_at": "2026-12-14T10:23:49Z"
+        },
+        {
+          "name": "Check out the CrispLib integer square-root provider",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-14T10:23:49Z",
+          "completed_at": "2026-12-14T10:23:50Z"
+        },
+        {
+          "name": "Run integer square root in WASI and the extracted interpreter packages",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 15,
+          "started_at": "2026-12-14T10:23:50Z",
+          "completed_at": null
+        },
+        {
+          "name": "Run the same compiled applications in all three browser engines",
+          "status": "pending",
+          "conclusion": null,
+          "number": 16,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Execute the extracted standalone harness in Chromium",
+          "status": "pending",
+          "conclusion": null,
+          "number": 17,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Check out the CRC-8/SMBUS provider and shared vectors",
+          "status": "pending",
+          "conclusion": null,
+          "number": 18,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Verify the CRC-8/SMBUS package in Chromium",
+          "status": "pending",
+          "conclusion": null,
+          "number": 19,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Preserve package and actual browser receipt",
+          "status": "pending",
+          "conclusion": null,
+          "number": 20,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Check out the CrispLib integer square-root provider",
+          "status": "pending",
+          "conclusion": null,
+          "number": 36,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Check out the pinned build-only SDK",
+          "status": "pending",
+          "conclusion": null,
+          "number": 37,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Check out the packed BCD provider and replay",
+          "status": "pending",
+          "conclusion": null,
+          "number": 38,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Check out the ceiling-division provider and replay",
+          "status": "pending",
+          "conclusion": null,
+          "number": 39,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "status": "pending",
+          "conclusion": null,
+          "number": 40,
+          "started_at": null,
+          "completed_at": null
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/check-runs/151563532935",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000592038,
+      "runner_name": "GitHub Actions 1000592038",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

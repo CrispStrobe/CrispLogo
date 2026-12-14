@@ -1,0 +1,11 @@
+✔ a different manifest pin rejects the package and removes an old receipt (102.524558ms)
+✔ a package without buffered input is rejected before loading its adapter (90.916853ms)
+✔ a changed adapter cannot execute under an otherwise matching manifest (72.546546ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 368.39361

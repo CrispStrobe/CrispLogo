@@ -1,0 +1,87 @@
+{
+  "source_commit": "e84cfffcc8bee771185268044e9db4dbe63d7f97",
+  "source_sha256": "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b",
+  "compiler_sha256": "0d39481c7bb78ecfdb6f9f470e118d9432c0088fb50995c6069143de200e596a",
+  "scope": "Exploratory native-only roadmap scoping probe, not full CL11.20 qualification.",
+  "pieces": 9,
+  "piece_payload_bytes": [
+    141,
+    124,
+    117,
+    183,
+    166,
+    80,
+    231,
+    198,
+    169
+  ],
+  "literal_arena_bytes": 1094,
+  "maximum_physical_line_bytes": 252,
+  "heap_bytes": 4096,
+  "expected_stdout_sha256": "4d19f67890a2c28b6cd0d6d395815f9ae9e7413e11303998561d316efbc2f760",
+  "commands": [
+    {
+      "label": "interpreter",
+      "command": [
+        "/tmp/crisplogo-03e0374778c6/build-host/logo",
+        "/tmp/crisplogo-03e-evidence/next-pfs-probe/uploadui.lgo"
+      ],
+      "exit": 0,
+      "stdout_sha256": "4d19f67890a2c28b6cd0d6d395815f9ae9e7413e11303998561d316efbc2f760",
+      "stderr": ""
+    },
+    {
+      "label": "compile",
+      "command": [
+        "/tmp/crisplogo-03e0374778c6/build-host/logoc",
+        "/tmp/crisplogo-03e-evidence/next-pfs-probe/uploadui.lgo",
+        "-o",
+        "/tmp/crisplogo-03e-evidence/next-pfs-probe/uploadui.c"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "label": "build",
+      "command": [
+        "cc",
+        "-std=c99",
+        "-pedantic-errors",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "-DLOGO_LIST_HEAP_BYTES=4096",
+        "/tmp/crisplogo-03e-evidence/next-pfs-probe/uploadui.c",
+        "-lm",
+        "-o",
+        "/tmp/crisplogo-03e-evidence/next-pfs-probe/uploadui"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "label": "native",
+      "command": [
+        "/tmp/crisplogo-03e-evidence/next-pfs-probe/uploadui"
+      ],
+      "exit": 0,
+      "stdout_sha256": "4d19f67890a2c28b6cd0d6d395815f9ae9e7413e11303998561d316efbc2f760",
+      "stderr": ""
+    },
+    {
+      "label": "full-source-refusal",
+      "command": [
+        "/tmp/crisplogo-03e0374778c6/build-host/logoc",
+        "pfs",
+        "-o",
+        "full-page.c"
+      ],
+      "exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "pfs:143:19: unsupported or unknown procedure (prefix)\n"
+    }
+  ]
+}

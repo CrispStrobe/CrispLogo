@@ -40,6 +40,33 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 
 ## 14 December 2026
 
+- **C99 UTF-8 page literals and unchanged PFS rows (CL11.18/CL11.19).**
+  [PR #113](https://github.com/CrispStrobe/CrispLogo/pull/113), merged at
+  `dcd7e2b1`, accepts valid UTF-8 scalar encodings in complete C99 bar words
+  within the existing 240-byte payload, 4,096-byte arena and 255-byte source
+  line. All seven unchanged `pfs.script` pieces and the unchanged `pfs.join`,
+  `pfs.direntry` and `pfs.fileentry` helpers have independent byte oracles,
+  retained ownership under a 4 KiB heap, exact 255/256-byte boundaries and
+  authored failure checks. B130 fixes FIRST/ITEM high-byte selection when
+  READWORD is absent without adding input support. Hosted native CI passes
+  86 CTest targets with SDL, 141 C99 tests, six row groups with 31 execution
+  pairs, 122 JavaScript and 22 compact tests. Both 51-case compiler-worker
+  suites, 54 standalone Wasm applications and three browser engines pass;
+  each engine matches 44 compiler hashes and ten refusals and executes 45
+  compiled modules. Twenty-two exports reload twice offline with zero
+  requests. Released CrispLLVM passes all 51 outcomes, ACK passes its EM22,
+  EM44 and i386 corpus, and all four supplier workflows pass. Five desktop
+  hosts pass 81 application observations, 37 driver cases and 41 ABI checks.
+  Apple Silicon remains queued without a runner at the recorded snapshot;
+  merge proceeds with that explicit validation gap under the owner's
+  capacity instruction. No workflow is disabled. The 35-case emission audit
+  finds zero unexpected changes; all 46 refusals preserve previous output.
+  All 24 focused signed/unsigned-char sanitizer executions pass; the
+  environment's initial LeakSanitizer refusal is retained separately.
+  The exact 237,655-byte hosted compiler archive and original reports are
+  retained. Full `pfs` now reaches `PREFIX` at 143:19; full-source admission
+  remains 5/11 C99 and 5/11 JavaScript. Consumer pins remain unchanged.
+  [Qualification and original receipts](docs/qualification/2026-12-14-utf8-page-rows.md)
 - **Complete startup drawings and pure C99 markup (CL10.17/CL11.17).**
   [PR #111](https://github.com/CrispStrobe/CrispLogo/pull/111), merged at
   `684e9bec`, qualifies ten

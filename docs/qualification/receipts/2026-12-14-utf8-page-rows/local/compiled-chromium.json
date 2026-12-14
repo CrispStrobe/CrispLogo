@@ -1,0 +1,552 @@
+{
+  "engine": "chromium",
+  "modules": {
+    "terminal-readword": {
+      "bytes": 24074,
+      "sha256": "f5dbac3d6961b945610ea71867d6cfd668b44463ea20c4f34c0266ad565a3216"
+    },
+    "archived-hello": {
+      "bytes": 12738,
+      "sha256": "e3de98e018d6174cc18e45d5485e073932e7da3fb320d937b9089bc69103999e"
+    },
+    "literal-lists": {
+      "bytes": 16110,
+      "sha256": "c6d31b6a84347d334f1dd0656ec3a20e47ad2406a2191fc9ca719a59e8063bb8"
+    },
+    "computed-lists": {
+      "bytes": 57479,
+      "sha256": "a57ebfa5cc58a1238602ec441bcf17f98c87bbacd8fd1f493bbd4880511e516a"
+    },
+    "word-member": {
+      "bytes": 48972,
+      "sha256": "8dfaf30a85727c6b2d92a23f243f7b40d8feb8190e1df91309cfbaba057b26ad"
+    },
+    "pfs-parent": {
+      "bytes": 53224,
+      "sha256": "fa80158a20dc5dfec457c68b7eb27f969d3c91db0df728eb9016d4a5759ea9f0"
+    },
+    "pfs-ext": {
+      "bytes": 40627,
+      "sha256": "9edd6d29794fba44a31a1d41f212a52615b241a9c187c44c97d2a386989e35ed"
+    },
+    "pfs-mime": {
+      "bytes": 86731,
+      "sha256": "64c7eba1b757db76ca91cb685b052d16aa21a6796d9f22ed8e0948aaf9776d34"
+    },
+    "bar-word": {
+      "bytes": 47628,
+      "sha256": "5b5d1e0385b72eaefbbcca5cf37064c3601ed83edb75b92f1979562d5736e431"
+    },
+    "pfs-page": {
+      "bytes": 46859,
+      "sha256": "bd9d9503919435a3cbf6fb7a6fee11abd6e3f344e37cac4ca57ce4e12059ec25"
+    },
+    "page-literal-boundary": {
+      "bytes": 64533,
+      "sha256": "cb2471f52905d80e86c0d2a1123b75ef4612389012ce5860a84eb4e1e03a0d44"
+    },
+    "pfs-ext-depth": {
+      "bytes": 29894,
+      "sha256": "f4eb4e276aea1a7d30e71afc15f891266df6a8213b7e91f2e49a828a7dec1e54"
+    },
+    "pfs-ext-cancel": {
+      "bytes": 46894,
+      "sha256": "3c1038a628dfcca14dabf0495eff7f4235af0add8217916e518fbdc706c9a0ca"
+    },
+    "archived-parcel-prompts": {
+      "bytes": 42830,
+      "sha256": "43b137db7d4b5258a508e9d75d07b23f9f12790a0d9eb562a947557690c7e425"
+    },
+    "semantics": {
+      "bytes": 38212,
+      "sha256": "3e81c869d00766f30b341720ead29bde6f0f7b0bda0ad4b628d2e580165cf6b7"
+    },
+    "predicates": {
+      "bytes": 38264,
+      "sha256": "997687dceea7ab4c9a0c8a6a3a0a1024965f767622aa81923ce60dac93bb2b55"
+    },
+    "parcel-block": {
+      "bytes": 33180,
+      "sha256": "5f27387e18e65aeaf4fe087dfcdd9c3134df2dd74c8506f3095a80f444d30a92"
+    },
+    "item": {
+      "bytes": 38907,
+      "sha256": "061c538c3c15e12602691d53cc3b8822ee55d1fef1b88720d3a29a005a4890dc"
+    },
+    "boundary-n": {
+      "bytes": 32490,
+      "sha256": "ef30dcec1617bbea6dd98b241a74be791387fe354e02cd22f14919028dab7598"
+    },
+    "boundary-item": {
+      "bytes": 31970,
+      "sha256": "26214f1dc227bbd4071a1b222c255851596fd0caca5745d90db2d8e554214446"
+    },
+    "block-runtime-error": {
+      "bytes": 31682,
+      "sha256": "80a181e0050013963878f770621cc07ee33b8ed642c0ea60e43d90298a741f11"
+    },
+    "runtime-error": {
+      "bytes": 30601,
+      "sha256": "b50e54a572fa6dd53c2a87f059bfe437f43c7a5da585cdc90fa17d65d93d8d09"
+    },
+    "cancel-restart": {
+      "bytes": 22909,
+      "sha256": "764a3559b77f0de27c814569dbddadbaa81e0e04c7736af74b186819a4c15764"
+    },
+    "pfs-script": {
+      "bytes": 56222,
+      "sha256": "a30d73fcb0d7693498e6bf47646a33a29974d852d0199878bf31082cda464a51"
+    },
+    "utf8-word": {
+      "bytes": 69182,
+      "sha256": "a6b2e4c6b2def19c87bae570d582fb6ab1ad88eb04c020bfd99233d7fe747242"
+    },
+    "pfs-rows": {
+      "bytes": 81262,
+      "sha256": "73ab8928b527c7775059ab4708ce09a77145d6c4329c8f000d1583b7f6efcaec"
+    },
+    "pfs-dir-root-limit": {
+      "bytes": 48657,
+      "sha256": "cdd68c5d188f7761639ca02e9b52526b82a186ffd93fb2e351f0f33f4417156e"
+    },
+    "pfs-dir-root-overflow": {
+      "bytes": 48657,
+      "sha256": "cdd68c5d188f7761639ca02e9b52526b82a186ffd93fb2e351f0f33f4417156e"
+    },
+    "pfs-dir-word-limit": {
+      "bytes": 48657,
+      "sha256": "cdd68c5d188f7761639ca02e9b52526b82a186ffd93fb2e351f0f33f4417156e"
+    },
+    "pfs-dir-word-overflow": {
+      "bytes": 48657,
+      "sha256": "cdd68c5d188f7761639ca02e9b52526b82a186ffd93fb2e351f0f33f4417156e"
+    },
+    "pfs-dir-link-limit": {
+      "bytes": 50871,
+      "sha256": "07ed7348a7c6d9f9898008eb149d46d40e3ffe2ed20acc5623c277267ff6ec26"
+    },
+    "pfs-dir-link-overflow": {
+      "bytes": 48657,
+      "sha256": "cdd68c5d188f7761639ca02e9b52526b82a186ffd93fb2e351f0f33f4417156e"
+    },
+    "pfs-file-root-limit": {
+      "bytes": 49535,
+      "sha256": "2a9390772696cb7fc8ef4ee120b61ceeeb9cc7968221917e7b3876817f5a87c1"
+    },
+    "pfs-file-root-overflow": {
+      "bytes": 49535,
+      "sha256": "2a9390772696cb7fc8ef4ee120b61ceeeb9cc7968221917e7b3876817f5a87c1"
+    },
+    "pfs-file-word-limit": {
+      "bytes": 49535,
+      "sha256": "2a9390772696cb7fc8ef4ee120b61ceeeb9cc7968221917e7b3876817f5a87c1"
+    },
+    "pfs-file-word-overflow": {
+      "bytes": 49535,
+      "sha256": "2a9390772696cb7fc8ef4ee120b61ceeeb9cc7968221917e7b3876817f5a87c1"
+    },
+    "pfs-file-link-limit": {
+      "bytes": 51157,
+      "sha256": "0a7eb909b3fc33a719189b748d86953139d856424ac692e27feb9564d0cb2848"
+    },
+    "pfs-file-link-overflow": {
+      "bytes": 49535,
+      "sha256": "2a9390772696cb7fc8ef4ee120b61ceeeb9cc7968221917e7b3876817f5a87c1"
+    },
+    "archived-square": {
+      "bytes": 50928,
+      "sha256": "de072b6c31640d4de65e28a773febec674ed2b1628c2aaa6273cdd08aaa1a5b4"
+    },
+    "wrap-viewport": {
+      "bytes": 46655,
+      "sha256": "b445dd82fe81749c1b6ad337ed572bc4f4b4867d40fc5a1295ae4e2fe95575bb"
+    },
+    "turtle-reset": {
+      "bytes": 50794,
+      "sha256": "e3f789b7892192fa69e3c23adf2f019a67154dbade43df8ae9af79c500e1b3e0"
+    },
+    "turtle-svg": {
+      "bytes": 52373,
+      "sha256": "aa572d24b2ec3ade10530a18be564bd427246708003dede4dbb74ff2bd3ddb12"
+    },
+    "archived-stars": {
+      "bytes": 60271,
+      "sha256": "d915df52a8c63120868f7e8738bd51507f94a8be60342a8fd0a012d766f3923d"
+    },
+    "archived-parcel": {
+      "bytes": 57225,
+      "sha256": "2748d2b91b4e6c592dd553d138c600958970c36a1fa0b8e2def7a59066a29970"
+    },
+    "occupied-loop": {
+      "bytes": 22609,
+      "sha256": "5e8153f8b4612e8b35f94e4b0ce1f94a63d761262a906fed5789babe00a555f2"
+    }
+  },
+  "drawings": {
+    "archived-square": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          80
+        ],
+        [
+          0,
+          80,
+          80,
+          80
+        ],
+        [
+          80,
+          80,
+          79.9999924,
+          0
+        ],
+        [
+          79.9999924,
+          0,
+          -0.00000762939453,
+          9.5399048e-7
+        ]
+      ],
+      "ink": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "blank": [
+        0,
+        0
+      ]
+    },
+    "wrap-viewport": {
+      "segments": [
+        [
+          310,
+          40,
+          320,
+          40
+        ],
+        [
+          -320,
+          40,
+          -310,
+          40
+        ],
+        [
+          -310,
+          60,
+          -320,
+          60
+        ],
+        [
+          320,
+          60,
+          310,
+          60
+        ],
+        [
+          100,
+          230,
+          100,
+          240
+        ],
+        [
+          100,
+          -240,
+          100,
+          -230
+        ],
+        [
+          120,
+          -230,
+          120,
+          -240
+        ],
+        [
+          120,
+          240,
+          120,
+          230
+        ],
+        [
+          310,
+          230,
+          320,
+          240
+        ],
+        [
+          -320,
+          -240,
+          -310,
+          -230
+        ],
+        [
+          310,
+          200,
+          320,
+          215
+        ],
+        [
+          -320,
+          215,
+          -303.333344,
+          240
+        ],
+        [
+          -303.333344,
+          -240,
+          -290,
+          -220
+        ],
+        [
+          300,
+          100,
+          320,
+          100
+        ],
+        [
+          -320,
+          100,
+          320,
+          100
+        ],
+        [
+          -320,
+          100,
+          320,
+          100
+        ],
+        [
+          -320,
+          100,
+          -300,
+          100
+        ],
+        [
+          300,
+          80,
+          320,
+          80
+        ],
+        [
+          320,
+          80,
+          310,
+          80
+        ],
+        [
+          305,
+          -85,
+          335,
+          -85
+        ]
+      ],
+      "ink": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        255,
+        255,
+        192,
+        128
+      ],
+      "blank": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "turtle-reset": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          4,
+          0,
+          7
+        ]
+      ],
+      "ink": [
+        128
+      ],
+      "blank": [
+        0
+      ]
+    },
+    "turtle-svg": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          40
+        ],
+        [
+          0,
+          40,
+          40,
+          40
+        ],
+        [
+          40,
+          40,
+          39.9999962,
+          0
+        ],
+        [
+          39.9999962,
+          0,
+          -0.00000381469727,
+          4.7699524e-7
+        ],
+        [
+          59.9999962,
+          -0.00000214568809,
+          59.9999962,
+          20.4999981
+        ],
+        [
+          80.5,
+          20.4999981,
+          80.5,
+          -0.00000190734863
+        ],
+        [
+          80.5,
+          -0.00000190734863,
+          60,
+          -0.00000166288862
+        ]
+      ],
+      "ink": [
+        128,
+        255
+      ],
+      "blank": [
+        0
+      ]
+    },
+    "archived-stars": {
+      "edges": 250,
+      "pixels": [
+        [
+          128,
+          128,
+          128,
+          255
+        ],
+        [
+          97,
+          32,
+          6,
+          255
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "svgSha256": "17a8e02a8135fb835bfda7eb306fbde65c29d94754ef2c8e38d9bbd6d567d4f0"
+    }
+  },
+  "parcel": {
+    "balanced": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n",
+      "status": 0
+    },
+    "uneven": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 5 Gold 0\nParcel weight 4 Choose blue or gold.\nBlue 9 Gold 0\nParcel weight 5 Choose blue or gold.\nBlue 14 Gold 0\nUneven delivery.\n",
+      "status": 0
+    },
+    "invalid": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended. Enter parcel to start again.\n",
+      "status": 0
+    },
+    "eof": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended.\n",
+      "status": 0
+    }
+  },
+  "version": "158.0.8127.0",
+  "workerLifecycle": {
+    "occupiedOutput": "occupied\n",
+    "stopped": "AbortError",
+    "retiredDeliveries": 4,
+    "parcel": [
+      "balanced with unused reply",
+      "fresh EOF"
+    ],
+    "hashError": "Compiled Logo application SHA-256 mismatch",
+    "budgetError": "Compiled Logo output limit exceeded",
+    "squareOutputBytes": 359
+  },
+  "inputIsolation": "Live Logo input requires cross-origin isolation",
+  "terminal": {
+    "stoppedAt": "Parcel weight 2 Choose blue or gold.",
+    "replays": [
+      {
+        "name": "balanced",
+        "replies": 4,
+        "stdoutBytes": 276
+      },
+      {
+        "name": "uneven",
+        "replies": 4,
+        "stdoutBytes": 275
+      },
+      {
+        "name": "invalid",
+        "replies": 1,
+        "stdoutBytes": 135
+      },
+      {
+        "name": "eof",
+        "replies": 0,
+        "stdoutBytes": 106
+      },
+      {
+        "name": "blank",
+        "replies": 1,
+        "stdoutBytes": 106
+      }
+    ],
+    "listPredicatesForBlankAndEOF": "false\ntrue\n"
+  },
+  "liveInput": {
+    "stopped": "AbortError",
+    "lateReply": "ignored",
+    "recovered": true,
+    "errors": [
+      "Input chunk must contain 1 to 4096 bytes",
+      "Input chunk must contain 1 to 4096 bytes",
+      "onInput must return a Uint8Array or null",
+      "input disconnected"
+    ],
+    "binary": {
+      "sha256": "47011dc139b1affc6ac68b94e1e9172613609ece95239c39ac56f0c6a11d6ea1",
+      "chunkBytes": [
+        4096,
+        3
+      ],
+      "requestsIncludingEOF": 3
+    }
+  }
+}

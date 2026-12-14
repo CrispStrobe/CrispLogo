@@ -1,0 +1,988 @@
+{
+  "schema": "crisplogo-crispllvm-qualification/1",
+  "environment": "Node/WASI; generated C99 applications",
+  "package": "0.6.1",
+  "adapter": "0.8.0",
+  "manifestSha256": "3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55",
+  "packageSourceRevision": "3092ee5f34b8a6a2df91f9eff43df1aa3d7ce6c3",
+  "logocSha256": "b68c2317cfe3ce87bc09aed3ce9991fe7b2fedaa20e7d7b4b2d86b094207875c",
+  "sourceRevision": "a68a5abbcbf09682fa00ae07c6ee997ec3060c00",
+  "qualificationSha256": "aed01c74fa5c55d1d66f2f012d9e0592390baf99fb6bc5b74fcda6ea8e712e60",
+  "nativeCompiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "node": "v22.12.0",
+  "nodeOptions": [],
+  "host": {
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "pass": true,
+  "results": [
+    {
+      "name": "semantics",
+      "sourceSha256": "f3bd8efa5fce2f5f2e4240ad4e01e8e471fef47407fe12b364e12480a66a0429",
+      "pass": true,
+      "generatedCSha256": "347010ccb9c14fcdeba22f25d5679277c53008a46c91a2bdde8d3c2605c3fa64",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "5\n90\n0\n-1\n120\n9\n3\ndone\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "93cfca3425773b110f9a7c2a5d719da281c60f896582cd42b29ab17cb16154cb",
+      "wasmBytes": 41933,
+      "wasm": {
+        "stdout": "5\n90\n0\n-1\n120\n9\n3\ndone\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "computed-lists",
+      "sourceSha256": "d680441650956d71885b6e2a25bdeb76a574f0d6f2e60eb64d397130f8e96619",
+      "pass": true,
+      "generatedCSha256": "597c46ca41efc33454f4a6be2430fc1df3329a017abb3db7f0ea2f4e8252424a",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "91f4faab721ad077ed53ba78756a880681aa8cb43d19e19941b07d0c58010572",
+      "wasmBytes": 65942,
+      "wasm": {
+        "stdout": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "word-member",
+      "sourceSha256": "285a473dfed002a20c8ef4bc2c08230dd9ee222e2804bd3ee0d650f8064ac6b0",
+      "pass": true,
+      "generatedCSha256": "ec867149bb9d441561ab7d5b2800678754a2b1242ec80426a26eaef4dedea2da",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "BcDe\nAaaa\nabc\nABCD\n\n\n\n\n\n1234\n00123\n123\n\ne10\nn10\ntrue\nfalse\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "93b8da94b80d895bbbeefc6ea2c2376a5c898714cf4ebb3962a90148d2bde615",
+      "wasmBytes": 56679,
+      "wasm": {
+        "stdout": "BcDe\nAaaa\nabc\nABCD\n\n\n\n\n\n1234\n00123\n123\n\ne10\nn10\ntrue\nfalse\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-parent",
+      "sourceSha256": "b880e31e421d663ac88acb354479528214cbe6587c134fd2ee69557eafde74ba",
+      "pass": true,
+      "generatedCSha256": "ac127813de92ad8e5973fcb28d0b2043e1461552fa89c9494b6efa5f120ad68c",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "/\n/\n/a\n/a/b\n/\n/a/\n/a/\n/\n/\n/a/b/\n/a/b\nfoo\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "b70627830730070f877c2df061ea947c477b3760ca50802eda1e93be2fb2ae87",
+      "wasmBytes": 62090,
+      "wasm": {
+        "stdout": "/\n/\n/a\n/a/b\n/\n/a/\n/a/\n/\n/\n/a/b/\n/a/b\nfoo\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-ext",
+      "sourceSha256": "440d81adfd3baa5dee79998f585d711918bcba5b90200f5281d7302ebb1c1687",
+      "pass": true,
+      "generatedCSha256": "136a844b0b7ff1190d49f330384ee031a76034c3ec2487aac38d7fc0f19b69d0",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "\nhtml\nprofile\n\ncss\njson\n\n\n\ntxt\n\n002\n\njssvg\nmixed\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "c53e3c5dcbba6337c4a4ca87fd2958b66e84504c638ea69d1fd54a8f34f83e60",
+      "wasmBytes": 57279,
+      "wasm": {
+        "stdout": "\nhtml\nprofile\n\ncss\njson\n\n\n\ntxt\n\n002\n\njssvg\nmixed\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-mime",
+      "sourceSha256": "088549b39be17de50c27255df2e0bbef0400ca8b559e6b592b9b7527dcf9af6a",
+      "pass": true,
+      "generatedCSha256": "2d6c2bafd2b11669d9b77d605bddf37dbf7e9a27f13ce5e05305f7989b51e173",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "text/html\ntext/html\ntext/html\ntext/html\ntext/css\ntext/css\napplication/javascript\napplication/javascript\napplication/json\napplication/json\ntext/plain\ntext/plain\nimage/svg+xml\nimage/svg+xml\nimage/png\nimage/png\nimage/jpeg\nimage/jpeg\nimage/jpeg\nimage/jpeg\nimage/gif\nimage/gif\nimage/bmp\nimage/bmp\nimage/x-icon\nimage/x-icon\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\nimage/svg+xml\napplication/json\napplication/javascript\napplication/octet-stream\ntext/plain\nimage/svg+xml\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "4193e76a63dcac097a745c4221207c0391c9cdadf9543fbc6e2d6d436dcfec3c",
+      "wasmBytes": 101704,
+      "wasm": {
+        "stdout": "text/html\ntext/html\ntext/html\ntext/html\ntext/css\ntext/css\napplication/javascript\napplication/javascript\napplication/json\napplication/json\ntext/plain\ntext/plain\nimage/svg+xml\nimage/svg+xml\nimage/png\nimage/png\nimage/jpeg\nimage/jpeg\nimage/jpeg\nimage/jpeg\nimage/gif\nimage/gif\nimage/bmp\nimage/bmp\nimage/x-icon\nimage/x-icon\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\nimage/svg+xml\napplication/json\napplication/javascript\napplication/octet-stream\ntext/plain\nimage/svg+xml\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "bar-word",
+      "sourceSha256": "e4ff1abbbff6c2f7c7cbde5cb84a408c3809a2e41080dea7d63dc002ce997cca",
+      "pass": true,
+      "generatedCSha256": "ffe5f7c36978da49e406a9ba508497f44cd0b5bde993dd57ae918c6031d56618",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "\nimage/svg+xml\ntwo words\n leading and trailing done\na\"b'c;[]()<>+-*/=:\ngrouped word\n[brackets] and (parentheses)\n007\n1n3\n-0\n3\ntrue\ntrue\nfalse\ntrue\n9\n0.001\n9\n0\n700\na b c[d]\ninside ] [ ( ) ; < > + - * / = : \" quote\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "6c1b13cce4f5899c5d6907eb483daf41728b01843a5bb00226ce3e93dcc4fea9",
+      "wasmBytes": 55543,
+      "wasm": {
+        "stdout": "\nimage/svg+xml\ntwo words\n leading and trailing done\na\"b'c;[]()<>+-*/=:\ngrouped word\n[brackets] and (parentheses)\n007\n1n3\n-0\n3\ntrue\ntrue\nfalse\ntrue\n9\n0.001\n9\n0\n700\na b c[d]\ninside ] [ ( ) ; < > + - * / = : \" quote\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-page",
+      "sourceSha256": "1c76bf8fe5fa5b0868c4791d522591bbb33fd4ed122b597e1a7055fdf8e737cf",
+      "pass": true,
+      "generatedCSha256": "676d5665580fd8ceaf069b7e44bb4ab6f541032e98b2dc569fde82b2349e64cf",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Pico Logo Files</title><style>\n<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Pico Logo Files</title><style>\n1\n151\n<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Pico Logo Files</title><style>\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "127d69da84dfef05877c11dc71a172c84945962384e91d8f3541f500442bcbdd",
+      "wasmBytes": 53686,
+      "wasm": {
+        "stdout": "<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Pico Logo Files</title><style>\n<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Pico Logo Files</title><style>\n1\n151\n<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Pico Logo Files</title><style>\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-head",
+      "sourceSha256": "6a2f61d46cb4c8573314e28c6120be2591b1981d7380f018e920bee98b9c9b45",
+      "pass": true,
+      "generatedCSha256": "e0dc2037fd8cbbf54ed269473b15b74f3b22e1878def314d5739c26b3122583c",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "10\n<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Pico Logo Files</title><style>\n:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101827;color:#e7edf7}*{box-sizing:border-box}body{margin:0;min-width:20rem}.app{max-width:58rem;margin:auto;padding:1rem}\n.masthead{display:flex;gap:.8rem;align-items:center;padding:1rem;background:#1b3455;border:1px solid #41658d;border-radius:.8rem}.mark{padding:.65rem;border-radius:.55rem;background:#50d2a6;color:#06271f;font-weight:bold}\n.eyebrow{margin:0;color:#9ce7d0;font-size:.75rem;font-weight:bold;letter-spacing:.1em}.masthead h1{margin:.1rem 0 0;font-size:1.3rem;overflow-wrap:anywhere}\n.toolbar,.upload{margin-top:1rem;padding:1rem;background:#172235;border:1px solid #293b56;border-radius:.7rem}.toolbar a,.entry a{color:#edf5ff;text-decoration:none}.toolbar a{color:#9ce7d0;font-weight:bold}\n.entries{margin:1rem 0;padding:0;list-style:none;border:1px solid #293b56;border-radius:.7rem;overflow:hidden}.entry{display:flex;gap:.65rem;align-items:center;padding:.65rem .8rem;background:#172235;border-bottom:1px solid #293b56}\n.entry:last-child{border:0}.entry:hover{background:#1c2b43}.entry a{flex:1;min-width:0;overflow-wrap:anywhere}.badge{padding:.2rem .4rem;border-radius:.3rem;background:#263b59;color:#a9c9ec;font-size:.65rem;font-weight:bold}\n.dir .badge{background:#164b4a;color:#9ce7d0}button{border:0;border-radius:.4rem;padding:.5rem .65rem;font:inherit;font-weight:bold;cursor:pointer}.delete{background:#422838;color:#ffb7c3}.primary{background:#50d2a6;color:#06271f}\nbutton:disabled{opacity:.55;cursor:wait}.upload{display:grid;gap:.65rem}.upload-row{display:flex;flex-wrap:wrap;gap:.65rem}\n.hint,#status{margin:0;color:#a9b9ce;font-size:.9rem}#status{min-height:1.25rem}@media(max-width:30rem){.app{padding:.7rem}.badge{display:none}}</style><body><main class=app>\ntrue\n10\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "a78e72c7773f0db991c1d7e55e0437be6d85e756f197ff6366b3ba7a58c0d767",
+      "wasmBytes": 66918,
+      "wasm": {
+        "stdout": "10\n<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Pico Logo Files</title><style>\n:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101827;color:#e7edf7}*{box-sizing:border-box}body{margin:0;min-width:20rem}.app{max-width:58rem;margin:auto;padding:1rem}\n.masthead{display:flex;gap:.8rem;align-items:center;padding:1rem;background:#1b3455;border:1px solid #41658d;border-radius:.8rem}.mark{padding:.65rem;border-radius:.55rem;background:#50d2a6;color:#06271f;font-weight:bold}\n.eyebrow{margin:0;color:#9ce7d0;font-size:.75rem;font-weight:bold;letter-spacing:.1em}.masthead h1{margin:.1rem 0 0;font-size:1.3rem;overflow-wrap:anywhere}\n.toolbar,.upload{margin-top:1rem;padding:1rem;background:#172235;border:1px solid #293b56;border-radius:.7rem}.toolbar a,.entry a{color:#edf5ff;text-decoration:none}.toolbar a{color:#9ce7d0;font-weight:bold}\n.entries{margin:1rem 0;padding:0;list-style:none;border:1px solid #293b56;border-radius:.7rem;overflow:hidden}.entry{display:flex;gap:.65rem;align-items:center;padding:.65rem .8rem;background:#172235;border-bottom:1px solid #293b56}\n.entry:last-child{border:0}.entry:hover{background:#1c2b43}.entry a{flex:1;min-width:0;overflow-wrap:anywhere}.badge{padding:.2rem .4rem;border-radius:.3rem;background:#263b59;color:#a9c9ec;font-size:.65rem;font-weight:bold}\n.dir .badge{background:#164b4a;color:#9ce7d0}button{border:0;border-radius:.4rem;padding:.5rem .65rem;font:inherit;font-weight:bold;cursor:pointer}.delete{background:#422838;color:#ffb7c3}.primary{background:#50d2a6;color:#06271f}\nbutton:disabled{opacity:.55;cursor:wait}.upload{display:grid;gap:.65rem}.upload-row{display:flex;flex-wrap:wrap;gap:.65rem}\n.hint,#status{margin:0;color:#a9b9ce;font-size:.9rem}#status{min-height:1.25rem}@media(max-width:30rem){.app{padding:.7rem}.badge{display:none}}</style><body><main class=app>\ntrue\n10\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "list-lput",
+      "sourceSha256": "49bc6ab20ee53486ee587214ff0eccb0018c35ea88972a6b9d3c26545147ad7b",
+      "pass": true,
+      "generatedCSha256": "7146098ccc57ec131de2e5b544ce36397e1d6e30e93983fdc5dad2e20ea80269",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "x\n[]\n0\n008 7\n1 007\nhead [a [b] []]\n1.23456\n007 [nest 3]\n007 [nest 3] [end 008]\n008\nnest 3\nleft 4 [kept 2]\nAB\nA B tail\nfalse\ntrue\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "3cedbd53d41a961b76cc31ae3395f7d8056ad69126a98db36a50faf2bdc69bca",
+      "wasmBytes": 72511,
+      "wasm": {
+        "stdout": "x\n[]\n0\n008 7\n1 007\nhead [a [b] []]\n1.23456\n007 [nest 3]\n007 [nest 3] [end 008]\n008\nnest 3\nleft 4 [kept 2]\nAB\nA B tail\nfalse\ntrue\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "http-element",
+      "sourceSha256": "ac7d80ced87a4aeb5f8201563a30ee3433a35407d24e4aef220bfdc898d5c65f",
+      "pass": true,
+      "generatedCSha256": "ce08fee486c936e445154695ff6440f7fb8512716c9e1a1adde00a2603bfe040",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "<h1>Hi</h1>\n<h1>Pico Logo Turtle</h1>\n<a href=/a>Parent directory</a>\n<p><a href=/left>left</a></p>\n<odd name data key=two words title=say \"hi\"><b>& raw</b></odd name>\n<007 id=001>009</007>\n<></>\n< =></>\n<p>a [b c] [] \"007 001</p>\n<p> x </p>\n<p>7 -2.5</p>\n<x a=0 b=1 c=2 d=3 e=4 f=5 g=6>y</x>\n<i>x</i>suffix\n<tag id=008>007 [nested 3]</tag>\nABCD\n<b>007</b>\n<a>old</a> tail\n<a>old</a>\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "9db256cc4836aa1e9f10fdd6c32b953b8d9d4fef22c4c10ca1de1b756cca2eab",
+      "wasmBytes": 72647,
+      "wasm": {
+        "stdout": "<h1>Hi</h1>\n<h1>Pico Logo Turtle</h1>\n<a href=/a>Parent directory</a>\n<p><a href=/left>left</a></p>\n<odd name data key=two words title=say \"hi\"><b>& raw</b></odd name>\n<007 id=001>009</007>\n<></>\n< =></>\n<p>a [b c] [] \"007 001</p>\n<p> x </p>\n<p>7 -2.5</p>\n<x a=0 b=1 c=2 d=3 e=4 f=5 g=6>y</x>\n<i>x</i>suffix\n<tag id=008>007 [nested 3]</tag>\nABCD\n<b>007</b>\n<a>old</a> tail\n<a>old</a>\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "http-element-boundary",
+      "sourceSha256": "fd9322d6e74cb97b6ef3534abfe76a851ec216423b378fb55ed4c63162ac7f81",
+      "pass": true,
+      "generatedCSha256": "84aa87cd21c74b59a39e60a9dc22a122367d1ea6b0729f166a2cc17500b2c85c",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "255\n<p>abcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefgh</p>\n255\n<p x=abcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcde></p>\n<p>abcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefgh</p>\n<p x=abcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcde></p>\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "d7067b3edf1ae02fe53e8e3d2463b3b99f0243f16e7b68cb11640facb16ad51a",
+      "wasmBytes": 59676,
+      "wasm": {
+        "stdout": "255\n<p>abcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefgh</p>\n255\n<p x=abcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcde></p>\n<p>abcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefgh</p>\n<p x=abcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcde></p>\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-parentlink",
+      "sourceSha256": "86e339709c2e1398fe7bc5d084df44eeaf5c76a56ccd0d82a4ef152fa667e07f",
+      "pass": true,
+      "generatedCSha256": "66758087765e966f178f2cb5f87b91785657a6dfef337f0e872800359b7284f6",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "0\n\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/b>Parent directory</a></nav>\n<nav class=toolbar><a href=foo>Parent directory</a></nav>\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/b/>Parent directory</a></nav>\n1\n<nav class=toolbar><a href=/sd>Parent directory</a></nav>\n<nav class=toolbar><a href=/sd>Parent directory</a></nav>\n<nav class=toolbar><a href=/alpha>Parent directory</a></nav>\n<nav class=toolbar><a href=/alpha>Parent directory</a></nav>\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "fab445c719aadd59120c08063f0dc36e3f21617c75da3c97b4208685c987eed2",
+      "wasmBytes": 79408,
+      "wasm": {
+        "stdout": "0\n\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/b>Parent directory</a></nav>\n<nav class=toolbar><a href=foo>Parent directory</a></nav>\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/>Parent directory</a></nav>\n<nav class=toolbar><a href=/a/b/>Parent directory</a></nav>\n1\n<nav class=toolbar><a href=/sd>Parent directory</a></nav>\n<nav class=toolbar><a href=/sd>Parent directory</a></nav>\n<nav class=toolbar><a href=/alpha>Parent directory</a></nav>\n<nav class=toolbar><a href=/alpha>Parent directory</a></nav>\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-script",
+      "sourceSha256": "3f2eeb0bfd46db826b2e08a8d6b40470aee6792ebcb881fa8601feff2b4e8e83",
+      "pass": true,
+      "generatedCSha256": "69624e669ff0cf1ccb59abaa1c498249734098b9afa5f492fbc5468173312dfc",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "7\n<script>var busy=false;function base(){var b=location.pathname;if(b.charAt(b.length-1)!='/')b+='/';return b}</script>\n<script>function status(t,wait){document.getElementById('status').textContent=t;var x=document.querySelectorAll('button,input');for(var i=0;i<x.length;i++)x[i].disabled=wait}</script>\n<script>function fail(){busy=false;status('That did not finish. Please try again.',false)}function done(t){status(t+' Refreshingâ¦',true);location.reload()}</script>\n<script>function uploaded(r){if(!r.ok)throw 0;done('Upload complete.')}</script>\n<script>function up(){if(busy)return;var f=document.querySelector('#f').files[0];if(!f)return;busy=true;status('Uploadingâ¦',true);fetch(base()+encodeURIComponent(f.name),{method:'PUT',body:f}).then(uploaded).catch(fail)}</script>\n<script>function remove(n){busy=true;status('Deleting '+n+'â¦',true);fetch(base()+encodeURIComponent(n),{method:'DELETE'}).then(function(r){if(!r.ok)throw 0;done('Deleted.')}).catch(fail)}</script>\n<script>document.addEventListener('click',function(e){var n=e.target.getAttribute('data-f');if(!n)return;if(busy)return;if(confirm('Delete '+n+'?'))remove(n)});</script>\ntrue\n7\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "0be2acec0952c7392cb10700a19f5f9f636c92ae903e987317dc4552f6d450df",
+      "wasmBytes": 63641,
+      "wasm": {
+        "stdout": "7\n<script>var busy=false;function base(){var b=location.pathname;if(b.charAt(b.length-1)!='/')b+='/';return b}</script>\n<script>function status(t,wait){document.getElementById('status').textContent=t;var x=document.querySelectorAll('button,input');for(var i=0;i<x.length;i++)x[i].disabled=wait}</script>\n<script>function fail(){busy=false;status('That did not finish. Please try again.',false)}function done(t){status(t+' Refreshingâ¦',true);location.reload()}</script>\n<script>function uploaded(r){if(!r.ok)throw 0;done('Upload complete.')}</script>\n<script>function up(){if(busy)return;var f=document.querySelector('#f').files[0];if(!f)return;busy=true;status('Uploadingâ¦',true);fetch(base()+encodeURIComponent(f.name),{method:'PUT',body:f}).then(uploaded).catch(fail)}</script>\n<script>function remove(n){busy=true;status('Deleting '+n+'â¦',true);fetch(base()+encodeURIComponent(n),{method:'DELETE'}).then(function(r){if(!r.ok)throw 0;done('Deleted.')}).catch(fail)}</script>\n<script>document.addEventListener('click',function(e){var n=e.target.getAttribute('data-f');if(!n)return;if(busy)return;if(confirm('Delete '+n+'?'))remove(n)});</script>\ntrue\n7\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "utf8-word",
+      "sourceSha256": "38785ffc5983e2dc30d7c26d488ae69125e745841d0096c86566854a55df76f6",
+      "pass": true,
+      "generatedCSha256": "d188f1ecf8bf798486bdff8930292ad776d3d005d6c1c3b2babc0bc6ad8fc449",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "Ã¤ä¸­ð7\n10\n1\n9\n1\n9\ntrue\nÃÎ£mixedÃ¤ä¸­ð\nfalse\nfalse\nraw [Ã¤];(ä¸­)+ð=7\nleft Ã¤\n ä¸­ð right\nleft Ã¤ ä¸­ð right\n[007 eÌ] Ã¤ä¸­ð7\nÃ¤ä¸­ð7 [007 eÌ]\nÃ\n¤\n¤ä¸­ð7\n\n7ð­¸ä¤Ã\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "5bf9357f8f2fc9e4271135de04088bdd1f014f08fe2784d227557ed16a55ec86",
+      "wasmBytes": 78357,
+      "wasm": {
+        "stdout": "Ã¤ä¸­ð7\n10\n1\n9\n1\n9\ntrue\nÃÎ£mixedÃ¤ä¸­ð\nfalse\nfalse\nraw [Ã¤];(ä¸­)+ð=7\nleft Ã¤\n ä¸­ð right\nleft Ã¤ ä¸­ð right\n[007 eÌ] Ã¤ä¸­ð7\nÃ¤ä¸­ð7 [007 eÌ]\nÃ\n¤\n¤ä¸­ð7\n\n7ð­¸ä¤Ã\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-rows",
+      "sourceSha256": "3f543c42ad57083743e093b3c459581698e9a2c56d9f92b980f2f350a69806c1",
+      "pass": true,
+      "generatedCSha256": "25027e9638fb4e3600e93dae0934af662a7f5f556f182e4f1e21c54757c761f3",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "/folder\n/sd/folder\n/007\n/\n/sd//more\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/Folder/>Folder/</a></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/sd/Folder/>Folder/</a></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/007/001/>001/</a></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=//>/</a></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=//>/</a></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/a&b/c\"d<e>/>c\"d<e>/</a></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/sd//more/>more/</a></li>\n<li class=entry><span class=badge>FILE</span><a href=/Folder>Folder</a><button class=delete data-f=Folder type=button>Delete</button></li>\n<li class=entry><span class=badge>FILE</span><a href=/sd/Folder>Folder</a><button class=delete data-f=Folder type=button>Delete</button></li>\n<li class=entry><span class=badge>FILE</span><a href=/007/001>001</a><button class=delete data-f=001 type=button>Delete</button></li>\n<li class=entry><span class=badge>FILE</span><a href=/></a><button class=delete data-f= type=button>Delete</button></li>\n<li class=entry><span class=badge>FILE</span><a href=/></a><button class=delete data-f= type=button>Delete</button></li>\n<li class=entry><span class=badge>FILE</span><a href=/a&b/c\"d<e>>c\"d<e></a><button class=delete data-f=c\"d<e> type=button>Delete</button></li>\n<li class=entry><span class=badge>FILE</span><a href=/sd//more>more</a><button class=delete data-f=more type=button>Delete</button></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/sd/first/>first/</a></li>\n<li class=entry><span class=badge>FILE</span><a href=/sd/first>first</a><button class=delete data-f=first type=button>Delete</button></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/alpha/>alpha/</a></li>\n<li class=entry><span class=badge>FILE</span><a href=/sd/004>004</a><button class=delete data-f=004 type=button>Delete</button></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/held/>held/</a></li>\n<li class=entry><span class=badge>FILE</span><a href=/sd/kept>kept</a><button class=delete data-f=kept type=button>Delete</button></li>\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "432699f72a881172545b902dbcf15bfc80c4cb0b5668cd1fd4c6c8d696a0f131",
+      "wasmBytes": 94150,
+      "wasm": {
+        "stdout": "/folder\n/sd/folder\n/007\n/\n/sd//more\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/Folder/>Folder/</a></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/sd/Folder/>Folder/</a></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/007/001/>001/</a></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=//>/</a></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=//>/</a></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/a&b/c\"d<e>/>c\"d<e>/</a></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/sd//more/>more/</a></li>\n<li class=entry><span class=badge>FILE</span><a href=/Folder>Folder</a><button class=delete data-f=Folder type=button>Delete</button></li>\n<li class=entry><span class=badge>FILE</span><a href=/sd/Folder>Folder</a><button class=delete data-f=Folder type=button>Delete</button></li>\n<li class=entry><span class=badge>FILE</span><a href=/007/001>001</a><button class=delete data-f=001 type=button>Delete</button></li>\n<li class=entry><span class=badge>FILE</span><a href=/></a><button class=delete data-f= type=button>Delete</button></li>\n<li class=entry><span class=badge>FILE</span><a href=/></a><button class=delete data-f= type=button>Delete</button></li>\n<li class=entry><span class=badge>FILE</span><a href=/a&b/c\"d<e>>c\"d<e></a><button class=delete data-f=c\"d<e> type=button>Delete</button></li>\n<li class=entry><span class=badge>FILE</span><a href=/sd//more>more</a><button class=delete data-f=more type=button>Delete</button></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/sd/first/>first/</a></li>\n<li class=entry><span class=badge>FILE</span><a href=/sd/first>first</a><button class=delete data-f=first type=button>Delete</button></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/alpha/>alpha/</a></li>\n<li class=entry><span class=badge>FILE</span><a href=/sd/004>004</a><button class=delete data-f=004 type=button>Delete</button></li>\n<li class=\"entry dir\"><span class=badge>DIR</span><a href=/held/>held/</a></li>\n<li class=entry><span class=badge>FILE</span><a href=/sd/kept>kept</a><button class=delete data-f=kept type=button>Delete</button></li>\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-dir-root-limit",
+      "sourceSha256": "cc8a4401bab6d101d6437936c9fbb26c25dc86efca1bb58f1f5a1dc378fd9477",
+      "pass": true,
+      "generatedCSha256": "b802f005837cab789b5b880269b815885afda1cf1c34e04868cb006cf9125be8",
+      "stdinSha256": "67036b3cee8bd7389e5dfa6c2e5a223e56461a89dfc375a5bf44492c6b17657a",
+      "native": {
+        "stdout": "<li class=\"entry dir\"><span class=badge>DIR</span><a href=/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/</a></li>\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "dc39cbf4d369b2f1ab1616dcf635bbca6e0920c8673f803f3b156b4aa78db40f",
+      "wasmBytes": 56927,
+      "wasm": {
+        "stdout": "<li class=\"entry dir\"><span class=badge>DIR</span><a href=/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/</a></li>\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-dir-root-overflow",
+      "sourceSha256": "cc8a4401bab6d101d6437936c9fbb26c25dc86efca1bb58f1f5a1dc378fd9477",
+      "pass": true,
+      "generatedCSha256": "13ce0bccb325366e1d57d93558729716f0c7a191d0aab49ae5dd34283fb97b7b",
+      "stdinSha256": "257d1285f4374e118fa56f93287f677962166c4e8df877a8395f6b6a07b337ff",
+      "native": {
+        "stdout": "",
+        "stderr": "pfs-dir-root-overflow.lgo:10:7: Out of space in pfs.direntry\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "890d8206dd53779f892ae0b5794e2520eee7b36309fbeed7fb870e872f961202",
+      "wasmBytes": 56927,
+      "wasm": {
+        "stdout": "",
+        "stderr": "pfs-dir-root-overflow.lgo:10:7: Out of space in pfs.direntry\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "pfs-dir-word-limit",
+      "sourceSha256": "cc8a4401bab6d101d6437936c9fbb26c25dc86efca1bb58f1f5a1dc378fd9477",
+      "pass": true,
+      "generatedCSha256": "611637f2f554fb7c5f783d964b61ef6d8072e6e7efc1afa645d3400337a50295",
+      "stdinSha256": "78f01ffa70da43828ebcd4e8ac3ece716d2029d6e8005bf1f1440104bdd5e340",
+      "native": {
+        "stdout": "<li class=\"entry dir\"><span class=badge>DIR</span><a href=/a/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/</a></li>\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "650f3b834a1ec13d92f94f3c5d7e46593f36ed9ed16082eb125bf5c61120978b",
+      "wasmBytes": 56927,
+      "wasm": {
+        "stdout": "<li class=\"entry dir\"><span class=badge>DIR</span><a href=/a/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/</a></li>\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-dir-word-overflow",
+      "sourceSha256": "cc8a4401bab6d101d6437936c9fbb26c25dc86efca1bb58f1f5a1dc378fd9477",
+      "pass": true,
+      "generatedCSha256": "0dfeb534e0748642816fcdcbb5f7a2bbc782bf26d3a1250a9b90142dd184f5ec",
+      "stdinSha256": "efaa16b6cadfd98249e298f411d508c055219fa0c824a482a66849755bcc2f3c",
+      "native": {
+        "stdout": "",
+        "stderr": "pfs-dir-word-overflow.lgo:10:7: Out of space in pfs.direntry\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "a025c6a9ee64cd2a71820f352040321193e95993ec969088a51e438334994372",
+      "wasmBytes": 56927,
+      "wasm": {
+        "stdout": "",
+        "stderr": "pfs-dir-word-overflow.lgo:10:7: Out of space in pfs.direntry\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "pfs-dir-link-limit",
+      "sourceSha256": "4c72bf4f430b3401c470a56c196e331b949691996f60a346b216602c498e021b",
+      "pass": true,
+      "generatedCSha256": "b86de772c811812c83d4f7d7f4e49508e61fcbe859908f24760f12462f08693c",
+      "stdinSha256": "7fddb0e27951660f4f29f0b21c9ad43cb92f9749048f853e1dde6786b81d16de",
+      "native": {
+        "stdout": "<a href=/ab/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/</a>\n",
+        "stderr": "pfs-dir-link-limit.lgo:10:7: Out of space in pfs.direntry\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "eadeed503580f2e889fb9481c44eb518e910cc1808e8386644236910177520ad",
+      "wasmBytes": 59141,
+      "wasm": {
+        "stdout": "<a href=/ab/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn/</a>\n",
+        "stderr": "pfs-dir-link-limit.lgo:10:7: Out of space in pfs.direntry\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "pfs-dir-link-overflow",
+      "sourceSha256": "cc8a4401bab6d101d6437936c9fbb26c25dc86efca1bb58f1f5a1dc378fd9477",
+      "pass": true,
+      "generatedCSha256": "cf165e3aaf76c68f2f6a04b27bafa6058af204635032458517601256204564fc",
+      "stdinSha256": "02a5cd2e11ee4ccaa3e651c68e9f1c7c18d01337647dba33a519f8f53afb4836",
+      "native": {
+        "stdout": "",
+        "stderr": "pfs-dir-link-overflow.lgo:9:20: File http.element is too big in pfs.direntry\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "d473334843053a5e1268ff07e6312b40975cc92d88c334a364a3e1cada4de4f4",
+      "wasmBytes": 56927,
+      "wasm": {
+        "stdout": "",
+        "stderr": "pfs-dir-link-overflow.lgo:9:20: File http.element is too big in pfs.direntry\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "pfs-file-root-limit",
+      "sourceSha256": "6b6d4ac47ab109c29d3b491444e993b0803cf98f2bb068a9864a8dd901a203cb",
+      "pass": true,
+      "generatedCSha256": "764447f0097e0cd18c171d21ce1f91fbded8b5b9e5498ef45dc27e334d894bf5",
+      "stdinSha256": "ec7d8a2226cfc9d8739395a7eb61fac1127c1dbbae37704b842777c8ec49ff56",
+      "native": {
+        "stdout": "<li class=entry><span class=badge>FILE</span><a href=/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</a><button class=delete data-f=nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn type=button>Delete</button></li>\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "50bc2037870c11529eaff90787980a4606610a042054f9e57654b20b19e47385",
+      "wasmBytes": 58064,
+      "wasm": {
+        "stdout": "<li class=entry><span class=badge>FILE</span><a href=/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</a><button class=delete data-f=nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn type=button>Delete</button></li>\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-file-root-overflow",
+      "sourceSha256": "6b6d4ac47ab109c29d3b491444e993b0803cf98f2bb068a9864a8dd901a203cb",
+      "pass": true,
+      "generatedCSha256": "14c5ec33764c4d8f387de58b0980cff72fccc8f09040aef95bf64b1ad66d865d",
+      "stdinSha256": "c42169c430696f01e38e2ce1adf6e416001c5a879b428b9e505e455e10b8bd98",
+      "native": {
+        "stdout": "",
+        "stderr": "pfs-file-root-overflow.lgo:17:7: Out of space in pfs.fileentry\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "1c0ef80feac5d84406904b6f3861929f9b80be851a1574689281cd6e1332cc17",
+      "wasmBytes": 58064,
+      "wasm": {
+        "stdout": "",
+        "stderr": "pfs-file-root-overflow.lgo:17:7: Out of space in pfs.fileentry\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "pfs-file-word-limit",
+      "sourceSha256": "6b6d4ac47ab109c29d3b491444e993b0803cf98f2bb068a9864a8dd901a203cb",
+      "pass": true,
+      "generatedCSha256": "932932d49c100b0e6746856e3667de624097f4d613def36e9c6a555a5c0594be",
+      "stdinSha256": "c0f34caad95dcd53251874a9ca4c4d7f011ef21c1ade8abae8ad9e66d60f20f2",
+      "native": {
+        "stdout": "<li class=entry><span class=badge>FILE</span><a href=/ab/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</a><button class=delete data-f=nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn type=button>Delete</button></li>\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "7a7fe08fc781797601d4d59ab5a4b3e0a8dd2b02a1d7a04d057552c475fe5b41",
+      "wasmBytes": 58064,
+      "wasm": {
+        "stdout": "<li class=entry><span class=badge>FILE</span><a href=/ab/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</a><button class=delete data-f=nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn type=button>Delete</button></li>\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-file-word-overflow",
+      "sourceSha256": "6b6d4ac47ab109c29d3b491444e993b0803cf98f2bb068a9864a8dd901a203cb",
+      "pass": true,
+      "generatedCSha256": "70c4507d3918e5704279d06030dc1af050e9e846d6f74cd3e16617fba44c2440",
+      "stdinSha256": "4a1ea3ec3772fc5cad4fcc3df385eff35af493fcdb2f8b09119f40d90e6e0fbe",
+      "native": {
+        "stdout": "",
+        "stderr": "pfs-file-word-overflow.lgo:17:7: Out of space in pfs.fileentry\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "e1244b17cdf020868838ec92d58fbbcc7ea178841f449678e457b6f02c8edef8",
+      "wasmBytes": 58064,
+      "wasm": {
+        "stdout": "",
+        "stderr": "pfs-file-word-overflow.lgo:17:7: Out of space in pfs.fileentry\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "pfs-file-link-limit",
+      "sourceSha256": "e24e8cc672e4088b38401ccf2d0e542048b8be6565570d01ba372192028ab928",
+      "pass": true,
+      "generatedCSha256": "ac847bbe0f2d5dcc7175c547437ab7e6d4b4744003d9d773afb2702cddccfd7c",
+      "stdinSha256": "ab21f35c1e116f7b86124ce6256e83cefbac2739ba8032edf88c13711c01cbc9",
+      "native": {
+        "stdout": "<a href=/ab/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</a>\n",
+        "stderr": "pfs-file-link-limit.lgo:17:7: Out of space in pfs.fileentry\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "9699c3547d5bb3d5ef97890d4587ca3aba3c2e4f437dcb411b78ecfeef425e14",
+      "wasmBytes": 59628,
+      "wasm": {
+        "stdout": "<a href=/ab/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn>nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</a>\n",
+        "stderr": "pfs-file-link-limit.lgo:17:7: Out of space in pfs.fileentry\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "pfs-file-link-overflow",
+      "sourceSha256": "6b6d4ac47ab109c29d3b491444e993b0803cf98f2bb068a9864a8dd901a203cb",
+      "pass": true,
+      "generatedCSha256": "6eff3fdb6de45a14705294a750200b41823633efcbfebfa92798f369ef3fd7a2",
+      "stdinSha256": "ed675092e3964d9fa95939f8782ef348604296362f810130d0017cce0d803963",
+      "native": {
+        "stdout": "",
+        "stderr": "pfs-file-link-overflow.lgo:15:20: File http.element is too big in pfs.fileentry\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "9e0cf4e8e14769973da235d614bd7e5d9cf1077ff2ec41dc5c3836c2cc3f2f52",
+      "wasmBytes": 58064,
+      "wasm": {
+        "stdout": "",
+        "stderr": "pfs-file-link-overflow.lgo:15:20: File http.element is too big in pfs.fileentry\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "http-element-odd",
+      "sourceSha256": "af1dd6501317165ad9b0a36d0eec5eaa74c22a2e1ae38779ae12b29451c960fa",
+      "pass": true,
+      "generatedCSha256": "dc15aeb6bda22644a0c68ec8d623770504bcb3508f8caef57d7775373e7f0e4b",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "",
+        "stderr": "http-element-odd.lgo:1:8: Not enough inputs to HtTp.ElEmEnT\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "cbfa5a42ccee8303c64acd60d93c39ec518322730f2e529c50b47fbe03498664",
+      "wasmBytes": 23386,
+      "wasm": {
+        "stdout": "",
+        "stderr": "http-element-odd.lgo:1:8: Not enough inputs to HtTp.ElEmEnT\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "http-element-number",
+      "sourceSha256": "c4af2011877fa65f18623469548d89b011cf82accc28c42724046f7ab516f7c8",
+      "pass": true,
+      "generatedCSha256": "2a8c46f5950bdc6acc6822007f6e4725554314f4eea1812c7b5671a22685ba68",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "",
+        "stderr": "http-element-number.lgo:1:7: Http.Element doesn't like 7 as input\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "c6cc45cb171b544c06dcb483228e8c181d6aeb732e3583c4aa603870aab519ad",
+      "wasmBytes": 26229,
+      "wasm": {
+        "stdout": "",
+        "stderr": "http-element-number.lgo:1:7: Http.Element doesn't like 7 as input\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "http-element-overflow",
+      "sourceSha256": "782c871e9e2e3e6b48f343dbbdf525448ec12c549e50def957060392acc825a1",
+      "pass": true,
+      "generatedCSha256": "ee3c67a9676aa298e14a82ae0395b3e8df599c6720aee5d6f4e8cefe2872767a",
+      "stdinSha256": "bad1cc977b0502101b525748abd30a739f087a8caaca4d17f196f2ffc7c953c6",
+      "native": {
+        "stdout": "",
+        "stderr": "http-element-overflow.lgo:1:7: File Http.Element is too big\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "6a7ea53a04d1ed8a2b02b8311bb3c8745c8c237603229a4cba89471dbc141106",
+      "wasmBytes": 38692,
+      "wasm": {
+        "stdout": "",
+        "stderr": "http-element-overflow.lgo:1:7: File Http.Element is too big\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "pfs-parentlink-boundary",
+      "sourceSha256": "64c5b93e7f9d70dca5cdf262f02b2bcde70c9bb37ee88edff965c2902618dca4",
+      "pass": true,
+      "generatedCSha256": "7a8652d0f36163fa50180af27fddcbf904ee1815b094ec2ba529354bcbd0c840",
+      "stdinSha256": "e290eec7ad09764d99af38712af702157f3e983f792fe04cb549ad15c2cb6c9f",
+      "native": {
+        "stdout": "<nav class=toolbar><a href=/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa>Parent directory</a></nav>\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "e074237b3d9546e693c8dc2add613c848ea36c2251b75518b156c7e96b0d6699",
+      "wasmBytes": 63394,
+      "wasm": {
+        "stdout": "<nav class=toolbar><a href=/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa>Parent directory</a></nav>\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-parentlink-overflow",
+      "sourceSha256": "64c5b93e7f9d70dca5cdf262f02b2bcde70c9bb37ee88edff965c2902618dca4",
+      "pass": true,
+      "generatedCSha256": "755af6c7e27ccef513df30b6f12f9c402c987e47e0e652d74d1d3ddf43ad61e9",
+      "stdinSha256": "e838fd99efceeeafea76f421840f0b161f664f506c2f57d975fa9362020cf778",
+      "native": {
+        "stdout": "",
+        "stderr": "pfs-parentlink-overflow.lgo:16:13: Out of space in pfs.parentlink\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "be9a8227cd7fe61187ecfa5682aa9e21f56c9b5421162df2d43413f5fd356c6b",
+      "wasmBytes": 63394,
+      "wasm": {
+        "stdout": "",
+        "stderr": "pfs-parentlink-overflow.lgo:16:13: Out of space in pfs.parentlink\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "http-element-cancel",
+      "sourceSha256": "6d3e2af8a38323f64731844b76d536da4ffee2ee387b58e93d084ed13b5ce222",
+      "pass": true,
+      "hostSha256": "e5488f0fc5b6ce29298fda25156bad5f6a1eb5da3f7f9609df8e93356a0fd189",
+      "generatedCSha256": "1bfd2b3ba8e154f1ea5f436da9d497d70921879a0c1dd5b7018f7da9fe19ffa6",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "cancelled\nrestarted\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "bba7be8fbe24e0c048664cf47afb305acc7b57efe7ca4eb0ea79dc2f277179e6",
+      "wasmBytes": 49984,
+      "wasm": {
+        "stdout": "cancelled\nrestarted\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "lput-container",
+      "sourceSha256": "5f628912270ade292486ec48adae2b66e8ab1ce62c9ce671c749181e8a3ba2b8",
+      "pass": true,
+      "generatedCSha256": "d23ad8062c0df1c09a08eae97b4e34032cfb07ca6c2edc40010cecc56f52ed48",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "",
+        "stderr": "lput-container.lgo:2:9: LpUt doesn't like bad as input in probe\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "e84fa6ca200d55b8b325747980dbaff052109a492416733e89bf322ada455042",
+      "wasmBytes": 23547,
+      "wasm": {
+        "stdout": "",
+        "stderr": "lput-container.lgo:2:9: LpUt doesn't like bad as input in probe\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "page-literal-boundary",
+      "sourceSha256": "c7e2902069cd39e0a381db70b09b7aebf3cbec15bf151eb4bf6783a2e52c2b62",
+      "pass": true,
+      "generatedCSha256": "2239503ded75560d52d888a716123eb3786c7325a6f35aaca2931423cac3332b",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n<tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:\n240\n000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007\n240\ntrue\nfalse\ntrue\ntrue\nfalse\n9\n0\n7\n239\n239\n700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n<tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "93b245165168586baf0128dd3a2ccbe29615ad229dbf4f6dbfc080bdf2b79fc8",
+      "wasmBytes": 73149,
+      "wasm": {
+        "stdout": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n<tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:\n240\n000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007\n240\ntrue\nfalse\ntrue\ntrue\nfalse\n9\n0\n7\n239\n239\n700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n<tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-ext-depth",
+      "sourceSha256": "714a51cddd811d2fc10ce2009c7a12a3fab3fe43abc1a8bc73d50265769166bf",
+      "pass": true,
+      "generatedCSha256": "85e65c8bf9771a8efeed2019390434e2b1401e88fc51b758533aee1cc8a72565",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "start\n",
+        "stderr": "pfs-ext-depth.lgo:6:6: Too many nested operations in pfs.ext\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "3450986d528fb2c4f5601444d9c57b7ea17a5af614c95e309fdbc4257edb578f",
+      "wasmBytes": 43840,
+      "wasm": {
+        "stdout": "start\n",
+        "stderr": "pfs-ext-depth.lgo:6:6: Too many nested operations in pfs.ext\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "pfs-ext-cancel",
+      "sourceSha256": "688b48c11739c6739e3731eba2a59ea4d35f648f29d1f502752490d32259f71e",
+      "pass": true,
+      "hostSha256": "e5488f0fc5b6ce29298fda25156bad5f6a1eb5da3f7f9609df8e93356a0fd189",
+      "generatedCSha256": "5efb9052c87c438092cc78a6ce1cc56c735b7a215a50823fcc918cf0fe430623",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "cancelled\nrestarted\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "7ed062bcbcd587317810e9f1c55253f64d903c51b690d59ddb712d11d45894cd",
+      "wasmBytes": 53848,
+      "wasm": {
+        "stdout": "cancelled\nrestarted\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "parcel-balanced",
+      "sourceSha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "pass": true,
+      "generatedCSha256": "d197c88359b58f754c8d6ee3fb9c16cfe409d2e0944b69a32bb87b52c9623681",
+      "stdinSha256": "b99c244c3444885a2cb7a999ba0cd073c46bcce6f277777dabde029bec3d26f1",
+      "native": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "365f984adf19887d2a8373edb85d5f092ac38ee9893d6d3368eede43482c17af",
+      "wasmBytes": 65986,
+      "wasm": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "parcel-uneven",
+      "sourceSha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "pass": true,
+      "generatedCSha256": "a5b7914b0cd648153004685eee0e06358fc505e1ed68a3185bb4429faff28453",
+      "stdinSha256": "0621e86edac27ee273f7b79d70d7f41fe5ce37d21faf1fc23b4b78b834f39dc5",
+      "native": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 5 Gold 0\nParcel weight 4 Choose blue or gold.\nBlue 9 Gold 0\nParcel weight 5 Choose blue or gold.\nBlue 14 Gold 0\nUneven delivery.\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "f6694123156d3f5527e8256de84597d8909eeed508b3343261c7ade1a62e2716",
+      "wasmBytes": 65986,
+      "wasm": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 5 Gold 0\nParcel weight 4 Choose blue or gold.\nBlue 9 Gold 0\nParcel weight 5 Choose blue or gold.\nBlue 14 Gold 0\nUneven delivery.\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "parcel-invalid",
+      "sourceSha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "pass": true,
+      "generatedCSha256": "df4819330b982f2db7b0562fd305c8ee082da19d53ddb2dee1b83aa0c2370e82",
+      "stdinSha256": "6ace33171ce0acb6891e3cc311d75a97aa429d77c05cba600d49ed9652ed49de",
+      "native": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended. Enter parcel to start again.\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "0466e8f5c74f2c7ea003a7a04d9b6121a9c55a6175f2dcec424bb95ca96a98bb",
+      "wasmBytes": 65986,
+      "wasm": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended. Enter parcel to start again.\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "parcel-eof",
+      "sourceSha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "pass": true,
+      "generatedCSha256": "a34e55845db1f82499b711f5ef35852026a6b89fd07bb24fa64c1e8d0365654c",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended.\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "232cfd81f8f0e7de2255afa07e6c200986d5159e556fd9a5305b292d62dbdf67",
+      "wasmBytes": 65986,
+      "wasm": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended.\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "input-original",
+      "sourceSha256": "c2a2cb1a0b9dcc6b6ec3536272b13cc47b4b524fc21d525a4d0dbfeaff64823c",
+      "pass": true,
+      "generatedCSha256": "8e182ab3bf2ffa6ccbb1b028d3e3dace9a115666f73f8d2f13ccb53f1e28f296",
+      "stdinSha256": "a0bee6616b5e5eae6799cb4525a884a82e7161614f11122bbdf4383b2ac05998",
+      "native": {
+        "stdout": "chosen:blue\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "24a159f873b0103f265955427149d2afbf80520e04546b6f75160afe76b098a2",
+      "wasmBytes": 37836,
+      "wasm": {
+        "stdout": "chosen:blue\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "input-changed",
+      "sourceSha256": "c2a2cb1a0b9dcc6b6ec3536272b13cc47b4b524fc21d525a4d0dbfeaff64823c",
+      "pass": true,
+      "generatedCSha256": "a3879f08519f05672f983c6a1d59f9658d7363a015c6d965bb149ee9a00fa325",
+      "stdinSha256": "3bb0ac0514ee5ab7e91040c7aba0e969bfb308a4035f3c883f3877e2e83f9dec",
+      "native": {
+        "stdout": "chosen:gold\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "842f98a0316769d31d33fa57a345df036ab8427b9f7a10e091064aeb8894bbfd",
+      "wasmBytes": 37836,
+      "wasm": {
+        "stdout": "chosen:gold\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "source-changed",
+      "sourceSha256": "1ce36065a193d1c63530786075019a0ca5e75c0c3d1c161e50625125d0b56e91",
+      "pass": true,
+      "generatedCSha256": "7c05961a7ae87bb9b00d629dabca41a62caf716d1a884a539c6616357220a7d3",
+      "stdinSha256": "3bb0ac0514ee5ab7e91040c7aba0e969bfb308a4035f3c883f3877e2e83f9dec",
+      "native": {
+        "stdout": "reply:gold\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "2ef74a2d462a80796314e0f00687e413da014ffcd0441db621c0a5fee7650723",
+      "wasmBytes": 37836,
+      "wasm": {
+        "stdout": "reply:gold\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "located-error",
+      "sourceSha256": "ec59b186e0b95805e1f8c689144c53f277d33b94ac12eea2df980124ec650ec4",
+      "pass": true,
+      "generatedCSha256": "115a424d87066e4b27c9f24d016ca14987a82404050b69d7afd201012cb07590",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "before\n",
+        "stderr": "located-error.lgo:2:9: Can't divide by zero\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "b14e00c6ace529fb8308922b9a537bf630dfd6fc55b5e34b243326e243eb32d3",
+      "wasmBytes": 32805,
+      "wasm": {
+        "stdout": "before\n",
+        "stderr": "located-error.lgo:2:9: Can't divide by zero\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "input-too-long",
+      "sourceSha256": "6d49739fed7834826c9ebe9bdbacae2a465bb08c87fd91b34b68725b89099d67",
+      "pass": true,
+      "generatedCSha256": "cc54c13b62c5cbc0f5d09126faf83190ed56ee87d631f22b650db44c1467a698",
+      "stdinSha256": "85e62acd750c4eb56b7b6a1d66dca5bfaac5f062608a1a893410d0288936c09a",
+      "native": {
+        "stdout": "ready\n",
+        "stderr": "input-too-long.lgo:2:7: READWORD input exceeds 255 bytes\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "8d314a71786f7266da098057db0de61d2287b2c1883d1b659adc6a136c517b54",
+      "wasmBytes": 37822,
+      "wasm": {
+        "stdout": "ready\n",
+        "stderr": "input-too-long.lgo:2:7: READWORD input exceeds 255 bytes\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "input-nul",
+      "sourceSha256": "6d49739fed7834826c9ebe9bdbacae2a465bb08c87fd91b34b68725b89099d67",
+      "pass": true,
+      "generatedCSha256": "090df046a4fc0beeb68bd43ef0200a582fa63fce0ab32fd290d58b9af11bbf87",
+      "stdinSha256": "3a100994c4e38751871e6e8eef9adad2b20177fdeaf650daacdcd74f4c9421e3",
+      "native": {
+        "stdout": "ready\n",
+        "stderr": "input-nul.lgo:2:7: READWORD input contains a NUL byte\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "c127e28c3062d87fc454ba37875007962bd78931ee51c5ad68f9b1417f2e11c7",
+      "wasmBytes": 37822,
+      "wasm": {
+        "stdout": "ready\n",
+        "stderr": "input-nul.lgo:2:7: READWORD input contains a NUL byte\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "square-callbacks",
+      "sourceSha256": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79",
+      "pass": true,
+      "hostSha256": "f739ef39252d2369ce6dfc7b53dd5c2198cd144ca47a39aed092d7d734ef92d2",
+      "generatedCSha256": "6b3a0a08e1e25c1c92fe3979cb8798536a41ce418aa99e29ebbaca65c23955fa",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "clear\nline 0 0 0 80\nline 0 80 80 80\nline 80 80 80 0\nline 80 0 0 0\nSquare complete\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "8ad6d52ba8ba608b691e24564bf100372b586db4912f3c4e73b2710c36a3f9a5",
+      "wasmBytes": 44880,
+      "wasm": {
+        "stdout": "clear\nline 0 0 0 80\nline 0 80 80 80\nline 80 80 80 0\nline 80 0 0 0\nSquare complete\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "cancel-restart",
+      "sourceSha256": "9e4cbb3aa163793c5fb1e8df54083bd503af8842eecb48166f08cf614d3d5d5f",
+      "pass": true,
+      "hostSha256": "e5488f0fc5b6ce29298fda25156bad5f6a1eb5da3f7f9609df8e93356a0fd189",
+      "generatedCSha256": "a567aac0270e4ee69b6a47902e55837c55853a94874d8577f283f58ffc431541",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "cancelled\nrestarted\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "dc704483aefd108e9e22de0252e5177c4a7b6d0cbb216c06ab1933aee79b5adf",
+      "wasmBytes": 24086,
+      "wasm": {
+        "stdout": "cancelled\nrestarted\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "dynamic-run-refused",
+      "sourceSha256": "bac887309bdc8d83e6bc314de49f2896c26381d2f94f39dee888ce651f051444",
+      "previousOutputPreserved": true,
+      "compiler": {
+        "stdout": "",
+        "stderr": "unsupported.lgo:2:1: unsupported or unknown procedure (run)\n",
+        "exitCode": 1
+      },
+      "pass": true
+    }
+  ],
+  "passed": 51,
+  "total": 51
+}
