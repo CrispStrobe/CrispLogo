@@ -146,6 +146,7 @@ static const char *sequence_reporter(LcOp op)
     case LC_MEMBER: return "lg_member_word";
     case LC_BUTFIRST: return "lg_butfirst";
     case LC_FPUT: return "lg_fput";
+    case LC_LPUT: return "lg_lput";
     case LC_REVERSE: return "lg_reverse";
     case LC_BEFORE_P: return "lg_before";
     default: return NULL;
@@ -413,7 +414,7 @@ static void expression(Emitter *e, int id, int loop, bool needs_value)
         fprintf(e->out, ", lg_num(1.0f), value%d)", a);
         break;
     case LC_LAST: case LC_BUTLAST: case LC_MEMBER:
-    case LC_BUTFIRST: case LC_FPUT: case LC_REVERSE: case LC_BEFORE_P:
+    case LC_BUTFIRST: case LC_FPUT: case LC_LPUT: case LC_REVERSE: case LC_BEFORE_P:
         fprintf(e->out, "%s(run, ", sequence_reporter(n->op));
         string_literal(e->out, n->text);
         fprintf(e->out, ", value%d", a);

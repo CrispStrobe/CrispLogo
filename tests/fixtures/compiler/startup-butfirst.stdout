@@ -1,0 +1,44 @@
+lphabet
+07
+
+123
+
+.25
+e6
+nf
+inf
+an
+true
+false
+0
+true
+false
+0
+
+007 two
+[007 [Blue]] tail
+true
+0
+0.333333 ignored
+007 Blue [gold]
+[007 [Blue [gold]]]
+true
+false
+9
+9
+true
+2
+visited
+[two]
+1
+replace
+[007 [Blue gold]] [later]
+changed
+[007 [Blue]] tail
+drop [007 [Blue]] tail
+007 [Blue [gold]] []
+[Blue [gold]] []
+007
+9
+07
+007 [Blue [gold]] []

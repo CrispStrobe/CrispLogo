@@ -438,6 +438,12 @@ function createRuntime(host, file) {
             switch (op) {
             case "item": return item(spelling, value, object);
             case "first": return item(spelling, 1, value);
+            case "butfirst":
+                if (word && logoText(value).length) return logoText(value).slice(1);
+                // Drop the old head, retaining immutable nested values. Measure
+                // the new tail's shape separately from the original list.
+                if (list && value.length) return Object.freeze(value.slice(1));
+                break;
             case "reverse":
                 // Words contain Logo bytes; nested lists remain immutable.
                 if (word) return logoText(value).split("").reverse().join("");

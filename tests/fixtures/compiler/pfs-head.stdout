@@ -1,0 +1,13 @@
+10
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pico Logo Files</title><style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101827;color:#e7edf7}*{box-sizing:border-box}body{margin:0;min-width:20rem}.app{max-width:58rem;margin:auto;padding:1rem}
+.masthead{display:flex;gap:.8rem;align-items:center;padding:1rem;background:#1b3455;border:1px solid #41658d;border-radius:.8rem}.mark{padding:.65rem;border-radius:.55rem;background:#50d2a6;color:#06271f;font-weight:bold}
+.eyebrow{margin:0;color:#9ce7d0;font-size:.75rem;font-weight:bold;letter-spacing:.1em}.masthead h1{margin:.1rem 0 0;font-size:1.3rem;overflow-wrap:anywhere}
+.toolbar,.upload{margin-top:1rem;padding:1rem;background:#172235;border:1px solid #293b56;border-radius:.7rem}.toolbar a,.entry a{color:#edf5ff;text-decoration:none}.toolbar a{color:#9ce7d0;font-weight:bold}
+.entries{margin:1rem 0;padding:0;list-style:none;border:1px solid #293b56;border-radius:.7rem;overflow:hidden}.entry{display:flex;gap:.65rem;align-items:center;padding:.65rem .8rem;background:#172235;border-bottom:1px solid #293b56}
+.entry:last-child{border:0}.entry:hover{background:#1c2b43}.entry a{flex:1;min-width:0;overflow-wrap:anywhere}.badge{padding:.2rem .4rem;border-radius:.3rem;background:#263b59;color:#a9c9ec;font-size:.65rem;font-weight:bold}
+.dir .badge{background:#164b4a;color:#9ce7d0}button{border:0;border-radius:.4rem;padding:.5rem .65rem;font:inherit;font-weight:bold;cursor:pointer}.delete{background:#422838;color:#ffb7c3}.primary{background:#50d2a6;color:#06271f}
+button:disabled{opacity:.55;cursor:wait}.upload{display:grid;gap:.65rem}.upload-row{display:flex;flex-wrap:wrap;gap:.65rem}
+.hint,#status{margin:0;color:#a9b9ce;font-size:.9rem}#status{min-height:1.25rem}@media(max-width:30rem){.app{padding:.7rem}.badge{display:none}}</style><body><main class=app>
+true
+10

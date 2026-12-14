@@ -119,6 +119,24 @@ class CompilerTests(unittest.TestCase):
         self.differential(fixture.read_bytes(), fixture.with_suffix(".stdout").read_bytes(),
                           flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
 
+    def test_archived_pfs_complete_head_pieces(self):
+        archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+        with zipfile.ZipFile(archive) as reviewed:
+            original = reviewed.read("pfs")
+        self.assertEqual(original, (ROOT / "logo/pfs").read_bytes())
+        start = original.index(b"to pfs.head\n")
+        helper, end, _ = original[start:].partition(b"\nend\n")
+        self.assertTrue(end)
+        fixture = FIXTURE.parent / "pfs-head.lgo"
+        self.assertIn(helper + end, fixture.read_bytes())
+        # The checked-in transcript independently specifies each of the ten
+        # pieces, in order, followed by retention checks after heap collection.
+        expected = fixture.with_suffix(".stdout").read_bytes()
+        self.assertEqual(len(expected.splitlines()), 13)
+        self.assertEqual(expected.splitlines()[0], b"10")
+        self.differential(fixture.read_bytes(), expected,
+                          flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+
     def test_page_literal_boundaries_preserve_exact_words_and_lifetime(self):
         fixture = FIXTURE.parent / "page-literal-boundary.lgo"
         expected = fixture.with_suffix(".stdout").read_bytes()
@@ -781,6 +799,112 @@ class CompilerTests(unittest.TestCase):
             'print :flipped\nprint first bf :flipped\n',
             '9 [1 2] 3\n3 [1 2]\n1 2\n', flags=("-DLOGO_LIST_HEAP_BYTES=2048",))
 
+    def test_lput_appends_one_owned_value_without_flattening(self):
+        fixture = FIXTURE.parent / "list-lput.lgo"
+        self.differential(fixture.read_bytes(), fixture.with_suffix(".stdout").read_bytes(),
+                          flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+
+    def test_lput_preserves_runtime_byte_words_and_blank_vs_eof(self):
+        word = b'\x81\t' + b'x' * 252 + b'\xff'
+        self.differential(
+            'make "saved lput readword [head]\n'
+            'repeat 100 [make "trash lput repcount [unused]]\n'
+            'print item 2 :saved\n'
+            'make "blank lput readword []\nmake "eof lput readword []\n'
+            'print count :blank\nprint word? first :blank\nprint empty? first :blank\n'
+            'print count :eof\nprint list? first :eof\nprint empty? first :eof\n',
+            word + b'\n1\ntrue\ntrue\n1\ntrue\ntrue\n',
+            stdin=word + b'\r\n\n', flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+
+    def test_lput_validates_the_container_before_the_element(self):
+        for expression, cause in (
+            ('LpUt :unset 42', "LpUt doesn't like 42 as input"),
+            ('LPUT :unset "word', "LPUT doesn't like word as input"),
+            ('lput 1 :unset', "lput doesn't like  as input"),
+            ('lPuT :unset []', "lPuT doesn't like  as input"),
+        ):
+            with self.subTest(expression=expression):
+                source = f'to probe\nlocal "unset\n  print {expression}\nend\nprobe\n'
+                result, oracle = self.differential(source, "", status=1)
+                self.assertEqual(oracle.stderr, f"{self.source}:5: {cause} in probe\n".encode())
+                self.assertEqual(result.stderr, f"{self.source}:3:9: {cause} in probe\n".encode())
+
+    def test_lput_evaluates_both_inputs_once_before_validation(self):
+        source = ('to seen :tag :value\n  print :tag\n  output :value\nend\n'
+                  '  print LpUt seen "left "element seen "right 9\n')
+        result, oracle = self.differential(source, 'left\nright\n', status=1)
+        cause = b"LpUt doesn't like 9 as input\n"
+        self.assertEqual(oracle.stderr, f"{self.source}:5: ".encode() + cause)
+        self.assertEqual(result.stderr, f"{self.source}:5:9: ".encode() + cause)
+
+    def test_parenthesized_lput_uses_the_shared_staging_budget(self):
+        def nested(count, leaf='"end'):
+            return '(LpUt ' * count + leaf + ' [])' * count
+
+        source = 'to probe\n  output ' + nested(8) + '\nend\nprint probe\n'
+        self.differential(source + 'print ' + nested(10) + '\n',
+                          '[' * 7 + 'end' + ']' * 7 + '\n' +
+                          '[' * 9 + 'end' + ']' * 9 + '\n')
+        source = 'to probe\n  output ' + nested(9) + '\nend\nprint probe\n'
+        result, oracle = self.differential(source, '', status=1)
+        cause = b'Too many nested operations in probe\n'
+        column = source.splitlines()[1].rfind('LpUt') + 1
+        self.assertTrue(oracle.stderr.endswith(cause), oracle.stderr)
+        self.assertEqual(result.stderr, f'{self.source}:2:{column}: '.encode() + cause)
+        # A callee must see the slots occupied by its caller's pending inputs.
+        source = ('to relay\n  output (lput "end [])\nend\n'
+                  'to probe\n  output ' + nested(8, 'relay') + '\nend\nprint probe\n')
+        result, oracle = self.differential(source, '', status=1)
+        cause = b'Too many nested operations in relay\n'
+        self.assertTrue(oracle.stderr.endswith(cause), oracle.stderr)
+        self.assertEqual(result.stderr, f'{self.source}:2:11: '.encode() + cause)
+
+    def test_lput_respects_the_existing_list_depth_boundary(self):
+        self.differential(
+            'make "value []\nrepeat 63 [make "value lput :value []]\n'
+            'repeat 63 [make "value first :value]\nprint empty? :value\n',
+            'true\n', flags=("-DLOGO_LIST_HEAP_BYTES=8192",))
+
+    def test_lput_refuses_unadmitted_profiles_without_replacing_output(self):
+        for target, reason in (
+            ('js', 'LpUt is outside the JavaScript profile'),
+            ('c89', 'LpUt is outside the compact C89 profile'),
+            ('mcs51', 'MCS-51 expects an integer expression in this position'),
+        ):
+            for source, line in (
+                ('print "before\n  localmake "value LpUt 2 []\n', 2),
+                ('to unused\n  localmake "value LpUt 2 []\nend\n', 2),
+            ):
+                with self.subTest(target=target, source=source):
+                    self.source.write_text(source, encoding='ascii')
+                    expected = f'{self.source}:{line}:20: {reason}\n'.encode()
+                    for previous in (b'previous successful output\x00\xff\n', None):
+                        if previous is None:
+                            self.generated.unlink()
+                        else:
+                            self.generated.write_bytes(previous)
+                        result = execute([COMPILER, '--target', target, self.source,
+                                          '-o', self.generated], self.cwd)
+                        self.assertEqual(result.returncode, 1, result.stdout)
+                        self.assertEqual(result.stderr, expected)
+                        if previous is None:
+                            self.assertFalse(self.generated.exists())
+                        else:
+                            self.assertEqual(self.generated.read_bytes(), previous)
+                        self.assertFalse(list(self.cwd.glob('example.c.tmp*')))
+
+    def test_lput_requires_exactly_two_inputs(self):
+        for source, count in (
+            ('print (lput 1)\n', 'few'),
+            ('print (lput 1 [] 2)\n', 'many'),
+        ):
+            with self.subTest(source=source):
+                # Like the other fixed-arity reporters, the diagnostic belongs
+                # to the reporter token, rather than its surplus input or ')'.
+                self.refusal(source, 1, 8)
+                self.assertIn(f'too {count} inputs to parenthesized reporter (lput)\n'.encode(),
+                              self.compile_logo().stderr)
+
     def test_sequence_reporters_preserve_readword_bytes_at_the_input_limit(self):
         word = b'\x81\t' + b'x' * 252 + b'\xff'
         self.differential(
@@ -847,6 +971,11 @@ class CompilerTests(unittest.TestCase):
             ('make "value [a]\n', 'repeat 20 [make "value se :value :value]\n', "Out of space"),
             ('make "value []\n', 'repeat 64 [make "value (list :value)]\n',
              "Compiled list nesting limit exceeded"),
+            ('make "value []\n', 'repeat 2000 [make "value lput repcount :value]\n',
+             "Out of space"),
+            ('make "value []\n', 'repeat 64 [make "value lput :value []]\n',
+             "Compiled list nesting limit exceeded"),
+            ('', 'print LpUt (word "a "b) 2\n', "LpUt doesn't like 2 as input"),
             (extension, 'make "value pfs.ext "' + '.' * 33 + 'TXT\n',
              "Too many nested operations"),
         ):

@@ -17,6 +17,8 @@ Each archive identifies its source snapshot. JavaScript `FPUT` and extended
 C99 page literals are available in the current source build and the tested
 compiler package retained with the
 [FPUT/page-literal qualification](qualification/2026-12-14-fput-page.md).
+The current source additionally supports JavaScript `BUTFIRST`/`BF` and rich-C99
+`LPUT`; distribution snapshots retain the source versions in their manifests.
 The preceding [REVERSE/MIME qualification](qualification/2026-12-14-reverse-mime.md)
 retains its own tested compiler snapshot.
 The [FIRST/extension qualification](qualification/2026-12-14-first-extension.md)
@@ -122,6 +124,17 @@ reporter retains its own diagnostic. Parenthesized `(first value)` shares
 the existing staged-input bound. As with `BEFORE?`, a procedure used as an
 input must return a value under the compiled required-output rule.
 
+`BUTFIRST value` (alias `BF`) removes the first byte of a word or the first
+element of a list. For example, `bf "007` reports `07`, `bf 007` reports
+the empty word, and `bf [head [blue gold] 007]` reports `[[blue gold] 007]`.
+Single-element lists produce an empty list. The original value stays intact;
+computed tails and their nested elements remain valid after the input
+procedure returns. `READWORD` values use byte semantics, including bytes above
+127. Empty words, empty lists and unassigned locals report the authored
+reporter's spelling and location. Inputs run once, and parenthesized calls
+share the existing staged-input bound and compiled required-output rule.
+Tail construction retains the same list depth and occurrence-cell limits.
+
 `REVERSE value` reverses a word's bytes or a list's outer order. Numeric
 values first use Logo's printed spelling: `reverse 007` gives `7`, while
 `reverse "007` gives `700`. Empty words and lists retain their respective
@@ -209,7 +222,7 @@ combines these reporters with dynamic variables, nesting and structural equality
 The JavaScript profile allows 64 list levels and 65,535 elements per result,
 counting a nested list’s contents each time it appears. A stored procedure
 can have eight parenthesized `INT`, `ABS`, `SIN`, `REMAINDER`, `RANDOM`,
-`RERANDOM`, `BEFORE?`/`BEFOREP`, `FIRST`, `REVERSE`, `FPUT` or list calls waiting for inputs across its call chain.
+`RERANDOM`, `BEFORE?`/`BEFOREP`, `FIRST`, `BUTFIRST`/`BF`, `REVERSE`, `FPUT` or list calls waiting for inputs across its call chain.
 Crossing a limit reports the position of the call in the Logo source.
 
 `WHILE [predicate] [instructions]` is supported with a literal single-expression
@@ -477,7 +490,7 @@ returned text as a UTF-8 `.mjs` file.
 | Computed lists | `LIST` retains each input as one element. `SENTENCE` (alias `SE`) splices each list input one level. Both take two inputs by default and zero through sixteen in parentheses. Inputs evaluate in order. Numeric inputs become words in their printed Logo spelling. |
 | Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus on literals, variables and reporter expressions, grouped expressions and `REPCOUNT`. |
 | Numeric reporters | `INT` truncates toward zero, `ABS` reports magnitude and `SIN` takes degrees. `REMAINDER` truncates two finite inputs, preserves the dividend’s sign for a nonzero result and reports division by zero if the truncated divisor is zero. |
-| Word and list operations | `FIRST`, `BUTFIRST/BF` and `REVERSE` work on words or lists. `LAST` and `BUTLAST/BL` accept words, including numeric word spellings; empty words preserve the interpreter's errors, and a one-character `BUTLAST` returns the empty word. Lists receive a positioned profile refusal for these two reporters. `FPUT` prepends one value to a list, preserving nested lists. `BEFORE?/BEFOREP` compares two words’ printed spellings in case-sensitive lexical order. |
+| Word and list operations | `FIRST`, `BUTFIRST/BF` and `REVERSE` work on words or lists. `LAST` and `BUTLAST/BL` accept words, including numeric word spellings; empty words preserve the interpreter's errors, and a one-character `BUTLAST` returns the empty word. Lists receive a positioned profile refusal for these two reporters. `FPUT` prepends and `LPUT` appends one value to a list, preserving nested lists. `BEFORE?/BEFOREP` compares two words’ printed spellings in case-sensitive lexical order. |
 | Random values | One-input `RANDOM n` draws from the host until `RERANDOM` selects seed zero or `(rerandom seed)` selects an explicit seed. Each run owns its PCG32 state. The finite bound must be at least 1 and fit a signed integer before truncation. |
 | Predicates and counts | `EQUAL?`, `NOTEQUAL?`, `EMPTY?`, `LIST?`, `WORD?` and `NUMBER?` also accept the corresponding names ending in `P`. `COUNT` counts immediate list elements or the characters of a word. A number is counted using its printed Logo spelling. |
 | Indexing | `ITEM index object` selects a one-based list element or one character of a word. Nested lists and the spelling of words such as `003` survive selection. A numeric object supplies its printed spelling. The interpreter truncates a representable fractional index toward zero. |
@@ -557,8 +570,21 @@ restriction. Data-list atoms and binding names retain their previous
 escape restrictions. JavaScript, compact C89 and MCS-51 explicitly refuse
 this C99 literal form, including inside unused procedures. This enables
 the unchanged `pfs.ext` and `pfs.mime` pair, including SVG's MIME type, and
-the first `pfs.head` page expression. `LPUT`, complete page construction and
-filesystem/HTTP operations retain separate scope.
+the complete ten-piece `pfs.head` helper through rich-C99 `LPUT`. The remaining
+page helpers, including `HTTP.ELEMENT`, and filesystem/HTTP operations retain
+separate scope.
+
+`LPUT element list` appends exactly one element: `lput [red blue] [green]`
+reports `[green [red blue]]`. A number becomes a word in its printed Logo
+spelling, while a quoted numeric word keeps its leading zeros. Empty words
+and empty lists remain distinct values. The container and nested values
+stay intact, including across procedure returns and garbage collection.
+Inputs run once from left to right, then the container is checked before
+the element. Invalid values retain the authored `LPUT` spelling and location.
+Parenthesized calls use the existing shared input-staging bound; results use
+the existing heap and list-depth bounds. This operation is admitted only by
+the rich-C99 profile. JavaScript, compact C89 and MCS-51 still refuse it with
+a positioned diagnostic and preserve previous output files.
 
 Rich C99 supports an unparenthesized direct self-call as the complete input
 to `OUTPUT`/`OP`, such as `op pfs.ext :rest`. Inputs run once, left to right,

@@ -15,6 +15,9 @@ import {runLogo as runReverse} from './startup-reverse.mjs';
 import {runLogo as runReverseBytes} from './reverse-bytes.mjs';
 import {runLogo as runFput} from './startup-fput.mjs';
 import {runLogo as runFputBytes} from './fput-bytes.mjs';
+import {runLogo as runButfirst} from './startup-butfirst.mjs';
+import {runLogo as runSort} from './startup-sort.mjs';
+import {runLogo as runButfirstBytes} from './butfirst-bytes.mjs';
 import {runLogo as runWhileInput} from './while-input.mjs';
 import parcelInputs from './parcel-inputs.mjs';
 
@@ -52,6 +55,23 @@ async function replay() {
   const startupFirst = await consoleRun('startup-first');
   const startupReverse = await consoleRun('startup-reverse');
   const startupFput = await consoleRun('startup-fput');
+  const startupButfirst = await consoleRun('startup-butfirst');
+  const startupSort = await consoleRun('startup-sort');
+  const butfirstInput = new Uint8Array([0x80, 120, 0xff, 10, 108, 97, 116, 101, 114, 10]);
+  const butfirstByteWorker = await consoleRun('butfirst-bytes', butfirstInput);
+  const tailReplays = {};
+  for (const [name, program] of [['startup-butfirst', runButfirst], ['startup-sort', runSort],
+    ['butfirst-bytes', runButfirstBytes]]) {
+    tailReplays[name] = [];
+    for (let replay = 0; replay < 2; replay++) {
+      let text = '', offset = 0;
+      const diagnostics = [];
+      const status = program({write: part => { text += part; },
+        readByte: () => offset < butfirstInput.length ? butfirstInput[offset++] : -1,
+        diagnostic: event => diagnostics.push(event)});
+      tailReplays[name].push({status, text, diagnostics});
+    }
+  }
   const fputReplays = [], fputByteReplays = [];
   const fputInput = new Uint8Array([0x81, 0xff, 1, 65, 13, 10, 10]);
   const fputByteWorker = await consoleRun('fput-bytes', fputInput);
@@ -165,7 +185,8 @@ async function replay() {
     worker.postMessage({url: new URL('./random-host.mjs', location.href).href, stdin: new Uint8Array()});
   });
   const languageFailures = {};
-  for (const name of ['int', 'abs', 'sin', 'remainder', 'remainder-zero', 'before', 'before-right', 'first-list', 'first-word', 'reverse', 'fput', 'fput-element', 'while', 'while-no-output',
+  for (const name of ['int', 'abs', 'sin', 'remainder', 'remainder-zero', 'before', 'before-right', 'first-list', 'first-word', 'reverse', 'fput', 'fput-element',
+    'butfirst-list', 'butfirst-word', 'butfirst-unset', 'while', 'while-no-output',
     'while-nested-no-output', 'random', 'rerandom', 'background', 'pen', 'setpos', 'setpos-short', 'setpos-bounds']) {
     let text = '';
     const diagnostics = [], events = [];
@@ -303,6 +324,7 @@ async function replay() {
     whileReplays, whileLifecycle, whileStopped, startupBefore, beforeReplays, startupFirst, firstReplays,
     startupReverse, reverseReplays, reverseByteWorker, reverseByteReplays, startupSinAngles,
     startupFput, fputReplays, fputByteWorker, fputByteReplays,
+    startupButfirst, startupSort, butfirstByteWorker, tailReplays,
     random, randomReplays, randomHost, randomHostFailures, randomWorker, palette, setpos, languageFailures,
     drawings, wrapLifecycle,
     itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics,

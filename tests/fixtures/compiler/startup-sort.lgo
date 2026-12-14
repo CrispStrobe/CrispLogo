@@ -1,0 +1,88 @@
+; Copyright 2026 CrispStrobe contributors. SPDX-License-Identifier: MIT.
+; Optional workspace helpers for the device's startup file.
+
+to arc.walk :radius :sweep
+  if equal? :sweep 0 [stop]
+  localmake "pieces 1 + int ((abs :sweep) / 8)
+  localmake "halfturn :sweep / (2 * :pieces)
+  localmake "chord 2 * :radius * sin (abs :halfturn)
+  repeat :pieces [right :halfturn forward :chord right :halfturn]
+end
+
+to arcr :radius :degrees
+  arc.walk :radius :degrees
+end
+
+to arcl :radius :degrees
+  arc.walk :radius (0 - :degrees)
+end
+
+to circler :radius
+  arc.walk :radius 360
+end
+
+to circlel :radius
+  arc.walk :radius -360
+end
+
+to divisor? :factor :number
+  output equal? (remainder :number :factor) 0
+end
+
+to insert :value :ordered
+  localmake "prefix.items []
+  while [not empty? :ordered] [
+    if before? :value first :ordered [
+      output sentence (reverse :prefix.items) (fput :value :ordered)
+    ]
+    make "prefix.items fput (first :ordered) :prefix.items
+    make "ordered butfirst :ordered
+  ]
+  output reverse (fput :value :prefix.items)
+end
+
+to sort.into :words :ordered
+  while [not empty? :words] [
+    make "ordered insert (first :words) :ordered
+    make "words butfirst :words
+  ]
+  output :ordered
+end
+
+make "startup [buryall]
+
+; Fixed lexical-order and duplicate vectors for the unchanged startup helpers.
+print :startup
+print insert "b []
+print insert "b [a c]
+print insert "0 [A a]
+print insert "z [a b]
+print insert "a [A a b]
+print insert "007 [01 1 2]
+print insert 7 [007 7 70]
+print sort.into [red blue] [green]
+print sort.into [apple Apple 2 Zebra 10 2] []
+print sort.into fput "+0 [007 7 07 000 0 -0 1.0 1 01 1e1 10] []
+print sort.into [z Z a A z A] []
+print sort.into [] [a b]
+print sort.into [] []
+print sort.into [same same same] [same]
+print sort.into [007 07 7] [0 000 1]
+print sort.into [Beta beta ALPHA alpha] [A B b]
+print sort.into fput " [a] [0]
+
+make "words [z 007 Z 07 a 7]
+make "ordered [0 A]
+make "sorted sort.into :words :ordered
+print :sorted
+print :words
+print :ordered
+make "words [changed]
+make "ordered []
+repeat 20 [make "discard list [unused] [new]]
+print :sorted
+make "held sort.into (list "007 "A "a "07 "007) [0 Z]
+repeat 20 [make "discard list [unused] [new]]
+print :held
+print count :held
+print first bf :held

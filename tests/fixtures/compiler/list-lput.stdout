@@ -1,0 +1,16 @@
+x
+[]
+0
+008 7
+1 007
+head [a [b] []]
+1.23456
+007 [nest 3]
+007 [nest 3] [end 008]
+008
+nest 3
+left 4 [kept 2]
+AB
+A B tail
+false
+true

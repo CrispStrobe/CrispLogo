@@ -56,6 +56,12 @@ const sources = {
   'startup-first': await fixture('./fixtures/compiler/startup-first.lgo'),
   'startup-reverse': await fixture('./fixtures/compiler/startup-reverse.lgo'),
   'startup-fput': await fixture('./fixtures/compiler/startup-fput.lgo'),
+  'startup-butfirst': await fixture('./fixtures/compiler/startup-butfirst.lgo'),
+  'startup-sort': await fixture('./fixtures/compiler/startup-sort.lgo'),
+  'butfirst-bytes': 'make "original readword\nmake "held bF :original\nprint readword\nprint :held\nprint :original\n',
+  'butfirst-list-failure': 'to probe\n  print BuTfIrSt []\nend\nprobe\n',
+  'butfirst-word-failure': 'to probe\n  print bF "\nend\nprobe\n',
+  'butfirst-unset-failure': 'to probe\n  local "unset\n  print bF :unset\nend\nprobe\n',
   'fput-bytes': 'repeat 3 [make "value fput readword [] print wordp first :value print listp first :value print :value]\n',
   'fput-failure': 'to probe\n  local "unset\n  print FpUt :unset 42\nend\nprobe\n',
   'fput-element-failure': 'to probe\n  local "unset\n  print FpUt :unset []\nend\nprobe\n',
@@ -90,6 +96,7 @@ const assets = new Map();
 const hashes = {};
 const turtleTraces = {};
 let whileNative, beforeNative, firstNative, reverseNative, reverseBytesNative, fputNative, fputBytesNative;
+const tailNative = {};
 const work = await mkdtemp(join(tmpdir(), 'Logo JavaScript browser '));
 try {
   for (const [name, source] of Object.entries(sources)) {
@@ -98,7 +105,9 @@ try {
     let bytes = await readFile(join(work, name + '.mjs'));
     if (packaged && ['stars', 'wrap-viewport', 'wrap-probe', 'startup-before', 'before-failure', 'before-right-failure',
       'startup-first', 'first-list-failure', 'first-word-failure', 'startup-reverse',
-      'reverse-bytes', 'reverse-failure', 'startup-fput', 'fput-bytes', 'fput-failure', 'fput-element-failure'].includes(name)) {
+      'reverse-bytes', 'reverse-failure', 'startup-fput', 'fput-bytes', 'fput-failure', 'fput-element-failure',
+      'startup-butfirst', 'startup-sort', 'butfirst-bytes', 'butfirst-list-failure',
+      'butfirst-word-failure', 'butfirst-unset-failure'].includes(name)) {
       const generated = await packaged.compileLogo(source, {profile: 'js', filename: name + '.lgo'});
       assert.equal(generated, bytes.toString('utf8'));
       bytes = Buffer.from(generated);
@@ -141,6 +150,15 @@ try {
   execFileSync(process.env.CC || 'cc', ['-std=c99', 'startup-fput.c', '-lm', '-o', fputBinary], {cwd: work});
   fputNative = execFileSync(fputBinary, {encoding: 'utf8'});
   assert.equal(fputNative, await fixture('./fixtures/compiler/startup-fput.stdout'));
+  for (const name of ['startup-butfirst', 'startup-sort', 'butfirst-bytes']) {
+    execFileSync(compiler, ['--target', 'c99', name + '.lgo', '-o', name + '.c'], {cwd: work});
+    const binary = join(work, name);
+    execFileSync(process.env.CC || 'cc', ['-std=c99', name + '.c', '-lm', '-o', binary], {cwd: work});
+    const input = name === 'butfirst-bytes' ? Buffer.from([0x80, 120, 0xff, 10, ...Buffer.from('later\n')]) : Buffer.alloc(0);
+    tailNative[name] = execFileSync(binary, {input}).toString('latin1');
+    assert.equal(tailNative[name], name === 'butfirst-bytes' ? 'later\nx\xff\n\x80x\xff\n' :
+      await fixture('./fixtures/compiler/' + name + '.stdout'));
+  }
   execFileSync(compiler, ['--target', 'c99', 'fput-bytes.lgo', '-o', 'fput-bytes.c'], {cwd: work});
   const fputBytesBinary = join(work, 'fput-bytes');
   execFileSync(process.env.CC || 'cc', ['-std=c99', 'fput-bytes.c', '-lm', '-o', fputBytesBinary], {cwd: work});
@@ -207,6 +225,13 @@ try {
   assert.deepEqual(result.startupFirst, {status: 0, text: firstNative});
   assert.deepEqual(result.startupReverse, {status: 0, text: reverseNative});
   assert.deepEqual(result.startupFput, {status: 0, text: fputNative});
+  assert.deepEqual(result.startupButfirst, {status: 0, text: tailNative['startup-butfirst']});
+  assert.deepEqual(result.startupSort, {status: 0, text: tailNative['startup-sort']});
+  for (const name of ['startup-butfirst', 'startup-sort', 'butfirst-bytes']) {
+    assert.deepEqual(result.tailReplays[name], Array.from({length: 2}, () =>
+      ({status: 0, text: tailNative[name], diagnostics: []})));
+  }
+  assert.deepEqual(result.butfirstByteWorker, {status: 0, text: tailNative['butfirst-bytes']});
   assert.deepEqual(result.fputReplays, Array.from({length: 2}, () =>
     ({status: 0, text: fputNative, diagnostics: []})));
   assert.deepEqual(result.fputByteWorker, {status: 0, text: fputBytesNative});
@@ -308,6 +333,9 @@ try {
     ['reverse', 9, "ReVeRsE doesn't like  as input in probe", 3],
     ['fput', 9, "FpUt doesn't like 42 as input in probe", 3],
     ['fput-element', 9, "FpUt doesn't like  as input in probe", 3],
+    ['butfirst-list', 9, "BuTfIrSt doesn't like [] as input in probe"],
+    ['butfirst-word', 9, "bF doesn't like  as input in probe"],
+    ['butfirst-unset', 9, "bF doesn't like  as input in probe", 3],
     ['while', 3, 'while is not true or false in probe'],
     ['while-no-output', 3, 'while is not true or false in probe', 5],
     ['while-nested-no-output', 14, "empty didn't output in probe", 5],
@@ -375,6 +403,9 @@ try {
     startupFput: result.startupFput.text, fputCompiler: packaged ? 'wasm' : 'native',
     fputNativeSHA256: createHash('sha256').update(fputNative).digest('hex'), sameModuleFputReplays: 2,
     fputByteWorker: result.fputByteWorker, fputByteReplays: result.fputByteReplays,
+    startupButfirst: result.startupButfirst.text, startupSort: result.startupSort.text,
+    butfirstCompiler: packaged ? 'wasm' : 'native', tailReplays: result.tailReplays,
+    butfirstByteWorker: result.butfirstByteWorker,
     startupFirst: result.startupFirst.text, firstCompiler: packaged ? 'wasm' : 'native',
     firstNativeSHA256: createHash('sha256').update(firstNative).digest('hex'), sameModuleFirstReplays: 2,
     whileNativeSHA256: createHash('sha256').update(whileNative).digest('hex'),
