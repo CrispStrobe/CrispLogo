@@ -137,6 +137,193 @@ class CompilerTests(unittest.TestCase):
         self.differential(fixture.read_bytes(), expected,
                           flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
 
+    def test_archived_pfs_parentlink_owns_the_unchanged_navigation_list(self):
+        archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+        with zipfile.ZipFile(archive) as reviewed:
+            original = reviewed.read("pfs")
+        self.assertEqual(original, (ROOT / "logo/pfs").read_bytes())
+        fixture = FIXTURE.parent / "pfs-parentlink.lgo"
+        for name in (b"pfs.trim", b"pfs.parent", b"pfs.parentlink"):
+            start = original.index(b"to " + name + b" ")
+            helper, end, _ = original[start:].partition(b"\nend\n")
+            self.assertTrue(end)
+            self.assertIn(helper + end, fixture.read_bytes())
+        self.differential(fixture.read_bytes(), fixture.with_suffix(".stdout").read_bytes(),
+                          flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+
+    def test_http_element_formats_raw_markup_and_preserves_owned_values(self):
+        fixture = FIXTURE.parent / "http-element.lgo"
+        expected = fixture.with_suffix(".stdout").read_bytes()
+        self.differential(fixture.read_bytes(), expected, flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+        self.differential(fixture.read_bytes().replace(b"\n", b"\r\n").rstrip(b"\r\n"), expected)
+
+    def test_http_element_boundary_fixture_and_same_run_restart(self):
+        fixture = FIXTURE.parent / "http-element-boundary.lgo"
+        self.differential(fixture.read_bytes(), fixture.with_suffix(".stdout").read_bytes(),
+                          flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+        source = (FIXTURE.parent / "http-element-cancel.lgo").read_bytes()
+        self.differential(source, 'start\ndone\n', flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+        self.source.write_bytes(source)
+        self.generate()
+        adapter = self.moved / "restart.c"
+        adapter.write_bytes((FIXTURE.parent / "crispllvm-cancel-host.c").read_bytes())
+        app = self.moved / "restart"
+        self.build(adapter, app, "-DLOGO_LIST_HEAP_BYTES=4096")
+        result = execute([app], self.moved)
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (0, b'cancelled\nrestarted\n', b''))
+
+    def test_http_element_default_host_word_boundary_and_runtime_bytes(self):
+        # The default host has no auxiliary word storage: although the
+        # interpreter builds up to 1024 bytes, mem_word retains only 255.
+        # A one-byte overflow is an error, never a successful truncated word.
+        cases = (
+            ('Http.Element "p readword', b'<p>', b'</p>', 248),
+            ('(Http.Element "p [] "x readword)', b'<p x=', b'></p>', 245),
+            ('Http.Element "p (list readword (list "x))', b'<p>', b' [x]</p>', 244),
+        )
+        for expression, prefix, suffix, length in cases:
+            with self.subTest(expression=expression):
+                word = b'\x81\t' + b'x' * (length - 3) + b'\xff'
+                expected = prefix + word + suffix
+                self.assertEqual(len(expected), 255)
+                source = f'  print {expression}\n'
+                self.differential(source, expected + b'\n', stdin=word + b'\r\n')
+                result, oracle = self.differential(source, '', status=1, stdin=word + b'x\n')
+                cause = b'File Http.Element is too big\n'
+                self.assertEqual(oracle.stderr, f'{self.source}:1: '.encode() + cause)
+                column = source.index('Http.Element') + 1
+                self.assertEqual(result.stderr, f'{self.source}:1:{column}: '.encode() + cause)
+        # A tag is copied twice; exactly 125 bytes and empty content fit.
+        tag = 'x' * 125
+        source = 'print Http.Element readword "\n'
+        self.differential(source, f'<{tag}></{tag}>\n', stdin=tag.encode() + b'\n')
+        self.differential('print Http.Element readword "x\n', '', status=1,
+                          stdin=tag.encode() + b'\n')
+        self.differential('print Http.Element "p readword\nprint Http.Element "p readword\n',
+                          '<p></p>\n<p></p>\n', stdin=b'\n')
+        result, oracle = self.differential('print (Http.Element "p readword "x 7)\n', '',
+                                           status=1, stdin=b'x' * 255 + b'\n')
+        cause = b"Http.Element doesn't like 7 as input\n"
+        self.assertTrue(oracle.stderr.endswith(cause), oracle.stderr)
+        self.assertTrue(result.stderr.endswith(cause), result.stderr)
+
+    def test_pfs_parentlink_word_limit_is_separate_from_element_limit(self):
+        source = (FIXTURE.parent / "pfs-parentlink.lgo").read_bytes().split(b'\nprint count', 1)[0] + b'\n'
+        # Navigation is 54 + P bytes for the parent-path length P. In each
+        # case HTTP.ELEMENT fits; the enclosing WORD reaches its own bound.
+        for length in (200, 201, 202):
+            with self.subTest(length=length):
+                parent = b'/' + b'a' * (length - 1)
+                expected = b'<nav class=toolbar><a href=' + parent + b'>Parent directory</a></nav>'
+                self.assertEqual(len(expected), 54 + length)
+                if length <= 201:
+                    self.differential(source + b'print pfs.parentlink readword\n', expected + b'\n',
+                                      stdin=parent + b'/child\n', flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+                else:
+                    result, oracle = self.differential(source + b'print pfs.parentlink readword\n', '',
+                                                       status=1, stdin=parent + b'/child\n')
+                    cause = b'Out of space in pfs.parentlink\n'
+                    self.assertTrue(oracle.stderr.endswith(cause), oracle.stderr)
+                    self.assertEqual(result.stderr, f'{self.source}:16:13: '.encode() + cause)
+                    # The exact same path remains a valid direct element.
+                    self.differential('print (http.element "a [Parent directory] "href readword)\n',
+                                      b'<a href=' + parent + b'>Parent directory</a>\n',
+                                      stdin=parent + b'\n')
+
+    def test_http_element_validates_types_and_arity_in_interpreter_order(self):
+        cases = (
+            ('(HtTp.ElEmEnT)', 'Not enough inputs to HtTp.ElEmEnT'),
+            ('(HtTp.ElEmEnT "a)', 'Not enough inputs to HtTp.ElEmEnT'),
+            ('HtTp.ElEmEnT 7 "x', "HtTp.ElEmEnT doesn't like 7 as input"),
+            ('HtTp.ElEmEnT [a] "x', "HtTp.ElEmEnT doesn't like [a] as input"),
+            ('HtTp.ElEmEnT "p 7', "HtTp.ElEmEnT doesn't like 7 as input"),
+            ('(HtTp.ElEmEnT "a "x "href)', 'Not enough inputs to HtTp.ElEmEnT'),
+            ('(HtTp.ElEmEnT "a "x [] "v)', "HtTp.ElEmEnT doesn't like [] as input"),
+            ('(HtTp.ElEmEnT "a "x "href 9)', "HtTp.ElEmEnT doesn't like 9 as input"),
+            ('(HtTp.ElEmEnT [] 9 "bad)', "HtTp.ElEmEnT doesn't like [] as input"),
+            ('(HtTp.ElEmEnT "a [] 9)', 'Not enough inputs to HtTp.ElEmEnT'),
+            ('(HtTp.ElEmEnT "a 9 "bad)', "HtTp.ElEmEnT doesn't like 9 as input"),
+            ('HtTp.ElEmEnT :unset "x', "HtTp.ElEmEnT doesn't like  as input"),
+            ('HtTp.ElEmEnT "p :unset', "HtTp.ElEmEnT doesn't like  as input"),
+            ('(HtTp.ElEmEnT "a "x "href :unset)', "HtTp.ElEmEnT doesn't like  as input"),
+        )
+        for expression, message in cases:
+            with self.subTest(expression=expression):
+                source = f'to probe\nlocal "unset\n  print {expression}\nend\nprobe\n'
+                result, oracle = self.differential(source, '', status=1)
+                cause = (message + ' in probe\n').encode()
+                self.assertEqual(oracle.stderr, f'{self.source}:5: '.encode() + cause)
+                column = source.splitlines()[2].index('HtTp.ElEmEnT') + 1
+                self.assertEqual(result.stderr, f'{self.source}:3:{column}: '.encode() + cause)
+
+    def test_http_element_evaluates_all_inputs_once_before_validation(self):
+        definitions = 'to seen :tag :value\n  print :tag\n  output :value\nend\n'
+        for args, output, message in (
+            ('(seen "A 7) (seen "B "x) (seen "C "href) (seen "D "url)',
+             'A\nB\nC\nD\n', "HtTp.ElEmEnT doesn't like 7 as input"),
+            ('(seen "A "p) (seen "B "x) (seen "C "href)',
+             'A\nB\nC\n', 'Not enough inputs to HtTp.ElEmEnT'),
+        ):
+            source = definitions + f'  print (HtTp.ElEmEnT {args})\n'
+            result, oracle = self.differential(source, output, status=1)
+            cause = (message + '\n').encode()
+            self.assertEqual(oracle.stderr, f'{self.source}:5: '.encode() + cause)
+            self.assertEqual(result.stderr, f'{self.source}:5:10: '.encode() + cause)
+        source = definitions + 'print (HtTp.ElEmEnT (word [] "x) (seen "later "x))\n'
+        result, oracle = self.differential(source, '', status=1)
+        cause = b"word doesn't like [] as input\n"
+        self.assertEqual(oracle.stderr, f'{self.source}:5: '.encode() + cause)
+        self.assertEqual(result.stderr, f'{self.source}:5:22: '.encode() + cause)
+
+    def test_http_element_uses_the_existing_shared_staging_budget(self):
+        def nested(count, leaf='"x'):
+            return '(HtTp.ElEmEnT "p ' * count + leaf + ')' * count
+
+        self.differential('to probe\n  output ' + nested(8) + '\nend\nprint probe\n'
+                          + 'print ' + nested(10) + '\n',
+                          '<p>' * 8 + 'x' + '</p>' * 8 + '\n' + '<p>' * 10 + 'x' + '</p>' * 10 + '\n')
+        source = 'to probe\n  output ' + nested(9) + '\nend\nprint probe\n'
+        result, oracle = self.differential(source, '', status=1)
+        cause = b'Too many nested operations in probe\n'
+        self.assertTrue(oracle.stderr.endswith(cause), oracle.stderr)
+        column = source.splitlines()[1].rfind('HtTp.ElEmEnT') + 1
+        self.assertEqual(result.stderr, f'{self.source}:2:{column}: '.encode() + cause)
+        source = ('to relay\n  output (http.element "p "x)\nend\n'
+                  'to probe\n  output ' + nested(8, 'relay') + '\nend\nprint probe\n')
+        result, oracle = self.differential(source, '', status=1)
+        cause = b'Too many nested operations in relay\n'
+        self.assertTrue(oracle.stderr.endswith(cause), oracle.stderr)
+        self.assertEqual(result.stderr, f'{self.source}:2:11: '.encode() + cause)
+
+    def test_http_element_refuses_other_profiles_without_replacing_output(self):
+        for target, reason in (
+            ('js', 'HtTp.ElEmEnT is outside the JavaScript profile'),
+            ('c89', 'HtTp.ElEmEnT is outside the compact C89 profile'),
+            ('mcs51', 'MCS-51 expects an integer expression in this position'),
+        ):
+            source = 'to unused\n  localmake "value (HtTp.ElEmEnT "p "x)\nend\n'
+            self.source.write_text(source, encoding='ascii')
+            expected = f'{self.source}:2:21: {reason}\n'.encode()
+            for previous in (b'previous successful output\x00\xff\n', None):
+                with self.subTest(target=target, previous=previous):
+                    if previous is None:
+                        self.generated.unlink()
+                    else:
+                        self.generated.write_bytes(previous)
+                    result = execute([COMPILER, '--target', target, self.source,
+                                      '-o', self.generated], self.cwd)
+                    self.assertEqual(result.returncode, 1, result.stdout)
+                    self.assertEqual(result.stderr, expected)
+                    if previous is None:
+                        self.assertFalse(self.generated.exists())
+                    else:
+                        self.assertEqual(self.generated.read_bytes(), previous)
+                    self.assertFalse(list(self.cwd.glob('example.c.tmp*')))
+        source = 'print (Http.Element "x "y "a "0 "b "1 "c "2 "d "3 "e "4 "f "5 "g "6 "extra)\n'
+        self.refusal(source, 1, source.index('"extra') + 1)
+        self.assertIn(b'too many inputs to HTTP.ELEMENT', self.compile_logo().stderr)
+
     def test_page_literal_boundaries_preserve_exact_words_and_lifetime(self):
         fixture = FIXTURE.parent / "page-literal-boundary.lgo"
         expected = fixture.with_suffix(".stdout").read_bytes()
@@ -976,6 +1163,12 @@ class CompilerTests(unittest.TestCase):
             ('make "value []\n', 'repeat 64 [make "value lput :value []]\n',
              "Compiled list nesting limit exceeded"),
             ('', 'print LpUt (word "a "b) 2\n', "LpUt doesn't like 2 as input"),
+            ('make "saved http.element "p "ok\n',
+             'print HtTp.ElEmEnT :saved 7\n', "HtTp.ElEmEnT doesn't like 7 as input"),
+            ('make "body "\nrepeat 31 [make "body word :body "abcdefgh]\n',
+             'print HtTp.ElEmEnT "p word :body "x\n', 'File HtTp.ElEmEnT is too big'),
+            ('make "value []\n',
+             'repeat 2000 [make "value lput http.element "p "x :value]\n', 'Out of space'),
             (extension, 'make "value pfs.ext "' + '.' * 33 + 'TXT\n',
              "Too many nested operations"),
         ):

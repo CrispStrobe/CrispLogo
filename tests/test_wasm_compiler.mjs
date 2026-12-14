@@ -7,6 +7,7 @@ import {join, resolve} from 'node:path';
 import {test} from 'node:test';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {assertTurtleTrace} from './wrap_checks.mjs';
+import {assertStartupGeometry, assertStartupTrace} from './startup_checks.mjs';
 
 // Recover the native binary32 values printed with %.9g before measuring error.
 const sinTolerance = 2 ** -24;
@@ -40,6 +41,9 @@ for (const [profile, filename, fixture, invocation = ''] of [
     ['c99', 'pfs-page.lgo', 'fixtures/compiler/pfs-page.lgo'],
     ['c99', 'pfs-head.lgo', 'fixtures/compiler/pfs-head.lgo'],
     ['c99', 'list-lput.lgo', 'fixtures/compiler/list-lput.lgo'],
+    ['c99', 'http-element.lgo', 'fixtures/compiler/http-element.lgo'],
+    ['c99', 'http-element-boundary.lgo', 'fixtures/compiler/http-element-boundary.lgo'],
+    ['c99', 'pfs-parentlink.lgo', 'fixtures/compiler/pfs-parentlink.lgo'],
     ['c99', 'page-literal-boundary.lgo', 'fixtures/compiler/page-literal-boundary.lgo'],
     ['c99', 'word-member.lgo', 'fixtures/compiler/word-member.lgo'],
     ['js', 'semantics.lgo', 'fixtures/compiler/semantics.lgo'],
@@ -58,6 +62,7 @@ for (const [profile, filename, fixture, invocation = ''] of [
     ['js', 'startup-fput.lgo', 'fixtures/compiler/startup-fput.lgo'],
     ['js', 'startup-butfirst.lgo', 'fixtures/compiler/startup-butfirst.lgo'],
     ['js', 'startup-sort.lgo', 'fixtures/compiler/startup-sort.lgo'],
+    ['js', 'startup-drawing.lgo', 'fixtures/compiler/startup-drawing.lgo'],
     ['js', 'startup.lgo', '../logo/startup'],
     ['js', 'startup-sin-angles.lgo', 'fixtures/compiler/startup-sin-angles.lgo'],
     ['js', 'startup-int.lgo', 'fixtures/compiler/startup-int.lgo'],
@@ -72,18 +77,18 @@ for (const [profile, filename, fixture, invocation = ''] of [
         execFileSync(nativeCompiler, ['--target', profile, filename, '-o', output], {cwd: work});
         const generated = await compileLogo(source, {profile, filename});
         assert.equal(generated, await readFile(join(work, output), 'utf8'));
-        if (['pfs-head.lgo', 'list-lput.lgo'].includes(filename)) {
+        if (['pfs-head.lgo', 'list-lput.lgo', 'http-element.lgo', 'http-element-boundary.lgo', 'pfs-parentlink.lgo'].includes(filename)) {
             await writeFile(join(work, 'packaged.c'), generated);
             execFileSync(process.env.CC || 'cc', ['-std=c99', 'packaged.c', '-lm', '-o', 'packaged'], {cwd: work});
             assert.equal(execFileSync(join(work, 'packaged'), {encoding: 'utf8'}), await readFile(new URL(
                 'fixtures/compiler/' + filename.replace('.lgo', '.stdout'), import.meta.url), 'utf8'));
         }
         if (['startup-int.lgo', 'startup-abs.lgo', 'startup-sin.lgo', 'startup-remainder.lgo', 'startup-while.lgo', 'startup-before.lgo', 'startup-first.lgo', 'startup-reverse.lgo', 'startup-fput.lgo', 'startup-sin-angles.lgo',
-            'startup-butfirst.lgo', 'startup-sort.lgo',
+            'startup-butfirst.lgo', 'startup-sort.lgo', 'startup-drawing.lgo',
             'stars-palette.lgo', 'stars-setpos.lgo', 'stars-random.lgo', 'wrap-viewport.lgo', 'stars.lgo'].includes(filename)) {
             const viewport = filename === 'wrap-viewport.lgo' ? {width: 320, height: 320} : undefined;
             let nativeEvents;
-            if (['startup-sin-angles.lgo', 'wrap-viewport.lgo', 'stars.lgo'].includes(filename)) {
+            if (['startup-sin-angles.lgo', 'startup-drawing.lgo', 'wrap-viewport.lgo', 'stars.lgo'].includes(filename)) {
                 execFileSync(nativeCompiler, ['--target', 'c99', filename, '-o', 'oracle.c'], {cwd: work});
                 const traceHost = fileURLToPath(new URL('fixtures/compiler/stars-trace-host.c', import.meta.url));
                 const binary = join(work, 'oracle');
@@ -115,9 +120,14 @@ for (const [profile, filename, fixture, invocation = ''] of [
                 if (nativeEvents) {
                     assert.equal(stdout, '');
                     const sin = filename === 'startup-sin-angles.lgo';
-                    const compare = sin ? compareSinTrace : assertTurtleTrace;
+                    const startup = filename === 'startup-drawing.lgo';
+                    const compare = sin ? compareSinTrace : startup ? assertStartupTrace : assertTurtleTrace;
+                    if (startup) {
+                        assertStartupGeometry(nativeEvents);
+                        assertStartupGeometry(events);
+                    }
                     console.log(JSON.stringify({fixture: filename, replay, events: events.length,
-                        maximumDelta: compare(events, nativeEvents), tolerance: sin ? sinTolerance : 0.0001}));
+                        maximumDelta: compare(events, nativeEvents), tolerance: sin ? sinTolerance : startup ? 0.0002 : 0.0001}));
                 } else if (filename.startsWith('startup-') || filename === 'stars-random.lgo') {
                     assert.equal(stdout, await readFile(new URL('fixtures/compiler/' + filename.replace('.lgo', '.stdout'), import.meta.url), 'utf8'));
                     assert.deepEqual(events, []);
@@ -138,6 +148,43 @@ for (const [profile, filename, fixture, invocation = ''] of [
         }
     });
 }
+
+test('packaged complete startup preserves cancellation, rejection and authored helper diagnostics', async t => {
+    const work = await mkdtemp(join(tmpdir(), 'logo-packaged-startup-drawing-'));
+    t.after(() => rm(work, {recursive: true, force: true}));
+    const source = await readFile(new URL('fixtures/compiler/startup-drawing.lgo', import.meta.url), 'utf8');
+    const filename = 'startup-drawing.lgo';
+    await writeFile(join(work, 'drawing.mjs'), await compileLogo(source, {profile: 'js', filename}));
+    const {runLogo} = await import(pathToFileURL(join(work, 'drawing.mjs')));
+    for (const action of ['cancel', 'reject', 'fresh', 'fresh']) {
+        const events = [], diagnostics = [];
+        let text = '', strokes = 0;
+        const status = runLogo({write: part => { text += part; },
+            turtle: event => { events.push(event); if (event.kind === 'line') strokes++;
+                return !(action === 'reject' && event.kind === 'line'); },
+            cancelled: () => action === 'cancel' && strokes === 3,
+            diagnostic: error => diagnostics.push(error)});
+        assert.equal(text, '');
+        if (action === 'fresh') {
+            assert.deepEqual([status, diagnostics], [0, []]);
+            assertStartupGeometry(events);
+        } else {
+            const cancelled = action === 'cancel';
+            assert.deepEqual([status, strokes, diagnostics], [cancelled ? 2 : 1, cancelled ? 3 : 1, [{
+                file: filename, line: 9, column: cancelled ? 3 : 35,
+                message: cancelled ? 'Stopped!' : 'Turtle host rejected event in arc.walk',
+            }]]);
+        }
+    }
+    const startup = await readFile(new URL('../logo/startup', import.meta.url), 'utf8');
+    await writeFile(join(work, 'failure.mjs'), await compileLogo(startup + '\narcr 12 [bad]\n',
+        {profile: 'js', filename: 'startup-error.lgo'}));
+    const {runLogo: fail} = await import(pathToFileURL(join(work, 'failure.mjs')));
+    const diagnostics = [];
+    assert.equal(fail({diagnostic: error => diagnostics.push(error)}), 1);
+    assert.deepEqual(diagnostics, [{file: 'startup-error.lgo', line: 6, column: 31,
+        message: "abs doesn't like [bad] as input in arc.walk"}]);
+});
 
 test('packaged JavaScript preserves numeric, word, loop, palette and SETPOS runtime diagnostics', async t => {
     const work = await mkdtemp(join(tmpdir(), 'logo-packaged-diagnostics-'));
@@ -316,20 +363,23 @@ test('packaged BUTFIRST preserves owned bytes, authored errors and shared staged
     }
 });
 
-test('packaged LPUT refusals preserve the explicit target boundary and previous output', async t => {
+test('packaged rich-C99 reporter refusals preserve the target boundary and previous output', async t => {
     const work = await mkdtemp(join(tmpdir(), 'logo-packaged-lput-'));
     t.after(() => rm(work, {recursive: true, force: true}));
-    const source = 'print LpUt "tail [head]\n';
-    const filename = 'lput-refusal.lgo';
-    await writeFile(join(work, filename), source);
-    for (const profile of ['js', 'c89']) {
-        await writeFile(join(work, 'previous'), 'previous successful output\n');
-        const native = spawnSync(nativeCompiler, ['--target', profile, filename, '-o', 'previous'],
-            {cwd: work, encoding: 'utf8', timeout: 10000});
-        assert.equal(native.status, 1, native.stderr);
-        assert.match(native.stderr, /lput-refusal\.lgo:1:7:/);
-        assert.equal(await readFile(join(work, 'previous'), 'utf8'), 'previous successful output\n');
-        await assert.rejects(compileLogo(source, {profile, filename}), {message: native.stderr.trim()});
+    for (const [filename, source] of [
+        ['lput-refusal.lgo', 'print LpUt "tail [head]\n'],
+        ['http-element-refusal.lgo', 'print Http.Element "p "text\n'],
+    ]) {
+        await writeFile(join(work, filename), source);
+        for (const profile of ['js', 'c89']) {
+            await writeFile(join(work, 'previous'), 'previous successful output\n');
+            const native = spawnSync(nativeCompiler, ['--target', profile, filename, '-o', 'previous'],
+                {cwd: work, encoding: 'utf8', timeout: 10000});
+            assert.equal(native.status, 1, native.stderr);
+            assert.ok(native.stderr.startsWith(filename + ':1:7:'), native.stderr);
+            assert.equal(await readFile(join(work, 'previous'), 'utf8'), 'previous successful output\n');
+            await assert.rejects(compileLogo(source, {profile, filename}), {message: native.stderr.trim()});
+        }
     }
 });
 

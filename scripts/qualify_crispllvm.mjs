@@ -80,6 +80,9 @@ function cases() {
     const fixture = path => read(`tests/fixtures/compiler/${path}`);
     const parcel = read('logo/games/parcel');
     const inputProgram = 'print word "chosen: readword\n';
+    const parentlink = fixture('pfs-parentlink.lgo').split('\nprint count', 1)[0] +
+        '\nprint pfs.parentlink readword\n';
+    const parentAtLimit = '/' + 'a'.repeat(200);
     return [
         { name: 'semantics', source: fixture('semantics.lgo'), stdout: '5\n90\n0\n-1\n120\n9\n3\ndone\n' },
         { name: 'computed-lists', source: fixture('computed-lists.lgo'), stdout: fixture('computed-lists.stdout') },
@@ -91,6 +94,21 @@ function cases() {
         { name: 'pfs-page', source: fixture('pfs-page.lgo'), stdout: fixture('pfs-page.stdout') },
         { name: 'pfs-head', source: fixture('pfs-head.lgo'), stdout: fixture('pfs-head.stdout') },
         { name: 'list-lput', source: fixture('list-lput.lgo'), stdout: fixture('list-lput.stdout') },
+        { name: 'http-element', source: fixture('http-element.lgo'), stdout: fixture('http-element.stdout') },
+        { name: 'http-element-boundary', source: fixture('http-element-boundary.lgo'), stdout: fixture('http-element-boundary.stdout') },
+        { name: 'pfs-parentlink', source: fixture('pfs-parentlink.lgo'), stdout: fixture('pfs-parentlink.stdout') },
+        { name: 'http-element-odd', source: 'print (HtTp.ElEmEnT "a "x "href)\n', stdout: '',
+            stderr: 'http-element-odd.lgo:1:8: Not enough inputs to HtTp.ElEmEnT\n', exitCode: 1 },
+        { name: 'http-element-number', source: 'print Http.Element "a 7\n', stdout: '',
+            stderr: "http-element-number.lgo:1:7: Http.Element doesn't like 7 as input\n", exitCode: 1 },
+        { name: 'http-element-overflow', source: 'print Http.Element "p readword\n', stdin: 'x'.repeat(249) + '\n', stdout: '',
+            stderr: 'http-element-overflow.lgo:1:7: File Http.Element is too big\n', exitCode: 1 },
+        { name: 'pfs-parentlink-boundary', source: parentlink, stdin: parentAtLimit + '/child\n',
+            stdout: '<nav class=toolbar><a href=' + parentAtLimit + '>Parent directory</a></nav>\n' },
+        { name: 'pfs-parentlink-overflow', source: parentlink, stdin: parentAtLimit + 'a/child\n', stdout: '',
+            stderr: 'pfs-parentlink-overflow.lgo:16:13: Out of space in pfs.parentlink\n', exitCode: 1 },
+        { name: 'http-element-cancel', source: fixture('http-element-cancel.lgo'),
+            host: fixture('crispllvm-cancel-host.c'), stdout: 'cancelled\nrestarted\n' },
         { name: 'lput-container', source: 'to probe\n  print LpUt [blue] "bad\nend\nprobe\n',
             stdout: '', stderr: "lput-container.lgo:2:9: LpUt doesn't like bad as input in probe\n", exitCode: 1 },
         { name: 'page-literal-boundary', source: fixture('page-literal-boundary.lgo'), stdout: fixture('page-literal-boundary.stdout') },

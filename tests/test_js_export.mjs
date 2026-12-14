@@ -7,6 +7,8 @@ import {join} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {assertTurtleTrace} from './wrap_checks.mjs';
+import {assertStartupGeometry, assertStartupTrace, splitStartupDrawings,
+  startupDrawings, startupInvocation, startupVertex} from './startup_checks.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const compiler = join(root, 'build-host/logoc');
@@ -1598,6 +1600,115 @@ test('unchanged archived startup sorts independent ordering, duplicate and spell
   await compareConsole(t, source, expected);
   const native = c99Console(t, source);
   assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+});
+
+test('complete archived startup draws signed arcs, circles, zero sweeps and pen-up gaps', async t => {
+  const source = fixture('tests/fixtures/compiler/startup-drawing.lgo');
+  const startup = fixture('logo/startup');
+  const archived = processResult('python3', ['-c',
+    'import sys, zipfile; sys.stdout.buffer.write(zipfile.ZipFile(sys.argv[1]).read("startup"))',
+    join(root, 'docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip')]);
+  assert.equal(archived.status, 0, archived.stderr);
+  assert.equal(startup, archived.stdout);
+  assert.equal(source, startup + startupInvocation);
+  const native = c99TurtleTrace(t, source);
+  const runLogo = await application(t, source, 'startup-drawing.lgo');
+  let events;
+  for (let replay = 0; replay < 2; replay++) {
+    const run = observe(runLogo);
+    assert.deepEqual([run.status, run.output, run.diagnostics], [0, '', []]);
+    const nativeDelta = assertStartupTrace(run.events, native);
+    const geometryDelta = assertStartupGeometry(run.events);
+    assertStartupGeometry(native);
+    console.log(JSON.stringify({fixture: 'startup-drawing', replay, events: run.events.length,
+      strokes: run.events.filter(e => e.kind === 'line').length, nativeDelta, geometryDelta}));
+    events = run.events;
+  }
+
+  // The existing interpreter mock records every stroke and each final WRAP
+  // pose independently of either compiler backend.
+  const interpreted = processResult(join(root, 'build-tests/tests/stars_oracle'), [], {input: source});
+  assert.deepEqual([interpreted.status, interpreted.stderr], [0, '']);
+  const recorded = interpreted.stdout.trimEnd().split('\n').filter(row => !row.startsWith('up ') && !row.startsWith('background '));
+  const relevant = events.filter(e => ['clear', 'window', 'line', 'wrap'].includes(e.kind));
+  assert.equal(recorded.length, relevant.length);
+  relevant.forEach((event, i) => {
+    const [kind, ...fields] = recorded[i].split(' ');
+    assert.equal(event.kind, kind);
+    if (kind === 'line') {
+      fields.slice(0, 4).forEach((value, j) => assert.ok(
+        Math.abs(event[['x1', 'y1', 'x2', 'y2'][j]] - Number(value)) <= 0.0002));
+      assert.equal(Number(fields[4]), event.pen_colour);
+    } else if (kind === 'wrap') {
+      assert.ok(Math.abs(event.x2 - Number(fields[0])) <= 0.0002);
+      assert.ok(Math.abs(event.y2 - Number(fields[1])) <= 0.0002);
+      assert.ok(Math.abs(((event.heading - Number(fields[2])) % 360 + 540) % 360 - 180) <= 0.001);
+      assert.deepEqual(fields.slice(3).map(Number),
+        [event.pen_colour, event.bg_colour, Number(event.pen_down), Number(event.visible)]);
+    }
+  });
+
+  // Compare each separate canvas, including empty zero-sweep canvases, so a
+  // later CLEARSCREEN cannot hide an earlier drawing or pen-up regression.
+  const ink = text => text.split('\n').filter(row => row.startsWith('ink '));
+  splitStartupDrawings(events).forEach((group, i) => {
+    const vector = startupDrawings[i];
+    const reference = processResult(board, [], {input:
+      startup + '\ncs setbg 0 pd st window\n' + vector.command + '\nwrap\n'});
+    const strokes = group.filter(e => e.kind === 'line').map(e =>
+      ['line', e.x1, e.y1, e.x2, e.y2, e.pen_colour].join(' '));
+    const ideal = vector.penUp ? ['line 12 12 16 12 254'] :
+      Array.from({length: vector.pieces}, (_, step) =>
+        ['line', ...startupVertex(vector, step), ...startupVertex(vector, step + 1), 254].join(' '));
+    for (const lines of [strokes, ideal]) {
+      const rendered = processResult(board, ['--raster'], {input: lines.join('\n') + (lines.length ? '\n' : '')});
+      assert.deepEqual([reference.status, rendered.status], [0, 0], vector.command);
+      assert.deepEqual(ink(rendered.stdout), ink(reference.stdout), vector.command);
+    }
+    assert.equal(ink(reference.stdout).length > 0, vector.penUp || vector.pieces > 0, vector.command);
+  });
+});
+
+test('archived startup cancellation, host rejection and authored errors leave fresh reruns intact', async t => {
+  const startup = fixture('logo/startup');
+  const source = fixture('tests/fixtures/compiler/startup-drawing.lgo');
+  const runLogo = await application(t, source, 'startup-drawing.lgo');
+  const forwardColumn = startup.split('\n')[8].indexOf('forward') + 1;
+  // REPEAT polls cancellation at the next loop iteration, after finishing its body.
+  const repeatColumn = startup.split('\n')[8].indexOf('repeat') + 1;
+  let strokes = 0;
+  const cancelled = observe(runLogo, {turtle: event => { if (event.kind === 'line') strokes++; },
+    cancelled: () => strokes === 3});
+  assert.deepEqual([cancelled.status, cancelled.output, strokes, cancelled.diagnostics], [2, '', 3, [{
+    file: 'startup-drawing.lgo', line: 9, column: repeatColumn, message: 'Stopped!',
+  }]]);
+  const rejected = observe(runLogo, {turtle: event => event.kind !== 'line'});
+  assert.deepEqual([rejected.status, rejected.output, rejected.diagnostics], [1, '', [{
+    file: 'startup-drawing.lgo', line: 9, column: forwardColumn,
+    message: 'Turtle host rejected event in arc.walk',
+  }]]);
+  for (let replay = 0; replay < 2; replay++) {
+    const fresh = observe(runLogo);
+    assert.deepEqual([fresh.status, fresh.output, fresh.diagnostics], [0, '', []]);
+    assertStartupGeometry(fresh.events);
+  }
+  const failureSource = startup + '\narcr 12 [bad]\n';
+  const message = "abs doesn't like [bad] as input in arc.walk";
+  const failed = observe(await application(t, failureSource, 'startup-error.lgo'));
+  assert.deepEqual(failed, {status: 1, output: '', events: [], diagnostics: [{
+    file: 'startup-error.lgo', line: 6, column: startup.split('\n')[5].indexOf('abs') + 1, message,
+  }]});
+  const native = c99TurtleRun(t, failureSource, 'startup-error.lgo');
+  const interpreted = processResult(oracle, ['--batch'], {input: failureSource});
+  assert.ok(native.stderr.includes(':6:'));
+  // The file interpreter reports the top-level invocation; both compiled
+  // targets retain the primitive's authored position in the unchanged helper.
+  assert.ok(interpreted.stderr.includes(':' + (startup.split('\n').length + 1) + ':'));
+  for (const result of [native, interpreted]) {
+    assert.equal(result.status, 1);
+    assert.equal(result.stdout, '');
+    assert.ok(result.stderr.includes(message), result.stderr);
+  }
 });
 
 test('reviewed example archive admits unchanged startup and Stars', () => {

@@ -1,0 +1,83 @@
+; Copyright 2026 CrispStrobe contributors. SPDX-License-Identifier: MIT.
+; Optional workspace helpers for the device's startup file.
+
+to arc.walk :radius :sweep
+  if equal? :sweep 0 [stop]
+  localmake "pieces 1 + int ((abs :sweep) / 8)
+  localmake "halfturn :sweep / (2 * :pieces)
+  localmake "chord 2 * :radius * sin (abs :halfturn)
+  repeat :pieces [right :halfturn forward :chord right :halfturn]
+end
+
+to arcr :radius :degrees
+  arc.walk :radius :degrees
+end
+
+to arcl :radius :degrees
+  arc.walk :radius (0 - :degrees)
+end
+
+to circler :radius
+  arc.walk :radius 360
+end
+
+to circlel :radius
+  arc.walk :radius -360
+end
+
+to divisor? :factor :number
+  output equal? (remainder :number :factor) 0
+end
+
+to insert :value :ordered
+  localmake "prefix.items []
+  while [not empty? :ordered] [
+    if before? :value first :ordered [
+      output sentence (reverse :prefix.items) (fput :value :ordered)
+    ]
+    make "prefix.items fput (first :ordered) :prefix.items
+    make "ordered butfirst :ordered
+  ]
+  output reverse (fput :value :prefix.items)
+end
+
+to sort.into :words :ordered
+  while [not empty? :words] [
+    make "ordered insert (first :words) :ordered
+    make "words butfirst :words
+  ]
+  output :ordered
+end
+
+make "startup [buryall]
+
+cs setbg 0 pd st window
+arcr 12 90
+wrap
+cs setbg 0 pd st window
+arcl 12 90
+wrap
+cs setbg 0 pd st window
+arcr 12 -90
+wrap
+cs setbg 0 pd st window
+arcl 12 -90
+wrap
+cs setbg 0 pd st window
+circler 12
+wrap
+cs setbg 0 pd st window
+circlel 12
+wrap
+cs setbg 0 pd st window
+arc.walk 12 0
+wrap
+cs setbg 0 pd st window
+pu arcr 12 90 pd fd 4
+wrap
+cs setbg 0 pd st window
+arcr 12.5 31.25
+wrap
+cs setbg 0 pd st window
+pu ht setpos [5 -7] rt 37 arc.walk 12 0
+wrap

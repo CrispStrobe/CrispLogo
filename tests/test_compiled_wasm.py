@@ -211,6 +211,14 @@ def main():
     input_scenarios = {
         "archived-parcel": parcel_scenarios,
         "terminal-readword": [("blank then EOF", b"\n", (0, b"false\ntrue\n", b""))],
+        "http-element-overflow": [("one byte beyond retained word limit", b"x" * 249 + b"\n",
+                                   (1, b"", b"program.lgo:1:7: File Http.Element is too big\n"))],
+        "pfs-parentlink-input": [
+            ("navigation at 255 bytes", b"/" + b"a" * 200 + b"/child\n",
+             (0, b"<nav class=toolbar><a href=/" + b"a" * 200 + b">Parent directory</a></nav>\n", b"")),
+            ("navigation at 256 bytes", b"/" + b"a" * 201 + b"/child\n",
+             (1, b"", b"program.lgo:16:13: Out of space in pfs.parentlink\n")),
+        ],
     }
     drawing = json.loads((ROOT / "tests/fixtures/compiler/squares-trace.json").read_text())
     reset = json.loads((ROOT / "tests/fixtures/compiler/turtle-reset.json").read_text())
@@ -247,6 +255,21 @@ def main():
          (0, (fixtures / "pfs-head.stdout").read_bytes(), b"")),
         ("list-lput", (fixtures / "list-lput.lgo").read_bytes(),
          (0, (fixtures / "list-lput.stdout").read_bytes(), b"")),
+        ("http-element", (fixtures / "http-element.lgo").read_bytes(),
+         (0, (fixtures / "http-element.stdout").read_bytes(), b"")),
+        ("http-element-boundary", (fixtures / "http-element-boundary.lgo").read_bytes(),
+         (0, (fixtures / "http-element-boundary.stdout").read_bytes(), b"")),
+        ("pfs-parentlink", (fixtures / "pfs-parentlink.lgo").read_bytes(),
+         (0, (fixtures / "pfs-parentlink.stdout").read_bytes(), b"")),
+        ("http-element-odd", b'print (HtTp.ElEmEnT "a "x "href)\n',
+         (1, b"", b"program.lgo:1:8: Not enough inputs to HtTp.ElEmEnT\n")),
+        ("http-element-number", b'print Http.Element "a 7\n',
+         (1, b"", b"program.lgo:1:7: Http.Element doesn't like 7 as input\n")),
+        ("http-element-overflow", b'print Http.Element "p readword\n', None),
+        ("pfs-parentlink-input", (fixtures / "pfs-parentlink.lgo").read_bytes().split(b'\nprint count', 1)[0] +
+         b'\nprint pfs.parentlink readword\n', None),
+        ("http-element-cancel", (fixtures / "http-element-cancel.lgo").read_bytes(),
+         (0, b"cancelled\nrestarted\n", b"")),
         ("page-literal-boundary", (fixtures / "page-literal-boundary.lgo").read_bytes(),
          (0, (fixtures / "page-literal-boundary.stdout").read_bytes(), b"")),
         ("pfs-ext-depth", (fixtures / "pfs-ext-depth.lgo").read_bytes(),
@@ -303,8 +326,15 @@ def main():
                     # The interpreter reuses its frame; the compiled profile
                     # deliberately keeps its existing 32-call resource bound.
                     expected_native = (0, b"start\ntxt\nunreachable\n", b"")
-                elif name == "pfs-ext-cancel":
+                elif name in ("pfs-ext-cancel", "http-element-cancel"):
                     expected_native = (0, b"start\ndone\n", b"")
+                elif name == "pfs-parentlink-input" and wanted[0]:
+                    expected_native = (1, b"", b"program.lgo:19: Out of space in pfs.parentlink\n")
+                elif name in ("http-element-odd", "http-element-number", "http-element-overflow"):
+                    # The interpreter diagnoses the same primitive/cause but
+                    # reports the physical file line without a source column.
+                    expected_native = (wanted[0], wanted[1],
+                                       b"program.lgo:1: " + wanted[2].split(b": ", 1)[1])
                 if observations(native) != expected_native:
                     raise AssertionError(f"{label} interpreter: {observations(native)!r}")
 
@@ -318,7 +348,7 @@ def main():
             if name == "cancel-restart":
                 sources = ["restart.c"]
                 (work / "restart.c").write_text(RESTART_HOST, encoding="ascii")
-            if name == "pfs-ext-cancel":
+            if name in ("pfs-ext-cancel", "http-element-cancel"):
                 sources = ["restart.c"]
                 (work / "restart.c").write_bytes((fixtures / "crispllvm-cancel-host.c").read_bytes())
             require_success([emcc, *FLAGS, *sources, "-o", "program.wasm"], work)
