@@ -1,0 +1,94 @@
+{
+  "buildTools": {
+    "ar": {
+      "sha256": "f8fe09d485b40b1d47c534c96f5cbaaa9148e247aa0494c087104421f48ac5eb",
+      "version": "GNU ar (GNU Binutils for Debian) 2.44"
+    },
+    "cmake": {
+      "sha256": "17dcf15d92e03ba4f5f642997ee960319b09276e4c58578f49c1fbea67462005",
+      "version": "cmake version 4.5.1"
+    },
+    "gcc": {
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "version": "gcc (Debian 14.2.0-19) 14.2.0"
+    },
+    "ninja": {
+      "sha256": "08639e194fffa7f08b259fc4abfa4803aff66b64de52549cee42ec527d55cea6",
+      "version": "1.13.2.git.kitware.jobserver-pipe-1"
+    },
+    "ranlib": {
+      "sha256": "4610e832470b987c8c9d82d78c1c16e5e2bc9b8c64db455fad0cf63d420ec86e",
+      "version": "GNU ranlib (GNU Binutils for Debian) 2.44"
+    }
+  },
+  "linkedProvider": {
+    "receipt": "../2026-12-04-compact/musl/receipt.json",
+    "sha256": "36fd004ed9a6b4e49c4cba47c9f5955d934ab611314f4a5d71828a44f1518b1f"
+  },
+  "optionalProviders": [],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "providerPackages": [
+    {
+      "architecture": "amd64",
+      "package": "clang-19",
+      "sha256": "bbb74458d782b7792b61b0eed92746df5e6d033778c045cf8c2b3835b7c4efc4",
+      "version": "1:19.1.7-3+b1"
+    },
+    {
+      "architecture": "amd64",
+      "package": "libclang-common-19-dev",
+      "sha256": "4018e40e2d4144fe38c45822e68cca63c1bf6c7872c3073ebb262ad4b2f9b8bc",
+      "version": "1:19.1.7-3+b1"
+    },
+    {
+      "architecture": "amd64",
+      "package": "libclang-cpp19",
+      "sha256": "a7d2b6df51050834f6ea5c0d5e34869c2298b0bcdaa91eff17ba3db2cd545c47",
+      "version": "1:19.1.7-3+b1"
+    },
+    {
+      "architecture": "amd64",
+      "package": "libclang-rt-19-dev",
+      "sha256": "0c03a0a8fa37228e2de6c36d02ff0806643885c515a8137d1bcd22e248497cd6",
+      "version": "1:19.1.7-3+b1"
+    },
+    {
+      "architecture": "amd64",
+      "package": "lld-19",
+      "sha256": "756a805e8811d527dd2b5417f016c9342b8631fa9c1ddcd56265c13ae33bf3a4",
+      "version": "1:19.1.7-3+b1"
+    },
+    {
+      "architecture": "amd64",
+      "package": "musl-dev",
+      "sha256": "a3f7d47e452129bb65aae201d6c115abf4d5d3efb136b38b7c6b4fa03ec065e9",
+      "version": "1.2.5-3.1~deb13u1"
+    },
+    {
+      "architecture": "amd64",
+      "package": "musl",
+      "sha256": "fd4231e1c189c0ebe01182747f83817593fefa7f6b690c484410646288b60058",
+      "version": "1.2.5-3.1~deb13u1"
+    },
+    {
+      "architecture": "amd64",
+      "package": "binutils-x86-64-linux-gnu",
+      "sha256": "e6741ce95ff0f7a131c8d9faa3528ccbbc453078bbc62a97da81340ed7462c53",
+      "version": "2.44-3"
+    },
+    {
+      "architecture": "amd64",
+      "package": "libllvm19",
+      "sha256": "db0d614d61345ca710fb73e75105f1ec6e38898fa7b3aa99fa7eb7d8b0a11d57",
+      "version": "1:19.1.7-3+b1"
+    }
+  ],
+  "sharedBuildLibraries": {
+    "libLLVM.so.19.1": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a",
+    "libclang-cpp.so.19.1": "0108c687d2f500d77687984c46c9fad663782603f5c623e3c14224c155b4fd21"
+  },
+  "sourceBuildOracles": {
+    "logo": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32",
+    "logoc": "b4d635e63dfea9a561b5d460203b5fd15c260de4a8f12ad57bfba5e4ac5f77ea"
+  }
+}

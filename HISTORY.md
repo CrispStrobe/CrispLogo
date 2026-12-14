@@ -40,6 +40,14 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 
 ## 14 December 2026
 
+- **Native Linux compiler distribution (CL00.2).** Two clean builds at
+  `d61cc856` reproduced the 620,496-byte static compiler and 636,448-byte ZIP.
+  The updated inventory covers 222 linker inputs. All 33 relocated corpus
+  comparisons matched an independent compiler, and C99, compact C89 and
+  MCS-51 generated programs matched the interpreter. All 85 native CTest
+  targets and 10 package tests passed. The original December 5 archive is
+  preserved and freshly reproduced through explicit release selection.
+  [Download, notices, receipts and replay](docs/qualification/receipts/2026-12-14-logoc-linux/README.md)
 - **Browser compiler distribution (CL00.2).** Two clean checkouts reproduced
   the same 235,184-byte archive. The extracted worker matched all nine
   generated files and all 24 positioned errors across the eleven-source

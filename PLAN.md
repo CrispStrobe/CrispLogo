@@ -5,8 +5,8 @@ current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
-This queue was reconciled on **14 December 2026** through the #101
-JavaScript WRAP and Stars work. The [qualification record](docs/qualification/2026-12-14-js-wrap.md)
+This queue was reconciled on **14 December 2026** through the current
+native and browser compiler distributions. The [qualification record](docs/qualification/2026-12-14-js-wrap.md)
 links the native, browser, package and hosted toolchain results. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
@@ -51,10 +51,11 @@ a supplier dependency or hardware work; its description says which.
 - [x] **[CL00.2 · Default browser compiler](docs/qualification/receipts/2026-12-14-browser-compiler/README.md).**
   Two clean builds reproduced the same archive. The relocated package
   matched native output or positioned diagnostics for all 33 combinations.
-- [ ] **[CL00.2 · Native Linux x86-64 compiler](docs/COMPILER-TARGETS.md#cl002-current-source-compiler-distributions).**
-  Rebuild and admit the native Linux compiler archive. Check the linked
-  inputs, notices, reproducibility, relocation and source-build parity.
-  Verify MCS-51 from the extracted executable before advertising that target.
+- [x] **[CL00.2 · Native Linux x86-64 compiler](docs/qualification/receipts/2026-12-14-logoc-linux/README.md).**
+  Two clean builds reproduced the static compiler and four-file archive.
+  All 33 relocated source/profile comparisons matched; C99, compact C89 and
+  MCS-51 generated applications matched the interpreter. The 222-input
+  inventory and original historical package remain separately reproducible.
 
 ## 2. Qualify the actual consumer route
 

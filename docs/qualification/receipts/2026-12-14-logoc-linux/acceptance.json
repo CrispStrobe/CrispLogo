@@ -1,0 +1,519 @@
+{
+  "admitted": {
+    "c89": 0,
+    "c99": 5,
+    "js": 4
+  },
+  "applications": [
+    {
+      "admitted": true,
+      "executable_sha256": "8722f1110aee125af60e73319082e427d20033924b28cf44cd1f4c01ed952ac2",
+      "execution": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "Hello from Pico Logo\n"
+      },
+      "interpreter": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "Hello from Pico Logo\n"
+      },
+      "matches_reference": true,
+      "output_bytes": 40583,
+      "output_sha256": "1c59afad150c9ef101f3009613f46424d507a7ba46633798e232f3e99e6e488a",
+      "source": "samples/hello",
+      "source_sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "target": "c99"
+    },
+    {
+      "admitted": true,
+      "executable_sha256": "30bb96aa4b58868f3fd127ff8934cce184c2c558ba137955f9afe067cb71e214",
+      "execution": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "5\n40\n007\n9\ndone\n"
+      },
+      "interpreter": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "5\n40\n007\n9\ndone\n"
+      },
+      "matches_reference": true,
+      "output_bytes": 15109,
+      "output_sha256": "0704a8658fea57de4c234287f9cac71cb8446825b1183fef0525010cdeebc5ff",
+      "source": "compact-console.lgo",
+      "source_sha256": "44da86426cfd40d289083c6dcc087c7a9bd8e01771a443e0de981694eb0931c6",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "target": "c89"
+    },
+    {
+      "admitted": true,
+      "executable_sha256": "ed90d5d9e6d6f3c7d08fa45b804650d52d2440f77a3ab5b955285ecb66000bc4",
+      "execution": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "first\nsecond\nnext\ndone\n"
+      },
+      "interpreter": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "first\nsecond\nnext\ndone\n"
+      },
+      "matches_reference": true,
+      "output_bytes": 1917,
+      "output_sha256": "5fa648b4ba1512e58d63fe3ccb73c06d34c2ea0e52711c7c183530fe96a7d04b",
+      "scope": "Generated MCS-51 C executed on the host; no SDCC or hardware qualification.",
+      "source": "mcs51-control.lgo",
+      "source_sha256": "2c156c05003ea01587faf3846ab77470190e662a343c3f3955ffa9752cdd8d67",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "target": "mcs51"
+    }
+  ],
+  "archive_sha256": "11f79b289b56f36230cf832aeb1c0bdfd03c70e00abfe832074b77ed4fc82e28",
+  "compiler_revision": "d61cc85673d84bf5166a7f2f53dd5d7c0f408cef",
+  "files": {
+    "LICENSE": {
+      "bytes": 1072,
+      "mode": "0o644",
+      "sha256": "56797e8f6e7dc62df3b6478ec470142b00fe3e20ace88c51f7ecbef77845a28e"
+    },
+    "NOTICES.txt": {
+      "bytes": 13892,
+      "mode": "0o644",
+      "sha256": "a029d0de13d87fe054e431c6a7530115bffcc6976fb9c804b3e93436c7de1825"
+    },
+    "README.txt": {
+      "bytes": 596,
+      "mode": "0o644",
+      "sha256": "12b16d6326faba6fbe507b201d7fcb2d87a12b0be9eaa7e7c6b0ca8e14a845f7"
+    },
+    "logoc": {
+      "bytes": 620496,
+      "mode": "0o755",
+      "sha256": "ba3bc534e0879618fb3d8caba408d35174c14291a80f9fba7521f7d60d5debde"
+    }
+  },
+  "host": {
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "host_c_compiler": {
+    "name": "x86_64-linux-gnu-gcc-14",
+    "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+    "version": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0"
+  },
+  "matrix": [
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "demos/graphics",
+      "source_sha256": "70e0b9681a642895fcc12fd6fac495e065c1ab34d3a43dff361bed911875635b",
+      "status": 1,
+      "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+      "stdout": "",
+      "target": "c89"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "demos/graphics",
+      "source_sha256": "70e0b9681a642895fcc12fd6fac495e065c1ab34d3a43dff361bed911875635b",
+      "status": 1,
+      "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+      "stdout": "",
+      "target": "c99"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "demos/graphics",
+      "source_sha256": "70e0b9681a642895fcc12fd6fac495e065c1ab34d3a43dff361bed911875635b",
+      "status": 1,
+      "stderr": "demos/graphics:32:1: expected TO before executable code and outside a procedure (to)\n",
+      "stdout": "",
+      "target": "js"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "demos/sound",
+      "source_sha256": "4aa8f6784b8cc71ac3589b8c13a3aafdb2d27f07cc79956faefe6adb4f0f9c4c",
+      "status": 1,
+      "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+      "stdout": "",
+      "target": "c89"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "demos/sound",
+      "source_sha256": "4aa8f6784b8cc71ac3589b8c13a3aafdb2d27f07cc79956faefe6adb4f0f9c4c",
+      "status": 1,
+      "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+      "stdout": "",
+      "target": "c99"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "demos/sound",
+      "source_sha256": "4aa8f6784b8cc71ac3589b8c13a3aafdb2d27f07cc79956faefe6adb4f0f9c4c",
+      "status": 1,
+      "stderr": "demos/sound:39:6: unsupported or unknown procedure (playing?)\n",
+      "stdout": "",
+      "target": "js"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "games/parcel",
+      "source_sha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "status": 1,
+      "stderr": "games/parcel:6:22: a literal list is outside the compact C89 profile\n",
+      "stdout": "",
+      "target": "c89"
+    },
+    {
+      "admitted": true,
+      "matches_reference": true,
+      "output_bytes": 53756,
+      "output_sha256": "b8ebf523cab662755f39c2a1bf427ab9df536ce022cc53d2ea178e7cee7f4893",
+      "source": "games/parcel",
+      "source_sha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "target": "c99"
+    },
+    {
+      "admitted": true,
+      "matches_reference": true,
+      "output_bytes": 32626,
+      "output_sha256": "36db336b51d8dfdc14134ff27c878a1a58823b2910ea01855bb0b51e5ff264bb",
+      "source": "games/parcel",
+      "source_sha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "target": "js"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "network/ping",
+      "source_sha256": "b79a8ec615b73895335dc59140e79c622d3fa72ad4b1a3232f37ed518b2099ac",
+      "status": 1,
+      "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+      "stdout": "",
+      "target": "c89"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "network/ping",
+      "source_sha256": "b79a8ec615b73895335dc59140e79c622d3fa72ad4b1a3232f37ed518b2099ac",
+      "status": 1,
+      "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+      "stdout": "",
+      "target": "c99"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "network/ping",
+      "source_sha256": "b79a8ec615b73895335dc59140e79c622d3fa72ad4b1a3232f37ed518b2099ac",
+      "status": 1,
+      "stderr": "network/ping:6:3: unsupported or unknown procedure (foreach)\n",
+      "stdout": "",
+      "target": "js"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "pfs",
+      "source_sha256": "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b",
+      "status": 1,
+      "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+      "stdout": "",
+      "target": "c89"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "pfs",
+      "source_sha256": "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b",
+      "status": 1,
+      "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+      "stdout": "",
+      "target": "c99"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "pfs",
+      "source_sha256": "0367a02178d1c1c0b7b9b5950aeede8bdf73c6c606426a572df6e1a5e899f75b",
+      "status": 1,
+      "stderr": "pfs:43:23: unsupported or unknown procedure (member)\n",
+      "stdout": "",
+      "target": "js"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "samples/hello",
+      "source_sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+      "status": 1,
+      "stderr": "samples/hello:3:7: a literal list is outside the compact C89 profile\n",
+      "stdout": "",
+      "target": "c89"
+    },
+    {
+      "admitted": true,
+      "matches_reference": true,
+      "output_bytes": 40583,
+      "output_sha256": "1c59afad150c9ef101f3009613f46424d507a7ba46633798e232f3e99e6e488a",
+      "source": "samples/hello",
+      "source_sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "target": "c99"
+    },
+    {
+      "admitted": true,
+      "matches_reference": true,
+      "output_bytes": 27422,
+      "output_sha256": "7688e32390ce8da638f242fa825750e919542431d8603044cc3e45c6cc53c5f1",
+      "source": "samples/hello",
+      "source_sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "target": "js"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "samples/square",
+      "source_sha256": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79",
+      "status": 1,
+      "stderr": "samples/square:2:1: clearscreen is outside the compact C89 profile\n",
+      "stdout": "",
+      "target": "c89"
+    },
+    {
+      "admitted": true,
+      "matches_reference": true,
+      "output_bytes": 41275,
+      "output_sha256": "8ca1a902c8ae4000e87edfd2581caf5190cd4ad1fab9952144a8c6a791db23ff",
+      "source": "samples/square",
+      "source_sha256": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "target": "c99"
+    },
+    {
+      "admitted": true,
+      "matches_reference": true,
+      "output_bytes": 28032,
+      "output_sha256": "431d017eb4ed1e466165d3145962a557dd6f85e8d90823e9426086dca8c25862",
+      "source": "samples/square",
+      "source_sha256": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "target": "js"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "samples/stars",
+      "source_sha256": "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e",
+      "status": 1,
+      "stderr": "samples/stars:2:3: cs is outside the compact C89 profile\n",
+      "stdout": "",
+      "target": "c89"
+    },
+    {
+      "admitted": true,
+      "matches_reference": true,
+      "output_bytes": 46321,
+      "output_sha256": "7d5e5c199f4ad59550537c8e99e4848256c4850e074ecbb1386da54efb44f2f6",
+      "source": "samples/stars",
+      "source_sha256": "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "target": "c99"
+    },
+    {
+      "admitted": true,
+      "matches_reference": true,
+      "output_bytes": 29907,
+      "output_sha256": "34585e8a4dcf289e2f6f6e0c0525b615006facba827cb2c9401fc764b6691018",
+      "source": "samples/stars",
+      "source_sha256": "bccfe825fe66a53b8c037feb55eddc50d1a4592287be2d8ba2113bd5b306671e",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "target": "js"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "samples/webturtle",
+      "source_sha256": "7216f22eab05a89e4bffc4c8d73c8cbde36c2835cd9c4ee43a08158fef1ca5c5",
+      "status": 1,
+      "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+      "stdout": "",
+      "target": "c89"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "samples/webturtle",
+      "source_sha256": "7216f22eab05a89e4bffc4c8d73c8cbde36c2835cd9c4ee43a08158fef1ca5c5",
+      "status": 1,
+      "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+      "stdout": "",
+      "target": "c99"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "samples/webturtle",
+      "source_sha256": "7216f22eab05a89e4bffc4c8d73c8cbde36c2835cd9c4ee43a08158fef1ca5c5",
+      "status": 1,
+      "stderr": "samples/webturtle:17:7: parenthesized primitive calls are outside the compiler pilot (http.element)\n",
+      "stdout": "",
+      "target": "js"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "startup",
+      "source_sha256": "97019a7bcac0f2d469ce3223b5c9de85443573639693ce3bf695a7bb54f344ff",
+      "status": 1,
+      "stderr": "startup:6:25: int is outside the compact C89 profile\n",
+      "stdout": "",
+      "target": "c89"
+    },
+    {
+      "admitted": true,
+      "matches_reference": true,
+      "output_bytes": 65735,
+      "output_sha256": "bd374907bcb1ac7eb4ecccda6ddfbc191e3b4b3746b549f9723378e9649fac57",
+      "source": "startup",
+      "source_sha256": "97019a7bcac0f2d469ce3223b5c9de85443573639693ce3bf695a7bb54f344ff",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "target": "c99"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "startup",
+      "source_sha256": "97019a7bcac0f2d469ce3223b5c9de85443573639693ce3bf695a7bb54f344ff",
+      "status": 1,
+      "stderr": "startup:35:8: before? is outside the JavaScript profile\n",
+      "stdout": "",
+      "target": "js"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "tools/migrate",
+      "source_sha256": "68529da0a9f06d10e8552514d70e0b5dface5d00b2057e9844a80fdbd4d84ea4",
+      "status": 1,
+      "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+      "stdout": "",
+      "target": "c89"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "tools/migrate",
+      "source_sha256": "68529da0a9f06d10e8552514d70e0b5dface5d00b2057e9844a80fdbd4d84ea4",
+      "status": 1,
+      "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+      "stdout": "",
+      "target": "c99"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "tools/migrate",
+      "source_sha256": "68529da0a9f06d10e8552514d70e0b5dface5d00b2057e9844a80fdbd4d84ea4",
+      "status": 1,
+      "stderr": "tools/migrate:12:10: unsupported or unknown procedure (dir?)\n",
+      "stdout": "",
+      "target": "js"
+    }
+  ],
+  "mcs51_refusals": [
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "mcs51-print.lgo",
+      "source_sha256": "c3b577e0025e8275379f39e8ac18fb78737dee91cc4fc5e89172448a948ae7e1",
+      "status": 1,
+      "stderr": "mcs51-print.lgo:1:1: MCS-51 PRINT requires a literal word\n",
+      "stdout": "",
+      "target": "mcs51"
+    },
+    {
+      "admitted": false,
+      "matches_reference": true,
+      "previous_output_preserved": true,
+      "source": "mcs51-dynamic.lgo",
+      "source_sha256": "36b70fa48b59faf0c3c547b51bc283bd47968706fa31573dfae13353e6901449",
+      "status": 1,
+      "stderr": "mcs51-dynamic.lgo:2:8: MCS-51 requires a parameter or an earlier LOCALMAKE in this procedure\n",
+      "stdout": "",
+      "target": "mcs51"
+    }
+  ],
+  "oracle_sha256": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32",
+  "passed": true,
+  "reference_sha256": "b4d635e63dfea9a561b5d460203b5fd15c260de4a8f12ad57bfba5e4ac5f77ea",
+  "relocation": {
+    "compiler_directory": "Werkzeuge f\u00fcr Logo",
+    "original_installation_absent": true,
+    "project_directory": "Logo \u7a0b\u5f0f"
+  },
+  "sources_sha256": "00b2899c94de48cd295b294b287e5a8d55510a7fe7ba0bbd2d1608a5011fe130"
+}

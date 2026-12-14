@@ -19,7 +19,9 @@ package refresh or a new runner needs its own acceptance result.
 [JavaScript WRAP and complete Stars execution](qualification/2026-12-14-js-wrap.md).
 [All six native desktop sets](qualification/2026-12-14-js-wrap.md#desktop-compiler-qualification)
 are now verified for the same source. This closes CL11.2. The ACK, CrispLLVM
-and browser workflows also passed. CL00.2 covers shipping current packages.
+and browser workflows also passed. CL00.2 now ships the qualified
+[browser package](qualification/receipts/2026-12-14-browser-compiler/README.md)
+and [native Linux compiler](qualification/receipts/2026-12-14-logoc-linux/README.md).
 
 ## Qualification snapshot on 13 December 2026
 
@@ -92,6 +94,14 @@ static `logoc`, including its C99, compact C89 and JavaScript emitters. The
 accounts for all 221 link inputs. The extracted compiler built the archived
 Hello after relocation and matched the reference compiler on all eleven
 reviewed sources for each target.
+
+**CL00.2, current Linux x86-64 compiler.** The
+[14 December package](qualification/receipts/2026-12-14-logoc-linux/README.md)
+adds native MCS-51 emission and the integrated compiler through `d61cc856`.
+Two clean builds reproduce its four-file archive. The refreshed inventory
+covers 222 inputs; all 33 archived-source comparisons and the relocated
+C99/compact/MCS-51 application checks pass. Historical downloads retain
+their own admission and rebuild path.
 
 - [x] **CL00.1 — Qualify a Linux x86-64 distribution toolchain.** Start with
   Clang, LLD, compiler-rt and a pinned musl sysroot as a candidate. Inventory
@@ -345,9 +355,13 @@ CrispLLVM live input or qualify a new consumer UI.
   refusals matched native `logoc` after relocation. The package exposes
   C89, C99 and JavaScript. The hosted variant with optional CrispLib
   providers has a separate digest and test record.
-- [ ] **Linux x86-64 compiler.** Refresh the linked-input inventory,
-  four-file package and reproducibility checks for the selected revision.
-  Include a relocated native MCS-51 case before updating the download guide.
+- [x] **Linux x86-64 compiler without optional providers.** Two clean builds
+  reproduced the [636,448-byte archive](qualification/receipts/2026-12-14-logoc-linux/README.md)
+  from integrated revision `d61cc856`. All nine generated files and 24
+  positioned refusals matched an independent native compiler after relocation.
+  C99, compact C89 and MCS-51 generated applications matched the interpreter;
+  the MCS-51 claim covers emission and host execution, with firmware and
+  optional-provider qualification retaining their separate tasks.
 
 **Prerequisite:** select an integrated source revision and enabled provider
 set with the applicable qualification receipts. **Deliver:** refresh the

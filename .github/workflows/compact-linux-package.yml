@@ -12,10 +12,12 @@ on:
       - 'docs/qualification/receipts/2026-12-04-compact/musl/**'
       - 'docs/qualification/receipts/2026-12-05-compact-linux/**'
       - 'scripts/qualify_logoc_musl.py'
+      - 'scripts/qualify_logoc_linux_package.py'
       - 'scripts/package_logoc_linux.py'
       - 'tests/test_logoc_linux_package.py'
       - 'examples/compiler/logoc-linux-notices/**'
       - 'docs/qualification/receipts/2026-12-05-logoc-linux/**'
+      - 'docs/qualification/receipts/2026-12-14-logoc-linux/**'
       - 'LICENSE'
 
 permissions:
@@ -55,14 +57,27 @@ jobs:
           ref: ${{ steps.release.outputs.revision }}
           path: release-compiler
 
-      - name: Read the source revision of the distributed logoc
-        id: logoc
+      - name: Read the source revision of the historical logoc
+        id: historical-logoc
         run: |
           pin=$(jq -er '.compilerRevision | select(test("^[0-9a-f]{40}$"))' \
             docs/qualification/receipts/2026-12-05-logoc-linux/admission.json)
           echo "revision=$pin" >> "$GITHUB_OUTPUT"
 
-      - name: Check out sources for the distributed compiler
+      - name: Check out sources for the historical compiler
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.historical-logoc.outputs.revision }}
+          path: release-historical-logoc
+
+      - name: Read the source revision of the current logoc
+        id: logoc
+        run: |
+          pin=$(jq -er '.compilerRevision | select(test("^[0-9a-f]{40}$"))' \
+            docs/qualification/receipts/2026-12-14-logoc-linux/admission.json)
+          echo "revision=$pin" >> "$GITHUB_OUTPUT"
+
+      - name: Check out sources for the current compiler
         uses: actions/checkout@v7
         with:
           ref: ${{ steps.logoc.outputs.revision }}
@@ -71,12 +86,9 @@ jobs:
       - name: Extract the pinned amd64 build inputs
         run: |
           mkdir -p provider
-          pins=docs/qualification/receipts/2026-12-04-compact/musl/receipt.json
+          pins=docs/qualification/receipts/2026-12-14-logoc-linux/build-environment.json
           jq -r '.providerPackages[] | [.package, .version, .architecture, .sha256] | @tsv' \
             "$pins" > provider/packages.tsv
-          # The original receipt pins the readelf binary. Use the corresponding
-          # package even if the host's binutils has advanced.
-          echo 'binutils-x86-64-linux-gnu 2.44-3 amd64 e6741ce95ff0f7a131c8d9faa3528ccbbc453078bbc62a97da81340ed7462c53' >> provider/packages.tsv
           while read -r package version architecture digest; do
             case "$package" in
               musl*) pool=m/musl ;;
@@ -90,6 +102,10 @@ jobs:
             echo "$digest  provider/$file" | sha256sum --check
             dpkg-deb --extract "provider/$file" provider
           done < provider/packages.tsv
+          # Clang and LLD search this relative library directory. Select the
+          # recorded build-only LLVM library instead of an advancing host copy.
+          ln -s ../../x86_64-linux-gnu/libLLVM.so.19.1 \
+            provider/usr/lib/llvm-19/lib/libLLVM.so.19.1
 
       - name: Rebuild and run the static application twice
         run: |
@@ -112,12 +128,30 @@ jobs:
           python3 scripts/package_compact_linux.py verify rebuilt.zip
           cmp rebuilt.zip docs/qualification/receipts/2026-12-05-compact-linux/compact-console-linux-x86_64.zip
 
-      - name: Rebuild and test the distributed compiler
+      - name: Reproduce the historical compiler package
+        run: |
+          (cd release-historical-logoc && cmake --preset host && cmake --build --preset host --target logoc)
+          provider="$PWD/provider/usr"
+          python3 scripts/qualify_logoc_musl.py \
+            --source release-historical-logoc --output historical-logoc-replay \
+            --clang "$provider/lib/llvm-19/bin/clang" --lld "$provider/lib/llvm-19/bin/ld.lld" \
+            --musl-root "$provider" \
+            --builtins "$provider/lib/llvm-19/lib/clang/19/lib/linux/libclang_rt.builtins-x86_64.a" \
+            --readelf "$provider/bin/x86_64-linux-gnu-readelf"
+          python3 scripts/package_logoc_linux.py build --release 2026-12-05 \
+            --replay historical-logoc-replay --output rebuilt-historical-logoc.zip
+          python3 scripts/package_logoc_linux.py verify --release 2026-12-05 rebuilt-historical-logoc.zip
+          cmp rebuilt-historical-logoc.zip \
+            docs/qualification/receipts/2026-12-05-logoc-linux/logoc-linux-x86_64.zip
+
+      - name: Rebuild and test the current compiler package
         env:
           LOGOC_MUSL_REPLAY: logoc-replay
           LOGOC_REFERENCE: release-logoc/build-host/logoc
+          LOGO_ORACLE: release-logoc/build-host/logo
+          LOGOC_PACKAGE_REPORT: logoc-acceptance.json
         run: |
-          (cd release-logoc && cmake --preset host && cmake --build --preset host --target logoc)
+          (cd release-logoc && cmake --preset host && cmake --build --preset host --target logo logoc)
           provider="$PWD/provider/usr"
           python3 scripts/qualify_logoc_musl.py \
             --source release-logoc --output "$LOGOC_MUSL_REPLAY" \
@@ -125,4 +159,31 @@ jobs:
             --musl-root "$provider" \
             --builtins "$provider/lib/llvm-19/lib/clang/19/lib/linux/libclang_rt.builtins-x86_64.a" \
             --readelf "$provider/bin/x86_64-linux-gnu-readelf"
-          python3 tests/test_logoc_linux_package.py -v
+          python3 tests/test_logoc_linux_package.py -v 2>&1 | tee logoc-package-tests.txt
+          python3 scripts/package_logoc_linux.py build --replay "$LOGOC_MUSL_REPLAY" --output rebuilt-logoc.zip
+          python3 scripts/package_logoc_linux.py verify rebuilt-logoc.zip
+          cmp rebuilt-logoc.zip docs/qualification/receipts/2026-12-14-logoc-linux/logoc-linux-x86_64.zip
+
+      - name: Retain compiler package qualification receipts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logoc-linux-package-qualification
+          path: |
+            rebuilt-historical-logoc.zip
+            rebuilt-logoc.zip
+            logoc-acceptance.json
+            logoc-package-tests.txt
+            historical-logoc-replay/receipt.json
+            logoc-replay/receipt.json
+            logoc-replay/first/compile.json
+            logoc-replay/first/driver.trace
+            logoc-replay/first/elf.txt
+            logoc-replay/first/headers.json
+            logoc-replay/first/link.json
+            logoc-replay/first/link.map
+            logoc-replay/first/link.trace
+            logoc-replay/first/members.tsv
+            logoc-replay/first/sources.json
+          if-no-files-found: warn
+          retention-days: 30
