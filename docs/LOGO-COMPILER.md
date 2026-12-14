@@ -14,8 +14,9 @@ default C99, compact C89, JavaScript and MCS-51 emitters without optional
 CrispLib providers. The [browser compiler](qualification/receipts/2026-12-14-browser-compiler/README.md)
 exposes C99, compact C89 and JavaScript.
 Each archive identifies its source snapshot. JavaScript `REVERSE` and the
-C99 MIME-helper literal require the current source build or their separately
-qualified browser package. The [FIRST/extension qualification](qualification/2026-12-14-first-extension.md)
+C99 MIME-helper literal require the current source build or the browser
+package retained in their [qualification record](qualification/2026-12-14-reverse-mime.md).
+The [FIRST/extension qualification](qualification/2026-12-14-first-extension.md)
 retains its own tested compiler and preceding word-reporter features;
 the earlier distribution archives retain their recorded feature sets.
 

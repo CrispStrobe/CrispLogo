@@ -5,9 +5,9 @@ current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
-This queue was reconciled on **14 December 2026** through the CL10.13/CL11.13
-FIRST and extension-helper slices. Their
-[qualification record](docs/qualification/2026-12-14-first-extension.md)
+This queue was reconciled on **14 December 2026** through the CL10.14/CL11.14
+REVERSE and MIME-helper slices. Their
+[qualification record](docs/qualification/2026-12-14-reverse-mime.md)
 links the native, browser, package and hosted toolchain results. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
@@ -90,8 +90,9 @@ the word-reporter qualification also retains its separately tested archive.
 ## 3. Implement the next measured language slices
 
 JavaScript `WRAP`, palette commands, `INT`, `ABS`, `SETPOS`, `RANDOM`/`RERANDOM`, `SIN`,
-`REMAINDER`, `WHILE`, `BEFORE?`/`BEFOREP` and `FIRST`, and rich-C99 word
-`LAST`/`BUTLAST`/`MEMBER` and bounded direct `OUTPUT` self-calls are implemented
+`REMAINDER`, `WHILE`, `BEFORE?`/`BEFOREP`, `FIRST` and `REVERSE`, and rich-C99 word
+`LAST`/`BUTLAST`/`MEMBER`, bounded direct `OUTPUT` self-calls and complete
+quoted ASCII bar literals are implemented
 with interpreter/C99 parity regressions. See
 [the language-slice record](docs/qualification/2026-12-13-language-slices.md)
 and [HISTORY.md](HISTORY.md) for CL10.3–11 and CL11.11.
@@ -119,14 +120,25 @@ bindings and the existing 32-call budget. Native checks, all three browsers,
 17 offline exports, the 20-case CrispLLVM corpus, ACK and all six desktop
 baseline hosts passed; original reports and the tested package are retained.
 
-- [ ] **[CL10.14 · JavaScript startup REVERSE](docs/COMPILER-TARGETS.md#cl1014-javascript-startup-reverse-reporter).**
-  Startup now reaches `REVERSE` at 36:24. Preserve word spelling, outer-list
-  reversal, owned nested values, one-time effects and staged-input limits.
-  `FPUT`, `BUTFIRST` and complete sorting remain separate measured slices.
-- [ ] **[CL11.14 · C99 MIME-helper escaped word](docs/COMPILER-TARGETS.md#cl1114-c99-archived-mime-helper-escaped-word).**
-  Full `pfs` now reaches the escaped MIME word at 66:25. Define the bounded
-  ASCII literal form and execute unchanged `pfs.mime` with `pfs.ext`.
-  General escapes, page construction, HTTP and filesystems remain separate.
+The [REVERSE/MIME record](docs/qualification/2026-12-14-reverse-mime.md)
+closes **CL10.14/CL11.14**, merged in
+[#107](https://github.com/CrispStrobe/CrispLogo/pull/107). REVERSE preserves
+word bytes and outer-list order without changing nested values. Rich C99
+admits a complete quoted ASCII bar expression within the existing 127-byte
+payload limit, enabling unchanged MIME-helper execution. All eight applicable
+hosted workflows pass; the 31-case compiler-worker suites, three browser
+engines, 18 offline exports, 22-case CrispLLVM corpus, ACK and six-host
+desktop baseline have retained original evidence.
+
+- [ ] **[CL10.15 · JavaScript startup FPUT](docs/COMPILER-TARGETS.md#cl1015-javascript-startup-fput-reporter).**
+  Startup now reaches `FPUT` at 36:48. Preserve element/container semantics,
+  spelling, returned ownership, ordered effects and staged-input limits.
+  `BUTFIRST` and complete sorting remain separate measured slices.
+- [ ] **[CL11.15 · C99 page-literal storage](docs/COMPILER-TARGETS.md#cl1115-c99-archived-page-literal-storage).**
+  Full `pfs` now reaches its 151-byte HTML shell at 81:22. Measure the
+  required literal capacity and compiler memory before extending storage;
+  preserve binding/source limits and explicit target-profile boundaries.
+  `LPUT`, general escapes, page construction, HTTP and filesystems remain separate.
 
 The [current eleven-source matrix](docs/COMPILER-TARGETS.md#remaining-reviewed-source-coverage)
 admits **5/11 C99** and **4/11 JavaScript** programs. It records the other

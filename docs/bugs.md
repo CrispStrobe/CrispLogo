@@ -22,11 +22,39 @@ edge case)
 
 | ID | Bug | Area | Severity | Found | Status |
 |---|---|---|---|---|---|
+| [B129](#b129--c99-sum-type-diagnostics-lose-the-authored-case) | C99 `SUM` type diagnostics lose the authored case | compiler | low | 2026-12-14 | open |
 | [B92](#b92--several-nested-user-procedure-calls-in-one-expression-fail-while-primitives-nest-fine) | Several nested user-procedure calls in one expression fail, while primitives nest fine | interpreter | medium | 2026-09-04 | open |
 | [B65](#b65--the-internal-littlefs-walk-fails-on-a-board-so-free-writes-past-256-bytes-and-backup-all-fail) | The internal LittleFS walk fails on a board, so `free`, writes past 256 bytes and `backup` all fail | files | high | 2026-08-29 | open |
 | [B51](#b51--an-arithmetic-statement-got-23--slower-on-the-board-and-only-on-the-board) | An arithmetic statement got 23 % slower on the board, and only on the board | interpreter | medium | 2026-08-24 | open |
 | [B19](#b19--collision-tests-ignore-the-wrapped-playfield) | Collision tests ignore the wrapped playfield (Asteroids) | games | low | 2026-08-12 | open |
 | [B6](#b6--penreverse-ignores-pen-size-always-1-px) | `penreverse` ignores pen size (always 1 px) | graphics | low | 2026-07-18 | won't fix (documented) |
+
+### B129 — C99 SUM type diagnostics lose the authored case
+
+Save the following as `case.lgo`, execute it with the file interpreter, then
+compile it with `logoc` and run the generated C99 application:
+
+```logo
+print SuM "bad 1
+```
+
+Both executions fail before printing. The interpreter reports
+`case.lgo:1: SuM doesn't like bad as input`; generated C99 reports
+`case.lgo:1:7: sum doesn't like bad as input`. The compiled column is correct,
+but its procedure spelling has been normalized. This predates CL11.14 and
+also reproduces with an ordinary unescaped word, as above.
+
+The frontend's `call` function retains authored spelling for selected
+reporters, including `REMAINDER`, while `SUM` still follows the binding-name
+normalization path. The C99 arithmetic diagnostic uses that normalized text.
+No change to numeric semantics or the new quoted-bar literal support is needed.
+
+**Scoped follow-up:** preserve the authored spelling for this arithmetic
+diagnostic without changing actual binding lookup. Add independent
+interpreter/C99 comparisons for mixed-case `SUM` at top level and in a
+procedure, including input side effects and the authored line/column. Check
+the corresponding JavaScript diagnostic before making a cross-profile claim.
+This issue remains open; the literal-support change does not fix it.
 
 
 ### B92 — Several nested user-procedure calls in one expression fail, while primitives nest fine

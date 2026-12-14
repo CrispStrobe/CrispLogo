@@ -807,6 +807,13 @@ engines, ACK and six-host desktop baseline results.
 
 ### CL10.14 JavaScript startup REVERSE reporter
 
+**Implemented and qualified:** [PR #107](https://github.com/CrispStrobe/CrispLogo/pull/107)
+adds word-byte and immutable outer-list reversal, preserving spelling,
+returned values, effects, authored diagnostics and staged inputs. The
+[qualification record](qualification/2026-12-14-reverse-mime.md) identifies
+completed native and browser gates. Startup now reaches `FPUT` at 36:48;
+CL10.15 scopes that operation.
+
 **Prerequisite:** CL10.13 and unchanged startup reaching `REVERSE` at 36:24.
 **Deliver:** expose the existing interpreter/C99 word and list reversal
 operation in JavaScript using the admitted value model. **Done when**
@@ -820,6 +827,15 @@ refusal. `FPUT`, `BUTFIRST`, full sorting-helper execution and full startup
 admission remain separate measured slices.
 
 ### CL11.14 C99 archived MIME helper escaped word
+
+**Implemented and qualified:** [PR #107](https://github.com/CrispStrobe/CrispLogo/pull/107)
+admits one complete quoted printable-ASCII bar expression with a decoded
+payload of at most 127 bytes. The unchanged `pfs.ext` and `pfs.mime` pair
+matches all 42 fixture outputs, including every extension and fallback.
+Other target profiles explicitly refuse this literal. The
+[qualification record](qualification/2026-12-14-reverse-mime.md) records
+the exact execution evidence. Full `pfs` now reaches its 151-byte page
+literal at 81:22; CL11.15 scopes the required storage decision.
 
 **Prerequisite:** CL11.13 and unchanged `pfs` reaching the quoted vertical-bar
 word `"|image/svg+xml|` at 66:25. **Deliver:** define and admit the bounded
@@ -835,6 +851,37 @@ words, and state explicit refusals for unadmitted escape/non-ASCII forms.
 Re-audit the complete server and record its next refusal. Dynamic evaluation,
 arbitrary Unicode/escape support, page construction, HTTP and filesystems
 retain separate scope.
+
+### CL10.15 JavaScript startup FPUT reporter
+
+**Prerequisite:** CL10.14 and unchanged startup reaching `FPUT` at 36:48.
+**Deliver:** expose the existing interpreter/C99 front-insertion operation
+for JavaScript lists. Preserve word, number and nested-list elements,
+require a list container, and distinguish prepending from flattening.
+**Done when** interpreter/C99, Node and the extracted browser compiler agree
+for empty and populated containers, numeric-word spelling, nested/computed
+elements, returned ownership, invalid-input diagnostics and ordered one-time
+effects. Parenthesized calls must preserve the shared staged-input budget;
+results must respect existing list capacities. Re-audit all eleven
+sources and record the next refusal. `BUTFIRST`, full insertion/sort execution
+and complete startup admission retain separate measured acceptance.
+
+### CL11.15 C99 archived page-literal storage
+
+**Prerequisite:** CL11.14 and unchanged `pfs` reaching its 151-byte quoted
+HTML shell at 81:22, beyond the 127-byte compiler word limit.
+**Deliver:** measure the archived page literals and hosted compiler storage,
+then define a bounded literal representation that admits the required payload
+without enlarging binding names or weakening existing source/line limits.
+Record the storage budget and chosen capacity before implementing it.
+**Done when** the unchanged first `pfs.head` expression and focused boundary
+cases preserve exact bytes in interpreter, native C99 and the selected Wasm
+route; cover embedded punctuation, numeric-looking words, maximum-length
+payloads, one-byte overflow, source positions and previous-output preservation.
+Existing emitted C and non-C99 profile refusals must remain stable outside
+the declared extension. Re-audit the complete server and scope the next
+actual blocker. `LPUT`, full page construction, HTTP, filesystems and general
+escape/Unicode support remain separate tasks.
 
 ### CL12.11 Conditional compact profile extension
 
@@ -853,7 +900,7 @@ EM route requires a measured deficiency in the existing C89 route.
 
 ### Remaining reviewed-source coverage
 
-The source-built compiler with CL10.3–13 and CL11.11–13 was audited on 14 December with
+The source-built compiler with CL10.3–14 and CL11.11–14 was audited on 14 December with
 `python3 scripts/audit_compiler_examples.py --target c99` and `--target js`.
 The denominator is the eleven unchanged members of the admitted source ZIP.
 This is compile admission, not execution of every admitted program.
@@ -864,7 +911,8 @@ This is compile admission, not execution of every admitted program.
 [WHILE audit](qualification/2026-12-13-js-while.md#complete-source-audit-and-remaining-work) ·
 [WRAP audit](qualification/2026-12-14-js-wrap.md#archive-audit) ·
 [Word-reporter audit](qualification/2026-12-14-word-reporters.md#reviewed-source-audit) ·
-[FIRST/extension audit](qualification/2026-12-14-first-extension.md#reviewed-source-audit).
+[FIRST/extension audit](qualification/2026-12-14-first-extension.md#reviewed-source-audit) ·
+[REVERSE/MIME audit](qualification/2026-12-14-reverse-mime.md#reviewed-source-audit).
 
 | Source | C99 admission / first refusal | JavaScript admission / first refusal |
 | --- | --- | --- |
@@ -872,12 +920,12 @@ This is compile admission, not execution of every admitted program.
 | `demos/sound` | `PLAYING?`, 39:6 | Same |
 | `games/parcel` | Admitted | Admitted |
 | `network/ping` | `FOREACH`, 6:3 | Same |
-| `pfs` | Escaped MIME word, 66:25 — CL11.14 | Same frontend refusal; word `LAST`/`BUTLAST`/`MEMBER` and direct self-returns remain C99-only |
+| `pfs` | Page-literal capacity, 81:22 — CL11.15 | Same frontend refusal; quoted bar words, word `LAST`/`BUTLAST`/`MEMBER` and direct self-returns remain C99-only |
 | `samples/hello` | Admitted | Admitted |
 | `samples/square` | Admitted | Admitted |
 | `samples/stars` | Admitted | Admitted |
 | `samples/webturtle` | Parenthesized `http.element`, 17:7 | Same |
-| `startup` | Admitted | `REVERSE`, 36:24 — CL10.14 |
+| `startup` | Admitted | `FPUT`, 36:48 — CL10.15 |
 | `tools/migrate` | `DIR?`, 12:10 | Same |
 
 Thus C99 admits 5/11 and JavaScript 4/11 in this selected corpus. Preserve

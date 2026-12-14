@@ -1,0 +1,2 @@
+# Preserve original receipts, including Windows CRLF and timestamped logs.
+* -text

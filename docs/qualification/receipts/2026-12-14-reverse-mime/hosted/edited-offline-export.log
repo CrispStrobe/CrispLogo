@@ -1,0 +1,121 @@
+2026-12-14T06:20:09.4923466Z {
+2026-12-14T06:20:09.4923888Z   "browser": "151.0.7922.34",
+2026-12-14T06:20:09.4924341Z   "exports": {
+2026-12-14T06:20:09.4924689Z     "original": {
+2026-12-14T06:20:09.4925317Z       "sha256": "05ceafcbaa344ef80d9870d2da98dd1b301007a37c32de424f480b093b8effc2",
+2026-12-14T06:20:09.4926062Z       "stdin": "",
+2026-12-14T06:20:09.4931701Z       "stdout": "42\n"
+2026-12-14T06:20:09.4932101Z     },
+2026-12-14T06:20:09.4932410Z     "literal": {
+2026-12-14T06:20:09.4933005Z       "sha256": "e15a22f4451e2ac5230e1cfd283d29a8da6255fa4514f75a750074be9b0a2135",
+2026-12-14T06:20:09.4933723Z       "stdin": "",
+2026-12-14T06:20:09.4934071Z       "stdout": "48\n"
+2026-12-14T06:20:09.4934421Z     },
+2026-12-14T06:20:09.4935126Z     "computed-lists": {
+2026-12-14T06:20:09.4935768Z       "sha256": "f34e97c6e3b3ad44d5f9e226987e42b396575e3ba17acc4bb46c32d97d8c856e",
+2026-12-14T06:20:09.4936670Z       "stdin": "",
+2026-12-14T06:20:09.4937489Z       "stdout": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n"
+2026-12-14T06:20:09.4938386Z     },
+2026-12-14T06:20:09.4938704Z     "startup-int": {
+2026-12-14T06:20:09.4939324Z       "sha256": "94a9cabcf00e2243b70f087e0bc9106b7bc6f09e15a507acf6f1b73338bca93a",
+2026-12-14T06:20:09.4940040Z       "stdin": "",
+2026-12-14T06:20:09.4940593Z       "stdout": "3\n3\n-3\n0\n0\n7\n2\ntrue\ntrue\n0\n0\n3.75\n-2.25\n1\ninf\n-inf\nnan\n"
+2026-12-14T06:20:09.4941472Z     },
+2026-12-14T06:20:09.4941785Z     "startup-abs": {
+2026-12-14T06:20:09.4942398Z       "sha256": "bc91a1f5b212c96a939db58b108fff1dbec204b42070bc8b358842daad46e67f",
+2026-12-14T06:20:09.4943122Z       "stdin": "",
+2026-12-14T06:20:09.4943661Z       "stdout": "3\n3.75\n3.75\n0.5\n7.5\ntrue\ntrue\n0\n3.75\n-2.25\n6\ninf\ninf\nnan\n"
+2026-12-14T06:20:09.4944327Z     },
+2026-12-14T06:20:09.4944645Z     "startup-sin": {
+2026-12-14T06:20:09.4945245Z       "sha256": "fde46a365a27deba75b635ec454b771e25f792fab78390336d27ed75e8f112f2",
+2026-12-14T06:20:09.4945947Z       "stdin": "",
+2026-12-14T06:20:09.4946640Z       "stdout": "24\n0\n1\n-1\n0.5\n0\ntrue\ntrue\n30\n-90\n-0.5\nnan\nnan\nnan\n"
+2026-12-14T06:20:09.4947256Z     },
+2026-12-14T06:20:09.4947584Z     "startup-remainder": {
+2026-12-14T06:20:09.4948236Z       "sha256": "c50e9c8a5f2a60e70fa73fb79b3bcba2d3f4e75b3a4375bedb330f205c3a8f45",
+2026-12-14T06:20:09.4949005Z       "stdin": "",
+2026-12-14T06:20:09.4949512Z       "stdout": "true\nfalse\n-2\n2\n0\n2\n0\n9\n1\n0\n-17.75\n-5.25\n-2\n"
+2026-12-14T06:20:09.4950110Z     },
+2026-12-14T06:20:09.4950432Z     "startup-while": {
+2026-12-14T06:20:09.4951036Z       "sha256": "321b932587c03fb488d8209dd5653dcca3cdfa6e69fa999426188bda35852d21",
+2026-12-14T06:20:09.4951727Z       "stdin": "",
+2026-12-14T06:20:09.4953747Z       "stdout": "skip\nword.true\ncheck 3\n3\ncheck 2\n2\ncheck 1\n1\ncheck 0\n0\n99\n4\nouter 1\ninner 1\nrepeat 1\nrepeat 2\nafter 1\nouter 1\ninner 1\nrepeat 1\nrepeat 2\nafter 1\ncaller 1\nouter 2\ninner 2\nrepeat 1\nrepeat 2\nafter 2\nouter 2\ninner 2\nrepeat 1\nrepeat 2\nafter 2\ncaller 2\noutside -1\nstop 1\nstop 2\n3\n3\n"
+2026-12-14T06:20:09.4955864Z     },
+2026-12-14T06:20:09.4956568Z     "startup-before": {
+2026-12-14T06:20:09.4957202Z       "sha256": "18a91735eef08b575ca77c825e1877dd72f7946f5027c00e8d2121efb6923c9d",
+2026-12-14T06:20:09.4957891Z       "stdin": "",
+2026-12-14T06:20:09.4959391Z       "stdout": "false\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\ntrue\nfalse\ntrue\ntrue\nfalse\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\nleft\nright\ntrue\nreplace\ntrue\n9\ntrue\n"
+2026-12-14T06:20:09.4960999Z     },
+2026-12-14T06:20:09.4961316Z     "startup-first": {
+2026-12-14T06:20:09.4961933Z       "sha256": "db3fd8f6efb243f894c3c3c37367a4e774b2159fac949250770807f24631282a",
+2026-12-14T06:20:09.4962636Z       "stdin": "",
+2026-12-14T06:20:09.4963960Z       "stdout": "A\n0\n7\n-\n0\n0\n1\ni\n-\nn\n007\n007 [Blue]\ntrue\n0\n007\n0\n0.333333\n007\nkept [Blue [gold]]\nfalse\nfalse\ntrue\n2\nvisited\none\n1\nreplace\n007 [Blue gold]\nchanged\n007 [Blue [gold]]\n007\n9\n0\ntrue\n"
+2026-12-14T06:20:09.4965366Z     },
+2026-12-14T06:20:09.4965690Z     "startup-reverse": {
+2026-12-14T06:20:09.4966485Z       "sha256": "efaade6b02be9c2f4489e507ae52939f96e55cb0504f670dd5b2415dfa654484",
+2026-12-14T06:20:09.4967203Z       "stdin": "",
+2026-12-14T06:20:09.4969422Z       "stdout": "tebahplA\n700\n7\n321-\n0\n52.0\n6e1\nfni\nfni-\nnan\ntrue\n0\n\ntrue\n0\n\ntwo 007\ntail [007 [Blue]]\ntrue\nhead [007 [Blue]] []\nignored 0.333333\ntail two 007\ntail [kept [Blue [gold]]]\nfalse\nfalse\n9\ntrue\n2\nvisited\n[two] one\n1\nreplace\n[later] [007 [Blue gold]]\nchanged\ntail [007 [Blue [gold]]]\n[007 [Blue [gold]]] tail\n007\n9\n700\ntail [007 [Blue [gold]]]\n"
+2026-12-14T06:20:09.4971915Z     },
+2026-12-14T06:20:09.4972231Z     "stars-random": {
+2026-12-14T06:20:09.4972839Z       "sha256": "a01a86e7007a109a8c66efa1b5211805430a5018f73ac585873b52977ed56e33",
+2026-12-14T06:20:09.4973536Z       "stdin": "",
+2026-12-14T06:20:09.4974026Z       "stdout": "-234 89\n-165 -45\n422\n73\n854\n488\n306\n736\n809\n790\n"
+2026-12-14T06:20:09.4974612Z     },
+2026-12-14T06:20:09.4974930Z     "wrap-viewport": {
+2026-12-14T06:20:09.4975544Z       "sha256": "90deb9a576001fd57765bb3d3136f109628eba01f94da3543603a6de5aacf1d9",
+2026-12-14T06:20:09.4976394Z       "stdin": "",
+2026-12-14T06:20:09.4976735Z       "stdout": "",
+2026-12-14T06:20:09.4977245Z       "drawing": {
+2026-12-14T06:20:09.4977583Z         "strokes": 5,
+2026-12-14T06:20:09.4977932Z         "wraps": 3,
+2026-12-14T06:20:09.4978275Z         "last": [
+2026-12-14T06:20:09.4978608Z           "pose",
+2026-12-14T06:20:09.4978932Z           60,
+2026-12-14T06:20:09.4979253Z           -52,
+2026-12-14T06:20:09.4979574Z           45
+2026-12-14T06:20:09.4979890Z         ]
+2026-12-14T06:20:09.4980189Z       }
+2026-12-14T06:20:09.4980485Z     },
+2026-12-14T06:20:09.4980788Z     "stars": {
+2026-12-14T06:20:09.4981357Z       "sha256": "e72889e75fbf997b1961e11e47721c0a0b76c0618a18a2d89b52e1f93e6d7b79",
+2026-12-14T06:20:09.4982054Z       "stdin": "",
+2026-12-14T06:20:09.4982388Z       "stdout": "",
+2026-12-14T06:20:09.4982734Z       "drawing": {
+2026-12-14T06:20:09.4983075Z         "strokes": 250,
+2026-12-14T06:20:09.4983434Z         "wraps": 1,
+2026-12-14T06:20:09.4983765Z         "last": [
+2026-12-14T06:20:09.4984085Z           "wrap",
+2026-12-14T06:20:09.4984403Z           36,
+2026-12-14T06:20:09.4984724Z           -35,
+2026-12-14T06:20:09.4985037Z           36000
+2026-12-14T06:20:09.4985349Z         ]
+2026-12-14T06:20:09.4985645Z       }
+2026-12-14T06:20:09.4985936Z     },
+2026-12-14T06:20:09.4986397Z     "parcel": {
+2026-12-14T06:20:09.4987003Z       "sha256": "89fcf8e5b7caeae1cf0b7a5859a223d0e066fbab61ba2482298320a16a9b1d4f",
+2026-12-14T06:20:09.4987759Z       "stdin": "bLuE\ngold\ngold\nBLUE\n",
+2026-12-14T06:20:09.4989751Z       "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n"
+2026-12-14T06:20:09.4991692Z     },
+2026-12-14T06:20:09.4992000Z     "procedure": {
+2026-12-14T06:20:09.4992604Z       "sha256": "0a8f4e7dde09fb3400f3e8c1953c2e26a913587fb509506e1caa7e14dd6d4a3e",
+2026-12-14T06:20:09.4993312Z       "stdin": "",
+2026-12-14T06:20:09.4993662Z       "stdout": "26\n"
+2026-12-14T06:20:09.4994019Z     },
+2026-12-14T06:20:09.4994325Z     "ceildiv": {
+2026-12-14T06:20:09.4994897Z       "sha256": "d68b530ae556697391bf20b99896bad1fd8ed18399a47a2a831664e641a71ee6",
+2026-12-14T06:20:09.4995589Z       "stdin": "",
+2026-12-14T06:20:09.4995931Z       "stdout": "256\n16\n"
+2026-12-14T06:20:09.4996467Z     },
+2026-12-14T06:20:09.4996784Z     "bcd_decode": {
+2026-12-14T06:20:09.4997362Z       "sha256": "80e127126a244c20e9b7a107b1e675d637bce3bb5648182258408b2905529330",
+2026-12-14T06:20:09.4998044Z       "stdin": "",
+2026-12-14T06:20:09.4998385Z       "stdout": "1439\n"
+2026-12-14T06:20:09.4998748Z     }
+2026-12-14T06:20:09.4999039Z   },
+2026-12-14T06:20:09.4999629Z   "diagnostic": "lesson.lgo:2:3: unsupported or unknown procedure (unknown.operation)",
+2026-12-14T06:20:09.5000406Z   "retainedAfterFailedEdit": true,
+2026-12-14T06:20:09.5000879Z   "compilerWasmRequests": 19,
+2026-12-14T06:20:09.5001328Z   "offlineLoadsPerExport": 2,
+2026-12-14T06:20:09.5001780Z   "offlineNetworkRequests": 0,
+2026-12-14T06:20:09.5002234Z   "rejectedConnectivityProbes": 18
+2026-12-14T06:20:09.5002670Z }

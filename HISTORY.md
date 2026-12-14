@@ -40,6 +40,25 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 
 ## 14 December 2026
 
+- **JavaScript REVERSE and the C99 MIME helper (CL10.14/CL11.14).**
+  [PR #107](https://github.com/CrispStrobe/CrispLogo/pull/107) merged as
+  `669941bd`. REVERSE preserves word bytes, outer-list order, returned
+  values, input effects and the existing staging budget. Rich C99 admits
+  complete quoted ASCII bar literals within the 127-byte decoded limit;
+  unchanged `pfs.ext` and `pfs.mime` match all 42 fixture outputs. Local
+  suites pass 85 CTest targets, 106 JavaScript, 107 C99, 22 compact,
+  27 drawing/startup and 61 host CLI tests. Hosted CTest also passes SDL.
+  Source-built and relocated compiler workers each pass 31 tests; Chromium,
+  Firefox and WebKit match 29 compiler outputs and pass application replay.
+  Eighteen edited exports each run twice offline with zero requests.
+  Released CrispLLVM passes all 22 outcomes; ACK and all six desktop
+  baseline hosts pass. All eight applicable workflows were green before
+  merge. Seven established C outputs remain byte-identical to baseline.
+  Startup now reaches `FPUT` at 36:48 (CL10.15); `pfs` reaches a 151-byte
+  page literal at 81:22 (CL11.15). Complete-source admission remains
+  4/11 JavaScript and 5/11 C99. B129 separately records an existing SUM
+  diagnostic-case discrepancy discovered during testing.
+  [Qualification, original receipts and tested compiler](docs/qualification/2026-12-14-reverse-mime.md)
 - **JavaScript FIRST and the C99 extension helper (CL10.13/CL11.13).**
   [PR #106](https://github.com/CrispStrobe/CrispLogo/pull/106) merged at
   `ac450916`. FIRST preserves word spelling, list ownership and ordered

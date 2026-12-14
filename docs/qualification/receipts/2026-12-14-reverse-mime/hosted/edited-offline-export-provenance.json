@@ -1,0 +1,10 @@
+{
+  "job_id": 151437715447,
+  "source": "browser-job.log",
+  "source_sha256": "913a64720362df90590f17b3ef9626ec444cd443a4eb6be2b6eed75be9f2105c",
+  "first_line": 2934,
+  "last_line": 3054,
+  "transformation": "Removed only the GitHub timestamp prefix from each line of the complete JSON object.",
+  "excerpt_sha256": "92b757cb3fb2c27a5ea6fe24b6a0fc408a12497c830c1e52ecddffbf493f6ab9",
+  "json_sha256": "ddb4374175df0bf3d39d64fbc36fdc4dc84a1eec8c399f036ccdf0450cbc60ac"
+}

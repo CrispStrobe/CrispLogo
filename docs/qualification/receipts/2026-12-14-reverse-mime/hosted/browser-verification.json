@@ -1,0 +1,343 @@
+{
+  "kind": "independent verification of saved hosted artifacts (no test reruns)",
+  "head": "e09b2322e5f9398c6786015728fa5266d90b3482",
+  "tree": "ec582fcd372046b05600c0916b7b2354a60ce7e6",
+  "run": {
+    "id": 49225776642,
+    "url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49225776642",
+    "conclusion": "success",
+    "job_id": 151437715447,
+    "job_conclusion": "success"
+  },
+  "artifact": {
+    "path": "browser.zip",
+    "bytes": 510651,
+    "sha256": "a10700f5f066bed637860a4430c84c6b6fe4537dc1ccb57198511db8b05f0ada",
+    "id": 16723635788,
+    "name": "pico-logo-browser-e09b2322e5f9398c6786015728fa5266d90b3482",
+    "files": 14,
+    "github_digest_matches": true
+  },
+  "packages": {
+    "browser-compiler": {
+      "archive": {
+        "path": "browser/dist/logoc-browser.tar.gz",
+        "bytes": 236205,
+        "sha256": "228d435ad5a12d02a8483c4d310e37c177c21bd6b658c127f07104ac776d610c"
+      },
+      "manifest": {
+        "path": "browser-compiler/manifest.json",
+        "bytes": 3227,
+        "sha256": "7acb837e3f2bcc010857e46cd558af320788e8d7ece0adc454f9721a4544fa43"
+      },
+      "source": {
+        "dirty": false,
+        "repository": "https://github.com/CrispStrobe/CrispLogo",
+        "revision": "e09b2322e5f9398c6786015728fa5266d90b3482",
+        "tree": "ec582fcd372046b05600c0916b7b2354a60ce7e6"
+      },
+      "manifest_payload_files": 15,
+      "archive_regular_files": 16,
+      "all_file_hashes_and_sizes_match": true
+    },
+    "browser-runtime": {
+      "archive": {
+        "path": "browser/dist/pico-logo-browser.tar.gz",
+        "bytes": 178451,
+        "sha256": "991e5595dbb64c22cee6ba18d1847d25e813a14b22230f9f6118a6f31442efec"
+      },
+      "manifest": {
+        "path": "browser-runtime/manifest.json",
+        "bytes": 4266,
+        "sha256": "641d7479504cd311ffc95daa721a89ea60e0518e16cd0e93a72ae5f486172dd5"
+      },
+      "source": {
+        "dirty": false,
+        "repository": "https://github.com/CrispStrobe/pico-logo",
+        "revision": "e09b2322e5f9398c6786015728fa5266d90b3482",
+        "tree": "ec582fcd372046b05600c0916b7b2354a60ce7e6"
+      },
+      "manifest_payload_files": 22,
+      "archive_regular_files": 23,
+      "all_file_hashes_and_sizes_match": true
+    }
+  },
+  "engines": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "compiler_emission_hash_count": 29,
+      "compiler_emission_hashes": {
+        "c89Sha256": "0704a8658fea57de4c234287f9cac71cb8446825b1183fef0525010cdeebc5ff",
+        "c99Sha256": "182d51e10166f79dccc6c8bf636be1ec2b51876ad96e485c1060bc50dee16281",
+        "pfsParentC99Sha256": "baa9b9a556ce3b5313a86b9e45097d38807f10b5c24dbc61e2372bd783ae0ad1",
+        "pfsExtC99Sha256": "07d7844a7b4de9318dfcdb7369468c4d296ebc6abe683678f5a949d2af835b09",
+        "pfsMimeC99Sha256": "22b6f2b7b8ca58af0feab2c27e997b35527afb3ee0517ddfc48ee54c5a86a188",
+        "barWordC99Sha256": "df6606c0318ebe288ce03a27575bd7176a919bdc6bf9ff34869e2fa28cedfcb2",
+        "wordMemberC99Sha256": "bcda18fb8ba57505bfe193e71e791050d5bba3c29a3404b0aa0c92b44d494240",
+        "starsC99Sha256": "4e5c5e4b757aefff266ab7cbdd6e9a18001b0f2f7ded7c773fadcd8f4db473ba",
+        "starsJsSha256": "3a2a97b8ff1232ec050866da0e706f78676fcbeeca67f407c19b14c742bb3e41",
+        "wrapJsSha256": "4a55d8f223888b7f652dc3df1fd0a608d66ff062c8eb084cb2abb66cb63d1802",
+        "jsSha256": "37ed9c390086236975980494032bc0f1a7500faf392d12eedc29cb899b26cfc4",
+        "squaresJsSha256": "b5ccda49fc76e86b41ce7aa15f911fad533a801a426b7244a47b592ffcd04a38",
+        "startupC99Sha256": "0b0380b1039286aeac0d8d1016e8b7cb1dec015fd9483b1632cbe6107b575f06",
+        "computedListsJsSha256": "58ef140c3aaf706aa0df3ca01552c9b01123287c66823e382392f114e57d554c",
+        "parcelJsSha256": "77dec960299b952e7ec11bbdb66c205d9bdbc26d76388b93b0c65f39e14b42a8",
+        "fullscreenJsSha256": "cca22ca2e7a0d7089d0e592ca017974fc1d51a75d5d04ed600ce5cfb7f0a3435",
+        "windowJsSha256": "063787f197dd37a62a859bb3919d5e18560a1f0753d19d87d0e1865bb0d3485a",
+        "paletteJsSha256": "b6ff8531ec02af07f66a98f89f7d608a62cb2baaec095623233c6b83c6af518f",
+        "setposJsSha256": "bf7df8e66c912cdfda588bd8b9a8e71fb9f98138684d1a60dc46ec5c8dd3169b",
+        "randomJsSha256": "9108ef99996908a7b03169a1e73a9aa36f0d22deafcc7aa3be669248291ee0cb",
+        "sinJsSha256": "b2860842869ef83e8a93014e2649fe0721d7711f55c7819a8b2de0c5cb0bc715",
+        "remainderJsSha256": "0f24e32d390c1e127f3b4a5aa74638099ac0571aa37aaf9655fb5ba21c4c1d6b",
+        "whileJsSha256": "dc6b7b88277aee827b9a26bd60627873674f53d615009d53898ebcf76696bc64",
+        "beforeJsSha256": "5b6891beaf35ec531b62656d7578492105ff9d9fd8587de83edb0bb73e030fef",
+        "firstJsSha256": "de453f7fc1d9287fb00a9d396f1b5b8415702366f8b18327b9d3d1e39bbf264f",
+        "reverseJsSha256": "e4e7ac5b10b928412700dcf766a1a7eed7441fa63ca7c318acc78c8b4cef323a",
+        "sinAnglesJsSha256": "fb4e5be10a2adb824283718de88ecf4434675882fda8b7aed4d4672e15438f00",
+        "intJsSha256": "03806fb7af1f3634849f2a3b31dc1eb680376b741ab88e6d45a53926e21319bc",
+        "absJsSha256": "e5acd70d26e1a69364f25827c1194de88f8844df0de56e2a78e5701dc7daa12f"
+      },
+      "compiled_c_module_count": 28,
+      "new_compiled_c_modules": {
+        "pfs-mime": {
+          "bytes": 87518,
+          "sha256": "f9ff8a5029432f71bbfe8cdcb6e7d5f74d1e8801e0129a8e0503e1b6c41bfbc0"
+        },
+        "bar-word": {
+          "bytes": 47927,
+          "sha256": "36f613d6398845211926743712775d3fdb9dc3df11936ee4180b220603d011d2"
+        }
+      },
+      "startup_reverse_stdout_matches_fixture": true,
+      "reverse_compiler": "wasm",
+      "same_module_reverse_replays": 2,
+      "raw_byte_worker_and_two_direct_replays_match": true,
+      "authored_reverse_diagnostic_matches": true,
+      "report_files": [
+        {
+          "path": "browser/dist/browser-evidence/compiler-chromium.json",
+          "bytes": 2614,
+          "sha256": "33a2af8411b694560a743c5071bfa3853fcfe314cd0f0b175b38fd1c11f6cd0f"
+        },
+        {
+          "path": "browser/dist/browser-evidence/javascript-chromium.json",
+          "bytes": 27890,
+          "sha256": "8d941c1353093e6146882077ff26ed7f4ee7b3b4eae67215b1f2e9e85397aa76"
+        },
+        {
+          "path": "browser/dist/browser-evidence/compiled-chromium.json",
+          "bytes": 10406,
+          "sha256": "37344857444cf2fd3f2d3c2ee6d6dbc4fe2087d504a9333efe1d5716ed752ed4"
+        }
+      ]
+    },
+    "firefox": {
+      "version": "153.0",
+      "compiler_emission_hash_count": 29,
+      "compiler_emission_hashes": {
+        "c89Sha256": "0704a8658fea57de4c234287f9cac71cb8446825b1183fef0525010cdeebc5ff",
+        "c99Sha256": "182d51e10166f79dccc6c8bf636be1ec2b51876ad96e485c1060bc50dee16281",
+        "pfsParentC99Sha256": "baa9b9a556ce3b5313a86b9e45097d38807f10b5c24dbc61e2372bd783ae0ad1",
+        "pfsExtC99Sha256": "07d7844a7b4de9318dfcdb7369468c4d296ebc6abe683678f5a949d2af835b09",
+        "pfsMimeC99Sha256": "22b6f2b7b8ca58af0feab2c27e997b35527afb3ee0517ddfc48ee54c5a86a188",
+        "barWordC99Sha256": "df6606c0318ebe288ce03a27575bd7176a919bdc6bf9ff34869e2fa28cedfcb2",
+        "wordMemberC99Sha256": "bcda18fb8ba57505bfe193e71e791050d5bba3c29a3404b0aa0c92b44d494240",
+        "starsC99Sha256": "4e5c5e4b757aefff266ab7cbdd6e9a18001b0f2f7ded7c773fadcd8f4db473ba",
+        "starsJsSha256": "3a2a97b8ff1232ec050866da0e706f78676fcbeeca67f407c19b14c742bb3e41",
+        "wrapJsSha256": "4a55d8f223888b7f652dc3df1fd0a608d66ff062c8eb084cb2abb66cb63d1802",
+        "jsSha256": "37ed9c390086236975980494032bc0f1a7500faf392d12eedc29cb899b26cfc4",
+        "squaresJsSha256": "b5ccda49fc76e86b41ce7aa15f911fad533a801a426b7244a47b592ffcd04a38",
+        "startupC99Sha256": "0b0380b1039286aeac0d8d1016e8b7cb1dec015fd9483b1632cbe6107b575f06",
+        "computedListsJsSha256": "58ef140c3aaf706aa0df3ca01552c9b01123287c66823e382392f114e57d554c",
+        "parcelJsSha256": "77dec960299b952e7ec11bbdb66c205d9bdbc26d76388b93b0c65f39e14b42a8",
+        "fullscreenJsSha256": "cca22ca2e7a0d7089d0e592ca017974fc1d51a75d5d04ed600ce5cfb7f0a3435",
+        "windowJsSha256": "063787f197dd37a62a859bb3919d5e18560a1f0753d19d87d0e1865bb0d3485a",
+        "paletteJsSha256": "b6ff8531ec02af07f66a98f89f7d608a62cb2baaec095623233c6b83c6af518f",
+        "setposJsSha256": "bf7df8e66c912cdfda588bd8b9a8e71fb9f98138684d1a60dc46ec5c8dd3169b",
+        "randomJsSha256": "9108ef99996908a7b03169a1e73a9aa36f0d22deafcc7aa3be669248291ee0cb",
+        "sinJsSha256": "b2860842869ef83e8a93014e2649fe0721d7711f55c7819a8b2de0c5cb0bc715",
+        "remainderJsSha256": "0f24e32d390c1e127f3b4a5aa74638099ac0571aa37aaf9655fb5ba21c4c1d6b",
+        "whileJsSha256": "dc6b7b88277aee827b9a26bd60627873674f53d615009d53898ebcf76696bc64",
+        "beforeJsSha256": "5b6891beaf35ec531b62656d7578492105ff9d9fd8587de83edb0bb73e030fef",
+        "firstJsSha256": "de453f7fc1d9287fb00a9d396f1b5b8415702366f8b18327b9d3d1e39bbf264f",
+        "reverseJsSha256": "e4e7ac5b10b928412700dcf766a1a7eed7441fa63ca7c318acc78c8b4cef323a",
+        "sinAnglesJsSha256": "fb4e5be10a2adb824283718de88ecf4434675882fda8b7aed4d4672e15438f00",
+        "intJsSha256": "03806fb7af1f3634849f2a3b31dc1eb680376b741ab88e6d45a53926e21319bc",
+        "absJsSha256": "e5acd70d26e1a69364f25827c1194de88f8844df0de56e2a78e5701dc7daa12f"
+      },
+      "compiled_c_module_count": 28,
+      "new_compiled_c_modules": {
+        "pfs-mime": {
+          "bytes": 87518,
+          "sha256": "f9ff8a5029432f71bbfe8cdcb6e7d5f74d1e8801e0129a8e0503e1b6c41bfbc0"
+        },
+        "bar-word": {
+          "bytes": 47927,
+          "sha256": "36f613d6398845211926743712775d3fdb9dc3df11936ee4180b220603d011d2"
+        }
+      },
+      "startup_reverse_stdout_matches_fixture": true,
+      "reverse_compiler": "wasm",
+      "same_module_reverse_replays": 2,
+      "raw_byte_worker_and_two_direct_replays_match": true,
+      "authored_reverse_diagnostic_matches": true,
+      "report_files": [
+        {
+          "path": "browser/dist/browser-evidence/compiler-firefox.json",
+          "bytes": 2605,
+          "sha256": "0799f548bc63a81efe01861390758c7c6a4a5893bba14df184fde394938a6a7b"
+        },
+        {
+          "path": "browser/dist/browser-evidence/javascript-firefox.json",
+          "bytes": 27881,
+          "sha256": "a3a6ccde53079ab7743a81fc0ef05ca7a474a815cfd1a1cd59ac4f661c627d97"
+        },
+        {
+          "path": "browser/dist/browser-evidence/compiled-firefox.json",
+          "bytes": 10397,
+          "sha256": "ffabb113b1c4a5df6d4ff27ff79d4cb8678915d6b0f81c81fb17e4015f32aef5"
+        }
+      ]
+    },
+    "webkit": {
+      "version": "26.5",
+      "compiler_emission_hash_count": 29,
+      "compiler_emission_hashes": {
+        "c89Sha256": "0704a8658fea57de4c234287f9cac71cb8446825b1183fef0525010cdeebc5ff",
+        "c99Sha256": "182d51e10166f79dccc6c8bf636be1ec2b51876ad96e485c1060bc50dee16281",
+        "pfsParentC99Sha256": "baa9b9a556ce3b5313a86b9e45097d38807f10b5c24dbc61e2372bd783ae0ad1",
+        "pfsExtC99Sha256": "07d7844a7b4de9318dfcdb7369468c4d296ebc6abe683678f5a949d2af835b09",
+        "pfsMimeC99Sha256": "22b6f2b7b8ca58af0feab2c27e997b35527afb3ee0517ddfc48ee54c5a86a188",
+        "barWordC99Sha256": "df6606c0318ebe288ce03a27575bd7176a919bdc6bf9ff34869e2fa28cedfcb2",
+        "wordMemberC99Sha256": "bcda18fb8ba57505bfe193e71e791050d5bba3c29a3404b0aa0c92b44d494240",
+        "starsC99Sha256": "4e5c5e4b757aefff266ab7cbdd6e9a18001b0f2f7ded7c773fadcd8f4db473ba",
+        "starsJsSha256": "3a2a97b8ff1232ec050866da0e706f78676fcbeeca67f407c19b14c742bb3e41",
+        "wrapJsSha256": "4a55d8f223888b7f652dc3df1fd0a608d66ff062c8eb084cb2abb66cb63d1802",
+        "jsSha256": "37ed9c390086236975980494032bc0f1a7500faf392d12eedc29cb899b26cfc4",
+        "squaresJsSha256": "b5ccda49fc76e86b41ce7aa15f911fad533a801a426b7244a47b592ffcd04a38",
+        "startupC99Sha256": "0b0380b1039286aeac0d8d1016e8b7cb1dec015fd9483b1632cbe6107b575f06",
+        "computedListsJsSha256": "58ef140c3aaf706aa0df3ca01552c9b01123287c66823e382392f114e57d554c",
+        "parcelJsSha256": "77dec960299b952e7ec11bbdb66c205d9bdbc26d76388b93b0c65f39e14b42a8",
+        "fullscreenJsSha256": "cca22ca2e7a0d7089d0e592ca017974fc1d51a75d5d04ed600ce5cfb7f0a3435",
+        "windowJsSha256": "063787f197dd37a62a859bb3919d5e18560a1f0753d19d87d0e1865bb0d3485a",
+        "paletteJsSha256": "b6ff8531ec02af07f66a98f89f7d608a62cb2baaec095623233c6b83c6af518f",
+        "setposJsSha256": "bf7df8e66c912cdfda588bd8b9a8e71fb9f98138684d1a60dc46ec5c8dd3169b",
+        "randomJsSha256": "9108ef99996908a7b03169a1e73a9aa36f0d22deafcc7aa3be669248291ee0cb",
+        "sinJsSha256": "b2860842869ef83e8a93014e2649fe0721d7711f55c7819a8b2de0c5cb0bc715",
+        "remainderJsSha256": "0f24e32d390c1e127f3b4a5aa74638099ac0571aa37aaf9655fb5ba21c4c1d6b",
+        "whileJsSha256": "dc6b7b88277aee827b9a26bd60627873674f53d615009d53898ebcf76696bc64",
+        "beforeJsSha256": "5b6891beaf35ec531b62656d7578492105ff9d9fd8587de83edb0bb73e030fef",
+        "firstJsSha256": "de453f7fc1d9287fb00a9d396f1b5b8415702366f8b18327b9d3d1e39bbf264f",
+        "reverseJsSha256": "e4e7ac5b10b928412700dcf766a1a7eed7441fa63ca7c318acc78c8b4cef323a",
+        "sinAnglesJsSha256": "fb4e5be10a2adb824283718de88ecf4434675882fda8b7aed4d4672e15438f00",
+        "intJsSha256": "03806fb7af1f3634849f2a3b31dc1eb680376b741ab88e6d45a53926e21319bc",
+        "absJsSha256": "e5acd70d26e1a69364f25827c1194de88f8844df0de56e2a78e5701dc7daa12f"
+      },
+      "compiled_c_module_count": 28,
+      "new_compiled_c_modules": {
+        "pfs-mime": {
+          "bytes": 87518,
+          "sha256": "f9ff8a5029432f71bbfe8cdcb6e7d5f74d1e8801e0129a8e0503e1b6c41bfbc0"
+        },
+        "bar-word": {
+          "bytes": 47927,
+          "sha256": "36f613d6398845211926743712775d3fdb9dc3df11936ee4180b220603d011d2"
+        }
+      },
+      "startup_reverse_stdout_matches_fixture": true,
+      "reverse_compiler": "wasm",
+      "same_module_reverse_replays": 2,
+      "raw_byte_worker_and_two_direct_replays_match": true,
+      "authored_reverse_diagnostic_matches": true,
+      "report_files": [
+        {
+          "path": "browser/dist/browser-evidence/compiler-webkit.json",
+          "bytes": 2603,
+          "sha256": "a65fa5c9bc3821bea00fafaeee2ec514e231f1e7b659d75f24d74ad288f9bae1"
+        },
+        {
+          "path": "browser/dist/browser-evidence/javascript-webkit.json",
+          "bytes": 27879,
+          "sha256": "cb855be4520eb5487c851bdbbfae8f5d83a6085d944b1d2df3754327f794a724"
+        },
+        {
+          "path": "browser/dist/browser-evidence/compiled-webkit.json",
+          "bytes": 10395,
+          "sha256": "49388455e075db85e60c035023317d73c261c2de641358bee675117afa8f3b44"
+        }
+      ]
+    }
+  },
+  "cross_engine_emissions_and_modules_match": true,
+  "interpreter": {
+    "passed": 13,
+    "failed": 0,
+    "external_requests": 0,
+    "report": {
+      "path": "browser/dist/browser-evidence/browser.json",
+      "bytes": 171641,
+      "sha256": "054ca67a07b726167b655886cf167dae9b9056a76360dc532c543e7365f72454"
+    }
+  },
+  "offline_export": {
+    "count": 18,
+    "loads_per_export": 2,
+    "network_requests": 0,
+    "rejected_connectivity_probes": 18,
+    "retained_after_failed_edit": true,
+    "startup_reverse_stdout_matches_fixture": true,
+    "provenance_hashes_match": true,
+    "files": [
+      {
+        "path": "edited-offline-export.json",
+        "bytes": 5217,
+        "sha256": "ddb4374175df0bf3d39d64fbc36fdc4dc84a1eec8c399f036ccdf0450cbc60ac"
+      },
+      {
+        "path": "edited-offline-export.log",
+        "bytes": 8726,
+        "sha256": "92b757cb3fb2c27a5ea6fe24b6a0fc408a12497c830c1e52ecddffbf493f6ab9"
+      },
+      {
+        "path": "edited-offline-export-provenance.json",
+        "bytes": 471,
+        "sha256": "22009e3a56c98393bb949825b7738195b244cafaf1dd79d628e3228791b9e92f"
+      }
+    ]
+  },
+  "compiler_workers": {
+    "source_build": {
+      "tests": 31,
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "relocated_package": {
+      "tests": 31,
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    "package_unit_tests": 6,
+    "new_reverse_and_bar_cases_present_in_both_runs": true,
+    "excerpt": {
+      "path": "compiler-workers.log",
+      "bytes": 11145,
+      "sha256": "502b64be1e8cde6fa4440201e9169a0200d9a8307f2f505e77c643f55a8d01d3"
+    },
+    "first_original_line": 2798,
+    "last_original_line": 2900
+  },
+  "original_job_logs": [
+    {
+      "path": "browser-job.log",
+      "bytes": 404528,
+      "sha256": "913a64720362df90590f17b3ef9626ec444cd443a4eb6be2b6eed75be9f2105c"
+    },
+    {
+      "path": "host-job.log",
+      "bytes": 341138,
+      "sha256": "03a11aeff27b3964cf5ac525b6bef2527a1e00f4610ea2d1be0e33aeffeb1f17"
+    }
+  ]
+}

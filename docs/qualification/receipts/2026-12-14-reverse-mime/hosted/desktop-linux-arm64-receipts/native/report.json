@@ -1,0 +1,127 @@
+{
+  "cc": "/usr/bin/clang",
+  "cc_version": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "cflags": [
+    "-std=c99",
+    "-pedantic-errors",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2"
+  ],
+  "compiler_sha256": "9b3f56a38527dd9eda6402ed82c132544dc2a54f85cb80d2851ec5258f1595c8",
+  "manifest_sha256": "42682d01c51b4cdf93ae358425fb63e0c503e338ea61e23503b5c20d6cd8255c",
+  "observations": [
+    {
+      "case": "hello",
+      "status": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": "Hello from Pico Logo\n"
+    },
+    {
+      "case": "runtime-error",
+      "status": 1,
+      "stderr": "runtime-error.lgo:2:9: Can't divide by zero\n",
+      "stdin": "",
+      "stdout": "before\n"
+    },
+    {
+      "case": "squares",
+      "status": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\">\n<g stroke=\"black\" fill=\"none\" transform=\"translate(320 240) scale(1 -1)\">\n<line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"40\"/>\n<line x1=\"0\" y1=\"40\" x2=\"40\" y2=\"40\"/>\n<line x1=\"40\" y1=\"40\" x2=\"39.9999962\" y2=\"0\"/>\n<line x1=\"39.9999962\" y1=\"0\" x2=\"-3.81469727e-06\" y2=\"4.7699524e-07\"/>\n<line x1=\"59.9999962\" y1=\"-2.14568809e-06\" x2=\"59.9999962\" y2=\"20.4999981\"/>\n<line x1=\"80.5\" y1=\"20.4999981\" x2=\"80.5\" y2=\"-1.90734863e-06\"/>\n<line x1=\"80.5\" y1=\"-1.90734863e-06\" x2=\"60\" y2=\"-1.66288862e-06\"/>\n</g>\n</svg>\n"
+    },
+    {
+      "case": "parcel-balanced",
+      "status": 0,
+      "stderr": "",
+      "stdin": "bLuE\ngold\ngold\nBLUE\n",
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n"
+    },
+    {
+      "case": "parcel-live-crlf",
+      "exchanges": [
+        {
+          "prompt": "Parcel weight 2 Choose blue or gold.\n",
+          "reply": "bLuE\r\n"
+        },
+        {
+          "prompt": "Parcel weight 3 Choose blue or gold.\n",
+          "reply": "gold\r\n"
+        },
+        {
+          "prompt": "Parcel weight 4 Choose blue or gold.\n",
+          "reply": "gold\r\n"
+        },
+        {
+          "prompt": "Parcel weight 5 Choose blue or gold.\n",
+          "reply": "BLUE\r\n"
+        }
+      ],
+      "status": 0,
+      "stderr": "",
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n"
+    },
+    {
+      "case": "parcel-uneven",
+      "status": 0,
+      "stderr": "",
+      "stdin": "blue\nblue\nblue\nblue\n",
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 5 Gold 0\nParcel weight 4 Choose blue or gold.\nBlue 9 Gold 0\nParcel weight 5 Choose blue or gold.\nBlue 14 Gold 0\nUneven delivery.\n"
+    },
+    {
+      "case": "parcel-invalid",
+      "status": 0,
+      "stderr": "",
+      "stdin": "red\n",
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended. Enter parcel to start again.\n"
+    },
+    {
+      "case": "parcel-control-z",
+      "status": 0,
+      "stderr": "",
+      "stdin": "\u001a\n",
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended. Enter parcel to start again.\n"
+    },
+    {
+      "case": "parcel-eof",
+      "status": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended.\n"
+    }
+  ],
+  "programs": {
+    "hello": {
+      "binary": "relocated applications/hello",
+      "binary_sha256": "ab65944cab67648e4d13308669f345bd98fd3cc43287b81b77a381829a6900a7",
+      "c_sha256": "d7da73c7703ea8e409d643900a858726d49b422ae806e7dffceea62652d866b3",
+      "source": "hello.lgo",
+      "source_sha256": "41f6d76d095c9356e13188c4ce887915c12e4956cf5939e87f75a31221ae3883"
+    },
+    "parcel": {
+      "binary": "relocated applications/parcel",
+      "binary_sha256": "66d885031633f0275ce1d140c5bd8f7b435bd8859af23dda7d3003c3e7d0aae5",
+      "c_sha256": "2220c3bec5106358c999f69c1027dd5c9baa683aa25433fff922d42c4ec1beac",
+      "source": "parcel.lgo",
+      "source_sha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f"
+    },
+    "runtime-error": {
+      "binary": "relocated applications/runtime-error",
+      "binary_sha256": "c661883264fd51714c616984657655695e28942593b5b4edae48fab1e7be8029",
+      "c_sha256": "1cfcefc2a702dc4a513d21e838f023757bb605198b2b0a8d2053c9c8033b9bd8",
+      "source": "runtime-error.lgo",
+      "source_sha256": "8aebe0eb74a8724fd00a7dedc0910bbfc9a85c4fa66ea7e1799ff828959fb80c"
+    },
+    "squares": {
+      "binary": "relocated applications/squares",
+      "binary_sha256": "57047ca96a5d12af57e7c286e8084b7ec03cf7e3425338e72a0fc4b9c1b86253",
+      "c_sha256": "c8113fa680d1dcc6f2fe86d4dbc1ed293b059a389848816ced7cc780434aa6be",
+      "source": "squares.lgo",
+      "source_sha256": "f10fc526123f9685200dcba8ad129d8d14104a8379970e19aa10e5a0d5f57be5"
+    }
+  },
+  "svg_host_sha256": "aa61de80916b3f36cbcb65df217e289d1a4a46392492a3f440353b54c85c8554"
+}

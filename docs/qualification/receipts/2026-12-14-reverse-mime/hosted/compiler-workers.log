@@ -1,0 +1,103 @@
+2026-12-14T06:19:35.5327175Z ✔ c89 worker and native compiler emit identical source for compact-console.lgo (84.176836ms)
+2026-12-14T06:19:35.5961005Z ✔ c99 worker and native compiler emit identical source for square.lgo (64.186173ms)
+2026-12-14T06:19:35.6531727Z ✔ c99 worker and native compiler emit identical source for pfs-parent.lgo (56.978668ms)
+2026-12-14T06:19:35.7066708Z ✔ c99 worker and native compiler emit identical source for pfs-ext.lgo (53.41078ms)
+2026-12-14T06:19:35.7636904Z ✔ c99 worker and native compiler emit identical source for pfs-mime.lgo (56.786056ms)
+2026-12-14T06:19:35.8153588Z ✔ c99 worker and native compiler emit identical source for bar-word.lgo (51.477805ms)
+2026-12-14T06:19:35.8708837Z ✔ c99 worker and native compiler emit identical source for word-member.lgo (55.529984ms)
+2026-12-14T06:19:35.9199247Z ✔ js worker and native compiler emit identical source for semantics.lgo (48.664756ms)
+2026-12-14T06:19:35.9764415Z ✔ js worker and native compiler emit identical source for parcel.lgo (56.125481ms)
+2026-12-14T06:19:36.0282282Z ✔ js worker and native compiler emit identical source for stars-palette.lgo (52.149367ms)
+2026-12-14T06:19:36.0831382Z ✔ js worker and native compiler emit identical source for stars-setpos.lgo (54.914102ms)
+2026-12-14T06:19:36.1363378Z ✔ js worker and native compiler emit identical source for stars-random.lgo (53.137149ms)
+2026-12-14T06:19:36.2899623Z {"fixture":"wrap-viewport.lgo","replay":0,"events":34,"maximumDelta":0,"tolerance":0.0001}
+2026-12-14T06:19:36.2902912Z {"fixture":"wrap-viewport.lgo","replay":1,"events":34,"maximumDelta":0,"tolerance":0.0001}
+2026-12-14T06:19:36.2923637Z ✔ js worker and native compiler emit identical source for wrap-viewport.lgo (156.059987ms)
+2026-12-14T06:19:36.4776315Z {"fixture":"stars.lgo","replay":0,"events":857,"maximumDelta":0,"tolerance":0.0001}
+2026-12-14T06:19:36.4805172Z {"fixture":"stars.lgo","replay":1,"events":857,"maximumDelta":0,"tolerance":0.0001}
+2026-12-14T06:19:36.4817174Z ✔ js worker and native compiler emit identical source for stars.lgo (189.301716ms)
+2026-12-14T06:19:36.5427401Z ✔ js worker and native compiler emit identical source for startup-sin.lgo (60.775982ms)
+2026-12-14T06:19:36.6003130Z ✔ js worker and native compiler emit identical source for startup-remainder.lgo (57.511228ms)
+2026-12-14T06:19:36.7976838Z ✔ js worker and native compiler emit identical source for startup-while.lgo (197.360373ms)
+2026-12-14T06:19:36.9567545Z ✔ js worker and native compiler emit identical source for startup-before.lgo (158.889834ms)
+2026-12-14T06:19:37.1588947Z ✔ js worker and native compiler emit identical source for startup-first.lgo (202.064288ms)
+2026-12-14T06:19:37.3702762Z ✔ js worker and native compiler emit identical source for startup-reverse.lgo (211.298395ms)
+2026-12-14T06:19:37.5452966Z {"fixture":"startup-sin-angles.lgo","replay":0,"events":453,"maximumDelta":2.9802322387695312e-8,"tolerance":5.960464477539063e-8}
+2026-12-14T06:19:37.5481879Z {"fixture":"startup-sin-angles.lgo","replay":1,"events":453,"maximumDelta":2.9802322387695312e-8,"tolerance":5.960464477539063e-8}
+2026-12-14T06:19:37.5498306Z ✔ js worker and native compiler emit identical source for startup-sin-angles.lgo (179.637574ms)
+2026-12-14T06:19:37.6118411Z ✔ js worker and native compiler emit identical source for startup-int.lgo (61.983673ms)
+2026-12-14T06:19:37.6693041Z ✔ js worker and native compiler emit identical source for startup-abs.lgo (57.175127ms)
+2026-12-14T06:19:38.5897508Z ✔ packaged JavaScript preserves numeric, word, loop, palette and SETPOS runtime diagnostics (920.374217ms)
+2026-12-14T06:19:38.7492323Z ✔ packaged REVERSE preserves runtime bytes, authored errors and the shared staging bound (159.365249ms)
+2026-12-14T06:19:38.8004698Z ✔ packaged empty WHILE polls for cancellation and reuses the same module after failure (51.192004ms)
+2026-12-14T06:19:38.8518508Z ✔ packaged RANDOM restores host entropy and reports host refusal at the authored call (50.85308ms)
+2026-12-14T06:19:39.0341659Z ✔ diagnostics retain the authored source position and a new run can compile (182.642477ms)
+2026-12-14T06:19:39.4538843Z ✔ quoted bar word bounds and profile refusals match the native compiler (418.624861ms)
+2026-12-14T06:19:39.5084746Z ✔ cancellation and deadlines retire the worker before a fresh job (53.31728ms)
+2026-12-14T06:19:39.5085743Z ✔ invalid inputs are rejected before creating a worker (2.407089ms)
+2026-12-14T06:19:39.5242648Z ℹ tests 31
+2026-12-14T06:19:39.5243121Z ℹ suites 0
+2026-12-14T06:19:39.5243539Z ℹ pass 31
+2026-12-14T06:19:39.5243978Z ℹ fail 0
+2026-12-14T06:19:39.5244384Z ℹ cancelled 0
+2026-12-14T06:19:39.5244820Z ℹ skipped 0
+2026-12-14T06:19:39.5245207Z ℹ todo 0
+2026-12-14T06:19:39.5245622Z ℹ duration_ms 4125.687827
+2026-12-14T06:19:39.7495387Z dist/logoc-browser.tar.gz: 236205 bytes, sha256 228d435ad5a12d02a8483c4d310e37c177c21bd6b658c127f07104ac776d610c
+2026-12-14T06:19:39.8157442Z dist/logoc-browser.tar.gz: verified 16 files from e09b2322e5f9398c6786015728fa5266d90b3482
+2026-12-14T06:19:39.8921952Z test_archive_and_unpacked_tree_verify (__main__.LogocPackageTest.test_archive_and_unpacked_tree_verify) ... ok
+2026-12-14T06:19:39.8995368Z test_changed_wasm_is_refused (__main__.LogocPackageTest.test_changed_wasm_is_refused) ... ok
+2026-12-14T06:19:39.9065994Z test_extra_or_missing_members_are_refused (__main__.LogocPackageTest.test_extra_or_missing_members_are_refused) ... ok
+2026-12-14T06:19:39.9136844Z test_manifest_and_build_must_name_the_same_source (__main__.LogocPackageTest.test_manifest_and_build_must_name_the_same_source) ... ok
+2026-12-14T06:19:39.9202544Z test_rewritten_receipt_without_manifest_is_refused (__main__.LogocPackageTest.test_rewritten_receipt_without_manifest_is_refused) ... ok
+2026-12-14T06:19:39.9272760Z test_worker_entry_point_edits_are_refused (__main__.LogocPackageTest.test_worker_entry_point_edits_are_refused) ... ok
+2026-12-14T06:19:39.9273531Z 
+2026-12-14T06:19:39.9273738Z ----------------------------------------------------------------------
+2026-12-14T06:19:39.9274362Z Ran 6 tests in 0.049s
+2026-12-14T06:19:39.9274561Z 
+2026-12-14T06:19:39.9274670Z OK
+2026-12-14T06:19:40.1079910Z ✔ c89 worker and native compiler emit identical source for compact-console.lgo (80.218598ms)
+2026-12-14T06:19:40.1762009Z ✔ c99 worker and native compiler emit identical source for square.lgo (67.848697ms)
+2026-12-14T06:19:40.2360877Z ✔ c99 worker and native compiler emit identical source for pfs-parent.lgo (60.504944ms)
+2026-12-14T06:19:40.2925923Z ✔ c99 worker and native compiler emit identical source for pfs-ext.lgo (56.193811ms)
+2026-12-14T06:19:40.3500607Z ✔ c99 worker and native compiler emit identical source for pfs-mime.lgo (57.493992ms)
+2026-12-14T06:19:40.4043700Z ✔ c99 worker and native compiler emit identical source for bar-word.lgo (53.567506ms)
+2026-12-14T06:19:40.4593509Z ✔ c99 worker and native compiler emit identical source for word-member.lgo (54.886088ms)
+2026-12-14T06:19:40.5107905Z ✔ js worker and native compiler emit identical source for semantics.lgo (51.559116ms)
+2026-12-14T06:19:40.5672586Z ✔ js worker and native compiler emit identical source for parcel.lgo (56.187336ms)
+2026-12-14T06:19:40.6201419Z ✔ js worker and native compiler emit identical source for stars-palette.lgo (53.144362ms)
+2026-12-14T06:19:40.6749342Z ✔ js worker and native compiler emit identical source for stars-setpos.lgo (54.828224ms)
+2026-12-14T06:19:40.7322735Z ✔ js worker and native compiler emit identical source for stars-random.lgo (57.279864ms)
+2026-12-14T06:19:40.8874242Z {"fixture":"wrap-viewport.lgo","replay":0,"events":34,"maximumDelta":0,"tolerance":0.0001}
+2026-12-14T06:19:40.8876474Z {"fixture":"wrap-viewport.lgo","replay":1,"events":34,"maximumDelta":0,"tolerance":0.0001}
+2026-12-14T06:19:40.8895382Z ✔ js worker and native compiler emit identical source for wrap-viewport.lgo (157.392212ms)
+2026-12-14T06:19:41.0737764Z {"fixture":"stars.lgo","replay":0,"events":857,"maximumDelta":0,"tolerance":0.0001}
+2026-12-14T06:19:41.0783770Z {"fixture":"stars.lgo","replay":1,"events":857,"maximumDelta":0,"tolerance":0.0001}
+2026-12-14T06:19:41.0797153Z ✔ js worker and native compiler emit identical source for stars.lgo (189.967906ms)
+2026-12-14T06:19:41.1399407Z ✔ js worker and native compiler emit identical source for startup-sin.lgo (60.041106ms)
+2026-12-14T06:19:41.1983132Z ✔ js worker and native compiler emit identical source for startup-remainder.lgo (58.349036ms)
+2026-12-14T06:19:41.3973247Z ✔ js worker and native compiler emit identical source for startup-while.lgo (198.836869ms)
+2026-12-14T06:19:41.5594715Z ✔ js worker and native compiler emit identical source for startup-before.lgo (162.05241ms)
+2026-12-14T06:19:41.7636645Z ✔ js worker and native compiler emit identical source for startup-first.lgo (204.160296ms)
+2026-12-14T06:19:41.9725576Z ✔ js worker and native compiler emit identical source for startup-reverse.lgo (208.784687ms)
+2026-12-14T06:19:42.1493356Z {"fixture":"startup-sin-angles.lgo","replay":0,"events":453,"maximumDelta":2.9802322387695312e-8,"tolerance":5.960464477539063e-8}
+2026-12-14T06:19:42.1518265Z {"fixture":"startup-sin-angles.lgo","replay":1,"events":453,"maximumDelta":2.9802322387695312e-8,"tolerance":5.960464477539063e-8}
+2026-12-14T06:19:42.1536420Z ✔ js worker and native compiler emit identical source for startup-sin-angles.lgo (180.954062ms)
+2026-12-14T06:19:42.2079588Z ✔ js worker and native compiler emit identical source for startup-int.lgo (54.330933ms)
+2026-12-14T06:19:42.2648688Z ✔ js worker and native compiler emit identical source for startup-abs.lgo (56.685015ms)
+2026-12-14T06:19:43.1819326Z ✔ packaged JavaScript preserves numeric, word, loop, palette and SETPOS runtime diagnostics (916.907103ms)
+2026-12-14T06:19:43.3331663Z ✔ packaged REVERSE preserves runtime bytes, authored errors and the shared staging bound (151.173321ms)
+2026-12-14T06:19:43.3833842Z ✔ packaged empty WHILE polls for cancellation and reuses the same module after failure (50.296117ms)
+2026-12-14T06:19:43.4346709Z ✔ packaged RANDOM restores host entropy and reports host refusal at the authored call (50.497756ms)
+2026-12-14T06:19:43.6177237Z ✔ diagnostics retain the authored source position and a new run can compile (183.419567ms)
+2026-12-14T06:19:44.0437811Z ✔ quoted bar word bounds and profile refusals match the native compiler (425.188175ms)
+2026-12-14T06:19:44.0940468Z ✔ cancellation and deadlines retire the worker before a fresh job (49.363033ms)
+2026-12-14T06:19:44.0941616Z ✔ invalid inputs are rejected before creating a worker (2.075119ms)
+2026-12-14T06:19:44.1085450Z ℹ tests 31
+2026-12-14T06:19:44.1085896Z ℹ suites 0
+2026-12-14T06:19:44.1086548Z ℹ pass 31
+2026-12-14T06:19:44.1086950Z ℹ fail 0
+2026-12-14T06:19:44.1087352Z ℹ cancelled 0
+2026-12-14T06:19:44.1087777Z ℹ skipped 0
+2026-12-14T06:19:44.1088202Z ℹ todo 0
+2026-12-14T06:19:44.1088631Z ℹ duration_ms 4131.597618
