@@ -202,5 +202,19 @@
     "bytes": 589248,
     "sha256": "7720fe94193fbcfc8efc88d46ad043da357a50aa76752f0b8648fda9ac5a6e32"
   },
-  "note": "Local runs use the source files identified above. Hosted commit/tree identities are recorded separately after publication."
+  "note": "Local runs use the source files identified above. Hosted commit/tree identities are recorded separately after publication.",
+  "test_expectation_correction": {
+    "commit": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+    "tree": "0d524e835ffeae9dc2f7e2761e3c1b7391a75959",
+    "path": "tests/test_wasm_compiler.mjs",
+    "bytes": 25868,
+    "sha256": "8db8baa149ddfc317b0ef36ef4193aa0aefbd803853a23ca4288f8d09075f2f2",
+    "reason": "Assert the complete existing fail_at diagnostic, including the offending token; no compiler change."
+  },
+  "additional_local_receipts": {
+    "local/package-host.txt": {
+      "bytes": 1684,
+      "sha256": "eae4c5f2f30d6e901bdffbde05e2acfa513cd1b9b4ac45361a61f853e7b695df"
+    }
+  }
 }

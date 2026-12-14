@@ -40,6 +40,27 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 
 ## 14 December 2026
 
+- **JavaScript FPUT and bounded C99 page literals (CL10.15/CL11.15).**
+  [PR #108](https://github.com/CrispStrobe/CrispLogo/pull/108) merged as
+  `f17f2234`. FPUT preserves nested elements, word spelling, returned values,
+  ordered input effects, authored diagnostics and existing resource limits.
+  Rich C99 admits 240-byte quoted ASCII bar literals using a 4,096-byte
+  program-owned arena; node size remains unchanged and fixed compiler
+  storage grows by 4,100 bytes. The first unchanged `pfs.head` expression
+  matches the interpreter. Local tests pass 85 CTest targets, 112 JavaScript,
+  113 C99, 22 compact, 27 drawing/startup and 61 CLI cases; hosted CTest
+  also passes SDL. Both compiler-worker suites pass 36/36. Chromium,
+  Firefox and WebKit match 32 compiler outputs and four literal diagnostics
+  each, then replay the new fixtures. Nineteen exports each run twice offline
+  with zero requests. Released CrispLLVM passes 24/24; ACK and all six native
+  desktop baseline hosts pass. All eight applicable workflows were green
+  before merge. A corrected test expectation retains the full existing
+  diagnostic; a cancelled queued Apple Silicon job passes on retry without
+  source changes. The independent 35-case comparison finds no unexpected
+  emission/refusal changes. Startup now reaches `BUTFIRST` at 39:19
+  (CL10.16), and `pfs` reaches `LPUT` at 82:11 (CL11.16). Complete-source
+  admission remains 4/11 JavaScript and 5/11 C99.
+  [Qualification, original receipts and tested compiler](docs/qualification/2026-12-14-fput-page.md)
 - **JavaScript REVERSE and the C99 MIME helper (CL10.14/CL11.14).**
   [PR #107](https://github.com/CrispStrobe/CrispLogo/pull/107) merged as
   `669941bd`. REVERSE preserves word bytes, outer-list order, returned

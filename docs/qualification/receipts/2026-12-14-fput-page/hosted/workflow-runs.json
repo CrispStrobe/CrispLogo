@@ -1,0 +1,86 @@
+{
+  "head_sha": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+  "workflow_runs": [
+    {
+      "id": 49232911696,
+      "name": "CrispLib population count",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 84,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911696/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911696/logs",
+      "workflow_id": 442048986
+    },
+    {
+      "id": 49232911771,
+      "name": "CrispLib hexadecimal encoder",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 99,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911771/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911771/logs",
+      "workflow_id": 442022491
+    },
+    {
+      "id": 49232911685,
+      "name": "CrispLib calendar",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 85,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911685/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911685/logs",
+      "workflow_id": 441935859
+    },
+    {
+      "id": 49232911710,
+      "name": "CrispLib GCD",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 85,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911710/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911710/logs",
+      "workflow_id": 441955566
+    },
+    {
+      "id": 49232911747,
+      "name": "Standalone browser qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 460,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911747/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911747/logs",
+      "workflow_id": 440179959
+    },
+    {
+      "id": 49232911841,
+      "name": "CI",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 459,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911841/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911841/logs",
+      "workflow_id": 439990184
+    },
+    {
+      "id": 49232911686,
+      "name": "ACK and CrispLLVM compatibility",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 33,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911686/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911686/logs",
+      "workflow_id": 452479130
+    },
+    {
+      "id": 49232911709,
+      "name": "Native desktop compiler",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 221,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911709/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/runs/49232911709/logs",
+      "workflow_id": 441448781
+    }
+  ],
+  "all_eight_successful_before_merge": true
+}

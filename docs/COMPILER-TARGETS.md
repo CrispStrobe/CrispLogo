@@ -854,6 +854,14 @@ retain separate scope.
 
 ### CL10.15 JavaScript startup FPUT reporter
 
+**Implemented and qualified:** [PR #108](https://github.com/CrispStrobe/CrispLogo/pull/108)
+adds immutable front insertion with word spelling, nested elements, owned
+returns, ordered effects, authored diagnostics and unchanged staging/list
+limits. The [qualification record](qualification/2026-12-14-fput-page.md)
+retains independent native results, the tested compiler package and successful
+browser/toolchain/desktop acceptance. Startup
+now reaches `BUTFIRST` at 39:19; CL10.16 scopes the next reporter.
+
 **Prerequisite:** CL10.14 and unchanged startup reaching `FPUT` at 36:48.
 **Deliver:** expose the existing interpreter/C99 front-insertion operation
 for JavaScript lists. Preserve word, number and nested-list elements,
@@ -867,6 +875,15 @@ sources and record the next refusal. `BUTFIRST`, full insertion/sort execution
 and complete startup admission retain separate measured acceptance.
 
 ### CL11.15 C99 archived page-literal storage
+
+**Implemented and qualified:** [PR #108](https://github.com/CrispStrobe/CrispLogo/pull/108)
+admits complete quoted ASCII bar literals through 240 bytes. Only payloads
+above 127 bytes consume a 4,096-byte program-owned arena; node size remains
+unchanged and fixed compiler storage increases by 4,100 bytes. The
+[preimplementation budget](qualification/2026-12-14-page-literal-budget.md)
+and [qualification record](qualification/2026-12-14-fput-page.md) retain
+measurements, exact-byte oracles and boundary checks. Full `pfs` now reaches
+`LPUT` at 82:11; CL11.16 scopes the next page-construction operation.
 
 **Prerequisite:** CL11.14 and unchanged `pfs` reaching its 151-byte quoted
 HTML shell at 81:22, beyond the 127-byte compiler word limit.
@@ -882,6 +899,40 @@ Existing emitted C and non-C99 profile refusals must remain stable outside
 the declared extension. Re-audit the complete server and scope the next
 actual blocker. `LPUT`, full page construction, HTTP, filesystems and general
 escape/Unicode support remain separate tasks.
+
+### CL10.16 JavaScript startup BUTFIRST reporter
+
+**Prerequisite:** CL10.15 and unchanged startup reaching `BUTFIRST` at 39:19.
+**Deliver:** expose the existing interpreter/C99 word and list tail operation,
+including the `BF` alias, through the admitted JavaScript value model.
+**Done when** interpreter/C99, Node and the extracted browser compiler agree
+for ordinary and numeric words, preserved leading zeros, runtime byte words,
+single-element and nested lists, computed/returned tails, and empty-input
+errors. Preserve the original value, one-time effects, authored spelling
+and locations, the shared staged-input budget and existing list limits.
+Re-audit all eleven sources. If startup becomes admitted, execute its
+unchanged `insert` and `sort.into` helpers against independent ordering,
+duplicate and spelling vectors before claiming sorting support. Broader
+list primitives, dynamic evaluation and additional target profiles retain
+separate scope.
+
+### CL11.16 C99 archived page-list LPUT
+
+**Prerequisite:** CL11.15 and unchanged `pfs` reaching `LPUT` at 82:11.
+**Deliver:** bounded rich-C99 `LPUT value list`, appending one word, number
+or nested-list value without flattening it, and execute the unchanged
+complete `pfs.head` helper. Its ten HTML/CSS pieces use 1,794 bytes of the
+4,096-byte long-literal arena and fit the existing source limits.
+**Done when** interpreter, native C99 and the selected Wasm/CrispLLVM route
+agree on all ten ordered pieces and focused empty/populated-list,
+numeric-spelling, nested/computed-value and invalid-input cases. Preserve
+the original container, returned ownership across calls/collection,
+left-to-right one-time input effects, authored spelling/locations and the
+existing parenthesized staging, heap and list-depth bounds. Preserve explicit
+refusals on unadmitted target profiles and previous output after failed
+compilation. Re-audit all eleven sources and record the next actual refusal.
+`HTTP.ELEMENT`, UTF-8/other escaped literals, complete page assembly, HTTP
+and filesystem behavior remain separate tasks.
 
 ### CL12.11 Conditional compact profile extension
 
@@ -900,7 +951,7 @@ EM route requires a measured deficiency in the existing C89 route.
 
 ### Remaining reviewed-source coverage
 
-The source-built compiler with CL10.3–14 and CL11.11–14 was audited on 14 December with
+The source-built compiler with CL10.3–15 and CL11.11–15 was audited on 14 December with
 `python3 scripts/audit_compiler_examples.py --target c99` and `--target js`.
 The denominator is the eleven unchanged members of the admitted source ZIP.
 This is compile admission, not execution of every admitted program.
@@ -912,7 +963,8 @@ This is compile admission, not execution of every admitted program.
 [WRAP audit](qualification/2026-12-14-js-wrap.md#archive-audit) ·
 [Word-reporter audit](qualification/2026-12-14-word-reporters.md#reviewed-source-audit) ·
 [FIRST/extension audit](qualification/2026-12-14-first-extension.md#reviewed-source-audit) ·
-[REVERSE/MIME audit](qualification/2026-12-14-reverse-mime.md#reviewed-source-audit).
+[REVERSE/MIME audit](qualification/2026-12-14-reverse-mime.md#reviewed-source-audit) ·
+[FPUT/page audit](qualification/2026-12-14-fput-page.md#reviewed-source-audit).
 
 | Source | C99 admission / first refusal | JavaScript admission / first refusal |
 | --- | --- | --- |
@@ -920,12 +972,12 @@ This is compile admission, not execution of every admitted program.
 | `demos/sound` | `PLAYING?`, 39:6 | Same |
 | `games/parcel` | Admitted | Admitted |
 | `network/ping` | `FOREACH`, 6:3 | Same |
-| `pfs` | Page-literal capacity, 81:22 — CL11.15 | Same frontend refusal; quoted bar words, word `LAST`/`BUTLAST`/`MEMBER` and direct self-returns remain C99-only |
+| `pfs` | `LPUT`, 82:11 — CL11.16 | Same frontend refusal; quoted bar words, word `LAST`/`BUTLAST`/`MEMBER` and direct self-returns remain C99-only |
 | `samples/hello` | Admitted | Admitted |
 | `samples/square` | Admitted | Admitted |
 | `samples/stars` | Admitted | Admitted |
 | `samples/webturtle` | Parenthesized `http.element`, 17:7 | Same |
-| `startup` | Admitted | `FPUT`, 36:48 — CL10.15 |
+| `startup` | Admitted | `BUTFIRST`, 39:19 — CL10.16 |
 | `tools/migrate` | `DIR?`, 12:10 | Same |
 
 Thus C99 admits 5/11 and JavaScript 4/11 in this selected corpus. Preserve

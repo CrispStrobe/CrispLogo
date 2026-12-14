@@ -1,0 +1,474 @@
+{
+  "schema": "crisplogo-crispllvm-qualification/1",
+  "environment": "Node/WASI; generated C99 applications",
+  "package": "0.6.1",
+  "adapter": "0.8.0",
+  "manifestSha256": "3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55",
+  "packageSourceRevision": "3092ee5f34b8a6a2df91f9eff43df1aa3d7ce6c3",
+  "logocSha256": "7eee635858697fced04b39c56455cc0c8dfe2dba1c4b25a452daefe03ba25235",
+  "sourceRevision": "9d2343a43dd1ab3cdb12c9fab3017e2bdd55f668",
+  "qualificationSha256": "7bb4214bdb2935fd2d3880277dca8665894e96933cc5fed986be6f469f160ad4",
+  "nativeCompiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "node": "v22.12.0",
+  "nodeOptions": [],
+  "host": {
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "pass": true,
+  "results": [
+    {
+      "name": "semantics",
+      "sourceSha256": "f3bd8efa5fce2f5f2e4240ad4e01e8e471fef47407fe12b364e12480a66a0429",
+      "pass": true,
+      "generatedCSha256": "71f539b81be9d6d65ac7531a540a593b865bcc158a6fda4d0cbd4352fe1e891f",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "5\n90\n0\n-1\n120\n9\n3\ndone\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "93cfca3425773b110f9a7c2a5d719da281c60f896582cd42b29ab17cb16154cb",
+      "wasmBytes": 41933,
+      "wasm": {
+        "stdout": "5\n90\n0\n-1\n120\n9\n3\ndone\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "computed-lists",
+      "sourceSha256": "d680441650956d71885b6e2a25bdeb76a574f0d6f2e60eb64d397130f8e96619",
+      "pass": true,
+      "generatedCSha256": "afc746650f05fa4b4962c61854bb1208a41b7d5d3939c2d3cc69b5b98d0d62a6",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "53b2a2658e667e36d4a27cf038c3fb8b5976fb8387221e2635c9d4b129d1880f",
+      "wasmBytes": 65761,
+      "wasm": {
+        "stdout": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "word-member",
+      "sourceSha256": "285a473dfed002a20c8ef4bc2c08230dd9ee222e2804bd3ee0d650f8064ac6b0",
+      "pass": true,
+      "generatedCSha256": "bcda18fb8ba57505bfe193e71e791050d5bba3c29a3404b0aa0c92b44d494240",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "BcDe\nAaaa\nabc\nABCD\n\n\n\n\n\n1234\n00123\n123\n\ne10\nn10\ntrue\nfalse\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "93b8da94b80d895bbbeefc6ea2c2376a5c898714cf4ebb3962a90148d2bde615",
+      "wasmBytes": 56679,
+      "wasm": {
+        "stdout": "BcDe\nAaaa\nabc\nABCD\n\n\n\n\n\n1234\n00123\n123\n\ne10\nn10\ntrue\nfalse\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-parent",
+      "sourceSha256": "b880e31e421d663ac88acb354479528214cbe6587c134fd2ee69557eafde74ba",
+      "pass": true,
+      "generatedCSha256": "baa9b9a556ce3b5313a86b9e45097d38807f10b5c24dbc61e2372bd783ae0ad1",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "/\n/\n/a\n/a/b\n/\n/a/\n/a/\n/\n/\n/a/b/\n/a/b\nfoo\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "b70627830730070f877c2df061ea947c477b3760ca50802eda1e93be2fb2ae87",
+      "wasmBytes": 62090,
+      "wasm": {
+        "stdout": "/\n/\n/a\n/a/b\n/\n/a/\n/a/\n/\n/\n/a/b/\n/a/b\nfoo\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-ext",
+      "sourceSha256": "440d81adfd3baa5dee79998f585d711918bcba5b90200f5281d7302ebb1c1687",
+      "pass": true,
+      "generatedCSha256": "07d7844a7b4de9318dfcdb7369468c4d296ebc6abe683678f5a949d2af835b09",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "\nhtml\nprofile\n\ncss\njson\n\n\n\ntxt\n\n002\n\njssvg\nmixed\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "c53e3c5dcbba6337c4a4ca87fd2958b66e84504c638ea69d1fd54a8f34f83e60",
+      "wasmBytes": 57279,
+      "wasm": {
+        "stdout": "\nhtml\nprofile\n\ncss\njson\n\n\n\ntxt\n\n002\n\njssvg\nmixed\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-mime",
+      "sourceSha256": "088549b39be17de50c27255df2e0bbef0400ca8b559e6b592b9b7527dcf9af6a",
+      "pass": true,
+      "generatedCSha256": "22b6f2b7b8ca58af0feab2c27e997b35527afb3ee0517ddfc48ee54c5a86a188",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "text/html\ntext/html\ntext/html\ntext/html\ntext/css\ntext/css\napplication/javascript\napplication/javascript\napplication/json\napplication/json\ntext/plain\ntext/plain\nimage/svg+xml\nimage/svg+xml\nimage/png\nimage/png\nimage/jpeg\nimage/jpeg\nimage/jpeg\nimage/jpeg\nimage/gif\nimage/gif\nimage/bmp\nimage/bmp\nimage/x-icon\nimage/x-icon\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\nimage/svg+xml\napplication/json\napplication/javascript\napplication/octet-stream\ntext/plain\nimage/svg+xml\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "4193e76a63dcac097a745c4221207c0391c9cdadf9543fbc6e2d6d436dcfec3c",
+      "wasmBytes": 101704,
+      "wasm": {
+        "stdout": "text/html\ntext/html\ntext/html\ntext/html\ntext/css\ntext/css\napplication/javascript\napplication/javascript\napplication/json\napplication/json\ntext/plain\ntext/plain\nimage/svg+xml\nimage/svg+xml\nimage/png\nimage/png\nimage/jpeg\nimage/jpeg\nimage/jpeg\nimage/jpeg\nimage/gif\nimage/gif\nimage/bmp\nimage/bmp\nimage/x-icon\nimage/x-icon\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\napplication/octet-stream\nimage/svg+xml\napplication/json\napplication/javascript\napplication/octet-stream\ntext/plain\nimage/svg+xml\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "bar-word",
+      "sourceSha256": "e4ff1abbbff6c2f7c7cbde5cb84a408c3809a2e41080dea7d63dc002ce997cca",
+      "pass": true,
+      "generatedCSha256": "df6606c0318ebe288ce03a27575bd7176a919bdc6bf9ff34869e2fa28cedfcb2",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "\nimage/svg+xml\ntwo words\n leading and trailing done\na\"b'c;[]()<>+-*/=:\ngrouped word\n[brackets] and (parentheses)\n007\n1n3\n-0\n3\ntrue\ntrue\nfalse\ntrue\n9\n0.001\n9\n0\n700\na b c[d]\ninside ] [ ( ) ; < > + - * / = : \" quote\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "dc676fcbba738f5a66734939aef161a35638bb2eb43bd5d13fffca7451196456",
+      "wasmBytes": 55370,
+      "wasm": {
+        "stdout": "\nimage/svg+xml\ntwo words\n leading and trailing done\na\"b'c;[]()<>+-*/=:\ngrouped word\n[brackets] and (parentheses)\n007\n1n3\n-0\n3\ntrue\ntrue\nfalse\ntrue\n9\n0.001\n9\n0\n700\na b c[d]\ninside ] [ ( ) ; < > + - * / = : \" quote\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-page",
+      "sourceSha256": "1c76bf8fe5fa5b0868c4791d522591bbb33fd4ed122b597e1a7055fdf8e737cf",
+      "pass": true,
+      "generatedCSha256": "4185d4316d4d75c2dc55d8f3f690edb13714da7c001b1121c3a96285ee7080f0",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Pico Logo Files</title><style>\n<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Pico Logo Files</title><style>\n1\n151\n<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Pico Logo Files</title><style>\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "4a29505c667ec30604dcfdd5d5a12588564eff412e9a1782e6c568c14646e6c8",
+      "wasmBytes": 53509,
+      "wasm": {
+        "stdout": "<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Pico Logo Files</title><style>\n<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Pico Logo Files</title><style>\n1\n151\n<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Pico Logo Files</title><style>\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "page-literal-boundary",
+      "sourceSha256": "c7e2902069cd39e0a381db70b09b7aebf3cbec15bf151eb4bf6783a2e52c2b62",
+      "pass": true,
+      "generatedCSha256": "5321943418e8c3b47d131f72471d727a1aa27203cb7d7e19c104b3e76013b1b3",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n<tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:\n240\n000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007\n240\ntrue\nfalse\ntrue\ntrue\nfalse\n9\n0\n7\n239\n239\n700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n<tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "d1946155a616826037c9f323dd1c110c150e1b7771f3dbd976b475aadc4b1031",
+      "wasmBytes": 72893,
+      "wasm": {
+        "stdout": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n<tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:\n240\n000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007\n240\ntrue\nfalse\ntrue\ntrue\nfalse\n9\n0\n7\n239\n239\n700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n<tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:+-*/=</tag> <tag attr=\"value\">[]();:\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "pfs-ext-depth",
+      "sourceSha256": "714a51cddd811d2fc10ce2009c7a12a3fab3fe43abc1a8bc73d50265769166bf",
+      "pass": true,
+      "generatedCSha256": "dfb442e2382fb96773ce780b386913e1b7b3dd83827cefadda05c0a5d61eb7e0",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "start\n",
+        "stderr": "pfs-ext-depth.lgo:6:6: Too many nested operations in pfs.ext\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "3450986d528fb2c4f5601444d9c57b7ea17a5af614c95e309fdbc4257edb578f",
+      "wasmBytes": 43840,
+      "wasm": {
+        "stdout": "start\n",
+        "stderr": "pfs-ext-depth.lgo:6:6: Too many nested operations in pfs.ext\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "pfs-ext-cancel",
+      "sourceSha256": "688b48c11739c6739e3731eba2a59ea4d35f648f29d1f502752490d32259f71e",
+      "pass": true,
+      "hostSha256": "e5488f0fc5b6ce29298fda25156bad5f6a1eb5da3f7f9609df8e93356a0fd189",
+      "generatedCSha256": "9916133e2dc27eb17b042490636af3152dd8dd7234fa36f050be0ce24c29f588",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "cancelled\nrestarted\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "7ed062bcbcd587317810e9f1c55253f64d903c51b690d59ddb712d11d45894cd",
+      "wasmBytes": 53848,
+      "wasm": {
+        "stdout": "cancelled\nrestarted\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "parcel-balanced",
+      "sourceSha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "pass": true,
+      "generatedCSha256": "d1338b162fe41a00bd6edac5fb450c0236f18201d4156d08cdb880e8ff51e1f8",
+      "stdinSha256": "b99c244c3444885a2cb7a999ba0cd073c46bcce6f277777dabde029bec3d26f1",
+      "native": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "365f984adf19887d2a8373edb85d5f092ac38ee9893d6d3368eede43482c17af",
+      "wasmBytes": 65986,
+      "wasm": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "parcel-uneven",
+      "sourceSha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "pass": true,
+      "generatedCSha256": "93f9cdc62d7aeac5af73cbba94a963f068099ae0d849681c9fa196c343f3c6ac",
+      "stdinSha256": "0621e86edac27ee273f7b79d70d7f41fe5ce37d21faf1fc23b4b78b834f39dc5",
+      "native": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 5 Gold 0\nParcel weight 4 Choose blue or gold.\nBlue 9 Gold 0\nParcel weight 5 Choose blue or gold.\nBlue 14 Gold 0\nUneven delivery.\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "f6694123156d3f5527e8256de84597d8909eeed508b3343261c7ade1a62e2716",
+      "wasmBytes": 65986,
+      "wasm": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 5 Gold 0\nParcel weight 4 Choose blue or gold.\nBlue 9 Gold 0\nParcel weight 5 Choose blue or gold.\nBlue 14 Gold 0\nUneven delivery.\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "parcel-invalid",
+      "sourceSha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "pass": true,
+      "generatedCSha256": "f2e70b3a4de8fd18517ed44d8a1c6718eee681f90a8171b4ad8cdc03d207c148",
+      "stdinSha256": "6ace33171ce0acb6891e3cc311d75a97aa429d77c05cba600d49ed9652ed49de",
+      "native": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended. Enter parcel to start again.\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "0466e8f5c74f2c7ea003a7a04d9b6121a9c55a6175f2dcec424bb95ca96a98bb",
+      "wasmBytes": 65986,
+      "wasm": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended. Enter parcel to start again.\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "parcel-eof",
+      "sourceSha256": "243910342533ee7cc2f1bddab50938f620d29e9d22e475fc7792a68630183c1f",
+      "pass": true,
+      "generatedCSha256": "aab9bf978215131bdbff61fe6495d81d429879e9460c42cc68e192459cf96ebc",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended.\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "232cfd81f8f0e7de2255afa07e6c200986d5159e556fd9a5305b292d62dbdf67",
+      "wasmBytes": 65986,
+      "wasm": {
+        "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended.\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "input-original",
+      "sourceSha256": "c2a2cb1a0b9dcc6b6ec3536272b13cc47b4b524fc21d525a4d0dbfeaff64823c",
+      "pass": true,
+      "generatedCSha256": "e5c357bee4541b88a0cd16ab22473596e8509b872b8859c6e3d9a3f4f2dd2b7a",
+      "stdinSha256": "a0bee6616b5e5eae6799cb4525a884a82e7161614f11122bbdf4383b2ac05998",
+      "native": {
+        "stdout": "chosen:blue\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "24a159f873b0103f265955427149d2afbf80520e04546b6f75160afe76b098a2",
+      "wasmBytes": 37836,
+      "wasm": {
+        "stdout": "chosen:blue\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "input-changed",
+      "sourceSha256": "c2a2cb1a0b9dcc6b6ec3536272b13cc47b4b524fc21d525a4d0dbfeaff64823c",
+      "pass": true,
+      "generatedCSha256": "9717e2a156d7db88e0f3140f665e61050d9c3edecff053789c6e0faa5c4a2797",
+      "stdinSha256": "3bb0ac0514ee5ab7e91040c7aba0e969bfb308a4035f3c883f3877e2e83f9dec",
+      "native": {
+        "stdout": "chosen:gold\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "842f98a0316769d31d33fa57a345df036ab8427b9f7a10e091064aeb8894bbfd",
+      "wasmBytes": 37836,
+      "wasm": {
+        "stdout": "chosen:gold\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "source-changed",
+      "sourceSha256": "1ce36065a193d1c63530786075019a0ca5e75c0c3d1c161e50625125d0b56e91",
+      "pass": true,
+      "generatedCSha256": "143e748a1975d4e675e01bd260e45b0c42d144bc5f42749068d464927b49c4b4",
+      "stdinSha256": "3bb0ac0514ee5ab7e91040c7aba0e969bfb308a4035f3c883f3877e2e83f9dec",
+      "native": {
+        "stdout": "reply:gold\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "2ef74a2d462a80796314e0f00687e413da014ffcd0441db621c0a5fee7650723",
+      "wasmBytes": 37836,
+      "wasm": {
+        "stdout": "reply:gold\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "located-error",
+      "sourceSha256": "ec59b186e0b95805e1f8c689144c53f277d33b94ac12eea2df980124ec650ec4",
+      "pass": true,
+      "generatedCSha256": "9e8030ef2c57ee3244b620596804406a76a515ffc59de3bf1a89996cffaa242a",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "before\n",
+        "stderr": "located-error.lgo:2:9: Can't divide by zero\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "b14e00c6ace529fb8308922b9a537bf630dfd6fc55b5e34b243326e243eb32d3",
+      "wasmBytes": 32805,
+      "wasm": {
+        "stdout": "before\n",
+        "stderr": "located-error.lgo:2:9: Can't divide by zero\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "input-too-long",
+      "sourceSha256": "6d49739fed7834826c9ebe9bdbacae2a465bb08c87fd91b34b68725b89099d67",
+      "pass": true,
+      "generatedCSha256": "25f59f07cbaf16093ec31f4cf3f22f19ab09d77bcc3524f82c851c34183f52f4",
+      "stdinSha256": "85e62acd750c4eb56b7b6a1d66dca5bfaac5f062608a1a893410d0288936c09a",
+      "native": {
+        "stdout": "ready\n",
+        "stderr": "input-too-long.lgo:2:7: READWORD input exceeds 255 bytes\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "8d314a71786f7266da098057db0de61d2287b2c1883d1b659adc6a136c517b54",
+      "wasmBytes": 37822,
+      "wasm": {
+        "stdout": "ready\n",
+        "stderr": "input-too-long.lgo:2:7: READWORD input exceeds 255 bytes\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "input-nul",
+      "sourceSha256": "6d49739fed7834826c9ebe9bdbacae2a465bb08c87fd91b34b68725b89099d67",
+      "pass": true,
+      "generatedCSha256": "3889e2504bead8bc4ed2e6d04519274f112a2779a4561cf194b3dad60459f59e",
+      "stdinSha256": "3a100994c4e38751871e6e8eef9adad2b20177fdeaf650daacdcd74f4c9421e3",
+      "native": {
+        "stdout": "ready\n",
+        "stderr": "input-nul.lgo:2:7: READWORD input contains a NUL byte\n",
+        "exitCode": 1
+      },
+      "wasmSha256": "c127e28c3062d87fc454ba37875007962bd78931ee51c5ad68f9b1417f2e11c7",
+      "wasmBytes": 37822,
+      "wasm": {
+        "stdout": "ready\n",
+        "stderr": "input-nul.lgo:2:7: READWORD input contains a NUL byte\n",
+        "exitCode": 1
+      }
+    },
+    {
+      "name": "square-callbacks",
+      "sourceSha256": "d33fc5b67c544b4b3ac78432968b34addc821949f8fa4e799c941f4e7f392c79",
+      "pass": true,
+      "hostSha256": "f739ef39252d2369ce6dfc7b53dd5c2198cd144ca47a39aed092d7d734ef92d2",
+      "generatedCSha256": "cda4edba0ab70baf3ae3b419a0f062ad2deb54fe26566dae3fe88714c51103b5",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "clear\nline 0 0 0 80\nline 0 80 80 80\nline 80 80 80 0\nline 80 0 0 0\nSquare complete\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "8ad6d52ba8ba608b691e24564bf100372b586db4912f3c4e73b2710c36a3f9a5",
+      "wasmBytes": 44880,
+      "wasm": {
+        "stdout": "clear\nline 0 0 0 80\nline 0 80 80 80\nline 80 80 80 0\nline 80 0 0 0\nSquare complete\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "cancel-restart",
+      "sourceSha256": "9e4cbb3aa163793c5fb1e8df54083bd503af8842eecb48166f08cf614d3d5d5f",
+      "pass": true,
+      "hostSha256": "e5488f0fc5b6ce29298fda25156bad5f6a1eb5da3f7f9609df8e93356a0fd189",
+      "generatedCSha256": "c3e940780392864559d857fab1097b1fdf9fb5ab649efa7510f9ad7a0b00d06f",
+      "stdinSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native": {
+        "stdout": "cancelled\nrestarted\n",
+        "stderr": "",
+        "exitCode": 0
+      },
+      "wasmSha256": "dc704483aefd108e9e22de0252e5177c4a7b6d0cbb216c06ab1933aee79b5adf",
+      "wasmBytes": 24086,
+      "wasm": {
+        "stdout": "cancelled\nrestarted\n",
+        "stderr": "",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "dynamic-run-refused",
+      "sourceSha256": "bac887309bdc8d83e6bc314de49f2896c26381d2f94f39dee888ce651f051444",
+      "previousOutputPreserved": true,
+      "compiler": {
+        "stdout": "",
+        "stderr": "unsupported.lgo:2:1: unsupported or unknown procedure (run)\n",
+        "exitCode": 1
+      },
+      "pass": true
+    }
+  ],
+  "passed": 24,
+  "total": 24
+}

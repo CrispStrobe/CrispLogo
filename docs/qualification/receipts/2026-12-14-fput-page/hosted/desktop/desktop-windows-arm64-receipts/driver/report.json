@@ -1,0 +1,129 @@
+{
+  "os": "Windows",
+  "machine": "ARM64",
+  "release": "11",
+  "runs": [
+    {
+      "case": "compile",
+      "argv": [
+        "relocated compiler \ud83d\udc22\\logoc.exe",
+        "Logo \u6559\u5ba4\\my \u7a0b\u5f0f.lgo",
+        "-o",
+        "Logo \u6559\u5ba4\\\u751f\u6210 \ud83d\udc22.c"
+      ],
+      "source_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "a9b532bcac645580f9df8d1eba1703a715ab805a93c5419e8f6446216a62184b"
+    },
+    {
+      "case": "positioned-error",
+      "argv": [
+        "relocated compiler \ud83d\udc22\\logoc.exe",
+        "Logo \u6559\u5ba4\\broken \ud83d\udc22.lgo",
+        "-o",
+        "Logo \u6559\u5ba4\\\u751f\u6210 \ud83d\udc22.c"
+      ],
+      "source_sha256": "33648ee23b4a4bfeb12bb254218e8be40d0b9897cbcf4a23b32a1a0bad159980",
+      "status": 1,
+      "stderr": "Logo \u6559\u5ba4\\broken \ud83d\udc22.lgo:2:3: unsupported or unknown procedure (run)\r\n",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "a9b532bcac645580f9df8d1eba1703a715ab805a93c5419e8f6446216a62184b"
+    },
+    {
+      "case": "same-file",
+      "argv": [
+        "relocated compiler \ud83d\udc22\\logoc.exe",
+        "Logo \u6559\u5ba4\\my \u7a0b\u5f0f.lgo",
+        "-o",
+        "Logo \u6559\u5ba4\\my \u7a0b\u5f0f.lgo"
+      ],
+      "source_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954",
+      "status": 1,
+      "stderr": "Logo \u6559\u5ba4\\my \u7a0b\u5f0f.lgo: output names the input file\r\n",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954"
+    },
+    {
+      "case": "hard-link",
+      "argv": [
+        "relocated compiler \ud83d\udc22\\logoc.exe",
+        "Logo \u6559\u5ba4\\my \u7a0b\u5f0f.lgo",
+        "-o",
+        "Logo \u6559\u5ba4\\hard link"
+      ],
+      "source_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954",
+      "status": 1,
+      "stderr": "Logo \u6559\u5ba4\\hard link: output names the input file\r\n",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954"
+    },
+    {
+      "case": "symbolic-link",
+      "argv": [
+        "relocated compiler \ud83d\udc22\\logoc.exe",
+        "Logo \u6559\u5ba4\\my \u7a0b\u5f0f.lgo",
+        "-o",
+        "Logo \u6559\u5ba4\\symbolic link"
+      ],
+      "source_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954",
+      "status": 1,
+      "stderr": "Logo \u6559\u5ba4\\symbolic link: output names the input file\r\n",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954"
+    },
+    {
+      "case": "case-only-alias",
+      "argv": [
+        "relocated compiler \ud83d\udc22\\logoc.exe",
+        "Logo \u6559\u5ba4\\my \u7a0b\u5f0f.lgo",
+        "-o",
+        "Logo \u6559\u5ba4\\MY \u7a0b\u5f0f.LGO"
+      ],
+      "source_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954",
+      "status": 1,
+      "stderr": "Logo \u6559\u5ba4\\MY \u7a0b\u5f0f.LGO: output names the input file\r\n",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954"
+    },
+    {
+      "case": "locked-replacement",
+      "argv": [
+        "relocated compiler \ud83d\udc22\\logoc.exe",
+        "Logo \u6559\u5ba4\\my \u7a0b\u5f0f.lgo",
+        "-o",
+        "Logo \u6559\u5ba4\\\u751f\u6210 \ud83d\udc22.c"
+      ],
+      "source_sha256": "48daabcc13b11de63053c20eac4c51b0d5631a2d515d0cf7cf6fcdadf98f7f5a",
+      "status": 1,
+      "stderr": "Logo \u6559\u5ba4\\\u751f\u6210 \ud83d\udc22.c: cannot replace output (Windows error 5)\r\n",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "a9b532bcac645580f9df8d1eba1703a715ab805a93c5419e8f6446216a62184b"
+    },
+    {
+      "case": "successful-replacement",
+      "argv": [
+        "relocated compiler \ud83d\udc22\\logoc.exe",
+        "Logo \u6559\u5ba4\\my \u7a0b\u5f0f.lgo",
+        "-o",
+        "Logo \u6559\u5ba4\\\u751f\u6210 \ud83d\udc22.c"
+      ],
+      "source_sha256": "48daabcc13b11de63053c20eac4c51b0d5631a2d515d0cf7cf6fcdadf98f7f5a",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "4a71b4e82e35a911fdf39de1db8ff7f3e79a4cc684375de7144eea997fe6b185"
+    }
+  ],
+  "passed": true,
+  "compiler_sha256": "2d7308a2d4a148aba76e8337337358f28a7c8bfc0f9da320c740ed3ac983ce3c"
+}

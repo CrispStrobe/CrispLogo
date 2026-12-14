@@ -1,0 +1,111 @@
+{
+  "job_id": 151460984498,
+  "workflow_run": 49232911841,
+  "source_revision": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+  "original_provenance": {
+    "job_id": 151460984498,
+    "run_id": 49232911841,
+    "head_sha": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+    "bytes": 342760,
+    "sha256": "e6d1357c2fab29d3972d571bcd03f408aefac4f65ab4d9d21c9395f11508113b",
+    "gzip_bytes": 61865,
+    "gzip_sha256": "89155c31fce21379e43ddf59d0926b35224983a53f2652fce9bd25367e2444ae",
+    "decoded_log_encoding": "utf-8",
+    "exact_decoded_content_preserved": true
+  },
+  "raw_bytes": 342760,
+  "raw_sha256": "e6d1357c2fab29d3972d571bcd03f408aefac4f65ab4d9d21c9395f11508113b",
+  "gzip_bytes": 61865,
+  "gzip_sha256": "89155c31fce21379e43ddf59d0926b35224983a53f2652fce9bd25367e2444ae",
+  "lossless_roundtrip_verified": true,
+  "suite_summary_lines": [
+    {
+      "line": 1468,
+      "text": "2026-12-14T07:13:21.7238843Z 100% tests passed out of 86"
+    },
+    {
+      "line": 1950,
+      "text": "2026-12-14T07:13:34.8646357Z Ran 7 tests in 0.001s"
+    },
+    {
+      "line": 1955,
+      "text": "2026-12-14T07:13:34.9242039Z Ran 4 tests in 0.008s"
+    },
+    {
+      "line": 2199,
+      "text": "2026-12-14T07:13:44.6948048Z 100% tests passed out of 1"
+    },
+    {
+      "line": 2655,
+      "text": "2026-12-14T07:14:17.6317917Z \u2139 tests 112"
+    },
+    {
+      "line": 2657,
+      "text": "2026-12-14T07:14:17.6318665Z \u2139 pass 112"
+    },
+    {
+      "line": 2658,
+      "text": "2026-12-14T07:14:17.6318941Z \u2139 fail 0"
+    },
+    {
+      "line": 2660,
+      "text": "2026-12-14T07:14:17.6319505Z \u2139 skipped 0"
+    },
+    {
+      "line": 2810,
+      "text": "2026-12-14T07:15:13.1385409Z Ran 113 tests in 43.047s"
+    },
+    {
+      "line": 2821,
+      "text": "2026-12-14T07:15:15.8058004Z Ran 6 tests in 2.608s"
+    },
+    {
+      "line": 2835,
+      "text": "2026-12-14T07:15:18.9702237Z Ran 9 tests in 3.111s"
+    },
+    {
+      "line": 2847,
+      "text": "2026-12-14T07:15:20.3967312Z Ran 7 tests in 1.376s"
+    },
+    {
+      "line": 2852,
+      "text": "2026-12-14T07:15:21.1292547Z Ran 5 tests in 0.685s"
+    },
+    {
+      "line": 3188,
+      "text": "2026-12-14T07:15:34.1136113Z 100% tests passed out of 1"
+    },
+    {
+      "line": 3219,
+      "text": "2026-12-14T07:15:37.5746352Z Ran 22 tests in 3.396s"
+    },
+    {
+      "line": 3297,
+      "text": "2026-12-14T07:15:37.9457639Z Ran 61 tests in 0.163s"
+    },
+    {
+      "line": 3309,
+      "text": "2026-12-14T07:15:38.0652819Z \u2139 tests 4"
+    },
+    {
+      "line": 3311,
+      "text": "2026-12-14T07:15:38.0653394Z \u2139 pass 4"
+    },
+    {
+      "line": 3312,
+      "text": "2026-12-14T07:15:38.0653655Z \u2139 fail 0"
+    },
+    {
+      "line": 3314,
+      "text": "2026-12-14T07:15:38.0654259Z \u2139 skipped 0"
+    },
+    {
+      "line": 3334,
+      "text": "2026-12-14T07:15:42.0578467Z Ran 11 tests in 3.935s"
+    },
+    {
+      "line": 3354,
+      "text": "2026-12-14T07:15:43.3302629Z Ran 7 tests in 1.108s"
+    }
+  ]
+}

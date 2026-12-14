@@ -1,0 +1,86 @@
+{
+  "implementation_head": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+  "implementation_tree": "0d524e835ffeae9dc2f7e2761e3c1b7391a75959",
+  "synthetic_merge": {
+    "sha": "9d2343a43dd1ab3cdb12c9fab3017e2bdd55f668",
+    "node_id": "C_kwDOWF2PgdoAKDlkMjM0M2E0M2RkMWFiM2NkYjEyYzlmYWIzMDE3ZTJiZGQ1NWY2Njg",
+    "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/commits/9d2343a43dd1ab3cdb12c9fab3017e2bdd55f668",
+    "html_url": "https://github.com/CrispStrobe/CrispLogo/commit/9d2343a43dd1ab3cdb12c9fab3017e2bdd55f668",
+    "author": {
+      "name": "CrispStrobe",
+      "email": "154636388+CrispStrobe@users.noreply.github.com",
+      "date": "2026-12-14T07:10:00Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-14T07:10:00Z"
+    },
+    "tree": {
+      "sha": "0d524e835ffeae9dc2f7e2761e3c1b7391a75959",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/trees/0d524e835ffeae9dc2f7e2761e3c1b7391a75959"
+    },
+    "message": "Merge 825976ea136d3371c03f7651c8453cb7b0bdcde3 into 1b5770f8cad36d4376b3600b61604421f8e9f3e5",
+    "parents": [
+      {
+        "sha": "1b5770f8cad36d4376b3600b61604421f8e9f3e5",
+        "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/commits/1b5770f8cad36d4376b3600b61604421f8e9f3e5",
+        "html_url": "https://github.com/CrispStrobe/CrispLogo/commit/1b5770f8cad36d4376b3600b61604421f8e9f3e5"
+      },
+      {
+        "sha": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+        "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/commits/825976ea136d3371c03f7651c8453cb7b0bdcde3",
+        "html_url": "https://github.com/CrispStrobe/CrispLogo/commit/825976ea136d3371c03f7651c8453cb7b0bdcde3"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrH5ZICRC1aQ7uu5UhlAAA6wkQACdbvH7uLx9r3ft2Qezptyh0\nkD+L5X3JFdWYkW4svT75d3p6ZwIbbg65s+E39TdNqvt+LEcWxfpR/VFbM1QOkKnS\nyiKJvCbL5ub+IK2uR7hnVcLSIzr3kbx5NH7ag1wMWIWPRVmAQySfVOYVtyeMM1xB\nrLhAsnTJXBB4zkWtJMCLesdV+KFRn6gkrykVzVw9OA5ctOujQM14ql9B0U2PVa+D\n5SGU39OhKDxSz1vmQ0nc3tsdBvdMAJNtG+8VrsAP5bUpsCetij3u7PgamlcI8lYF\ntxjNQxEjsr09mhEB6nnKBnl7CYlaBtcDZfU4Q7Tcxwk0mStTuXcfL0+yP+8BW8B7\ngBJ6u4CyTt8jQc2rwqdhX41CwvaE+HHLqq3wJxd3A7Eogb0F0FM0I11TvdV6w4sF\n4eqBtLZL7d39n5J8CALqtESaQ4gn4l0zDdnVFp+vFOwIMz49hfgG+GolgSX9br6B\nu+pjK5yAYN0ec6kvj8h+CqQfC8ayJMYtmlYyI6JasndMDdFwPa4IIE7KtX+Yf92r\n1oSNkWgdzTfIh3DklHDqdH8E9Hv7vR2jNLv0jcIaGQI93qalXCw0UlHN7aOWGCSt\n34kMhcc48yIi/zfiOVMn+A1jjQFigQVsqyE4OOXBzh0RhXeHYt9Le4Ysgo97iPKl\npSB6/sii5IQSvqrRUVqO\n=wdeL\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 0d524e835ffeae9dc2f7e2761e3c1b7391a75959\nparent 1b5770f8cad36d4376b3600b61604421f8e9f3e5\nparent 825976ea136d3371c03f7651c8453cb7b0bdcde3\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1797232200 +0000\ncommitter GitHub <noreply@github.com> 1797232200 +0000\n\nMerge 825976ea136d3371c03f7651c8453cb7b0bdcde3 into 1b5770f8cad36d4376b3600b61604421f8e9f3e5\n",
+      "verified_at": "2026-12-14T07:10:00Z"
+    }
+  },
+  "reviews": {
+    "reviews": []
+  },
+  "review_threads": {
+    "review_threads": []
+  },
+  "merged_implementation": {
+    "sha": "f17f22342edbe979b8710c2bbbde1db2a3f25bed",
+    "node_id": "C_kwDOWF2PgdoAKGYxN2YyMjM0MmVkYmU5NzliODcxMGMyYmJiZGUxZGIyYTNmMjViZWQ",
+    "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/commits/f17f22342edbe979b8710c2bbbde1db2a3f25bed",
+    "html_url": "https://github.com/CrispStrobe/CrispLogo/commit/f17f22342edbe979b8710c2bbbde1db2a3f25bed",
+    "author": {
+      "name": "CrispStrobe",
+      "email": "154636388+CrispStrobe@users.noreply.github.com",
+      "date": "2026-12-14T07:29:29Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-14T07:29:29Z"
+    },
+    "tree": {
+      "sha": "0d524e835ffeae9dc2f7e2761e3c1b7391a75959",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/trees/0d524e835ffeae9dc2f7e2761e3c1b7391a75959"
+    },
+    "message": "Compile JavaScript FPUT and bounded C99 page literals (#108)\n\nComplete CL10.15 and CL11.15 with bounded value semantics, independently specified fixtures, and native/browser/toolchain acceptance. All eight applicable hosted workflows passed on the reviewed implementation tree.",
+    "parents": [
+      {
+        "sha": "1b5770f8cad36d4376b3600b61604421f8e9f3e5",
+        "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/commits/1b5770f8cad36d4376b3600b61604421f8e9f3e5",
+        "html_url": "https://github.com/CrispStrobe/CrispLogo/commit/1b5770f8cad36d4376b3600b61604421f8e9f3e5"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrH5rZCRC1aQ7uu5UhlAAAS4AQAFK2Z15kAs556kg/54cU4RrJ\nBSdPjdrMPhglnX0wK7P4vk5wdiedNeQAmJcN0ofOZqaG6pLPwzILP+j9DZ1bf0Qd\nPNutiCYNhFrSvyA4l7j3HN+Em1881f3Yg++A/GHDfVPzF65UNUlj+4CJ/nboXco1\nnTguIfrOVSR9YDvl4gHIerRg+hn9sXHKcS0Zv9hgIRmhjskASIfT7AbgKeCzS6be\nIbyKO/y+IR6LwOGwpguLhJXt/brPhfjk0VWZhokF4N312P+KsbfKULJM7K+6ixr4\nGQwsO8eyx+gQ1aBIcevBUdAQE+Ag/LmOBUn92we3A4IB3b1ZuOEw/yVFpwX9/GqW\ncbgIPYS0q6LHANHa12IMsO759NDjKIqGccFKbgH1qAKTYzGOzGPx4FDCgIo1diRg\n5r+WSxFsAdX1x5lqpdL5rs7k1Mc/0MdjGioBXhw+BwSjY0MEuXB9QnIjPalP7pJO\nWNARdbyO0zdKMxTbtMmd7FwOWoJcLyYAPI59WN6UFIW1CmIeKrpsk1KY4OIm6Xsj\n6UWjkFn76hyljlnZFTrwHJSlOMO89967m8w9INo3RKIqzum3in6NbNlT3TuB0VDx\neiS+8beJDPR6D0c8gmAoTI0wGu5IFy6DcHoEw7QzHSxrQ03MmqFADKw5pZ+KjqGa\nCYyWmREOnXLV6K45AYfK\n=V9Sg\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 0d524e835ffeae9dc2f7e2761e3c1b7391a75959\nparent 1b5770f8cad36d4376b3600b61604421f8e9f3e5\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1797233369 +0100\ncommitter GitHub <noreply@github.com> 1797233369 +0100\n\nCompile JavaScript FPUT and bounded C99 page literals (#108)\n\nComplete CL10.15 and CL11.15 with bounded value semantics, independently specified fixtures, and native/browser/toolchain acceptance. All eight applicable hosted workflows passed on the reviewed implementation tree.",
+      "verified_at": "2026-12-14T07:29:29Z"
+    }
+  },
+  "merge_tree_matches_qualified_tree": true
+}

@@ -14,8 +14,8 @@ default C99, compact C89, JavaScript and MCS-51 emitters without optional
 CrispLib providers. The [browser compiler](qualification/receipts/2026-12-14-browser-compiler/README.md)
 exposes C99, compact C89 and JavaScript.
 Each archive identifies its source snapshot. JavaScript `FPUT` and extended
-C99 page literals require the current source build; their execution and
-package evidence is recorded in the
+C99 page literals are available in the current source build and the tested
+compiler package retained with the
 [FPUT/page-literal qualification](qualification/2026-12-14-fput-page.md).
 The preceding [REVERSE/MIME qualification](qualification/2026-12-14-reverse-mime.md)
 retains its own tested compiler snapshot.

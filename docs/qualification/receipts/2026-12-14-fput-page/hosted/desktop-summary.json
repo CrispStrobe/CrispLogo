@@ -1,0 +1,66 @@
+{
+  "source_revision": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+  "rows": [
+    {
+      "target": "linux-arm64",
+      "native_generated_c_matches": 4,
+      "application_observations": 18,
+      "driver_cases": 7,
+      "abi_inspections": 9,
+      "source_revision": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+      "receipt_directory": "desktop-linux-arm64-receipts"
+    },
+    {
+      "target": "linux-x86_64",
+      "native_generated_c_matches": 0,
+      "application_observations": 9,
+      "driver_cases": 7,
+      "abi_inspections": 5,
+      "source_revision": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+      "receipt_directory": "desktop-linux-receipts"
+    },
+    {
+      "target": "macos-arm64",
+      "native_generated_c_matches": 4,
+      "application_observations": 18,
+      "driver_cases": 7,
+      "abi_inspections": 9,
+      "source_revision": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+      "receipt_directory": "desktop-macos-arm64-receipts"
+    },
+    {
+      "target": "macos-x86_64",
+      "native_generated_c_matches": 4,
+      "application_observations": 18,
+      "driver_cases": 7,
+      "abi_inspections": 9,
+      "source_revision": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+      "receipt_directory": "desktop-macos-x86_64-receipts"
+    },
+    {
+      "target": "windows-arm64",
+      "native_generated_c_matches": 4,
+      "application_observations": 18,
+      "driver_cases": 8,
+      "abi_inspections": 9,
+      "source_revision": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+      "receipt_directory": "desktop-windows-arm64-receipts"
+    },
+    {
+      "target": "windows-x64",
+      "native_generated_c_matches": 4,
+      "application_observations": 18,
+      "driver_cases": 8,
+      "abi_inspections": 9,
+      "source_revision": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+      "receipt_directory": "desktop-windows-x64-receipts"
+    }
+  ],
+  "totals": {
+    "native_generated_c_matches": 20,
+    "application_observations": 99,
+    "driver_cases": 44,
+    "abi_inspections": 50
+  },
+  "baseline": "Hello, Square, Parcel, positioned runtime error; new page fixtures qualified separately"
+}

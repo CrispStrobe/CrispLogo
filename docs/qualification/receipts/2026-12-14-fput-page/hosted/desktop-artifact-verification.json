@@ -1,0 +1,406 @@
+{
+  "artifacts": [
+    {
+      "artifact": {
+        "id": 16726545733,
+        "name": "desktop-generated-c99",
+        "size_in_bytes": 49075,
+        "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16726545733",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16726545733/zip",
+        "expired": false,
+        "created_at": "2026-12-14T07:12:33Z",
+        "expires_at": "2026-12-28T07:12:32Z",
+        "updated_at": "2026-12-14T07:12:33Z",
+        "digest": "sha256:cd154b3cb4c27b5c52632d0fb80c8fdb2ff8219953c6d342ce0a71912cb42cd3",
+        "workflow_run": {
+          "id": 49232911709,
+          "repository_id": 1482526593,
+          "head_repository_id": 1482526593,
+          "head_branch": "work/fput-page-literals",
+          "head_sha": "825976ea136d3371c03f7651c8453cb7b0bdcde3"
+        }
+      },
+      "zip_bytes": 49075,
+      "zip_sha256": "cd154b3cb4c27b5c52632d0fb80c8fdb2ff8219953c6d342ce0a71912cb42cd3",
+      "github_digest_verified": true,
+      "files": [
+        {
+          "path": "hello.c",
+          "bytes": 40579,
+          "sha256": "d7da73c7703ea8e409d643900a858726d49b422ae806e7dffceea62652d866b3"
+        },
+        {
+          "path": "manifest.json",
+          "bytes": 1042,
+          "sha256": "1c9d51863bc140f40941fb42b6465b4e8dcc9a30f293d676ad14992a66ddd7a2"
+        },
+        {
+          "path": "parcel.c",
+          "bytes": 53754,
+          "sha256": "2220c3bec5106358c999f69c1027dd5c9baa683aa25433fff922d42c4ec1beac"
+        },
+        {
+          "path": "runtime-error.c",
+          "bytes": 40712,
+          "sha256": "1cfcefc2a702dc4a513d21e838f023757bb605198b2b0a8d2053c9c8033b9bd8"
+        },
+        {
+          "path": "squares.c",
+          "bytes": 43314,
+          "sha256": "c8113fa680d1dcc6f2fe86d4dbc1ed293b059a389848816ced7cc780434aa6be"
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "id": 16726351616,
+        "name": "desktop-linux-arm64-receipts",
+        "size_in_bytes": 7169,
+        "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16726351616",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16726351616/zip",
+        "expired": false,
+        "created_at": "2026-12-14T07:13:57Z",
+        "expires_at": "2027-01-13T07:13:56Z",
+        "updated_at": "2026-12-14T07:13:57Z",
+        "digest": "sha256:a7bf5315c58cad6b771d17a01e8af4195c38e6685e7b47e625fd1c37baf54134",
+        "workflow_run": {
+          "id": 49232911709,
+          "repository_id": 1482526593,
+          "head_repository_id": 1482526593,
+          "head_branch": "work/fput-page-literals",
+          "head_sha": "825976ea136d3371c03f7651c8453cb7b0bdcde3"
+        }
+      },
+      "zip_bytes": 7169,
+      "zip_sha256": "a7bf5315c58cad6b771d17a01e8af4195c38e6685e7b47e625fd1c37baf54134",
+      "github_digest_verified": true,
+      "files": [
+        {
+          "path": "abi.json",
+          "bytes": 12912,
+          "sha256": "a64ee7918fcbd2bfa2c5ca62e7fcb5d07b48c41ef44c031443614fe719a8fc21"
+        },
+        {
+          "path": "native/report.json",
+          "bytes": 5558,
+          "sha256": "91d3304587f3c39b2139439f1c693d0078c42a0167e5403752704886582154df"
+        },
+        {
+          "path": "driver/report.json",
+          "bytes": 4132,
+          "sha256": "d77067742c6c0ab1a8533ea7ee4424ed5ef2239548cae33da5f39ea60b8cc244"
+        },
+        {
+          "path": "native/manifest.json",
+          "bytes": 1042,
+          "sha256": "c6d7c3107c6484aac15f64daa0640bfaaffd33f87aced3d73d47acd1ea04bad4"
+        },
+        {
+          "path": "source.txt",
+          "bytes": 41,
+          "sha256": "791080e69a559df6c42e0e71a66aa1c2e9adfdc61ee75c162d28eee9967da36c"
+        },
+        {
+          "path": "transferred/manifest.json",
+          "bytes": 1042,
+          "sha256": "1c9d51863bc140f40941fb42b6465b4e8dcc9a30f293d676ad14992a66ddd7a2"
+        },
+        {
+          "path": "transferred/report.json",
+          "bytes": 5558,
+          "sha256": "c40f197bf11673142fddc5d7f2f391b79002684bcec8933cf0a5f038e1a8af3c"
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "id": 16725928705,
+        "name": "desktop-linux-receipts",
+        "size_in_bytes": 4088,
+        "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16725928705",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16725928705/zip",
+        "expired": false,
+        "created_at": "2026-12-14T07:12:34Z",
+        "expires_at": "2026-12-28T07:12:33Z",
+        "updated_at": "2026-12-14T07:12:34Z",
+        "digest": "sha256:ff223978d2ea3fe2a35c761a2efd71dada7e781fff96fc642f2652481fa54759",
+        "workflow_run": {
+          "id": 49232911709,
+          "repository_id": 1482526593,
+          "head_repository_id": 1482526593,
+          "head_branch": "work/fput-page-literals",
+          "head_sha": "825976ea136d3371c03f7651c8453cb7b0bdcde3"
+        }
+      },
+      "zip_bytes": 4088,
+      "zip_sha256": "ff223978d2ea3fe2a35c761a2efd71dada7e781fff96fc642f2652481fa54759",
+      "github_digest_verified": true,
+      "files": [
+        {
+          "path": "abi.json",
+          "bytes": 7476,
+          "sha256": "c9090714c95d85fac5814c5dfc3efd294c569d862d38ddd920d46fd2105c1ec0"
+        },
+        {
+          "path": "applications/report.json",
+          "bytes": 5558,
+          "sha256": "6a2305c683c8dde46c2b44c835955050273b8e9b5961fb6c7b132399c344b8a9"
+        },
+        {
+          "path": "driver/report.json",
+          "bytes": 4131,
+          "sha256": "b066807636d830b56c23f7313903c5a7b4370a7ed82db0a4639bfa52e4f28203"
+        },
+        {
+          "path": "source.txt",
+          "bytes": 41,
+          "sha256": "791080e69a559df6c42e0e71a66aa1c2e9adfdc61ee75c162d28eee9967da36c"
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "id": 16725886849,
+        "name": "desktop-windows-arm64-receipts",
+        "size_in_bytes": 9630,
+        "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16725886849",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16725886849/zip",
+        "expired": false,
+        "created_at": "2026-12-14T07:14:18Z",
+        "expires_at": "2027-01-13T07:14:17Z",
+        "updated_at": "2026-12-14T07:14:18Z",
+        "digest": "sha256:6276093d9b2df645d0efc8c462a44399adba7b0d1a2cc808be5cd06b8c19f1be",
+        "workflow_run": {
+          "id": 49232911709,
+          "repository_id": 1482526593,
+          "head_repository_id": 1482526593,
+          "head_branch": "work/fput-page-literals",
+          "head_sha": "825976ea136d3371c03f7651c8453cb7b0bdcde3"
+        }
+      },
+      "zip_bytes": 9630,
+      "zip_sha256": "6276093d9b2df645d0efc8c462a44399adba7b0d1a2cc808be5cd06b8c19f1be",
+      "github_digest_verified": true,
+      "files": [
+        {
+          "path": "abi.json",
+          "bytes": 45754,
+          "sha256": "1d217b50d4c9121ee9ab231832223b385309d2235ef4a0490bc3a9626542e4a2"
+        },
+        {
+          "path": "driver/report.json",
+          "bytes": 4869,
+          "sha256": "dc5166adf3801bcb92596ce0745b7106331640ee394e4518c5cc8d59353c84d9"
+        },
+        {
+          "path": "native/manifest.json",
+          "bytes": 1067,
+          "sha256": "15e20f3a3cc04460b424442836bb8e8c1065aef60804aeb3f2c6b55a4d1dfc09"
+        },
+        {
+          "path": "native/report.json",
+          "bytes": 5861,
+          "sha256": "70b9e1ea841476fb3899a795d326c510c4929dd1fe3373052fb7d8500560e693"
+        },
+        {
+          "path": "source.txt",
+          "bytes": 41,
+          "sha256": "791080e69a559df6c42e0e71a66aa1c2e9adfdc61ee75c162d28eee9967da36c"
+        },
+        {
+          "path": "transferred/manifest.json",
+          "bytes": 1042,
+          "sha256": "1c9d51863bc140f40941fb42b6465b4e8dcc9a30f293d676ad14992a66ddd7a2"
+        },
+        {
+          "path": "transferred/report.json",
+          "bytes": 5861,
+          "sha256": "41909fa155fe50cfe786a0637181919d2265eefdb2687e308facf986d855f48f"
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "id": 16725738929,
+        "name": "desktop-windows-x64-receipts",
+        "size_in_bytes": 9686,
+        "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16725738929",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16725738929/zip",
+        "expired": false,
+        "created_at": "2026-12-14T07:13:33Z",
+        "expires_at": "2027-01-13T07:13:32Z",
+        "updated_at": "2026-12-14T07:13:33Z",
+        "digest": "sha256:fb5f23a7dfc956ba07329aa4333ee9a1577b8f36b78ea8286734ae5a52b8944c",
+        "workflow_run": {
+          "id": 49232911709,
+          "repository_id": 1482526593,
+          "head_repository_id": 1482526593,
+          "head_branch": "work/fput-page-literals",
+          "head_sha": "825976ea136d3371c03f7651c8453cb7b0bdcde3"
+        }
+      },
+      "zip_bytes": 9686,
+      "zip_sha256": "fb5f23a7dfc956ba07329aa4333ee9a1577b8f36b78ea8286734ae5a52b8944c",
+      "github_digest_verified": true,
+      "files": [
+        {
+          "path": "abi.json",
+          "bytes": 45875,
+          "sha256": "ed4ab237188c0a0d73f6a63d81803bde3090b1bee2be664cc93fa4aac69a9d20"
+        },
+        {
+          "path": "native/manifest.json",
+          "bytes": 1067,
+          "sha256": "7d87deb65f26059e3fce8c1821c3e54809a6155a19ceb0491c73214066ee568b"
+        },
+        {
+          "path": "native/report.json",
+          "bytes": 5859,
+          "sha256": "f153e09f22cec82f991ae072cb00ca95606a71d0ac1aad5812156c108a8f5e23"
+        },
+        {
+          "path": "driver/report.json",
+          "bytes": 4877,
+          "sha256": "2aff6dc2348a63c2547dd939630509f55100cc113c264c3643ba6ee1b6e5386b"
+        },
+        {
+          "path": "source.txt",
+          "bytes": 41,
+          "sha256": "791080e69a559df6c42e0e71a66aa1c2e9adfdc61ee75c162d28eee9967da36c"
+        },
+        {
+          "path": "transferred/manifest.json",
+          "bytes": 1042,
+          "sha256": "1c9d51863bc140f40941fb42b6465b4e8dcc9a30f293d676ad14992a66ddd7a2"
+        },
+        {
+          "path": "transferred/report.json",
+          "bytes": 5859,
+          "sha256": "6f183850c09f94232bde017221940f46c6cbaa47868239573380c77e17d2effb"
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "id": 16725198663,
+        "name": "desktop-macos-x86_64-receipts",
+        "size_in_bytes": 7276,
+        "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16725198663",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16725198663/zip",
+        "expired": false,
+        "created_at": "2026-12-14T07:15:10Z",
+        "expires_at": "2027-01-13T07:15:08Z",
+        "updated_at": "2026-12-14T07:15:10Z",
+        "digest": "sha256:1c8ae1e54cd36cbd8c219295b33a53bc47faf6c3414b501114e128cfc4a8f1e8",
+        "workflow_run": {
+          "id": 49232911709,
+          "repository_id": 1482526593,
+          "head_repository_id": 1482526593,
+          "head_branch": "work/fput-page-literals",
+          "head_sha": "825976ea136d3371c03f7651c8453cb7b0bdcde3"
+        }
+      },
+      "zip_bytes": 7276,
+      "zip_sha256": "1c8ae1e54cd36cbd8c219295b33a53bc47faf6c3414b501114e128cfc4a8f1e8",
+      "github_digest_verified": true,
+      "files": [
+        {
+          "path": "abi.json",
+          "bytes": 7229,
+          "sha256": "e86c6fe44ecf941b94836549ef8897001578c51a2fa8dfc528939fe7acf18ec6"
+        },
+        {
+          "path": "driver/report.json",
+          "bytes": 4122,
+          "sha256": "85a2925d3d11d6594c6db95c5360fbfe02da2552f7a338bba51a8efd7ae179c1"
+        },
+        {
+          "path": "native/manifest.json",
+          "bytes": 1042,
+          "sha256": "4929a0c7e3048e7f520775813f7181e2dff94fd413837d7684d762f0912613c4"
+        },
+        {
+          "path": "native/report.json",
+          "bytes": 5777,
+          "sha256": "bd72b69e37440f4db2493cb03cb2d57c29ac87284506d3715eee83da28655ee8"
+        },
+        {
+          "path": "source.txt",
+          "bytes": 41,
+          "sha256": "791080e69a559df6c42e0e71a66aa1c2e9adfdc61ee75c162d28eee9967da36c"
+        },
+        {
+          "path": "transferred/manifest.json",
+          "bytes": 1042,
+          "sha256": "1c9d51863bc140f40941fb42b6465b4e8dcc9a30f293d676ad14992a66ddd7a2"
+        },
+        {
+          "path": "transferred/report.json",
+          "bytes": 5777,
+          "sha256": "ddc907934b5e734dc1bfcebb729c7438ff713fbdbca916ac73f8756c32bcb0b1"
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "id": 16726886352,
+        "name": "desktop-macos-arm64-receipts",
+        "size_in_bytes": 7261,
+        "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16726886352",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16726886352/zip",
+        "expired": false,
+        "created_at": "2026-12-14T07:28:34Z",
+        "expires_at": "2027-01-13T07:28:32Z",
+        "updated_at": "2026-12-14T07:28:34Z",
+        "digest": "sha256:a0da7dd1a2748cb81eed793e4053f9866fba8e5c28ea7b536e80aa45baca3106",
+        "workflow_run": {
+          "id": 49232911709,
+          "repository_id": 1482526593,
+          "head_repository_id": 1482526593,
+          "head_branch": "work/fput-page-literals",
+          "head_sha": "825976ea136d3371c03f7651c8453cb7b0bdcde3"
+        }
+      },
+      "zip_bytes": 7261,
+      "zip_sha256": "a0da7dd1a2748cb81eed793e4053f9866fba8e5c28ea7b536e80aa45baca3106",
+      "github_digest_verified": true,
+      "files": [
+        {
+          "path": "abi.json",
+          "bytes": 7052,
+          "sha256": "d8c4b7dc86cf1f368bda33f3863429344fb4fc157a972bef40368e5be44ba1ed"
+        },
+        {
+          "path": "driver/report.json",
+          "bytes": 4121,
+          "sha256": "ffb47632c4841205d12440cac75df8183f38053fd157e09832163bd058336965"
+        },
+        {
+          "path": "native/manifest.json",
+          "bytes": 1042,
+          "sha256": "79a37e369f65523d2bd769ec3ad54c8ffb9dd95145648f34a4846bb02e5d6c9d"
+        },
+        {
+          "path": "native/report.json",
+          "bytes": 5777,
+          "sha256": "5a0f8db27c63ab6edf088f3d9f2f476c39506575d73b5a141237d28ca5cdb522"
+        },
+        {
+          "path": "source.txt",
+          "bytes": 41,
+          "sha256": "791080e69a559df6c42e0e71a66aa1c2e9adfdc61ee75c162d28eee9967da36c"
+        },
+        {
+          "path": "transferred/manifest.json",
+          "bytes": 1042,
+          "sha256": "1c9d51863bc140f40941fb42b6465b4e8dcc9a30f293d676ad14992a66ddd7a2"
+        },
+        {
+          "path": "transferred/report.json",
+          "bytes": 5777,
+          "sha256": "7df2062368bd6b8366d4dc9b5ea9dea791fbf7af6768e058bc8becf7c71b8a81"
+        }
+      ]
+    }
+  ]
+}

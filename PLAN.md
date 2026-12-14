@@ -5,9 +5,9 @@ current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
-This queue was reconciled on **14 December 2026** through the CL10.14/CL11.14
-REVERSE and MIME-helper slices. Their
-[qualification record](docs/qualification/2026-12-14-reverse-mime.md)
+This queue was reconciled on **14 December 2026** through the CL10.15/CL11.15
+FPUT and page-literal slices. Their
+[qualification record](docs/qualification/2026-12-14-fput-page.md)
 links the native, browser, package and hosted toolchain results. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
@@ -90,7 +90,7 @@ the word-reporter qualification also retains its separately tested archive.
 ## 3. Implement the next measured language slices
 
 JavaScript `WRAP`, palette commands, `INT`, `ABS`, `SETPOS`, `RANDOM`/`RERANDOM`, `SIN`,
-`REMAINDER`, `WHILE`, `BEFORE?`/`BEFOREP`, `FIRST` and `REVERSE`, and rich-C99 word
+`REMAINDER`, `WHILE`, `BEFORE?`/`BEFOREP`, `FIRST`, `REVERSE` and `FPUT`, and rich-C99 word
 `LAST`/`BUTLAST`/`MEMBER`, bounded direct `OUTPUT` self-calls and complete
 quoted ASCII bar literals are implemented
 with interpreter/C99 parity regressions. See
@@ -130,15 +130,28 @@ hosted workflows pass; the 31-case compiler-worker suites, three browser
 engines, 18 offline exports, 22-case CrispLLVM corpus, ACK and six-host
 desktop baseline have retained original evidence.
 
-- [ ] **[CL10.15 · JavaScript startup FPUT](docs/COMPILER-TARGETS.md#cl1015-javascript-startup-fput-reporter).**
-  Startup now reaches `FPUT` at 36:48. Preserve element/container semantics,
-  spelling, returned ownership, ordered effects and staged-input limits.
-  `BUTFIRST` and complete sorting remain separate measured slices.
-- [ ] **[CL11.15 · C99 page-literal storage](docs/COMPILER-TARGETS.md#cl1115-c99-archived-page-literal-storage).**
-  Full `pfs` now reaches its 151-byte HTML shell at 81:22. Measure the
-  required literal capacity and compiler memory before extending storage;
-  preserve binding/source limits and explicit target-profile boundaries.
-  `LPUT`, general escapes, page construction, HTTP and filesystems remain separate.
+The [FPUT/page-literal record](docs/qualification/2026-12-14-fput-page.md)
+covers **CL10.15/CL11.15** in
+merged [#108](https://github.com/CrispStrobe/CrispLogo/pull/108). FPUT preserves
+single-element insertion, nested values, spelling, returned ownership,
+input effects and existing limits. Rich C99 admits 240-byte quoted ASCII
+bar literals with only 4,100 additional fixed compiler bytes. The first
+unchanged page expression matches the interpreter. Native checks and an
+independent 35-case emission comparison pass. All eight hosted workflows
+passed before merge: both 36-case worker suites, three browser engines,
+19 offline exports, 24 CrispLLVM outcomes, ACK and all six desktop hosts.
+The record retains original evidence and the exact tested compiler package.
+
+- [ ] **[CL10.16 · JavaScript startup BUTFIRST](docs/COMPILER-TARGETS.md#cl1016-javascript-startup-butfirst-reporter).**
+  Startup now reaches `BUTFIRST` at 39:19. Preserve word/list tail semantics,
+  spelling, returned ownership, errors and staged-input limits. If the full
+  source becomes admitted, qualify its unchanged insertion/sorting helpers
+  against independent ordering and duplicate vectors.
+- [ ] **[CL11.16 · C99 page-list LPUT](docs/COMPILER-TARGETS.md#cl1116-c99-archived-page-list-lput).**
+  Full `pfs` now reaches `LPUT` at 82:11. Preserve one-element append,
+  returned list ownership, input order and resource limits; qualify the
+  unchanged `pfs.head` helper. Other page helpers, HTTP, filesystems and
+  general escape/Unicode support retain separate scope.
 
 The [current eleven-source matrix](docs/COMPILER-TARGETS.md#remaining-reviewed-source-coverage)
 admits **5/11 C99** and **4/11 JavaScript** programs. It records the other

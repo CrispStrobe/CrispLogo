@@ -1,0 +1,115 @@
+{
+  "os": "Darwin",
+  "machine": "x86_64",
+  "release": "24.6.0",
+  "runs": [
+    {
+      "case": "compile",
+      "argv": [
+        "relocated compiler \ud83d\udc22/logoc",
+        "Logo \u6559\u5ba4/my \u7a0b\u5f0f.lgo",
+        "-o",
+        "Logo \u6559\u5ba4/\u751f\u6210 \ud83d\udc22.c"
+      ],
+      "source_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "eadd9ee36bd676d1d5fe7460ed39837a94cb8f51a4d2d38f7631b7efeef8773b"
+    },
+    {
+      "case": "positioned-error",
+      "argv": [
+        "relocated compiler \ud83d\udc22/logoc",
+        "Logo \u6559\u5ba4/broken \ud83d\udc22.lgo",
+        "-o",
+        "Logo \u6559\u5ba4/\u751f\u6210 \ud83d\udc22.c"
+      ],
+      "source_sha256": "33648ee23b4a4bfeb12bb254218e8be40d0b9897cbcf4a23b32a1a0bad159980",
+      "status": 1,
+      "stderr": "Logo \u6559\u5ba4/broken \ud83d\udc22.lgo:2:3: unsupported or unknown procedure (run)\n",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "eadd9ee36bd676d1d5fe7460ed39837a94cb8f51a4d2d38f7631b7efeef8773b"
+    },
+    {
+      "case": "same-file",
+      "argv": [
+        "relocated compiler \ud83d\udc22/logoc",
+        "Logo \u6559\u5ba4/my \u7a0b\u5f0f.lgo",
+        "-o",
+        "Logo \u6559\u5ba4/my \u7a0b\u5f0f.lgo"
+      ],
+      "source_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954",
+      "status": 1,
+      "stderr": "Logo \u6559\u5ba4/my \u7a0b\u5f0f.lgo: output names the input file\n",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954"
+    },
+    {
+      "case": "hard-link",
+      "argv": [
+        "relocated compiler \ud83d\udc22/logoc",
+        "Logo \u6559\u5ba4/my \u7a0b\u5f0f.lgo",
+        "-o",
+        "Logo \u6559\u5ba4/hard link"
+      ],
+      "source_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954",
+      "status": 1,
+      "stderr": "Logo \u6559\u5ba4/hard link: output names the input file\n",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954"
+    },
+    {
+      "case": "symbolic-link",
+      "argv": [
+        "relocated compiler \ud83d\udc22/logoc",
+        "Logo \u6559\u5ba4/my \u7a0b\u5f0f.lgo",
+        "-o",
+        "Logo \u6559\u5ba4/symbolic link"
+      ],
+      "source_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954",
+      "status": 1,
+      "stderr": "Logo \u6559\u5ba4/symbolic link: output names the input file\n",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "852d7d1662aadcaf8aaaf2249ea6e3f613a4c7fc04c063ccd0961cb114f71954"
+    },
+    {
+      "case": "failed-write",
+      "argv": [
+        "relocated compiler \ud83d\udc22/logoc",
+        "Logo \u6559\u5ba4/my \u7a0b\u5f0f.lgo",
+        "-o",
+        "Logo \u6559\u5ba4/\u751f\u6210 \ud83d\udc22.c"
+      ],
+      "source_sha256": "48daabcc13b11de63053c20eac4c51b0d5631a2d515d0cf7cf6fcdadf98f7f5a",
+      "file_size_limit_bytes": 1024,
+      "status": 1,
+      "stderr": "Logo \u6559\u5ba4/\u751f\u6210 \ud83d\udc22.c: unable to write generated program\n",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "eadd9ee36bd676d1d5fe7460ed39837a94cb8f51a4d2d38f7631b7efeef8773b"
+    },
+    {
+      "case": "successful-replacement",
+      "argv": [
+        "relocated compiler \ud83d\udc22/logoc",
+        "Logo \u6559\u5ba4/my \u7a0b\u5f0f.lgo",
+        "-o",
+        "Logo \u6559\u5ba4/\u751f\u6210 \ud83d\udc22.c"
+      ],
+      "source_sha256": "48daabcc13b11de63053c20eac4c51b0d5631a2d515d0cf7cf6fcdadf98f7f5a",
+      "status": 0,
+      "stderr": "",
+      "stdout": "",
+      "temporary_files": [],
+      "destination_sha256": "e3f1d495ea8fa3736fae980d336da328b5bf23caacdaea242af5d763f9340e6b"
+    }
+  ],
+  "passed": true,
+  "compiler_sha256": "a45a6b6cbf22fb7fde5b177c3bc519d9d7d456e09bf13b197d2b862775ca4576"
+}

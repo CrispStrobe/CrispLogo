@@ -1,0 +1,63 @@
+{
+  "basis": "Verification of retained original reports and fixture bytes; no new execution claims.",
+  "implementation_head": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+  "implementation_tree": "0d524e835ffeae9dc2f7e2761e3c1b7391a75959",
+  "browser_engines": [
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "compiler_file_comparisons": 32,
+      "literal_diagnostics": 4,
+      "fput_exact_transcript": true,
+      "fput_transcript_lines": 41,
+      "fput_same_module_replays": 2,
+      "compiled_wasm_modules": 30
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "compiler_file_comparisons": 32,
+      "literal_diagnostics": 4,
+      "fput_exact_transcript": true,
+      "fput_transcript_lines": 41,
+      "fput_same_module_replays": 2,
+      "compiled_wasm_modules": 30
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "compiler_file_comparisons": 32,
+      "literal_diagnostics": 4,
+      "fput_exact_transcript": true,
+      "fput_transcript_lines": 41,
+      "fput_same_module_replays": 2,
+      "compiled_wasm_modules": 30
+    }
+  ],
+  "crispllvm": {
+    "package": "0.6.1",
+    "adapter": "0.8.0",
+    "passed": 24,
+    "total": 24,
+    "source_revision": "9d2343a43dd1ab3cdb12c9fab3017e2bdd55f668",
+    "page_fixtures": [
+      {
+        "name": "pfs-page",
+        "source_sha256": "1c76bf8fe5fa5b0868c4791d522591bbb33fd4ed122b597e1a7055fdf8e737cf",
+        "expected_stdout_sha256": "9d0354cbc6451549930724cb0e7b353af7c1a5d9e5671450a77852d20b35829e",
+        "native_and_wasm_match_expected": true
+      },
+      {
+        "name": "page-literal-boundary",
+        "source_sha256": "c7e2902069cd39e0a381db70b09b7aebf3cbec15bf151eb4bf6783a2e52c2b62",
+        "expected_stdout_sha256": "16cf95e19c338bc6331e23bed9502608e878497e19fd601e7fade5b1b80fcfc7",
+        "native_and_wasm_match_expected": true
+      }
+    ]
+  },
+  "ack": {
+    "revision": "9314c7160650612a94a2ef047fa7de18faf96174",
+    "em44_and_i386_fixtures": 2,
+    "em22_cases": 6
+  }
+}

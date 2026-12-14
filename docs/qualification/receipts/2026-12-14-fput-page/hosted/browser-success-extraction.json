@@ -1,0 +1,424 @@
+{
+  "kind": "extraction and verification of existing hosted browser evidence; no test reruns",
+  "head_sha": "825976ea136d3371c03f7651c8453cb7b0bdcde3",
+  "workflow_run_id": 49232911747,
+  "workflow_run_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49232911747",
+  "job_id": 151460840659,
+  "job_url": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49232911747/job/151460840659",
+  "source_log": {
+    "original_basename": "browser-success-151460840659.log",
+    "bytes": 411291,
+    "sha256": "ab03f005f8eaa9a925de31b8b3b4113924cb47701443f2ca9e97f6f73eb5fd65",
+    "lines": 3672,
+    "preserved_as": "browser-success.log.gz",
+    "gzip_bytes": 71213,
+    "gzip_sha256": "64d19c06995eaa72a4d7f127a19f436046599202f61c815673629b9019896d1f",
+    "gzip_parameters": {
+      "mtime": 0,
+      "filename": "",
+      "compresslevel": 9
+    },
+    "decompression_matches_original": true,
+    "two_encodings_byte_identical": true
+  },
+  "extraction_method": "Line ranges refer to the unmodified UTF-8 job log. Only the leading GitHub timestamp and following space are removed to extract JSON; the original timestamped bytes are retained losslessly in the gzip.",
+  "compiler_worker_runs": [
+    {
+      "route": "source-built compiler",
+      "execution_lines": {
+        "first": 2800,
+        "last": 2849,
+        "numbering": "1-based inclusive",
+        "timestamped_bytes": 5514,
+        "timestamped_sha256": "d499fc02dbacb27ff67786415982d84e1cb812555eae271ee5bac2dc741dac25"
+      },
+      "summary_lines": {
+        "first": 2842,
+        "last": 2849,
+        "numbering": "1-based inclusive",
+        "timestamped_bytes": 350,
+        "timestamped_sha256": "3005a195caaf1705aac39ca5fb422c23be932a7e53e2c7d50ea0427da28ab979"
+      },
+      "counts": {
+        "tests": 36,
+        "suites": 0,
+        "pass": 36,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 4576.413665
+      }
+    },
+    {
+      "route": "extracted and relocated compiler",
+      "execution_lines": {
+        "first": 2863,
+        "last": 2912,
+        "numbering": "1-based inclusive",
+        "timestamped_bytes": 5511,
+        "timestamped_sha256": "4f3363a4bc98d3f32f88dbed2ae784f02dffbdf3a2a832525dab45ada6c996b6"
+      },
+      "summary_lines": {
+        "first": 2905,
+        "last": 2912,
+        "numbering": "1-based inclusive",
+        "timestamped_bytes": 350,
+        "timestamped_sha256": "c855610454266f972155a4df196e1869d8ad32ec4bcd37538c104c211771711c"
+      },
+      "counts": {
+        "tests": 36,
+        "suites": 0,
+        "pass": 36,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 4626.464236
+      }
+    }
+  ],
+  "browser_runtime_api_and_worker_suite": {
+    "counts": {
+      "tests": 68,
+      "suites": 0,
+      "pass": 68,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 1215.772316
+    },
+    "summary_lines": {
+      "first": 824,
+      "last": 831,
+      "numbering": "1-based inclusive",
+      "timestamped_bytes": 350,
+      "timestamped_sha256": "fe775c57371cfceb07d37e829f9773a64d6f97f28dc2119f8138fbe100a2b55b"
+    }
+  },
+  "package_suites": [
+    {
+      "route": "browser interpreter package",
+      "execution_lines": {
+        "first": 841,
+        "last": 864,
+        "numbering": "1-based inclusive",
+        "timestamped_bytes": 3751,
+        "timestamped_sha256": "1dea9dda44580749ea0340ec288d94cceb9eba70dcee40298148759a95efe8f4"
+      },
+      "counts": {
+        "tests": 19,
+        "pass": 19,
+        "fail": 0
+      },
+      "duration_seconds": 5.39
+    },
+    {
+      "route": "browser compiler package",
+      "execution_lines": {
+        "first": 2852,
+        "last": 2862,
+        "numbering": "1-based inclusive",
+        "timestamped_bytes": 1131,
+        "timestamped_sha256": "50acc8cdbb07e17c9de7e465afbfad2e95135565cf554df7c0c1d42ffc599897"
+      },
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0
+      },
+      "duration_seconds": 0.039
+    }
+  ],
+  "offline_export": {
+    "source_lines": {
+      "first": 2946,
+      "last": 3071,
+      "numbering": "1-based inclusive",
+      "timestamped_bytes": 9406,
+      "timestamped_sha256": "7b2accd82306d6b04958c090389b06bc0e094c2cf7dde601a9c4cd983e94b440"
+    },
+    "json_bytes_without_timestamps": 5752,
+    "json_sha256_without_timestamps": "0fec40b9cdbf787f09e59782246cdbba05377c4a9b719196509b7194d3bbb99a",
+    "exact_json_without_timestamps": "{\n  \"browser\": \"151.0.7922.34\",\n  \"exports\": {\n    \"original\": {\n      \"sha256\": \"27fdba42e5436d38fef5b624b5191e91adf35a80e6f56b0d74ee6542f3863382\",\n      \"stdin\": \"\",\n      \"stdout\": \"42\\n\"\n    },\n    \"literal\": {\n      \"sha256\": \"de21dd4a3e48d7f04218d65e57c248364698d8520b9fd0a56380d448ebaf1559\",\n      \"stdin\": \"\",\n      \"stdout\": \"48\\n\"\n    },\n    \"computed-lists\": {\n      \"sha256\": \"6449aed3e3cc032894403f7ee2393f820f4748be0901accb5e21059cb3f75eff\",\n      \"stdin\": \"\",\n      \"stdout\": \"Parcel 2 007 [blue gold]\\n007\\n2\\ntrue\\n[] [a [b]] [c d]\\na [b] c d\\n0\\n0\\n1\\n0\\none two three\\none two three\\n3 12 -1.25\\n\"\n    },\n    \"startup-int\": {\n      \"sha256\": \"d279e0c569178f0ba39f026276db3a0bfddac93142e8763b73aaf9bf79724890\",\n      \"stdin\": \"\",\n      \"stdout\": \"3\\n3\\n-3\\n0\\n0\\n7\\n2\\ntrue\\ntrue\\n0\\n0\\n3.75\\n-2.25\\n1\\ninf\\n-inf\\nnan\\n\"\n    },\n    \"startup-abs\": {\n      \"sha256\": \"5eb31f4e992d6ed3c176e209d430b777ea8ceb2ce5075485538544b9b7072663\",\n      \"stdin\": \"\",\n      \"stdout\": \"3\\n3.75\\n3.75\\n0.5\\n7.5\\ntrue\\ntrue\\n0\\n3.75\\n-2.25\\n6\\ninf\\ninf\\nnan\\n\"\n    },\n    \"startup-sin\": {\n      \"sha256\": \"ef4430288b54ef8590d5e45c692f8b1581b85a713cfff9a995dd3d86425d3763\",\n      \"stdin\": \"\",\n      \"stdout\": \"24\\n0\\n1\\n-1\\n0.5\\n0\\ntrue\\ntrue\\n30\\n-90\\n-0.5\\nnan\\nnan\\nnan\\n\"\n    },\n    \"startup-remainder\": {\n      \"sha256\": \"323a506dac571c1eb1d28a57dbf551a00fab75862d5a8fe1c09f65e07988ab4c\",\n      \"stdin\": \"\",\n      \"stdout\": \"true\\nfalse\\n-2\\n2\\n0\\n2\\n0\\n9\\n1\\n0\\n-17.75\\n-5.25\\n-2\\n\"\n    },\n    \"startup-while\": {\n      \"sha256\": \"ce5f66b4a3d5669dd0c345775be5e56e25c2fb6b3574665d811d1f90123448d3\",\n      \"stdin\": \"\",\n      \"stdout\": \"skip\\nword.true\\ncheck 3\\n3\\ncheck 2\\n2\\ncheck 1\\n1\\ncheck 0\\n0\\n99\\n4\\nouter 1\\ninner 1\\nrepeat 1\\nrepeat 2\\nafter 1\\nouter 1\\ninner 1\\nrepeat 1\\nrepeat 2\\nafter 1\\ncaller 1\\nouter 2\\ninner 2\\nrepeat 1\\nrepeat 2\\nafter 2\\nouter 2\\ninner 2\\nrepeat 1\\nrepeat 2\\nafter 2\\ncaller 2\\noutside -1\\nstop 1\\nstop 2\\n3\\n3\\n\"\n    },\n    \"startup-before\": {\n      \"sha256\": \"536a39d443dda721d6acf7643c977735117a60cb3f4b9ff41d3b6518cfcf9a6f\",\n      \"stdin\": \"\",\n      \"stdout\": \"false\\nfalse\\ntrue\\nfalse\\ntrue\\nfalse\\ntrue\\nfalse\\ntrue\\nfalse\\ntrue\\nfalse\\ntrue\\ntrue\\nfalse\\ntrue\\ntrue\\nfalse\\nfalse\\ntrue\\nfalse\\nfalse\\nfalse\\nfalse\\ntrue\\nfalse\\nleft\\nright\\ntrue\\nreplace\\ntrue\\n9\\ntrue\\n\"\n    },\n    \"startup-first\": {\n      \"sha256\": \"be4b46556e46843c8927f3ac4bb3c2e101cd5a999b51ea94dc04530050bddcda\",\n      \"stdin\": \"\",\n      \"stdout\": \"A\\n0\\n7\\n-\\n0\\n0\\n1\\ni\\n-\\nn\\n007\\n007 [Blue]\\ntrue\\n0\\n007\\n0\\n0.333333\\n007\\nkept [Blue [gold]]\\nfalse\\nfalse\\ntrue\\n2\\nvisited\\none\\n1\\nreplace\\n007 [Blue gold]\\nchanged\\n007 [Blue [gold]]\\n007\\n9\\n0\\ntrue\\n\"\n    },\n    \"startup-reverse\": {\n      \"sha256\": \"6e2b38ec99b3c4a0495e006077acfca8e2f72fefbc009f8a5b21f779744851bc\",\n      \"stdin\": \"\",\n      \"stdout\": \"tebahplA\\n700\\n7\\n321-\\n0\\n52.0\\n6e1\\nfni\\nfni-\\nnan\\ntrue\\n0\\n\\ntrue\\n0\\n\\ntwo 007\\ntail [007 [Blue]]\\ntrue\\nhead [007 [Blue]] []\\nignored 0.333333\\ntail two 007\\ntail [kept [Blue [gold]]]\\nfalse\\nfalse\\n9\\ntrue\\n2\\nvisited\\n[two] one\\n1\\nreplace\\n[later] [007 [Blue gold]]\\nchanged\\ntail [007 [Blue [gold]]]\\n[007 [Blue [gold]]] tail\\n007\\n9\\n700\\ntail [007 [Blue [gold]]]\\n\"\n    },\n    \"startup-fput\": {\n      \"sha256\": \"848e3d1b09132985b4ca38f3fc1c7bb8e1ebf1df66a3734e87cf80cac90fd52b\",\n      \"stdin\": \"\",\n      \"stdout\": \"head\\nhead tail end\\n007 tail\\n7 tail\\n0 tail\\n0.333333\\n1e6\\ninf\\n-inf\\nnan\\n[]\\n[a b] tail\\n[[a] []] [b] tail\\n[007 [Blue]] tail [gold]\\n[a b]\\ntrue\\ntrue\\n1\\n0\\n1\\n\\ntrue\\n9\\nfalse\\ntrue\\ntrue\\n2\\nleft\\nright\\n[one [two]] three\\n2\\nreplace\\n[007 [Blue gold]] later\\nchanged\\nnew a b\\na b\\n[007 [Blue [gold]]] tail\\n[[007 [Blue [gold]]] tail] end\\n007\\n9\\n[007 [Blue [gold]]] tail\\n\"\n    },\n    \"stars-random\": {\n      \"sha256\": \"9bdd887c7a616b619330ad65eb56e070dcaefc9480c6ae5b9b545147986777c8\",\n      \"stdin\": \"\",\n      \"stdout\": \"-234 89\\n-165 -45\\n422\\n73\\n854\\n488\\n306\\n736\\n809\\n790\\n\"\n    },\n    \"wrap-viewport\": {\n      \"sha256\": \"65ee81b25f0ecdfdccddfb15d1ef417c260fce816719347d730ec6ba1ff13030\",\n      \"stdin\": \"\",\n      \"stdout\": \"\",\n      \"drawing\": {\n        \"strokes\": 5,\n        \"wraps\": 3,\n        \"last\": [\n          \"pose\",\n          60,\n          -52,\n          45\n        ]\n      }\n    },\n    \"stars\": {\n      \"sha256\": \"a8ee8eaa87dc7663d9a63d0d116385b3270d56c7c89bc0b1366f02288e9eef88\",\n      \"stdin\": \"\",\n      \"stdout\": \"\",\n      \"drawing\": {\n        \"strokes\": 250,\n        \"wraps\": 1,\n        \"last\": [\n          \"wrap\",\n          36,\n          -35,\n          36000\n        ]\n      }\n    },\n    \"parcel\": {\n      \"sha256\": \"184c5f4d8f8ce221ca8f258e26f461711564a6197ca8faa48e4f2be0d2e1cf9f\",\n      \"stdin\": \"bLuE\\ngold\\ngold\\nBLUE\\n\",\n      \"stdout\": \"Four parcels weigh 2 3 4 5. Balance the two shelves.\\nParcel weight 2 Choose blue or gold.\\nBlue 2 Gold 0\\nParcel weight 3 Choose blue or gold.\\nBlue 2 Gold 3\\nParcel weight 4 Choose blue or gold.\\nBlue 2 Gold 7\\nParcel weight 5 Choose blue or gold.\\nBlue 7 Gold 7\\nBalanced delivery!\\n\"\n    },\n    \"procedure\": {\n      \"sha256\": \"fccd2a34a252a954bbfcca807e2d2b44e26a4adbf3edb3e21a34ee858e89e74e\",\n      \"stdin\": \"\",\n      \"stdout\": \"26\\n\"\n    },\n    \"ceildiv\": {\n      \"sha256\": \"03f3c226e976f21e59c4294afac22c99c735c3ea9c4d9cfb115edbecd85e0144\",\n      \"stdin\": \"\",\n      \"stdout\": \"256\\n16\\n\"\n    },\n    \"bcd_decode\": {\n      \"sha256\": \"d44356f46fba3c6be9473f3af6e368dcdb8786733f9a47f3cbc4f069f0e540ed\",\n      \"stdin\": \"\",\n      \"stdout\": \"1439\\n\"\n    }\n  },\n  \"diagnostic\": \"lesson.lgo:2:3: unsupported or unknown procedure (unknown.operation)\",\n  \"retainedAfterFailedEdit\": true,\n  \"compilerWasmRequests\": 20,\n  \"offlineLoadsPerExport\": 2,\n  \"offlineNetworkRequests\": 0,\n  \"rejectedConnectivityProbes\": 19\n}\n",
+    "report": {
+      "browser": "151.0.7922.34",
+      "exports": {
+        "original": {
+          "sha256": "27fdba42e5436d38fef5b624b5191e91adf35a80e6f56b0d74ee6542f3863382",
+          "stdin": "",
+          "stdout": "42\n"
+        },
+        "literal": {
+          "sha256": "de21dd4a3e48d7f04218d65e57c248364698d8520b9fd0a56380d448ebaf1559",
+          "stdin": "",
+          "stdout": "48\n"
+        },
+        "computed-lists": {
+          "sha256": "6449aed3e3cc032894403f7ee2393f820f4748be0901accb5e21059cb3f75eff",
+          "stdin": "",
+          "stdout": "Parcel 2 007 [blue gold]\n007\n2\ntrue\n[] [a [b]] [c d]\na [b] c d\n0\n0\n1\n0\none two three\none two three\n3 12 -1.25\n"
+        },
+        "startup-int": {
+          "sha256": "d279e0c569178f0ba39f026276db3a0bfddac93142e8763b73aaf9bf79724890",
+          "stdin": "",
+          "stdout": "3\n3\n-3\n0\n0\n7\n2\ntrue\ntrue\n0\n0\n3.75\n-2.25\n1\ninf\n-inf\nnan\n"
+        },
+        "startup-abs": {
+          "sha256": "5eb31f4e992d6ed3c176e209d430b777ea8ceb2ce5075485538544b9b7072663",
+          "stdin": "",
+          "stdout": "3\n3.75\n3.75\n0.5\n7.5\ntrue\ntrue\n0\n3.75\n-2.25\n6\ninf\ninf\nnan\n"
+        },
+        "startup-sin": {
+          "sha256": "ef4430288b54ef8590d5e45c692f8b1581b85a713cfff9a995dd3d86425d3763",
+          "stdin": "",
+          "stdout": "24\n0\n1\n-1\n0.5\n0\ntrue\ntrue\n30\n-90\n-0.5\nnan\nnan\nnan\n"
+        },
+        "startup-remainder": {
+          "sha256": "323a506dac571c1eb1d28a57dbf551a00fab75862d5a8fe1c09f65e07988ab4c",
+          "stdin": "",
+          "stdout": "true\nfalse\n-2\n2\n0\n2\n0\n9\n1\n0\n-17.75\n-5.25\n-2\n"
+        },
+        "startup-while": {
+          "sha256": "ce5f66b4a3d5669dd0c345775be5e56e25c2fb6b3574665d811d1f90123448d3",
+          "stdin": "",
+          "stdout": "skip\nword.true\ncheck 3\n3\ncheck 2\n2\ncheck 1\n1\ncheck 0\n0\n99\n4\nouter 1\ninner 1\nrepeat 1\nrepeat 2\nafter 1\nouter 1\ninner 1\nrepeat 1\nrepeat 2\nafter 1\ncaller 1\nouter 2\ninner 2\nrepeat 1\nrepeat 2\nafter 2\nouter 2\ninner 2\nrepeat 1\nrepeat 2\nafter 2\ncaller 2\noutside -1\nstop 1\nstop 2\n3\n3\n"
+        },
+        "startup-before": {
+          "sha256": "536a39d443dda721d6acf7643c977735117a60cb3f4b9ff41d3b6518cfcf9a6f",
+          "stdin": "",
+          "stdout": "false\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\ntrue\nfalse\ntrue\ntrue\nfalse\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\nleft\nright\ntrue\nreplace\ntrue\n9\ntrue\n"
+        },
+        "startup-first": {
+          "sha256": "be4b46556e46843c8927f3ac4bb3c2e101cd5a999b51ea94dc04530050bddcda",
+          "stdin": "",
+          "stdout": "A\n0\n7\n-\n0\n0\n1\ni\n-\nn\n007\n007 [Blue]\ntrue\n0\n007\n0\n0.333333\n007\nkept [Blue [gold]]\nfalse\nfalse\ntrue\n2\nvisited\none\n1\nreplace\n007 [Blue gold]\nchanged\n007 [Blue [gold]]\n007\n9\n0\ntrue\n"
+        },
+        "startup-reverse": {
+          "sha256": "6e2b38ec99b3c4a0495e006077acfca8e2f72fefbc009f8a5b21f779744851bc",
+          "stdin": "",
+          "stdout": "tebahplA\n700\n7\n321-\n0\n52.0\n6e1\nfni\nfni-\nnan\ntrue\n0\n\ntrue\n0\n\ntwo 007\ntail [007 [Blue]]\ntrue\nhead [007 [Blue]] []\nignored 0.333333\ntail two 007\ntail [kept [Blue [gold]]]\nfalse\nfalse\n9\ntrue\n2\nvisited\n[two] one\n1\nreplace\n[later] [007 [Blue gold]]\nchanged\ntail [007 [Blue [gold]]]\n[007 [Blue [gold]]] tail\n007\n9\n700\ntail [007 [Blue [gold]]]\n"
+        },
+        "startup-fput": {
+          "sha256": "848e3d1b09132985b4ca38f3fc1c7bb8e1ebf1df66a3734e87cf80cac90fd52b",
+          "stdin": "",
+          "stdout": "head\nhead tail end\n007 tail\n7 tail\n0 tail\n0.333333\n1e6\ninf\n-inf\nnan\n[]\n[a b] tail\n[[a] []] [b] tail\n[007 [Blue]] tail [gold]\n[a b]\ntrue\ntrue\n1\n0\n1\n\ntrue\n9\nfalse\ntrue\ntrue\n2\nleft\nright\n[one [two]] three\n2\nreplace\n[007 [Blue gold]] later\nchanged\nnew a b\na b\n[007 [Blue [gold]]] tail\n[[007 [Blue [gold]]] tail] end\n007\n9\n[007 [Blue [gold]]] tail\n"
+        },
+        "stars-random": {
+          "sha256": "9bdd887c7a616b619330ad65eb56e070dcaefc9480c6ae5b9b545147986777c8",
+          "stdin": "",
+          "stdout": "-234 89\n-165 -45\n422\n73\n854\n488\n306\n736\n809\n790\n"
+        },
+        "wrap-viewport": {
+          "sha256": "65ee81b25f0ecdfdccddfb15d1ef417c260fce816719347d730ec6ba1ff13030",
+          "stdin": "",
+          "stdout": "",
+          "drawing": {
+            "strokes": 5,
+            "wraps": 3,
+            "last": [
+              "pose",
+              60,
+              -52,
+              45
+            ]
+          }
+        },
+        "stars": {
+          "sha256": "a8ee8eaa87dc7663d9a63d0d116385b3270d56c7c89bc0b1366f02288e9eef88",
+          "stdin": "",
+          "stdout": "",
+          "drawing": {
+            "strokes": 250,
+            "wraps": 1,
+            "last": [
+              "wrap",
+              36,
+              -35,
+              36000
+            ]
+          }
+        },
+        "parcel": {
+          "sha256": "184c5f4d8f8ce221ca8f258e26f461711564a6197ca8faa48e4f2be0d2e1cf9f",
+          "stdin": "bLuE\ngold\ngold\nBLUE\n",
+          "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n"
+        },
+        "procedure": {
+          "sha256": "fccd2a34a252a954bbfcca807e2d2b44e26a4adbf3edb3e21a34ee858e89e74e",
+          "stdin": "",
+          "stdout": "26\n"
+        },
+        "ceildiv": {
+          "sha256": "03f3c226e976f21e59c4294afac22c99c735c3ea9c4d9cfb115edbecd85e0144",
+          "stdin": "",
+          "stdout": "256\n16\n"
+        },
+        "bcd_decode": {
+          "sha256": "d44356f46fba3c6be9473f3af6e368dcdb8786733f9a47f3cbc4f069f0e540ed",
+          "stdin": "",
+          "stdout": "1439\n"
+        }
+      },
+      "diagnostic": "lesson.lgo:2:3: unsupported or unknown procedure (unknown.operation)",
+      "retainedAfterFailedEdit": true,
+      "compilerWasmRequests": 20,
+      "offlineLoadsPerExport": 2,
+      "offlineNetworkRequests": 0,
+      "rejectedConnectivityProbes": 19
+    },
+    "verified_summary": {
+      "exports": 19,
+      "offline_loads_per_export": 2,
+      "total_offline_loads": 38,
+      "offline_network_requests": 0,
+      "rejected_connectivity_probes": 19,
+      "retained_after_failed_edit": true,
+      "fput_stdout_matches_41_line_fixture": true
+    }
+  },
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "compiler_emission_hash_count": 32,
+      "native_diagnostic_comparisons": 4,
+      "compiled_wasm_application_count": 30,
+      "javascript_module_hash_count": 56,
+      "fput_fixture_stdout_lines": 41,
+      "same_module_fput_replays": 2,
+      "fput_byte_worker_and_two_direct_replays_match": true,
+      "compiled_wasm_summary_lines": {
+        "first": 3364,
+        "last": 3364,
+        "numbering": "1-based inclusive",
+        "timestamped_bytes": 148,
+        "timestamped_sha256": "4280b62dff0363c7a121441da59a5c50846b0edca0b1235a4b4cafc350c9eaa7"
+      },
+      "javascript_report_lines": {
+        "first": 3365,
+        "last": 3365,
+        "numbering": "1-based inclusive",
+        "timestamped_bytes": 20673,
+        "timestamped_sha256": "c91f0ec21dfb9d9528cc16c9a4fb8d33049dd9e65b7aa1054d11eedeb2695262"
+      },
+      "saved_reports_verified_against_artifact_inventory": [
+        {
+          "kind": "compiler",
+          "path": "browser/dist/browser-evidence/compiler-chromium.json",
+          "bytes": 3657,
+          "sha256": "32bc0c1d6eb5074ca98d18473285198731169a3aa5dade3c4a2c02b127a544f8"
+        },
+        {
+          "kind": "javascript",
+          "path": "browser/dist/browser-evidence/javascript-chromium.json",
+          "bytes": 29767,
+          "sha256": "175c85724f74f4c0bcf40387f50b355d92a54bcb9407d4f7c7abce43ddd938f4"
+        },
+        {
+          "kind": "compiled",
+          "path": "browser/dist/browser-evidence/compiled-chromium.json",
+          "bytes": 10679,
+          "sha256": "d193ffb35923bb5e0ad4b0a5d4e291faaff17bcdc187d3c5e2dafe4b7039a7cb"
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "compiler_emission_hash_count": 32,
+      "native_diagnostic_comparisons": 4,
+      "compiled_wasm_application_count": 30,
+      "javascript_module_hash_count": 56,
+      "fput_fixture_stdout_lines": 41,
+      "same_module_fput_replays": 2,
+      "fput_byte_worker_and_two_direct_replays_match": true,
+      "compiled_wasm_summary_lines": {
+        "first": 3366,
+        "last": 3366,
+        "numbering": "1-based inclusive",
+        "timestamped_bytes": 139,
+        "timestamped_sha256": "550ebe323a673d5d87fb30f0592f9647938e9b7e54f8ffaa4f7967d86d8c0dca"
+      },
+      "javascript_report_lines": {
+        "first": 3367,
+        "last": 3367,
+        "numbering": "1-based inclusive",
+        "timestamped_bytes": 20664,
+        "timestamped_sha256": "506255f7505cb79377c87bc7a8ba22533e2a547ef620d25b7be701e48207f86d"
+      },
+      "saved_reports_verified_against_artifact_inventory": [
+        {
+          "kind": "compiler",
+          "path": "browser/dist/browser-evidence/compiler-firefox.json",
+          "bytes": 3648,
+          "sha256": "57b8b903222cd00c06606bf017e9f7ee073b71f82e28b87c6aa0907f70d2fb0d"
+        },
+        {
+          "kind": "javascript",
+          "path": "browser/dist/browser-evidence/javascript-firefox.json",
+          "bytes": 29758,
+          "sha256": "93a6e632a48156423a87f162eca37217a9392fbee0f3cf0fdb89ba9b21d538ea"
+        },
+        {
+          "kind": "compiled",
+          "path": "browser/dist/browser-evidence/compiled-firefox.json",
+          "bytes": 10670,
+          "sha256": "cde4f5f82fcc2227f92b8c10580594d1f274376f087825a9a95c6e2767c42add"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "compiler_emission_hash_count": 32,
+      "native_diagnostic_comparisons": 4,
+      "compiled_wasm_application_count": 30,
+      "javascript_module_hash_count": 56,
+      "fput_fixture_stdout_lines": 41,
+      "same_module_fput_replays": 2,
+      "fput_byte_worker_and_two_direct_replays_match": true,
+      "compiled_wasm_summary_lines": {
+        "first": 3368,
+        "last": 3368,
+        "numbering": "1-based inclusive",
+        "timestamped_bytes": 137,
+        "timestamped_sha256": "bcf5f80b7881f982deb8aadfd37aaa49685f11e898bdcc78e2bc66dc1fda4b30"
+      },
+      "javascript_report_lines": {
+        "first": 3369,
+        "last": 3369,
+        "numbering": "1-based inclusive",
+        "timestamped_bytes": 20662,
+        "timestamped_sha256": "ef3a3fba11be4024b4d3a550b663b56758be7358e053f8b868bab93fb3718143"
+      },
+      "saved_reports_verified_against_artifact_inventory": [
+        {
+          "kind": "compiler",
+          "path": "browser/dist/browser-evidence/compiler-webkit.json",
+          "bytes": 3646,
+          "sha256": "327a552f19e4987f2063ef5f4e62cd09f2d4153f1f30dc5ffcfc55ac5476d077"
+        },
+        {
+          "kind": "javascript",
+          "path": "browser/dist/browser-evidence/javascript-webkit.json",
+          "bytes": 29756,
+          "sha256": "4b9781ff4cf8b75374a71bf3cb34e1345ccbb4f2cf05edc7da5d89d0e623a9ef"
+        },
+        {
+          "kind": "compiled",
+          "path": "browser/dist/browser-evidence/compiled-webkit.json",
+          "bytes": 10668,
+          "sha256": "748438be9e7f231400461a4241c40cbd8456a6520e4cb4d85e4458d7bfd9e67f"
+        }
+      ]
+    }
+  ],
+  "artifact_inventory": {
+    "path": "browser-artifact-verification.json",
+    "bytes": 2938,
+    "sha256": "49a9f19ad6dcd9b5ee58d3f0b46e46bfff4085a05bcd0f70141ee90fe7174985",
+    "artifact_id": 16726292040
+  }
+}
