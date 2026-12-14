@@ -40,6 +40,7 @@ typedef struct {
     int proc;                          // callee index for LC_CALL
     bool stages_inputs;           // explicit-arity primitive call inside a stored procedure
     bool n_literal;               // compact C89 admits only decimal and E literal spellings
+    bool bar_literal;             // whole quoted ASCII bar word; rich C99 only
     float number;
     char text[LC_MAX_TEXT];            // word or name; normalized for bindings
 } LcNode;

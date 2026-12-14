@@ -1,0 +1,40 @@
+tebahplA
+700
+7
+321-
+0
+52.0
+6e1
+fni
+fni-
+nan
+true
+0
+
+true
+0
+
+two 007
+tail [007 [Blue]]
+true
+head [007 [Blue]] []
+ignored 0.333333
+tail two 007
+tail [kept [Blue [gold]]]
+false
+false
+9
+true
+2
+visited
+[two] one
+1
+replace
+[later] [007 [Blue gold]]
+changed
+tail [007 [Blue [gold]]]
+[007 [Blue [gold]]] tail
+007
+9
+700
+tail [007 [Blue [gold]]]

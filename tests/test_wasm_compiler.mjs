@@ -1,6 +1,6 @@
 // Copyright 2026 CrispStrobe contributors. MIT; see LICENSE.
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
@@ -35,6 +35,8 @@ for (const [profile, filename, fixture, invocation = ''] of [
     ['c99', 'square.lgo', '../web/examples/square.lgo'],
     ['c99', 'pfs-parent.lgo', 'fixtures/compiler/pfs-parent.lgo'],
     ['c99', 'pfs-ext.lgo', 'fixtures/compiler/pfs-ext.lgo'],
+    ['c99', 'pfs-mime.lgo', 'fixtures/compiler/pfs-mime.lgo'],
+    ['c99', 'bar-word.lgo', 'fixtures/compiler/bar-word.lgo'],
     ['c99', 'word-member.lgo', 'fixtures/compiler/word-member.lgo'],
     ['js', 'semantics.lgo', 'fixtures/compiler/semantics.lgo'],
     ['js', 'parcel.lgo', '../logo/games/parcel'],
@@ -48,6 +50,7 @@ for (const [profile, filename, fixture, invocation = ''] of [
     ['js', 'startup-while.lgo', 'fixtures/compiler/startup-while.lgo'],
     ['js', 'startup-before.lgo', 'fixtures/compiler/startup-before.lgo'],
     ['js', 'startup-first.lgo', 'fixtures/compiler/startup-first.lgo'],
+    ['js', 'startup-reverse.lgo', 'fixtures/compiler/startup-reverse.lgo'],
     ['js', 'startup-sin-angles.lgo', 'fixtures/compiler/startup-sin-angles.lgo'],
     ['js', 'startup-int.lgo', 'fixtures/compiler/startup-int.lgo'],
     ['js', 'startup-abs.lgo', 'fixtures/compiler/startup-abs.lgo']
@@ -61,7 +64,7 @@ for (const [profile, filename, fixture, invocation = ''] of [
         execFileSync(nativeCompiler, ['--target', profile, filename, '-o', output], {cwd: work});
         const generated = await compileLogo(source, {profile, filename});
         assert.equal(generated, await readFile(join(work, output), 'utf8'));
-        if (['startup-int.lgo', 'startup-abs.lgo', 'startup-sin.lgo', 'startup-remainder.lgo', 'startup-while.lgo', 'startup-before.lgo', 'startup-first.lgo', 'startup-sin-angles.lgo',
+        if (['startup-int.lgo', 'startup-abs.lgo', 'startup-sin.lgo', 'startup-remainder.lgo', 'startup-while.lgo', 'startup-before.lgo', 'startup-first.lgo', 'startup-reverse.lgo', 'startup-sin-angles.lgo',
             'stars-palette.lgo', 'stars-setpos.lgo', 'stars-random.lgo', 'wrap-viewport.lgo', 'stars.lgo'].includes(filename)) {
             const viewport = filename === 'wrap-viewport.lgo' ? {width: 320, height: 320} : undefined;
             let nativeEvents;
@@ -76,7 +79,7 @@ for (const [profile, filename, fixture, invocation = ''] of [
                     .trimEnd().split('\n').map(line => JSON.parse(line));
                 if (filename === 'startup-sin-angles.lgo') assert.equal(nativeEvents.length, 453);
             }
-            if (['startup-while.lgo', 'startup-before.lgo', 'startup-first.lgo'].includes(filename)) {
+            if (['startup-while.lgo', 'startup-before.lgo', 'startup-first.lgo', 'startup-reverse.lgo'].includes(filename)) {
                 execFileSync(nativeCompiler, ['--target', 'c99', filename, '-o', 'oracle.c'], {cwd: work});
                 const binary = join(work, 'oracle');
                 execFileSync(process.env.CC || 'cc', ['-std=c99', 'oracle.c', '-lm', '-o', binary], {cwd: work});
@@ -165,6 +168,40 @@ test('packaged JavaScript preserves numeric, word, loop, palette and SETPOS runt
     }
 });
 
+test('packaged REVERSE preserves runtime bytes, authored errors and the shared staging bound', async t => {
+    const work = await mkdtemp(join(tmpdir(), 'logo-packaged-reverse-'));
+    t.after(() => rm(work, {recursive: true, force: true}));
+    const nested = (count, expression) => '(reverse '.repeat(count) + expression + ')'.repeat(count);
+    const input = new Uint8Array([0x81, 0xff, 1, 65, 13, 10, 10]);
+    for (const [name, source, expected] of [
+        ['bytes', 'repeat 3 [make "value reverse readword print wordp :value print listp :value print :value]\n',
+            {status: 0, text: 'true\nfalse\nA\x01\xff\x81\ntrue\nfalse\n\nfalse\ntrue\n\n', diagnostics: []}],
+        ['unset', 'to probe\n  local "unset\n  print ReVeRsE :unset\nend\nprobe\n',
+            {status: 1, text: '', diagnostics: [{file: 'unset.lgo', line: 3, column: 9,
+                message: "ReVeRsE doesn't like  as input in probe"}]}],
+        ['staging', 'to inside\n  output ' + nested(5, '"abcd') + '\nend\n' +
+            'to outside\n  print ' + nested(4, 'inside') + '\nend\noutside\n',
+            {status: 1, text: '', diagnostics: [{file: 'staging.lgo', line: 2, column: 47,
+                message: 'Too many nested operations in inside'}]}],
+    ]) {
+        const filename = name + '.lgo';
+        await writeFile(join(work, filename), source);
+        execFileSync(nativeCompiler, ['--target', 'js', filename, '-o', 'native.mjs'], {cwd: work});
+        const generated = await compileLogo(source, {profile: 'js', filename});
+        assert.equal(generated, await readFile(join(work, 'native.mjs'), 'utf8'));
+        await writeFile(join(work, name + '.mjs'), generated);
+        const {runLogo} = await import(pathToFileURL(join(work, name + '.mjs')));
+        for (let replay = 0; replay < 2; replay++) {
+            let offset = 0, text = '';
+            const diagnostics = [];
+            const status = runLogo({write: part => { text += part; },
+                readByte: () => offset < input.length ? input[offset++] : -1,
+                diagnostic: event => diagnostics.push(event)});
+            assert.deepEqual({status, text, diagnostics}, expected);
+        }
+    }
+});
+
 test('packaged empty WHILE polls for cancellation and reuses the same module after failure', async t => {
     const work = await mkdtemp(join(tmpdir(), 'logo-packaged-while-'));
     t.after(() => rm(work, {recursive: true, force: true}));
@@ -229,6 +266,33 @@ test('diagnostics retain the authored source position and a new run can compile'
     await assert.rejects(compileLogo('print 1\nprint\0 2\n'), /editor\.lgo:2:6: NUL byte/);
     await assert.rejects(compileLogo('forward 10', {profile: 'c89'}), /editor\.lgo:1:1:/);
     assert.match(await compileLogo('print 42', {profile: 'c89'}), /42/);
+});
+
+test('quoted bar word bounds and profile refusals match the native compiler', async t => {
+    const work = await mkdtemp(join(tmpdir(), 'logo-packaged-bar-'));
+    t.after(() => rm(work, {recursive: true, force: true}));
+    for (const [profile, source] of [
+        ['c99', 'print "|unclosed\n'],
+        ['c99', 'print "|a||b|\n'],
+        ['c99', 'print "|a\\b|\n'],
+        ['c99', 'print "|non-ASCII ä|\n'],
+        ['c99', 'print "|' + 'x'.repeat(128) + '|\n'],
+        ['c99', 'print ["|a b|]\n'],
+        ['c89', 'print "|007|\n'],
+        ['js', 'print "|007|\n'],
+    ]) {
+        const filename = 'bar-failure.lgo';
+        await writeFile(join(work, filename), source);
+        const native = spawnSync(nativeCompiler, ['--target', profile, filename, '-o', 'previous.c'],
+            {cwd: work, encoding: 'utf8', timeout: 10000});
+        assert.equal(native.status, 1, native.stderr);
+        await assert.rejects(compileLogo(source, {profile, filename}), {message: native.stderr.trim()});
+    }
+    const source = 'print "|' + 'z'.repeat(127) + '|\n';
+    await writeFile(join(work, 'limit.lgo'), source);
+    execFileSync(nativeCompiler, ['--target', 'c99', 'limit.lgo', '-o', 'limit.c'], {cwd: work});
+    assert.equal(await compileLogo(source, {profile: 'c99', filename: 'limit.lgo'}),
+        await readFile(join(work, 'limit.c'), 'utf8'));
 });
 
 test('cancellation and deadlines retire the worker before a fresh job', async () => {

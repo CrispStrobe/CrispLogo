@@ -438,6 +438,11 @@ function createRuntime(host, file) {
             switch (op) {
             case "item": return item(spelling, value, object);
             case "first": return item(spelling, 1, value);
+            case "reverse":
+                // Words contain Logo bytes; nested lists remain immutable.
+                if (word) return logoText(value).split("").reverse().join("");
+                if (list) return Object.freeze([...value].reverse());
+                break;
             case "not": return String(!truth(spelling, value));
             case "member?": return String(member(spelling, value, object));
             case "before?":

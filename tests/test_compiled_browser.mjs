@@ -24,6 +24,8 @@ const consoleCases = {
   'word-member': [0, await readFile(new URL('./fixtures/compiler/word-member.stdout', import.meta.url), 'utf8'), ''],
   'pfs-parent': [0, await readFile(new URL('./fixtures/compiler/pfs-parent.stdout', import.meta.url), 'utf8'), ''],
   'pfs-ext': [0, await readFile(new URL('./fixtures/compiler/pfs-ext.stdout', import.meta.url), 'utf8'), ''],
+  'pfs-mime': [0, await readFile(new URL('./fixtures/compiler/pfs-mime.stdout', import.meta.url), 'utf8'), ''],
+  'bar-word': [0, await readFile(new URL('./fixtures/compiler/bar-word.stdout', import.meta.url), 'utf8'), ''],
   'pfs-ext-depth': [1, 'start\n', 'program.lgo:6:6: Too many nested operations in pfs.ext\n'],
   'pfs-ext-cancel': [0, 'cancelled\nrestarted\n', ''],
   'archived-parcel-prompts': [0, 'Four parcels weigh 2 3 4 5. Balance the two shelves.\n' +

@@ -1,0 +1,29 @@
+; Whole quoted bar words preserve spelling and protect token delimiters.
+to show.bar
+  if true [
+    print "|inside ] [ ( ) ; < > + - * / = : " quote|
+  ]
+end
+
+print "||
+print "|image/svg+xml|
+print "|two words|
+print word "| leading and trailing | "|done|
+print "|a"b'c;[]()<>+-*/=:|
+print ("|grouped word|)
+repeat 1 [print "|[brackets] and (parentheses)|]
+print "|007|
+print "|1n3|
+print "|-0|
+print count "|007|
+print word? "|007|
+print number? "|007|
+print equal? "|007| "|7|
+print equal? "|007| 7
+print sum "|007| 2
+print sum "|1n3| 0
+print "|007|+2
+print first "|007|
+print reverse "|007|
+print list "|a b| "|c[d]|
+show.bar

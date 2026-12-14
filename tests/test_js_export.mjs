@@ -1202,7 +1202,115 @@ test('parenthesized FIRST shares the staging bound across calls and releases inp
   }]});
 });
 
-test('reviewed example archive advances startup beyond FIRST and admits Stars', () => {
+test('REVERSE matches interpreter and C99 spelling, outer list order, ownership and input effects', async t => {
+  const source = fixture('tests/fixtures/compiler/startup-reverse.lgo');
+  const expected = fixture('tests/fixtures/compiler/startup-reverse.stdout');
+  await compareConsole(t, source, expected);
+  const native = c99Console(t, source);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+});
+
+test('REVERSE preserves complete runtime byte words and their originals after subsequent input', async t => {
+  const cases = [
+    ['AbCd', 'one', 'dCbA'], ['007', 'two', '700'], ['+2', 'three', '2+'],
+    ['-1.25', 'four', '52.1-'], ['1e999', 'five', '999e1'], ['\tvalue', 'six', 'eulav\t'],
+    ['\x80word', 'seven', 'drow\x80'], ['\xffword', 'eight', 'drow\xff'],
+    ['\x80x\xff', 'nine', '\xffx\x80'], ['a'.repeat(253) + 'Bc', 'ten', 'cB' + 'a'.repeat(253)],
+  ];
+  const source = 'repeat ' + cases.length + ' [make "original readword make "held reverse :original ' +
+    'print readword print :held print :original]\n';
+  const input = Buffer.from(cases.map(([word, label]) => word + '\n' + label + '\n').join(''), 'latin1');
+  const expected = cases.map(([word, label, reversed]) => label + '\n' + reversed + '\n' + word + '\n').join('');
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'program.lgo'), source);
+  const interpreted = processResult(oracle, ['program.lgo'], {cwd, input, encoding: 'latin1'});
+  assert.deepEqual([interpreted.status, interpreted.stderr, interpreted.stdout], [0, '', expected]);
+  const native = c99Console(t, source, input, {encoding: 'latin1'});
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+  const runLogo = await application(t, source);
+  for (let replay = 0; replay < 2; replay++) {
+    const run = observe(runLogo, {readByte: byteReader(input)});
+    assert.deepEqual([run.status, run.diagnostics, run.output], [0, [], expected]);
+  }
+});
+
+test('REVERSE reports an unassigned local after evaluating its input once', async t => {
+  const source = 'to seen :value\n  print "seen\n  output :value\nend\n' +
+    'to probe\n  local "unset\n  print ReVeRsE seen :unset\n  print "unreachable\nend\nprobe\n';
+  const message = "ReVeRsE doesn't like  as input in probe";
+  const interpreted = processResult(oracle, ['--batch'], {input: source});
+  assert.deepEqual([interpreted.status, interpreted.stdout, interpreted.stderr],
+    [1, 'seen\n', '<stdin>:10: ' + message + '\n']);
+  const native = c99Console(t, source);
+  assert.deepEqual([native.status, native.stdout, native.stderr],
+    [1, 'seen\n', 'program.lgo:7:9: ' + message + '\n']);
+  const runLogo = await application(t, source, 'edited ü.lgo');
+  for (let replay = 0; replay < 2; replay++) {
+    assert.deepEqual(observe(runLogo), {status: 1, output: 'seen\n', events: [],
+      diagnostics: [{file: 'edited ü.lgo', line: 7, column: 9, message}]});
+  }
+});
+
+test('REVERSE retains nested input failure and required-output diagnostics', async t => {
+  for (const [input, printed, message] of [
+    ['quotient 1 0', '', "Can't divide by zero in probe"],
+    ['empty', 'called\n', "empty didn't output in probe"],
+  ]) {
+    const source = 'to empty\n  print "called\nend\n' +
+      'to probe\n  print ReVeRsE ' + input + '\n  print "unreachable\nend\nprobe\n';
+    // Keep the compiled profile's required-output check for a command used
+    // as a reporter input, as for FIRST and the other admitted reporters.
+    if (input !== 'empty') {
+      const interpreted = processResult(oracle, ['--batch'], {input: source});
+      assert.deepEqual([interpreted.status, interpreted.stdout], [1, printed]);
+      assert.ok(interpreted.stderr.includes(message), interpreted.stderr);
+    }
+    const native = c99Console(t, source);
+    assert.deepEqual([native.status, native.stdout, native.stderr],
+      [1, printed, 'program.lgo:5:17: ' + message + '\n']);
+    assert.deepEqual(observe(await application(t, source)), {status: 1, output: printed, events: [],
+      diagnostics: [{file: 'program.lgo', line: 5, column: 17, message}]});
+  }
+});
+
+test('REVERSE retains the empty word or list distinction for blank input and EOF across fresh runs', async t => {
+  const source = 'make "result reverse readword\nprint wordp :result\nprint listp :result\n' +
+    'print count :result\nprint :result\n';
+  const runLogo = await application(t, source);
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'program.lgo'), source);
+  for (const [input, expected] of [['\n', 'true\nfalse\n0\n\n'], ['', 'false\ntrue\n0\n\n'],
+    ['007\n', 'true\nfalse\n3\n700\n']]) {
+    const interpreted = processResult(oracle, ['program.lgo'], {cwd, input});
+    assert.deepEqual([interpreted.status, interpreted.stderr, interpreted.stdout], [0, '', expected]);
+    const native = c99Console(t, source, input);
+    assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+    assert.deepEqual(observe(runLogo, {readByte: byteReader(Buffer.from(input))}),
+      {status: 0, output: expected, events: [], diagnostics: []});
+  }
+});
+
+test('parenthesized REVERSE shares the staging bound across calls and releases inputs', async t => {
+  const nested = (count, expression) => '(reverse '.repeat(count) + expression + ')'.repeat(count);
+  const source = depth => 'to inside\n  output ' + nested(depth, '"abcd') + '\nend\n' +
+    'to outside\n  print ' + nested(4, 'inside') + '\nend\nrepeat 2 [outside]\n';
+  await compareConsole(t, source(4), 'abcd\nabcd\n');
+  const native = c99Console(t, source(4));
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', 'abcd\nabcd\n']);
+  const overflowing = source(5);
+  const interpreted = processResult(oracle, ['--batch'], {input: overflowing});
+  assert.equal(interpreted.status, 1);
+  assert.match(interpreted.stderr, /Too many nested operations in inside/);
+  const column = overflowing.split('\n')[1].lastIndexOf('reverse ') + 1;
+  const failure = c99Console(t, overflowing);
+  assert.deepEqual([failure.status, failure.stdout, failure.stderr],
+    [1, '', 'program.lgo:2:' + column + ': Too many nested operations in inside\n']);
+  assert.deepEqual(observe(await application(t, overflowing)), {status: 1, output: '', events: [], diagnostics: [{
+    file: 'program.lgo', line: 2, column, message: 'Too many nested operations in inside',
+  }]});
+});
+
+test('reviewed example archive advances startup beyond REVERSE and admits Stars', () => {
   const result = processResult('python3', [join(root, 'scripts/audit_compiler_examples.py'),
     '--compiler', compiler, '--target', 'js'], {cwd: root, timeout: 60000});
   assert.equal(result.status, 0, result.stderr);
@@ -1212,7 +1320,7 @@ test('reviewed example archive advances startup beyond FIRST and admits Stars', 
   // A later reporter slice may change this refusal or admit startup, but
   // must never regress to rejecting the supported numeric, loop or word/list reporters.
   assert.ok(startup && (startup.admitted ||
-    !/\b(abs|sin|remainder|while|before\?|beforep|first) is outside the JavaScript profile/.test(startup.diagnostic)), result.stdout);
+    !/\b(abs|sin|remainder|while|before\?|beforep|first|reverse) is outside the JavaScript profile/.test(startup.diagnostic)), result.stdout);
   const stars = rows.find(row => row.source === 'samples/stars');
   assert.equal(stars?.admitted, true, result.stdout);
   console.log('Reviewed JavaScript archive audit:\n' + result.stdout);

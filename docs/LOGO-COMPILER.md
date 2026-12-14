@@ -13,10 +13,10 @@ and use the extracted `./logoc` in the commands below. It includes the
 default C99, compact C89, JavaScript and MCS-51 emitters without optional
 CrispLib providers. The [browser compiler](qualification/receipts/2026-12-14-browser-compiler/README.md)
 exposes C99, compact C89 and JavaScript.
-Each archive identifies its source snapshot. The latest JavaScript `FIRST`
-and C99 extension-helper additions require a source build or the tested
-browser compiler in their [qualification record](qualification/2026-12-14-first-extension.md).
-That record also covers the preceding word-order and word-suffix additions;
+Each archive identifies its source snapshot. JavaScript `REVERSE` and the
+C99 MIME-helper literal require the current source build or their separately
+qualified browser package. The [FIRST/extension qualification](qualification/2026-12-14-first-extension.md)
+retains its own tested compiler and preceding word-reporter features;
 the earlier distribution archives retain their recorded feature sets.
 
 ## Export a standalone JavaScript module
@@ -118,6 +118,16 @@ reporter retains its own diagnostic. Parenthesized `(first value)` shares
 the existing staged-input bound. As with `BEFORE?`, a procedure used as an
 input must return a value under the compiled required-output rule.
 
+`REVERSE value` reverses a word's bytes or a list's outer order. Numeric
+values first use Logo's printed spelling: `reverse 007` gives `7`, while
+`reverse "007` gives `700`. Empty words and lists retain their respective
+types. Nested lists keep their contents, and the original list remains
+unchanged. Returned computed lists retain their values after their producing
+procedure exits. The input evaluates once; unassigned locals and failing
+input reporters retain authored diagnostics. Parenthesized `(reverse value)`
+uses the same staged-input bound and compiled required-output rule as `FIRST`.
+Runtime words from `READWORD` reverse bytes, including values above 127.
+
 `RANDOM n` converts its bound to binary32, requires a finite value between
 1 and 2,147,483,647, then truncates it. It consumes one uint32 draw and
 reduces it modulo that integer, even when the bound is 1. The result is
@@ -183,7 +193,7 @@ combines these reporters with dynamic variables, nesting and structural equality
 The JavaScript profile allows 64 list levels and 65,535 elements per result,
 counting a nested list’s contents each time it appears. A stored procedure
 can have eight parenthesized `INT`, `ABS`, `SIN`, `REMAINDER`, `RANDOM`,
-`RERANDOM`, `BEFORE?`/`BEFOREP`, `FIRST` or list calls waiting for inputs across its call chain.
+`RERANDOM`, `BEFORE?`/`BEFOREP`, `FIRST`, `REVERSE` or list calls waiting for inputs across its call chain.
 Crossing a limit reports the position of the call in the Logo source.
 
 `WHILE [predicate] [instructions]` is supported with a literal single-expression
@@ -446,7 +456,7 @@ returned text as a UTF-8 `.mjs` file.
 | --- | --- |
 | Procedures | Definitions precede top-level executable statements. Required parameters, forward calls between those definitions, and bounded recursion. Names and variable bindings are ASCII case-insensitive. |
 | Variables | `:name`, literal-name `MAKE`, `LOCAL` and `LOCALMAKE`. The initializer of `LOCALMAKE` evaluates in the existing environment before declaring the local. A procedure can read or update the nearest binding in a caller. Globals and locals preserve their different initial binding behavior. |
-| Values | Finite decimal, E-notation and N-notation literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
+| Values | Finite decimal, E-notation and N-notation literals, printable quoted ASCII words, numeric words as arithmetic inputs, `TRUE` and `FALSE`. Rich C99 also admits a complete quoted ASCII bar word under the bounded literal contract below. Word spelling survives printing. Operations round to binary32 and printing uses Pico's formatting. |
 | Literal lists | Empty and nested lists are immutable values. In a procedure, a literal list may span physical lines. They can be passed, returned, stored in variables, printed and compared structurally. Within a list, `007`, `:name` and `"word` retain their exact spelling. |
 | Computed lists | `LIST` retains each input as one element. `SENTENCE` (alias `SE`) splices each list input one level. Both take two inputs by default and zero through sixteen in parentheses. Inputs evaluate in order. Numeric inputs become words in their printed Logo spelling. |
 | Expressions | Two-input `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, infix `+ - * / < > =`, unary minus on literals, variables and reporter expressions, grouped expressions and `REPCOUNT`. |
@@ -501,9 +511,30 @@ retains its spaces. In an executable block it comments out the rest of the
 line. Use single-line instructions at file scope and keep a grouped expression
 on one line unless it is already inside an open bracket. The frontend rejects
 computed instruction lists, destructive list operations, `RUN`, workspace mutation,
-file loading, optional inputs, general explicit-arity calls and escaped words. The interpreter can execute the broader dialect.
+file loading, optional inputs, general explicit-arity calls and escaped forms
+outside the bounded C99 literal below. The interpreter can execute the broader dialect.
 `logoc` reports the authored filename, one-based line and byte column for
 an unsupported form. A failed compile preserves an existing output file.
+
+Rich C99 accepts a quoted expression literal consisting of one complete
+vertical-bar run: `"|image/svg+xml|`. The enclosing quote and bars do not
+become data. Its decoded payload may contain zero through 127 printable
+ASCII bytes, including spaces, quotes, semicolons, brackets, parentheses
+and arithmetic punctuation. Those characters retain their spelling and
+do not split the token. Adjacent closing brackets or parentheses still
+terminate the surrounding expression. `"|007|` stays the word `007`, with
+normal numeric-word conversion only when used as a numeric input.
+
+Backslashes, nested or concatenated bar runs, text before or after a bar
+run, control bytes and non-ASCII source text remain refused. A bar word
+must close on its physical line. The interpreter permits broader forms,
+including an unmatched bar; the compiler's complete-run rule is a profile
+restriction. Data-list atoms and binding names retain their previous
+escape restrictions. JavaScript, compact C89 and MCS-51 explicitly refuse
+this C99 literal form, including inside unused procedures. This enables
+the unchanged `pfs.ext` and `pfs.mime` pair, including SVG's MIME type;
+the server's larger page literals and filesystem/HTTP operations remain
+outside this helper slice.
 
 Rich C99 supports an unparenthesized direct self-call as the complete input
 to `OUTPUT`/`OP`, such as `op pfs.ext :rest`. Inputs run once, left to right,

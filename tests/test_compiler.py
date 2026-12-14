@@ -93,6 +93,116 @@ class CompilerTests(unittest.TestCase):
             self.assertIn(helper + end, (FIXTURE.parent / (name + ".lgo")).read_bytes())
         self.differential(fixture.read_bytes(), fixture.with_suffix(".stdout").read_bytes())
 
+    def test_archived_pfs_mime(self):
+        archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+        with zipfile.ZipFile(archive) as reviewed:
+            original = reviewed.read("pfs")
+        self.assertEqual(original, (ROOT / "logo/pfs").read_bytes())
+        fixture = FIXTURE.parent / "pfs-mime.lgo"
+        source = fixture.read_bytes()
+        for name in (b"pfs.ext", b"pfs.mime"):
+            start = original.index(b"to " + name + b" ")
+            helper, end, _ = original[start:].partition(b"\nend\n")
+            self.assertTrue(end)
+            self.assertIn(helper + end, source)
+        self.differential(source, fixture.with_suffix(".stdout").read_bytes())
+
+    def test_quoted_bar_words_preserve_spelling_and_token_boundaries(self):
+        fixture = FIXTURE.parent / "bar-word.lgo"
+        expected = fixture.with_suffix(".stdout").read_bytes()
+        self.differential(fixture.read_bytes(), expected)
+        # CRLF and a missing final newline must not change token positions or
+        # the data protected by a complete pair of bars.
+        self.differential(fixture.read_bytes().replace(b"\n", b"\r\n").rstrip(b"\r\n"), expected)
+
+    def test_quoted_bar_words_survive_ordered_calls_and_collection(self):
+        self.differential(
+            'to seen :value\nprint :value\noutput :value\nend\n'
+            'to churn :value\nrepeat 100 [make "trash word "unused repcount]\n'
+            'output :value\nend\n'
+            'print word seen "|left [word]| seen "| right;word|\n'
+            'make "saved list "|a b| list "|007| "|c[d]|\n'
+            'print churn reverse :saved\nprint :saved\n',
+            'left [word]\n right;word\nleft [word] right;word\n'
+            '[007 c[d]] a b\na b [007 c[d]]\n', flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+
+    def test_quoted_bar_word_capacity_counts_decoded_bytes(self):
+        values = [b"", b"a", b"x" * 125, b"y" * 126, b"z" * 127]
+        source = b"".join(b'print "|' + value + b'|\n' for value in values)
+        self.differential(source, b"".join(value + b"\n" for value in values))
+        self.refusal(b'print "before\n  print "|' + b"x" * 128 + b'|\n', 2, 9)
+        result = self.compile_logo()
+        self.assertIn(b"word exceeds compiler capacity", result.stderr)
+
+    def test_quoted_bar_words_refuse_other_escape_forms_atomically(self):
+        for spelling, reason in (
+            (b'"|', b"one complete"),
+            (b'"|unclosed', b"one complete"),
+            (b'"|x|tail', b"one complete"),
+            (b'"|x||y|', b"one complete"),
+            (b'"pre|x|', b"escaped or non-ASCII"),
+            (b'"|a\\b|', b"escaped or non-ASCII"),
+            (b'"|a\\|b|', b"escaped or non-ASCII"),
+            (b'"a\\ b', b"escaped or non-ASCII"),
+            (b'"|a\tb|', b"escaped or non-ASCII"),
+            (b'"|a\x7fb|', b"escaped or non-ASCII"),
+            (b'"|a\xc3\xa4b|', b"escaped or non-ASCII"),
+        ):
+            with self.subTest(spelling=spelling):
+                self.refusal(b'print "before\n  print ' + spelling + b'\n', 2, 9)
+                self.assertIn(reason, self.compile_logo().stderr)
+        # A physical line cannot extend a bar literal into the next record.
+        self.refusal('print "before\n  print "|first\nsecond|\n', 2, 9)
+        # The interpreter accepts unmatched bars. The compiler deliberately
+        # refuses that broader syntax; this is a profile boundary, not a
+        # claim that the interpreter reports a syntax error.
+        self.source.write_text('print "|unclosed\n')
+        interpreted = execute([ORACLE, self.source], self.cwd)
+        # The file interpreter also retains the physical newline in that word.
+        self.assertEqual((interpreted.returncode, interpreted.stdout, interpreted.stderr),
+                         (0, b'unclosed\n\n', b''))
+
+    def test_quoted_bar_words_do_not_admit_escaped_bindings_or_data_list_atoms(self):
+        for source, line, column in (
+            ('make "|name| 1\n', 1, 6),
+            ('print :|name|\n', 1, 7),
+            ('to |name|\nend\n', 1, 4),
+            ('print ["|a b|]\n', 1, 8),
+            ('print [|a b|]\n', 1, 8),
+            ('to unused\nprint ["|a b|]\nend\n', 2, 8),
+        ):
+            with self.subTest(source=source):
+                self.refusal(source, line, column)
+
+    def test_quoted_bar_word_runtime_error_preserves_authored_location(self):
+        result, oracle = self.differential(
+            'to probe\n  print ReMaInDeR "|not a number| 1\nend\nprobe\n', '', status=1)
+        cause = "ReMaInDeR doesn't like not a number as input in probe\n"
+        self.assertEqual(oracle.stderr, f'{self.source}:4: {cause}'.encode())
+        self.assertEqual(result.stderr, f'{self.source}:2:9: {cause}'.encode())
+
+    def test_quoted_bar_words_are_explicitly_refused_by_other_profiles(self):
+        for target, profile in (("c89", "compact C89"), ("mcs51", "MCS-51"), ("js", "JavaScript")):
+            for source, line, column in (
+                ('print "before\n  print "|007|\n', 2, 9),
+                ('to unused\n  print "|a b|\nend\nprint "previous\n', 2, 9),
+            ):
+                with self.subTest(target=target, source=source):
+                    self.source.write_text(source)
+                    sentinel = b"previous successful build\n"
+                    self.generated.write_bytes(sentinel)
+                    result = execute([COMPILER, "--target", target, self.source,
+                                      "-o", self.generated], self.cwd)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertEqual(result.stderr,
+                        f"{self.source}:{line}:{column}: quoted bar word is outside the {profile} profile\n".encode())
+                    self.assertEqual(self.generated.read_bytes(), sentinel)
+                    self.generated.unlink()
+                    result = execute([COMPILER, "--target", target, self.source,
+                                      "-o", self.generated], self.cwd)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertFalse(self.generated.exists())
+
     def test_pfs_ext_results_own_bytes_across_calls_and_collection(self):
         helper = (FIXTURE.parent / "pfs-ext.lgo").read_text().split("\n\n", 1)[0] + "\n"
         filename = b"P" * 240 + b".Some.\x81LONGEXT\xff"
