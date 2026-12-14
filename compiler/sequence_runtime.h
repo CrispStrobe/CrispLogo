@@ -12,6 +12,28 @@ LG_INLINE LgValue lg_before(LgRun *run, const char *op, LgValue left, LgValue ri
 }
 
 #ifdef LOGO_COMPUTED_LISTS
+// Word MEMBER returns the first matching suffix, retaining its spelling and
+// owning its bytes even when the container was a formatted numeric temporary.
+LG_INLINE LgValue lg_member_word(LgRun *run, const char *op, LgValue needle, LgValue group)
+{
+    char outer_buf[LG_TEXT_CAPACITY], inner_buf[LG_TEXT_CAPACITY];
+    if (group.kind == LG_LIST)
+        lg_fail(run, "%s on lists is outside the compiled word profile", op);
+    if (group.kind != LG_WORD && group.kind != LG_NUMBER)
+        lg_fail(run, "%s doesn't like %s as input", op, lg_text(group, outer_buf));
+    // A list or an uninitialized local cannot be found inside a word.
+    if (needle.kind != LG_WORD && needle.kind != LG_NUMBER) return lg_word("");
+    const char *word = lg_text(group, outer_buf), *part = lg_text(needle, inner_buf);
+    size_t length = strlen(word), n = strlen(part);
+    if (!n || n > length) return lg_word("");
+    for (size_t i = 0; i <= length - n; ++i) {
+        size_t j = 0;
+        while (j < n && lg_fold((unsigned char)word[i + j]) == lg_fold((unsigned char)part[j])) ++j;
+        if (j == n) return lg_owned_word(run, word + i, length - i);
+    }
+    return lg_word("");
+}
+
 // This slice admits words, including numeric word spellings. Lists retain a
 // distinct, located profile refusal rather than being formatted as words.
 LG_INLINE LgValue lg_word_end(LgRun *run, const char *op, LgValue object, bool butlast)

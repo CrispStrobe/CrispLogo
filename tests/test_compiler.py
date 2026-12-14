@@ -66,6 +66,101 @@ class CompilerTests(unittest.TestCase):
                           b'print pfs.trim "\nprint pfs.trim "x\nprint pfs.trim "//\n'
                           b'print pfs.trim "/sd//\n', b'/\n/sd\n/sd\n/\nx\n/\n/sd/\n')
 
+    def test_archived_pfs_parent(self):
+        archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+        with zipfile.ZipFile(archive) as reviewed:
+            original = reviewed.read("pfs")
+        self.assertEqual(original, (ROOT / "logo/pfs").read_bytes())
+        fixture = FIXTURE.parent / "pfs-parent.lgo"
+        source = fixture.read_bytes()
+        for name in (b"pfs.trim", b"pfs.parent"):
+            start = original.index(b"to " + name + b" ")
+            helper, end, _ = original[start:].partition(b"\nend\n")
+            self.assertTrue(end)
+            self.assertIn(helper + end, source)
+        self.differential(source, fixture.with_suffix(".stdout").read_bytes())
+
+    def test_word_member_returns_first_matching_suffix_with_original_spelling(self):
+        fixture = FIXTURE.parent / "word-member.lgo"
+        self.differential(fixture.read_bytes(), fixture.with_suffix(".stdout").read_bytes())
+
+    def test_word_member_preserves_input_order_and_nonword_needle_semantics(self):
+        self.differential(
+            'to seen :value\nprint :value\noutput :value\nend\n'
+            'to probe\nlocal "unset\nprint member :unset "abc\nend\n'
+            'print member seen "B seen "abC\n'
+            'print (MeMbEr seen "b seen "ABc)\n'
+            'print member seen [b] seen "abc\n'
+            'print member [] "abc\nprint member list "a "b "abc\nprobe\n'
+            'print word member "b readword member "d readword\nprint readword\n',
+            'B\nabC\nbC\nb\nABc\nBc\nb\nabc\n\n\n\n\nbcddEf\nunused\n',
+            stdin=b'abcd\nCdEf\nunused\n')
+
+    def test_word_member_results_own_bytes_after_input_and_procedure_collection(self):
+        word = b'\x81\t' + b'x' * 122 + b'Ab' + b'y' * 128 + b'\xff'
+        self.assertEqual(len(word), 255)
+        self.differential(
+            'to churn :value\nrepeat 100 [make "trash word "unused repcount]\n'
+            'output :value\nend\n'
+            'make "word readword\nmake "left member "a :word\nmake "right member "B :word\n'
+            'make "digits member 12 31234\n'
+            'print :word\nmake "word "\n'
+            'print word member "b "abc churn member "d "def\n'
+            'print :left\nprint :right\nprint :digits\n',
+            word + b'\nbcdef\n' + word[124:] + b'\n' + word[125:] + b'\n1234\n',
+            stdin=word + b'\r\n', flags=("-DLOGO_LIST_HEAP_BYTES=2048",))
+
+    def test_word_member_type_errors_preserve_effects_authored_spelling_and_location(self):
+        for expression, output in (
+            ('MeMbEr "a :unset', ''),
+            ('MeMbEr :unset :unset', ''),
+            ('MeMbEr seen "a seen :unset', 'a\n\n'),
+            ('MeMbEr seen [a] seen :unset', 'a\n\n'),
+        ):
+            with self.subTest(expression=expression):
+                source = ('to seen :value\nprint :value\noutput :value\nend\n'
+                          f'to probe\nlocal "unset\n  print {expression}\nend\nprobe\n')
+                result, oracle = self.differential(source, output, status=1)
+                cause = "MeMbEr doesn't like  as input in probe\n"
+                self.assertEqual(oracle.stderr, f"{self.source}:9: {cause}".encode())
+                self.assertEqual(result.stderr, f"{self.source}:7:9: {cause}".encode())
+
+    def test_word_member_refuses_list_containers_after_evaluating_both_inputs(self):
+        for group in ("[]", "[a b]", "list 1 2"):
+            with self.subTest(group=group):
+                self.source.write_text('to seen :value\nprint "seen\noutput :value\nend\n'
+                                       f'  print MeMbEr seen [a] seen {group}\n')
+                exe = self.moved / "program"
+                self.build(self.generate(), exe)
+                result = execute([exe], self.moved)
+                self.assertEqual((result.returncode, result.stdout), (1, b"seen\nseen\n"))
+                self.assertEqual(result.stderr,
+                    f"{self.source}:5:9: MeMbEr on lists is outside the compiled word profile\n".encode())
+
+    def test_word_member_parenthesized_staging_and_other_profile_refusals(self):
+        def nested(count):
+            return '(member "a ' * count + '"abc' + ')' * count
+
+        self.differential('to p\noutput ' + nested(8) + '\nend\nprint p\n'
+                          + 'print ' + nested(10) + '\nprint p\n', 'abc\nabc\nabc\n')
+        result, oracle = self.differential(
+            'to p\noutput ' + nested(9) + '\nend\nprint p\n', '', status=1)
+        self.assertIn(b"Too many nested operations in p", result.stderr)
+        self.assertIn(b"Too many nested operations in p", oracle.stderr)
+        for expression in ('(member)', '(member "a)', '(member "a "b "c)'):
+            with self.subTest(expression=expression):
+                self.refusal('print ' + expression + '\n', 1)
+        for target in ("c89", "mcs51", "js"):
+            with self.subTest(target=target):
+                self.source.write_text('to probe :x\noutput MeMbEr "a :x\nend\n')
+                sentinel = b"previous successful build\n"
+                self.generated.write_bytes(sentinel)
+                result = execute([COMPILER, "--target", target, self.source,
+                                  "-o", self.generated], self.cwd)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(b":2:8:", result.stderr)
+                self.assertEqual(self.generated.read_bytes(), sentinel)
+
     def test_word_end_reporters_preserve_spelling_and_input_effects(self):
         self.differential(
             'to seen :x\nprint :x\noutput :x\nend\n'

@@ -9,6 +9,7 @@ import {runLogo as wrapProbe} from './wrap-probe.mjs';
 import {runLogo as drawRandom} from './random.mjs';
 import {runLogo as drawRandomHost} from './random-host.mjs';
 import {runLogo as runWhile} from './startup-while.mjs';
+import {runLogo as runBefore} from './startup-before.mjs';
 import {runLogo as runWhileInput} from './while-input.mjs';
 import parcelInputs from './parcel-inputs.mjs';
 
@@ -42,6 +43,15 @@ async function replay() {
   const startupSin = await consoleRun('startup-sin');
   const startupRemainder = await consoleRun('startup-remainder');
   const startupWhile = await consoleRun('startup-while');
+  const startupBefore = await consoleRun('startup-before');
+  const beforeReplays = [];
+  for (let replay = 0; replay < 2; replay++) {
+    let text = '';
+    const diagnostics = [];
+    const status = runBefore({write: part => { text += part; },
+      diagnostic: event => diagnostics.push(event)});
+    beforeReplays.push({status, text, diagnostics});
+  }
   const whileReplays = [], whileLifecycle = [];
   function observeWhile(program, input) {
     let text = '', offset = 0, polls = 0;
@@ -108,7 +118,7 @@ async function replay() {
     worker.postMessage({url: new URL('./random-host.mjs', location.href).href, stdin: new Uint8Array()});
   });
   const languageFailures = {};
-  for (const name of ['int', 'abs', 'sin', 'remainder', 'remainder-zero', 'while', 'while-no-output',
+  for (const name of ['int', 'abs', 'sin', 'remainder', 'remainder-zero', 'before', 'before-right', 'while', 'while-no-output',
     'while-nested-no-output', 'random', 'rerandom', 'background', 'pen', 'setpos', 'setpos-short', 'setpos-bounds']) {
     let text = '';
     const diagnostics = [], events = [];
@@ -243,7 +253,7 @@ async function replay() {
   whileLateError.call(whileRetired, new ErrorEvent('error', {message: 'retired WHILE worker error'}));
   const whileStopped = {status: await whileBusy, text: whileText, freshWorker, restarted: await afterWhile};
   return {consoleResult, predicates, item, computedLists, startupInt, startupAbs, startupSin, startupRemainder, startupWhile,
-    whileReplays, whileLifecycle, whileStopped, startupSinAngles,
+    whileReplays, whileLifecycle, whileStopped, startupBefore, beforeReplays, startupSinAngles,
     random, randomReplays, randomHost, randomHostFailures, randomWorker, palette, setpos, languageFailures,
     drawings, wrapLifecycle,
     itemFailure, itemDiagnostics, hello, square, drawing, events, failure, prefix, diagnostics,

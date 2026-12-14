@@ -52,6 +52,9 @@ const sources = {
   'startup-sin': await fixture('./fixtures/compiler/startup-sin.lgo'),
   'startup-remainder': await fixture('./fixtures/compiler/startup-remainder.lgo'),
   'startup-while': await fixture('./fixtures/compiler/startup-while.lgo'),
+  'startup-before': await fixture('./fixtures/compiler/startup-before.lgo'),
+  'before-failure': 'to probe\n  print BeFoRe? [blue] [gold]\nend\nprobe\n',
+  'before-right-failure': 'to probe\n  print BeFoReP "a [gold]\nend\nprobe\n',
   'while-failure': 'to probe\n  WhIlE [1] [print "unreachable]\nend\nprobe\n',
   'while-no-output-failure': 'to empty\n  stop\nend\nto probe\n  WhIlE [empty] []\nend\nprobe\n',
   'while-nested-no-output-failure': 'to empty\n  stop\nend\nto probe\n  WhIlE [not empty] []\nend\nprobe\n',
@@ -76,14 +79,14 @@ const sources = {
 const assets = new Map();
 const hashes = {};
 const turtleTraces = {};
-let whileNative;
+let whileNative, beforeNative;
 const work = await mkdtemp(join(tmpdir(), 'Logo JavaScript browser '));
 try {
   for (const [name, source] of Object.entries(sources)) {
     await writeFile(join(work, name + '.lgo'), source);
     execFileSync(compiler, ['--target', 'js', name + '.lgo', '-o', name + '.mjs'], {cwd: work});
     let bytes = await readFile(join(work, name + '.mjs'));
-    if (packaged && ['stars', 'wrap-viewport', 'wrap-probe'].includes(name)) {
+    if (packaged && ['stars', 'wrap-viewport', 'wrap-probe', 'startup-before', 'before-failure', 'before-right-failure'].includes(name)) {
       const generated = await packaged.compileLogo(source, {profile: 'js', filename: name + '.lgo'});
       assert.equal(generated, bytes.toString('utf8'));
       bytes = Buffer.from(generated);
@@ -106,6 +109,11 @@ try {
   execFileSync(process.env.CC || 'cc', ['-std=c99', 'startup-while.c', '-lm', '-o', whileBinary], {cwd: work});
   whileNative = execFileSync(whileBinary, {encoding: 'utf8'});
   assert.equal(whileNative, await fixture('./fixtures/compiler/startup-while.stdout'));
+  execFileSync(compiler, ['--target', 'c99', 'startup-before.lgo', '-o', 'startup-before.c'], {cwd: work});
+  const beforeBinary = join(work, 'startup-before');
+  execFileSync(process.env.CC || 'cc', ['-std=c99', 'startup-before.c', '-lm', '-o', beforeBinary], {cwd: work});
+  beforeNative = execFileSync(beforeBinary, {encoding: 'utf8'});
+  assert.equal(beforeNative, await fixture('./fixtures/compiler/startup-before.stdout'));
 } finally { await rm(work, {recursive: true, force: true}); }
 for (const name of ['js-application', 'js-application-worker']) {
   assets.set('/' + name + '.mjs', await fixture('../compiler/' + name + '.mjs'));
@@ -157,6 +165,9 @@ try {
   assert.deepEqual(result.startupSin, {status: 0, text: await fixture('./fixtures/compiler/startup-sin.stdout')});
   assert.deepEqual(result.startupRemainder, {status: 0, text: await fixture('./fixtures/compiler/startup-remainder.stdout')});
   assert.deepEqual(result.startupWhile, {status: 0, text: whileNative});
+  assert.deepEqual(result.startupBefore, {status: 0, text: beforeNative});
+  assert.deepEqual(result.beforeReplays, Array.from({length: 2}, () =>
+    ({status: 0, text: beforeNative, diagnostics: []})));
   assert.deepEqual(result.whileReplays, Array.from({length: 2}, () =>
     ({status: 0, text: whileNative, diagnostics: []})));
   const whileCancelled = {status: 2, text: '', diagnostics: [
@@ -237,6 +248,8 @@ try {
     ['sin', 9, "SiN doesn't like [blue] as input in probe"],
     ['remainder', 9, "ReMaInDeR doesn't like [blue] as input in probe"],
     ['remainder-zero', 9, "Can't divide by zero in probe"],
+    ['before', 9, "BeFoRe? doesn't like [blue] as input in probe"],
+    ['before-right', 9, "BeFoReP doesn't like [gold] as input in probe"],
     ['while', 3, 'while is not true or false in probe'],
     ['while-no-output', 3, 'while is not true or false in probe', 5],
     ['while-nested-no-output', 14, "empty didn't output in probe", 5],

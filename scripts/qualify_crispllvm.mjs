@@ -83,6 +83,8 @@ function cases() {
     return [
         { name: 'semantics', source: fixture('semantics.lgo'), stdout: '5\n90\n0\n-1\n120\n9\n3\ndone\n' },
         { name: 'computed-lists', source: fixture('computed-lists.lgo'), stdout: fixture('computed-lists.stdout') },
+        { name: 'word-member', source: fixture('word-member.lgo'), stdout: fixture('word-member.stdout') },
+        { name: 'pfs-parent', source: fixture('pfs-parent.lgo'), stdout: fixture('pfs-parent.stdout') },
         ...JSON.parse(fixture('parcel-transcripts.json')).map(test => ({
             ...test, name: `parcel-${test.name}`, source: parcel,
         })),
