@@ -1,0 +1,82 @@
+{
+  "initialImplementation": {
+    "commit": "ae6be7b6f539e56021d5432835b62e631f0a8e16",
+    "tree": "53b087f4dbbf20c2ae1888ed1fdc497053e80715"
+  },
+  "finalHead": {
+    "commit": "1c8ce649a2aea6b4e1f20a11eecf5597598b8dee",
+    "tree": "78b7aee2d4cc903074aff7e60d50a0bd784138e6"
+  },
+  "changedPaths": [
+    "tests/test_javascript_browser.mjs"
+  ],
+  "unchangedToolchainInputs": [
+    {
+      "path": "compiler",
+      "initialObject": "d50c8acea7aad3fd830ac2e7b292b36dafb9057c",
+      "finalObject": "d50c8acea7aad3fd830ac2e7b292b36dafb9057c",
+      "identical": true
+    },
+    {
+      "path": "core",
+      "initialObject": "5630ccb4bc3ac90a1ef3cea8ae9c7eeab6dc83a3",
+      "finalObject": "5630ccb4bc3ac90a1ef3cea8ae9c7eeab6dc83a3",
+      "identical": true
+    },
+    {
+      "path": "tests/fixtures/compiler",
+      "initialObject": "aac0a35cdfc96bdf7d794ca549dc54f4ec2c27aa",
+      "finalObject": "aac0a35cdfc96bdf7d794ca549dc54f4ec2c27aa",
+      "identical": true
+    },
+    {
+      "path": "scripts/qualify_compact_ack.py",
+      "initialObject": "8bd278a170c7b5a9d15e2cf5869f0be811a8d6a5",
+      "finalObject": "8bd278a170c7b5a9d15e2cf5869f0be811a8d6a5",
+      "identical": true
+    },
+    {
+      "path": "scripts/qualify_compact_em22.py",
+      "initialObject": "70b4ec1b05051fecd2b59e122cee05cf9afa7cf2",
+      "finalObject": "70b4ec1b05051fecd2b59e122cee05cf9afa7cf2",
+      "identical": true
+    },
+    {
+      "path": "scripts/qualify_crispllvm.mjs",
+      "initialObject": "76bca513be09145a5c5c914aa8ada3708381c25a",
+      "finalObject": "76bca513be09145a5c5c914aa8ada3708381c25a",
+      "identical": true
+    },
+    {
+      "path": "CMakeLists.txt",
+      "initialObject": "b6835b5fe86b3788b92aae1e08d8ad7c5a29e898",
+      "finalObject": "b6835b5fe86b3788b92aae1e08d8ad7c5a29e898",
+      "identical": true
+    },
+    {
+      "path": "CMakePresets.json",
+      "initialObject": "c7688100e4a23b3210618f830a3c81d4f2197a5d",
+      "finalObject": "c7688100e4a23b3210618f830a3c81d4f2197a5d",
+      "identical": true
+    },
+    {
+      "path": "logo/games/parcel",
+      "initialObject": "20571b1152f5f148716d0cb2c2455e422aaeb859",
+      "finalObject": "20571b1152f5f148716d0cb2c2455e422aaeb859",
+      "identical": true
+    },
+    {
+      "path": "web/examples/square.lgo",
+      "initialObject": "d4bfc81becf83129c01a285634fb1d5036c68c91",
+      "finalObject": "d4bfc81becf83129c01a285634fb1d5036c68c91",
+      "identical": true
+    },
+    {
+      "path": ".github/workflows/toolchain-compatibility.yml",
+      "initialObject": "1bba114926424b102754f7773caa50f360ba7805",
+      "finalObject": "1bba114926424b102754f7773caa50f360ba7805",
+      "identical": true
+    }
+  ],
+  "compilerRuntimeFixturesAndQualificationScriptsUnchanged": true
+}

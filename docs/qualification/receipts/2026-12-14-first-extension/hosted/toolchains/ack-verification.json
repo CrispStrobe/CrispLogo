@@ -1,0 +1,76 @@
+{
+  "runId": 49220882851,
+  "jobId": 151422007025,
+  "jobConclusion": "success",
+  "headCommit": "1c8ce649a2aea6b4e1f20a11eecf5597598b8dee",
+  "testedSyntheticMerge": "0c54cb21d38b63945620c1b78df6a9abd6c1250a",
+  "sourceTree": "78b7aee2d4cc903074aff7e60d50a0bd784138e6",
+  "identicalSourceTrees": true,
+  "supplierRevision": "9314c7160650612a94a2ef047fa7de18faf96174",
+  "githubArtifactId": 16720034293,
+  "githubDigest": "sha256:0f2a13b474a86fa20f6a15210fee77533b8425b67c125f4edbafd4d98602bf86",
+  "archive": "crisplogo-ack-16720034293.zip",
+  "archiveBytes": 4693,
+  "archiveSha256": "0f2a13b474a86fa20f6a15210fee77533b8425b67c125f4edbafd4d98602bf86",
+  "archiveSizeMatches": true,
+  "archiveDigestMatches": true,
+  "members": [
+    {
+      "path": "ack-em22.json",
+      "bytes": 10652,
+      "sha256": "e9d213584cd1034097a1b79793399898c8b03a1a7da4cc42a2320f640b66e3c8"
+    },
+    {
+      "path": "ack-em44-i386.json",
+      "bytes": 5735,
+      "sha256": "0a56a105b6d17989aa1918f2094189526260a50f92c7b37b2c97d0a3b7533818"
+    },
+    {
+      "path": "ack-revision.txt",
+      "bytes": 41,
+      "sha256": "a13221e55b7534684c1ca2fe428088f4bd82d236811325f7ee9dcc62c8b16d9b"
+    },
+    {
+      "path": "crisplogo-revision.txt",
+      "bytes": 41,
+      "sha256": "2b6d436e7845d55d708a2abbf66100ec2437a64b1235d95afdbefed099eae32c"
+    }
+  ],
+  "compilerSourceHashesMatched": 7,
+  "compilerSourcePaths": [
+    "compiler/compact.c",
+    "compiler/compact_runtime.h",
+    "compiler/compiler.h",
+    "compiler/embed_runtime.cmake",
+    "compiler/emit.c",
+    "compiler/frontend.c",
+    "compiler/main.c"
+  ],
+  "logocSha256": "0aaddae0e04999d7995dbadd9ca7c47c63cd8806ba9f6d89db3cdfc427688b03",
+  "targets": {
+    "em44": [
+      "compact-console",
+      "compact-range-failure"
+    ],
+    "linux386": [
+      "compact-console",
+      "compact-range-failure"
+    ],
+    "em22": [
+      "bounds",
+      "compact-console",
+      "compact-range-failure",
+      "depth",
+      "underflow",
+      "wide-product"
+    ]
+  },
+  "em44AndLinux386Cases": 2,
+  "em22Cases": 6,
+  "allRequiredObservationsMatch": true,
+  "em22MeasuredLimitsAndNoTrapFlagsVerified": true,
+  "missingRuntimeAndMixedModelRejectionsVerified": true,
+  "initialImplementationCommit": "ae6be7b6f539e56021d5432835b62e631f0a8e16",
+  "ackReportsByteIdenticalToInitial": true,
+  "initialVerification": "initial/ack-verification.json"
+}

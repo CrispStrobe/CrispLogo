@@ -13,9 +13,10 @@ and use the extracted `./logoc` in the commands below. It includes the
 default C99, compact C89, JavaScript and MCS-51 emitters without optional
 CrispLib providers. The [browser compiler](qualification/receipts/2026-12-14-browser-compiler/README.md)
 exposes C99, compact C89 and JavaScript.
-Each archive identifies its source snapshot. The JavaScript word-order and
-C99 word-suffix additions below require a source build or the compiler from
-their [qualification record](qualification/2026-12-14-word-reporters.md);
+Each archive identifies its source snapshot. The latest JavaScript `FIRST`
+and C99 extension-helper additions require a source build or the tested
+browser compiler in their [qualification record](qualification/2026-12-14-first-extension.md).
+That record also covers the preceding word-order and word-suffix additions;
 the earlier distribution archives retain their recorded feature sets.
 
 ## Export a standalone JavaScript module

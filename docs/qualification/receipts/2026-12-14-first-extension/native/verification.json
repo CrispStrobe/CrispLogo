@@ -1,0 +1,54 @@
+{
+  "baseRevision": "ce0dc93544b01ed1d0e284a7d345da5718564d3d",
+  "compilerSha256": "ea742ed2a68d9a235c85658b11696209deec20bf07f2004ce373410756888eec",
+  "compilerFiles": {
+    "compiler/compact.c": "9dc628f074b95a22359fe54fa3115bc49d4f5546beff76654e9338d2945ba061",
+    "compiler/compact_runtime.h": "ea8203b964fd067fa8f934b09454fa0f167e6cfce7ef76efaaa4cd65f2437e30",
+    "compiler/compile-logo.mjs": "2b67a19b92ce91296ae90b9f663376addb5291e414957960faa79f357a13eaca",
+    "compiler/compiler-worker.mjs": "99b8720ebd8dcbb693090d66699f3b6ae4d91e5dfcdb3f6356bfb452c18cd848",
+    "compiler/compiler.h": "4bf895da1fdd33e70b1be25304ac83eb0f2a552aaa18c436897f96408edb30ba",
+    "compiler/embed_runtime.cmake": "fef742e114b9cfb9cf55cecf3f8a5b180d6c5d7705ca0d0424eea393bb213acc",
+    "compiler/emit.c": "f348f7d1a478ea65ab410632767e190646e88af743cb08dec8304c5a92ac1390",
+    "compiler/frontend.c": "de975e75736678ebf7037423af277a33d7cd5a5f12fc027af68721ef389d64f0",
+    "compiler/js-application-worker.mjs": "4e45cbe1921eb917037ae71cffffdfb122a601707b5e628631e63335fc21ee32",
+    "compiler/js-application.mjs": "78ad32dff012d3825015e55f3888b1c5d35d4b1ba1b4af7e026e8b9b9b8ff76f",
+    "compiler/js_emit.c": "7a886c6becdc3b7033139b39e99e56b016c1b5a6a3af237d3bf2c8dd616a665e",
+    "compiler/js_runtime.mjs": "80af902447d7437eb4d603ce71b5cc2aa0c43c6f341ce2abb918a4e0f79b745b",
+    "compiler/main.c": "b984adad434dca475956a074ebf13c559205422a09de9b9092bd6d541a875557",
+    "compiler/mcs51.c": "f10c55fd6fd95ee4d558042c2c17677df311c4864182b28766d41f61ac6aa88b",
+    "compiler/runtime.h": "9c6f8950b0ad8a30479cb3de2e25ea2cfbd03efd8be6681cec65cfb7ed92a87b",
+    "compiler/sequence_runtime.h": "0174566a2076a6b8124adeee4a432ff934cba0de446828adf8c4013a84ea2c49",
+    "compiler/word_runtime.h": "0d3c79a67c5da9b9a2cfa1bd48aaf70a520dd0ef9e5627f098c2ea4cb5dd32c9"
+  },
+  "implementationRevision": "ae6be7b6f539e56021d5432835b62e631f0a8e16",
+  "implementationTree": "53b087f4dbbf20c2ae1888ed1fdc497053e80715",
+  "environment": {
+    "system": "Linux 6.18.64 x86_64",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "node": "v24.24.0",
+    "cmake": "cmake version 4.5.1"
+  },
+  "nativeResults": {
+    "ctest": 85,
+    "javascript": 100,
+    "c99": 99,
+    "compact": 22,
+    "applications": {
+      "turtle": 6,
+      "stars": 9,
+      "startup": 7,
+      "wrap": 5
+    }
+  },
+  "localLimits": [
+    "Emscripten is not on PATH and the local Chromium launcher lacks its browser binary; browser/Wasm/CrispLLVM acceptance uses hosted CI. No local browser execution is claimed.",
+    "Graphify is not installed.",
+    "LeakSanitizer cannot run under executor ptrace; independent AddressSanitizer and UBSan checks use detect_leaks=0."
+  ],
+  "qualificationHead": "1c8ce649a2aea6b4e1f20a11eecf5597598b8dee",
+  "qualificationTree": "78b7aee2d4cc903074aff7e60d50a0bd784138e6",
+  "changesAfterNativeRun": [
+    "tests/test_javascript_browser.mjs"
+  ],
+  "compilerFilesUnchangedAtQualificationHead": true
+}

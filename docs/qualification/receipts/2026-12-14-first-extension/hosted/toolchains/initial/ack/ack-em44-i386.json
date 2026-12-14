@@ -1,0 +1,180 @@
+{
+  "cases": {
+    "compact-console": {
+      "em44": {
+        "global_data_bytes": 2420,
+        "image_bytes": 6540,
+        "minimum_passing_stack_limit": 615,
+        "procedure_count": 57,
+        "procedure_local_bytes": {
+          "c_arg": 0,
+          "c_as_number": 28,
+          "c_at": 0,
+          "c_binary": 20,
+          "c_count": 0,
+          "c_declaration": 16,
+          "c_declare": 0,
+          "c_digit": 0,
+          "c_enter": 0,
+          "c_equal": 8,
+          "c_fail": 0,
+          "c_find": 0,
+          "c_finish": 0,
+          "c_fold": 0,
+          "c_get": 4,
+          "c_global": 12,
+          "c_init": 0,
+          "c_integer": 4,
+          "c_leave": 0,
+          "c_localmake": 0,
+          "c_lookup": 4,
+          "c_make": 4,
+          "c_neg": 8,
+          "c_none": 8,
+          "c_num": 8,
+          "c_print": 8,
+          "c_require": 0,
+          "c_same": 0,
+          "c_truth": 0,
+          "c_unused": 0,
+          "c_word": 8,
+          "c_write_unsigned": 16,
+          "main": 116,
+          "procedure0": 48,
+          "procedure1": 112,
+          "procedure2": 80
+        },
+        "text_bytes": 4780
+      },
+      "linux386": {
+        "allocated_sections": {
+          ".bss": 1328,
+          ".data": 168,
+          ".rodata": 916,
+          ".text": 6844
+        },
+        "elf_bytes": 11010,
+        "program_object": {
+          "bss": 1304,
+          "compact_support_text": 2876,
+          "data": 0,
+          "generated_procedures_and_main_text": 1690,
+          "rom": 916
+        }
+      },
+      "observed_on_both": {
+        "status": 0,
+        "stderr": "",
+        "stdout": "5\n40\n007\n9\ndone\n"
+      },
+      "sha256": {
+        "c": "0704a8658fea57de4c234287f9cac71cb8446825b1183fef0525010cdeebc5ff",
+        "e": "c8d0391e07b5ae0a1529149c7eb5fd672624eb294ee2ed668166bfaf6b0ba356",
+        "elf": "f5aba1e673ad1778e4f5ea3d576abd03c76860175f996b2677593c9735e8fb53",
+        "img": "05faf43d7d7a1117d0fd0b99e1288dad01a903dec92317f3216951646c5060ca",
+        "lgo": "44da86426cfd40d289083c6dcc087c7a9bd8e01771a443e0de981694eb0931c6"
+      }
+    },
+    "compact-range-failure": {
+      "em44": {
+        "global_data_bytes": 2324,
+        "image_bytes": 5700,
+        "minimum_passing_stack_limit": 547,
+        "procedure_count": 54,
+        "procedure_local_bytes": {
+          "c_arg": 0,
+          "c_as_number": 28,
+          "c_at": 0,
+          "c_binary": 20,
+          "c_count": 0,
+          "c_declaration": 16,
+          "c_declare": 0,
+          "c_digit": 0,
+          "c_enter": 0,
+          "c_equal": 8,
+          "c_fail": 0,
+          "c_find": 0,
+          "c_finish": 0,
+          "c_fold": 0,
+          "c_get": 4,
+          "c_global": 12,
+          "c_init": 0,
+          "c_integer": 4,
+          "c_leave": 0,
+          "c_localmake": 0,
+          "c_lookup": 4,
+          "c_make": 4,
+          "c_neg": 8,
+          "c_none": 8,
+          "c_num": 8,
+          "c_print": 8,
+          "c_require": 0,
+          "c_same": 0,
+          "c_truth": 0,
+          "c_unused": 0,
+          "c_word": 8,
+          "c_write_unsigned": 16,
+          "main": 76
+        },
+        "text_bytes": 4060
+      },
+      "linux386": {
+        "allocated_sections": {
+          ".bss": 1328,
+          ".data": 168,
+          ".rodata": 820,
+          ".text": 5480
+        },
+        "elf_bytes": 9466,
+        "program_object": {
+          "bss": 1304,
+          "compact_support_text": 2876,
+          "data": 0,
+          "generated_procedures_and_main_text": 326,
+          "rom": 820
+        }
+      },
+      "observed_on_both": {
+        "status": 1,
+        "stderr": "compact-range-failure.lgo:4:7: numeric word outside compact range -32767..32767\n",
+        "stdout": "before\n"
+      },
+      "sha256": {
+        "c": "f74fe826cf37becb117a866e9549aeebdbd387c5cf27abed9478d58e50eb5ed4",
+        "e": "f4acf7554dce6141402e17d2da1651bfc44d0d91880914ac94dbace3ea61bb6e",
+        "elf": "5d9458addb33af2f48f3ab8472d217d517de4a080398b33fefaa00900958ea46",
+        "img": "d1f1afd071103b50b8f7c2cc555aa197cfdce3a84650e084dced28deebf9e0d1",
+        "lgo": "911b82caef7856e985474e30189be3a1352697e3bbd007a4a77dad88e302db0e"
+      }
+    }
+  },
+  "compiler_source_sha256": {
+    "compiler/compact.c": "9dc628f074b95a22359fe54fa3115bc49d4f5546beff76654e9338d2945ba061",
+    "compiler/compact_runtime.h": "ea8203b964fd067fa8f934b09454fa0f167e6cfce7ef76efaaa4cd65f2437e30",
+    "compiler/compiler.h": "4bf895da1fdd33e70b1be25304ac83eb0f2a552aaa18c436897f96408edb30ba",
+    "compiler/embed_runtime.cmake": "fef742e114b9cfb9cf55cecf3f8a5b180d6c5d7705ca0d0424eea393bb213acc",
+    "compiler/emit.c": "f348f7d1a478ea65ab410632767e190646e88af743cb08dec8304c5a92ac1390",
+    "compiler/frontend.c": "de975e75736678ebf7037423af277a33d7cd5a5f12fc027af68721ef389d64f0",
+    "compiler/main.c": "b984adad434dca475956a074ebf13c559205422a09de9b9092bd6d541a875557"
+  },
+  "host": {
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "i386_runner": "qemu-i386 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+  "sha256": {
+    "ack": "597706b4e05582ea2094f224a2b3c3b0ae8577485647aa6a8aa61c19e39a31f3",
+    "em_int": "64cb7b7879fc6d2744e1c06878978297350858c7bda803d76270ff0641be372f",
+    "external-em.py": "b0c1bbe89915132441053591bca274735c26c29915b1c3c88e652cd5c27147d1",
+    "logoc": "0aaddae0e04999d7995dbadd9ca7c47c63cd8806ba9f6d89db3cdfc427688b03",
+    "qemu-i386": "c4871cbdb88b91a4591369dbd4978caa2c769571813a2d976c7ebb1116d398f9"
+  },
+  "startup_control": {
+    "c_runtime": 23,
+    "runtime_omitted": {
+      "image_created": false,
+      "link_status": 1,
+      "stderr": "Unresolved references\n  Procedures:\n    _m_a_i_n\n  Data:\n"
+    }
+  }
+}

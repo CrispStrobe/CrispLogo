@@ -1,0 +1,9 @@
+{
+  "jobId": 151414343715,
+  "source": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49218475866/job/151414343715",
+  "fullLogCharacters": 2078497,
+  "excerptStartCharacterOffset": 2071145,
+  "excerptCharacters": 7352,
+  "startMarker": "##[group]Run python3 tests/test_qualify_compact_ack.py",
+  "omitted": "Earlier setup and supplier build log. This is a labelled excerpt, not the complete job log."
+}

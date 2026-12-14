@@ -1,0 +1,2 @@
+# Preserve original receipt bytes, including CRLF and whitespace in job logs.
+* -text -whitespace

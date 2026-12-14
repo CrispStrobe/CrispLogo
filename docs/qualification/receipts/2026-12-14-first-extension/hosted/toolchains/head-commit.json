@@ -1,0 +1,35 @@
+{
+  "sha": "1c8ce649a2aea6b4e1f20a11eecf5597598b8dee",
+  "node_id": "C_kwDOWF2PgdoAKDFjOGNlNjQ5YTJhZWE2YjRlMWYyMGExMWVlY2Y1NTk3NTk4YjhkZWU",
+  "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/commits/1c8ce649a2aea6b4e1f20a11eecf5597598b8dee",
+  "html_url": "https://github.com/CrispStrobe/CrispLogo/commit/1c8ce649a2aea6b4e1f20a11eecf5597598b8dee",
+  "author": {
+    "name": "CrispStrobe",
+    "email": "154636388+CrispStrobe@users.noreply.github.com",
+    "date": "2026-12-14T05:37:55Z"
+  },
+  "committer": {
+    "name": "CrispStrobe",
+    "email": "154636388+CrispStrobe@users.noreply.github.com",
+    "date": "2026-12-14T05:37:55Z"
+  },
+  "tree": {
+    "sha": "78b7aee2d4cc903074aff7e60d50a0bd784138e6",
+    "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/trees/78b7aee2d4cc903074aff7e60d50a0bd784138e6"
+  },
+  "message": "Preserve exact JSON diagnostics in browser replay",
+  "parents": [
+    {
+      "sha": "ae6be7b6f539e56021d5432835b62e631f0a8e16",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/commits/ae6be7b6f539e56021d5432835b62e631f0a8e16",
+      "html_url": "https://github.com/CrispStrobe/CrispLogo/commit/ae6be7b6f539e56021d5432835b62e631f0a8e16"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

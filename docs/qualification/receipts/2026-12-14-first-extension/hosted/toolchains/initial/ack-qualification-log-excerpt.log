@@ -1,0 +1,68 @@
+2026-12-14T05:33:49.8200874Z ##[group]Run python3 tests/test_qualify_compact_ack.py
+2026-12-14T05:33:49.8201313Z [36;1mpython3 tests/test_qualify_compact_ack.py[0m
+2026-12-14T05:33:49.8201624Z [36;1mmkdir -p evidence[0m
+2026-12-14T05:33:49.8201985Z [36;1mpython3 scripts/qualify_compact_ack.py --logoc build-host/logoc \[0m
+2026-12-14T05:33:49.8202557Z [36;1m  --sdk suppliers/ack/.obj/staging --external-em suppliers/ack/scripts/external-em.py \[0m
+2026-12-14T05:33:49.8203313Z [36;1m  --qemu "$(command -v qemu-i386)" --report evidence/ack-em44-i386.json[0m
+2026-12-14T05:33:49.8203810Z [36;1mpython3 scripts/qualify_compact_em22.py --logoc build-host/logoc \[0m
+2026-12-14T05:33:49.8204371Z [36;1m  --sdk suppliers/ack/.obj/staging --external-em suppliers/ack/scripts/external-em.py \[0m
+2026-12-14T05:33:49.8204837Z [36;1m  --report evidence/ack-em22.json[0m
+2026-12-14T05:33:49.8205212Z [36;1mgit -C suppliers/ack rev-parse HEAD > evidence/ack-revision.txt[0m
+2026-12-14T05:33:49.8205690Z [36;1mgit rev-parse HEAD > evidence/crisplogo-revision.txt[0m
+2026-12-14T05:33:49.8246882Z shell: /usr/bin/bash -e {0}
+2026-12-14T05:33:49.8247136Z ##[endgroup]
+2026-12-14T05:33:49.9242516Z test_measurement_builds_its_object_when_linker_keeps_intermediates_private (__main__.CompactAckQualificationTests.test_measurement_builds_its_object_when_linker_keeps_intermediates_private) ... ok
+2026-12-14T05:33:49.9249325Z test_missing_startup_does_not_accept_unrelated_link_failures (__main__.CompactAckQualificationTests.test_missing_startup_does_not_accept_unrelated_link_failures) ... ok
+2026-12-14T05:33:49.9252744Z test_missing_startup_records_specific_link_rejection (__main__.CompactAckQualificationTests.test_missing_startup_records_specific_link_rejection) ... ok
+2026-12-14T05:33:49.9256337Z test_missing_startup_retains_legacy_runtime_control (__main__.CompactAckQualificationTests.test_missing_startup_retains_legacy_runtime_control) ... ok
+2026-12-14T05:33:49.9257417Z 
+2026-12-14T05:33:49.9257637Z ----------------------------------------------------------------------
+2026-12-14T05:33:49.9258074Z Ran 4 tests in 0.004s
+2026-12-14T05:33:49.9258246Z 
+2026-12-14T05:33:49.9258351Z OK
+2026-12-14T05:33:51.3064831Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-14T05:33:51.3065277Z with:
+2026-12-14T05:33:51.3065573Z   name: crisplogo-ack-b9d531c2b703a64beddce98df1af070f9d21ccef
+2026-12-14T05:33:51.3065930Z   path: evidence/
+2026-12-14T05:33:51.3066167Z   if-no-files-found: warn
+2026-12-14T05:33:51.3066400Z   retention-days: 30
+2026-12-14T05:33:51.3066978Z   compression-level: 6
+2026-12-14T05:33:51.3067214Z   overwrite: false
+2026-12-14T05:33:51.3067431Z   include-hidden-files: false
+2026-12-14T05:33:51.3067667Z ##[endgroup]
+2026-12-14T05:33:51.4833245Z (node:33015) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T05:33:51.4834113Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T05:33:51.4917790Z With the provided path, there will be 4 files uploaded
+2026-12-14T05:33:51.4926157Z Artifact name is valid!
+2026-12-14T05:33:51.4927121Z Root directory input is valid!
+2026-12-14T05:33:51.7317242Z Beginning upload of artifact content to blob storage
+2026-12-14T05:33:51.7591641Z (node:33015) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T05:33:51.7860675Z Uploaded bytes 4694
+2026-12-14T05:33:51.8038659Z Finished uploading artifact content to blob storage!
+2026-12-14T05:33:51.8040429Z SHA256 digest of uploaded artifact zip is 19239348ed0b803b7f6a87959a58eaf872514e85bbb1fd6a2b709ebd29b8364c
+2026-12-14T05:33:51.8043610Z Finalizing artifact upload
+2026-12-14T05:33:52.1365396Z Artifact crisplogo-ack-b9d531c2b703a64beddce98df1af070f9d21ccef.zip successfully finalized. Artifact ID 16721070788
+2026-12-14T05:33:52.1368188Z Artifact crisplogo-ack-b9d531c2b703a64beddce98df1af070f9d21ccef has been successfully uploaded! Final size is 4694 bytes. Artifact ID is 16721070788
+2026-12-14T05:33:52.1372794Z Artifact download URL: https://github.com/CrispStrobe/CrispLogo/actions/runs/49218475866/artifacts/16721070788
+2026-12-14T05:33:52.1576348Z Post job cleanup.
+2026-12-14T05:33:52.2444632Z [command]/usr/bin/git version
+2026-12-14T05:33:52.2493156Z git version 2.56.1
+2026-12-14T05:33:52.2538458Z Temporarily overriding HOME='/home/runner/work/_temp/20966d15-c1ab-44d6-a224-dd6b7ca31350' before making global git config changes
+2026-12-14T05:33:52.2539905Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T05:33:52.2544526Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CrispLogo/CrispLogo/suppliers/ack
+2026-12-14T05:33:52.2588084Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T05:33:52.2627034Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T05:33:52.2939753Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T05:33:52.2982634Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T05:33:52.3497235Z Post job cleanup.
+2026-12-14T05:33:52.4462152Z [command]/usr/bin/git version
+2026-12-14T05:33:52.4507626Z git version 2.56.1
+2026-12-14T05:33:52.4547356Z Temporarily overriding HOME='/home/runner/work/_temp/01a80ac8-d9fd-4c14-8b20-7e4f43a950d3' before making global git config changes
+2026-12-14T05:33:52.4548704Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T05:33:52.4552830Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CrispLogo/CrispLogo
+2026-12-14T05:33:52.4597112Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T05:33:52.4637541Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T05:33:52.4933452Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T05:33:52.4978447Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T05:33:52.5485115Z Cleaning up orphan processes
+2026-12-14T05:33:52.5909359Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

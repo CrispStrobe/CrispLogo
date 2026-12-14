@@ -1,0 +1,90 @@
+{
+  "schema": "crisplogo-hosted-toolchain-verification/1",
+  "runId": 49220882851,
+  "workflowUrl": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49220882851",
+  "workflowConclusion": "success",
+  "sourceIdentity": {
+    "initialImplementation": {
+      "commit": "ae6be7b6f539e56021d5432835b62e631f0a8e16",
+      "tree": "53b087f4dbbf20c2ae1888ed1fdc497053e80715",
+      "parents": [
+        "ce0dc93544b01ed1d0e284a7d345da5718564d3d"
+      ]
+    },
+    "head": {
+      "commit": "1c8ce649a2aea6b4e1f20a11eecf5597598b8dee",
+      "tree": "78b7aee2d4cc903074aff7e60d50a0bd784138e6",
+      "parents": [
+        "ae6be7b6f539e56021d5432835b62e631f0a8e16"
+      ]
+    },
+    "testedGitHubSyntheticMerge": {
+      "commit": "0c54cb21d38b63945620c1b78df6a9abd6c1250a",
+      "tree": "78b7aee2d4cc903074aff7e60d50a0bd784138e6",
+      "parents": [
+        "ce0dc93544b01ed1d0e284a7d345da5718564d3d",
+        "1c8ce649a2aea6b4e1f20a11eecf5597598b8dee"
+      ]
+    },
+    "headAndTestedTreesIdentical": true,
+    "retainedOriginalReportIdentity": true,
+    "implementationToFinalHeadMapping": "implementation-to-final-head.json"
+  },
+  "artifacts": [
+    {
+      "kind": "ack",
+      "verification": "ack-verification.json",
+      "githubArtifactId": 16720034293,
+      "archive": "crisplogo-ack-16720034293.zip",
+      "bytes": 4693,
+      "sha256": "0f2a13b474a86fa20f6a15210fee77533b8425b67c125f4edbafd4d98602bf86"
+    },
+    {
+      "kind": "crispllvm",
+      "verification": "crispllvm-verification.json",
+      "githubArtifactId": 16721660601,
+      "archive": "crisplogo-crispllvm-16721660601.zip",
+      "bytes": 4458,
+      "sha256": "f4081ce2191a2916eb82283fcc768de6942eef0a6a1eecaaf2e15428138ab00c"
+    }
+  ],
+  "ack": {
+    "targets": {
+      "em44": [
+        "compact-console",
+        "compact-range-failure"
+      ],
+      "linux386": [
+        "compact-console",
+        "compact-range-failure"
+      ],
+      "em22": [
+        "bounds",
+        "compact-console",
+        "compact-range-failure",
+        "depth",
+        "underflow",
+        "wide-product"
+      ]
+    },
+    "allRequiredObservationsMatch": true,
+    "em22MeasuredLimitsAndNoTrapFlagsVerified": true,
+    "missingRuntimeAndMixedModelRejectionsVerified": true
+  },
+  "crispllvm": {
+    "package": "0.6.1",
+    "adapter": "0.8.0",
+    "passed": 20,
+    "total": 20,
+    "newCases": [
+      "pfs-ext",
+      "pfs-ext-depth",
+      "pfs-ext-cancel"
+    ],
+    "allRequiredObservationsMatch": true
+  },
+  "allJobsSucceeded": true,
+  "allArchiveSizesAndDigestsMatch": true,
+  "originalExtractedReportsPreserved": true,
+  "initialRun": "initial/workflow-run.json"
+}

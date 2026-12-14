@@ -5,8 +5,9 @@ current consumer/supplier pins before starting a task. Push coherent
 checkpoints to the working branch. When a task lands, move its result and
 exact evidence to [HISTORY.md](HISTORY.md).
 
-This queue was reconciled on **14 December 2026** through the CL10.12/CL11.12
-word reporters. The [qualification record](docs/qualification/2026-12-14-word-reporters.md)
+This queue was reconciled on **14 December 2026** through the CL10.13/CL11.13
+FIRST and extension-helper slices. Their
+[qualification record](docs/qualification/2026-12-14-first-extension.md)
 links the native, browser, package and hosted toolchain results. Each linked
 task defines its prerequisite, deliverable, completion criteria and scope
 boundary. An unchecked task may be implementation, evidence preservation,
@@ -89,8 +90,9 @@ the word-reporter qualification also retains its separately tested archive.
 ## 3. Implement the next measured language slices
 
 JavaScript `WRAP`, palette commands, `INT`, `ABS`, `SETPOS`, `RANDOM`/`RERANDOM`, `SIN`,
-`REMAINDER`, `WHILE` and `BEFORE?`/`BEFOREP`, and rich-C99 word `LAST`/`BUTLAST`/`MEMBER`,
-are implemented with interpreter/C99 parity regressions. See
+`REMAINDER`, `WHILE`, `BEFORE?`/`BEFOREP` and `FIRST`, and rich-C99 word
+`LAST`/`BUTLAST`/`MEMBER` and bounded direct `OUTPUT` self-calls are implemented
+with interpreter/C99 parity regressions. See
 [the language-slice record](docs/qualification/2026-12-13-language-slices.md)
 and [HISTORY.md](HISTORY.md) for CL10.3–11 and CL11.11.
 The [RANDOM/SIN record](docs/qualification/2026-12-13-js-random-sin.md)
@@ -109,14 +111,22 @@ closes CL10.12/CL11.12 with ordered word comparison, owned word suffixes and
 the unchanged parent-path helper. All three browser engines, the 17-case
 CrispLLVM corpus, ACK and the six-host desktop baseline replay passed.
 
-- [ ] **[CL10.13 · JavaScript startup FIRST](docs/COMPILER-TARGETS.md#cl1013-javascript-startup-first-reporter).**
-  Startup now reaches `FIRST` at 35:23. Admit the existing word/list
-  operation with independent native and packaged-browser comparisons,
-  then record the next refusal. Complete sorting helpers remain separate.
-- [ ] **[CL11.13 · C99 extension-helper tail call](docs/COMPILER-TARGETS.md#cl1113-c99-archived-extension-helper-tail-call).**
-  Full `pfs` now reaches its `pfs.ext` direct `OUTPUT` self-call at 53:6.
-  Define the bounded call rule, execute the unchanged helper and re-audit.
-  General tail-call optimization, filesystems and HTTP retain separate scope.
+The [FIRST/extension record](docs/qualification/2026-12-14-first-extension.md)
+closes **CL10.13/CL11.13**, merged in
+[#106](https://github.com/CrispStrobe/CrispLogo/pull/106). FIRST preserves the
+word/list value model. The unchanged extension helper uses retired local
+bindings and the existing 32-call budget. Native checks, all three browsers,
+17 offline exports, the 20-case CrispLLVM corpus, ACK and all six desktop
+baseline hosts passed; original reports and the tested package are retained.
+
+- [ ] **[CL10.14 · JavaScript startup REVERSE](docs/COMPILER-TARGETS.md#cl1014-javascript-startup-reverse-reporter).**
+  Startup now reaches `REVERSE` at 36:24. Preserve word spelling, outer-list
+  reversal, owned nested values, one-time effects and staged-input limits.
+  `FPUT`, `BUTFIRST` and complete sorting remain separate measured slices.
+- [ ] **[CL11.14 · C99 MIME-helper escaped word](docs/COMPILER-TARGETS.md#cl1114-c99-archived-mime-helper-escaped-word).**
+  Full `pfs` now reaches the escaped MIME word at 66:25. Define the bounded
+  ASCII literal form and execute unchanged `pfs.mime` with `pfs.ext`.
+  General escapes, page construction, HTTP and filesystems remain separate.
 
 The [current eleven-source matrix](docs/COMPILER-TARGETS.md#remaining-reviewed-source-coverage)
 admits **5/11 C99** and **4/11 JavaScript** programs. It records the other

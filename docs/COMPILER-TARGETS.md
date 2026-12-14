@@ -771,6 +771,14 @@ limit for parenthesized calls. Re-audit all eleven sources and record the
 next refusal. `BUTFIRST`, `FPUT`, `REVERSE`, complete sorting-helper execution
 and full startup admission remain separate measured slices.
 
+**14 December completion:** [PR #106](https://github.com/CrispStrobe/CrispLogo/pull/106)
+adds the existing word/list selection rule, 34 independently expected output
+lines, six native JavaScript regressions, and worker/browser/offline-export
+coverage. Startup advances to `REVERSE` at 36:24. The
+[qualification record](qualification/2026-12-14-first-extension.md) records
+the source identity, native results, extracted-package checks, all three
+browser engines and 17 edited/downloaded offline exports.
+
 ### CL11.13 C99 archived extension helper tail call
 
 **Prerequisite:** CL11.12 and unchanged `pfs` reaching the direct `OUTPUT`
@@ -786,6 +794,47 @@ source diagnostics and cancellation. Execute the helper natively and through
 the selected Wasm/CrispLLVM route, then re-audit the complete server and
 record its next refusal. HTTP, filesystems, general tail-call optimization
 and unrestricted dynamic evaluation remain outside this helper slice.
+
+**14 December completion:** [PR #106](https://github.com/CrispStrobe/CrispLogo/pull/106)
+uses ordered inputs and empty dynamic frame links to preserve the
+interpreter's retired-binding semantics and the existing 32-call budget.
+The unchanged helper, deliberate 33-call failure and cancellation/restart
+passed native, Wasm and released-CrispLLVM acceptance. Full `pfs` now
+reaches its escaped MIME word at 66:25. The
+[qualification record](qualification/2026-12-14-first-extension.md) records
+the exact rule, source identity, 20-case CrispLLVM corpus, all three browser
+engines, ACK and six-host desktop baseline results.
+
+### CL10.14 JavaScript startup REVERSE reporter
+
+**Prerequisite:** CL10.13 and unchanged startup reaching `REVERSE` at 36:24.
+**Deliver:** expose the existing interpreter/C99 word and list reversal
+operation in JavaScript using the admitted value model. **Done when**
+independent interpreter/C99 and extracted browser-compiler runs agree for
+empty, ordinary and numeric words, preserved leading zeros, runtime byte
+words, flat/nested lists and owned computed lists. Reverse the outer list
+order without reversing nested contents. Preserve one-time input effects,
+returned ownership, authored diagnostics and the shared staged-input bound
+for parenthesized calls. Re-audit all eleven sources and record the next
+refusal. `FPUT`, `BUTFIRST`, full sorting-helper execution and full startup
+admission remain separate measured slices.
+
+### CL11.14 C99 archived MIME helper escaped word
+
+**Prerequisite:** CL11.13 and unchanged `pfs` reaching the quoted vertical-bar
+word `"|image/svg+xml|` at 66:25. **Deliver:** define and admit the bounded
+ASCII escaped-word form required by the unchanged `pfs.mime` helper,
+preserving the interpreter's literal spelling and token boundaries.
+**Done when** the unchanged `pfs.ext` and `pfs.mime` helpers agree with the
+interpreter natively and through the selected Wasm/CrispLLVM route for all
+listed extensions, mixed case, missing/empty extensions and the binary
+fallback. Check spaces and metacharacters within the admitted literal form,
+unterminated delimiters, length limits, authored positions and preservation
+of a previous output after refusal. Keep numeric-looking escaped words as
+words, and state explicit refusals for unadmitted escape/non-ASCII forms.
+Re-audit the complete server and record its next refusal. Dynamic evaluation,
+arbitrary Unicode/escape support, page construction, HTTP and filesystems
+retain separate scope.
 
 ### CL12.11 Conditional compact profile extension
 
@@ -804,7 +853,7 @@ EM route requires a measured deficiency in the existing C89 route.
 
 ### Remaining reviewed-source coverage
 
-The source-built compiler with CL10.3–12 and CL11.11–12 was audited on 14 December with
+The source-built compiler with CL10.3–13 and CL11.11–13 was audited on 14 December with
 `python3 scripts/audit_compiler_examples.py --target c99` and `--target js`.
 The denominator is the eleven unchanged members of the admitted source ZIP.
 This is compile admission, not execution of every admitted program.
@@ -814,7 +863,8 @@ This is compile admission, not execution of every admitted program.
 [REMAINDER audit](qualification/2026-12-13-js-remainder.md#complete-reviewed-source-audit) ·
 [WHILE audit](qualification/2026-12-13-js-while.md#complete-source-audit-and-remaining-work) ·
 [WRAP audit](qualification/2026-12-14-js-wrap.md#archive-audit) ·
-[Word-reporter audit](qualification/2026-12-14-word-reporters.md#reviewed-source-audit).
+[Word-reporter audit](qualification/2026-12-14-word-reporters.md#reviewed-source-audit) ·
+[FIRST/extension audit](qualification/2026-12-14-first-extension.md#reviewed-source-audit).
 
 | Source | C99 admission / first refusal | JavaScript admission / first refusal |
 | --- | --- | --- |
@@ -822,12 +872,12 @@ This is compile admission, not execution of every admitted program.
 | `demos/sound` | `PLAYING?`, 39:6 | Same |
 | `games/parcel` | Admitted | Admitted |
 | `network/ping` | `FOREACH`, 6:3 | Same |
-| `pfs` | Direct `OUTPUT` self-call in `pfs.ext`, 53:6 — CL11.13 | Same frontend refusal; word `LAST`/`BUTLAST`/`MEMBER` remain C99-only |
+| `pfs` | Escaped MIME word, 66:25 — CL11.14 | Same frontend refusal; word `LAST`/`BUTLAST`/`MEMBER` and direct self-returns remain C99-only |
 | `samples/hello` | Admitted | Admitted |
 | `samples/square` | Admitted | Admitted |
 | `samples/stars` | Admitted | Admitted |
 | `samples/webturtle` | Parenthesized `http.element`, 17:7 | Same |
-| `startup` | Admitted | `FIRST`, 35:23 — CL10.13 |
+| `startup` | Admitted | `REVERSE`, 36:24 — CL10.14 |
 | `tools/migrate` | `DIR?`, 12:10 | Same |
 
 Thus C99 admits 5/11 and JavaScript 4/11 in this selected corpus. Preserve

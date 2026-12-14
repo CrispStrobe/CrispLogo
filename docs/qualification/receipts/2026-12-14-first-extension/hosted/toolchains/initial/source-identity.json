@@ -1,0 +1,19 @@
+{
+  "implementation": {
+    "commit": "ae6be7b6f539e56021d5432835b62e631f0a8e16",
+    "tree": "53b087f4dbbf20c2ae1888ed1fdc497053e80715",
+    "parents": [
+      "ce0dc93544b01ed1d0e284a7d345da5718564d3d"
+    ]
+  },
+  "testedGitHubSyntheticMerge": {
+    "commit": "b9d531c2b703a64beddce98df1af070f9d21ccef",
+    "tree": "53b087f4dbbf20c2ae1888ed1fdc497053e80715",
+    "parents": [
+      "ce0dc93544b01ed1d0e284a7d345da5718564d3d",
+      "ae6be7b6f539e56021d5432835b62e631f0a8e16"
+    ]
+  },
+  "identicalTrees": true,
+  "retainedOriginalReportIdentity": true
+}

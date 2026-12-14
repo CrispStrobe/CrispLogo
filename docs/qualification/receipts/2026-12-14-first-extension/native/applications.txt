@@ -1,0 +1,42 @@
+test_clear_visibility_and_pen_state (__main__.DrawingTests.test_clear_visibility_and_pen_state) ... ok
+test_palette_strokes_and_mutable_background_slot (__main__.DrawingTests.test_palette_strokes_and_mutable_background_slot) ... ok
+test_rejection_and_fresh_turtle_on_same_host (__main__.DrawingTests.test_rejection_and_fresh_turtle_on_same_host) ... ok
+test_relocated_svg_and_observable_pose (__main__.DrawingTests.test_relocated_svg_and_observable_pose) ... ok
+test_turtle_capability_and_rejection (__main__.DrawingTests.test_turtle_capability_and_rejection) ... ok
+test_unchanged_shipped_square (__main__.DrawingTests.test_unchanged_shipped_square) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.981s
+
+OK
+test_absolute_lines_palette_aliases_and_window_restore (__main__.StarsTests.test_absolute_lines_palette_aliases_and_window_restore) ... ok
+test_archived_definition_needs_explicit_invocation (__main__.StarsTests.test_archived_definition_needs_explicit_invocation) ... ok
+test_host_random_and_explicit_seed (__main__.StarsTests.test_host_random_and_explicit_seed) ... ok
+test_host_rejection_unwinds_and_restores_seeded_state (__main__.StarsTests.test_host_rejection_unwinds_and_restores_seeded_state) ... ok
+test_malformed_inputs_and_missing_device (__main__.StarsTests.test_malformed_inputs_and_missing_device) ... ok
+test_movement_after_wrap_without_a_viewport_reports_its_source_position (__main__.StarsTests.test_movement_after_wrap_without_a_viewport_reports_its_source_position) ... ok
+test_seeded_code_and_license_travel_together (__main__.StarsTests.test_seeded_code_and_license_travel_together) ... ok
+test_seeded_stars_match_interpreter_and_geometry (__main__.StarsTests.test_seeded_stars_match_interpreter_and_geometry) ... ok
+test_setpos_orders_dynamic_arguments_and_accepts_a_list_tail (__main__.StarsTests.test_setpos_orders_dynamic_arguments_and_accepts_a_list_tail) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.683s
+
+OK
+test_archive_audit (__main__.StartupTests.test_archive_audit) ... ok
+test_archived_source_alone_defines_helpers_without_printing_or_drawing (__main__.StartupTests.test_archived_source_alone_defines_helpers_without_printing_or_drawing) ... ok
+test_divisors_and_insertion_sort (__main__.StartupTests.test_divisors_and_insertion_sort) ... ok
+test_first_archived_failure_reduced_to_numeric_fixture (__main__.StartupTests.test_first_archived_failure_reduced_to_numeric_fixture) ... ok
+test_nonboolean_while_condition_reports_error_before_body (__main__.StartupTests.test_nonboolean_while_condition_reports_error_before_body) ... ok
+test_signed_arcs_and_circles_match_each_interpreter_stroke (__main__.StartupTests.test_signed_arcs_and_circles_match_each_interpreter_stroke) ... ok
+test_while_rechecks_side_effects_preserves_repcount_and_unwinds_stop (__main__.StartupTests.test_while_rechecks_side_effects_preserves_repcount_and_unwinds_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.642s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 1.474s
+
+OK

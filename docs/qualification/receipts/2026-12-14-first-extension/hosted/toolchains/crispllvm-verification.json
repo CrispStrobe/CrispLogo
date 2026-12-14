@@ -1,0 +1,92 @@
+{
+  "runId": 49220882851,
+  "jobId": 151422007333,
+  "jobConclusion": "success",
+  "headCommit": "1c8ce649a2aea6b4e1f20a11eecf5597598b8dee",
+  "initialImplementationCommit": "ae6be7b6f539e56021d5432835b62e631f0a8e16",
+  "testedSyntheticMerge": "0c54cb21d38b63945620c1b78df6a9abd6c1250a",
+  "sourceTree": "78b7aee2d4cc903074aff7e60d50a0bd784138e6",
+  "identicalSourceTrees": true,
+  "githubArtifactId": 16721660601,
+  "githubDigest": "sha256:f4081ce2191a2916eb82283fcc768de6942eef0a6a1eecaaf2e15428138ab00c",
+  "archive": "crisplogo-crispllvm-16721660601.zip",
+  "archiveBytes": 4458,
+  "archiveSha256": "f4081ce2191a2916eb82283fcc768de6942eef0a6a1eecaaf2e15428138ab00c",
+  "archiveSizeMatches": true,
+  "archiveDigestMatches": true,
+  "members": [
+    {
+      "path": "crispllvm.json",
+      "bytes": 16614,
+      "sha256": "4a42a384b5824ef8df5d6f71fe855ee661015d9b31708def0a3af92f377492b0"
+    },
+    {
+      "path": "crisplogo-revision.txt",
+      "bytes": 41,
+      "sha256": "2b6d436e7845d55d708a2abbf66100ec2437a64b1235d95afdbefed099eae32c"
+    }
+  ],
+  "qualificationSha256": "cdff8310abd2c67636311a73137da5125430fa96ecd1e29c45cf15c7d5cdfaa8",
+  "package": "0.6.1",
+  "adapter": "0.8.0",
+  "packageSourceRevision": "3092ee5f34b8a6a2df91f9eff43df1aa3d7ce6c3",
+  "manifestSha256": "3165971c11cc11074bc7c68db43978ad981bf5d6e400a19de6e99c1dbb53da55",
+  "logocSha256": "0aaddae0e04999d7995dbadd9ca7c47c63cd8806ba9f6d89db3cdfc427688b03",
+  "compilerMatchesACKJob": true,
+  "nativeCompiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "node": "v22.12.0",
+  "newCases": [
+    {
+      "case": "pfs-ext",
+      "sourceSha256": "440d81adfd3baa5dee79998f585d711918bcba5b90200f5281d7302ebb1c1687",
+      "expectedStdoutSha256": "07c9a5457d5082a7570df800fc30c2442bda00c220a05a3027935374e5ee064d",
+      "expectedOutputLines": 15,
+      "exitCode": 0,
+      "nativeAndWasmMatch": true,
+      "wasmBytes": 57279
+    },
+    {
+      "case": "pfs-ext-depth",
+      "sourceSha256": "714a51cddd811d2fc10ce2009c7a12a3fab3fe43abc1a8bc73d50265769166bf",
+      "expectedStdoutSha256": "46210dddc66714c3d8d226711510cf8421774214016c508c72a833a05370f6b5",
+      "expectedOutputLines": 1,
+      "exitCode": 1,
+      "nativeAndWasmMatch": true,
+      "wasmBytes": 43840
+    },
+    {
+      "case": "pfs-ext-cancel",
+      "sourceSha256": "688b48c11739c6739e3731eba2a59ea4d35f648f29d1f502752490d32259f71e",
+      "expectedStdoutSha256": "1e360fb0da4100c24a70e99022b04f25a8c69f2dcdca8c282fb71a9083426f92",
+      "expectedOutputLines": 2,
+      "exitCode": 0,
+      "nativeAndWasmMatch": true,
+      "wasmBytes": 53848
+    }
+  ],
+  "passed": 20,
+  "total": 20,
+  "passedCases": [
+    "semantics",
+    "computed-lists",
+    "word-member",
+    "pfs-parent",
+    "pfs-ext",
+    "pfs-ext-depth",
+    "pfs-ext-cancel",
+    "parcel-balanced",
+    "parcel-uneven",
+    "parcel-invalid",
+    "parcel-eof",
+    "input-original",
+    "input-changed",
+    "source-changed",
+    "located-error",
+    "input-too-long",
+    "input-nul",
+    "square-callbacks",
+    "cancel-restart",
+    "dynamic-run-refused"
+  ],
+  "sourceInputHostHashesAndAllObservationsVerified": true
+}

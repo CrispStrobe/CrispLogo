@@ -1,0 +1,250 @@
+{
+  "qualified": true,
+  "runId": 49220882855,
+  "jobId": 151422004425,
+  "jobConclusion": "success",
+  "sourceRevision": "1c8ce649a2aea6b4e1f20a11eecf5597598b8dee",
+  "sourceTree": "78b7aee2d4cc903074aff7e60d50a0bd784138e6",
+  "artifactId": 16720084236,
+  "artifactBytes": 508379,
+  "artifactSha256": "8ed28be9ceeed55a57b51d9031ae9b625e1a9050294acfa7746fcb0980c77326",
+  "githubDigestMatches": true,
+  "jobLogDecodedBytes": 398539,
+  "jobLogDecodedSha256": "24c2bfad956ef6bcf5422f2f628ab024d660e32617d7d84ed3f9ac05c0a4f6b9",
+  "package": {
+    "bytes": 235848,
+    "sha256": "2d287e715e09a1dd553d5968cd4b243baa2d7a7f36d76b2970fae66ccc1b3e12",
+    "manifestSha256": "06c5f7b599630e46b752bc080ea11ee79cfc47a282f3d04167e4cc454aafe4c9",
+    "buildSha256": "bfa83d2367e53932f72ce815cc4c3607d20602122d1311eb8d74673f82781444",
+    "members": 16,
+    "verifiedLocally": true,
+    "verificationCommand": "python3 scripts/package_logoc_browser.py verify <retained dist/logoc-browser.tar.gz>",
+    "verificationExitCode": 0
+  },
+  "workerSuites": {
+    "sourceBuilt": 26,
+    "relocated": 26
+  },
+  "packageTests": 6,
+  "offlineExports": 17,
+  "offlineLoadsPerExport": 2,
+  "offlineNetworkRequests": 0,
+  "offlineFirst": {
+    "sha256": "bf973d1ff566f46c6cab50c2640a655764ad045dc0e118f39e897ca0ab22d57a",
+    "stdin": "",
+    "stdout": "A\n0\n7\n-\n0\n0\n1\ni\n-\nn\n007\n007 [Blue]\ntrue\n0\n007\n0\n0.333333\n007\nkept [Blue [gold]]\nfalse\nfalse\ntrue\n2\nvisited\none\n1\nreplace\n007 [Blue gold]\nchanged\n007 [Blue [gold]]\n007\n9\n0\ntrue\n"
+  },
+  "browserEngines": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "nativeIdenticalCompilerOutputs": 26,
+      "firstJsSha256": "8ce03d8bf5e031f66813bd6c3a730d78514f9fd577e9cfc59119b94268c59594",
+      "pfsExtC99Sha256": "07d7844a7b4de9318dfcdb7369468c4d296ebc6abe683678f5a949d2af835b09",
+      "firstCompiler": "wasm",
+      "firstExpectedTranscriptLines": 34,
+      "firstNativeTranscriptSha256": "dc6f4ffc54a90c194ddbb718ed6ff9a0ec8f71042376ccc87a9a334cb18f02e1",
+      "sameModuleFirstReplays": 2,
+      "firstErrors": {
+        "first-list": {
+          "status": 1,
+          "text": "",
+          "diagnostics": [
+            {
+              "file": "first-list-failure.lgo",
+              "line": 2,
+              "column": 9,
+              "message": "Too few items in [] in probe"
+            }
+          ],
+          "events": []
+        },
+        "first-word": {
+          "status": 1,
+          "text": "",
+          "diagnostics": [
+            {
+              "file": "first-word-failure.lgo",
+              "line": 2,
+              "column": 9,
+              "message": "Too few items in  in probe"
+            }
+          ],
+          "events": []
+        }
+      },
+      "pfsExtensionModules": {
+        "pfs-ext": {
+          "bytes": 41108,
+          "sha256": "96d74741814456136bacc1327884b883cd59b98eb8829a145c536806631ccf4f"
+        },
+        "pfs-ext-depth": {
+          "bytes": 29906,
+          "sha256": "b3dc6b2939f5e0179bececb6f85e28649bc1cdc0e9be75ed784edd36e954bdeb"
+        },
+        "pfs-ext-cancel": {
+          "bytes": 46911,
+          "sha256": "50007210b901bd0d1ea99c305d5ed0642a7889409f262fed1f0db3ecb11da592"
+        }
+      },
+      "applicationSuite": "passed"
+    },
+    "firefox": {
+      "version": "153.0",
+      "nativeIdenticalCompilerOutputs": 26,
+      "firstJsSha256": "8ce03d8bf5e031f66813bd6c3a730d78514f9fd577e9cfc59119b94268c59594",
+      "pfsExtC99Sha256": "07d7844a7b4de9318dfcdb7369468c4d296ebc6abe683678f5a949d2af835b09",
+      "firstCompiler": "wasm",
+      "firstExpectedTranscriptLines": 34,
+      "firstNativeTranscriptSha256": "dc6f4ffc54a90c194ddbb718ed6ff9a0ec8f71042376ccc87a9a334cb18f02e1",
+      "sameModuleFirstReplays": 2,
+      "firstErrors": {
+        "first-list": {
+          "status": 1,
+          "text": "",
+          "diagnostics": [
+            {
+              "file": "first-list-failure.lgo",
+              "line": 2,
+              "column": 9,
+              "message": "Too few items in [] in probe"
+            }
+          ],
+          "events": []
+        },
+        "first-word": {
+          "status": 1,
+          "text": "",
+          "diagnostics": [
+            {
+              "file": "first-word-failure.lgo",
+              "line": 2,
+              "column": 9,
+              "message": "Too few items in  in probe"
+            }
+          ],
+          "events": []
+        }
+      },
+      "pfsExtensionModules": {
+        "pfs-ext": {
+          "bytes": 41108,
+          "sha256": "96d74741814456136bacc1327884b883cd59b98eb8829a145c536806631ccf4f"
+        },
+        "pfs-ext-depth": {
+          "bytes": 29906,
+          "sha256": "b3dc6b2939f5e0179bececb6f85e28649bc1cdc0e9be75ed784edd36e954bdeb"
+        },
+        "pfs-ext-cancel": {
+          "bytes": 46911,
+          "sha256": "50007210b901bd0d1ea99c305d5ed0642a7889409f262fed1f0db3ecb11da592"
+        }
+      },
+      "applicationSuite": "passed"
+    },
+    "webkit": {
+      "version": "26.5",
+      "nativeIdenticalCompilerOutputs": 26,
+      "firstJsSha256": "8ce03d8bf5e031f66813bd6c3a730d78514f9fd577e9cfc59119b94268c59594",
+      "pfsExtC99Sha256": "07d7844a7b4de9318dfcdb7369468c4d296ebc6abe683678f5a949d2af835b09",
+      "firstCompiler": "wasm",
+      "firstExpectedTranscriptLines": 34,
+      "firstNativeTranscriptSha256": "dc6f4ffc54a90c194ddbb718ed6ff9a0ec8f71042376ccc87a9a334cb18f02e1",
+      "sameModuleFirstReplays": 2,
+      "firstErrors": {
+        "first-list": {
+          "status": 1,
+          "text": "",
+          "diagnostics": [
+            {
+              "file": "first-list-failure.lgo",
+              "line": 2,
+              "column": 9,
+              "message": "Too few items in [] in probe"
+            }
+          ],
+          "events": []
+        },
+        "first-word": {
+          "status": 1,
+          "text": "",
+          "diagnostics": [
+            {
+              "file": "first-word-failure.lgo",
+              "line": 2,
+              "column": 9,
+              "message": "Too few items in  in probe"
+            }
+          ],
+          "events": []
+        }
+      },
+      "pfsExtensionModules": {
+        "pfs-ext": {
+          "bytes": 41108,
+          "sha256": "96d74741814456136bacc1327884b883cd59b98eb8829a145c536806631ccf4f"
+        },
+        "pfs-ext-depth": {
+          "bytes": 29906,
+          "sha256": "b3dc6b2939f5e0179bececb6f85e28649bc1cdc0e9be75ed784edd36e954bdeb"
+        },
+        "pfs-ext-cancel": {
+          "bytes": 46911,
+          "sha256": "50007210b901bd0d1ea99c305d5ed0642a7889409f262fed1f0db3ecb11da592"
+        }
+      },
+      "applicationSuite": "passed"
+    }
+  },
+  "nodePfsExtensionModules": {
+    "pfs-ext": {
+      "bytes": 41108,
+      "sha256": "96d74741814456136bacc1327884b883cd59b98eb8829a145c536806631ccf4f"
+    },
+    "pfs-ext-depth": {
+      "bytes": 29906,
+      "sha256": "b3dc6b2939f5e0179bececb6f85e28649bc1cdc0e9be75ed784edd36e954bdeb"
+    },
+    "pfs-ext-cancel": {
+      "bytes": 46911,
+      "sha256": "50007210b901bd0d1ea99c305d5ed0642a7889409f262fed1f0db3ecb11da592"
+    }
+  },
+  "pfsExtensionResults": {
+    "positive": {
+      "status": 0,
+      "stdout": "\nhtml\nprofile\n\ncss\njson\n\n\n\ntxt\n\n002\n\njssvg\nmixed\n",
+      "stderr": "",
+      "transcriptSha256": "07c9a5457d5082a7570df800fc30c2442bda00c220a05a3027935374e5ee064d"
+    },
+    "depth": {
+      "status": 1,
+      "stdout": "start\n",
+      "stderr": "program.lgo:6:6: Too many nested operations in pfs.ext\n"
+    },
+    "cancel": {
+      "status": 0,
+      "stdout": "cancelled\nrestarted\n",
+      "stderr": ""
+    },
+    "basis": "The Node/WASI and each browser harness asserted these complete observations. Retained reports identify the executed modules by byte length and SHA-256."
+  },
+  "compilerProviderInputs": [
+    {
+      "name": "ceildiv",
+      "repository": "CrispStrobe/CrispLib",
+      "revision": "d5c90cdcff5355a69f3b9c2fd8bc149874656f22",
+      "cmakeOption": "CRISPLIB_CEILDIV_ROOT"
+    },
+    {
+      "name": "bcd_decode",
+      "repository": "CrispStrobe/CrispLib",
+      "revision": "504dbbd69b1f0a4dc94400414e5323ede0fb11c8",
+      "cmakeOption": "CRISPLIB_BCD_DECODE_ROOT"
+    }
+  ],
+  "emccVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 4.0.23 (7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed)",
+  "emsdkRevision": "7e1b0f258bba6269d03a505fb448f9eb91aa31ab",
+  "workflowSourceSha256": "ee584721e028f7b50948e62d4c17c2587f34632daa4d142a6debc2eac2a3ce2b",
+  "failedRunPreservedSeparately": 49218477673,
+  "compilerOutputsIdenticalToFailedRun": true
+}

@@ -40,6 +40,25 @@ The fork began at upstream Pico Logo commit `9fc26ed`, with its C11 text interpr
 
 ## 14 December 2026
 
+- **JavaScript FIRST and the C99 extension helper (CL10.13/CL11.13).**
+  [PR #106](https://github.com/CrispStrobe/CrispLogo/pull/106) merged at
+  `ac450916`. FIRST preserves word spelling, list ownership and ordered
+  effects. Rich C99 admits bounded direct `OUTPUT` self-calls with retired
+  local bindings, preserving the existing 32-call budget and enabling the
+  unchanged `pfs.ext` helper. Local tests pass 85 CTest targets, 100 JavaScript,
+  99 C99, 22 compact and 27 drawing/startup checks; hosted CTest also passes
+  the 86th SDL target. Source-built and relocated compiler workers each pass
+  26 checks. Chromium, Firefox and WebKit reproduce 26 compiler outputs and
+  pass application replay, including the helper's depth and cancellation
+  cases. Seventeen edited exports each run twice offline with zero requests.
+  Released CrispLLVM passes all 20 expected outcomes; ACK and all six native
+  desktop baseline targets pass. A browser JSON-transport test correction
+  preserves diagnostic whitespace, with both failed and successful original
+  evidence retained. All eight requested workflows passed before merge.
+  Startup now reaches `REVERSE` at 36:24 (CL10.14); `pfs` reaches an escaped
+  MIME word at 66:25 (CL11.14). Complete-source admission remains 4/11
+  JavaScript and 5/11 C99.
+  [Qualification, tested package and source identities](docs/qualification/2026-12-14-first-extension.md)
 - **JavaScript word ordering and C99 word suffixes (CL10.12/CL11.12).**
   [PR #105](https://github.com/CrispStrobe/CrispLogo/pull/105) implements
   `BEFORE?`/`BEFOREP` with Logo spelling, ordered effects and authored errors,

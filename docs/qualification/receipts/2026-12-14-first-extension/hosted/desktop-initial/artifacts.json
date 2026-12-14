@@ -1,0 +1,116 @@
+[
+  {
+    "id": 16720876248,
+    "name": "desktop-linux-arm64-receipts",
+    "size_in_bytes": 7176,
+    "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16720876248",
+    "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16720876248/zip",
+    "expired": false,
+    "created_at": "2026-12-14T05:37:09Z",
+    "expires_at": "2027-01-13T05:37:09Z",
+    "updated_at": "2026-12-14T05:37:09Z",
+    "digest": "sha256:541fb893b242563d57272599ba7f83da6b8ed5e2e25e28b2264323aff8e16a2b",
+    "workflow_run": {
+      "id": 49218475860,
+      "repository_id": 1482526593,
+      "head_repository_id": 1482526593,
+      "head_branch": "work/first-extension-helper-20261214",
+      "head_sha": "ae6be7b6f539e56021d5432835b62e631f0a8e16"
+    }
+  },
+  {
+    "id": 16720690780,
+    "name": "desktop-windows-arm64-receipts",
+    "size_in_bytes": 9639,
+    "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16720690780",
+    "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16720690780/zip",
+    "expired": false,
+    "created_at": "2026-12-14T05:31:26Z",
+    "expires_at": "2027-01-13T05:31:25Z",
+    "updated_at": "2026-12-14T05:31:26Z",
+    "digest": "sha256:8020d19878ee8633b86fb3a5c3be45de46f64ff22e071320605c85ca68706439",
+    "workflow_run": {
+      "id": 49218475860,
+      "repository_id": 1482526593,
+      "head_repository_id": 1482526593,
+      "head_branch": "work/first-extension-helper-20261214",
+      "head_sha": "ae6be7b6f539e56021d5432835b62e631f0a8e16"
+    }
+  },
+  {
+    "id": 16720262020,
+    "name": "desktop-macos-x86_64-receipts",
+    "size_in_bytes": 7273,
+    "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16720262020",
+    "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16720262020/zip",
+    "expired": false,
+    "created_at": "2026-12-14T05:30:41Z",
+    "expires_at": "2027-01-13T05:30:40Z",
+    "updated_at": "2026-12-14T05:30:41Z",
+    "digest": "sha256:caa2cce15a14aeb404072e732d69368ff92a77c8e22bc4a0fb2dedf105a2d56a",
+    "workflow_run": {
+      "id": 49218475860,
+      "repository_id": 1482526593,
+      "head_repository_id": 1482526593,
+      "head_branch": "work/first-extension-helper-20261214",
+      "head_sha": "ae6be7b6f539e56021d5432835b62e631f0a8e16"
+    }
+  },
+  {
+    "id": 16720097182,
+    "name": "desktop-generated-c99",
+    "size_in_bytes": 49075,
+    "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16720097182",
+    "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16720097182/zip",
+    "expired": false,
+    "created_at": "2026-12-14T05:21:53Z",
+    "expires_at": "2026-12-28T05:21:52Z",
+    "updated_at": "2026-12-14T05:21:53Z",
+    "digest": "sha256:5b28952260a4ea2830a80951c5b953a88958bda1f9e72e00ec803da190043c92",
+    "workflow_run": {
+      "id": 49218475860,
+      "repository_id": 1482526593,
+      "head_repository_id": 1482526593,
+      "head_branch": "work/first-extension-helper-20261214",
+      "head_sha": "ae6be7b6f539e56021d5432835b62e631f0a8e16"
+    }
+  },
+  {
+    "id": 16719732936,
+    "name": "desktop-macos-arm64-receipts",
+    "size_in_bytes": 7258,
+    "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16719732936",
+    "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16719732936/zip",
+    "expired": false,
+    "created_at": "2026-12-14T05:22:35Z",
+    "expires_at": "2027-01-13T05:22:34Z",
+    "updated_at": "2026-12-14T05:22:35Z",
+    "digest": "sha256:fb1c8f7cf8f42ea5c57ac83012987893296896019b61834a0b6b215d2db6a7ed",
+    "workflow_run": {
+      "id": 49218475860,
+      "repository_id": 1482526593,
+      "head_repository_id": 1482526593,
+      "head_branch": "work/first-extension-helper-20261214",
+      "head_sha": "ae6be7b6f539e56021d5432835b62e631f0a8e16"
+    }
+  },
+  {
+    "id": 16719677901,
+    "name": "desktop-linux-receipts",
+    "size_in_bytes": 4088,
+    "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16719677901",
+    "archive_download_url": "https://api.github.com/repos/CrispStrobe/CrispLogo/actions/artifacts/16719677901/zip",
+    "expired": false,
+    "created_at": "2026-12-14T05:21:54Z",
+    "expires_at": "2026-12-28T05:21:53Z",
+    "updated_at": "2026-12-14T05:21:54Z",
+    "digest": "sha256:f01c43f161dc2ce2511313403ac0173c8e73f38e15a5fefd69c3c0f3f9ee6258",
+    "workflow_run": {
+      "id": 49218475860,
+      "repository_id": 1482526593,
+      "head_repository_id": 1482526593,
+      "head_branch": "work/first-extension-helper-20261214",
+      "head_sha": "ae6be7b6f539e56021d5432835b62e631f0a8e16"
+    }
+  }
+]

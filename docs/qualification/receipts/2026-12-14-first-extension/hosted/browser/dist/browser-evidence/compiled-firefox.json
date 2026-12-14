@@ -1,0 +1,476 @@
+{
+  "engine": "firefox",
+  "modules": {
+    "terminal-readword": {
+      "bytes": 24248,
+      "sha256": "32334712cefe40c86b74ab9639dabf6428a64a9f21275323edcfa34753b61616"
+    },
+    "archived-hello": {
+      "bytes": 12703,
+      "sha256": "97c094e9af920f9adc58782701d96ab8123686d83684a86dbfd56ac2bc680b08"
+    },
+    "literal-lists": {
+      "bytes": 16159,
+      "sha256": "7b93d31e798fb5a1271c5528af7afc51c5346098ac6b0b34e0ff5699ae25db82"
+    },
+    "computed-lists": {
+      "bytes": 57587,
+      "sha256": "72fcef5f09d907e38411d4c5ba58266a467d561e74501d34f78f5401431bf6de"
+    },
+    "word-member": {
+      "bytes": 49126,
+      "sha256": "b840febccf0edc6c309a73b1e7beb2cdaecc1540e948733872ede70b56cbb81a"
+    },
+    "pfs-parent": {
+      "bytes": 53648,
+      "sha256": "7944ad9a0be37a9cd8b866a3f98604eefeeeaf69d1883e000d49770f03d4ef1c"
+    },
+    "pfs-ext": {
+      "bytes": 41108,
+      "sha256": "96d74741814456136bacc1327884b883cd59b98eb8829a145c536806631ccf4f"
+    },
+    "pfs-ext-depth": {
+      "bytes": 29906,
+      "sha256": "b3dc6b2939f5e0179bececb6f85e28649bc1cdc0e9be75ed784edd36e954bdeb"
+    },
+    "pfs-ext-cancel": {
+      "bytes": 46911,
+      "sha256": "50007210b901bd0d1ea99c305d5ed0642a7889409f262fed1f0db3ecb11da592"
+    },
+    "archived-parcel-prompts": {
+      "bytes": 42868,
+      "sha256": "1aec46f8c20cc581767a6414df5503ee706d07ca06512e2e205e2f0f3e5ce31b"
+    },
+    "semantics": {
+      "bytes": 38375,
+      "sha256": "ada6936d2fc7423dff9f5380162d1b22414f7399067298ce1f0ec571deada461"
+    },
+    "predicates": {
+      "bytes": 38334,
+      "sha256": "e3f6788d9710c1dade56e445d86983405857fae49f969f311bd936dae05da446"
+    },
+    "parcel-block": {
+      "bytes": 33376,
+      "sha256": "23b469b1512c3d0cba189d5fde68695b10b51a16246d17446963aa47454aa47d"
+    },
+    "item": {
+      "bytes": 38902,
+      "sha256": "79bc4545f1e41f579c88d5c4b8fe730702333b6ce7faf15781da920292e34a4e"
+    },
+    "boundary-n": {
+      "bytes": 32650,
+      "sha256": "234333a8750c506cea583318623f29564a976f7eeada915243df5872d261a033"
+    },
+    "boundary-item": {
+      "bytes": 32173,
+      "sha256": "8b42309dcd5d31f09fda8249c801436c29264d6368ea135e4a878cd2fd806783"
+    },
+    "block-runtime-error": {
+      "bytes": 31772,
+      "sha256": "45252f5955b0dc7afb453f08ad6033ed542e483b686e198db506d9e9c6d1095a"
+    },
+    "runtime-error": {
+      "bytes": 30791,
+      "sha256": "a07482d1117f4450c816b4adaa36bcd88d881e3ac439da1359fae479a1d262cf"
+    },
+    "cancel-restart": {
+      "bytes": 22981,
+      "sha256": "cf2c80fe68f553b7c333f6d22e735e5ac152293b857d4001c0278b45374651f3"
+    },
+    "archived-square": {
+      "bytes": 51031,
+      "sha256": "7be2d02a00ac1690603f7f23f942ec1530e64a8b90b8dad49adb9ce2c10489f5"
+    },
+    "wrap-viewport": {
+      "bytes": 47097,
+      "sha256": "a3ae2cab986877c2645acaa833950fcc13bc8751d93eda82bc4c98f495b2aab1"
+    },
+    "turtle-reset": {
+      "bytes": 48745,
+      "sha256": "8ae19648c4391fe0ab6c6f65b51ed6c9493bf0f619c09d709bca68c671af66fe"
+    },
+    "turtle-svg": {
+      "bytes": 52377,
+      "sha256": "2447e6ea4da08534d5fdb758601b36b21119c9ebe3059b9ec7b5f27d3d83e647"
+    },
+    "archived-stars": {
+      "bytes": 60342,
+      "sha256": "5d10db323a4c0de2be24c6bb3457fe8d8cfd6c42e41cc0c181afd770d32afe0c"
+    },
+    "archived-parcel": {
+      "bytes": 57199,
+      "sha256": "38fb6612404f07bd41fa724690ad64d555f69884e9ba63196eaa35bd4a855b4b"
+    },
+    "occupied-loop": {
+      "bytes": 22696,
+      "sha256": "c1d2e67996e4d8173c1c437f23369634c7e5058ec89a5470af8dc031a8897142"
+    }
+  },
+  "drawings": {
+    "archived-square": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          80
+        ],
+        [
+          0,
+          80,
+          80,
+          80
+        ],
+        [
+          80,
+          80,
+          79.9999924,
+          0
+        ],
+        [
+          79.9999924,
+          0,
+          -0.00000762939453,
+          9.5399048e-7
+        ]
+      ],
+      "ink": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "blank": [
+        0,
+        0
+      ]
+    },
+    "wrap-viewport": {
+      "segments": [
+        [
+          310,
+          40,
+          320,
+          40
+        ],
+        [
+          -320,
+          40,
+          -310,
+          40
+        ],
+        [
+          -310,
+          60,
+          -320,
+          60
+        ],
+        [
+          320,
+          60,
+          310,
+          60
+        ],
+        [
+          100,
+          230,
+          100,
+          240
+        ],
+        [
+          100,
+          -240,
+          100,
+          -230
+        ],
+        [
+          120,
+          -230,
+          120,
+          -240
+        ],
+        [
+          120,
+          240,
+          120,
+          230
+        ],
+        [
+          310,
+          230,
+          320,
+          240
+        ],
+        [
+          -320,
+          -240,
+          -310,
+          -230
+        ],
+        [
+          310,
+          200,
+          320,
+          215
+        ],
+        [
+          -320,
+          215,
+          -303.333344,
+          240
+        ],
+        [
+          -303.333344,
+          -240,
+          -290,
+          -220
+        ],
+        [
+          300,
+          100,
+          320,
+          100
+        ],
+        [
+          -320,
+          100,
+          320,
+          100
+        ],
+        [
+          -320,
+          100,
+          320,
+          100
+        ],
+        [
+          -320,
+          100,
+          -300,
+          100
+        ],
+        [
+          300,
+          80,
+          320,
+          80
+        ],
+        [
+          320,
+          80,
+          310,
+          80
+        ],
+        [
+          305,
+          -85,
+          335,
+          -85
+        ]
+      ],
+      "ink": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        255,
+        255,
+        192,
+        128
+      ],
+      "blank": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "turtle-reset": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          4,
+          0,
+          7
+        ]
+      ],
+      "ink": [
+        128
+      ],
+      "blank": [
+        0
+      ]
+    },
+    "turtle-svg": {
+      "segments": [
+        [
+          0,
+          0,
+          0,
+          40
+        ],
+        [
+          0,
+          40,
+          40,
+          40
+        ],
+        [
+          40,
+          40,
+          39.9999962,
+          0
+        ],
+        [
+          39.9999962,
+          0,
+          -0.00000381469727,
+          4.7699524e-7
+        ],
+        [
+          59.9999962,
+          -0.00000214568809,
+          59.9999962,
+          20.4999981
+        ],
+        [
+          80.5,
+          20.4999981,
+          80.5,
+          -0.00000190734863
+        ],
+        [
+          80.5,
+          -0.00000190734863,
+          60,
+          -0.00000166288862
+        ]
+      ],
+      "ink": [
+        128,
+        255
+      ],
+      "blank": [
+        0
+      ]
+    },
+    "archived-stars": {
+      "edges": 250,
+      "pixels": [
+        [
+          128,
+          128,
+          128,
+          255
+        ],
+        [
+          97,
+          32,
+          6,
+          255
+        ],
+        [
+          0,
+          0,
+          0,
+          255
+        ]
+      ],
+      "svgSha256": "17a8e02a8135fb835bfda7eb306fbde65c29d94754ef2c8e38d9bbd6d567d4f0"
+    }
+  },
+  "parcel": {
+    "balanced": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 2 Gold 3\nParcel weight 4 Choose blue or gold.\nBlue 2 Gold 7\nParcel weight 5 Choose blue or gold.\nBlue 7 Gold 7\nBalanced delivery!\n",
+      "status": 0
+    },
+    "uneven": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nBlue 2 Gold 0\nParcel weight 3 Choose blue or gold.\nBlue 5 Gold 0\nParcel weight 4 Choose blue or gold.\nBlue 9 Gold 0\nParcel weight 5 Choose blue or gold.\nBlue 14 Gold 0\nUneven delivery.\n",
+      "status": 0
+    },
+    "invalid": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended. Enter parcel to start again.\n",
+      "status": 0
+    },
+    "eof": {
+      "stdout": "Four parcels weigh 2 3 4 5. Balance the two shelves.\nParcel weight 2 Choose blue or gold.\nDelivery ended.\n",
+      "status": 0
+    }
+  },
+  "version": "153.0",
+  "workerLifecycle": {
+    "occupiedOutput": "occupied\n",
+    "stopped": "AbortError",
+    "retiredDeliveries": 4,
+    "parcel": [
+      "balanced with unused reply",
+      "fresh EOF"
+    ],
+    "hashError": "Compiled Logo application SHA-256 mismatch",
+    "budgetError": "Compiled Logo output limit exceeded",
+    "squareOutputBytes": 359
+  },
+  "inputIsolation": "Live Logo input requires cross-origin isolation",
+  "terminal": {
+    "stoppedAt": "Parcel weight 2 Choose blue or gold.",
+    "replays": [
+      {
+        "name": "balanced",
+        "replies": 4,
+        "stdoutBytes": 276
+      },
+      {
+        "name": "uneven",
+        "replies": 4,
+        "stdoutBytes": 275
+      },
+      {
+        "name": "invalid",
+        "replies": 1,
+        "stdoutBytes": 135
+      },
+      {
+        "name": "eof",
+        "replies": 0,
+        "stdoutBytes": 106
+      },
+      {
+        "name": "blank",
+        "replies": 1,
+        "stdoutBytes": 106
+      }
+    ],
+    "listPredicatesForBlankAndEOF": "false\ntrue\n"
+  },
+  "liveInput": {
+    "stopped": "AbortError",
+    "lateReply": "ignored",
+    "recovered": true,
+    "errors": [
+      "Input chunk must contain 1 to 4096 bytes",
+      "Input chunk must contain 1 to 4096 bytes",
+      "onInput must return a Uint8Array or null",
+      "input disconnected"
+    ],
+    "binary": {
+      "sha256": "6f6612410a1e79d31e05eaee6401ed1e4ec67479649d9157360c4594a47909da",
+      "chunkBytes": [
+        4096,
+        3
+      ],
+      "requestsIncludingEOF": 3
+    }
+  }
+}

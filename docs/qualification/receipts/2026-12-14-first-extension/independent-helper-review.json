@@ -1,0 +1,86 @@
+{
+  "leakSanitizer": "unsupported by ptrace executor; disabled after explicit LSan fatal diagnostic",
+  "checks": [
+    {
+      "case": "owned-nested-result-and-dynamic-parent",
+      "status": "pass",
+      "asan": true,
+      "ubsan": true,
+      "heapBytes": 4096,
+      "source": "to walk :n :value\nif :n < 1 [make \"answer :value output :tag]\nlocalmake \"tag \"retired\noutput walk (:n - 1) (list :n :value)\nend\nto shell\nlocalmake \"tag \"kept\nlocal \"answer\nprint walk 2 [007 [A]]\nprint :answer\nend\nshell\n",
+      "inputHex": "",
+      "outputHex": "6b6570740a31205b32205b303037205b415d5d5d0a"
+    },
+    {
+      "case": "effectful-later-input-rebinds-earlier-owned-input",
+      "status": "pass",
+      "asan": true,
+      "ubsan": true,
+      "heapBytes": 4096,
+      "source": "to mutate\nmake \"value (list \"changed [new])\nrepeat 3 [make \"junk list repcount [discard]]\nprint \"mutate\noutput \"effect\nend\nto walk :n :a :b\nif :n < 1 [output list :a :b]\nlocalmake \"value (list \"007 [keep])\noutput walk 0 :value mutate\nend\nmake \"saved walk 1 \" \"\nrepeat 20 [make \"trash list \"temporary repcount]\nprint :saved\nprint first :saved\n",
+      "inputHex": "",
+      "outputHex": "6d75746174650a5b303037205b6b6565705d5d206566666563740a303037205b6b6565705d0a"
+    },
+    {
+      "case": "owned-runtime-byte-tail-survives-return-and-collection",
+      "status": "pass",
+      "asan": true,
+      "ubsan": true,
+      "heapBytes": 4096,
+      "source": "to walk :n :value\nif :n < 1 [output :value]\nlocalmake \"transient list :value [gone]\noutput walk (:n - 1) butfirst :value\nend\nmake \"saved walk 2 readword\nrepeat 30 [make \"trash word \"unused repcount]\nprint :saved\n",
+      "inputHex": "5859800941620a",
+      "outputHex": "800941620a"
+    },
+    {
+      "case": "loop-input-versus-inherited-counter",
+      "status": "pass",
+      "asan": true,
+      "ubsan": true,
+      "heapBytes": 4096,
+      "source": "to probe :n :mark\nif :n < 1 [output list :mark repcount]\nrepeat 2 [output probe 0 repcount]\nend\nrepeat 3 [print probe 1 0]\n",
+      "inputHex": "",
+      "outputHex": "3120310a3120320a3120330a"
+    },
+    {
+      "case": "tail-stop-command-falls-through-caller",
+      "status": "pass",
+      "asan": true,
+      "ubsan": true,
+      "heapBytes": 4096,
+      "source": "to probe :n\nif :n < 1 [print \"done stop]\noutput probe 0\nend\nprobe 1\nprint \"after\n",
+      "inputHex": "",
+      "outputHex": "646f6e650a61667465720a"
+    },
+    {
+      "case": "zero-input-direct-return-discards-local",
+      "status": "pass",
+      "asan": true,
+      "ubsan": true,
+      "heapBytes": 4096,
+      "source": "to probe\nif :n < 1 [output :x]\nmake \"n :n - 1\nlocalmake \"x 77\noutput probe\nend\nmake \"x 8\nmake \"n 3\nprint probe\n",
+      "inputHex": "",
+      "outputHex": "380a"
+    },
+    {
+      "case": "profile-refusal-js",
+      "status": "pass",
+      "diagnostic": "program.lgo:3:1: output is outside the JavaScript profile",
+      "outputPreserved": true,
+      "source": "to probe :n\nif :n < 1 [output 0]\noutput probe (:n - 1)\nend\nprint probe 2\n"
+    },
+    {
+      "case": "profile-refusal-c89",
+      "status": "pass",
+      "diagnostic": "program.lgo:3:1: output is outside the compact C89 profile",
+      "outputPreserved": true,
+      "source": "to probe :n\nif :n < 1 [output 0]\noutput probe (:n - 1)\nend\nprint probe 2\n"
+    },
+    {
+      "case": "profile-refusal-mcs51",
+      "status": "pass",
+      "diagnostic": "program.lgo:1:4: MCS-51 reporter probe can finish without OUTPUT",
+      "outputPreserved": true,
+      "source": "to probe :n\nif :n < 1 [output 0]\noutput probe (:n - 1)\nend\nprint probe 2\n"
+    }
+  ]
+}

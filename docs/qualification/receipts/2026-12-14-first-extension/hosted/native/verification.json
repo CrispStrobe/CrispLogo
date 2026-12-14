@@ -1,0 +1,43 @@
+{
+  "schema": "crisplogo-native-receipt-verification-v1",
+  "runId": 49220882919,
+  "workflowRun": "https://github.com/CrispStrobe/CrispLogo/actions/runs/49220882919",
+  "jobId": 151422108209,
+  "jobConclusion": "success",
+  "headCommit": "1c8ce649a2aea6b4e1f20a11eecf5597598b8dee",
+  "implementationTree": "78b7aee2d4cc903074aff7e60d50a0bd784138e6",
+  "testedSyntheticMerge": "0c54cb21d38b63945620c1b78df6a9abd6c1250a",
+  "testedTree": "78b7aee2d4cc903074aff7e60d50a0bd784138e6",
+  "sourceTreeVerified": true,
+  "logBytes": 339747,
+  "logSha256": "96bdbaac48ad9c929de5df015d05b28032f4b547e963cf3e469273bb8efd2090",
+  "compressedBytes": 60994,
+  "compressedSha256": "3e13d5a3acf573f07181016456d4d264e3aba42deb49abd0329954f05ca431f4",
+  "nativeCtestTargets": 86,
+  "javascriptTests": 100,
+  "c99Tests": 99,
+  "compactTests": 22,
+  "evidenceLines": {
+    "nativeCtestTargets": [
+      "2026-12-14T05:48:55.1605515Z 100% tests passed out of 86"
+    ],
+    "javascriptTests": [
+      "2026-12-14T05:49:42.1430313Z \u2139 tests 100"
+    ],
+    "c99Tests": [
+      "2026-12-14T05:50:27.0837775Z Ran 99 tests in 33.288s"
+    ],
+    "compactTests": [
+      "2026-12-14T05:50:47.3531294Z Ran 22 tests in 3.020s"
+    ]
+  },
+  "logOrigin": "Decoded original GitHub Actions job log, retained losslessly as deterministic gzip.",
+  "scope": "Original Host tests + e2e job for PR #106, including the SDL CTest target. Optional firmware job is separately skipped. No SDL distributable is included in this receipt.",
+  "retainedFileSha256": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "checkout-commit.json": "94c7dde4dc01e2ca66016098056df04002e37923e1dca8165688f3c1adb22597",
+    "job.json": "fc1480e02d890777c0d101a8dbb42e3cd29e387f1d35511d65ad9926e3fea81c",
+    "job.log.gz": "3e13d5a3acf573f07181016456d4d264e3aba42deb49abd0329954f05ca431f4",
+    "workflow-run.json": "68ecf8816f8cdfb351fae59adad912cdaea8a6c65e63d6fd266f6aef9cdc7267"
+  }
+}

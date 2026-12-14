@@ -1,0 +1,101 @@
+{
+  "qualified": false,
+  "runId": 49218477673,
+  "jobId": 151414348762,
+  "jobConclusion": "failure",
+  "sourceRevision": "ae6be7b6f539e56021d5432835b62e631f0a8e16",
+  "sourceTree": "53b087f4dbbf20c2ae1888ed1fdc497053e80715",
+  "artifactId": 16720567203,
+  "artifactBytes": 428964,
+  "artifactSha256": "665c2a770825fa0b042a8a9e4607b9905a170ce547968f8633b102e8bb3b43a0",
+  "githubDigestMatches": true,
+  "jobLogDecodedBytes": 332339,
+  "jobLogDecodedSha256": "78a32bec850095b0f60ce707fd256414a6320e26839bc0180bd31061de15893b",
+  "package": {
+    "bytes": 235848,
+    "sha256": "84d9ce80c38366275e3403d0703b74f3994816c81898a32dce1af644288a76a0",
+    "manifestSha256": "c8183894daa4913370c28d81f0bb99d4af4c0c4a0965fa56e1e2c2718aca800d",
+    "buildSha256": "7d5b62e0ffd4d50dab7d513e03e0fd33c15fd77d411e984cfc2ac6b0e5c7b1f5",
+    "members": 16,
+    "verifiedLocally": true
+  },
+  "workerSuites": {
+    "sourceBuilt": 26,
+    "relocated": 26
+  },
+  "packageTests": 6,
+  "offlineExports": 17,
+  "offlineLoadsPerExport": 2,
+  "offlineNetworkRequests": 0,
+  "offlineFirst": {
+    "sha256": "bf973d1ff566f46c6cab50c2640a655764ad045dc0e118f39e897ca0ab22d57a",
+    "stdin": "",
+    "stdout": "A\n0\n7\n-\n0\n0\n1\ni\n-\nn\n007\n007 [Blue]\ntrue\n0\n007\n0\n0.333333\n007\nkept [Blue [gold]]\nfalse\nfalse\ntrue\n2\nvisited\none\n1\nreplace\n007 [Blue gold]\nchanged\n007 [Blue [gold]]\n007\n9\n0\ntrue\n"
+  },
+  "browserEngines": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "nativeIdenticalCompilerOutputs": 26,
+      "firstJsSha256": "8ce03d8bf5e031f66813bd6c3a730d78514f9fd577e9cfc59119b94268c59594",
+      "pfsExtC99Sha256": "07d7844a7b4de9318dfcdb7369468c4d296ebc6abe683678f5a949d2af835b09",
+      "applicationSuite": "failed in JavaScript diagnostic transport after compiled-Wasm replay"
+    },
+    "firefox": {
+      "version": "153.0",
+      "nativeIdenticalCompilerOutputs": 26,
+      "firstJsSha256": "8ce03d8bf5e031f66813bd6c3a730d78514f9fd577e9cfc59119b94268c59594",
+      "pfsExtC99Sha256": "07d7844a7b4de9318dfcdb7369468c4d296ebc6abe683678f5a949d2af835b09",
+      "applicationSuite": "not reached"
+    },
+    "webkit": {
+      "version": "26.5",
+      "nativeIdenticalCompilerOutputs": 26,
+      "firstJsSha256": "8ce03d8bf5e031f66813bd6c3a730d78514f9fd577e9cfc59119b94268c59594",
+      "pfsExtC99Sha256": "07d7844a7b4de9318dfcdb7369468c4d296ebc6abe683678f5a949d2af835b09",
+      "applicationSuite": "not reached"
+    }
+  },
+  "nodeAndChromiumPfsExtensionModules": {
+    "pfs-ext": {
+      "bytes": 41108,
+      "sha256": "96d74741814456136bacc1327884b883cd59b98eb8829a145c536806631ccf4f"
+    },
+    "pfs-ext-depth": {
+      "bytes": 29906,
+      "sha256": "b3dc6b2939f5e0179bececb6f85e28649bc1cdc0e9be75ed784edd36e954bdeb"
+    },
+    "pfs-ext-cancel": {
+      "bytes": 46911,
+      "sha256": "50007210b901bd0d1ea99c305d5ed0642a7889409f262fed1f0db3ecb11da592"
+    }
+  },
+  "pfsExtensionResults": {
+    "positive": "15-line expected transcript matched the native interpreter",
+    "depth": "exit 1, start\\n, program.lgo:6:6: Too many nested operations in pfs.ext",
+    "cancel": "exit 0, cancelled\\nrestarted\\n"
+  },
+  "failure": {
+    "step": 16,
+    "test": "tests/test_javascript_browser.mjs:278",
+    "expectedDiagnostic": "Too few items in  in probe",
+    "observedDiagnostic": "Too few items in in probe",
+    "cause": "JSON was written through textContent but read through innerText, which collapses rendered spaces.",
+    "correction": "Read JSON with textContent; preserve the exact two-space empty-word diagnostic."
+  },
+  "compilerProviderInputs": [
+    {
+      "name": "ceildiv",
+      "repository": "CrispStrobe/CrispLib",
+      "revision": "d5c90cdcff5355a69f3b9c2fd8bc149874656f22",
+      "cmakeOption": "CRISPLIB_CEILDIV_ROOT"
+    },
+    {
+      "name": "bcd_decode",
+      "repository": "CrispStrobe/CrispLib",
+      "revision": "504dbbd69b1f0a4dc94400414e5323ede0fb11c8",
+      "cmakeOption": "CRISPLIB_BCD_DECODE_ROOT"
+    }
+  ],
+  "emccVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 4.0.23 (7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed)",
+  "workflowSourceSha256": "ee584721e028f7b50948e62d4c17c2587f34632daa4d142a6debc2eac2a3ce2b"
+}

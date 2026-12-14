@@ -1,0 +1,35 @@
+{
+  "sha": "ae6be7b6f539e56021d5432835b62e631f0a8e16",
+  "node_id": "C_kwDOWF2PgdoAKGFlNmJlN2I2ZjUzOWU1NjAyMWQ1NDMyODM1YjYyZTYzMWYwYThlMTY",
+  "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/commits/ae6be7b6f539e56021d5432835b62e631f0a8e16",
+  "html_url": "https://github.com/CrispStrobe/CrispLogo/commit/ae6be7b6f539e56021d5432835b62e631f0a8e16",
+  "author": {
+    "name": "CrispStrobe",
+    "email": "154636388+CrispStrobe@users.noreply.github.com",
+    "date": "2026-12-14T05:18:38Z"
+  },
+  "committer": {
+    "name": "CrispStrobe",
+    "email": "154636388+CrispStrobe@users.noreply.github.com",
+    "date": "2026-12-14T05:18:38Z"
+  },
+  "tree": {
+    "sha": "53b087f4dbbf20c2ae1888ed1fdc497053e80715",
+    "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/trees/53b087f4dbbf20c2ae1888ed1fdc497053e80715"
+  },
+  "message": "Compile JavaScript FIRST and bounded C99 extension-helper returns\n\nImplement CL10.13 and CL11.13 with interpreter parity, retained call bounds, owned results and precise profile refusals. Add native regressions and package/browser/Wasm/CrispLLVM acceptance for the unchanged extension helper and FIRST word/list cases.",
+  "parents": [
+    {
+      "sha": "ce0dc93544b01ed1d0e284a7d345da5718564d3d",
+      "url": "https://api.github.com/repos/CrispStrobe/CrispLogo/git/commits/ce0dc93544b01ed1d0e284a7d345da5718564d3d",
+      "html_url": "https://github.com/CrispStrobe/CrispLogo/commit/ce0dc93544b01ed1d0e284a7d345da5718564d3d"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}
