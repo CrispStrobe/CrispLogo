@@ -34,6 +34,7 @@ for (const [profile, filename, fixture, invocation = ''] of [
     ['c89', 'compact-console.lgo', 'fixtures/compiler/compact-console.lgo'],
     ['c99', 'square.lgo', '../web/examples/square.lgo'],
     ['c99', 'pfs-parent.lgo', 'fixtures/compiler/pfs-parent.lgo'],
+    ['c99', 'pfs-ext.lgo', 'fixtures/compiler/pfs-ext.lgo'],
     ['c99', 'word-member.lgo', 'fixtures/compiler/word-member.lgo'],
     ['js', 'semantics.lgo', 'fixtures/compiler/semantics.lgo'],
     ['js', 'parcel.lgo', '../logo/games/parcel'],
@@ -46,6 +47,7 @@ for (const [profile, filename, fixture, invocation = ''] of [
     ['js', 'startup-remainder.lgo', 'fixtures/compiler/startup-remainder.lgo'],
     ['js', 'startup-while.lgo', 'fixtures/compiler/startup-while.lgo'],
     ['js', 'startup-before.lgo', 'fixtures/compiler/startup-before.lgo'],
+    ['js', 'startup-first.lgo', 'fixtures/compiler/startup-first.lgo'],
     ['js', 'startup-sin-angles.lgo', 'fixtures/compiler/startup-sin-angles.lgo'],
     ['js', 'startup-int.lgo', 'fixtures/compiler/startup-int.lgo'],
     ['js', 'startup-abs.lgo', 'fixtures/compiler/startup-abs.lgo']
@@ -59,7 +61,7 @@ for (const [profile, filename, fixture, invocation = ''] of [
         execFileSync(nativeCompiler, ['--target', profile, filename, '-o', output], {cwd: work});
         const generated = await compileLogo(source, {profile, filename});
         assert.equal(generated, await readFile(join(work, output), 'utf8'));
-        if (['startup-int.lgo', 'startup-abs.lgo', 'startup-sin.lgo', 'startup-remainder.lgo', 'startup-while.lgo', 'startup-before.lgo', 'startup-sin-angles.lgo',
+        if (['startup-int.lgo', 'startup-abs.lgo', 'startup-sin.lgo', 'startup-remainder.lgo', 'startup-while.lgo', 'startup-before.lgo', 'startup-first.lgo', 'startup-sin-angles.lgo',
             'stars-palette.lgo', 'stars-setpos.lgo', 'stars-random.lgo', 'wrap-viewport.lgo', 'stars.lgo'].includes(filename)) {
             const viewport = filename === 'wrap-viewport.lgo' ? {width: 320, height: 320} : undefined;
             let nativeEvents;
@@ -74,7 +76,7 @@ for (const [profile, filename, fixture, invocation = ''] of [
                     .trimEnd().split('\n').map(line => JSON.parse(line));
                 if (filename === 'startup-sin-angles.lgo') assert.equal(nativeEvents.length, 453);
             }
-            if (filename === 'startup-while.lgo' || filename === 'startup-before.lgo') {
+            if (['startup-while.lgo', 'startup-before.lgo', 'startup-first.lgo'].includes(filename)) {
                 execFileSync(nativeCompiler, ['--target', 'c99', filename, '-o', 'oracle.c'], {cwd: work});
                 const binary = join(work, 'oracle');
                 execFileSync(process.env.CC || 'cc', ['-std=c99', 'oracle.c', '-lm', '-o', binary], {cwd: work});
@@ -129,6 +131,8 @@ test('packaged JavaScript preserves numeric, word, loop, palette and SETPOS runt
         ['remainder-zero', 'print ReMaInDeR 3 -0.75', 9, "Can't divide by zero in probe"],
         ['before', 'print BeFoRe? [blue] [gold]', 9, "BeFoRe? doesn't like [blue] as input in probe"],
         ['before-right', 'print BeFoReP "a [gold]', 9, "BeFoReP doesn't like [gold] as input in probe"],
+        ['first-list', 'print FiRsT []', 9, 'Too few items in [] in probe'],
+        ['first-word', 'print FiRsT "', 9, 'Too few items in  in probe'],
         ['while', 'WhIlE [1] [print "unreachable]', 3, 'while is not true or false in probe'],
         ['while-no-output', 'WhIlE [empty] []', 3, 'while is not true or false in probe',
             'to empty\n  stop\nend\n'],

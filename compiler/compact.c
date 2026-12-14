@@ -70,7 +70,8 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
             if (binary_operator(node->op)) break;
             fprintf(errors, "%s:%u:%u: %s is outside the compact C89 profile\n",
                     filename, node->line, node->column,
-                    node->op == LC_LIST ? "a literal list" : node->text);
+                    node->op == LC_LIST ? "a literal list" :
+                    node->op == LC_OUTPUT_SELF ? "direct OUTPUT self-call" : node->text);
             return false;
         }
     }

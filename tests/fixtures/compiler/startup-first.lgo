@@ -1,0 +1,63 @@
+; Copyright 2026 CrispLogo contributors. MIT; see LICENSE.
+; FIRST preserves word spelling and list shape, including owned computed lists.
+to seen :label :value
+  make "calls :calls + 1
+  print :label
+  output :value
+end
+
+to replace.key
+  make "key [changed]
+  print "replace
+  output [later]
+end
+
+to head :value
+  output first :value
+end
+
+to keep.nested
+  localmake "temporary list (list "007 [Blue [gold]]) "tail
+  output first :temporary
+end
+
+print first "Alphabet
+print FiRsT "007
+print first 007
+print first -123
+print first -0
+print first 0.25
+print first 1000000
+print first 1e30 * 1e30
+print first 0 - (1e30 * 1e30)
+print first 0 * (1e30 * 1e30)
+print first [007 blue]
+print first [[007 [Blue]] tail]
+print listp first [[] tail]
+print count first [[] tail]
+print first first [[007]]
+print first first first [[007]]
+print first (list quotient 1 3 "ignored)
+print first (sentence [007 two] "tail)
+print first list list "kept [Blue [gold]] "tail
+print equalp first 7 "007
+print equalp first (list 7) "007
+print numberp first first [[1n2147483648]]
+print sum first first [[1n2147483648]] 2
+
+make "calls 0
+print (FiRsT seen "visited [one [two]])
+print :calls
+
+make "key [007 [Blue gold]]
+make "saved first (list :key replace.key)
+print :saved
+print :key
+
+make "owned keep.nested
+repeat 5 [make "discard list [unused] [new]]
+print :owned
+print head :owned
+print sum first :owned 2
+print first head :owned
+print empty? first [[] tail]

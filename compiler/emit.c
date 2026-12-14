@@ -463,6 +463,25 @@ static void statements(Emitter *e, int first, int loop)
         if (n->op == LC_CALL) {
             expression(e, id, loop, false);
             line(e, "lg_unused(run, value%d);", id);
+        } else if (n->op == LC_OUTPUT_SELF) {
+            const LcNode *call = &e->program->nodes[a];
+            for (int input = call->first; input; input = e->program->nodes[input].next)
+                expression(e, input, loop, true);
+            location(e, call);
+            line(e, "lg_poll(run);");
+            // Preserve the existing 32-call budget with an empty dynamic
+            // link: old locals disappear, but the next activation still
+            // increments depth. Inputs are already evaluated and rooted by
+            // the callee before its first collection checkpoint.
+            line(e, "frame->count = 0;");
+            indent(e);
+            // Tail transfer also unwinds this procedure's loops. Its input
+            // expressions saw the inner REPCOUNT; the next body inherits the
+            // procedure's entry REPCOUNT. A missing output propagates directly.
+            fprintf(e->out, "return procedure%d(run, frame, repcount", call->proc);
+            for (int input = call->first; input; input = e->program->nodes[input].next)
+                fprintf(e->out, ", value%d", input);
+            fputs(");\n", e->out);
         } else if (n->op == LC_WHILE) {
             line(e, "for (;;) {");
             e->indent++;

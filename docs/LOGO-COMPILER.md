@@ -107,6 +107,16 @@ value before word validation runs; a missing output is diagnosed at that
 procedure call. This retains the C99 rule even where the interpreter's error
 precedence differs. [Comparison and execution evidence](qualification/2026-12-14-word-reporters.md).
 
+`FIRST value` selects the first character of a word or the first element of
+a list. Numeric values use Logo's printed spelling: `first 007` reports `7`,
+`first "007` reports `0`, and `first [007 blue]` preserves the word `007`.
+Nested and computed list elements retain their shape and ownership after
+the input procedure returns. The input is evaluated once. An empty word or
+list reports `Too few items` at the authored `FIRST` call; a failing input
+reporter retains its own diagnostic. Parenthesized `(first value)` shares
+the existing staged-input bound. As with `BEFORE?`, a procedure used as an
+input must return a value under the compiled required-output rule.
+
 `RANDOM n` converts its bound to binary32, requires a finite value between
 1 and 2,147,483,647, then truncates it. It consumes one uint32 draw and
 reduces it modulo that integer, even when the bound is 1. The result is
@@ -172,7 +182,7 @@ combines these reporters with dynamic variables, nesting and structural equality
 The JavaScript profile allows 64 list levels and 65,535 elements per result,
 counting a nested list’s contents each time it appears. A stored procedure
 can have eight parenthesized `INT`, `ABS`, `SIN`, `REMAINDER`, `RANDOM`,
-`RERANDOM`, `BEFORE?`/`BEFOREP` or list calls waiting for inputs across its call chain.
+`RERANDOM`, `BEFORE?`/`BEFOREP`, `FIRST` or list calls waiting for inputs across its call chain.
 Crossing a limit reports the position of the call in the Logo source.
 
 `WHILE [predicate] [instructions]` is supported with a literal single-expression
@@ -494,11 +504,26 @@ file loading, optional inputs, general explicit-arity calls and escaped words. T
 `logoc` reports the authored filename, one-based line and byte column for
 an unsupported form. A failed compile preserves an existing output file.
 
-Direct self-calls in tail positions where the interpreter may reuse the
-current frame are refused. A recursive call with work left to do in the
-caller can use a fresh frame. This includes `output -alternate (:n - 1)`,
-where each returning call still applies its own minus sign. The C99 and compact
-C89 compilers both support this form. [Examples and execution results](qualification/2026-12-05-deferred-negation.md).
+Rich C99 supports an unparenthesized direct self-call as the complete input
+to `OUTPUT`/`OP`, such as `op pfs.ext :rest`. Inputs run once, left to right,
+while the current locals and loop `REPCOUNT` are still visible. The current
+activation's bindings then leave dynamic lookup, and the next call inherits
+the procedure's entry `REPCOUNT`. The return value, including no output from
+`STOP`, passes directly to the original caller. This preserves the
+interpreter's binding semantics while retaining the compiled limit of 32
+simultaneous calls. The interpreter reuses its frame and can therefore run
+longer direct self-call chains. The transfer polls for cancellation at its
+authored call, and reaching the call limit reports that position.
+
+This bounded rule is specific to rich C99. Direct command self-calls in a
+tail position and direct `OUTPUT` self-calls followed by an infix suffix
+remain refused; the
+JavaScript, compact C89 and MCS-51 profiles also refuse the new return form.
+Grouped recursive calls keep ordinary frames. A call with work left to do
+in its caller, including `output -alternate (:n - 1)`, keeps its existing
+semantics: each returning call applies its own minus sign. The C99 and
+compact C89 compilers both support that form.
+[Negated-return examples and execution results](qualification/2026-12-05-deferred-negation.md).
 
 The hosted frontend caps source at 1 MiB, physical lines at 255 bytes,
 the source for each procedure definition at the interpreter's 4 KiB buffer, procedures at

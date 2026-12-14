@@ -1,0 +1,11 @@
+; The unchanged helper has a 32-call compiled budget, including self-returns.
+to pfs.ext :name
+  if emptyp member ". :name [op "]
+  localmake "rest butfirst member ". :name
+  if emptyp member ". :rest [op lowercase :rest]
+  op pfs.ext :rest
+end
+
+print "start
+print pfs.ext ".................................TXT
+print "unreachable
