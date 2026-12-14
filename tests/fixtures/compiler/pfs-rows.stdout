@@ -1,0 +1,25 @@
+/folder
+/sd/folder
+/007
+/
+/sd//more
+<li class="entry dir"><span class=badge>DIR</span><a href=/Folder/>Folder/</a></li>
+<li class="entry dir"><span class=badge>DIR</span><a href=/sd/Folder/>Folder/</a></li>
+<li class="entry dir"><span class=badge>DIR</span><a href=/007/001/>001/</a></li>
+<li class="entry dir"><span class=badge>DIR</span><a href=//>/</a></li>
+<li class="entry dir"><span class=badge>DIR</span><a href=//>/</a></li>
+<li class="entry dir"><span class=badge>DIR</span><a href=/a&b/c"d<e>/>c"d<e>/</a></li>
+<li class="entry dir"><span class=badge>DIR</span><a href=/sd//more/>more/</a></li>
+<li class=entry><span class=badge>FILE</span><a href=/Folder>Folder</a><button class=delete data-f=Folder type=button>Delete</button></li>
+<li class=entry><span class=badge>FILE</span><a href=/sd/Folder>Folder</a><button class=delete data-f=Folder type=button>Delete</button></li>
+<li class=entry><span class=badge>FILE</span><a href=/007/001>001</a><button class=delete data-f=001 type=button>Delete</button></li>
+<li class=entry><span class=badge>FILE</span><a href=/></a><button class=delete data-f= type=button>Delete</button></li>
+<li class=entry><span class=badge>FILE</span><a href=/></a><button class=delete data-f= type=button>Delete</button></li>
+<li class=entry><span class=badge>FILE</span><a href=/a&b/c"d<e>>c"d<e></a><button class=delete data-f=c"d<e> type=button>Delete</button></li>
+<li class=entry><span class=badge>FILE</span><a href=/sd//more>more</a><button class=delete data-f=more type=button>Delete</button></li>
+<li class="entry dir"><span class=badge>DIR</span><a href=/sd/first/>first/</a></li>
+<li class=entry><span class=badge>FILE</span><a href=/sd/first>first</a><button class=delete data-f=first type=button>Delete</button></li>
+<li class="entry dir"><span class=badge>DIR</span><a href=/alpha/>alpha/</a></li>
+<li class=entry><span class=badge>FILE</span><a href=/sd/004>004</a><button class=delete data-f=004 type=button>Delete</button></li>
+<li class="entry dir"><span class=badge>DIR</span><a href=/held/>held/</a></li>
+<li class=entry><span class=badge>FILE</span><a href=/sd/kept>kept</a><button class=delete data-f=kept type=button>Delete</button></li>

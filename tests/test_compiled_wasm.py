@@ -220,6 +220,15 @@ def main():
              (1, b"", b"program.lgo:16:13: Out of space in pfs.parentlink\n")),
         ],
     }
+    row_helpers = (fixtures / "pfs-rows.lgo").read_bytes().split(b"\n; Qualification vectors\n", 1)[0]
+    row_boundaries = json.loads((fixtures / "pfs-rows-boundaries.json").read_text())
+    row_cases = {case["name"]: case for case in row_boundaries}
+    for case in row_boundaries:
+        diagnostic = case.get("diagnostic")
+        stderr = (f"program.lgo:{diagnostic['line']}:{diagnostic['column']}: {diagnostic['cause']}\n"
+                  .encode("ascii") if diagnostic else b"")
+        input_scenarios[case["name"]] = [(case["name"], case["stdin"].encode("ascii"),
+                                         (case["status"], case["stdout"].encode("ascii"), stderr))]
     drawing = json.loads((ROOT / "tests/fixtures/compiler/squares-trace.json").read_text())
     reset = json.loads((ROOT / "tests/fixtures/compiler/turtle-reset.json").read_text())
     placements = json.loads((fixtures / "stars-seed42.json").read_text())["placements"]
@@ -261,6 +270,12 @@ def main():
          (0, (fixtures / "http-element-boundary.stdout").read_bytes(), b"")),
         ("pfs-parentlink", (fixtures / "pfs-parentlink.lgo").read_bytes(),
          (0, (fixtures / "pfs-parentlink.stdout").read_bytes(), b"")),
+        ("pfs-script", (fixtures / "pfs-script.lgo").read_bytes(),
+         (0, (fixtures / "pfs-script.stdout").read_bytes(), b"")),
+        ("utf8-word", (fixtures / "utf8-word.lgo").read_bytes(),
+         (0, (fixtures / "utf8-word.stdout").read_bytes(), b"")),
+        ("pfs-rows", (fixtures / "pfs-rows.lgo").read_bytes(),
+         (0, (fixtures / "pfs-rows.stdout").read_bytes(), b"")),
         ("http-element-odd", b'print (HtTp.ElEmEnT "a "x "href)\n',
          (1, b"", b"program.lgo:1:8: Not enough inputs to HtTp.ElEmEnT\n")),
         ("http-element-number", b'print Http.Element "a 7\n',
@@ -306,6 +321,8 @@ def main():
          b'print :message\nrepeat 12 []\nprint "done\n',
          (0, b"start\nstart\ndone\n", b"")),
     ]
+    cases.extend((case["name"], row_helpers + b"\n" + case["tail"].encode("ascii"), None)
+                 for case in row_boundaries)
     for name, source, expected in cases:
         with tempfile.TemporaryDirectory(prefix="Logo application ") as directory:
             work = Path(directory)
@@ -330,6 +347,10 @@ def main():
                     expected_native = (0, b"start\ndone\n", b"")
                 elif name == "pfs-parentlink-input" and wanted[0]:
                     expected_native = (1, b"", b"program.lgo:19: Out of space in pfs.parentlink\n")
+                elif name in row_cases and wanted[0]:
+                    cause = row_cases[name]["diagnostic"]["cause"]
+                    expected_native = (wanted[0], wanted[1],
+                                       f"program.lgo:{len(source.splitlines())}: {cause}\n".encode("ascii"))
                 elif name in ("http-element-odd", "http-element-number", "http-element-overflow"):
                     # The interpreter diagnoses the same primitive/cause but
                     # reports the physical file line without a source column.

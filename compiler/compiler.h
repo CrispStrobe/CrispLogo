@@ -44,7 +44,7 @@ typedef struct {
     };
     bool stages_inputs;           // explicit-arity primitive call inside a stored procedure
     bool n_literal;               // compact C89 admits only decimal and E literal spellings
-    bool bar_literal;             // whole quoted ASCII bar word; rich C99 only
+    bool bar_literal;             // whole quoted UTF-8 bar word; rich C99 only
     bool long_literal;            // word bytes live in the program's bounded arena
     float number;
     char text[LC_MAX_TEXT];            // word or name; normalized for bindings

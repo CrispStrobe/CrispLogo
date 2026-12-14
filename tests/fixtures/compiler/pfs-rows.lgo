@@ -1,0 +1,62 @@
+; These helpers are unchanged excerpts from the admitted pfs source.
+to pfs.join :dir :name
+  ifelse equalp :dir "/ [op word "/ :name] [op (word :dir "/ :name)]
+end
+
+to pfs.direntry :dir :name
+  localmake "target word (pfs.join :dir :name) "/
+  localmake "label word :name "/
+  localmake "link (http.element "a :label "href :target)
+  op (word "|<li class="entry dir"><span class=badge>DIR</span>| :link "|</li>|)
+end
+
+to pfs.fileentry :dir :name
+  localmake "target pfs.join :dir :name
+  localmake "link (http.element "a :name "href :target)
+  localmake "del (http.element "button "Delete "class "delete "data-f :name "type "button)
+  op (word "|<li class=entry><span class=badge>FILE</span>| :link :del "|</li>|)
+end
+
+; Qualification vectors
+to later :value
+  repeat 100 [make "trash pfs.fileentry "/tmp "scratch]
+  output :value
+end
+
+print pfs.join "/ "folder
+print pfs.join "/sd "folder
+print pfs.join "/ "007
+print pfs.join " "
+print pfs.join "/sd/ "more
+print pfs.direntry "/ "Folder
+print pfs.direntry "/sd "Folder
+print pfs.direntry "/007 "001
+print pfs.direntry "/ "
+print pfs.direntry " "
+print pfs.direntry "|/a&b| "|c"d<e>|
+print pfs.direntry "/sd/ "more
+print pfs.fileentry "/ "Folder
+print pfs.fileentry "/sd "Folder
+print pfs.fileentry "/007 "001
+print pfs.fileentry "/ "
+print pfs.fileentry " "
+print pfs.fileentry "|/a&b| "|c"d<e>|
+print pfs.fileentry "/sd/ "more
+make "dir "/sd
+make "name "first
+make "saveddir pfs.direntry :dir :name
+make "savedfile pfs.fileentry :dir :name
+make "dir "/elsewhere
+make "name "changed
+make "rows (list (pfs.direntry "/ "alpha) (pfs.fileentry "/sd "004))
+make "firstrow first :rows
+make "secondrow item 2 :rows
+make "rows []
+repeat 100 [make "trash (list (pfs.direntry "/tmp "scratch) (pfs.fileentry "/tmp "scratch))]
+print :saveddir
+print :savedfile
+print :firstrow
+print :secondrow
+make "rows (list (pfs.direntry "/ "held) (later (pfs.fileentry "/sd "kept)))
+print first :rows
+print item 2 :rows

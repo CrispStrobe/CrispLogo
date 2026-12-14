@@ -137,6 +137,24 @@ class CompilerTests(unittest.TestCase):
         self.differential(fixture.read_bytes(), expected,
                           flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
 
+    def test_archived_pfs_complete_script_pieces(self):
+        archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
+        with zipfile.ZipFile(archive) as reviewed:
+            original = reviewed.read("pfs")
+        self.assertEqual(original, (ROOT / "logo/pfs").read_bytes())
+        start = original.index(b"to pfs.script\n")
+        helper, end, _ = original[start:].partition(b"\nend\n")
+        self.assertTrue(end)
+        fixture = FIXTURE.parent / "pfs-script.lgo"
+        self.assertIn(helper + end, fixture.read_bytes())
+        # This fixed transcript preserves all seven raw script pieces, including
+        # the three UTF-8 ellipses, followed by retention checks after collection.
+        expected = fixture.with_suffix(".stdout").read_bytes()
+        self.assertEqual(len(expected.splitlines()), 10)
+        self.assertEqual(expected.splitlines()[0], b"7")
+        self.differential(fixture.read_bytes(), expected,
+                          flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+
     def test_archived_pfs_parentlink_owns_the_unchanged_navigation_list(self):
         archive = ROOT / "docs/qualification/receipts/2026-12-04-mit-source/pico-logo-example-sources.zip"
         with zipfile.ZipFile(archive) as reviewed:
@@ -349,6 +367,109 @@ class CompilerTests(unittest.TestCase):
             'left [word]\n right;word\nleft [word] right;word\n'
             '[007 c[d]] a b\na b [007 c[d]]\n', flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
 
+    def test_utf8_quoted_bar_words_preserve_bytes_and_owned_results(self):
+        fixture = FIXTURE.parent / "utf8-word.lgo"
+        expected = fixture.with_suffix(".stdout").read_bytes()
+        self.differential(fixture.read_bytes(), expected,
+                          flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+        self.differential(fixture.read_bytes().replace(b"\n", b"\r\n").rstrip(b"\r\n"), expected)
+        self.source.write_bytes(fixture.read_bytes())
+        emitted = self.generate().read_bytes()
+        self.assertNotIn('ä中🙂7'.encode(), emitted)
+        # Three-digit octal escapes preserve the bytes independently of the
+        # downstream compiler's character set, even before an ASCII digit.
+        self.assertIn(b'\\303\\244\\344\\270\\255\\360\\237\\231\\2027', emitted)
+
+    def test_utf8_quoted_bar_words_cover_scalar_encoding_boundaries(self):
+        values = [b'\xc2\x80', b'\xdf\xbf', b'\xe0\xa0\x80', b'\xed\x9f\xbf',
+                  b'\xee\x80\x80', b'\xef\xbf\xbf', b'\xf0\x90\x80\x80', b'\xf4\x8f\xbf\xbf']
+        self.differential(b''.join(b'print "|' + value + b'|\n' for value in values),
+                          b''.join(value + b'\n' for value in values))
+
+    def test_utf8_quoted_bar_words_keep_byte_indexing_and_reversal(self):
+        value = b'\xc3\xa4\xe4\xb8\xad\xf0\x9f\x99\x82'
+        source = (b'make "s "|' + value + b'|\n'
+                  b'print first :s\nprint butfirst :s\nprint last :s\n'
+                  b'print butlast :s\nprint item 2 :s\nprint reverse :s\n')
+        # Byte-oriented reporters can intentionally return partial UTF-8. Only
+        # source-literal admission requires a well-formed encoding.
+        results = [value[:1], value[1:], value[-1:], value[:-1], value[1:2], value[::-1]]
+        self.differential(source, b''.join(result + b'\n' for result in results))
+
+    def test_utf8_first_and_item_own_selected_bytes_without_readword(self):
+        for expression in ('first', 'item 1'):
+            with self.subTest(expression=expression):
+                self.differential(f'print {expression} "|ä|\n', b'\xc3\n')
+                self.differential(
+                    f'make "saved {expression} "|ä|\n'
+                    f'repeat 100 [make "trash {expression} "|中|]\nprint :saved\n',
+                    b'\xc3\n', flags=("-DLOGO_LIST_HEAP_BYTES=4096",))
+
+    def test_utf8_quoted_bar_word_capacity_counts_bytes(self):
+        values = [b'\xc3\xa9' * 63 + b'x', b'\xc3\xa9' * 64,
+                  b'\xc3\xa9' * 119 + b'x', b'\xc3\xa9' * 120]
+        self.assertEqual([len(value) for value in values], [127, 128, 239, 240])
+        self.differential(b''.join(b'print "|' + value + b'|\n' for value in values),
+                          b''.join(value + b'\n' for value in values))
+        self.refusal(b'print "before\n  print "|' + values[-1] + b'x|\n', 2, 9)
+        self.assertIn(b'quoted bar word exceeds compiler literal capacity', self.compile_logo().stderr)
+
+    def test_utf8_long_literal_arena_accepts_4096_bytes_and_refuses_4097(self):
+        full = b'\xc3\xa9' * 120
+        values = [full] * 16 + [b'\xc3\xa9' * 119 + b'x']
+        self.assertEqual(sum(len(value) + 1 for value in values), 4096)
+        # The 127-byte final word still stays inline when the arena is full.
+        source = b''.join(b'print "|' + value + b'|\n' for value in values)
+        short = b'\xc3\xa9' * 63 + b'x'
+        self.differential(source + b'print "|' + short + b'|\n',
+                          b''.join(value + b'\n' for value in values + [short]))
+        overflow = b''.join(b'print "|' + value + b'|\n' for value in [full] * 17)
+        self.refusal(overflow, 17, 7)
+        self.assertIn(b'compiler quoted bar word storage exhausted', self.compile_logo().stderr)
+        self.differential(b'print "|' + full + b'|\n', full + b'\n')
+
+    def test_utf8_literals_keep_physical_line_and_authored_byte_positions(self):
+        value = b'\xc3\xa9' * 120
+        line = b'      print "|' + value + b'|'
+        self.assertEqual(len(line), 255)
+        self.differential(line + b'\r\n', value + b'\n')
+        self.refusal(b'print "before\n ' + line + b'\n', 2, 256)
+        self.assertIn(b'source line exceeds native file limit', self.compile_logo().stderr)
+        source = ('to probe\n  print "|ä| print ReMaInDeR "|not…numeric| 1\nend\nprobe\n').encode()
+        result, oracle = self.differential(source, 'ä\n', status=1)
+        cause = "ReMaInDeR doesn't like not…numeric as input in probe\n".encode()
+        column = source.splitlines()[1].index(b'ReMaInDeR') + 1
+        self.assertEqual(oracle.stderr, f'{self.source}:4: '.encode() + cause)
+        self.assertEqual(result.stderr, f'{self.source}:2:{column}: '.encode() + cause)
+
+    def test_utf8_quoted_bar_words_refuse_malformed_sequences_atomically(self):
+        invalid = [b'\x80', b'\xbf', b'\xc0\x80', b'\xc1\xbf', b'\xc2', b'\xc2A',
+                   b'\xe0\x9f\xbf', b'\xe1\x80', b'\xe1\x80A', b'\xed\xa0\x80', b'\xed\xbf\xbf',
+                   b'\xf0\x8f\xbf\xbf', b'\xf1\x80\x80', b'\xf1\x80A\x80',
+                   b'\xf4\x90\x80\x80', b'\xf5\x80\x80\x80', b'\xf8\x88\x80\x80\x80', b'\xff']
+        for value in invalid:
+            with self.subTest(value=value):
+                # The invalid sequence follows a valid multibyte word and is
+                # inside a continued instruction list in a stored procedure.
+                source = (b'to unused\n  repeat 1 [\n  print "|\xc3\xa9' + value +
+                          b'|\n  ]\nend\nprint "previous\n')
+                self.refusal(source, 3, 9)
+                self.assertIn(b'quoted bar word requires valid UTF-8', self.compile_logo().stderr)
+                self.assertFalse(list(self.cwd.glob('example.c.tmp*')))
+        # The interpreter accepts arbitrary non-NUL word bytes. This compiler
+        # profile deliberately restricts source literals to valid UTF-8.
+        self.source.write_bytes(b'print "|a\xffb|\n')
+        oracle = execute([ORACLE, self.source], self.cwd)
+        self.assertEqual((oracle.returncode, oracle.stdout, oracle.stderr), (0, b'a\xffb\n', b''))
+
+    def test_utf8_literals_do_not_admit_unicode_names_or_ordinary_words(self):
+        for source, column in (
+            ('make "ä 1\n', 6), ('print :ä\n', 7), ('to ä\nend\n', 4),
+            ('print "ä\n', 7), ('print [ä]\n', 8), ('print ["|ä|]\n', 8),
+        ):
+            with self.subTest(source=source):
+                self.refusal(source, 1, column)
+
     def test_quoted_bar_word_capacity_counts_decoded_bytes(self):
         values = [b"", b"a", b"x" * 125, b"y" * 126, b"z" * 127,
                   b"A" * 128, b"B" * 239, b"C" * 240]
@@ -411,12 +532,14 @@ class CompilerTests(unittest.TestCase):
             (b'"|x|tail', b"one complete"),
             (b'"|x||y|', b"one complete"),
             (b'"pre|x|', b"escaped or non-ASCII"),
-            (b'"|a\\b|', b"escaped or non-ASCII"),
-            (b'"|a\\|b|', b"escaped or non-ASCII"),
+            (b'"|a\\b|', b"escaped or control bytes"),
+            (b'"|a\\|b|', b"escaped or control bytes"),
             (b'"a\\ b', b"escaped or non-ASCII"),
-            (b'"|a\tb|', b"escaped or non-ASCII"),
-            (b'"|a\x7fb|', b"escaped or non-ASCII"),
-            (b'"|a\xc3\xa4b|', b"escaped or non-ASCII"),
+            (b'"|a\tb|', b"escaped or control bytes"),
+            (b'"|a\x7fb|', b"escaped or control bytes"),
+            (b'"|\xc3\xa4\\b|', b"escaped or control bytes"),
+            (b'"|\xc3\xa4|tail', b"one complete"),
+            (b'"|\xc3\xa4||x|', b"one complete"),
         ):
             with self.subTest(spelling=spelling):
                 self.refusal(b'print "before\n  print ' + spelling + b'\n', 2, 9)
@@ -458,9 +581,11 @@ class CompilerTests(unittest.TestCase):
                 ('to unused\n  print "|a b|\nend\nprint "previous\n', 2, 9),
                 ('print "before\n  print "|' + 'x' * 240 + '|\n', 2, 9),
                 ('to unused\n  print "|' + 'x' * 240 + '|\nend\nprint "previous\n', 2, 9),
+                ('print "before\n  print "|ä中🙂|\n', 2, 9),
+                ('to unused\n  print "|' + 'é' * 120 + '|\nend\nprint "previous\n', 2, 9),
             ):
                 with self.subTest(target=target, source=source):
-                    self.source.write_text(source)
+                    self.source.write_text(source, encoding="utf-8")
                     sentinel = b"previous successful build\n"
                     self.generated.write_bytes(sentinel)
                     result = execute([COMPILER, "--target", target, self.source,

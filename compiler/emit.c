@@ -659,6 +659,7 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
     bool popcount16 = false;
     bool calendar = false;
     bool lists = false, empty_list = false, readword = false, make_word = false, http_element = false;
+    bool utf8_words = false, word_item = false;
     bool seeded_random = false, stages_inputs = false, crc16 = false, search = false, sort = false, prng = false, hex = false, json = false, ini = false, base64 = false, base64_encode = false, q8 = false, crc8 = false;
     bool hex_encode = false;
     for (int i = 1; i <= program->node_count; i++) {
@@ -667,6 +668,13 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (op == LC_LIST) {
             lists = true;
             if (!program->nodes[i].first) empty_list = true;
+        }
+        if (op == LC_FIRST || op == LC_ITEM) word_item = true;
+        if (op == LC_WORD && program->nodes[i].bar_literal) {
+            const LcNode *n = &program->nodes[i];
+            const char *word = n->long_literal ? program->literal_text + n->literal_offset : n->text;
+            for (; *word; ++word)
+                if ((unsigned char)*word >= 0x80) utf8_words = true;
         }
         if (op == LC_POPCOUNT16) popcount16 = true;
         if (op == LC_CRC8_UPDATE) crc8 = true;
@@ -704,6 +712,9 @@ bool lc_emit(FILE *out, const LcProgram *program, const char *filename)
         if (op == LC_MAKE_LIST || op == LC_SENTENCE || op == LC_READWORD || op == LC_LOWERCASE)
             e.uses_heap = true;
     }
+    // FIRST and ITEM may select a single non-ASCII byte from a UTF-8 literal.
+    // Own that byte using the existing bounded heap, even without READWORD.
+    if (utf8_words && word_item) e.uses_heap = true;
     if (lists || e.uses_heap) fputs("#define LOGO_LITERAL_LISTS 1\n", out);
     if (e.uses_heap) fputs("#define LOGO_COMPUTED_LISTS 1\n", out);
     if (readword) fputs("#define LOGO_READWORD 1\n", out);

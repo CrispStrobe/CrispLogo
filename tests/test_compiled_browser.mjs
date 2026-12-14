@@ -42,6 +42,20 @@ const consoleCases = {
   'runtime-error': [1, 'before\n', "program.lgo:2:9: Can't divide by zero\n"],
   'cancel-restart': [0, 'start\nstart\ndone\n', '']
 };
+// UTF-8 source literals still produce Logo byte words. Operations such as
+// FIRST and REVERSE may split an encoding, so observe these fixtures as bytes.
+const byteCases = {};
+for (const name of ['pfs-script', 'utf8-word', 'pfs-rows']) {
+  byteCases[name] = [0, Array.from(await readFile(new URL(
+    './fixtures/compiler/' + name + '.stdout', import.meta.url))), []];
+}
+const byteInputCases = JSON.parse(await readFile(new URL(
+  './fixtures/compiler/pfs-rows-boundaries.json', import.meta.url), 'utf8')).map(test => ({
+  name: test.name, stdin: new TextEncoder().encode(test.stdin),
+  expected: [test.status, Array.from(Buffer.from(test.stdout)),
+    Array.from(Buffer.from(test.diagnostic ?
+      `program.lgo:${test.diagnostic.line}:${test.diagnostic.column}: ${test.diagnostic.cause}\n` : ''))]
+}));
 async function fixture(name) {
   return JSON.parse(await readFile(new URL('./fixtures/compiler/' + name, import.meta.url), 'utf8'));
 }
@@ -69,6 +83,7 @@ async function workerMessage({data}) {
     async function observe(input, options) {
       const {status, stdout, stderr} = await runCompiledLogo(input, options);
       if (!(stdout instanceof Uint8Array) || !(stderr instanceof Uint8Array)) throw Error('Expected byte streams');
+      if (data.mode === 'bytes') return [status, Array.from(stdout), Array.from(stderr)];
       const decoder = new TextDecoder('utf-8', {fatal: true});
       return [status, decoder.decode(stdout), decoder.decode(stderr)];
     }
@@ -104,7 +119,8 @@ for (const [name, mime] of [['terminal.html', 'text/html'], ['terminal.css', 'te
 }
 assets.set('/isolated', assets.get('/'));
 const report = {engine: values.engine, modules: {}, drawings: {}, parcel: {}};
-for (const name of [...Object.keys(consoleCases), ...Object.keys(drawings), 'archived-stars', 'archived-parcel', 'occupied-loop']) {
+for (const name of [...Object.keys(consoleCases), ...Object.keys(byteCases), ...byteInputCases.map(test => test.name),
+  ...Object.keys(drawings), 'archived-stars', 'archived-parcel', 'occupied-loop']) {
   const bytes = await readFile(join(values.modules, name + '.wasm'));
   assets.set('/' + name + '.wasm', ['application/wasm', bytes]);
   report.modules[name] = {bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex')};
@@ -147,6 +163,14 @@ try {
   }), {name, mode, options});
   for (const [name, expected] of Object.entries(consoleCases)) {
     assert.deepEqual(await run(name), {value: expected}, name);
+  }
+  for (const [name, expected] of Object.entries(byteCases)) {
+    for (let replay = 0; replay < 2; replay++) {
+      assert.deepEqual(await run(name, 'bytes'), {value: expected}, `${name} byte replay ${replay}`);
+    }
+  }
+  for (const {name, stdin, expected} of byteInputCases) {
+    assert.deepEqual(await run(name, 'bytes', {stdin}), {value: expected}, name);
   }
   for (const {name, stdin, stdout} of parcelScenarios) {
     const observed = await run('archived-parcel', 'scripted', {stdin: new TextEncoder().encode(stdin)});

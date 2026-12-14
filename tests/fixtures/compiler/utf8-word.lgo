@@ -1,0 +1,32 @@
+; Complete UTF-8 bars preserve bytes, with no Unicode case folding or normalization.
+to seen :value
+  print :value
+  output :value
+end
+to churn :value
+  repeat 100 [make "trash word "unused repcount]
+  output :value
+end
+
+make "s "|ä中🙂7|
+print :s
+print count :s
+print count first :s
+print count butfirst :s
+print count last :s
+print count butlast :s
+print equal? :s reverse reverse :s
+print lowercase "|ÄΣMiXeDä中🙂|
+print equal? "|ä| "|Ä|
+print equal? "|é| "|é|
+print "|raw [ä];(中)+🙂=7|
+print word seen "|left ä| seen "| 中🙂 right|
+make "saved list :s list "|007| "|é|
+print churn reverse :saved
+print :saved
+; These byte-word reporters intentionally print incomplete UTF-8 sequences.
+print first :s
+print item 2 :s
+print butfirst :s
+print last butlast :s
+print reverse :s

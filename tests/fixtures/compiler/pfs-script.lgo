@@ -1,0 +1,18 @@
+; The complete unchanged pfs.script helper from the reviewed MIT archive.
+to pfs.script
+  localmake "s (list "|<script>var busy=false;function base(){var b=location.pathname;if(b.charAt(b.length-1)!='/')b+='/';return b}</script>|)
+  make "s lput "|<script>function status(t,wait){document.getElementById('status').textContent=t;var x=document.querySelectorAll('button,input');for(var i=0;i<x.length;i++)x[i].disabled=wait}</script>| :s
+  make "s lput "|<script>function fail(){busy=false;status('That did not finish. Please try again.',false)}function done(t){status(t+' Refreshing…',true);location.reload()}</script>| :s
+  make "s lput "|<script>function uploaded(r){if(!r.ok)throw 0;done('Upload complete.')}</script>| :s
+  make "s lput "|<script>function up(){if(busy)return;var f=document.querySelector('#f').files[0];if(!f)return;busy=true;status('Uploading…',true);fetch(base()+encodeURIComponent(f.name),{method:'PUT',body:f}).then(uploaded).catch(fail)}</script>| :s
+  make "s lput "|<script>function remove(n){busy=true;status('Deleting '+n+'…',true);fetch(base()+encodeURIComponent(n),{method:'DELETE'}).then(function(r){if(!r.ok)throw 0;done('Deleted.')}).catch(fail)}</script>| :s
+  make "s lput "|<script>document.addEventListener('click',function(e){var n=e.target.getAttribute('data-f');if(!n)return;if(busy)return;if(confirm('Delete '+n+'?'))remove(n)});</script>| :s
+  op :s
+end
+
+make "saved pfs.script
+print count :saved
+repeat count :saved [print item repcount :saved]
+repeat 100 [make "trash (list (word "unused repcount) (list repcount "006))]
+print equal? :saved pfs.script
+print count :saved
