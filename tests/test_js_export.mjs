@@ -990,7 +990,105 @@ test('WHILE keeps literal-block refusals atomic and rejects an empty or multi-ex
   }
 });
 
-test('reviewed example archive advances startup beyond WHILE and admits Stars', () => {
+test('BEFORE? and BEFOREP match interpreter and C99 word ordering and input effects', async t => {
+  const source = fixture('tests/fixtures/compiler/startup-before.lgo');
+  const expected = fixture('tests/fixtures/compiler/startup-before.stdout');
+  await compareConsole(t, source, expected);
+  const native = c99Console(t, source);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+});
+
+test('BEFOREP compares complete runtime byte words without numeric or case folding', async t => {
+  const pairs = [['', ''], ['', 'a'], ['a', ''], ['007', '02'], ['1e999', '2'],
+    ['\x80', '\xff'], ['\xff', 'z'], ['A'.repeat(255), 'A'.repeat(254) + 'B']];
+  const source = 'repeat ' + pairs.length + ' [print beforep readword readword]\n';
+  const input = Buffer.from(pairs.flat().join('\n') + '\n', 'latin1');
+  const expected = 'false\ntrue\nfalse\ntrue\ntrue\ntrue\nfalse\ntrue\n';
+  const cwd = workspace(t);
+  writeFileSync(join(cwd, 'program.lgo'), source);
+  const interpreted = processResult(oracle, ['program.lgo'], {cwd, input});
+  assert.deepEqual([interpreted.status, interpreted.stderr, interpreted.stdout], [0, '', expected]);
+  const native = c99Console(t, source, input);
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', expected]);
+  const runLogo = await application(t, source);
+  for (let replay = 0; replay < 2; replay++) {
+    const run = observe(runLogo, {readByte: byteReader(input)});
+    assert.deepEqual([run.status, run.diagnostics, run.output], [0, [], expected]);
+  }
+});
+
+test('BEFOREP validates the left word first after both effectful inputs run once', async t => {
+  for (const [left, right, value] of [
+    ['[blue]', '[gold]', '[blue]'], ['[blue]', '"a', '[blue]'],
+    ['"a', '[gold]', '[gold]'], ['[]', '[]', '[]'],
+  ]) {
+    const source = 'to seen :label :value\n  print :label\n  output :value\nend\n' +
+      'to probe\n  print (BeFoReP seen "left ' + left + ' seen "right ' + right + ')\nend\nprobe\n';
+    const message = "BeFoReP doesn't like " + value + ' as input in probe';
+    const native = c99Console(t, source);
+    assert.deepEqual([native.status, native.stdout, native.stderr],
+      [1, 'left\nright\n', 'program.lgo:6:10: ' + message + '\n']);
+    const interpreted = processResult(oracle, ['--batch'], {input: source});
+    assert.deepEqual([interpreted.status, interpreted.stdout], [1, 'left\nright\n']);
+    assert.ok(interpreted.stderr.includes(message), interpreted.stderr);
+    const runLogo = await application(t, source, 'edited ü.lgo');
+    for (let replay = 0; replay < 2; replay++) {
+      assert.deepEqual(observe(runLogo), {status: 1, output: 'left\nright\n', events: [],
+        diagnostics: [{file: 'edited ü.lgo', line: 6, column: 10, message}]});
+    }
+  }
+});
+
+test('BEFORE? preserves unassigned locals and an input failure before word validation', async t => {
+  for (const [instruction, column, message, printed] of [
+    ['print BeFoRe? :unset [blue]', 9, "BeFoRe? doesn't like  as input", ''],
+    ['print BeFoRe? "a :unset', 9, "BeFoRe? doesn't like  as input", ''],
+    ['print BeFoRe? [blue] quotient 1 0', 24, "Can't divide by zero", ''],
+  ]) {
+    const source = 'to empty\n  print "called\nend\nto probe\n  local "unset\n  ' + instruction + '\nend\nprobe\n';
+    const native = c99Console(t, source);
+    assert.deepEqual([native.status, native.stdout, native.stderr],
+      [1, printed, 'program.lgo:6:' + column + ': ' + message + ' in probe\n']);
+    const interpreted = processResult(oracle, ['--batch'], {input: source});
+    assert.deepEqual([interpreted.status, interpreted.stdout], [1, printed]);
+    assert.ok(interpreted.stderr.includes(message), interpreted.stderr);
+    assert.deepEqual(observe(await application(t, source)), {status: 1, output: printed, events: [],
+      diagnostics: [{file: 'program.lgo', line: 6, column, message: message + ' in probe'}]});
+  }
+});
+
+test('BEFORE? retains the compiled required-output check at an empty input procedure', async t => {
+  const source = 'to empty\n  print "called\nend\nto probe\n  print BeFoRe? [blue] empty\nend\nprobe\n';
+  // Like other compiled reporters, BEFORE? requires a result before validating
+  // either word. This preserves the existing C99 strict required-output contract.
+  const native = c99Console(t, source);
+  assert.deepEqual([native.status, native.stdout, native.stderr],
+    [1, 'called\n', "program.lgo:5:24: empty didn't output in probe\n"]);
+  assert.deepEqual(observe(await application(t, source)), {status: 1, output: 'called\n', events: [],
+    diagnostics: [{file: 'program.lgo', line: 5, column: 24, message: "empty didn't output in probe"}]});
+});
+
+test('parenthesized BEFOREP shares the staging bound across calls and releases inputs', async t => {
+  const nested = (count, expression) => '(beforep '.repeat(count) + expression + ' "z)'.repeat(count);
+  const source = depth => 'to inside\n  output ' + nested(depth, '"a') + '\nend\n' +
+    'to outside\n  print ' + nested(4, 'inside') + '\nend\nrepeat 2 [outside]\n';
+  await compareConsole(t, source(4), 'true\ntrue\n');
+  const native = c99Console(t, source(4));
+  assert.deepEqual([native.status, native.stderr, native.stdout], [0, '', 'true\ntrue\n']);
+  const overflowing = source(5);
+  const interpreted = processResult(oracle, ['--batch'], {input: overflowing});
+  assert.equal(interpreted.status, 1);
+  assert.match(interpreted.stderr, /Too many nested operations in inside/);
+  const column = overflowing.split('\n')[1].lastIndexOf('beforep ') + 1;
+  const failure = c99Console(t, overflowing);
+  assert.deepEqual([failure.status, failure.stdout, failure.stderr],
+    [1, '', 'program.lgo:2:' + column + ': Too many nested operations in inside\n']);
+  assert.deepEqual(observe(await application(t, overflowing)), {status: 1, output: '', events: [], diagnostics: [{
+    file: 'program.lgo', line: 2, column, message: 'Too many nested operations in inside',
+  }]});
+});
+
+test('reviewed example archive advances startup beyond BEFORE? and admits Stars', () => {
   const result = processResult('python3', [join(root, 'scripts/audit_compiler_examples.py'),
     '--compiler', compiler, '--target', 'js'], {cwd: root, timeout: 60000});
   assert.equal(result.status, 0, result.stderr);
@@ -998,9 +1096,9 @@ test('reviewed example archive advances startup beyond WHILE and admits Stars', 
   assert.equal(rows.length, 11);
   const startup = rows.find(row => row.source === 'startup');
   // A later reporter slice may change this refusal or admit startup, but
-  // must never regress to rejecting the supported numeric reporters or WHILE loops.
+  // must never regress to rejecting the supported numeric, loop or word-order reporters.
   assert.ok(startup && (startup.admitted ||
-    !/\b(abs|sin|remainder|while) is outside the JavaScript profile/.test(startup.diagnostic)), result.stdout);
+    !/\b(abs|sin|remainder|while|before\?|beforep) is outside the JavaScript profile/.test(startup.diagnostic)), result.stdout);
   const stars = rows.find(row => row.source === 'samples/stars');
   assert.equal(stars?.admitted, true, result.stdout);
   console.log('Reviewed JavaScript archive audit:\n' + result.stdout);

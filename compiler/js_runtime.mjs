@@ -439,6 +439,11 @@ function createRuntime(host, file) {
             case "item": return item(spelling, value, object);
             case "not": return String(!truth(spelling, value));
             case "member?": return String(member(spelling, value, object));
+            case "before?":
+                if (!word) break;
+                if (typeof object !== "string" && typeof object !== "number")
+                    fail(spelling + " doesn't like " + logoText(object) + " as input");
+                return String(logoText(value) < logoText(object));
             case "lowercase":
                 if (word) return foldLogoWord(logoText(value));
                 break;

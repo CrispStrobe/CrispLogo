@@ -215,6 +215,7 @@ static const Builtin builtins[] = {
     {"se", LC_SENTENCE, 2, false}, {"word", LC_MAKE_WORD, 2, false},
     {"readword", LC_READWORD, 0, false}, {"rw", LC_READWORD, 0, false},
     {"lowercase", LC_LOWERCASE, 1, false}, {"not", LC_NOT, 1, false},
+    {"member", LC_MEMBER, 2, false},
     {"memberp", LC_MEMBER_P, 2, false}, {"member?", LC_MEMBER_P, 2, false},
     {"true", LC_WORD, 0, false}, {"false", LC_WORD, 0, false},
     {"print", LC_PRINT, 1, true}, {"pr", LC_PRINT, 1, true},
@@ -256,7 +257,7 @@ static bool fixed_parenthesized_reporter(LcOp op)
 {
     switch (op) {
     case LC_INT: case LC_ABS: case LC_SIN: case LC_REMAINDER:
-    case LC_LAST: case LC_BUTLAST:
+    case LC_LAST: case LC_BUTLAST: case LC_MEMBER:
     case LC_CIRCUIT: case LC_FIRST: case LC_BUTFIRST: case LC_REVERSE: case LC_FPUT: case LC_BEFORE_P:
         return true;
     default:

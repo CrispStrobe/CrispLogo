@@ -1,0 +1,51 @@
+; Copyright 2026 CrispLogo contributors. MIT; see LICENSE.
+; BEFORE? compares Logo word spellings, including formatted numeric values.
+to seen :label :value
+  print :label
+  output :value
+end
+
+to replace.key
+  make "key "9
+  print "replace
+  output "02
+end
+
+to ordered :a :b
+  output beforep :a :b
+end
+
+print before? "a "a
+print beforep " "
+print before? " "a
+print before? "a "
+print before? "a "ab
+print before? "ab "a
+print before? "Z "a
+print before? "a "Z
+print beforep "A "a
+print beforep "a "A
+print before? 10 2
+print before? 2 10
+print before? "007 "02
+print before? "007 7
+print before? 7 "007
+print beforep "02 2
+print before? -10 -2
+print before? -0 0
+print before? "1.0 "1
+print before? "1 "1.0
+print before? 0.00001 "1n5
+print before? 1000000 "1e6
+print before? 12345.67 "12345.6
+print before? 1e30 * 1e30 "inf
+print before? 0 - (1e30 * 1e30) "inf
+print before? 0 * (1e30 * 1e30) "nan
+
+print (BeFoReP seen "left "a seen "right "b)
+
+make "key "007
+print before? :key replace.key
+print :key
+
+print ordered "pre "prefix

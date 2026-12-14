@@ -18,6 +18,8 @@ const compiler = resolve(process.env.LOGOC_NATIVE || 'build-host/logoc');
 const cases = [
     {profile: 'c89', filename: 'compact-console.lgo', result: 'c89Sha256', path: './fixtures/compiler/compact-console.lgo'},
     {profile: 'c99', filename: 'square.lgo', result: 'c99Sha256', path: '../web/examples/square.lgo'},
+    {profile: 'c99', filename: 'pfs-parent.lgo', result: 'pfsParentC99Sha256', path: './fixtures/compiler/pfs-parent.lgo'},
+    {profile: 'c99', filename: 'word-member.lgo', result: 'wordMemberC99Sha256', path: './fixtures/compiler/word-member.lgo'},
     {profile: 'c99', filename: 'stars.lgo', result: 'starsC99Sha256', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
     {profile: 'js', filename: 'stars.lgo', result: 'starsJsSha256', path: '../logo/samples/stars', invocation: '\n(rerandom 42)\nstars\n'},
     {profile: 'js', filename: 'wrap-viewport.lgo', result: 'wrapJsSha256', path: './fixtures/compiler/wrap-viewport.lgo'},
@@ -34,6 +36,7 @@ const cases = [
     {profile: 'js', filename: 'startup-sin.lgo', result: 'sinJsSha256', path: './fixtures/compiler/startup-sin.lgo'},
     {profile: 'js', filename: 'startup-remainder.lgo', result: 'remainderJsSha256', path: './fixtures/compiler/startup-remainder.lgo'},
     {profile: 'js', filename: 'startup-while.lgo', result: 'whileJsSha256', path: './fixtures/compiler/startup-while.lgo'},
+    {profile: 'js', filename: 'startup-before.lgo', result: 'beforeJsSha256', path: './fixtures/compiler/startup-before.lgo'},
     {profile: 'js', filename: 'startup-sin-angles.lgo', result: 'sinAnglesJsSha256', path: './fixtures/compiler/startup-sin-angles.lgo'},
     {profile: 'js', filename: 'startup-int.lgo', result: 'intJsSha256', path: './fixtures/compiler/startup-int.lgo'},
     {profile: 'js', filename: 'startup-abs.lgo', result: 'absJsSha256', path: './fixtures/compiler/startup-abs.lgo'}
