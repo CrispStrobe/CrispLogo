@@ -69,7 +69,7 @@ static bool validate(const LcProgram *program, const char *filename, FILE *error
         case LC_DATE_VALID: case LC_CALENDAR_DAYS:
         case LC_WORD: case LC_VAR: case LC_CALL: case LC_NEG: case LC_REPCOUNT:
         case LC_PRINT: case LC_MAKE: case LC_LOCAL: case LC_LOCALMAKE:
-        case LC_OUTPUT: case LC_STOP: case LC_IF: case LC_REPEAT:
+        case LC_OUTPUT: case LC_STOP: case LC_IF: case LC_REPEAT: case LC_FOREVER:
             break;
         default:
             if (binary_operator(node->op)) break;
@@ -260,6 +260,8 @@ static void statements(CompactEmitter *e, int first, int loop)
             start(e, "CValue v[%d];\n", temporary_count(e->program, value));
         if (node->op == LC_REPEAT)
             start(e, "long count%d, iteration%d;\n", id, id);
+        else if (node->op == LC_FOREVER)
+            start(e, "long iteration%d;\n", id);
 
         if (value) expression(e, value, 0, loop, node->op != LC_CALL);
         if (node->op != LC_CALL) location(e, node);
@@ -290,6 +292,15 @@ static void statements(CompactEmitter *e, int first, int loop)
             start(e, "count%d = c_count(v[0]);\n", id);
             start(e, "for (iteration%d = 1; iteration%d <= count%d; ++iteration%d) {\n",
                   id, id, id, id);
+            ++e->indent;
+            statements(e, node->body, id);
+            --e->indent;
+            start(e, "}\n");
+            break;
+        case LC_FOREVER:
+            // Keep running outside the integer range. Reading REPCOUNT
+            // there uses the same range check as any other numeric value.
+            start(e, "for (iteration%d = 1; ; iteration%d += iteration%d <= 32767L) {\n", id, id, id);
             ++e->indent;
             statements(e, node->body, id);
             --e->indent;

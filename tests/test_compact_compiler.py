@@ -67,6 +67,45 @@ class CompactCompilerTests(unittest.TestCase):
                   'repeat 2 [repeat 3 [add.index] add.index]\nprint :count\nprint repcount\n')
         self.differential(source, b"-1\n17\n-1\n")
 
+    def test_forever_keeps_its_counter_and_stops_the_procedure(self):
+        source = """to display.index
+print repcount
+end
+to watch
+forever [
+    display.index
+    if repcount = 3 [stop]
+    repeat 1 [display.index]
+]
+end
+watch
+print repcount
+"""
+        self.differential(source, b"1\n1\n2\n1\n3\n-1\n")
+
+    def test_forever_can_return_a_reporter_value(self):
+        source = """to watch
+forever [if repcount = 4 [output repcount]]
+end
+print watch
+"""
+        self.differential(source, b"4\n")
+
+    def test_forever_keeps_running_past_the_compact_counter_range(self):
+        source = """to watch
+localmake "remaining 32767
+forever [
+    if :remaining = 0 [output 7]
+    make "remaining :remaining - 1
+]
+end
+print watch
+"""
+        self.assertEqual(self.application(source).stdout, b"7\n")
+        result = self.application(source.replace("output 7", "output repcount"))
+        self.assertGreater(result.returncode, 0, result.stdout)
+        self.assertIn(b"outside compact range", result.stderr)
+
     def test_argument_shadowing_and_caller_local(self):
         source = ('to store :value\nmake "answer :value\nend\n'
                   'to inner :value\nlocal "answer\nstore :value\nprint :answer\nend\n'
@@ -157,7 +196,7 @@ class CompactCompilerTests(unittest.TestCase):
         previous = self.generated.read_bytes()
         files = set(self.cwd.iterdir())
         for instruction, column in (('  forward 5', 3), ('print [label]', 7),
-                                    ('print 32768', 7), ('print 1.5', 7), ('forever []', 1)):
+                                    ('print 32768', 7), ('print 1.5', 7)):
             with self.subTest(instruction=instruction):
                 rejected = self.generate('print "before\n' + instruction + '\n')
                 self.positioned_failure(rejected, 2, column)
